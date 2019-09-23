@@ -1,0 +1,31 @@
+.customer-addresses {
+  @include wrapper(50rem);
+  text-align: center;
+
+  .form__field {
+    text-align: left;
+  }
+}
+
+.customer-addresses__list {
+  display: grid;
+  grid-column: 1fr;
+  grid-gap: 1em;
+}
+
+.customer-address__type {
+  font-weight: 700;
+}
+
+.form--customer-address {
+  margin-bottom: 1em;
+  margin-top: 1em;
+
+  &:not(:target) {
+    display: none;
+  }
+
+  &:target + .customer-addresses__actions {
+    display: none;
+  }
+}

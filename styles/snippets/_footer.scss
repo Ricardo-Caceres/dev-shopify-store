@@ -1,0 +1,27 @@
+.site-footer {
+  @include wrapper;
+  align-items: center;
+  display: grid;
+  grid-gap: 1em;
+  grid-template-areas:
+    "newsletter"
+    "copyright"
+  ;
+  padding-bottom: 1em;
+  padding-top: 1em;
+
+  @include mq($from: laptop) {
+    grid-template-areas:
+      ". . . newsletter"
+      "copyright . . ."
+    ;
+  }
+}
+
+.form--newsletter {
+  grid-area: newsletter;
+}
+
+.site-footer__copyright {
+  grid-area: copyright;
+}

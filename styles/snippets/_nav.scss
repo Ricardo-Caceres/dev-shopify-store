@@ -1,0 +1,15 @@
+.linklist--main-menu {
+  ul {
+    @include ul--discrete;
+  }
+
+  .linklist__links {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+  }
+
+  .link {
+    margin: .5em;
+  }
+}

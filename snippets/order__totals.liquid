@@ -1,0 +1,27 @@
+{%- comment -%}
+
+Order totals.
+
+Documentation: https://help.shopify.com/en/themes/development/templates/customers-order
+
+Objects Referenced:
+ • order https://help.shopify.com/en/themes/liquid/objects/order
+
+{%- endcomment -%}
+
+<div class="order__totals">
+  <div class="total total--subtotal">
+    <span class="total__title">{{ 'customer.order.subtotal' | t }}</span>
+    <span class="total__amount">{{ order.line_items_subtotal_price | money }}</span>
+  </div>
+  {% include 'discount_application' with order.cart_level_discount_applications %}
+  {% include 'shipping_method' with order.shipping_methods %}
+  {% include 'tax_line' with order.tax_lines %}
+  <div class="total total--grand-total">
+    <span class="total__title">{{ 'customer.order.total' | t }}</span>
+    <span class="total__amount">
+      {{ order.total_price | money }}
+      <span class="total__currency">{{ order.currency }}</span>
+    </span>
+  </div>
+</div>

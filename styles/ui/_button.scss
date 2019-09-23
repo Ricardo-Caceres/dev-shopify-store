@@ -1,0 +1,36 @@
+@mixin button {
+  background: black;
+  border: 2px solid black;
+  color: white;
+  display: inline-block;
+  font-size: 1rem;
+  line-height: 1;
+  height: 2.65em;
+  padding: .75em 1.5em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color 200ms, color 200ms;
+
+  &:hover,
+  &:focus {
+    background: white;
+    color: black;
+  }
+
+  &:hover {
+    cursor: pointer;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+
+button,
+.button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  @include button;
+}

@@ -1,0 +1,59 @@
+{%- comment -%}
+
+Product form.
+
+Documentation: https://help.shopify.com/en/themes/liquid/tags/theme-tags#product
+
+Objects Referenced:
+ • product https://help.shopify.com/en/themes/liquid/objects/product
+ • variant https://help.shopify.com/en/themes/liquid/objects/variant
+
+{%- endcomment -%}
+
+{%- assign form_id = 'ProductForm' -%}
+{%- assign form_class = 'form form--product' -%}
+
+{% form 'product', product, id: form_id, class: form_class, data-product-id: product.id %}
+  {% assign current_variant = product.selected_or_first_available_variant %}
+  {% unless product.has_only_default_variant %}
+    <div class="form__field">
+      {% assign field_id = form_id | append: '-ProductSelect' %}
+      <label for="{{ field_id }}">{{ 'products.product.variant_label' | t }}</label>
+      <select name="id" id="{{ field_id }}">
+        {% for variant in product.variants %}
+          {% if variant.available %}
+            <option value="{{ variant.id }}"
+              {%- if variant == current_variant -%} selected{%- endif -%}
+              >
+              {{ variant.title }} -  {{ variant.price | money }}
+            </option>
+          {% else %}
+            <option disabled>
+              {{ variant.title }} - {{ variant.price | money }} - {{ 'products.product.sold_out' | t }}
+            </option>
+          {% endif %}
+        {% endfor %}
+      </select>
+    </div>
+  {% else %}
+    <input type="hidden" name="id" value="{{ current_variant.id }}">
+  {% endunless %}
+
+  <div class="form__field">
+    {% assign field_id = form_id | append: '-Quantity' %}
+    <label for="{{ field_id }}">{{ 'products.product.quantity' | t }}</label>
+    <input type="number"
+      name="quantity"
+      id="{{ field_id }}"
+      value="1"
+      min="1"
+      max="{{ current_variant.inventory_quantity }}"
+      pattern="[0-9]*">
+  </div>
+
+  <div class="form__actions">
+    <button type="submit" class="action action--primary" id="{{ form_id}}-AddToCart" name="add">
+      {{- 'products.product.add_to_cart' | t -}}
+    </button>
+  </div>
+{% endform %}

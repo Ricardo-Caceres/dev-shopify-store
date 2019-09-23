@@ -1,0 +1,17 @@
+{%- comment -%}
+
+Product attributes.
+
+Objects Referenced:
+ • product https://help.shopify.com/en/themes/liquid/objects/product
+
+{%- endcomment -%}
+
+<div class="product__attributes">
+  <dl class="attributes">
+    <dt class="attributes__label">{{ 'products.product.type' | t }}</dt>
+    <dd class="attributes__value">{{ product.type }}</dd>
+    <dt class="attributes__label">{{ 'products.product.vendor' | t }}</dt>
+    <dd class="attributes__value">{{ product.vendor }}</dd>
+  </dl>
+</div>

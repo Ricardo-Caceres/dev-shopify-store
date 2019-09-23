@@ -1,0 +1,25 @@
+{% comment %}
+
+Product tags.
+
+Objects Referenced:
+ • product https://help.shopify.com/en/themes/liquid/objects/product
+
+{%- endcomment -%}
+
+{% assign product_tags = '' | split: '' %}
+{% for tag in product.tags %}
+  {% case tag %}
+    {% when 'new' %}
+      {% assign product_tags = tag | concat: product_tags %}
+  {% endcase %}
+{% endfor %}
+
+{% if product_tags.size > 0 %}
+  <div class="product__tags">
+    {% for tag in product_tags reversed %}
+      {% assign tag_handle = tag | handleize %}
+      <span class="tag tag--{{tag_handle}}">{{ tag }}</span>
+    {% endfor %}
+  </div>
+{% endif %}

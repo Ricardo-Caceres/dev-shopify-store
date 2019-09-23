@@ -1,0 +1,7 @@
+.form--search {
+  display: flex;
+
+  label {
+    @include visuallyhidden;
+  }
+}

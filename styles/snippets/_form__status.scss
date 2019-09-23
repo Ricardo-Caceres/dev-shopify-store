@@ -1,0 +1,21 @@
+.form__status {
+  font-size: .875rem;
+  margin: 0 0 1em;
+  padding: 1em;
+
+  a {
+    color: inherit;
+  }
+
+  &--error {
+    background-color: $color-error-bg;
+    border-color: $color-error-border;
+    color: $color-error;
+  }
+
+  &--success {
+    background-color: $color-success-bg;
+    border-color: $color-success-border;
+    color: $color-success;
+  }
+}

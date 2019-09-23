@@ -1,0 +1,238 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Foxpad",
+    "theme_author": "Diff",
+    "theme_version": "3.0.0",
+    "theme_documentation_url": "https://www.diffagency.com/",
+    "theme_support_url": "https://www.diffagency.com/"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "theme_color",
+        "label": "Theme Primary Color",
+        "default": "#ff0000"
+      }
+    ]
+  },
+  {
+    "name": "Logos",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon image",
+        "info": "Will be scaled down to 32 x 32px"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Social sharing image"
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Image",
+        "info": "Shown when sharing a link on social media. [Learn more](https:\/\/help.shopify.com\/manual\/using-themes\/troubleshooting\/showing-social-media-thumbnail-images\/) about image thumbnails."
+      },
+      {
+        "type": "header",
+        "content": "Social sharing options"
+      },
+      {
+        "type": "checkbox",
+        "id": "share_facebook",
+        "label": "Share on Facebook",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "share_twitter",
+        "label": "Tweet on Twitter",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "share_pinterest",
+        "label": "Pin on Pinterest",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Social accounts"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter_link",
+        "label": "Twitter",
+        "info": "https:\/\/twitter.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook",
+        "info": "https:\/\/facebook.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest",
+        "info": "https:\/\/pinterest.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram",
+        "info": "http:\/\/instagram.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_tumblr_link",
+        "label": "Tumblr",
+        "info": "http:\/\/shopify.tumblr.com"
+      },
+      {
+        "type": "text",
+        "id": "social_snapchat_link",
+        "label": "Snapchat",
+        "info": "https:\/\/www.snapchat.com\/add\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "YouTube",
+        "info": "https:\/\/www.youtube.com\/shopify"
+      },
+      {
+        "type": "text",
+        "id": "social_vimeo_link",
+        "label": "Vimeo",
+        "info": "https:\/\/vimeo.com\/shopify"
+      }
+    ]
+  },
+  {
+    "name": "Image Sizes",
+    "settings": [
+      {
+        "type": "range",
+        "id": "product_tile_image_max",
+        "min": 160,
+        "max": 1920,
+        "step": 40,
+        "label": "Product Tile",
+        "default": 800
+      },
+      {
+        "type": "range",
+        "id": "article_tile_image_max",
+        "min": 160,
+        "max": 1920,
+        "step": 40,
+        "label": "Article Tile",
+        "default": 800
+      },
+      {
+        "type": "range",
+        "id": "collection_tile_image_max",
+        "min": 160,
+        "max": 1920,
+        "step": 40,
+        "label": "Collection Tile",
+        "default": 800
+      },
+      {
+        "type": "range",
+        "id": "line_item_image_max",
+        "min": 160,
+        "max": 1920,
+        "step": 40,
+        "label": "Line Item Thumbnail",
+        "default": 400
+      },
+      {
+        "type": "text",
+        "id": "responsive_sizes",
+        "label": "Responsive Sized",
+        "default": "360,540,720,900,1080,1440,2160,3240",
+        "info": "Comma-separated list of sizes"
+      }
+    ]
+  },
+  {
+    "name": "Pagination",
+    "settings": [
+      {
+        "type": "range",
+        "id": "products_page_size",
+        "min": 4,
+        "max": 48,
+        "step": 1,
+        "label": "Collection Products",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "results_page_size",
+        "min": 4,
+        "max": 48,
+        "step": 1,
+        "label": "Search Results",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "articles_page_size",
+        "min": 4,
+        "max": 48,
+        "step": 1,
+        "label": "Blog Articles",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "comments_page_size",
+        "min": 4,
+        "max": 48,
+        "step": 1,
+        "label": "Article Comments",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "addresses_page_size",
+        "min": 4,
+        "max": 48,
+        "step": 1,
+        "label": "Customer Addresses",
+        "default": 12
+      },
+      {
+        "type": "range",
+        "id": "orders_page_size",
+        "min": 4,
+        "max": 48,
+        "step": 1,
+        "label": "Customer Orders",
+        "default": 12
+      }
+    ]
+  }
+]

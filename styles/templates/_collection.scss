@@ -1,0 +1,37 @@
+.collection {
+  @include wrapper;
+}
+
+.collection__description,
+.collection__image,
+.collection__toolbar {
+  margin-bottom: 1em;
+  margin-top: 1em;
+}
+
+.collection__toolbar {
+  @include mq($from: tablet) {
+    display: flex;
+  }
+}
+
+.collection__tags {
+  margin: 1em 0;
+
+  @include mq($from: tablet) {
+    margin: 0 1em;
+  }
+
+  ul {
+    @include ul--discrete;
+  }
+}
+
+.collection__product-count,
+.collection__sort {
+  flex-shrink: 0;
+}
+
+.collection__products {
+  @include grid;
+}

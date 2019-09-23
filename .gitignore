@@ -1,0 +1,15 @@
+config.yml
+foxpad-config.json
+node_modules
+styles/development.scss
+assets/scss_theme.scss.liquid
+assets/css_vendors.css
+assets/js_theme.js
+assets/js_vendors.js
+styles/development.scss
+scripts/development.js
+theme.lock
+out
+/documentation/*
+!/documentation/config
+/documentation/config/styles/css_theme.css

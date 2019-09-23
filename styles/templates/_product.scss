@@ -1,0 +1,44 @@
+.product {
+  @include wrapper;
+
+  @include mq($from: tablet-w) {
+    display: grid;
+    grid-column-gap: 1em;
+    grid-template:
+      "images title"
+      "images price"
+      "images stock"
+      "images attributes"
+      "images form" 1fr
+      "description description" / 1fr 1fr;
+    ;
+  }
+}
+
+.product__title {
+  grid-area: title;
+}
+
+.product__images {
+  grid-area: images;
+}
+
+.product .pricing {
+  grid-area: price;
+}
+
+.product .availability {
+  grid-area: stock;
+}
+
+.product__attributes {
+  grid-area: attributes;
+}
+
+.form--product {
+  grid-area: form;
+}
+
+.product__description {
+  grid-area: description;
+}

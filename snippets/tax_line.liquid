@@ -1,0 +1,16 @@
+{%- comment -%}
+
+Shipping method renderer.
+
+Objects Referenced:
+ • tax_line https://help.shopify.com/en/themes/liquid/objects/tax_line
+
+{%- endcomment -%}
+
+<div class="tax-line">
+  <span class="tax-line__label">{{ 'customer.order.tax' | t }}
+    <span class="tax-line__title">{{ tax_line.title }}</span>
+    <span class="tax-line__rate">{{ tax_line.rate | times: 100 }}%</span>
+  </span>
+  <span class="tax-line__price">{{ tax_line.price | money }}</span>
+</div>

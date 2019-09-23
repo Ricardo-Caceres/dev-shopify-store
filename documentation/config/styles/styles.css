@@ -1,0 +1,101 @@
+@import url('https://fonts.googleapis.com/css?family=Lato:400,700');
+
+#kss-node {
+  background: #e6e7e8ff;
+}
+
+#kss-node .kss-sidebar {
+  background: #434343;
+}
+
+#kss-node .kss-nav__menu-link {
+  color: #e6e7e8ff;
+}
+
+#kss-node .kss-nav__ref {
+  color: #de4f34;
+  color: #adadad;
+}
+
+#kss-node .kss-nav__menu-link.is-in-viewport:before {background:  #de4f34;}
+
+.kss-style,
+.kss-style h1,
+.kss-style h2,
+.kss-style h3,
+.kss-style h4,
+.kss-style h5,
+.kss-style h6 {
+  font-family: 'Lato';
+}
+
+#kss-node .kss-title__permalink {
+  color: #434343;
+}
+
+#kss-node .kss-title__permalink:hover,
+#kss-node .kss-title__permalink:focus,
+#kss-node .kss-title__permalink:active
+.kss-style a:hover,
+.kss-style a:focus,
+.kss-style a:active,
+.kss-style a:visited {
+  color: #de4f34;
+}
+
+#kss-node .kss-title__permalink {
+  margin-bottom: 15px;
+  font-size: 21px;
+  line-height: 1.5;
+}
+#kss-node .kss-title__ref {
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+#kss-node .kss-modifier__name, #kss-node .kss-modifier__description {
+  margin-top: 20px;
+  margin-bottom: 5px;
+}
+
+#kss-node .kss-title__permalink-hash {
+  margin-left: 5px;
+  -webkit-transition: 0.2s linear;
+  transition: 0.2s linear;
+}
+#kss-node .kss-title__permalink-hash:hover {
+  color: #434343;
+}
+
+#kss-node h3.kss-title {
+  font-weight: bold;
+}
+
+#kss-node .kss-nav__menu-child li:last-child,
+#kss-node .kss-nav__menu-child li:first-child {
+  border: 0;
+}
+
+.kss-header {
+  position: relative;
+}
+#kss-node .kss-doc-title {
+  color: #e6e7e8ff;
+  letter-spacing:  0.07em;
+  text-transform:  uppercase;
+  font-size:  20px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 10px;
+  font-weight: bold;
+  line-height: 1.2;
+}
+.kss-doc-project {
+  font-size: 10px;
+  line-height: 1.2;
+  display: block;
+  color: #de4f34;
+}
+.kss-nav__name {
+  letter-spacing: 0.05em;
+}

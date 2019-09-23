@@ -1,0 +1,13 @@
+{%- comment -%}
+
+Site footer.
+
+{%- endcomment -%}
+
+<div class="site-footer">
+  {% include 'form--newsletter' %}
+  <div class="site-footer__copyright">
+    {% assign current_year = 'now' | date: '%Y' %}
+    <p>{{ 'general.footer.copyright' | t: year: current_year }}</p>
+  </div>
+</div>

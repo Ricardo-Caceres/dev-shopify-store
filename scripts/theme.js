@@ -1,0 +1,26 @@
+// ==============================
+//  THEME SCRIPTS
+//  Main file for javascript consolidation. Do not write any javascript in this
+//  file! Only include other modules as required.
+//  Author: Diff - Foxpod
+//  Please review practices documentation before contributing.
+// ==============================
+
+// ------------------------------
+// MODULES
+// ------------------------------
+//=require modules/utilities.js
+//=require modules/cart.js
+//=require modules/products.js
+//=require modules/modal.js
+//=require modules/variant-selector.js
+//=require modules/sticky.js
+//=require modules/addresses.js
+//=require modules/flyout.js
+//=require modules/dropdown.js
+//=require modules/account.js
+//=require modules/blog-filters.js
+
+// ------------------------------
+// PARTIALS
+// ------------------------------

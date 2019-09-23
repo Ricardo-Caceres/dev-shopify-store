@@ -1,0 +1,51 @@
+// Basic colors
+$color-black: #000000;
+$color-white: #ffffff;
+
+$color-primary: #000000;
+$color-secondary: #000000;
+$color-tertiary: #000000;
+// The site's featured color (call to action)
+$color-accent: #000000;
+
+// Typography
+$color-text: #000000;
+$color-text-light: lighten($color-text, 20%);
+$color-text-dark: darken($color-text, 20%);
+
+// Borders
+$color-border: #000000;
+$color-border-light: lighten($color-border, 20%);
+$color-border-dark: darken($color-border, 20%);
+
+// States
+$color-active: #000000;
+$color-focus: #000000;
+$color-hover: #000000;
+
+// Link colors
+$color-link: #000000;
+$color-link-active: #000000;
+$color-link-hover: #000000;
+$color-link-focus: #000000;
+$color-link-visited: #000000;
+
+// Validation colors
+$color-error: #660000;
+$color-error-bg: #ffcccc;
+$color-error-border: #660000;
+
+$color-notice: #666600;
+$color-notice-bg: #ffffcc;
+$color-notice-border: #666600;
+
+$color-info: #000066;
+$color-info-bg: #ccccff;
+$color-info-border: #000066;
+
+$color-success: #006600;
+$color-success-bg: #ccffcc;
+$color-success-border: #006600;
+
+// Overlay
+$modal-overlay: rgba(255, 255, 255, 0.5);

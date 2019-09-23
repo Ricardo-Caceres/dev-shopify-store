@@ -1,0 +1,42 @@
+{%- comment -%}
+
+Line item renderer.
+Must be included in a table.
+
+Objects Referenced:
+ • line_item https://help.shopify.com/en/themes/liquid/objects/line_item
+
+{%- endcomment -%}
+
+{%- assign line_item_classes = 'line-item' | split: ' ' -%}
+{%- if line_item.original_price > line_item.final_price -%}
+  {%- assign line_item_classes = 'price--sale' | concat: line_item_classes -%}
+{%- else -%}
+  {%- assign line_item_classes = 'price--regular' | concat: line_item_classes -%}
+{%- endif -%}
+
+<tr class="{{ line_item_classes | reverse | join: ' ' }}">
+  <td class="line-item__image">
+    <a href="{{ line_item.url }}">
+      {% include 'image--responsive' with image: line_item.image, max_width: settings.line_item_image_max %}
+    </a>
+  </td>
+  <td class="line-item__info">
+    <a class="line-item__title" href="{{ line_item.url }}">{{ line_item.title }}</a>
+    <span class="line-item__sku">{{ line_item.sku }}</span>
+    {% include 'line_item__properties' with properties: line_item.properties %}
+    {% if line_item.successfully_fulfilled_quantity > 0 %}
+      {% include 'fulfillment' with line_item.fulfillment %}
+    {% endif %}
+  </td>
+  <td class="line-item__price" data-label="{{ 'cart.label.price' | t }}">
+    {% include 'pricing' with price: line_item.final_price, compare_at_price: line_item.original_price %}
+    {% include 'discount_allocation' with item.line_level_discount_allocations %}
+  </td>
+  <td class="line-item__quantity" data-label="{{ 'cart.label.quantity' | t }}">
+    {{ line_item.quantity }}
+  </td>
+  <td class="line-item__total" data-label="{{ 'cart.label.total' | t }}">
+    {% include 'pricing' with price: line_item.final_line_price, compare_at_price: line_item.original_line_price %}
+  </td>
+</tr>

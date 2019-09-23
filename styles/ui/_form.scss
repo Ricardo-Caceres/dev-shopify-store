@@ -1,0 +1,105 @@
+.form {
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="number"],
+  input[type="search"],
+  input[type="date"],
+  input[type="password"],
+  textarea {
+    border: 1px solid $color-border;
+    color: $color-text;
+    display: block;
+    font-size: 1rem;
+    line-height: 1.15;
+    height: 2.65em;
+    padding: .75em;
+    width: 100%;
+  }
+  
+  input[type="checkbox"],
+  input[type="radio"] {
+    background-clip: content-box;
+    border: 1px solid $color-border;
+    display: inline-block;
+    margin: .4375em .875em 0 0;
+    padding: .125em;
+    height: .75rem;
+    width: .75rem;
+
+    &:checked {
+      background-color: $color-success;
+    }
+  }
+
+  input[type="radio"] {
+    border-radius: 50%;
+  }
+
+  input[name="quantity"] {
+    max-width: 5.3em;
+  }
+
+  select {
+    border: 1px solid $color-border;
+    color: $color-text;
+    display: block;
+    font-size: 1rem;
+    line-height: 1.15;
+    height: 2.65em;
+    padding: .75em;
+    width: 100%;
+  }
+
+  textarea {
+    height: 7.25em;
+  }
+  
+  label {
+    font-size: .875em;
+    line-height: 1.5;
+  }
+
+  input,
+  select,
+  textarea {
+    &:invalid:focus,
+    &.input--error:not(:valid) {
+      border-color: $color-error;
+
+      &::placeholder {
+        color: $color-error;
+      }
+
+      &:-ms-input-placeholder {
+        color: $color-error;
+      }
+
+      &::-ms-input-placeholder {
+        color: $color-error;
+      }
+    }
+  }
+}
+
+.form__field {
+  margin-bottom: 1em;
+
+  &.form__field--checkbox,
+  &.form__field--radio {
+    display: flex;
+    margin-bottom: .625em;
+
+    input {
+      flex: 0 0 auto;
+    }
+
+    label {
+      flex: 1 1 auto;
+    }
+  }
+}
+
+.form__actions {
+  margin-top: 1em;
+}

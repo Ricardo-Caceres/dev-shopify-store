@@ -1,0 +1,7 @@
+.form--newsletter {
+  display: flex;
+
+  label {
+    @include visuallyhidden;
+  }
+}

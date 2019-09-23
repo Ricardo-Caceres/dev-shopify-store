@@ -1,0 +1,16 @@
+{%- comment -%}
+
+Pricing renderer.
+Used by product and line_item.
+
+{%- endcomment -%}
+
+<span class="price price--compare-at">
+  <span class="price__label">{{ 'products.product.compare_at_price' | t }}</span>
+  <span class="price__value">{{ compare_at_price | money }}</span>
+</span>
+<span class="price price--final">
+    <span class="price__label price__label--sale">{{ 'products.product.sale_price' | t }}</span>
+    <span class="price__label price__label--regular">{{ 'products.product.regular_price' | t }}</span>
+  <span class="price__value">{{ price | money }}</span>
+</span>

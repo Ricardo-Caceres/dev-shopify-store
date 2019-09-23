@@ -1,0 +1,34 @@
+{%- comment -%}
+
+Article tile renderer.
+
+Objects Referenced:
+ • article https://help.shopify.com/en/themes/liquid/objects/article
+
+{%- endcomment -%}
+
+<article class="article-tile">
+  <header class="article-tile__meta">
+    <h2 class="article-tile__title">
+      <a href="{{ article.url }}">{{ article.title }}</a>
+    </h2>
+    <span class="article-tile__author">{{ 'blogs.article.by_author' | t: author: article.author }}</span>
+    <span class="article-tile__publication-date">{{ article.published_at | time_tag: format: 'date' }}</span>
+  </header>
+  {% if article.image %}
+    <a href="{{ article.url }}">
+      {% include 'image--responsive' with image: article.image, wrapper_class: 'article-tile__image', max_width: settings.article_tile_image_max %}
+    </a>
+  {% endif %}
+  <div class="article-tile__excerpt">
+    <p>{{ article.excerpt_or_content | strip_html | truncatewords: 25, '...' }}</p>
+  </div>
+  {% if article.comments_enabled? %}
+    <p class="article-tile__comments-count">
+      {{ 'blogs.comments.comments_with_count' | t: count: article.comments_count }}
+    </p>
+  {% endif %}
+  <div class="article-tile__tags">
+    {% include 'taglist' with tags: article.tags %}
+  </div>
+</article>

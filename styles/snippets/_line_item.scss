@@ -1,0 +1,30 @@
+.line-item__image {
+  @include mq($from: tablet) {
+    width: 20%;
+  }
+}
+
+.line-item__info {
+
+}
+
+.line-item__price {
+  @include mq($from: tablet) {
+    text-align: right;
+    width: 15%;
+  }
+}
+
+.line-item__quantity {
+  @include mq($from: tablet) {
+    text-align: center;
+    width: 10%;
+  }
+}
+
+.line-item__total {
+  @include mq($from: tablet) {
+    text-align: right;
+    width: 15%;
+  }
+}

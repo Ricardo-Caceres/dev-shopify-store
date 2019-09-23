@@ -1,0 +1,61 @@
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+thead {
+  @include mq($until: tablet) {
+    display: none;
+  }
+}
+
+th,
+td {
+  border-color: $color-border;
+  border-style: solid;
+  border-width: 0 0 1px;
+  padding: .625em;
+}
+
+th {
+  font-family: $font-heading;
+  font-weight: 700;
+}
+
+tbody {
+  tr {
+    @include mq($until: tablet) {
+      &:first-child {
+        td:first-child {
+          border-top-width: 1px;
+        }
+      }
+
+      td {
+        border-width: 0;
+        display: block;
+        padding: .3125em;
+
+        &:first-child {
+          padding-top: .625em;
+        }
+
+        &:last-child {
+          border-bottom-width: 1px;
+          padding-bottom: .625em;
+        }
+
+        &[data-label] {
+          display: flex;
+
+          &::before {
+            content: attr(data-label);
+            font-weight: 700;
+            margin-right: auto;
+            padding-right: 1em;
+          }
+        }
+      }
+    }
+  }
+}

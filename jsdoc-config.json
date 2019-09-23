@@ -1,0 +1,10 @@
+{
+  "opts": {
+    "destination": "./documentation/scripts/"
+  },
+  "templates": {
+    "default": {
+      "layoutFile": "./documentation/config/templates/scripts.tmpl"
+    }
+  }
+}

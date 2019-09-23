@@ -1,0 +1,74 @@
+{%- comment -%}
+  GLOBAL OBJECT
+
+  Creates a theme object of useful Liquid-accessible
+  objects to use in JavaScript and exports it as a
+  global variable.
+
+  Only Liquid objects should be stored on this object.
+
+  1. Shop
+  2. Template
+  3. Locales
+  4. Cart
+  5. Customer
+  6. Current Object
+
+{%- endcomment -%}
+
+<script>
+(function(theme) {
+  // 1. Shop
+  theme.shop = {
+    address: {{ shop.address | json }},
+    currency: {{ shop.currency | json }},
+    domain: {{ shop.domain | json }},
+    locale: {{ shop.locale | json }},
+    name: {{ shop.name | json }},
+    url: {{ shop.url | json }}
+  };
+
+  // 2. Template
+  theme.template = {
+    name: {{ template.name | json }},
+    suffix: {{ template.suffix | json }}
+  };
+
+  // 3. Locales
+  theme.locales = {};
+
+  // 4. Cart Object
+  theme.cart = {{ cart | json }};
+
+  // 5. Customer
+  theme.customer =
+    {%- if customer -%}
+      {
+        email: {{ customer.email | json }},
+        first_name: {{ customer.first_name | json }},
+        accepts_marketing: {{ customer.accepts_marketing | json }},
+        addresses: {{ customer.addresses | json }},
+        addresses_count: {{ customer.addresses_count | json }},
+        default_address: {{ customer.default_address | json }},
+        email: {{ customer.email | json }},
+        first_name: {{ customer.first_name | json }},
+        has_account: {{ customer.has_account | json }},
+        id: {{ customer.id | json }},
+        last_name: {{ customer.last_name | json }},
+        name: {{ customer.name | json }},
+        orders_count: {{ customer.orders_count | json }},
+        tags: {{ customer.tags | json }},
+        total_spent: {{ customer.total_spent | json }}
+      }
+    {%- else -%}
+      null
+    {%- endif -%};
+
+  // 6. Current Object
+  theme.product = {{ product | json }};
+  theme.collection = {{ collection | json }};
+  theme.page = {{ page | json }};
+
+  window.theme = theme;
+})(window.theme || {});
+</script>

@@ -1,0 +1,18 @@
+{%- comment -%}
+
+Site header.
+
+Objects Referenced:
+ • linklists https://help.shopify.com/en/themes/liquid/objects#linklists
+
+{%- endcomment -%}
+
+<div class="site-header">
+  <{% if template.name == 'index' %}h1{% else %}div{% endif %} class="site-logo">
+    <a href="/">{{ shop.name }}</a>
+  </{% if template.name == 'index' %}h1{% else %}div{% endif %}>
+  {% include 'form--currency' %}
+  {% include 'form--search' %}
+  {% include 'linklist' with linklists['main-menu'] %}
+</div>
+{% include 'shop__schema' %}

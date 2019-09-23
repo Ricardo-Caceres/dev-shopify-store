@@ -1,0 +1,16 @@
+.customer-login {
+  @include wrapper(50rem);
+}
+
+.customer-login__login,
+.customer-login__guest {
+  .customer-login--recover & {
+    display: none;
+  }
+}
+
+.customer-login__recover {
+  .customer-login:not(.customer-login--recover) & {
+    display: none;
+  }
+}

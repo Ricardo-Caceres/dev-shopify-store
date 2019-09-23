@@ -1,0 +1,12 @@
+{%- comment -%}
+
+Product images.
+
+Objects Referenced:
+ • product https://help.shopify.com/en/themes/liquid/objects/product
+
+{%- endcomment -%}
+
+<div class="product__images">
+  {% include 'image--responsive' with image: product.featured_image, wrapper_class: 'product__image' %}
+</div>

@@ -1,0 +1,47 @@
+{%- comment -%}
+
+Comment form.
+
+Documentation: https://help.shopify.com/en/themes/liquid/tags/theme-tags#customer_login
+
+Objects Referenced:
+ • form https://help.shopify.com/en/themes/liquid/objects/form
+
+{%- endcomment -%}
+
+{%- assign form_id = 'CustomerLogin' -%}
+{%- assign form_class = 'form form--customer-login' -%}
+
+{% form 'customer_login', id: form_id, class: form_class %}
+  {% include 'form__status', form_id: form_id %}
+
+  <div class="form__field">
+    {% assign field_id = form_id | append: '-CustomerEmail' %}
+    <label for="{{ field_id }}">{{ 'customer.login.email' | t }}</label>
+    <input type="email"
+      name="customer[email]"
+      id="{{ field_id }}"
+      class="input{% if form.errors contains 'email' %} input--error{% endif %}"
+      autocorrect="off"
+      autocapitalize="off"
+      autofocus>
+  </div>
+
+  {% if form.password_needed %}
+    <div class="form__field">
+      {% assign field_id = form_id | append: '-CustomerPassword' %}
+      <label for="{{ field_id }}">{{ 'customer.login.password' | t }}</label>
+      <input type="password"
+        name="customer[password]"
+        id="{{ field_id }}"
+        class="input{% if form.errors contains 'password' %} input--error{% endif %}">
+    </div>
+  {% endif %}
+
+  <div class="form__actions">
+    <button type="submit">{{ 'customer.login.sign_in' | t }}</button>
+    {% if form.password_needed %}
+      <p><a href="#recover" id="RecoverPassword">{{ 'customer.login.forgot_password' | t }}</a></p>
+    {% endif %}
+  </div>
+{% endform %}

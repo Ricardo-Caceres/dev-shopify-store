@@ -1,0 +1,18 @@
+.price--same {
+  .pricing__label--varies {
+    display: none;
+  }
+}
+
+.price--regular {
+  .price--compare-at,
+  .price__label--sale {
+    display: none;
+  }
+}
+
+.price--sale {
+  .price__label--regular {
+    display: none;
+  }
+}

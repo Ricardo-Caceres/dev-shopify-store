@@ -1,0 +1,61 @@
+{%- comment -%}
+
+Comment form.
+
+Documentation: https://help.shopify.com/en/themes/liquid/tags/theme-tags#create_customer
+
+Objects Referenced:
+ • form https://help.shopify.com/en/themes/liquid/objects/form
+
+{%- endcomment -%}
+
+{%- assign form_id = 'CreateCustomer' -%}
+{%- assign form_class = 'form form--create-customer' -%}
+
+{% form 'create_customer', id: form_id, class: form_class %}
+  {% include 'form__status', form_id: form_id %}
+
+  <div class="form__field form__field--text">
+    {% assign field_id = form_id | append: '-FirstName' %}
+    <label for="{{ field_id }}">{{ 'customer.register.first_name' | t }}</label>
+    <input type="text"
+      name="customer[first_name]"
+      id="{{ field_id }}"
+      {% if form.first_name %}value="{{ form.first_name }}"{% endif %}
+      autofocus>
+  </div>
+
+  <div class="form__field form__field--text">
+    {% assign field_id = form_id | append: '-LastName' %}
+    <label for="{{ field_id }}">{{ 'customer.register.last_name' | t }}</label>
+    <input type="text"
+      name="customer[last_name]"
+      id="{{ field_id }}"
+      {% if form.last_name %}value="{{ form.last_name }}"{% endif %}>
+  </div>
+
+  <div class="form__field form__field--email">
+    {% assign field_id = form_id | append: '-Email' %}
+    <label for="{{ field_id }}">{{ 'customer.register.email' | t }}</label>
+    <input type="email"
+      name="customer[email]"
+      id="{{ field_id }}"
+      class="input{% if form.errors contains 'email' %} input--error{% endif %}"
+      {% if form.email %} value="{{ form.email }}"{% endif %}
+      autocorrect="off"
+      autocapitalize="off">
+  </div>
+
+  <div class="form__field form__field--password">
+    {% assign field_id = form_id | append: '-CreatePassword' %}
+    <label for="{{ field_id }}">{{ 'customer.register.password' | t }}</label>
+    <input type="password"
+      name="customer[password]"
+      id="{{ field_id }}"
+      class="input{% if form.errors contains 'password' %} input--error{% endif %}">
+  </div>
+
+  <div class="form__actions">
+    <button type="submit">{{ 'customer.register.submit' | t }}</button>
+  </div>
+{% endform %}
