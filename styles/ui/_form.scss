@@ -10,13 +10,14 @@
     border: 1px solid $color-border;
     color: $color-text;
     display: block;
-    font-size: 1rem;
+    font-size: 1.125rem;
+    font-weight: 300;
     line-height: 1.15;
     height: 2.65em;
     padding: .75em;
     width: 100%;
   }
-  
+
   input[type="checkbox"],
   input[type="radio"] {
     background-clip: content-box;
@@ -41,10 +42,12 @@
   }
 
   select {
+    background-color: $color-white;
     border: 1px solid $color-border;
+    border-radius: 0;
     color: $color-text;
     display: block;
-    font-size: 1rem;
+    font-size: 1.125rem;
     line-height: 1.15;
     height: 2.65em;
     padding: .75em;
@@ -54,7 +57,7 @@
   textarea {
     height: 7.25em;
   }
-  
+
   label {
     font-size: .875em;
     line-height: 1.5;

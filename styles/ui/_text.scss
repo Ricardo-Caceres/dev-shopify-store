@@ -1,11 +1,13 @@
 body {
   font-family: $font-body;
+  font-size: 16px;
 }
 
 p {
 }
 
 a {
+  color: $color-text;
 }
 
 ol,
