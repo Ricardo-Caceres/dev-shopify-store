@@ -2,19 +2,28 @@
 $color-black: #000000;
 $color-white: #ffffff;
 
-$color-primary: #000000;
-$color-secondary: #000000;
-$color-tertiary: #000000;
+$color-primary: #3d3935;
+$color-secondary: #d22630;
+$color-tertiary: #eb7924;
+
+$color-primary: #d22630;
+$color-secondary: #eb7924;
+$color-tertiary: #f3dab2;
 // The site's featured color (call to action)
-$color-accent: #000000;
+$color-accent: $color-primary;
+
+$color-neutral1: #f5f5f5;
+$color-neutral2: #e7e7e7;
 
 // Typography
-$color-text: #000000;
+$color-text: $color-black;
 $color-text-light: lighten($color-text, 20%);
 $color-text-dark: darken($color-text, 20%);
 
+$color-text-placeholder: #666666;
+
 // Borders
-$color-border: #000000;
+$color-border: #c6c6c6;
 $color-border-light: lighten($color-border, 20%);
 $color-border-dark: darken($color-border, 20%);
 
