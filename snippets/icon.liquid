@@ -33,6 +33,12 @@
         <path fill="#FFF" fill-rule="nonzero" d="M12.585 14.727l4.009 4.644a.75.75 0 0 0 1.135-.98l-4.009-4.644-1.135.98z"/>
       </g>
     </svg>
+  {%- when 'hamburger' -%}
+    <svg width="16" height="16" viewBox="0 0 16 16">
+      <rect x="0" y="1" width="16" height="1" style="fill:#fff;" />
+      <rect x="0" y="8" width="16" height="1" style="fill:#fff;" />
+      <rect x="0" y="15" width="16" height="1" style="fill:#fff;" />
+    </svg>
   {% else %}
     {%- assign icon = icon | default: blank -%}
     {%- assign icon_color = icon_color | default: blank -%}

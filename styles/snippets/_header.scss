@@ -9,7 +9,7 @@
   @include wrapper;
   align-items: center;
   display: grid;
-  grid-gap: 0.875em;
+  grid-gap: 1.5em;
   grid-template-columns: auto 1fr repeat(3, auto);
   grid-template-areas:
     "logo . search cart hamburger"
@@ -20,7 +20,8 @@
   box-sizing: border-box;
 
   @include mq($from: tablet) {
-    height: $header_height_desktop;
+    grid-gap: 0.875em;
+    height: $header_height_tablet;
     grid-template-areas:
       "logo . search account cart"
       "nav nav nav nav nav"
@@ -30,6 +31,7 @@
   }
 
   @include mq($from: laptop) {
+    height: $header_height_desktop;
     grid-template-areas:
       "logo nav search account cart"
     ;
@@ -50,13 +52,18 @@
   @include mq($from: tablet) {
     &__image {
       max-width: none;
-      max-height: 1.389em;
+      max-height: 1.333em;
     }
   }
 }
 
-.linklist--main-menu {
+.site-header .linklist {
   grid-area: nav;
+  display: none;
+
+  @include mq($from: tablet) {
+    display: block;
+  }
 }
 
 .header-menu-item {
@@ -99,5 +106,15 @@
 
   .header-menu-item__copy {
     display: block;
+  }
+}
+
+.header-menu-item--hamburger {
+  grid-area: hamburger;
+  background: transparent;
+  padding: 0;
+
+  @include mq($from: tablet) {
+    display: none;
   }
 }

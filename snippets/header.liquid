@@ -13,6 +13,7 @@ Objects Referenced:
       {%- section 'header__logo' -%}
     </{% if template.name == 'index' %}h1{% else %}div{% endif %}>
     {% include 'form--currency' %}
+    {% include 'linklist' with linklists['header-basic'] %}
     <a class="header-menu-item header-menu-item--search" href="/search">
       <span class="header-menu-item__copy">{{ 'header.search' | t }}</span>
       <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
@@ -26,7 +27,9 @@ Objects Referenced:
       <span class="header-menu-item__copy">{{ cart.total_price | money }}</span>
       <span class="header-menu-item__icon">{%- include 'icon' with 'cart' -%}</span>
     </a>
-    {% comment %} {% include 'linklist' with linklists['main-menu'] %} {% endcomment %}
+    <button class="header-menu-item header-menu-item--hamburger" href="/">
+      <span class="header-menu-item__icon">{%- include 'icon' with 'hamburger' -%}</span>
+    </button>
   </div>
   {% include 'shop__schema' %}
 </header>
