@@ -84,6 +84,10 @@
       "copyright": "© {{ year }}"
     }
   },
+  "header": {
+    "login": "Login",
+    "search": "Search"
+  },
   "blogs": {
     "article": {
       "view_all": "View all",

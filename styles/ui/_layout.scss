@@ -37,4 +37,9 @@ body {
 
 main {
   flex-grow: 1;
+  padding-top: $header_height_mobile;
+
+  @include mq($from: tablet) {
+    padding-top: $header_height_desktop;
+  }
 }
