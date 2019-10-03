@@ -86,12 +86,20 @@
     margin: 0 1em;
   }
 
+  &-icon > svg {
+    display: block;
+  }
+
   &-icon > svg > path {
     stroke: $color-white;
   }
 
   &-icon--down > svg {
     max-width: 1.429em;
+  }
+
+  &-icon--location {
+    display: none;
   }
 
   @include mq($from: tablet) {
@@ -112,6 +120,13 @@
 
     &-icon--down > svg {
       max-width: 100%;
+    }
+
+    &-icon--location {
+      display: block;
+    }
+    &-icon--truck {
+      display: none;
     }
   }
 }
