@@ -39,6 +39,14 @@
       <rect x="0" y="8" width="16" height="1" style="fill:#fff;" />
       <rect x="0" y="15" width="16" height="1" style="fill:#fff;" />
     </svg>
+  {%- when 'location' -%}
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+      <path fill="none" fill-rule="evenodd" stroke="#FFF" stroke-width="1.5" d="M11.5 3a7.5 7.5 0 0 1 2.159 14.685L12 21l-1.536-3.071A7.502 7.502 0 0 1 11.5 3z"/>
+    </svg>
+  {%- when 'down-arrow' -%}
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+      <path fill="none" fill-rule="evenodd" stroke="#FFF" stroke-width="1.5" d="M20.485 9l-7.07 7.071a2 2 0 0 1-2.83 0L3.516 9"/>
+    </svg>
   {% else %}
     {%- assign icon = icon | default: blank -%}
     {%- assign icon_color = icon_color | default: blank -%}

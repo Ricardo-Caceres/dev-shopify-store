@@ -19,8 +19,13 @@ Objects Referenced:
       <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
       {% comment %} {% include 'form--search' %} {% endcomment %}
     </a>
-    <a class="header-menu-item header-menu-item--account" href="/account/login">
-      <span class="header-menu-item__copy">{{ 'header.login' | t }}</span>
+    {%- include 'header__trade-area' -%}
+    <a class="header-menu-item header-menu-item--account" href="/account">
+      {%- unless customer == blank -%}
+        <span class="header-menu-item__copy">{{ 'header.account' | t }}</span>
+      {%- else -%}
+        <span class="header-menu-item__copy">{{ 'header.login' | t }}</span>
+      {%- endunless -%}
       <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
     </a>
     <a class="header-menu-item header-menu-item--cart" href="/cart">

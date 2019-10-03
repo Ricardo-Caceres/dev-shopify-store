@@ -86,7 +86,8 @@
   },
   "header": {
     "login": "Login",
-    "search": "Search"
+    "search": "Search",
+    "account": "Account"
   },
   "blogs": {
     "article": {
