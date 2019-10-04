@@ -60,12 +60,48 @@
   }
 }
 
-.site-header .linklist {
+.header-nav {
   grid-area: nav;
   display: none;
 
+  &__items {
+    @include ul--discrete;
+
+    display: flex;
+    align-items: center;
+    font-size: 0.875em;
+    margin: 0 -1em;
+
+    @include mq($from: laptop) {
+      padding-left: 1.5em;
+      margin: 0;
+    }
+  }
+
+  &__item {
+    margin: 0.5em 1em;
+    color: $color-white;
+    text-decoration: none;
+    text-transform: uppercase;
+    background: transparent;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__title {
+    font-size: 1em;
+    font-weight: normal;
+    margin: 0;
+  }
+
   @include mq($from: tablet) {
     display: block;
+
+    &__subtitle {
+      display: none;
+    }
   }
 }
 
