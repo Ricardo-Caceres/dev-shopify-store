@@ -1,0 +1,14 @@
+<div class="mega-menu">
+  <div class="mega-menu__wrapper">
+    <div class="mega-menu__menu mega-menu__menu--featured">
+      <ul class="mega-menu__menu-container">
+        {%- include 'header__mega-menu-items' with menu_handle: featured_menu -%}
+      </ul>
+    </div>
+    <div class="mega-menu__menu">
+      <ul class="mega-menu__menu-container">
+        {%- include 'header__mega-menu-items' with menu_handle: main_menu -%}
+      </ul>
+    </div>
+  </div>
+</div>

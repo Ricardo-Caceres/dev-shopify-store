@@ -1,0 +1,14 @@
+{%- for menu in linklists[menu_handle].links -%}
+  {%- assign title_parts = menu.title | split: '::' -%}
+  {%- assign menu_title = title_parts | first -%}
+  <li class="mega-menu__item">
+    <h3 class="mega-menu__item-title"><a href="{{ menu.url }}" title="{{ menu_title | escape }}">{{ menu_title }}</a></h3>
+    <ul class="mega-menu__subitems">
+      {%- for submenu in menu.links -%}
+        <li class="mega-menu__subitem">
+          <h4 class="mega-menu__subitem-title"><a href="{{ submenu.url }}" title="{{ submenu.title | escape }}">{{ submenu.title }}</a></h4>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </li>
+{%- endfor -%}

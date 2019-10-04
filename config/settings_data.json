@@ -56,8 +56,8 @@
               "title": "Compras",
               "subtitle": "<p>&iexcl;Compre la deliciosa comida de Wild Fork!<\/p>",
               "icon": "",
-              "featured": "",
-              "main": ""
+              "featured": "mega-menu-featured",
+              "main": "mega-menu-main"
             }
           },
           "1570206780241": {

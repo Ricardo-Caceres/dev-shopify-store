@@ -7,6 +7,10 @@
         {%- endunless -%}
         <h2 class="header-nav__title">{{ block.settings.title }}</h2>
         <div class="header-nav__subtitle">{{ block.settings.subtitle }}</div>
+
+        {%- if block.type == 'menu' -%}
+          {%- include 'header__mega-menu' with featured_menu: block.settings.featured, main_menu: block.settings.main -%}
+        {%- endif -%}
       {%- endcapture -%}
 
       {%- if block.type == 'link' -%}
@@ -14,7 +18,7 @@
           {{- menu_content -}}
         </a>
       {%- else -%}
-        <button class="header-nav__item">
+        <button class="header-nav__item header-nav__item--mega-menu">
           {{- menu_content -}}
         </button>
       {%- endif -%}

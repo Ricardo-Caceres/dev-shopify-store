@@ -1,0 +1,86 @@
+.mega-menu {
+  position: fixed;
+  font-size: 1rem;
+  color: $color-text;
+  left: 0;
+  right: 0;
+  text-align: left;
+
+  &__wrapper {
+    @include wrapper(90rem);
+    background: $color-white;
+    margin: 0 auto;
+    display: flex;
+  }
+
+  &__menu {
+    padding: 3.125em 10% 1.25em 2.9%;
+
+    &--featured {
+      padding: 3.125em 2.9% 1.25em 10%;
+      background: $color-background-light;
+      border-right: 1px solid $color-border;
+      width: 27%;
+    }
+  }
+
+  &__menu-container {
+    @include ul--discrete;
+    column-count: 3;
+
+    .mega-menu__menu--featured & {
+      column-count: auto;
+    }
+  }
+
+  &__item {
+    break-inside: avoid;
+  }
+
+  &__item-title {
+    font-size: 0.875em;
+    font-weight: 700;
+    margin: 0 0 0.857em;
+
+    &::after {
+      content: '';
+      display: block;
+      height: 1px;
+      width: 40px;
+      max-width: 100%;
+      background: $color-background-dark;
+    }
+
+    & > a {
+      display: block;
+      padding: 0.857em 0;
+      text-decoration: none;
+    }
+  }
+
+  &__subitems {
+    @include ul--discrete;
+  }
+
+  &__subitem {
+    margin: 0.3125em 0;
+  }
+
+  &__subitem-title {
+    font-size: 0.875em;
+    font-weight: 300;
+    margin: 0;
+
+    & > a {
+      text-decoration: none;
+    }
+  }
+
+  @include mq($from: tablet) {
+    top: $header_height_tablet;
+  }
+
+  @include mq($from: laptop) {
+    top: $header_height_desktop;
+  }
+}

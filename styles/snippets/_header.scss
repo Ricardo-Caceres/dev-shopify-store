@@ -30,10 +30,10 @@
       "nav nav nav nav nav nav"
     ;
     padding-top: 1em;
-    padding-bottom: 1em;
   }
 
   @include mq($from: laptop) {
+    padding: 0;
     height: $header_height_desktop;
     grid-template-areas:
       "logo nav search trade account cart"
@@ -58,6 +58,10 @@
       max-height: 1.333em;
     }
   }
+
+  @include mq($from: laptop) {
+    padding: 0.444em 0;
+  }
 }
 
 .header-nav {
@@ -80,10 +84,14 @@
 
   &__item {
     margin: 0.5em 1em;
+    padding: 0;
     color: $color-white;
     text-decoration: none;
     text-transform: uppercase;
     background: transparent;
+    font-family: $font-body;
+    display: flex;
+    align-items: center;
 
     &:hover {
       text-decoration: underline;
@@ -99,8 +107,23 @@
   @include mq($from: tablet) {
     display: block;
 
+    &, & > nav, &__items, &__item {
+      height: 100%;
+    }
+
     &__subtitle {
       display: none;
+    }
+
+    &__item {
+      margin: 0 1em;
+      padding-bottom: 1.143em;
+    }
+  }
+
+  @include mq($from: laptop) {
+    &__item {
+      padding: 0;
     }
   }
 }
