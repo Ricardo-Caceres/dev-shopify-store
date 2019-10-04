@@ -53,9 +53,11 @@
   }
 
   @include mq($from: tablet) {
+    margin-left: 0.444em;
+
     &__image {
       max-width: none;
-      max-height: 1.333em;
+      max-height: 1.2em;
     }
   }
 }
