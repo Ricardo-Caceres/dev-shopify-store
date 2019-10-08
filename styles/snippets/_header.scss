@@ -3,12 +3,14 @@
   position: fixed;
   left: 0;
   right: 0;
+  z-index: 1;
 }
 
 .site-header_wrapper {
   @include wrapper(90rem);
 
   align-items: center;
+  background: $color-primary;
   display: grid;
   grid-gap: 1.5em;
   row-gap: 0.75em;
