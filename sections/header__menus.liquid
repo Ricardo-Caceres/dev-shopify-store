@@ -1,9 +1,14 @@
 <nav>
+  <div class="header-nav__menu">
+    <button class="header-nav__menu-item">{%- include 'icon' with 'search' -%}</button>
+    <a class="header-nav__menu-item" href="/account" title="{{ 'header.account' | t }}">{%- include 'icon' with 'account' -%}</a>
+    <button class="header-nav__menu-item">{%- include 'icon' with 'close' -%}</button>
+  </div>
   <ul class="header-nav__items">
     {%- for block in section.blocks -%}
       {%- capture menu_content -%}
         {%- unless block.settings.icon == blank -%}
-          <img src="{{ block.settings.icon }}" alt="{{ block.settings.title | escape }}"/>
+          <img class="header-nav__icon" src="{{ block.settings.icon }}" alt="{{ block.settings.title | escape }}"/>
         {%- endunless -%}
         <h2 class="header-nav__title">{{ block.settings.title }}</h2>
         <div class="header-nav__subtitle">{{ block.settings.subtitle }}</div>

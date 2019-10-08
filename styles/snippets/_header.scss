@@ -69,15 +69,50 @@
 
 .header-nav {
   grid-area: nav;
-  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: $color-white;
+
+  &__menu {
+    display: flex;
+    margin: 0.625em 0;
+    justify-content: flex-end;
+
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+
+  &__menu-item {
+    background: transparent;
+    padding: 0;
+    margin: 0 0.625em;
+
+    & > svg {
+      height: 1.875em;
+      width: 1.875em;
+
+      path, circle {
+        stroke: $color-black;
+      }
+      path {
+        fill: $color-black;
+      }
+    }
+  }
 
   &__items {
     @include ul--discrete;
-
-    display: flex;
-    align-items: center;
     font-size: 0.875em;
-    margin: 0 -1em;
+
+    @include mq($from: tablet) {
+      display: flex;
+      align-items: center;
+      margin: 0 -1em;
+    }
 
     @include mq($from: laptop) {
       padding-left: 1.5em;
@@ -86,47 +121,72 @@
   }
 
   &__item {
-    margin: 0.5em 1em;
     padding: 0;
-    color: $color-white;
     text-decoration: none;
     text-transform: uppercase;
     background: transparent;
     font-family: $font-body;
-    display: flex;
-    align-items: center;
+    display: block;
+    margin: 0.714em;
+    border: 2px solid $color-border;
+    padding: 0.714em;
+    width: calc(100% - #{2 * 0.714em});
+    text-align: center;
 
     &:hover {
       text-decoration: underline;
     }
+
+    @include mq($from: tablet) {
+      display: flex;
+      border: 0;
+      align-items: center;
+      color: $color-white;
+      padding: 0;
+      margin: 0 1em;
+      padding-bottom: 1.143em;
+      width: auto;
+    }
+
+    @include mq($from: laptop) {
+      padding: 0;
+    }
+  }
+  &__icon {
+    @include mq($from: tablet) {
+      display: none;
+    }
   }
 
   &__title {
-    font-size: 1em;
-    font-weight: normal;
     margin: 0;
+    font-weight: 700;
+    font-size: 1.28em;
+
+    @include mq($from: tablet) {
+      font-weight: 400;
+      font-size: 1em;
+    }
+  }
+
+  &__subtitle {
+    & > p {
+      font-size: 0.78em;
+      text-transform: none;
+      margin: 0.455em 0;
+    }
+    @include mq($from: tablet) {
+      display: none;
+    }
   }
 
   @include mq($from: tablet) {
     display: block;
+    position: static;
+    background: transparent;
 
     &, & > nav, &__items, &__item {
       height: 100%;
-    }
-
-    &__subtitle {
-      display: none;
-    }
-
-    &__item {
-      margin: 0 1em;
-      padding-bottom: 1.143em;
-    }
-  }
-
-  @include mq($from: laptop) {
-    &__item {
-      padding: 0;
     }
   }
 }

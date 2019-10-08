@@ -1,6 +1,5 @@
 .mega-menu {
   @include wrapper(90rem);
-  @include transition(0.4s ease, opacity, transform);
 
   position: fixed;
   font-size: 1rem;
@@ -8,19 +7,31 @@
   left: 50%;
   text-align: left;
   z-index: -1;
-  transform: translate(-50%, -10%);
-  opacity: 0;
   pointer-events: none;
   width: 100%;
   margin: 0;
-  display: flex;
+  display: none;
 
-  .header-nav__item--mega-menu:hover & {
-    transform: translate(-50%, 0);
-    opacity: 1;
-    pointer-events: auto;
+  @include mq($from: tablet) {
+    @include transition(0.4s ease, opacity, transform);
+    display: flex;
+    top: $header_height_tablet;
+    transform: translate(-50%, -10%);
+    opacity: 0;
+
+    .header-nav__item--mega-menu:hover & {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
   }
 
+  @include mq($from: laptop) {
+    top: $header_height_desktop;
+  }
+}
+
+.mega-menu {
   &__menu {
     padding: 3.125em 4% 1.25em 2.9%;
     background: $color-white;
@@ -79,6 +90,8 @@
 
   &__subitems {
     @include ul--discrete;
+
+    display: none;
   }
 
   &__subitem {
@@ -93,13 +106,5 @@
     & > a {
       text-decoration: none;
     }
-  }
-
-  @include mq($from: tablet) {
-    top: $header_height_tablet;
-  }
-
-  @include mq($from: laptop) {
-    top: $header_height_desktop;
   }
 }
