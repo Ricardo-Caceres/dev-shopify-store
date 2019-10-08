@@ -57,12 +57,13 @@
   @include mq($from: tablet) {
     &__image {
       max-width: none;
-      max-height: 1.333em;
+      max-height: 1.2em;
     }
   }
 
   @include mq($from: laptop) {
     padding: 0.444em 0;
+    margin-left: 0.444em;
   }
 }
 
