@@ -1,0 +1,33 @@
+{%- comment -%}
+  MENU LINKS
+
+  Recursively generates the markup for menus.
+
+  Variables:
+  1. menu_links (required)
+    The Shopify menu or link with sublinks to use.
+
+  Example usage: {% include 'menu_links' with linklists[main-menu] %}
+{%- endcomment -%}
+
+{%- if linklist__footer.links != blank -%}
+  {%- for link in linklist__footer.links -%}
+    <div class="footer-nav__col">
+      <span class="footer-nav__heading">{{ link.title }}</span>
+
+      <ul class="footer-nav__list">
+        {%- for subLink in link.links -%}
+          <li class="footer-nav__item">
+            <a class="footer-nav__link" href="{{ subLink.url }}">
+              {{ subLink.title }}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endfor -%}
+
+{%- endif -%}
+
+{% comment %} Reset variables to avoid duplicates {% endcomment %}
+{%- assign menu_links = blank -%}

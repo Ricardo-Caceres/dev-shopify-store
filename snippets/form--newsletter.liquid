@@ -1,31 +1,21 @@
 {%- comment -%}
+	Newsletter Signup
 
-Newsletter subscription form.
-
-Documentation: https://help.shopify.com/en/themes/liquid/tags/theme-tags#customer
-
-Objects Referenced:
- • form https://help.shopify.com/en/themes/liquid/objects/form
-
+	This form collects an email address that gets added to the list of customers in the CMS.
+	Note: when the customer is created, they will not have a customer account by default
 {%- endcomment -%}
+{% include '_locale' %}
 
-{%- assign form_id = 'NewsletterForm' -%}
-{%- assign form_class = 'form form--newsletter' -%}
+<section class="newsletter">
 
-{% form 'customer', id: form_id, class: form_class, novalidate: 'novalidate' %}
-  {% include 'form__status', form_id: form_id %}
-  <input type="hidden" name="contact[tags]" value="newsletter">
-  {% assign field_id = form_id | append: '-email' %}
-  <label for="{{ field_id }}">{{ 'general.newsletter_form.email_placeholder' | t }}</label>
-  <input type="email"
-    name="contact[email]"
-    id="{{ field_id }}"
-    value="{% if customer %}{{ customer.email }}{% endif %}"
-    placeholder="{{ 'general.newsletter_form.email_placeholder' | t }}"
-    aria-label="{{ 'general.newsletter_form.email_placeholder' | t }}"
-    aria-required="true"
-    autocorrect="off"
-    autocapitalize="off"
-    required>
-  <button type="submit" name="commit">{{ 'general.newsletter_form.submit' | t }}</button>
-{% endform %}
+  {% include 'icon' with 'letter' %}
+  <h2 class="newsletter__title">{{ 'general.newsletter_form.title' | t }}</h2>
+
+  {% if customer.accepts_marketing %}
+    <p>{{ 'general.newsletter_form.success' | t }}</p>
+  {% else %}
+    <p class="newsletter__text">{{ 'general.newsletter_form.text' | t }}</p>
+    <div class="klaviyo-form-{{ section.settings.klaviyo_newsletter_id }}">
+    </div>
+  {% endif %}
+</section>
