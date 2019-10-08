@@ -2,7 +2,7 @@
   <div class="header-nav__menu">
     <button class="header-nav__menu-item">{%- include 'icon' with 'search' -%}</button>
     <a class="header-nav__menu-item" href="/account" title="{{ 'header.account' | t }}">{%- include 'icon' with 'account' -%}</a>
-    <button class="header-nav__menu-item">{%- include 'icon' with 'close' -%}</button>
+    <button class="header-nav__menu-item js-menu-close">{%- include 'icon' with 'close' -%}</button>
   </div>
   <ul class="header-nav__items">
     {%- for block in section.blocks -%}
@@ -33,7 +33,7 @@
 {% schema %}
 {
   "name": "Header Main Menu",
-  "class": "header-nav",
+  "class": "header-nav js-main-menu",
   "blocks": [
     {
       "type": "link",

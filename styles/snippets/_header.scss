@@ -68,6 +68,7 @@
 }
 
 .header-nav {
+  @include transition(0.4s ease, visibility, transform);
   grid-area: nav;
   position: fixed;
   top: 0;
@@ -75,6 +76,13 @@
   height: 100%;
   width: 100%;
   background: $color-white;
+  visibility: hidden;
+  transform: translateX(100%);
+
+  &.is-open {
+    visibility: visible;
+    transform: translateY(0);
+  }
 
   &__menu {
     display: flex;
@@ -184,6 +192,12 @@
     display: block;
     position: static;
     background: transparent;
+    transition: none;
+    visibility: visible;
+
+    &, &.is-open {
+      transform: none;
+    }
 
     &, & > nav, &__items, &__item {
       height: 100%;
