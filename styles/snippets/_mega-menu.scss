@@ -22,11 +22,11 @@
   }
 
   &__menu {
-    padding: 3.125em 10% 1.25em 2.9%;
+    padding: 3.125em 4% 1.25em 2.9%;
     background: $color-white;
 
     &--featured {
-      padding: 3.125em 2.9% 1.25em 10%;
+      padding: 3.125em 2.9% 1.25em 4%;
       background: $color-background-light;
       border-right: 1px solid $color-border;
       width: 27%;
@@ -44,12 +44,22 @@
 
   &__item {
     break-inside: avoid;
+    padding-left: 2.875em;
   }
 
   &__item-title {
     font-size: 0.875em;
     font-weight: 700;
     margin: 0 0 0.857em;
+    position: relative;
+
+    & > svg {
+      position: absolute;
+      left: -3.286em;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 2.286em;
+    }
 
     &::after {
       content: '';
