@@ -1,0 +1,344 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Saltar al contenido",
+      "close_modal": "Cerrar (esc)",
+      "link_messages": {
+        "new_window": "Se abre en una nueva ventana.",
+        "external": "Abre un sitio web externo.",
+        "new_window_and_external": "Abre un sitio web externo en una nueva ventana."
+      },
+      "refresh_page": "elegir una selección da como resultado una actualización de página completa",
+      "selection_help": "presione la tecla de espacio y luego las teclas de flecha para hacer una selección"
+    },
+    "meta": {
+      "tags": "Etiquetado \"{{ tags }}\"",
+      "page": "Página {{ page }}"
+    },
+    "404": {
+      "title": "404 Página no encontrad",
+      "subtext": "La página solicitada no existe.",
+      "link": "Seguir comprando"
+    },
+    "pagination": {
+      "previous": "Pagina anterior",
+      "next": "Siguiente página",
+      "current_page": "Página {{ current }} de {{ total }}"
+    },
+    "password_page": {
+      "opening_soon": "Próxima apertura",
+      "login_form_heading": "Ingrese a la tienda con contraseña",
+      "login_form_password_label": "Contraseña",
+      "login_form_password_placeholder": "Tu contraseña",
+      "login_form_submit": "Entrar",
+      "signup_form_email_label": "Email",
+      "signup_form_success": "¡Le enviaremos un correo electrónico justo antes de abrir!",
+      "admin_link_html": "¿Eres el propietario de la tienda? <a href=\"\/admin\" class=\"text-link\">Entre aquí<\/a>",
+      "password_link": "Ingrese usando contraseña",
+      "powered_by_shopify_html": "Esta tienda estará impulsada por {{ shopify }}"
+    },
+    "social": {
+      "share_on_facebook": "Compartir",
+      "share_on_twitter": "Tweet",
+      "share_on_pinterest": "Pin",
+      "alt_text": {
+        "share_on_facebook": "Share on Facebook",
+        "share_on_twitter": "Tweet en Twitter",
+        "share_on_pinterest": "Pin en Pinterest"
+      }
+    },
+    "search": {
+      "no_results_html": "Intente con un término de búsqueda diferente o regrese a la <a href=\"\/\">página de inicio<\/a>.",
+      "empty_search_message": "El campo de búsqueda no puede estar vacío",
+      "results_with_count": {
+        "one": "{{ count }} resultado para \"{{ terms }}\"",
+        "other": "{{ count }} resultados para \"{{ terms }}\""
+      },
+      "title": "Busca en nuestro sitio",
+      "placeholder": "Buscar",
+      "submit": "Enviar",
+      "close": "Cerrar busqueda",
+      "heading": {
+        "one": "Resultado de búsqueda",
+        "other": "Resultados de la búsqueda"
+      }
+    },
+    "newsletter_form": {
+      "newsletter_email": "Suscríbase a nuestra lista de correo",
+      "email_placeholder": "Dirección de correo electrónico",
+      "confirmation": "¡Gracias por suscribirte!",
+      "submit": "Suscribir"
+    },
+    "filters": {
+      "show_more": "Mostrar más",
+      "show_less": "Muestra menos"
+    },
+    "payment": {
+      "method": "Métodos de pago"
+    },
+    "currency": {
+      "dropdown_label": "Moneda",
+      "submit": "Cambiar moneda"
+    },
+    "footer": {
+      "copyright": "© {{ year }}"
+    }
+  },
+  "header": {
+    "login": "Inicio",
+    "search": "Buscar",
+    "account": "Cuenta"
+  },
+  "blogs": {
+    "article": {
+      "view_all": "Ver todo",
+      "view_all_blogs": "Ver todos los blogs",
+      "all_topics": "Todos los temas",
+      "by_author": "por {{ author }}",
+      "posted_in": "Publicado en",
+      "read_more": "Lee mas",
+      "read_more_title": "Lee mas: {{ title }}",
+      "back_to_blog": "De regreso {{ title }}",
+      "tags": "Etiquetas",
+      "count": "Mostrando {{ count }} artículos.",
+      "empty": "No hay articulos."
+    },
+    "comments": {
+      "title": "Deja un comentario",
+      "name": "Nombre",
+      "email": "Email",
+      "message": "Mensaje",
+      "post": "Publicar comentario",
+      "moderated": "Tenga en cuenta que los comentarios deben ser aprobados antes de ser publicados",
+      "success_moderated": "Tu comentario fue publicado con éxito. Lo publicaremos dentro de poco, ya que nuestro blog está moderado ",
+      "success": "Su comentario fue publicado con éxito! ¡Gracias!",
+      "unapproved": "La dirección de correo electrónico proporcionada no está aprobada para publicar comentarios.",
+      "comments_with_count": {
+        "one": "{{ count }} comentario",
+        "other": "{{ count }} comentarios"
+      }
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Su carro",
+      "note": "Agregue una nota a su pedido",
+      "remove": "Eliminar",
+      "subtotal": "Total parcial",
+      "savings": "Estás ahorrando",
+      "taxes_and_shipping_at_checkout": "Impuestos y envío calculados al finalizar la compra",
+      "taxes_and_shipping_policy_at_checkout_html": "Impuestos y <a href=\"{{ link }}\">envío<\/a> cal finalizar la compra",
+      "taxes_included_but_shipping_at_checkout": "Impuestos incluidos y envío calculado al finalizar la compra",
+      "taxes_included_and_shipping_policy_html": "Impuestos incluidos. <a href=\"{{ link }}\">Envío<\/a> al finalizar la compra.",
+      "update": "Actualizar",
+      "checkout": "Revisa",
+      "empty": "Su carrito está vacío.",
+      "cookies_required": "Habilitar cookies para usar el carrito de compras",
+      "edit": "Editar",
+      "cancel": "Cancelar",
+      "continue_shopping": "Seguir comprando"
+    },
+    "label": {
+      "product": "Producto",
+      "price": "Precio",
+      "quantity": "Cantidad",
+      "total": "Total"
+    }
+  },
+  "collections": {
+    "general": {
+      "view_all": "Ver todo",
+      "view_all_label": "Ver todos los productos de la colección de {{ collection_name }}",
+      "no_matches": "Lo sentimos, no hay productos en esta colección",
+      "items_with_count": {
+        "one": "{{ count }} producto",
+        "other": "{{ count }} productos"
+      },
+      "collection_label": "Colección"
+    },
+    "sorting": {
+      "title": "Ordenar por",
+      "submit": "Ordenar"
+    },
+    "filters": {
+      "title_tags": "Filtrar por",
+      "all_tags": "Todos los productos"
+    },
+    "list": {
+      "empty": "No hay colecciones"
+    }
+  },
+  "contact": {
+    "form": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "phone": "Número de teléfono",
+      "message": "Mensaje",
+      "submit": "Enviar",
+      "post_success": "Gracias por contactarnos. Nos pondremos en contacto con usted lo antes posible",
+      "error_heading": "Ajuste lo siguiente:"
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Mi cuenta",
+      "details": "Detalles de la cuenta",
+      "view_addresses": "Ver direcciones",
+      "return": "Volver a los detalles de la cuenta"
+    },
+    "activate_account": {
+      "title": "Activar cuenta",
+      "subtext": "Cree su contraseña para activar su cuenta",
+      "password": "Contraseña",
+      "password_confirm": "Confirmar contraseña",
+      "submit": "Activar cuenta",
+      "cancel": "Rechazar invitación"
+    },
+    "addresses": {
+      "title": "Tus direcciones",
+      "default": "Predeterminado",
+      "add_new": "Agregar una nueva dirección",
+      "edit_address": "Editar dirección",
+      "first_name": "Nombre",
+      "last_name": "Apellido",
+      "company": "Empresa",
+      "address1": "Dirección",
+      "address2": "Apartamento, suite, etc.",
+      "city": "Ciudad",
+      "country": "País",
+      "province": "Provincia",
+      "zip": "Código postal \/ Código postal",
+      "phone": "Phone",
+      "set_default": "Establecer como dirección predeterminada",
+      "add": "Agregar dirección",
+      "update": "Actualizar dirección",
+      "cancel": "Cancelar",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "delete_confirm": "¿Está seguro de que desea eliminar esta dirección?"
+    },
+    "login": {
+      "title": "Iniciar sesión",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "forgot_password": "¿Olvidó su contraseña?",
+      "sign_in": "Iniciar sesión",
+      "guest_title": "Continuar como invitado",
+      "guest_continue": "Continuar"
+    },
+    "orders": {
+      "order_number": "Pedido",
+      "order_number_link": "Número de pedido {{ number }}",
+      "date": "Fecha",
+      "payment_status": "Estado del pago",
+      "fulfillment_status": "Estado de cumplimiento",
+      "total": "Total",
+      "none": "Todavía no ha realizado ningún pedido"
+    },
+    "order": {
+      "title": "Pedido {{ name }}",
+      "date_html": "Colocado el {{ date }}",
+      "cancelled_html": "Pedido cancelado el {{ date }}",
+      "cancelled_reason": "Motivo: {{ reason }}",
+      "billing_address": "Dirección de facturación",
+      "payment_status": "Estado del pago",
+      "shipping_address": "Dirección de envío",
+      "fulfillment_status":" Estado de cumplimiento",
+      "discount": "Descuento",
+      "shipping": "envío",
+      "tax": "impuesto",
+      "product": "Producto",
+      "sku": "SKU",
+      "price": "Precio",
+      "quantity": "Cantidad",
+      "total": "Total",
+      "fulfilled_at_html": "Cumplido {{ date }}",
+      "subtotal": "Total parcial",
+      "track_shipment": "Seguimiento de envío"
+    },
+    "recover_password": {
+      "title": "Restablece tu contraseña",
+      "email": "Correo electrónico",
+      "submit": "Enviar",
+      "cancel": "Cancelar",
+      "subtext": "Le enviaremos un correo electrónico para restablecer su contraseña",
+      "success": "Le hemos enviado un correo electrónico con un enlace para actualizar su contraseña"
+    },
+    "reset_password": {
+      "title": "Restablecer contraseña de cuenta",
+      "subtext": "Ingrese una nueva contraseña para {{ email }}",
+      "password": "Contraseña",
+      "password_confirm": "Confirmar contraseña",
+      "submit": "Restablecer contraseña"
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "first_name": "Nombre",
+      "last_name": "Apellido",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Crear"
+    }
+  },
+  "layout": {
+    "navigation": {
+      "search": "Buscar",
+      "expand": "expand",
+      "collapse": "colapso",
+      "menu": "Menú"
+    },
+    "cart": {
+      "title": "Carro",
+      "items_count": {
+        "one": "articulo",
+        "other": "artículos"
+      }
+    },
+    "customer": {
+      "account": "cuenta",
+      "log_out": "Cerrar sesión",
+      "log_in": "Iniciar sesión",
+      "create_account": "Crear cuenta"
+    },
+    "footer": {
+      "social_platform": "{{ name }} en {{ platform }}"
+    }
+  },
+  "products": {
+    "product": {
+      "compare_at_price": "Comparar en",
+      "regular_price": "Precio regular",
+      "in_stock": "En stock",
+      "sold_out": "Agotado",
+      "available": "disponible",
+      "unavailable": "No disponible",
+      "on_sale": "Venta",
+      "sale_price": "Precio de venta",
+      "quantity": "Cantidad",
+      "add_to_cart": "Añadir al carrito",
+      "back_to_collection": "Volver a {{title}}",
+      "type": "Tipo",
+      "vendor": "vendedor",
+      "quantity_minimum_message": "La cantidad debe ser 1 o más",
+      "include_taxes": "Impuestos incluidos",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Envío<\/a> calculado al finalizar la compra",
+      "starting_at": "Comenzando en",
+      "variant_label": "Variante"
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "subtext": "Su tarjeta de regalo",
+      "gift_card_code": "Código de tarjeta de regalo",
+      "disabled": "Desactivado",
+      "expired": "Caducó el {{ expiry }}",
+      "active": "Caduca el {{ expire }}",
+      "redeem_html": "Use este código al momento de pagar para canjear su tarjeta de regalo {{ value }}",
+      "shop_link": "Comienza a comprar",
+      "print": "Imprimir esta tarjeta de regalo",
+      "remaining_html": "{{ balance }} izquierda",
+      "add_to_apple_wallet": "Agregar a Apple Wallet",
+      "qr_image_alt": "Código QR - escanear para canjear la tarjeta de regalo"
+    }
+  }
+}

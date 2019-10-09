@@ -32,9 +32,7 @@ Objects Referenced:
 </head>
 <body class="template-{{ template.name }}">
   <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
-  <header>
-    {% include 'header' %}
-  </header>
+  {% include 'header' %}
   <main id="MainContent" role="main">
     {{ content_for_layout }}
   </main>

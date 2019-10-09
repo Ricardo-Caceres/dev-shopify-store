@@ -1,26 +1,42 @@
 .site-header {
-  @include wrapper;
+  background: $color-primary;
+  position: fixed;
+  left: 0;
+  right: 0;
+}
+
+.site-header__wrapper {
+  @include wrapper(90rem);
+
   align-items: center;
   display: grid;
-  grid-gap: 1em;
+  grid-gap: 1.5em;
+  row-gap: 0.75em;
+  grid-template-columns: auto 1fr repeat(3, auto);
   grid-template-areas:
-    "logo"
-    "search"
-    "nav"
+    "logo . search cart hamburger"
+    "trade trade trade trade trade"
   ;
-  padding-bottom: 1em;
-  padding-top: 1em;
+  padding-top: 0.75em;
+  padding-bottom: 0;
+  height: $header_height_mobile;
+  box-sizing: border-box;
 
   @include mq($from: tablet) {
+    grid-gap: 0.875em;
+    height: $header_height_tablet;
     grid-template-areas:
-      "logo . search"
-      "nav nav nav"
+      "logo . search trade account cart"
+      "nav nav nav nav nav nav"
     ;
+    padding-top: 1em;
+    padding-bottom: 1em;
   }
 
   @include mq($from: laptop) {
+    height: $header_height_desktop;
     grid-template-areas:
-      "logo nav nav search"
+      "logo nav search trade account cart"
     ;
   }
 }
@@ -28,12 +44,146 @@
 .site-logo {
   grid-area: logo;
   margin: 0;
+  font-size: 2.250em;
+
+  &__image {
+    display: block;
+    max-width: 2em;
+    max-height: 0.722em;
+  }
+
+  @include mq($from: tablet) {
+    &__image {
+      max-width: none;
+      max-height: 1.2em;
+    }
+  }
+
+  @include mq($from: laptop) {
+    margin-left: 0.444em;
+  }
 }
 
-.form--search {
+.site-header .linklist {
+  grid-area: nav;
+  display: none;
+
+  @include mq($from: tablet) {
+    display: block;
+  }
+}
+
+.site-header__trade {
+  grid-area: trade;
+  font-size: 0.875em;
+  display: flex;
+  font-family: $font-body;
+  align-items: center;
+  justify-content: center;
+  margin: 0 -1.071em;
+  padding: 0.214em;
+  background: $color-background-dark;
+  color: $color-white;
+  font-weight: 500;
+
+  &-label {
+    margin: 0 1em;
+  }
+
+  &-icon > svg {
+    display: block;
+  }
+
+  &-icon > svg > path {
+    stroke: $color-white;
+  }
+
+  &-icon--down > svg {
+    max-width: 1.429em;
+  }
+
+  &-icon--location {
+    display: none;
+  }
+
+  @include mq($from: tablet) {
+    margin: 0;
+    padding: 0.5em;
+    background: $color-white;
+    color: $color-text;
+    font-weight: normal;
+
+    &-label {
+      margin-left: 0.286em;
+      margin-right: 2em;
+    }
+
+    &-icon > svg > path {
+      stroke: $color-primary;
+    }
+
+    &-icon--down > svg {
+      max-width: 100%;
+    }
+
+    &-icon--location {
+      display: block;
+    }
+    &-icon--truck {
+      display: none;
+    }
+  }
+}
+
+.header-menu-item {
+  text-decoration: none;
+  color: $color-white;
+  font-size: 0.875em;
+  display: flex;
+  align-items: center;
+
+  &__copy {
+    padding-right: 0.428em;
+    display: none;
+  }
+
+  &__icon svg {
+    display: block;
+  }
+
+  @include mq($from: tablet) {
+    &__copy {
+      display: block;
+    }
+  }
+}
+
+.header-menu-item--search {
   grid-area: search;
 }
 
-.linklist--main-menu {
-  grid-area: nav;
+.header-menu-item--account {
+  grid-area: account;
+  display: none;
+
+  @include mq($from: tablet) {
+    display: flex;
+  }
+}
+.header-menu-item--cart {
+  grid-area: cart;
+
+  .header-menu-item__copy {
+    display: block;
+  }
+}
+
+.header-menu-item--hamburger {
+  grid-area: hamburger;
+  background: transparent;
+  padding: 0;
+
+  @include mq($from: tablet) {
+    display: none;
+  }
 }
