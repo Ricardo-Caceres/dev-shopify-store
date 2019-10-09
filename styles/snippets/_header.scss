@@ -132,13 +132,10 @@
     padding: 0;
     text-decoration: none;
     text-transform: uppercase;
-    background: transparent;
     font-family: $font-body;
     display: block;
     margin: 0.714em;
     border: 2px solid $color-border;
-    padding: 0.714em;
-    width: calc(100% - #{2 * 0.714em});
     text-align: center;
 
     &:hover {
@@ -159,6 +156,11 @@
     @include mq($from: laptop) {
       padding: 0;
     }
+  }
+  &__content {
+    background: transparent;
+    padding: 0.714em;
+    width: 100%;
   }
   &__icon {
     @include mq($from: tablet) {

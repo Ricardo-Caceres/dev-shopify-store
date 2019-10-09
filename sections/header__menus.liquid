@@ -2,7 +2,7 @@
   <div class="header-nav__menu">
     <button class="header-nav__menu-item">{%- include 'icon' with 'search' -%}</button>
     <a class="header-nav__menu-item" href="/account" title="{{ 'header.account' | t }}">{%- include 'icon' with 'account' -%}</a>
-    <button class="header-nav__menu-item js-menu-close">{%- include 'icon' with 'close' -%}</button>
+    <button class="header-nav__menu-item js-menu-action" data-menu-action="close">{%- include 'icon' with 'close' -%}</button>
   </div>
   <ul class="header-nav__items">
     {%- for block in section.blocks -%}
@@ -12,20 +12,21 @@
         {%- endunless -%}
         <h2 class="header-nav__title">{{ block.settings.title }}</h2>
         <div class="header-nav__subtitle">{{ block.settings.subtitle }}</div>
-
-        {%- if block.type == 'menu' -%}
-          {%- include 'header__mega-menu' with featured_menu: block.settings.featured, main_menu: block.settings.main -%}
-        {%- endif -%}
       {%- endcapture -%}
 
       {%- if block.type == 'link' -%}
-        <a class="header-nav__item" href="{{ block.settings.url }}" title="{{ block.settings.title | escape }}">
-          {{- menu_content -}}
-        </a>
+        <li>
+          <a class="header-nav__item" href="{{ block.settings.url }}" title="{{ block.settings.title | escape }}">
+            <div class="header-nav__content">{{- menu_content -}}</div>
+          </a>
+        </li>
       {%- else -%}
-        <button class="header-nav__item header-nav__item--mega-menu">
-          {{- menu_content -}}
-        </button>
+        <li class="js-menu-container">
+          <div class="header-nav__item header-nav__item--mega-menu">
+            <button class="header-nav__content js-menu-action" data-menu-action="open">{{- menu_content -}}</button>
+            {%- include 'header__mega-menu' with featured_menu: block.settings.featured, main_menu: block.settings.main, header_title: block.settings.title -%}
+          </div>
+        </li>
       {%- endif -%}
     {%- endfor -%}
   </ul>
@@ -33,7 +34,7 @@
 {% schema %}
 {
   "name": "Header Main Menu",
-  "class": "header-nav js-main-menu",
+  "class": "header-nav js-menu",
   "blocks": [
     {
       "type": "link",

@@ -1,23 +1,42 @@
 .mega-menu {
-  @include wrapper(90rem);
-
   position: fixed;
   font-size: 1rem;
   color: $color-text;
-  left: 50%;
   text-align: left;
-  z-index: -1;
   pointer-events: none;
   width: 100%;
   margin: 0;
-  display: none;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(100%);
+  transition: transform 0.4s ease;
+  background: $color-white;
+  overflow-y: scroll;
+
+  &.is-open {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
 
   @include mq($from: tablet) {
+    @include wrapper(90rem);
     @include transition(0.4s ease, opacity, transform);
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: 50%;
     display: flex;
     top: $header_height_tablet;
-    transform: translate(-50%, -10%);
     opacity: 0;
+    z-index: -1;
+    background: transparent;
+
+    &, &.is-open {
+      pointer-events: none;
+      transform: translate(-50%, -10%);
+    }
 
     .header-nav__item--mega-menu:hover & {
       transform: translate(-50%, 0);
@@ -32,24 +51,68 @@
 }
 
 .mega-menu {
+  &__header {
+    display: grid;
+    grid-template-columns: 1.875em 1fr 1.875em;
+    padding: 0.625em;
+
+    &-item {
+      background: transparent;
+      padding: 0;
+
+      & > svg {
+        height: 1.875em;
+        width: 1.875em;
+        display: block;
+
+        path, g {
+          stroke: $color-black;
+        }
+      }
+
+      &--back svg {
+        transform: rotateZ(90deg);
+      }
+
+      &--title {
+        align-self: center;
+        text-align: center;
+        font-weight: 700;
+        font-size: 1.125em;
+      }
+    }
+
+  }
   &__menu {
-    padding: 3.125em 4% 1.25em 2.9%;
     background: $color-white;
+    padding: 0.625em;
 
     &--featured {
-      padding: 3.125em 2.9% 1.25em 4%;
       background: $color-background-light;
-      border-right: 1px solid $color-border;
-      width: 27%;
+      border-bottom: 1px solid $color-border;
+    }
+
+    @include mq($from: tablet) {
+      padding: 3.125em 4% 1.25em 2.9%;
+
+      &--featured {
+        padding: 3.125em 2.9% 1.25em 4%;
+        border: 0;
+        border-right: 1px solid $color-border;
+        width: 27%;
+      }
     }
   }
 
   &__menu-container {
     @include ul--discrete;
-    column-count: 3;
 
-    .mega-menu__menu--featured & {
-      column-count: auto;
+    @include mq($from: tablet) {
+      column-count: 3;
+
+      .mega-menu__menu--featured & {
+        column-count: auto;
+      }
     }
   }
 
