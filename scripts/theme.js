@@ -25,3 +25,5 @@
 // PARTIALS
 // ------------------------------
 //=require partials/newsletter.js
+//=require partials/section-parallax.js
+//=require partials/scroll-reveal.js
