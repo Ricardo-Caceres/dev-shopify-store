@@ -7,7 +7,10 @@
       {%- unless icon == blank -%}
         {%- include 'icon' with icon -%}
       {%- endunless -%}
-      <a href="{{ menu.url }}" title="{{ menu_title | escape }}">{{ menu_title }}</a>
+      <a class="mega-menu__item-link" href="{{ menu.url }}" title="{{ menu_title | escape }}">
+        {{ menu_title }}
+        {%- include 'icon' with 'down-arrow' -%}
+      </a>
     </h3>
     <ul class="mega-menu__subitems">
       {%- for submenu in menu.links -%}

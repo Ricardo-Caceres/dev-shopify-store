@@ -55,6 +55,11 @@
     display: grid;
     grid-template-columns: 1.875em 1fr 1.875em;
     padding: 0.625em;
+    border-bottom: 1px solid $color-border;
+
+    @include mq($from: tablet) {
+      display: none;
+    }
 
     &-item {
       background: transparent;
@@ -118,37 +123,63 @@
 
   &__item {
     break-inside: avoid;
-    padding-left: 2.875em;
   }
 
   &__item-title {
     font-size: 0.875em;
     font-weight: 700;
-    margin: 0 0 0.857em;
+    margin: 0;
     position: relative;
+
+    @include mq($from: tablet) {
+      margin-bottom: 0.857em;
+    }
 
     & > svg {
       position: absolute;
-      left: -3.286em;
+      left: 0;
       top: 50%;
       transform: translateY(-50%);
       max-width: 2.286em;
+      pointer-events: none;
     }
 
     &::after {
       content: '';
+      margin-left: 3.286em;
       display: block;
       height: 1px;
       width: 40px;
       max-width: 100%;
       background: $color-background-dark;
     }
+  }
 
-    & > a {
-      display: block;
-      padding: 0.857em 0;
-      text-decoration: none;
+  &__item-link {
+    display: block;
+    padding: 0.857em 3.286em;
+    text-decoration: none;
+
+    & > svg {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%) rotateZ(-90deg);
+      right: 0;
+      height: 2.286em;
+      width: 2.286em;
+
+      path {
+        stroke: $color-black;
+      }
+
+      @include mq($from: tablet) {
+        display: none;
+      }
     }
+  }
+
+  &__item:last-child .mega-menu__item-title::after {
+    content: none;
   }
 
   &__subitems {
