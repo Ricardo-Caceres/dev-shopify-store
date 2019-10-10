@@ -27,11 +27,11 @@
 			let actions = container.querySelectorAll('.js-menu-action');
 			let flyouts = container.querySelectorAll('.js-menu');
 
-			this.menus = Array.from(flyouts).reduce((acc, flyout) => {
+			this.menus = Array.from(flyouts).map(flyout => {
 				const menu = flyout.closest('.js-menu-container');
-				acc[menu] = new Menu(flyout);
-				return acc;
-			}, {});
+				menu.menu = new Menu(flyout);
+				return menu;
+			});
 
 			// openers.forEach(open => {
 			// 	this.associateMenuTrigger(Menu.prototype.addOpenTrigger, open);
@@ -46,11 +46,11 @@
 
 				switch(element.dataset.menuAction) {
 					case 'open':
-						this.menus[menu].addOpenTrigger(element);
+						menu.menu.addOpenTrigger(element);
 						console.log('Associating open', element, 'to', menu);
 						break;
 					case 'close':
-						this.menus[menu].addCloseTrigger(element);
+						menu.menu.addCloseTrigger(element);
 						console.log('Associating open', element, 'to', menu);
 						break;
 				}
@@ -74,6 +74,6 @@
 	}
 
 	$(() => {
-		document.querySelectorAll('.js-main-menu').forEach(menu => new HamburgerMenu(menu));
+		document.querySelectorAll('.js-main-menu').forEach(menu => theme.menu = new HamburgerMenu(menu));
 	});
 })(window.theme = window.theme || {}, jQuery);

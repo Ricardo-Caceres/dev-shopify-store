@@ -2,20 +2,25 @@
   {%- assign title_parts = menu.title | split: '::' -%}
   {%- assign menu_title = title_parts | first -%}
   {%- assign icon = title_parts[1] -%}
-  <li class="mega-menu__item">
-    <h3 class="mega-menu__item-title">
+  <li class="mega-item js-menu-container">
+    <h3 class="mega-item__title">
       {%- unless icon == blank -%}
         {%- include 'icon' with icon -%}
       {%- endunless -%}
-      <a class="mega-menu__item-link" href="{{ menu.url }}" title="{{ menu_title | escape }}">
+      {%- if menu.levels > 0 -%}
+        <button class="mega-item__cta mega-item__cta--action js-menu-action" data-menu-action="open">
+          {{ menu_title }}
+          {%- include 'icon' with 'down-arrow' -%}
+        </button>
+      {%- endif -%}
+      <a class="mega-item__cta mega-item__cta--link" href="{{ menu.url }}" title="{{ menu_title | escape }}">
         {{ menu_title }}
-        {%- include 'icon' with 'down-arrow' -%}
       </a>
     </h3>
-    <ul class="mega-menu__subitems">
+    <ul class="mega-subitems js-menu">
       {%- for submenu in menu.links -%}
-        <li class="mega-menu__subitem">
-          <h4 class="mega-menu__subitem-title"><a href="{{ submenu.url }}" title="{{ submenu.title | escape }}">{{ submenu.title }}</a></h4>
+        <li class="mega-subitems__item">
+          <h4 class="mega-subitems__title"><a href="{{ submenu.url }}" title="{{ submenu.title | escape }}">{{ submenu.title }}</a></h4>
         </li>
       {%- endfor -%}
     </ul>
