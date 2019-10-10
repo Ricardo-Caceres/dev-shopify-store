@@ -6,18 +6,25 @@
 	}
 
 	class Menu {
-		constructor(flyout) {
+		constructor(flyout, parent) {
 			this.flyout = flyout;
+			this.parent = parent;
 		}
 		addOpenTrigger(open) {
 			open.addEventListener('click', () => {
 				this.flyout.classList.add('is-open');
+				if (this.parent) {
+					this.parent.classList.add('is-child-open');
+				}
 			});
 		}
 
 		addCloseTrigger(close) {
 			close.addEventListener('click', () => {
 				this.flyout.classList.remove('is-open');
+				if (this.parent) {
+					this.parent.classList.remove('is-child-open');
+				}
 			});
 		}
 	}
@@ -29,7 +36,8 @@
 
 			this.menus = Array.from(flyouts).map(flyout => {
 				const menu = flyout.closest('.js-menu-container');
-				menu.menu = new Menu(flyout);
+				const parent = menu.closest('.js-menu');
+				menu.menu = new Menu(flyout, parent);
 				return menu;
 			});
 

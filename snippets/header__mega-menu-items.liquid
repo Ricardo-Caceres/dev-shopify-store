@@ -17,12 +17,15 @@
         {{ menu_title }}
       </a>
     </h3>
-    <ul class="mega-subitems js-menu">
-      {%- for submenu in menu.links -%}
-        <li class="mega-subitems__item">
-          <h4 class="mega-subitems__title"><a href="{{ submenu.url }}" title="{{ submenu.title | escape }}">{{ submenu.title }}</a></h4>
-        </li>
-      {%- endfor -%}
-    </ul>
+    <div class="mega-subitems__wrapper js-menu">
+      {%- include 'header__mega-header' with menu_title -%}
+      <ul class="mega-subitems">
+        {%- for submenu in menu.links -%}
+          <li class="mega-subitems__item">
+            <h4 class="mega-subitems__title"><a href="{{ submenu.url }}" title="{{ submenu.title | escape }}">{{ submenu.title }}</a></h4>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
   </li>
 {%- endfor -%}

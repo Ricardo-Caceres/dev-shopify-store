@@ -1,9 +1,5 @@
 <div class="mega-menu js-menu">
-  <div class="mega-menu__header">
-    <button class="mega-menu__header-item mega-menu__header-item--back js-menu-action" data-menu-action="close">{%- include 'icon' with 'down-arrow' -%}</button>
-    <div class="mega-menu__header-item mega-menu__header-item--title">{{ header_title }}</div>
-    <button class="mega-menu__header-item js-menu-action" data-menu-action="close">{%- include 'icon' with 'close' -%}</button>
-  </div>
+  {%- include 'header__mega-header' with header_title -%}
   <div class="mega-menu__menu mega-menu__menu--featured">
     <ul class="mega-menu__menu-container">
       {%- include 'header__mega-menu-items' with menu_handle: featured_menu -%}

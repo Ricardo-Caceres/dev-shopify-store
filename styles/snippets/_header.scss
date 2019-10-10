@@ -79,6 +79,10 @@
   visibility: hidden;
   transform: translateX(100%);
 
+  &:not(.is-child-open) {
+    overflow-x: hidden;
+  }
+
   &.is-open {
     visibility: visible;
     transform: translateY(0);
