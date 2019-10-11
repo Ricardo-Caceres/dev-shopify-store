@@ -8,7 +8,7 @@
 
   @include mq($from: tablet) {
     @include wrapper(90rem);
-    @include transition(0.4s ease, opacity, transform);
+    @include transition(0.4s ease, opacity, transform, visibility);
     top: auto;
     right: auto;
     bottom: auto;
@@ -18,6 +18,8 @@
     opacity: 0;
     z-index: -1;
     background: transparent;
+    pointer-events: auto;
+    width: 100%;
 
     &, &.is-open {
       pointer-events: none;
@@ -28,6 +30,7 @@
       transform: translate(-50%, 0);
       opacity: 1;
       pointer-events: auto;
+      visibility: visible;
     }
   }
 
@@ -193,6 +196,15 @@
   &__wrapper {
     @include header_flyout;
     z-index: 1;
+
+    @include mq($from: tablet) {
+      transition: none;
+      visibility: visible;
+      position: static;
+      pointer-events: auto;
+      transform: none;
+      background: transparent;
+    }
   }
 
   &__item {

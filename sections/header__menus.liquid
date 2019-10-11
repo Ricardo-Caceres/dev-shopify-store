@@ -15,13 +15,13 @@
       {%- endcapture -%}
 
       {%- if block.type == 'link' -%}
-        <li>
+        <li class="header-nav__item-wrapper">
           <a class="header-nav__item" href="{{ block.settings.url }}" title="{{ block.settings.title | escape }}">
             <div class="header-nav__content">{{- menu_content -}}</div>
           </a>
         </li>
       {%- else -%}
-        <li class="js-menu-container">
+        <li class="header-nav__item-wrapper js-menu-container">
           <div class="header-nav__item header-nav__item--mega-menu">
             <button class="header-nav__content js-menu-action" data-menu-action="open">{{- menu_content -}}</button>
             {%- include 'header__mega-menu' with featured_menu: block.settings.featured, main_menu: block.settings.main, header_title: block.settings.title -%}
