@@ -68,25 +68,10 @@
 }
 
 .header-nav {
-  @include transition(0.4s ease, visibility, transform);
+  @include header_flyout;
+
   grid-area: nav;
   position: fixed;
-  top: 0;
-  left: 0;
-  height: 100%;
-  width: 100%;
-  background: $color-white;
-  visibility: hidden;
-  transform: translateX(100%);
-
-  &:not(.is-child-open) {
-    overflow-x: hidden;
-  }
-
-  &.is-open {
-    visibility: visible;
-    transform: translateY(0);
-  }
 
   &__menu {
     display: flex;
