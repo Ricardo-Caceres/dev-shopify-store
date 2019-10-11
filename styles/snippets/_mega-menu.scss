@@ -217,6 +217,10 @@
       &::after {
         content: none;
       }
+
+      &--all {
+        display: none;
+      }
     }
   }
 

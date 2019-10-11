@@ -87,7 +87,8 @@
   "header": {
     "login": "Login",
     "search": "Search",
-    "account": "Account"
+    "account": "Account",
+    "shop_all": "Shop All"
   },
   "blogs": {
     "article": {

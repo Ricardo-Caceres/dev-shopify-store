@@ -25,6 +25,9 @@
             <h4 class="mega-subitems__title"><a href="{{ submenu.url }}" title="{{ submenu.title | escape }}">{{ submenu.title }}</a></h4>
           </li>
         {%- endfor -%}
+        <li class="mega-subitems__item mega-subitems__item--all">
+          <h4 class="mega-subitems__title"><a href="{{ menu.url }}" title="{{ menu_title | escape }}">{{ 'header.shop_all' | t }}</a></h4>
+        </li>
       </ul>
     </div>
   </li>

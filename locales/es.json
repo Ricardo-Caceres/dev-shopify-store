@@ -87,7 +87,8 @@
   "header": {
     "login": "Inicio",
     "search": "Buscar",
-    "account": "Cuenta"
+    "account": "Cuenta",
+    "shop_all": "Comprar todo"
   },
   "blogs": {
     "article": {
