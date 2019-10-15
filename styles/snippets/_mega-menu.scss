@@ -9,17 +9,17 @@
   @include mq($from: tablet) {
     @include wrapper(90rem);
     @include transition(0.4s ease, opacity, transform, visibility);
+    position: fixed;
     top: auto;
     right: auto;
     bottom: auto;
     left: 50%;
-    display: flex;
     top: $header_height_tablet;
     opacity: 0;
     z-index: -1;
     background: transparent;
-    pointer-events: auto;
     width: 100%;
+    max-height: calc(100% - #{$header_height_tablet});
 
     &, &.is-open {
       pointer-events: none;
@@ -36,6 +36,13 @@
 
   @include mq($from: laptop) {
     top: $header_height_desktop;
+    max-height: calc(100% - #{$header_height_desktop});
+  }
+
+  &__container {
+    @include mq($from: tablet) {
+      display: flex;
+    }
   }
 }
 
@@ -163,6 +170,7 @@
     }
 
     @include mq($from: tablet) {
+      padding-right: 0;
       &--action + &--link {
         display: block;
       }
@@ -193,6 +201,10 @@
 .mega-subitems {
   @include ul--discrete;
 
+  @include mq($from: tablet) {
+    padding-left: 2.875em;
+  }
+
   &__wrapper {
     @include header_flyout;
     z-index: 1;
@@ -201,9 +213,12 @@
       transition: none;
       visibility: visible;
       position: static;
-      pointer-events: auto;
       transform: none;
       background: transparent;
+
+      .header-nav__item:hover & {
+        pointer-events: auto;
+      }
     }
   }
 
@@ -225,6 +240,7 @@
     @include mq($from: tablet) {
       padding: 0;
       margin: 0.3125em 0;
+      text-align: left;
 
       &::after {
         content: none;
