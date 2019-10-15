@@ -1,0 +1,136 @@
+.header-nav {
+  @include mq($from: tablet) {
+    &,
+    &__wrapper,
+    &__item-wrapper,
+    &__items,
+    &__item {
+      height: 100%;
+    }
+  }
+
+  &__wrapper {
+    @include header_flyout;
+
+    grid-area: nav;
+    position: fixed;
+
+    @include mq($from: tablet) {
+      display: block;
+      position: static;
+      background: transparent;
+      transition: none;
+      visibility: visible;
+      pointer-events: auto;
+
+      &, &.is-open {
+        transform: none;
+      }
+    }
+  }
+
+  &__menu {
+    display: flex;
+    margin: 0.625em 0;
+    justify-content: flex-end;
+
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+
+  &__menu-item {
+    background: transparent;
+    padding: 0;
+    margin: 0 0.625em;
+
+    & > svg {
+      height: 1.875em;
+      width: 1.875em;
+
+      path, circle {
+        stroke: $color-black;
+      }
+      path {
+        fill: $color-black;
+      }
+    }
+  }
+
+  &__items {
+    @include ul--discrete;
+    font-size: 0.875em;
+
+    @include mq($from: tablet) {
+      display: flex;
+      align-items: center;
+      margin: 0 -1em;
+    }
+
+    @include mq($from: laptop) {
+      padding-left: 1.5em;
+      margin: 0;
+    }
+  }
+
+  &__item {
+    padding: 0;
+    text-decoration: none;
+    font-family: $font-body;
+    display: block;
+    margin: 0.714em;
+    border: 2px solid $color-border;
+    text-align: center;
+
+    &:hover .header-nav__title {
+      text-decoration: underline;
+    }
+
+    @include mq($from: tablet) {
+      display: flex;
+      border: 0;
+      align-items: center;
+      padding: 0;
+      margin: 0 1em;
+      padding-bottom: 1.143em;
+      width: auto;
+    }
+
+    @include mq($from: laptop) {
+      padding: 0;
+    }
+  }
+  &__content {
+    background: transparent;
+    padding: 0.714em;
+    width: 100%;
+  }
+  &__icon {
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.28em;
+
+    @include mq($from: tablet) {
+      font-weight: 400;
+      font-size: 1em;
+      text-transform: uppercase;
+      color: $color-white;
+    }
+  }
+
+  &__subtitle {
+    & > p {
+      font-size: 0.78em;
+      margin: 0.455em 0;
+    }
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+}
