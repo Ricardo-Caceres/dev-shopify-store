@@ -21,7 +21,8 @@
     width: 100%;
     max-height: calc(100% - #{$header_height_tablet});
 
-    &, &.is-open {
+    &,
+    &.is-open {
       pointer-events: none;
       transform: translate(-50%, -10%);
     }
@@ -128,13 +129,15 @@
 
     &--action + &--link {
       display: none;
+
+      @include mq($from: tablet) {
+        display: block;
+      }
     }
 
     @include mq($from: tablet) {
       padding-right: 0;
-      &--action + &--link {
-        display: block;
-      }
+
       &--action {
         display: none;
       }

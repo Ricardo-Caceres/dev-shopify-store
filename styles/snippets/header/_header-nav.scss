@@ -100,11 +100,13 @@
       padding: 0;
     }
   }
+
   &__content {
     background: transparent;
     padding: 0.714em;
     width: 100%;
   }
+
   &__icon {
     @include mq($from: tablet) {
       display: none;
@@ -129,6 +131,7 @@
       font-size: 0.78em;
       margin: 0.455em 0;
     }
+
     @include mq($from: tablet) {
       display: none;
     }
