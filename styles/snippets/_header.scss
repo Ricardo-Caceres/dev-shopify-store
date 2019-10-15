@@ -68,25 +68,33 @@
 }
 
 .header-nav {
-  @include header_flyout;
-
-  grid-area: nav;
-  position: fixed;
-
   @include mq($from: tablet) {
-    display: block;
-    position: static;
-    background: transparent;
-    transition: none;
-    visibility: visible;
-    pointer-events: auto;
-
-    &, &.is-open {
-      transform: none;
-    }
-
-    &, & > nav, &__item-wrapper, &__items, &__item {
+    &,
+    &__wrapper,
+    &__item-wrapper,
+    &__items,
+    &__item {
       height: 100%;
+    }
+  }
+
+  &__wrapper {
+    @include header_flyout;
+
+    grid-area: nav;
+    position: fixed;
+
+    @include mq($from: tablet) {
+      display: block;
+      position: static;
+      background: transparent;
+      transition: none;
+      visibility: visible;
+      pointer-events: auto;
+
+      &, &.is-open {
+        transform: none;
+      }
     }
   }
 
