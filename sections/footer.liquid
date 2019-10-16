@@ -20,23 +20,23 @@
       </h2>
 
       <div class="footer-social__links">
-        {% if section.settings.facebook-link %}
+        {% unless section.settings.facebook-link == blank %}
           <a href="{{ section.settings.facebook-link }}" class="footer-social__link footer-social__link--facebook" target="_blank">
             {% include 'icon' with 'facebook' %}
           </a>
-        {% endif %}
+        {% endunless %}
 
-        {% if section.settings.instagram-link %}
+        {% unless section.settings.instagram-link == blank %}
           <a href="{{ section.settings.instagram-link }}" class="footer-social__link footer-social__link--instagram" target="_blank">
             {% include 'icon' with 'instagram' %}
           </a>
-        {% endif %}
+        {% endunless %}
 
-        {% if section.settings.youtube-link %}
+        {% unless section.settings.youtube-link == blank %}
           <a href="{{ section.settings.youtube-link }}" class="footer-social__link footer-social__link--youtube" target="_blank">
             {% include 'icon' with 'youtube' %}
           </a>
-        {% endif %}
+        {% endunless %}
       </div>
     </div>
 

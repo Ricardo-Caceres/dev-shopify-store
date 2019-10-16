@@ -42,19 +42,25 @@
 
     &--facebook {
       &:hover {
-        background-color: $color-facebook;
+        @include mq($from: laptop) {
+          background-color: $color-facebook;
+        }
       }
     }
 
     &--instagram {
       &:hover {
-        background-color: $color-instagram;
+        @include mq($from: laptop) {
+          background-color: $color-instagram;
+        }
       }
     }
 
     &--youtube {
       &:hover {
-        background-color: $color-youtube;
+        @include mq($from: laptop) {
+          background-color: $color-youtube;
+        }
       }
     }
 
