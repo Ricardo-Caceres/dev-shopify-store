@@ -3,31 +3,4 @@
     <h1 class="collection-header__title">{{ collection.title }}</h1>
   </div>
   {% include 'image--responsive' with image: collection.image, wrapper_class: 'collection-header__image' %}
-{% capture 'fp' %}
-  {% if collection.image %}
-    {%- assign image = collection.image -%}
-    {%- assign img_url = image | img_url: '1x1', crop: 'center' | replace: '_1x1', '_{width}x{height}' -%}
-    {%- assign image_widths = settings.responsive_sizes | split: ',' -%}
-    {%- capture image_widths -%}
-      {%- for width in image_widths -%}
-        {%- comment -%} Check if image width is less or equal to width {%- endcomment -%}
-        {%- assign width_num = width | plus: 0 | round -%}
-        {%- if image.width >= width_num -%}{{ width_num }},{%- endif -%}
-      {%- endfor -%}
-      {{ image.width }}
-    {%- endcapture -%}
-    {%- assign image_widths = image_widths | strip -%}
-
-    <img
-        class="collection-header__image collection-header__image--mobile lazyload"
-        src="{{ image | img_url: '300x', crop: 'center' }}"
-        data-src="{{ img_url }}"
-        data-widths="[{{ image_widths }}]"
-        data-aspectratio="{{ image.height | divided_by: image.width }}"
-        data-sizes="auto"
-        tabindex="-1"
-        alt="{{ image.alt | escape }}"
-      >
-  {% endif %}
-  {% endcapture %}
 </div>

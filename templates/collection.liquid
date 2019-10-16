@@ -12,15 +12,6 @@ Objects Referenced:
 
 <article class="collection">
   {%- include 'collection__header' -%}
-  {% comment %} <h1 class="collection__title">{{ collection.title }}</h1>
-  {% if collection.description != blank %}
-    <div class="collection__description">
-      {{ collection.description }}
-    </div>
-  {% endif %}
-  {% if collection.image %}
-    {% include 'image--responsive' with image: collection.image, wrapper_class: 'collection__image' %}
-  {% endif %} {% endcomment %}
 
   {% paginate collection.products by settings.products_page_size %}
     {% include 'collection__toolbar' %}
