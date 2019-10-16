@@ -24,3 +24,4 @@
 // ------------------------------
 // PARTIALS
 // ------------------------------
+//=require partials/product__gallery.js

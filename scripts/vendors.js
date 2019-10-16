@@ -7,3 +7,4 @@
 //=require vendors/modernizr.js
 //=require vendors/jquery.ba-throttle-debounce.min.js
 //=require vendors/lazysizes.min.js
+//=require vendors/slick.js

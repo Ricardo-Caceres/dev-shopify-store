@@ -9,6 +9,11 @@
 @import '../node_modules/normalize-scss/sass/_normalize.scss';
 
 // ------------------------------
+//  VENDORS
+// ------------------------------
+@import './vendors/slick.scss';
+
+// ------------------------------
 //  VARIABLES
 // ------------------------------
 @import './vars/_animations.scss';
@@ -44,6 +49,7 @@
 @import './snippets/_nav.scss';
 @import './snippets/_pricing.scss';
 @import './snippets/_taglist.scss';
+@import './snippets/_product__gallery.scss';
 
 // ------------------------------
 //  SECTIONS

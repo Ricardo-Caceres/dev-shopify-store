@@ -1,0 +1,11 @@
+.product-gallery {
+  overflow: hidden;
+
+  &__inner {
+    width: 140%;
+  }
+
+  &__slide > img {
+    width: 100%;
+  }
+}
