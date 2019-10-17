@@ -1,37 +1,42 @@
-const Qty = ((document, window) => {
+class QuantitySpinner {
+  constructor(container) {
+    this.input = container.querySelector('input[type=number]');
 
-  let nodes;
-  let btnPlus;
-  let btnMinus;
-
-  function init() {
-    getElems();
-    bindEvents();
+    container.querySelectorAll('[data-role]').forEach(btn => btn.addEventListener('click', this.onControlClick.bind(this)));
+    this.input.addEventListener('change', this.onInputChange.bind(this));
   }
 
-  function getElems() {
-    nodes = document.querySelectorAll('.js-qty');
-  }
-
-  function bindEvents() {
-    nodes.forEach(function (node) {
-      btnMinus = node.querySelector('[data-role="minus"]');
-      btnPlus = node.querySelector('[data-role="plus"]');
-
-      btnMinus.addEventListener('click', onControlClick);
-      btnPlus.addEventListener('click', onControlClick);
-    });
-  }
-
-  function onControlClick(e) {
+  onControlClick(e) {
     e.preventDefault();
 
     let currentAction = e.currentTarget.dataset.role;
-    let currentGrouping = e.currentTarget.dataset.grouping;
-    let currentTarget = document.querySelector(`input[data-grouping="${currentGrouping}"]`);
 
-    currentTarget.value = currentAction === 'plus' ? parseInt(currentTarget.value) + 1 : parseInt(currentTarget.value) - 1;
-    currentTarget.value = Math.max(1, currentTarget.value);
+    this.input.value = currentAction === 'plus' ? parseInt(this.input.value) + 1 : parseInt(this.input.value) - 1;
+    this.input.value = Math.max(1, this.input.value);
+  }
+
+  onInputChange(e) {
+    console.log('dawda');
+
+    if (this.input.value > this.input.max) {
+      this.input.value = this.input.max;
+    }
+  }
+}
+
+const Qty = ((document, window) => {
+  let nodes;
+
+  function init() {
+    createSpinners();
+  }
+
+  function createSpinners() {
+    nodes = document.querySelectorAll('.js-qty');
+
+    nodes.forEach(function (node) {
+      new QuantitySpinner(node);
+    });
   }
 
   return {
