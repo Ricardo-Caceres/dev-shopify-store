@@ -1,18 +1,26 @@
-  <div class="{% if section.settings.fade_in %}js-scroll-reveal {% endif %}{% if section.settings.parallax and section.settings.popout %}section__rellax-wrapper{% endif %}"{% if section.settings.background_color %} style="background-color: {{ section.settings.background_color }}"{% endif %}>
-    <section class="section{% if section.settings.light %} section--light{% endif %}{% if section.settings.popout %} section--popout{% endif %}{% if section.settings.parallax and section.settings.popout %} js-rellax{% endif %} section--background-{{section.settings.background_alignment}}"
+  <div class="
+      {% if section.settings.fade_in %}js-scroll-reveal {% endif %}
+      {% if section.settings.parallax and section.settings.popout %}section__rellax-wrapper{% endif %}"
+    {% if section.settings.background_color %} style="background-color: {{ section.settings.background_color }}"{% endif %}
+    >
+    <section class="section
+      {% if section.settings.light %} section--light{% endif %}
+      {% if section.settings.popout %} section--popout{% endif %}
+      {% if section.settings.parallax and section.settings.popout %} js-rellax{% endif %}
+      section--background-{{section.settings.background_alignment}}"
     >
       {% if section.settings.background_image %}
       {% comment %}
         Checks if mobile background is present so that if it is not, the desktop background is used for both.
       {% endcomment %}
-        <div class="section__background{% if ssection.settings.background_image_mb %} section__background--desktop{% endif %}">
-          <img src="{{ section.settings.background_image | img_url: 'master', format: 'pjpg' }}" alt="" class="section__background-image">
+        <div class="section__background{% if section.settings.background_image_mb %} section__background--desktop{% endif %}">
+          <img src="{{ section.settings.background_image | img_url: '1920x' }}" alt="" class="section__background-image">
         </div>
       {% endif %}
 
       {% if section.settings.background_image_mb %}
         <div class="section__background section__background--mobile">
-          <img src="{{ section.settings.background_image_mb | img_url: 'master', format: 'pjpg' }}" alt="" class="section__background-image">
+          <img src="{{ section.settings.background_image_mb | img_url: '960x' }}" alt="" class="section__background-image">
         </div>
       {% endif %}
 
