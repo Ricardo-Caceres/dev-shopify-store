@@ -1,0 +1,22 @@
+{%- comment -%}
+  MENU LINKS
+
+  Recursively generates the markup for menus.
+
+{%- endcomment -%}
+
+{%- for link in linklist.links -%}
+  <div class="footer-nav__col">
+    <span class="footer-nav__heading">{{ link.title }}</span>
+
+    <ul class="footer-nav__list">
+      {%- for subLink in link.links -%}
+        <li class="footer-nav__item">
+          <a class="footer-nav__link" href="{{ subLink.url }}">
+            {{ subLink.title }}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endfor -%}
