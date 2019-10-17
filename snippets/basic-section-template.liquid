@@ -47,8 +47,15 @@
             {%- when 'image' -%}
 
               {%- if block.settings.image -%}
+
+                {%- if block.settings.image_size -%}
+                  {%- assign image_size = block.settings.image_size | append: 'x' -%}
+                {%- else -%}
+                  {%- assign image_size = '300x' -%}
+                {%- endif -%}
+
                 <div class="section__img-wrapper">
-                  <img src="{{ block.settings.image | img_url: 'master' }}" alt="{{ block.settings.image.alt }}" />
+                  <img src="{{ block.settings.image | img_url: image_size }}" alt="{{ block.settings.image.alt }}" />
                 </div>
               {%- endif -%}
 
