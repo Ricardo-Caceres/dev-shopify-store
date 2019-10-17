@@ -1,0 +1,43 @@
+.footer-blocks {
+  @include wrapper(65em);
+  display: grid;
+  grid-row-gap: 0.938em;
+  grid-template-areas:
+    "newsletter"
+    "social"
+    "store-locator";
+
+  @include mq($from: tablet) {
+    grid-template-columns: 50% 50%;
+    grid-column-gap: 0.313em;
+    grid-row-gap: 0.313em;
+    grid-template-areas:
+      "newsletter social"
+      "newsletter store-locator";
+  }
+
+  &__block {
+    background-color: $color-white;
+    border-radius: 0.625em;
+    display: flex;
+    flex-direction: column;
+    padding: 2.188em 1.563em;
+    flex-grow: 1;
+
+    @include mq($from: tablet) {
+      padding: 3.125em 2.500em;
+    }
+
+    &--newsletter {
+      grid-area: newsletter;
+    }
+
+    &--social {
+      grid-area: social;
+    }
+
+    &--store-locator {
+      grid-area: store-locator;
+    }
+  }
+}
