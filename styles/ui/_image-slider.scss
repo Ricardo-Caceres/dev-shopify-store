@@ -1,0 +1,66 @@
+.image-slider {
+  .slick-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0;
+    padding: 0;
+    height: 2.75rem;
+    width: 2.75rem;
+    background-color: $color-background-dark;
+    z-index: 1;
+
+    &::after {
+      content: '';
+      position: absolute;
+      display: block;
+      width: 0.825rem;
+      height: 0.825rem;
+      top: 50%;
+      left: 50%;
+      transform: translate(-25%, -50%) rotateZ(45deg);
+      border: 1px solid $color-white;
+      border-width: 0 0 1px 1px;
+    }
+  }
+
+  .slick-prev {
+    left: 1.25rem;
+  }
+
+  .slick-next {
+    right: 1.25rem;
+
+    &::after {
+      transform: translate(-75%, -50%) rotateZ(-135deg);
+    }
+  }
+
+  .slick-dots {
+    @include ul--discrete;
+
+    position: absolute;
+    display: flex;
+    bottom: 1.25em;
+    left: 0;
+    right: 0;
+    justify-content: center;
+
+    button {
+      display: block;
+      font-size: 0;
+      padding: 0;
+      margin: 0 0.438rem;
+      height: 1rem;
+      width: 1rem;
+      border: 2px solid $color-white;
+      border-radius: 50%;
+      background-color: transparent;
+      transition: background-color 0.4s ease;
+    }
+
+    .slick-active button {
+      background-color: $color-white;
+    }
+  }
+}
