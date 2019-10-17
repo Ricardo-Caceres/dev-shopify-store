@@ -6,6 +6,10 @@ $center-padding: 28.6%;
   width: 100%;
   margin: 0 auto;
 
+  &__inner:not(.slick-initialized) .product-gallery__slide:not(:first-child) {
+    display: none;
+  }
+
   &__slide {
     padding-top: 100%;
     position: relative;
@@ -29,6 +33,10 @@ $center-padding: 28.6%;
   }
 
   @include mq($from: tablet) {
+    &__inner:not(.slick-initialized) {
+      padding: 0 40%;
+    }
+
     &__inner {
       width: 140%;
     }
