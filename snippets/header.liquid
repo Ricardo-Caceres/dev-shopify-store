@@ -14,7 +14,7 @@ Objects Referenced:
     </{% if template.name == 'index' %}h1{% else %}div{% endif %}>
     {% include 'form--currency' %}
     {% comment %} {% include 'linklist' with linklists['header-basic'] %} {% endcomment %}
-    {%- section 'header__menus' -%}
+    {%- section 'section--header-menus' -%}
     <a class="header-menu-item header-menu-item--search" href="/search">
       <span class="header-menu-item__copy">{{ 'header.search' | t }}</span>
       <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>

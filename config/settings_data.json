@@ -47,8 +47,8 @@
           "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-white.svg?575"
         }
       },
-      "header__menus": {
-        "type": "header__menus",
+      "section--header-menus": {
+        "type": "section--header-menus",
         "blocks": {
           "1570206738601": {
             "type": "menu",
