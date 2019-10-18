@@ -41,4 +41,16 @@ input[type="reset"] {
       color: $color-white;
     }
   }
+
+  &--tertiary {
+    background: $color-secondary;
+    border-color: $color-secondary;
+    color: $color-white;
+
+    &:hover,
+    &:focus {
+      background-color: $color-white;
+      color: $color-secondary;
+    }
+  }
 }

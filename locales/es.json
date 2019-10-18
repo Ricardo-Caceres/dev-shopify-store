@@ -1,5 +1,8 @@
 {
   "general": {
+    "social_media_sharing": {
+      "header": "Delicioso en todas sus redes"
+    },
     "accessibility": {
       "skip_to_content": "Saltar al contenido",
       "close_modal": "Cerrar (esc)",
@@ -64,10 +67,11 @@
       }
     },
     "newsletter_form": {
-      "newsletter_email": "Suscríbase a nuestra lista de correo",
-      "email_placeholder": "Dirección de correo electrónico",
-      "confirmation": "¡Gracias por suscribirte!",
-      "submit": "Suscribir"
+      "title": "Disfruta de una bandeja de entrada más sabrosa",
+      "text": "Ingresa tu correo electrónico para recibir promociones, aviso de nuevos productos, anuncios, recetas y más!",
+      "email_placeholder": "Ingresa tu Email",
+      "confirmation": "Thanks for subscribing!",
+      "submit": "Inscríbete"
     },
     "filters": {
       "show_more": "Mostrar más",
@@ -81,7 +85,8 @@
       "submit": "Cambiar moneda"
     },
     "footer": {
-      "copyright": "© {{ year }}"
+      "copyright": "©{{ year }} {{ shop }}",
+      "social_platform": "{{ name }} on {{ platform }}"
     }
   },
   "header": {

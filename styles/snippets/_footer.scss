@@ -1,27 +1,14 @@
-.site-footer {
-  @include wrapper;
-  align-items: center;
-  display: grid;
-  grid-gap: 1em;
-  grid-template-areas:
-    "newsletter"
-    "copyright"
-  ;
-  padding-bottom: 1em;
-  padding-top: 1em;
+.footer {
+  background-color: $color-neutral3;
+}
 
-  @include mq($from: laptop) {
-    grid-template-areas:
-      ". . . newsletter"
-      "copyright . . ."
-    ;
+.footer__content {
+  padding-top: 0.938em;
+  padding-bottom: 3.125em;
+  width: 100%;
+
+  @include mq($from: tablet) {
+    padding-top: 3.125em;
+    padding-bottom: 5em;
   }
-}
-
-.form--newsletter {
-  grid-area: newsletter;
-}
-
-.site-footer__copyright {
-  grid-area: copyright;
 }

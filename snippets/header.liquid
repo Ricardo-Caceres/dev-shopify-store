@@ -8,12 +8,11 @@ Objects Referenced:
 {%- endcomment -%}
 
 <header class="site-header">
-  <div class="site-header_wrapper js-main-menu js-menu-container">
+  <div class="site-header__wrapper js-main-menu js-menu-container">
     <{% if template.name == 'index' %}h1{% else %}div{% endif %} class="site-logo">
       {%- section 'header__logo' -%}
     </{% if template.name == 'index' %}h1{% else %}div{% endif %}>
     {% include 'form--currency' %}
-    {% comment %} {% include 'linklist' with linklists['header-basic'] %} {% endcomment %}
     {%- section 'section--header-menus' -%}
     <a class="header-menu-item header-menu-item--search" href="/search">
       <span class="header-menu-item__copy">{{ 'header.search' | t }}</span>

@@ -3,6 +3,8 @@
     "theme_color": "#ff0000",
     "logo": "",
     "favicon": "",
+    "klaviyo_company_id": "MDHB8a",
+    "klaviyo_newsletter_id": "KdB5Fy",
     "share_image": "",
     "share_facebook": true,
     "share_twitter": true,
@@ -105,6 +107,16 @@
           "1570206902941"
         ],
         "settings": {}
+      },
+      "footer": {
+        "type": "footer",
+        "settings": {
+          "facebook-link": "http:\/\/www.facebook.com",
+          "instagram-link": "http:\/\/www.insagram.com",
+          "youtube-link": "http:\/\/www.youtube.com",
+          "menu": "footer",
+          "copyright-logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-red.svg?798"
+        }
       }
     },
     "content_for_index": []

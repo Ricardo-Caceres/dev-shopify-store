@@ -36,7 +36,6 @@
 // ------------------------------
 @import './snippets/_availability.scss';
 @import './snippets/_form__status.scss';
-@import './snippets/_form--newsletter.scss';
 @import './snippets/_form--search.scss';
 @import './snippets/_footer.scss';
 @import './snippets/header/_header.scss';
@@ -44,10 +43,16 @@
 @import './snippets/header/_mega-menu.scss';
 @import './snippets/header/_mega-menu-header.scss';
 @import './snippets/header/_mega-menu-subitems.scss';
+@import './snippets/_newsletter.scss';
+@import './snippets/_footer-blocks.scss';
+@import './snippets/_footer-social.scss';
+@import './snippets/_footer-nav.scss';
+@import './snippets/_copyright.scss';
 @import './snippets/_line_item.scss';
 @import './snippets/_nav.scss';
 @import './snippets/_pricing.scss';
 @import './snippets/_taglist.scss';
+@import './snippets/_section.scss';
 
 // ------------------------------
 //  SECTIONS
