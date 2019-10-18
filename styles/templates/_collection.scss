@@ -1,9 +1,8 @@
-.collection {
+.collection__products,
+.collection__toolbar {
   @include wrapper;
 }
 
-.collection__description,
-.collection__image,
 .collection__toolbar {
   margin-bottom: 1em;
   margin-top: 1em;
@@ -34,4 +33,40 @@
 
 .collection__products {
   @include grid;
+}
+
+.collection-header {
+  position: relative;
+  overflow: hidden;
+  min-height: 4.625em;
+
+  &__content {
+    @include wrapper;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+
+  &__title {
+    margin: 0;
+
+    .collection-header--image & {
+      color: $color-white;
+    }
+  }
+
+  &__image {
+    max-height: 15em;
+    z-index: -1;
+
+    & > img {
+      left: 50%;
+      transform: translateX(-50%);
+      width: auto;
+    }
+  }
 }
