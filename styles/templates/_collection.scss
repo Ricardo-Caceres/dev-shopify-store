@@ -53,10 +53,10 @@
 
   &__title {
     margin: 0;
-  }
 
-  &--image &__title {
-    color: $color-white;
+    .collection-header--image & {
+      color: $color-white;
+    }
   }
 
   &__image {
