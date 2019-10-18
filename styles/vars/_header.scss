@@ -1,0 +1,27 @@
+$header_height_mobile: 5em;
+$header_height_tablet: 8em;
+$header_height_desktop: 5em;
+
+@mixin header_flyout {
+  @include transition(0.4s ease, visibility, transform);
+
+  position: absolute;
+  visibility: hidden;
+  transform: translateX(100%);
+  pointer-events: none;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: $color-white;
+
+  &:not(.is-child-open) {
+    overflow-x: hidden;
+  }
+
+  &.is-open {
+    transform: translateX(0);
+    visibility: visible;
+    pointer-events: auto;
+  }
+}
