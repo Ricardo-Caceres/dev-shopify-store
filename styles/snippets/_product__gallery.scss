@@ -57,14 +57,16 @@ $center-padding: 28.6%;
       left: $center-padding;
       right: $center-padding;
     }
+  }
 
+  @include mq($from: tablet, $and: '(hover: hover)') {
     .slick-dots,
     .slick-arrow {
       opacity: 0;
       transition: opacity 0.4s ease;
     }
 
-    &:hover{
+    &:hover {
       .slick-dots,
       .slick-arrow {
         opacity: 1;
