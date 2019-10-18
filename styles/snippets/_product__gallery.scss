@@ -33,12 +33,12 @@ $center-padding: 28.6%;
   }
 
   @include mq($from: tablet) {
-    &__inner:not(.slick-initialized) {
-      padding: 0 40%;
-    }
-
     &__inner {
       width: 140%;
+
+      &:not(.slick-initialized) {
+        padding: 0 40%;
+      }
     }
 
     .slick-prev {
@@ -58,13 +58,17 @@ $center-padding: 28.6%;
       right: $center-padding;
     }
 
-    .slick-dots, .slick-arrow {
+    .slick-dots,
+    .slick-arrow {
       opacity: 0;
       transition: opacity 0.4s ease;
     }
 
-    &:hover .slick-dots, &:hover .slick-arrow {
-      opacity: 1;
+    &:hover{
+      .slick-dots,
+      .slick-arrow {
+        opacity: 1;
+      }
     }
   }
 }
