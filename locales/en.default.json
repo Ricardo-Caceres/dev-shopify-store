@@ -64,7 +64,8 @@
       }
     },
     "newsletter_form": {
-      "newsletter_email": "Subscribe to our mailing list",
+      "title": "Subscribe to our mailing list",
+      "text": "Enter your email to get free shipping, promotions, new product announcements, recipes, and more!",
       "email_placeholder": "Email address",
       "confirmation": "Thanks for subscribing!",
       "submit": "Subscribe"
@@ -302,6 +303,7 @@
       "create_account": "Create account"
     },
     "footer": {
+      "copyright": "©{{ year }} {{ shop }}",
       "social_platform": "{{ name }} on {{ platform }}"
     }
   },

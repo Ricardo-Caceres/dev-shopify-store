@@ -1,0 +1,130 @@
+.section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 39.063em;
+
+  // #todo remove this when content is done properly
+  h2 {
+    margin-top: 0;
+  }
+
+  &--popout {
+    position: relative;
+    margin: -2em 2em;
+    z-index: 1;
+  }
+
+  &--light {
+    color: $color-white;
+  }
+
+  &__rellax-wrapper {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__background {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    &--desktop {
+      display: none;
+
+      @include mq($from: tablet) {
+        display: block;
+      }
+    }
+
+    &--mobile {
+      @include mq($from: tablet) {
+        display: none;
+      }
+    }
+  }
+
+  &__background-image {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center center;
+
+    .section--background-left & {
+      object-position: left center;
+    }
+
+    .section--background-right & {
+      object-position: right center;
+    }
+  }
+
+  &__content {
+    position: relative;
+    text-align: center;
+    z-index: 1;
+    padding-top: 2.5rem;
+  }
+
+  &__title,
+  .button,
+  &__img-wrapper,
+  &__paragraph,
+  &__search {
+    margin-bottom: 2.5rem;
+  }
+
+  &__title {
+    font-size: 1.500em;
+    text-align: center;
+    line-height: 1.42;
+
+    &--default {
+      font-weight: 500;
+
+      @include mq($from: tablet) {
+        font-size: 2.250em;
+        line-height: 1.39;
+      }
+    }
+
+    &--hero {
+      font-weight: 700;
+
+      @include mq($from: tablet) {
+        font-size: 2.875em;
+        line-height: 1.3;
+      }
+    }
+  }
+
+  &__paragraph {
+    max-width: 22.813em;
+    margin-top: 0;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  &__img-wrapper {
+    img {
+      display: block;
+      margin: 0 auto;
+    }
+  }
+
+  &__search-input {
+    border-radius: 1.944em;
+    border: 0.222em solid $color-secondary;
+    font-size: 1.125em;
+    height: 2.994em;
+    padding: 0.278em 1.667em;
+
+    &::placeholder {
+      font-weight: 300;
+    }
+  }
+}

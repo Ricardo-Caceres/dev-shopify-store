@@ -1,0 +1,75 @@
+  <div class="
+      {% if section.settings.fade_in %}js-scroll-reveal {% endif %}
+      {% if section.settings.parallax and section.settings.popout %}section__rellax-wrapper{% endif %}"
+    {% if section.settings.background_color %} style="background-color: {{ section.settings.background_color }}"{% endif %}
+    >
+    <section class="section
+      {% if section.settings.light %} section--light{% endif %}
+      {% if section.settings.popout %} section--popout{% endif %}
+      {% if section.settings.parallax and section.settings.popout %} js-rellax{% endif %}
+      section--background-{{section.settings.background_alignment}}"
+    >
+      {% if section.settings.background_image %}
+      {% comment %}
+        Checks if mobile background is present so that if it is not, the desktop background is used for both.
+      {% endcomment %}
+        <div class="section__background{% if section.settings.background_image_mb %} section__background--desktop{% endif %}">
+          <img src="{{ section.settings.background_image | img_url: '1920x' }}" alt="" class="section__background-image">
+        </div>
+      {% endif %}
+
+      {% if section.settings.background_image_mb %}
+        <div class="section__background section__background--mobile">
+          <img src="{{ section.settings.background_image_mb | img_url: '960x' }}" alt="" class="section__background-image">
+        </div>
+      {% endif %}
+
+      <div class="section__content">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+
+            {%- when 'heading' -%}
+
+              <h2 class="section__title section__title--{{ block.settings.style }}">{{ block.settings.heading }}</h2>
+
+            {%- when 'paragraph' -%}
+
+              <p class="section__paragraph">{{ block.settings.paragraph }}</p>
+
+            {%- when 'search' -%}
+
+              <div class="section__search">
+                <form  action="/search" method="get" role="search">
+                  <input class="section__search-input" id="block{{ block.id }}" type="text" placeholder="{{ 'general.search.placeholder' | t }}" name="q" value="{{ search.terms | escape }}" autocomplete="off"/>
+                </form>
+              </div>
+
+            {%- when 'image' -%}
+
+              {%- if block.settings.image -%}
+
+                {%- if block.settings.image_size -%}
+                  {%- assign image_size = block.settings.image_size | append: 'x' -%}
+                {%- else -%}
+                  {%- assign image_size = '300x' -%}
+                {%- endif -%}
+
+                <div class="section__img-wrapper">
+                  <img src="{{ block.settings.image | img_url: image_size }}" alt="{{ block.settings.image.alt }}" />
+                </div>
+              {%- endif -%}
+
+            {%- when 'button' -%}
+
+              {%- if block.settings.button_link and block.settings.button_text != blank -%}
+                <a href="{{ block.settings.button_link }}" class="button button--{{ block.settings.button_style }}">
+                  {{ block.settings.button_text }}
+                </a>
+              {% endif %}
+
+            {%- else -%}
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </section>
+  </div>

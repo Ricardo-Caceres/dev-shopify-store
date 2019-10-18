@@ -1,0 +1,21 @@
+.copyright {
+  padding-top: 0.313em;
+
+  &__logo {
+    display: block;
+    margin: 0 auto;
+    height: 1.625em;
+
+    @include mq($from: tablet) {
+      height: 3.188em;
+      margin: 0 auto;
+    }
+  }
+
+  &__text {
+    color: $color-white;
+    display: block;
+    margin-top: 0.625em;
+    text-align: center;
+  }
+}
