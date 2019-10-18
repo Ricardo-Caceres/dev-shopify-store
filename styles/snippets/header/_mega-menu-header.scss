@@ -1,0 +1,36 @@
+.mega-header {
+  display: grid;
+  grid-template-columns: 1.875em 1fr 1.875em;
+  padding: 0.625em;
+  border-bottom: 1px solid $color-border;
+
+  @include mq($from: tablet) {
+    display: none;
+  }
+
+  &__item {
+    background: transparent;
+    padding: 0;
+
+    & > svg {
+      height: 1.875em;
+      width: 1.875em;
+      display: block;
+
+      path, g {
+        stroke: $color-black;
+      }
+    }
+
+    &--back svg {
+      transform: rotateZ(90deg);
+    }
+
+    &--title {
+      align-self: center;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.125em;
+    }
+  }
+}

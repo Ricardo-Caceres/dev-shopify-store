@@ -1,0 +1,112 @@
+<nav class="header-nav">
+  <div class="header-nav__menu">
+    <button class="header-nav__menu-item">{%- include 'icon' with 'search' -%}</button>
+    <a class="header-nav__menu-item" href="/account" title="{{ 'header.account' | t }}">{%- include 'icon' with 'account' -%}</a>
+    <button class="header-nav__menu-item js-menu-action" data-menu-action="close">{%- include 'icon' with 'close' -%}</button>
+  </div>
+  <ul class="header-nav__items">
+    {%- for block in section.blocks -%}
+      {%- capture menu_content -%}
+        {%- unless block.settings.icon == blank -%}
+          <img class="header-nav__icon" src="{{ block.settings.icon }}" alt="{{ block.settings.title | escape }}"/>
+        {%- endunless -%}
+        <h2 class="header-nav__title">{{ block.settings.title }}</h2>
+        <div class="header-nav__subtitle">{{ block.settings.subtitle }}</div>
+      {%- endcapture -%}
+
+      {%- if block.type == 'link' -%}
+        <li class="header-nav__item-wrapper">
+          <a class="header-nav__item" href="{{ block.settings.url }}" title="{{ block.settings.title | escape }}">
+            <div class="header-nav__content">{{- menu_content -}}</div>
+          </a>
+        </li>
+      {%- else -%}
+        <li class="header-nav__item-wrapper js-menu-container">
+          <div class="header-nav__item header-nav__item--mega-menu">
+            <button class="header-nav__content js-menu-action" data-menu-action="open">{{- menu_content -}}</button>
+            <div class="mega-menu js-menu">
+              <div class="mega-menu__container">
+                {%- include 'header__mega-header' with block.settings.title -%}
+                <div class="mega-menu__menu mega-menu__menu--featured">
+                  <ul class="mega-menu__menu-container">
+                    {%- include 'linklist--mega-menu-items' with linklists[block.settings.featured] -%}
+                  </ul>
+                </div>
+                <div class="mega-menu__menu">
+                  <ul class="mega-menu__menu-container">
+                    {%- include 'linklist--mega-menu-items' with linklists[block.settings.main] -%}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</nav>
+{% schema %}
+{
+  "name": "Header Main Menu",
+  "class": "header-nav__wrapper js-menu",
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Header Link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Link Title"
+        },
+        {
+          "type": "richtext",
+          "id": "subtitle",
+          "label": "Link Description"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link URL"
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Link Icon URL"
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Header Menu",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Menu Title"
+        },
+        {
+          "type": "richtext",
+          "id": "subtitle",
+          "label": "Menu Description"
+        },
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Menu Icon URL"
+        },
+        {
+          "type": "link_list",
+          "id": "featured",
+          "label": "Featured Menu"
+        },
+        {
+          "type": "link_list",
+          "id": "main",
+          "label": "Main Menu"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

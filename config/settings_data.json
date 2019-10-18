@@ -49,15 +49,15 @@
           "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-white.svg?575"
         }
       },
-      "header__menus": {
-        "type": "header__menus",
+      "section--header-menus": {
+        "type": "section--header-menus",
         "blocks": {
           "1570206738601": {
             "type": "menu",
             "settings": {
               "title": "Compras",
               "subtitle": "<p>&iexcl;Compre la deliciosa comida de Wild Fork!<\/p>",
-              "icon": "",
+              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/basket-for-button.svg?1607",
               "featured": "mega-menu-featured",
               "main": "mega-menu-main"
             }
@@ -66,9 +66,9 @@
             "type": "link",
             "settings": {
               "title": "Como Funciona",
-              "subtitle": "<p>Obtenga informaci&oacute;n sobre pedidos,<\/p>\n<p>entregas y recogida en la tienda<\/p>",
-              "url": "",
-              "icon": ""
+              "subtitle": "<p>Obtenga informaci&oacute;n sobre pedidos,<br>entregas y recogida en la tienda<\/p>",
+              "url": "shopify:\/\/pages\/design-guide",
+              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/cook-question.svg?1607"
             }
           },
           "1570206824563": {
@@ -76,7 +76,7 @@
             "settings": {
               "title": "Nuestra Historia",
               "subtitle": "<p>Descubra por qu&eacute; Wild Fork es el<\/p>\n<p>mejor en carnes y comestibles<\/p>",
-              "url": "",
+              "url": "shopify:\/\/blogs\/news\/camarones-al-mojo-de-ajo",
               "icon": ""
             }
           },
@@ -85,8 +85,8 @@
             "settings": {
               "title": "Recetas",
               "subtitle": "<p>Obtenga sugerencias de comidas, consejos y recetas.<\/p>",
-              "url": "",
-              "icon": ""
+              "url": "shopify:\/\/pages\/donde-estamos",
+              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/knife-and-fork.svg?1607"
             }
           },
           "1570206902941": {
@@ -94,8 +94,8 @@
             "settings": {
               "title": "Tiendas",
               "subtitle": "<p>Visita nuestras tiendas<\/p>",
-              "url": "",
-              "icon": ""
+              "url": "shopify:\/\/products\/alitas-de-pollo-buffalo",
+              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/directions.svg?1607"
             }
           }
         },
