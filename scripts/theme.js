@@ -25,3 +25,4 @@
 // PARTIALS
 // ------------------------------
 //=require partials/product__gallery.js
+//=require partials/newsletter.js
