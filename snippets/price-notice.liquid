@@ -1,0 +1,31 @@
+{%- comment -%}
+  PRODUCT PRICE NOTICE
+
+  Generates the price notice popup for product tiles and PDP.
+{%- endcomment -%}
+
+{%- assign price_notice = price_notice | default: product -%}
+{%- assign variant = price_notice.selected_or_first_available_variant -%}
+{%- assign price_notice_id = price_notice_id | default: blank -%}
+{%- assign price_per_unit = price_per_unit | default: blank -%}
+{%- assign weight = weight | default: blank -%}
+
+{%- capture product_weight -%}{% include 'product_weight' with price_notice -%}{%- endcapture -%}
+
+<div {% if price_notice_id != blank %}id="{{ price_notice_id }}"{% endif %} class="tooltip-content">
+  {%- if settings.price_notice_title -%}
+    <span class="tooltip-title">{{ settings.price_notice_title }}</span>
+  {%- endif -%}
+  {%- if settings.price_notice_body -%}
+    <p class="tooltip-body">{{ settings.price_notice_body }}</p>
+  {%- endif -%}
+
+  {%- if price_notice != blank -%}
+    {%- assign price_notice_estimate = variant.metafields.wildfox.net_weight | times: price_per_unit | times: 100 | money -%}
+    <span class="price-estimate">Price estimate: {{ price_notice_estimate }} = ({{ price_per_unit | times: 100 | money }}/{{- weight_unit -}}&nbsp;X&nbsp;{{- weight -}})</span>
+  {%- endif -%}
+</div>
+
+{%- assign price_notice = blank -%}
+{%- assign price_notice_id = blank -%}
+{%- assign price_notice_variant = blank -%}

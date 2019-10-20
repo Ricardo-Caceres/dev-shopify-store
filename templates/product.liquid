@@ -9,7 +9,10 @@ Objects Referenced:
 
 {%- endcomment -%}
 
+{% assign product_subtitle = product.metafields.wildfox.product_sub %}
+
 {%- include 'product__gallery' -%}
+
 {% include 'product__classes' with base_class: 'product' %}
 <article class="{{ product_classes }}">
   <div class="product__content">
@@ -18,7 +21,10 @@ Objects Referenced:
     <div class="product__info-wrapper">
       <img src="{{ product.featured_image | img_url: '550x' }}" alt="{{ product.title }}" class="product__info-background">
       <div class="product__info">
-        <h1 class="product__title">{{ product.title }}</h1>
+        <h1 class="product__title {% if product_subtitle != blank %} product__title--with-subtitle {% endif %}">{{ product.title }}</h1>
+        {% if product_subtitle != blank %}
+          <h2 class="product__subtitle">{{ product_subtitle }}</h2>
+        {% endif %}
 
         {% assign quantityUnitsPieces = product.metafields.wildfox.quantity_units_pieces | ceil %}
 
@@ -38,6 +44,13 @@ Objects Referenced:
 
         <div class="product__price">
           {{ product.metafields.wildfox.display_price | money }}
+
+          {% if product.metafields.wildfox.variable_weight == 'true' %}
+            <div class="tooltip">
+              <i class="icon icon-help js-tooltip">?</i>
+              {% include 'price-notice' with product_price, price_per_unit: price_per_unit, weight: product_weight %}
+            </div>
+          {% endif %}
         </div>
         {% include 'form--product' %}
 

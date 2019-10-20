@@ -60,6 +60,17 @@
       font-size: 1.875em;
       line-height: 1.53;
     }
+
+    &--with-subtitle {
+      margin-bottom: 0;
+    }
+  }
+
+  &__subtitle {
+    font-size: 0.750em;
+    color: $color-neutral4;
+    margin-bottom: 1.875rem;
+    margin-top: 0;
   }
 
   &__portion,
