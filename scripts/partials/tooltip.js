@@ -6,7 +6,6 @@
       data: {
         id: 'tooltip-target'
       },
-      arrow: '.tooltip-arrow'
     });
 
     $(tooltip.selector).each(function() {

@@ -21,8 +21,7 @@
   {%- endif -%}
 
   {%- if price_notice != blank -%}
-    {%- assign price_notice_estimate = variant.metafields.wildfox.net_weight | times: price_per_unit | times: 100 | money -%}
-    <span class="price-estimate">Price estimate: {{ price_notice_estimate }} = ({{ price_per_unit | times: 100 | money }}/{{- weight_unit -}}&nbsp;X&nbsp;{{- weight -}})</span>
+    <span class="price-estimate">Price estimate: {{ product.metafields.wildfox.display_price | money }}/kg = ({{ product.metafields.wildfox.price_per_unit | times: 100 | money }}&nbsp;X&nbsp;{{- product.metafields.wildfox.net_weight -}}&nbsp;kg)</span>
   {%- endif -%}
 </div>
 

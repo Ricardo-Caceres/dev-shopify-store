@@ -55,6 +55,33 @@
     ]
   },
   {
+    "name": "Product",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Price Notice"
+      },
+      {
+        "type": "checkbox",
+        "id": "price_notice",
+        "label": "Price Notice Tooltip",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "price_notice_title",
+        "label": "Price Notice Title",
+        "default": "* Price Estimate"
+      },
+      {
+        "type": "textarea",
+        "id": "price_notice_body",
+        "label": "Price Notice Body",
+        "default": "The price of individual products may vary based on weight.  However, your credit card will only be charged for the actual weight of the product."
+      }
+    ]
+  },
+  {
     "name": "Social media",
     "settings": [
       {

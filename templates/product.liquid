@@ -47,7 +47,9 @@ Objects Referenced:
 
           {% if product.metafields.wildfox.variable_weight == 'true' %}
             <div class="tooltip">
-              <i class="icon icon-help js-tooltip">?</i>
+              <span class="tooltip__icon js-tooltip">
+                {% include 'icon' with 'help' %}
+              </span>
               {% include 'price-notice' with product_price, price_per_unit: price_per_unit, weight: product_weight %}
             </div>
           {% endif %}

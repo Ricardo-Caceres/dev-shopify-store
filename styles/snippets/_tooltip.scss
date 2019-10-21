@@ -7,6 +7,17 @@
   position: relative;
 }
 
+.tooltip__icon {
+  svg {
+    height: 0.833em;
+    width: 0.833em;
+
+    path {
+      fill: $color-neutral4;
+    }
+  }
+}
+
 .tooltip-content {
   display: none;
 
@@ -16,14 +27,14 @@
 
   .tooltip-title {
     display: block;
-    font-size: 1.4rem;
+    font-size: 0.875rem;
     font-weight: 700;
     text-transform: uppercase;
     text-align: left;
   }
 
   .tooltip-body {
-    font-size: 1.2rem;
+    font-size: 0.875rem;
     line-height: normal;
     text-align: justify;
     margin: 0;
@@ -79,6 +90,9 @@
   }
 
   .tippy-tooltip {
+    color: $color-black;
+    text-align: left;
+
     &.custom-theme {
       background-color: $color-white;
       padding: 15px;
