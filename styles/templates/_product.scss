@@ -2,9 +2,8 @@
   background-color: $color-tertiary;
 
   &__content {
-
-    @include mq($from: tablet) {
-      display: flex;
+    @include mq($from: tablet-w) {
+      position: relative;
     }
   }
 
@@ -13,40 +12,37 @@
     padding: 1.250em;
     position: relative;
 
-    @include mq($from: tablet) {
-      max-width: 34.375em;
-      width: 50%;
-    }
-  }
-
-  &__info-background {
-    display: none;
-
-    @include mq($from: tablet) {
-      display: block;
-      position: absolute;
-      top: 0;
-      left: 0;
-      object-fit: cover;
-      object-position: center center;
+    @include mq($from: tablet-w) {
+      display: flex;
       height: 100%;
-      width: 100%;
-      z-index: 0;
+      width: 40%;
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
     }
   }
 
   &__info {
     background-color: $color-white;
     box-shadow: 0 0.125em 0.250em 0 rgba(0, 0, 0, 0.5);
+    margin-top: -3.125em;
     padding: 1.875em;
     text-align: center;
     width: 100%;
 
-    @include mq($from: tablet) {
+    @include mq($from: tablet-w) {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: 0;
       box-shadow: none;
-      padding: 4.063em 2.813em;
-      position: relative;
       z-index: 2;
+    }
+
+    @include mq($from: laptop) {
+
+      padding: 4.063em 2.813em;
     }
   }
 
@@ -56,7 +52,7 @@
     line-height: 1.42;
     margin: 0 0 0.938em;
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop) {
       font-size: 1.875em;
       line-height: 1.53;
     }
@@ -76,7 +72,7 @@
 
   &__portion,
   &__qty-weight {
-    @include mq($from: tablet) {
+    @include mq($from: laptop) {
       font-size: 1.125em;
       line-height: 1.89;
     }
@@ -88,7 +84,7 @@
         display: inline-block;
         content: '|';
 
-        @include mq($from: tablet) {
+        @include mq($from: laptop) {
           margin: 0 0.556em;
         }
       }
@@ -102,16 +98,24 @@
     margin-top: 0.625em;
     margin-bottom: 1.250em;
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop) {
       margin-bottom: 1.667em;
     }
   }
 
   .form--product {
-    @include mq($from: tablet) {
+    @include mq($from: laptop) {
       display: flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .form-actions {
+      margin-top: 1.875em;
+
+      @include mq($from: laptop) {
+        margin-top: 0;
+      }
     }
   }
 
@@ -123,7 +127,7 @@
     position: relative;
     width: 8.750em;
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop) {
       margin: 0 2.188em 0 0;
     }
 
@@ -150,20 +154,20 @@
     margin: 1.875em auto;
     background-color: $color-neutral4;
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop) {
       margin: 3.750em auto;
     }
   }
 
   &__short-text {
-    @include mq($from: tablet) {
+    @include mq($from: laptop) {
       font-size: 1.125em;
     }
 
     + .product__more-info-link {
       margin-top: 1.875em;
 
-      @include mq($from: tablet) {
+      @include mq($from: laptop) {
         margin-top: 1.250em;
       }
     }
@@ -194,7 +198,6 @@
   &__description {
     grid-area: description;
   }
-
 }
 
 .form--product {
