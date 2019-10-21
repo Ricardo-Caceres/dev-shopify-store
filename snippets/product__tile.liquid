@@ -9,7 +9,7 @@ Objects Referenced:
 
 {% include 'product__classes' with base_class: 'product-tile product-tile--collection js-product-gallery-tile' %}
 <article class="{{ product_classes }}">
-  <a class="product-tile__link product-tile__gallery-wrapper" href="{{ product.url | within: collection }}">
+  <a class="product-tile__link product-tile__gallery-wrapper" href="{{ product.url | within: collection }}" title="{{ product.title | escape }}">
     <ul class="product-tile__gallery">
       {%- for image in product.images -%}
         <li class="product-tile__gallery-image">
@@ -34,8 +34,16 @@ Objects Referenced:
     {%- endif -%}
   </a>
   <h2 class="product-tile__title">
-    <a class="product-tile__link" href="{{ product.url | within: collection }}">{{ product.title }}</a>
+    <a class="product-tile__link" href="{{ product.url | within: collection }}" title="{{ product.title | escape }}">{{ product.title }}</a>
+    {%- unless product.metafields.wildfox.product_sub == blank -%}
+      <small class="product-tile__subtitle">{{ product.metafields.wildfox.product_sub }}</small>
+    {%- endunless -%}
   </h2>
-  {% include 'product__pricing' %}
-  {% include 'product__availability' %}
+  <div class="product-tile__details">
+    <div class="product-tile__portion">
+      {{ product.metafields.wildfox.quantity_units_pieces }} {{ 'products.product.unit_pieces' | t: count: quantityUnitsPieces }}
+    </div>
+    {% include 'product__pricing' %}
+  </div>
+
 </article>

@@ -4,6 +4,9 @@
 .product-tile--collection {
   $this: '.product-tile';
 
+  display: flex;
+  flex-direction: column;
+
   &.is-show-preview #{$this}__gallery {
     transform: translateX(-50%);
   }
@@ -28,6 +31,7 @@
       width: 100%;
       overflow: hidden;
       display: block;
+      position: relative;
     }
 
     &-image {
@@ -54,6 +58,31 @@
         visibility: hidden;
       }
     }
+  }
+
+  #{$this}__title {
+    font-size: 1.8em;
+    margin: 0.5em 0;
+    flex-grow: 1;
+
+    & > a {
+      text-decoration: none;
+    }
+
+    @include mq($from: tablet) {
+      font-size: 2em;
+    }
+
+    @include mq($from: laptop) {
+      font-size: 2.4em;
+    }
+  }
+
+  #{$this}__subtitle {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 300;
+    font-style: italic;
   }
 }
 
