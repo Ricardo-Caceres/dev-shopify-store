@@ -2,43 +2,94 @@
 }
 
 .product-tile--collection {
-	$this: '.product-tile';
+  $this: '.product-tile';
 
-	&:hover #{$this}__gallery {
-		transform: translateX(-50%);
-	}
+  &.is-show-preview #{$this}__gallery {
+    transform: translateX(-50%);
+  }
 
-	#{$this}__gallery {
-		width: 200%;
-		display: flex;
-		transition: transform 0.4s ease;
+  @include mq($from: tablet, $and: '(hover: hover)') {
+    &.is-show-preview:not(:hover) #{$this}__gallery {
+      transform: translateX(0);
+    }
 
-		&-wrapper {
-			width: 100%;
-			overflow: hidden;
-			display: block;
-		}
+    &.is-gallery-candidate:hover #{$this}__gallery {
+      transform: translateX(-50%);
+    }
+  }
 
-		&-image {
-			width: 50%;
-			position: relative;
-		}
-	}
+  #{$this}__gallery {
+    @include ul--discrete;
+    width: 200%;
+    display: flex;
+    transition: transform 0.4s ease;
 
-	#{$this}__image {
-		&--lazyload {
-			position: absolute;
-			top: 0;
-			transition: opacity 0.4s ease;
-			opacity: 0;
-		}
+    &-wrapper {
+      width: 100%;
+      overflow: hidden;
+      display: block;
+    }
 
-		&.loaded {
-			opacity: 1;
+    &-image {
+      width: 50%;
+      position: relative;
+    }
+  }
 
-			& + #{$this}__image--placeholder {
-				visibility: hidden;
-			}
-		}
-	}
+  #{$this}__image {
+    &--lazyload {
+      position: absolute;
+      top: 0;
+      transition: opacity 0.4s ease;
+      opacity: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    &.loaded {
+      opacity: 1;
+
+      & + #{$this}__image--placeholder {
+        visibility: hidden;
+      }
+    }
+  }
+}
+
+.product-tile-dots {
+  @include ul--discrete;
+
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+
+  li {
+    display: inline-block;
+    margin: 0 5px;
+  }
+
+  button {
+    background-color: transparent;
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 100%;
+    border: 1px solid $color-white;
+    font-size: 0;
+    padding: 0;
+  }
+
+  .product-tile:not(.is-show-preview) & li:first-child button {
+    background-color: $color-accent;
+  }
+
+  .product-tile.is-show-preview & li:last-child button {
+    background-color: $color-accent;
+  }
+
+  @include mq($from: tablet, $and: '(hover: hover)') {
+    display: none;
+  }
 }

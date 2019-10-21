@@ -7,12 +7,12 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{% include 'product__classes' with base_class: 'product-tile product-tile--collection' %}
+{% include 'product__classes' with base_class: 'product-tile product-tile--collection js-product-gallery-tile' %}
 <article class="{{ product_classes }}">
   <a class="product-tile__link product-tile__gallery-wrapper" href="{{ product.url | within: collection }}">
-    <div class="product-tile__gallery">
-      {% for image in product.images %}
-        <div class="product-tile__gallery-image">
+    <ul class="product-tile__gallery">
+      {%- for image in product.images -%}
+        <li class="product-tile__gallery-image">
           <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
             class="product-tile__image product-tile__image--lazyload js-lazy-load"
             data-src="{{ image | img_url: '500x500' | crop: 'center' }}"
@@ -20,12 +20,18 @@ Objects Referenced:
           <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
             class="product-tile__image product-tile__image--placeholder"
             alt="{{ product_tile.title | escape }} - {{ image.alt | escape }}"/>
-        </div>
+        </li>
         {%- if forloop.index0 == 1 -%}
           {%- break -%}
         {% endif %}
-      {% endfor %}
-    </div>
+      {%- endfor -%}
+    </ul>
+    {%- if product.images.size > 1 -%}
+      <ul class="product-tile-dots">
+        <li role="presentation"><button type="button" role="tab">1</button></li>
+        <li role="presentation"><button type="button" role="tab">2</button></li>
+      </ul>
+    {%- endif -%}
   </a>
   <h2 class="product-tile__title">
     <a class="product-tile__link" href="{{ product.url | within: collection }}">{{ product.title }}</a>
