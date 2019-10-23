@@ -1,0 +1,42 @@
+  <section class="hero-section
+    {% if section.settings.light %} hero-section--light {% endif %}
+    hero-section--background-{{section.settings.background_alignment}}"
+    style="min-height: {{ section.settings.height }}px"
+  >
+    {% if section.settings.background_image %}
+    {% comment %}
+      Checks if mobile background is present so that if it is not, the desktop background is used for both.
+    {% endcomment %}
+      <div class="section__background{% if section.settings.background_image_mb %} hero-section__background--desktop{% endif %}">
+        <img src="{{ section.settings.background_image | img_url: '1920x' }}" alt="" class="hero-section__background-image">
+      </div>
+    {% endif %}
+
+    {% if section.settings.background_image_mb %}
+      <div class="section__background section__background--mobile">
+        <img src="{{ section.settings.background_image_mb | img_url: '960x' }}" alt="" class="section__background-image">
+      </div>
+    {% endif %}
+
+    <div class="hero-section__content">
+      {%- unless section.settings.title == blank -%}
+        <h1 class="hero-section__title">{{ section.settings.title }}</h1>
+      {%- endunless -%}
+
+      {%- unless section.settings.text == blank -%}
+        <p class="hero-section__text">{{ section.settings.text }}</p>
+      {%- endunless -%}
+
+      {%- if section.settings.image -%}
+        <div class="hero-section__img-wrapper">
+          <img src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.image.alt }}" />
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.button_link and section.settings.button_text != blank -%}
+        <a href="{{ section.settings.button_link }}" class="button button--{{ section.settings.button_style }}">
+          {{ section.settings.button_text }}
+        </a>
+      {% endif %}
+    </div>
+  </section>
