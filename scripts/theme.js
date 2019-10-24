@@ -25,6 +25,7 @@
 // PARTIALS
 // ------------------------------
 //=require partials/product__gallery.js
+//=require partials/testimonials.js
 //=require partials/hamburger-menu.js
 //=require partials/newsletter.js
 //=require partials/section-parallax.js

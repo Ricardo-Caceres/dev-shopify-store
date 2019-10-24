@@ -1,0 +1,21 @@
+.testimonials {
+  position: relative;
+  width: 100%;
+
+  &__title {
+    font-size: 1.125em;
+    font-weight: 300;
+    line-height: 2.78;
+    letter-spacing: 1.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  &__slider {
+    z-index: 2;
+  }
+
+  &__slide {
+    width: 100%;
+  }
+}
