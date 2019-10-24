@@ -26,7 +26,7 @@
   }
   $(() => {
     let flyout = document.querySelector('.js-cart-flyout');
-    let triggers = document.querySelectorAll('.js-cart-flyout-open')
+    let triggers = document.querySelectorAll('.js-cart-flyout-open');
     new CartFlyout(flyout, triggers);
   });
 })(window.theme = window.theme || {}, jQuery);

@@ -11,4 +11,6 @@
 //=require vendors/jquery.zoom.min.js
 //=require vendors/rellax.min.js
 //=require vendors/scroll-reveal.min.js
+// TODO: Make sure to switch to prod vue
 //=require vendors/vue.dev.js
+//=require vendors/shopify-option-selection.js
