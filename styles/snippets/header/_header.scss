@@ -172,6 +172,20 @@
   }
 }
 
+.header-menu-item--flyout-hover {
+  display: none;
+
+  @include mq($from: tablet) {
+    display: flex;
+  }
+}
+
+.header-menu-item--flyout-click {
+  @include mq($from: tablet) {
+    display: none;
+  }
+}
+
 .header-menu-item--hamburger {
   grid-area: hamburger;
   background: transparent;

@@ -1,0 +1,21 @@
+<div class="cart-flyout__wrapper js-cart-flyout">
+  <aside class="cart-flyout">
+    <div class="cart-flyout-header">
+      <button class="cart-flyout-header__close js-close-flyout">
+        {%- include 'icon' with 'close' -%}
+      </button>
+      <span class="cart-flyout-header__cart">
+        {%- include 'icon' with 'cart' -%}
+        <span class="cart-flyout-header__count">{{ cart.item_count }}</span>
+      </span>
+      <div class="cart-flyout-header__subtotal">
+        Subtotal<span class="cart-flyout-header__subtotal-price">{{ cart.total_price | money }}</span>
+      </div>
+    </div>
+    <div>
+    </div>
+    <div>
+      <a href="/checkout">Checkout</a>
+    </div>
+  </aside>
+</div>

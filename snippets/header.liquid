@@ -28,7 +28,11 @@ Objects Referenced:
       {%- endunless -%}
       <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
     </a>
-    <a class="header-menu-item header-menu-item--cart" href="/cart">
+    <a class="header-menu-item header-menu-item--cart header-menu-item--flyout-hover js-cart-flyout-open" data-trigger-event="mouseover" href="/cart">
+      <span class="header-menu-item__copy">{{ cart.total_price | money }}</span>
+      <span class="header-menu-item__icon">{%- include 'icon' with 'cart' -%}</span>
+    </a>
+    <a class="header-menu-item header-menu-item--cart header-menu-item--flyout-click js-cart-flyout-open" data-trigger-event="click" href="/cart">
       <span class="header-menu-item__copy">{{ cart.total_price | money }}</span>
       <span class="header-menu-item__icon">{%- include 'icon' with 'cart' -%}</span>
     </a>
@@ -36,5 +40,6 @@ Objects Referenced:
       <span class="header-menu-item__icon">{%- include 'icon' with 'hamburger' -%}</span>
     </button>
   </div>
+  {%- include 'cart--flyout' -%}
   {% include 'shop__schema' %}
 </header>
