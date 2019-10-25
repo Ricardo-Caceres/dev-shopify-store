@@ -2,16 +2,25 @@
   @include transition(0.4s ease, transform, visibility);
 
   position: fixed;
-  top: $header_height_desktop;
+  top: 0;
   right: 0;
   bottom: 0;
-  width: 26em;
+  width: 100%;
   background-color: $color-white;
   transform: translateX(100%);
   visibility: hidden;
-  z-index: -2; // Appear behind the mega menu
   display: flex;
   flex-direction: column;
+
+  @include mq($from: tablet) {
+    width: 26em;
+    top: $header_height_tablet;
+    z-index: -2; // Appear behind the mega menu
+  }
+
+  @include mq($from: laptop) {
+    top: $header_height_desktop;
+  }
 
   .is-shown & {
     transform: translateX(0);
@@ -24,14 +33,22 @@
 
       content: '';
       position: fixed;
-      top: $header_height_desktop;
+      top: 0;
       right: 0;
       bottom: 0;
       left: 0;
       background-color: rgba(0, 0, 0, 0.3);
       opacity: 0;
       visibility: hidden;
-      z-index: -2; // Appear behind the mega menu
+
+      @include mq($from: tablet) {
+        top: $header_height_tablet;
+        z-index: -2; // Appear behind the mega menu
+      }
+
+      @include mq($from: laptop) {
+        top: $header_height_desktop;
+      }
     }
 
     &.is-shown::before {

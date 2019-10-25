@@ -5,7 +5,8 @@
     },
     computed: {
       display_price() {
-        return Shopify.formatMoney(this.item.properties._display_price);
+        let price = this.item.properties._display_price || this.item.price;
+        return Shopify.formatMoney(price);
       },
       price_per_unit() {
         return Shopify.formatMoney(this.item.properties._price_per_unit);

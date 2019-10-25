@@ -8,6 +8,7 @@
     "price quantity image"
     "unit_price remove image"
   ;
+  grid-template-rows: repeat(4, auto) 1fr;
 
   @include mq($from: tablet) {
     grid-template-columns: auto auto 7.625em;
@@ -19,6 +20,7 @@
       "price price image"
       "unit_price unit_price image"
     ;
+    grid-template-rows: repeat(5, auto) 1fr;
   }
 
   &:not(:last-child) {
