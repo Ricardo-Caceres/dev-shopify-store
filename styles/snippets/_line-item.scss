@@ -1,0 +1,72 @@
+.line-item {
+  display: grid;
+  grid-template-columns: auto auto 6.25em;
+  grid-template-areas:
+    "title title image"
+    "weight weight image"
+    "pieces pieces image"
+    "price quantity image"
+    "unit_price remove image"
+  ;
+
+  @include mq($from: tablet) {
+    grid-template-columns: auto auto 7.625em;
+    grid-template-areas:
+      "title title image"
+      "weight weight image"
+      "pieces pieces image"
+      "quantity remove image"
+      "price price image"
+      "unit_price unit_price image"
+    ;
+  }
+
+  &:not(:last-child) {
+    margin-bottom: 1.25em;
+
+    @include mq($from: tablet) {
+      margin-bottom: 2.5em;
+    }
+  }
+
+  &__title {
+    grid-area: title;
+    font-size: 1em;
+    margin: 0;
+    margin-bottom: 0.5em;
+    line-height: 1.13;
+  }
+
+  &__weight {
+    grid-area: weight;
+    font-size: 0.875em;
+    text-transform: lowercase;
+    line-height: 1.14;
+    font-weight: 300;
+  }
+
+  &__pieces {
+    grid-area: pieces;
+    font-size: 0.75em;
+    line-height: 1.33;
+    font-weight: 300;
+  }
+
+  &__price {
+    grid-area: price;
+    font-size: 1.125em;
+    font-weight: 500;
+    line-height: 1.89;
+  }
+
+  &__weight-price {
+    grid-area: unit_price;
+    font-size: 0.75em;
+    font-weight: 300;
+  }
+
+  &__image {
+    grid-area: image;
+    width: 100%;
+  }
+}

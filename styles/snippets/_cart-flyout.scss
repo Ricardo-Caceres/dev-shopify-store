@@ -10,6 +10,8 @@
   transform: translateX(100%);
   visibility: hidden;
   z-index: -2; // Appear behind the mega menu
+  display: flex;
+  flex-direction: column;
 
   .is-shown & {
     transform: translateX(0);
@@ -95,4 +97,31 @@
     font-weight: 500;
     margin-left: 0.556em;
   }
+}
+
+.cart-flyout-items {
+  flex-grow: 1;
+
+  &__wrapper {
+    height: 100%;
+    overflow: scroll;
+    position: relative;
+  }
+
+  &__inner {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    padding: 0.5em;
+
+    @include mq($from: tablet) {
+      padding: 1em 1.5em;
+    }
+  }
+}
+
+.cart-flyout-footer {
+  padding: 14px 30px 28px;
+  background-color: $color-neutral1;
+  text-align: center;
 }

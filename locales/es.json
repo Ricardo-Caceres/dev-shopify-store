@@ -329,7 +329,12 @@
       "include_taxes": "Impuestos incluidos",
       "shipping_policy_html": "<a href=\"{{ link }}\">Envío<\/a> calculado al finalizar la compra",
       "starting_at": "Comenzando en",
-      "variant_label": "Variante"
+      "variant_label": "Variante",
+      "unit_pieces": {
+        "one": "pieza",
+        "other": "piezas"
+      },
+      "approximative": "Aproximadamente"
     }
   },
   "gift_cards": {

@@ -1,3 +1,5 @@
+
+<!-- {{ cart.items[0].featured_image | img_url: '122x122', crop: 'center' }} -->
 <div class="cart-flyout__wrapper js-cart-flyout js-cart-flyout-app">
   <aside class="cart-flyout">
     <div class="cart-flyout-header">
@@ -12,9 +14,14 @@
         Subtotal<span class="cart-flyout-header__subtotal-price" v-text="total_price">{{ cart.total_price | money }}</span>
       </div>
     </div>
-    <div>
+    <div class="cart-flyout-items">
+      <div class="cart-flyout-items__wrapper">
+        <div class="cart-flyout-items__inner">
+          <cart-line-item v-for="item in cart.items" v-bind:item="item" v-bind:key="item.key"></cart-line-item>
+        </div>
+      </div>
     </div>
-    <div>
+    <div class="cart-flyout-footer">
       <a href="/checkout">Checkout</a>
     </div>
   </aside>
