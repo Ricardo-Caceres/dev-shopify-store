@@ -7,11 +7,6 @@
 // ==============================
 
 // ------------------------------
-// MIXINS
-// ------------------------------
-//=require mixins/cart.js
-
-// ------------------------------
 // MODULES
 // ------------------------------
 //=require modules/utilities.js
@@ -26,11 +21,6 @@
 //=require modules/account.js
 //=require modules/blog-filters.js
 //=require modules/vue-app.js
-
-// ------------------------------
-// MODELS
-// ------------------------------
-//=require models/cart.js
 
 // ------------------------------
 // PARTIALS
