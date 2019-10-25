@@ -31,6 +31,17 @@
     margin: 0;
     margin-bottom: 0.5em;
     line-height: 1.13;
+    text-decoration: none;
+
+    @include mq($from: tablet) {
+      font-size: 1.125em;
+      line-height: normal;
+    }
+  }
+
+  &__title-heading {
+    font-size: 1em;
+    margin: 0;
   }
 
   &__weight {
@@ -63,6 +74,12 @@
 
   &__image {
     grid-area: image;
+    display: block;
     width: 100%;
+
+    & > img {
+      width: 100%;
+      display: block;
+    }
   }
 }

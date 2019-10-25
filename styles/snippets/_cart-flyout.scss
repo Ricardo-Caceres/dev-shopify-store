@@ -154,7 +154,21 @@
 }
 
 .cart-flyout-footer {
-  padding: 14px 30px 28px;
+  padding: 0.75em 0.625em;
   background-color: $color-neutral1;
   text-align: center;
+
+  @include mq($from: tablet) {
+    padding: 14px 30px 28px;
+  }
+  &__checkout {
+    display: block;
+    text-decoration: none;
+    font-size: 0.938em;
+    border-radius: 1.7em;
+    padding: 0.867em 2.667em;
+    color: $color-white;
+    background-color: $color-background-dark;
+    font-weight: 500;
+  }
 }
