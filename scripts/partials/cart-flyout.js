@@ -1,27 +1,47 @@
 ((theme, $) => {
+  const FLYOUT_SHOWN = 'is-shown';
+  const SCROLL_LOCK = 'is-cart-flyout-open';
+
   class CartFlyout {
     constructor(container, triggers) {
       this.container = container;
+      this.panel = container.querySelector('.js-flyout-panel');
+      this.triggers = triggers;
 
-      const close = container.querySelector('.js-close-flyout');
+      const closers = container.querySelectorAll('.js-close-flyout');
+      closers.forEach(close => close.addEventListener('click', this.close.bind(this)));
 
-      close.addEventListener('click', this.close.bind(this));
-
-      triggers.forEach(trigger =>
+      this.triggers.forEach(trigger =>
         trigger.addEventListener(trigger.dataset.triggerEvent, event => {
           event.preventDefault();
           this.open();
         })
       );
 
+      document.addEventListener('click', this.checkBlur.bind(this));
     }
 
     close() {
-      this.container.classList.remove('is-shown');
+      this.container.classList.remove(FLYOUT_SHOWN);
+      document.body.classList.remove(SCROLL_LOCK);
     }
 
     open() {
-      this.container.classList.add('is-shown');
+      this.container.classList.add(FLYOUT_SHOWN);
+      document.body.classList.add(SCROLL_LOCK);
+    }
+
+    checkBlur(event) {
+      if (this.panel.contains(event.target)) {
+        return;
+      }
+
+      // Don't close if you click the open button
+      if (this.triggers.some(trigger => trigger.contains(event.target))) {
+        return;
+      }
+
+      this.close();
     }
   }
   $(() => {

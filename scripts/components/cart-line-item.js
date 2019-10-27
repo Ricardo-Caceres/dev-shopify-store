@@ -24,6 +24,11 @@
         return `${unit_pieces} ${theme.locales.product.pieces[pieces_plurality]}`;
       }
     },
+    methods: {
+      remove() {
+        theme.cart.remove(this.item.key);
+      }
+    },
     template: "#js-cart-line-item"
   });
 })((window.theme = window.theme || {}), window.Vue, jQuery);

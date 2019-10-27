@@ -15,5 +15,6 @@
     <a class="line-item__image" v-bind:href="item.url" v-bind:title="item.title">
       <img v-bind:src="featured_image"/>
     </a>
+    <button class="line-item__remove" v-on:click="remove">{{ 'cart.general.remove' | t }}</button>
   </div>
 </script>
