@@ -1,17 +1,26 @@
 ((theme, $) => {
   $(() => {
+    $('.testimonials').each(function() {
+      const $this = $(this);
+      const $slider = $this.find('.testimonials__slider');
+      const $arrows = $this.find('.testimonials__arrows');
+      const $dots = $this.find('.testimonials__dots');
 
-    const $testimonials = $('.js-testimonials');
-
-    $testimonials.slick({
-      mobileFirst: true,
-      slidesToShow: 1,
-      dots: true,
-      responsive: [
-        {
-          breakpoint: 720
-        }
-      ]
+      $slider.slick({
+        mobileFirst: true,
+        slidesToShow: $slider.data('slides-to-show'),
+        autoplay: $slider.data('autoplay-speed') != 0,
+        autoplaySpeed: $slider.data('autoplay-speed'),
+        arrows: $slider.data('slider-arrows'),
+        dots: $slider.data('slider-dots'),
+        appendArrows: $arrows,
+        appendDots: $dots,
+        responsive: [
+          {
+            breakpoint: 720
+          }
+        ]
+      });
     });
   });
 })(window.theme = window.theme || {}, jQuery);

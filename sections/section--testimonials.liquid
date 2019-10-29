@@ -6,13 +6,9 @@
 	{% assign background_height = 'auto' %}
 {%- endif -%}
 
-<section class="testimonials js-scroll-reveal {% if section.settings.light %} section--light{% endif %}"
-        data-autoplay-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
-        data-slider-arrows="{{ section.settings.slider_arrows }}"
-        data-slider-dots="{{ section.settings.slider_dots }}"
-        data-slides-to-show="{{ section.settings.slides_to_show }}"
-        style="background-color: {{ section.settings.background_color }}"
-        >
+<section class="testimonials image-slider js-scroll-reveal {% if section.settings.light %} testimonials--light-text{% endif %}"
+         style="background-color: {{ section.settings.background_color }}; min-height: {{ background_height }}"
+>
   {% if section.settings.background_image %}
     {% comment %}
       Checks if mobile background is present so that if it is not, the desktop background is used for both.
@@ -32,19 +28,32 @@
     <h2 class="testimonials__title">{{ section.settings.title }}</h2>
   {% endif %}
 
-  <div class="testimonial__slider js-testimonials">
+  {% if section.settings.slider_arrows %}
+    <div class="testimonials__arrows"></div>
+  {% endif %}
+
+  <div class="testimonials__slider js-testimonials"
+       data-autoplay-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+       data-slider-arrows="{{ section.settings.slider_arrows }}"
+       data-slider-dots="{{ section.settings.slider_dots }}"
+       data-slides-to-show="{{ section.settings.slides_to_show }}"
+  >
     {% for block in section.blocks %}
       {%- unless block.settings.text == blank -%}
         <div class="testimonials__slide"
           style="min-height: {{ background_height }}">
           <div class="testimonials__content">
-            <p>{{ block.settings.text }}</p>
-            <p>{{ block.settings.author }}</p>
+            <p class="testimonials__slide-text">{{ block.settings.text }}</p>
+            <p class="testimonials__slide-author">{{ block.settings.author }}</p>
           </div>
         </div>
       {%- endunless -%}
     {% endfor %}
   </div>
+
+  {% if section.settings.slider_dots %}
+    <div class="testimonials__dots"></div>
+  {% endif %}
 </section>
 
 {% schema %}
