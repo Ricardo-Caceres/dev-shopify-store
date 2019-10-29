@@ -105,4 +105,12 @@
 
 .form__actions {
   margin-top: 1em;
+
+  .product__info & {
+    margin-top: 1.875em;
+
+    @include mq($from: laptop) {
+      margin-top: 0;
+    }
+  }
 }

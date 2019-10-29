@@ -29,3 +29,5 @@
 //=require partials/newsletter.js
 //=require partials/section-parallax.js
 //=require partials/scroll-reveal.js
+//=require partials/product-qty.js
+//=require partials/tooltip.js
