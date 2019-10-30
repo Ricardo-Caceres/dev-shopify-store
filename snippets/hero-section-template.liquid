@@ -27,12 +27,6 @@
       <p class="hero-section__text">{{ section.settings.text }}</p>
     {%- endunless -%}
 
-    {%- if section.settings.image -%}
-      <div class="hero-section__img-wrapper">
-        <img src="{{ section.settings.image | img_url: 'master' }}" alt="{{ section.settings.image.alt }}" />
-      </div>
-    {%- endif -%}
-
     {%- if section.settings.button_link and section.settings.button_text != blank -%}
       <a href="{{ section.settings.button_link }}" class="button button--{{ section.settings.button_style }}">
         {{ section.settings.button_text }}
