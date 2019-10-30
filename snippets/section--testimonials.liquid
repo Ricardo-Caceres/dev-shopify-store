@@ -32,23 +32,24 @@
     <div class="testimonials__arrows"></div>
   {% endif %}
 
-  <div class="testimonials__slider js-testimonials"
-       data-autoplay-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
-       data-slider-arrows="{{ section.settings.slider_arrows }}"
-       data-slider-dots="{{ section.settings.slider_dots }}"
-       data-slides-to-show="{{ section.settings.slides_to_show }}"
-  >
-    {% for block in section.blocks %}
-      {%- unless block.settings.text == blank -%}
-        <div class="testimonials__slide"
-          style="min-height: {{ background_height }}">
-          <div class="testimonials__content">
-            <p class="testimonials__slide-text">{{ block.settings.text }}</p>
-            <p class="testimonials__slide-author">{{ block.settings.author }}</p>
+  <div class="testimonials__slider-wrapper">
+    <div class="testimonials__slider js-testimonials"
+         data-autoplay-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+         data-slider-arrows="{{ section.settings.slider_arrows }}"
+         data-slider-dots="{{ section.settings.slider_dots }}"
+         data-slides-to-show="{{ section.settings.slides_to_show }}"
+    >
+      {% for block in section.blocks %}
+        {%- unless block.settings.text == blank -%}
+          <div class="testimonials__slide">
+            <div class="testimonials__content">
+              <p class="testimonials__slide-text">{{ block.settings.text }}</p>
+              <p class="testimonials__slide-author">{{ block.settings.author }}</p>
+            </div>
           </div>
-        </div>
-      {%- endunless -%}
-    {% endfor %}
+        {%- endunless -%}
+      {% endfor %}
+    </div>
   </div>
 
   {% if section.settings.slider_dots %}

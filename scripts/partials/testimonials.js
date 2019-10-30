@@ -2,7 +2,7 @@
   $(() => {
     $('.testimonials').each(function() {
       const $this = $(this);
-      const $slider = $this.find('.testimonials__slider');
+      const $slider = $this.find('.js-testimonials');
       const $arrows = $this.find('.testimonials__arrows');
       const $dots = $this.find('.testimonials__dots');
 
