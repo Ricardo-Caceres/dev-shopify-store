@@ -5,11 +5,6 @@
   position: relative;
   min-height: 39.063em;
 
-  // #todo remove this when content is done properly
-  h2 {
-    margin-top: 0;
-  }
-
   &--popout {
     position: relative;
     margin: -2em 2em;
@@ -68,20 +63,21 @@
     text-align: center;
     z-index: 1;
     padding-top: 2.5rem;
-  }
 
-  &__title,
-  .button,
-  &__img-wrapper,
-  &__paragraph,
-  &__search {
-    margin-bottom: 2.5rem;
+    &__title,
+    .button,
+    &__img-wrapper,
+    &__paragraph,
+    &__search {
+      margin-bottom: 2.5rem;
+    }
   }
 
   &__title {
     font-size: 1.500em;
     text-align: center;
     line-height: 1.42;
+    margin-top: 0;
 
     &--default {
       font-weight: 500;
