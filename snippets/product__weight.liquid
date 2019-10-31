@@ -1,0 +1,14 @@
+{%- assign product__weight = product__weight | default: product -%}
+{%- assign weight = product__weight.metafields.wildfox.net_weight -%}
+
+{%- unless weight == blank -%}
+  <div class="product-weight">
+    <span>
+      {% if product__weight.metafields.wildfox.variable_weight == 'true' %}{{ "products.product.approximative" | t }}{% endif %}
+      {{ weight }} kg
+    </span>
+    <span>
+      {{ product__weight.metafields.wildfox.price_per_unit | money }}/kg
+    </span>
+  </div>
+{%- endunless -%}

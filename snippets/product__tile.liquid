@@ -40,10 +40,9 @@ Objects Referenced:
     {%- endunless -%}
   </h2>
   <div class="product-tile__details">
-    <div class="product-tile__portion">
-      {{ product.metafields.wildfox.quantity_units_pieces }} {{ 'products.product.unit_pieces' | t: count: quantityUnitsPieces }}
-    </div>
-    {% include 'product__pricing' %}
+    {%- include 'product__portions' with product -%}
+    {%- include 'product__weight' with product -%}
+    {%- include 'product__price' with product -%}
   </div>
 
 </article>
