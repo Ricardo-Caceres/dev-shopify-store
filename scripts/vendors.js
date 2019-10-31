@@ -12,3 +12,4 @@
 //=require vendors/rellax.min.js
 //=require vendors/scroll-reveal.min.js
 //=require vendors/lazyload.min.js
+//=require vendors/tippy.min.js

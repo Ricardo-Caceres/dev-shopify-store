@@ -1,0 +1,110 @@
+.js-tooltip {
+  @include clickable;
+}
+
+.tooltip {
+  display: inline-block;
+  position: relative;
+}
+
+.tooltip__icon {
+  svg {
+    height: 0.833em;
+    width: 0.833em;
+
+    path {
+      fill: $color-neutral4;
+    }
+  }
+}
+
+.tooltip-content {
+  display: none;
+
+  &.active {
+    display: block;
+  }
+
+  .tooltip-title {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: left;
+  }
+
+  .tooltip-body {
+    font-size: 0.875rem;
+    line-height: normal;
+    text-align: justify;
+    margin: 0;
+  }
+}
+
+.tippy-popper {
+  &[x-placement^=top] .tippy-arrow {
+    transform: scaleX(0.5) rotate(45deg);
+    margin: 0 4px;
+    bottom: -15px;
+    border-top: 1px solid transparent;
+    border-right: 1px solid black;
+    border-bottom: 1px solid black;
+    border-left: 1px solid transparent;
+  }
+
+  &[x-placement^=bottom] .tippy-arrow {
+    transform: scaleX(0.5) rotate(45deg);
+    margin: 0 4px;
+    top: -15px;
+    border-top: 1px solid black;
+    border-right: 1px solid transparent;
+    border-bottom: 1px solid transparent;
+    border-left: 1px solid black;
+  }
+
+  &[x-placement^=left] .tippy-arrow {
+    transform: scaleY(0.5) rotate(45deg);
+    margin: 0;
+    right: -15px;
+    border-top: 1px solid black;
+    border-right: 1px solid black;
+    border-bottom: 1px solid transparent;
+    border-left: 1px solid transparent;
+  }
+
+  &[x-placement^=right] .tippy-arrow {
+    transform: scaleY(0.5) rotate(45deg);
+    margin: 0;
+    left: -15px;
+    border-top: 1px solid transparent;
+    border-right: 1px solid transparent;
+    border-bottom: 1px solid black;
+    border-left: 1px solid black;
+  }
+
+  .tippy-arrow {
+    background-color: white;
+    width: 20px;
+    height: 20px;
+    transform-origin: center;
+  }
+
+  .tippy-tooltip {
+    color: $color-black;
+    text-align: left;
+
+    &.custom-theme {
+      background-color: $color-white;
+      padding: 15px;
+      width: 350px;
+      box-sizing: border-box;
+      border: solid 1px $color-black;
+      border-radius: 0;
+      box-shadow: 3px 3px 3px 0px $color-border;
+    }
+  }
+
+  .tooltip-content {
+    display: block;
+  }
+}

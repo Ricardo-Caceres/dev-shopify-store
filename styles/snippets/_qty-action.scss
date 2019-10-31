@@ -1,0 +1,59 @@
+.qty-action {
+  border: 1px solid $color-neutral4;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  height: 1.875em;
+  width: 1.875em;
+
+  @include mq($from: tablet) {
+    cursor: pointer;
+    height: 2.813em;
+    width: 2.813em;
+  }
+
+  &--minus {
+    &::before {
+      background: $color-neutral4;
+      content: '';
+      display: flex;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 2px;
+    }
+  }
+
+  &--plus {
+    &::before,
+    &::after {
+      background: $color-neutral4;
+      display: block;
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    &::before {
+      width: 14px;
+      height: 2px;
+
+      @include mq($from: tablet) {
+        width: 20px;
+      }
+    }
+
+    &::after {
+      width: 2px;
+      height: 14px;
+
+      @include mq($from: tablet) {
+        height: 20px;
+      }
+    }
+  }
+}

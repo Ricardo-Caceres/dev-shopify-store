@@ -14,7 +14,7 @@ $center-padding: 28.6%;
     padding-top: 100%;
     position: relative;
 
-    @include mq($from: tablet) {
+    @include mq($from: tablet-w) {
       padding-top: 85%;
       cursor: zoom-in;
 
@@ -32,7 +32,13 @@ $center-padding: 28.6%;
     object-fit: cover;
   }
 
-  @include mq($from: tablet) {
+  .slick-dots {
+    @include mq($until: tablet-w) {
+      bottom: 2.813em;
+    }
+  }
+
+  @include mq($from: tablet-w) {
     &__inner {
       width: 140%;
 
@@ -59,7 +65,7 @@ $center-padding: 28.6%;
     }
   }
 
-  @include mq($from: tablet, $and: '(hover: hover)') {
+  @include mq($from: tablet-w, $and: '(hover: hover)') {
     .slick-dots,
     .slick-arrow {
       opacity: 0;

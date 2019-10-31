@@ -31,3 +31,5 @@
 //=require partials/section-parallax.js
 //=require partials/scroll-reveal.js
 //=require partials/tile-preview.js
+//=require partials/product-qty.js
+//=require partials/tooltip.js
