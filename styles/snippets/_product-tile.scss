@@ -4,6 +4,8 @@
     margin-bottom: 0.688em;
   }
   .product-weight {
+    @extend %product-weight-divider;
+
     font-weight: 300;
     margin-bottom: 1.375em;
   }
@@ -95,6 +97,11 @@
     font-size: 0.75rem;
     font-weight: 300;
     font-style: italic;
+  }
+
+  .shopify-product-form {
+    text-align: center;
+    margin-top: 0.625em;
   }
 }
 
