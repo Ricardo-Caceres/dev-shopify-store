@@ -84,6 +84,12 @@
       "dropdown_label": "Moneda",
       "submit": "Cambiar moneda"
     },
+    "guarantee": {
+      "title": "Calidad o le devolvemos su dinero",
+      "learn_more": {
+        "text": "Mayor Información"
+      }
+    },
     "footer": {
       "copyright": "©{{ year }} {{ shop }}",
       "social_platform": "{{ name }} on {{ platform }}"
@@ -334,7 +340,11 @@
         "one": "pieza",
         "other": "piezas"
       },
-      "approximative": "Aproximadamente"
+      "approximative": "Aproximadamente",
+      "price_notice": {
+        "title": "* Price Estimate",
+        "text": "The price of individual products may vary based on weight.  However, your credit card will only be charged for the actual weight of the product."
+      }
     }
   },
   "gift_cards": {

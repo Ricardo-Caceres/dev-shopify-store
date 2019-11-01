@@ -14,3 +14,4 @@
 // TODO: Make sure to switch to prod vue
 //=require vendors/vue.dev.js
 //=require vendors/shopify-option-selection.js
+//=require vendors/tippy.min.js

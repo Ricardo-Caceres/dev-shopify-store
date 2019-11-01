@@ -39,16 +39,19 @@ Objects Referenced:
     <input type="hidden" name="id" value="{{ current_variant.id }}">
   {% endunless %}
 
-  <div class="form__field">
+  <div class="form__field product__input-wrapper js-qty">
     {% assign field_id = form_id | append: '-Quantity' %}
-    <label for="{{ field_id }}">{{ 'products.product.quantity' | t }}</label>
+    <div class="qty-action qty-action--minus" data-role="minus"></div>
     <input type="number"
+      class="product__qty-input"
+      data-role="input"
       name="quantity"
       id="{{ field_id }}"
       value="1"
       min="1"
       max="{{ current_variant.inventory_quantity }}"
       pattern="[0-9]*">
+    <div class="qty-action qty-action--plus" data-role="plus"></div>
   </div>
 
   <input type="hidden" name="properties[_variable_weight]" value="{{ product.metafields.wildfox.variable_weight }}">
@@ -58,7 +61,7 @@ Objects Referenced:
   <input type="hidden" name="properties[_quantity_units_pieces]" value="{{ product.metafields.wildfox.quantity_units_pieces }}">
 
   <div class="form__actions">
-    <button type="submit" class="action action--primary" id="{{ form_id}}-AddToCart" name="add">
+    <button type="submit" class="button button--secondary" id="{{ form_id}}-AddToCart" name="add">
       {{- 'products.product.add_to_cart' | t -}}
     </button>
   </div>

@@ -117,6 +117,12 @@
           "menu": "footer",
           "copyright-logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-red.svg?798"
         }
+      },
+      "product-guarantee": {
+        "type": "product-guarantee",
+        "settings": {
+          "guarantee_url": "shopify:\/\/pages\/donde-estamos"
+        }
       }
     },
     "content_for_index": []

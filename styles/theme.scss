@@ -62,10 +62,14 @@
 @import './snippets/_product__gallery.scss';
 @import './snippets/_section.scss';
 @import './snippets/_cart-flyout.scss';
+@import './snippets/_qty-action.scss';
+@import './snippets/_tooltip.scss';
 
 // ------------------------------
 //  SECTIONS
 // ------------------------------
+@import './snippets/_hero-section.scss';
+@import './snippets/_card.scss';
 
 // ------------------------------
 //  TEMPLATES
@@ -85,5 +89,4 @@
 @import './templates/_product.scss';
 @import './templates/_page.scss';
 @import './templates/_password.scss';
-@import './templates/_product.scss';
 @import './templates/_search.scss';
