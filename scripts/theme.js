@@ -20,6 +20,8 @@
 //=require modules/dropdown.js
 //=require modules/account.js
 //=require modules/blog-filters.js
+//=require modules/currentStore.js
+//=require modules/vue__current-store.js
 
 // ------------------------------
 // PARTIALS
