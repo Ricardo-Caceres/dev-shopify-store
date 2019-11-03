@@ -120,7 +120,6 @@
 
   &__input-wrapper {
     box-sizing: border-box;
-    display: flex;
     align-items: center;
     margin: 0 auto;
     position: relative;
@@ -131,16 +130,27 @@
     }
 
     input[type="number"] {
-      border: none;
       font-size: 1.5em;
       font-weight: 500;
       height: 1.750em;
-      padding: 0;
-      text-align: center;
+    }
+  }
 
-      &::-webkit-inner-spin-button,
-      &::-webkit-outer-spin-button {
-        -webkit-appearance: none;
+  .qty-spinner__action {
+    @include mq($from: tablet) {
+      height: 2.813em;
+      width: 2.813em;
+    }
+
+    &::after, &::before {
+      @include mq($from: tablet) {
+        width: 20px;
+      }
+    }
+    &--plus::after {
+      @include mq($from: tablet) {
+        width: 2px;
+        height: 20px;
       }
     }
   }

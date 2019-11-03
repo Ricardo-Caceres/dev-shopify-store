@@ -39,11 +39,11 @@ Objects Referenced:
     <input type="hidden" name="id" value="{{ current_variant.id }}">
   {% endunless %}
 
-  <div class="form__field product__input-wrapper js-qty">
+  <div class="form__field product__input-wrapper qty-spinner js-qty">
     {% assign field_id = form_id | append: '-Quantity' %}
-    <div class="qty-action qty-action--minus" data-role="minus"></div>
+    <button class="qty-spinner__action qty-spinner__action--minus" data-role="minus"></button>
     <input type="number"
-      class="product__qty-input"
+      class="product__qty-input qty-spinner__input"
       data-role="input"
       name="quantity"
       id="{{ field_id }}"
@@ -51,7 +51,7 @@ Objects Referenced:
       min="1"
       max="{{ current_variant.inventory_quantity }}"
       pattern="[0-9]*">
-    <div class="qty-action qty-action--plus" data-role="plus"></div>
+    <button class="qty-spinner__action qty-spinner__action--plus" data-role="plus"></button>
   </div>
 
   <input type="hidden" name="properties[_variable_weight]" value="{{ product.metafields.wildfox.variable_weight }}">
@@ -59,6 +59,7 @@ Objects Referenced:
   <input type="hidden" name="properties[_price_per_unit]" value="{{ product.metafields.wildfox.price_per_unit }}">
   <input type="hidden" name="properties[_display_price]" value="{{ product.metafields.wildfox.display_price }}">
   <input type="hidden" name="properties[_quantity_units_pieces]" value="{{ product.metafields.wildfox.quantity_units_pieces }}">
+  <input type="hidden" name="properties[_inventory]" value="{{ current_variant.inventory_quantity }}">
 
   <div class="form__actions">
     <button type="submit" class="button button--secondary" id="{{ form_id}}-AddToCart" name="add">

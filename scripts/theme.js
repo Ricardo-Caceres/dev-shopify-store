@@ -10,6 +10,7 @@
 // COMPONENTS
 // ------------------------------
 //=require components/cart-line-item.js
+//=require components/product-quantity-spinner.js
 
 // ------------------------------
 // MODULES

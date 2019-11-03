@@ -6,7 +6,7 @@
     constructor(container, triggers) {
       this.container = container;
       this.panel = container.querySelector('.js-flyout-panel');
-      this.triggers = triggers;
+      this.triggers = Array.from(triggers);
 
       const closers = container.querySelectorAll('.js-close-flyout');
       closers.forEach(close => close.addEventListener('click', this.close.bind(this)));

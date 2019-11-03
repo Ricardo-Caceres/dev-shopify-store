@@ -1,59 +1,48 @@
-.qty-action {
+.qty-spinner {
+  display: flex
+}
+
+.qty-spinner__action {
   border: 1px solid $color-neutral4;
   border-radius: 50%;
   flex-shrink: 0;
   position: relative;
   height: 1.875em;
   width: 1.875em;
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
 
-  @include mq($from: tablet) {
-    cursor: pointer;
-    height: 2.813em;
-    width: 2.813em;
+  &::after, &::before {
+    width: 14px;
+    height: 2px;
+    background: $color-neutral4;
+    display: block;
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
   }
 
-  &--minus {
-    &::before {
-      background: $color-neutral4;
-      content: '';
-      display: flex;
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 14px;
-      height: 2px;
-    }
+  &--minus::after {
+    content: none;
   }
 
-  &--plus {
-    &::before,
-    &::after {
-      background: $color-neutral4;
-      display: block;
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
+  &--plus::after {
+    height: 14px;
+    width: 2px;
+  }
+}
 
-    &::before {
-      width: 14px;
-      height: 2px;
+input[type="number"].qty-spinner__input {
+  padding: 0.25em;
+  text-align: center;
+  border: 0;
+  min-width: 2em;
 
-      @include mq($from: tablet) {
-        width: 20px;
-      }
-    }
-
-    &::after {
-      width: 2px;
-      height: 14px;
-
-      @include mq($from: tablet) {
-        height: 20px;
-      }
-    }
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    -webkit-appearance: none;
   }
 }
