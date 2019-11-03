@@ -26,7 +26,7 @@
 //=require modules/dropdown.js
 //=require modules/account.js
 //=require modules/blog-filters.js
-//=require modules/vue-app.js
+//=require modules/vue-cart-instances.js
 
 // ------------------------------
 // PARTIALS
