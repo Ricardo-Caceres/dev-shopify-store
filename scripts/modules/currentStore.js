@@ -11,25 +11,30 @@
 
     constructor() {
       this.localStorageName = 'storeJson';
-      this._store = {};
-      this.loaded = false
-      this.error = false;
+      this._store = null;
 
       if(localStorage.getItem(this.localStorageName) === null) {
         this.getStore();
       } else {
         this.store = JSON.parse(localStorage.getItem(this.localStorageName));
-        this.loaded = true;
       }
+    }
+
+    get store() {
+      return this._store;
+    }
+
+    set store(value) {
+      localStorage.setItem(this.localStorageName, JSON.stringify(value));
+      this._store = value;
     }
 
     getStore() {
       $.get('https://dev-meatme-mx.myshopify.com/collections/hamburguesas/products/hamburguesa-de-res-kosher?view=store')
         .then((data) => {
           this.store = JSON.parse(data);
-          this.loaded = true;
         }, (e) => {
-          this.error = true;
+          this.store = {};
         })
     }
 
@@ -38,16 +43,15 @@
       this.getStore();
     }
 
-    get store() {
-      return this._storeJson;
+    isLoaded() {
+      return this.store && Object.keys(this.store).length > 0;
     }
 
-    set store(value) {
-      localStorage.setItem(this.localStorageName, JSON.stringify(value));
-      this._storeJson = value;
+    isError() {
+      return this.store && Object.keys(this.store).length === 0;
     }
   }
 
-  theme.currentStore = new CurrentStore(theme.currentStore || null);
+  theme.currentStore = new CurrentStore();
 
 })(window.theme = window.theme || {}, jQuery);

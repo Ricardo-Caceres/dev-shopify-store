@@ -1,7 +1,7 @@
 ((theme, $) => {
   function init() {
-    theme.vm = new Vue({
-      el: '.footer-store',
+    new Vue({
+      el: '.vue-footer-store',
       data: {
         currentStore: theme.currentStore
       },
@@ -13,10 +13,10 @@
           return this.currentStore.store.store.address.address1;
         },
         loaded: function () {
-          return this.currentStore.loaded;
+          return this.currentStore.isLoaded();
         },
         error: function () {
-          return this.currentStore.error;
+          return this.currentStore.isError();
         }
       }
     });
