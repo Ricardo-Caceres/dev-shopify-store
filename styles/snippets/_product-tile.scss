@@ -103,41 +103,41 @@
     text-align: center;
     margin-top: 0.625em;
   }
-}
 
-.product-tile-dots {
-  @include ul--discrete;
+  #{$this}__dots {
+    @include ul--discrete;
 
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  text-align: center;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
 
-  li {
-    display: inline-block;
-    margin: 0 5px;
-  }
+    @include mq($from: tablet, $and: '(hover: hover)') {
+      display: none;
+    }
 
-  button {
-    background-color: transparent;
-    display: block;
-    width: 14px;
-    height: 14px;
-    border-radius: 100%;
-    border: 1px solid $color-white;
-    font-size: 0;
-    padding: 0;
-  }
+    li {
+      display: inline-block;
+      margin: 0 5px;
+    }
 
-  .product-tile:not(.is-show-preview) & li:first-child button {
-    background-color: $color-accent;
-  }
+    button {
+      background-color: transparent;
+      display: block;
+      width: 14px;
+      height: 14px;
+      border-radius: 100%;
+      border: 1px solid $color-white;
+      font-size: 0;
+      padding: 0;
+    }
 
-  .product-tile.is-show-preview & li:last-child button {
-    background-color: $color-accent;
-  }
+    @at-root #{$this}:not(.is-show-preview) #{$this}__dots li:first-child button {
+      background-color: $color-accent;
+    }
 
-  @include mq($from: tablet, $and: '(hover: hover)') {
-    display: none;
+    @at-root #{$this}.is-show-preview #{$this}__dots li:last-child button {
+      background-color: $color-accent;
+    }
   }
 }

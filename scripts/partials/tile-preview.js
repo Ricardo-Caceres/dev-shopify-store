@@ -22,9 +22,11 @@
     touchStart(event) {
       this.last_touch = event.touches[0];
     }
+
     touchCancel() {
       this.last_touch = null;
     }
+
     touchEnd(event) {
       let ending_touch = event.changedTouches[0];
       if (!this.last_touch || this.last_touch.target !== ending_touch.target) {
@@ -32,7 +34,6 @@
       }
 
       this.handleTouch(this.last_touch, ending_touch, event.currentTarget);
-
     }
 
     handleTouch(origin, end, current_target) {

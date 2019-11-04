@@ -25,9 +25,16 @@ Objects Referenced:
           {%- break -%}
         {% endif %}
       {%- endfor -%}
+      {%- if product.images.size == 0 -%}
+        <li class="product-tile__gallery-image">
+          <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
+            class="product-tile__image product-tile__image--placeholder"
+            alt="{{ product_tile.title | escape }} - {{ image.alt | escape }}"/>
+        </li>
+      {%- endif -%}
     </ul>
     {%- if product.images.size > 1 -%}
-      <ul class="product-tile-dots">
+      <ul class="product-tile__dots">
         <li role="presentation"><button type="button" role="tab">1</button></li>
         <li role="presentation"><button type="button" role="tab">2</button></li>
       </ul>
