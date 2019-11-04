@@ -27,6 +27,7 @@
       z-index: 3;
 
       &::after {
+        border-bottom-left-radius: 0.625rem;
         border-width: 0 0 2px 2px;
         width: 2.825rem;
         height: 2.825rem;
@@ -67,8 +68,15 @@
     z-index: 1;
   }
 
+  &__slider-wrapper {
+    width: 100%;
+    max-width: 120rem;
+    margin: 0 auto;
+    position: relative;
+  }
+
   &__slider {
-    max-width: 75rem;
+    max-width: 120rem;
     margin: 0 auto;
     z-index: 2;
   }

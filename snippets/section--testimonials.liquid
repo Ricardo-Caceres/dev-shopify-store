@@ -28,11 +28,12 @@
     <h2 class="testimonials__title">{{ section.settings.title }}</h2>
   {% endif %}
 
-  {% if section.settings.slider_arrows %}
-    <div class="testimonials__arrows"></div>
-  {% endif %}
 
   <div class="testimonials__slider-wrapper">
+    {% if section.settings.slider_arrows %}
+      <div class="testimonials__arrows"></div>
+    {% endif %}
+
     <div class="testimonials__slider js-testimonials"
          data-autoplay-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
          data-slider-arrows="{{ section.settings.slider_arrows }}"
