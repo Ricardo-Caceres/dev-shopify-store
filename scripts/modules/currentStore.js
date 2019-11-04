@@ -7,16 +7,17 @@
 
 ((theme, $) => {
 
+  const LOCAL_STORAGE_KEY = 'storeJson';
+
   class CurrentStore {
 
     constructor() {
-      this.localStorageName = 'storeJson';
       this._store = null;
 
-      if(localStorage.getItem(this.localStorageName) === null) {
+      if(localStorage.getItem(LOCAL_STORAGE_KEY) === null) {
         this.getStore();
       } else {
-        this.store = JSON.parse(localStorage.getItem(this.localStorageName));
+        this.store = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY));
       }
     }
 
@@ -25,7 +26,7 @@
     }
 
     set store(value) {
-      localStorage.setItem(this.localStorageName, JSON.stringify(value));
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(value));
       this._store = value;
     }
 
@@ -39,7 +40,7 @@
     }
 
     reloadStore() {
-      localStorage.removeItem(this.localStorageName);
+      localStorage.removeItem(LOCAL_STORAGE_KEY);
       this.getStore();
     }
 
