@@ -7,7 +7,7 @@
     },
     computed: {
       total_price: function() {
-        return Shopify.formatMoney(this.cart.content.total_price);
+        return Shopify.formatMoney(this.cart.content.display_subtotal);
       }
     }
   }
