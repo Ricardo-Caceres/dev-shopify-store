@@ -1,8 +1,19 @@
 ((theme, Vue, $) => {
+  /**
+   * Coerce a value to be within a min and max range
+   * @param {Number} value - The input value
+   * @param {Number} min - The min value
+   * @param {Number} max - The max value
+   * @returns {Number} The coerced value
+   */
   function coerce(value, min, max) {
     return Math.max(Math.min(value, max), min);
   }
 
+  /**
+   * A vue component for a number spinner
+   * for a product's quantity
+   */
   Vue.component('product-quantity-spinner', {
     data() {
       return {
@@ -15,7 +26,7 @@
     },
     computed: {
       max() {
-        return (this.item.properties && parseInt(this.item.properties._inventory)) || 10;
+        return (this.item.properties && parseInt(this.item.properties._inventory)) || Number.MAX_SAFE_INTEGER;
       },
       quantity: {
         get() {
@@ -25,14 +36,14 @@
           let requested_quantity = parseInt(value);
 
           if (isNaN(requested_quantity)) {
-            this.$forceUpdate();
+            this.$forceUpdate(); // Need to force update to propagate canceled changes to input elements
             return;
           }
 
           let new_quantity = coerce(requested_quantity, this.min, this.max);
 
           if (new_quantity === this.item_quantity) {
-            this.$forceUpdate();
+            this.$forceUpdate(); // Need to force update to propagate canceled changes to input elements
             return;
           }
 

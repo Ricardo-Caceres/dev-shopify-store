@@ -1,4 +1,7 @@
 ((theme, Vue, $) => {
+  /**
+   * A vue component to represent a single line item
+   */
   Vue.component('cart-line-item', {
     props: {
       item: { type: Object, required: true }
