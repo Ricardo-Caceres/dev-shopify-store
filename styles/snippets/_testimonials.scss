@@ -1,6 +1,17 @@
 .testimonials {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   text-align: center;
   width: 100%;
+
+  &--full-screen {
+    height: calc(100vh - 8em);
+
+    @include mq($from: tablet) {
+      height: calc(100vh - 5em);
+    }
+  }
 
   &--light-text {
     color: $color-white
