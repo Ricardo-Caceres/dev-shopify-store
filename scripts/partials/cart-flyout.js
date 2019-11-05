@@ -3,50 +3,50 @@
   const SCROLL_LOCK = 'is-cart-flyout-open';
 
   class CartFlyout {
-    constructor(container, triggers) {
-      this.container = container;
-      this.panel = container.querySelector('.js-flyout-panel');
-      this.triggers = Array.from(triggers);
-
-      const closers = container.querySelectorAll('.js-close-flyout');
-      closers.forEach(close => close.addEventListener('click', this.close.bind(this)));
-
-      this.triggers.forEach(trigger =>
-        trigger.addEventListener(trigger.dataset.triggerEvent, event => {
-          event.preventDefault();
-          this.open();
-        })
-      );
-
+    constructor(container) {
+      this._open = false;
+      //this.panel = container.querySelector('.js-flyout-panel');
+      this.focus_elements = [];
       document.addEventListener('click', this.checkBlur.bind(this));
     }
 
-    close() {
-      this.container.classList.remove(FLYOUT_SHOWN);
-      document.body.classList.remove(SCROLL_LOCK);
+    get open() {
+      return this._open;
     }
 
-    open() {
-      this.container.classList.add(FLYOUT_SHOWN);
-      document.body.classList.add(SCROLL_LOCK);
+    set open(value) {
+      this._open = value;
+      document.body.classList.toggle(SCROLL_LOCK, value);
+    }
+
+    addFocusElement(element) {
+      this.focus_elements.push(element);
+    }
+    removeFocusElement(element) {
+      let index = this.focus_elements.indexOf(element);
+      if (index > -1) {
+        this.focus_elements.splice(index, 1);
+      }
     }
 
     checkBlur(event) {
-      if (this.panel.contains(event.target)) {
-        return;
-      }
+      console.log(this.triggers, event.target);
+      // if (this.panel.contains(event.target)) {
+      //   return;
+      // }
 
-      // Don't close if you click the open button
       if (this.triggers.some(trigger => trigger.contains(event.target))) {
         return;
       }
 
-      this.close();
+      this.open = false;
     }
   }
   $(() => {
-    let flyout = document.querySelector('.js-cart-flyout');
-    let triggers = document.querySelectorAll('.js-cart-flyout-open');
-    new CartFlyout(flyout, triggers);
+    //let flyout = document.querySelector('.js-cart-flyout');
+    //let triggers = document.querySelectorAll('.js-cart-flyout-open');
+    //new CartFlyout(flyout, triggers);
   });
+
+  theme.CartFlyout = CartFlyout;
 })(window.theme = window.theme || {}, jQuery);
