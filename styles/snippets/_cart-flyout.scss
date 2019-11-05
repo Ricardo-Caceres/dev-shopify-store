@@ -1,3 +1,14 @@
+%cart-flyout-cta {
+  display: block;
+  text-decoration: none;
+  font-size: 0.938em;
+  border-radius: 1.7em;
+  padding: 0.867em 2.667em;
+  color: $color-white;
+  background-color: $color-background-dark;
+  font-weight: 500;
+}
+
 .cart-flyout {
   @include transition(0.4s ease, transform, visibility);
 
@@ -163,14 +174,8 @@
     padding: 0.875em 1.875em 1.75em;
   }
   &__checkout {
-    display: block;
-    text-decoration: none;
-    font-size: 0.938em;
-    border-radius: 1.7em;
-    padding: 0.867em 2.667em;
-    color: $color-white;
-    background-color: $color-background-dark;
-    font-weight: 500;
+    @extend %cart-flyout-cta;
+
     margin-bottom: 0.667em;
   }
 
@@ -186,6 +191,17 @@
       font-size: 0.938em;
       line-height: 1.4;
     }
+  }
+}
+
+.cart-flyout-empty {
+  margin-top: 5em;
+  text-align: center;
+
+  &__continue {
+    @extend %cart-flyout-cta;
+
+    margin: 1em auto 0;
   }
 }
 
