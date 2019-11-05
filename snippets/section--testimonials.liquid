@@ -24,12 +24,11 @@
     </div>
   {% endif %}
 
-  {% if section.settings.title %}
-    <h2 class="testimonials__title">{{ section.settings.title }}</h2>
-  {% endif %}
+  <div class="testimonials__content">
+    {% if section.settings.title %}
+      <h2 class="testimonials__title">{{ section.settings.title }}</h2>
+    {% endif %}
 
-
-  <div class="testimonials__slider-wrapper">
     {% if section.settings.slider_arrows %}
       <div class="testimonials__arrows"></div>
     {% endif %}
@@ -43,7 +42,7 @@
       {% for block in section.blocks %}
         {%- unless block.settings.text == blank -%}
           <div class="testimonials__slide">
-            <div class="testimonials__content">
+            <div class="testimonials__slide-content">
               <p class="testimonials__slide-text">{{ block.settings.text }}</p>
               <p class="testimonials__slide-author">{{ block.settings.author }}</p>
             </div>
@@ -51,9 +50,9 @@
         {%- endunless -%}
       {% endfor %}
     </div>
-  </div>
 
-  {% if section.settings.slider_dots %}
-    <div class="testimonials__dots"></div>
-  {% endif %}
+    {% if section.settings.slider_dots %}
+      <div class="testimonials__dots"></div>
+    {% endif %}
+  </div>
 </section>
