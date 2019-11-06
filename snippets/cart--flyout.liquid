@@ -1,5 +1,5 @@
 <div class="cart-flyout__wrapper js-cart-flyout js-cart-flyout-app" v-bind:class="{ 'is-shown': cart_flyout.open }">
-  <aside class="cart-flyout js-flyout-panel" v-flyout-focus>
+  <aside class="cart-flyout js-flyout-panel" v-flyout-focus="cart_flyout">
     <div class="cart-flyout-header">
       <button class="cart-flyout-header__close" v-on:click="close">
         {%- include 'icon' with 'close' -%}

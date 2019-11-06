@@ -30,12 +30,12 @@
     }
 
     checkBlur(event) {
-      console.log(this.triggers, event.target);
+      console.log(this.focus_elements, event.target);
       // if (this.panel.contains(event.target)) {
       //   return;
       // }
 
-      if (this.triggers.some(trigger => trigger.contains(event.target))) {
+      if (this.focus_elements.some(el => el.contains(event.target))) {
         return;
       }
 

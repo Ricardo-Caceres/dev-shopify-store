@@ -29,7 +29,7 @@
 
   Vue.directive('flyout-focus', {
     bind (el, binding, vnode) {
-      console.log(this, el, vnode);
+      //console.log(this, el, vnode);
       /*el.clickOutsideEvent = function (event) {
         // here I check that click was outside the el and his childrens
         if (!(el == event.target || el.contains(event.target))) {
@@ -37,10 +37,12 @@
           vnode.context[binding.expression](event);
         }
       };*/
-      document.body.addEventListener('click', el.clickOutsideEvent)
+      //document.body.addEventListener('click', el.clickOutsideEvent)
+      vnode.context[binding.expression].addFocusElement(el);
     },
     unbind (el) {
-      document.body.removeEventListener('click', el.clickOutsideEvent)
+      //document.body.removeEventListener('click', el.clickOutsideEvent)
+      vnode.context[binding.expression].removeFocusElement(el);
     },
   });
 
