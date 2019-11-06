@@ -13,8 +13,8 @@ Objects Referenced:
 {%- unless product.featured_image == blank -%}
   {%- assign thumbnail_images = product.featured_image | concat: thumbnail_images -%}
 {%- endunless -%}
-{%- unless product.metafields.wildfox.alternate_image == blank -%}
-  {%- assign img_file_name = product.metafields.wildfox.alternate_image | split: '/' | last | split: '?' | first -%}
+{%- unless product.metafields.wildfox.alternate_img_url == blank -%}
+  {%- assign img_file_name = product.metafields.wildfox.alternate_img_url | split: '/' | last | split: '?' | first -%}
   {%- assign thumbnail_images = images[img_file_name] | concat: thumbnail_images -%}
 {%- endunless -%}
 {%- assign thumbnail_images = thumbnail_images | reverse -%}
