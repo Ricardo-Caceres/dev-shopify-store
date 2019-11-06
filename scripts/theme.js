@@ -27,6 +27,7 @@
 //=require modules/account.js
 //=require modules/blog-filters.js
 //=require modules/vue-cart-instances.js
+//=require modules/lazy-load.js
 
 // ------------------------------
 // PARTIALS
@@ -37,5 +38,6 @@
 //=require partials/section-parallax.js
 //=require partials/scroll-reveal.js
 //=require partials/cart-flyout.js
+//=require partials/tile-preview.js
 //=require partials/product-qty.js
 //=require partials/tooltip.js

@@ -4,23 +4,11 @@
   Generates the price notice popup for product tiles and PDP.
 {%- endcomment -%}
 
-{%- assign price_notice = price_notice | default: product -%}
-{%- assign variant = price_notice.selected_or_first_available_variant -%}
-{%- assign price_notice_id = price_notice_id | default: blank -%}
-{%- assign price_per_unit = price_per_unit | default: blank -%}
-{%- assign weight = weight | default: blank -%}
+{%- assign price-notice = price-notice | default: product -%}
 
-{%- capture product_weight -%}{% include 'product_weight' with price_notice -%}{%- endcapture -%}
-
-<div {% if price_notice_id != blank %}id="{{ price_notice_id }}"{% endif %} class="tooltip-content">
+<div class="tooltip-content">
   <span class="tooltip-title">{{ 'products.product.price_notice.title' | t }}</span>
   <p class="tooltip-body">{{ 'products.product.price_notice.text' | t }}</p>
 
-  {%- if price_notice != blank -%}
-    <span class="price-estimate">Price estimate: {{ product.metafields.wildfox.display_price | money }}/kg = ({{ product.metafields.wildfox.price_per_unit | times: 100 | money }}&nbsp;X&nbsp;{{- product.metafields.wildfox.net_weight -}}&nbsp;kg)</span>
-  {%- endif -%}
+  <span class="price-estimate">Price estimate: {{ price-notice.metafields.wildfox.display_price | money }} = ({{ price-notice.metafields.wildfox.price_per_unit | times: 100 | money }}/kg&nbsp;X&nbsp;{{- price-notice.metafields.wildfox.net_weight -}}&nbsp;kg)</span>
 </div>
-
-{%- assign price_notice = blank -%}
-{%- assign price_notice_id = blank -%}
-{%- assign price_notice_variant = blank -%}

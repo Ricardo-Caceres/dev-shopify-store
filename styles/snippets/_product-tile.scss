@@ -1,0 +1,143 @@
+.product-tile {
+  .product-portion {
+    font-weight: 300;
+    margin-bottom: 0.688em;
+  }
+  .product-weight {
+    @extend %product-weight-divider;
+
+    font-weight: 300;
+    margin-bottom: 1.375em;
+  }
+  .product-price {
+    font-weight: 500;
+    font-size: 1.125em;
+  }
+}
+
+.product-tile--collection {
+  $this: '.product-tile';
+
+  display: flex;
+  flex-direction: column;
+
+  &.is-show-preview #{$this}__gallery {
+    transform: translateX(-50%);
+  }
+
+  @include mq($from: tablet, $and: '(hover: hover)') {
+    &.is-show-preview:not(:hover) #{$this}__gallery {
+      transform: translateX(0);
+    }
+
+    &.is-gallery-candidate:hover #{$this}__gallery {
+      transform: translateX(-50%);
+    }
+  }
+
+  #{$this}__gallery {
+    @include ul--discrete;
+    width: 200%;
+    display: flex;
+    transition: transform 0.4s ease;
+
+    &-wrapper {
+      width: 100%;
+      overflow: hidden;
+      display: block;
+      position: relative;
+    }
+
+    &-image {
+      width: 50%;
+      position: relative;
+    }
+  }
+
+  #{$this}__image {
+    &--lazyload {
+      position: absolute;
+      top: 0;
+      transition: opacity 0.4s ease;
+      opacity: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+    }
+
+    &.loaded {
+      opacity: 1;
+
+      & + #{$this}__image--placeholder {
+        visibility: hidden;
+      }
+    }
+  }
+
+  #{$this}__title {
+    font-size: 1.8em;
+    margin: 0.5em 0;
+    flex-grow: 1;
+
+    & > a {
+      text-decoration: none;
+    }
+
+    @include mq($from: tablet) {
+      font-size: 2em;
+    }
+
+    @include mq($from: laptop) {
+      font-size: 2.4em;
+    }
+  }
+
+  #{$this}__subtitle {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .shopify-product-form {
+    text-align: center;
+    margin-top: 0.625em;
+  }
+
+  #{$this}__dots {
+    @include ul--discrete;
+
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: center;
+
+    @include mq($from: tablet, $and: '(hover: hover)') {
+      display: none;
+    }
+
+    li {
+      display: inline-block;
+      margin: 0 5px;
+    }
+
+    button {
+      background-color: transparent;
+      display: block;
+      width: 14px;
+      height: 14px;
+      border-radius: 100%;
+      border: 1px solid $color-white;
+      font-size: 0;
+      padding: 0;
+    }
+
+    @at-root #{$this}:not(.is-show-preview) #{$this}__dots li:first-child button {
+      background-color: $color-accent;
+    }
+
+    @at-root #{$this}.is-show-preview #{$this}__dots li:last-child button {
+      background-color: $color-accent;
+    }
+  }
+}
