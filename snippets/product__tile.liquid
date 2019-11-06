@@ -7,29 +7,38 @@ Objects Referenced:
 
 {%- endcomment -%}
 
+
+
+{%- assign thumbnail_images = '' | split: '' -%}
+{%- unless product.featured_image == blank -%}
+  {%- assign thumbnail_images = product.featured_image | concat: thumbnail_images -%}
+{%- endunless -%}
+{%- unless product.metafields.wildfox.alternate_image == blank -%}
+  {%- assign img_file_name = product.metafields.wildfox.alternate_image | split: '/' | last | split: '?' | first -%}
+  {%- assign thumbnail_images = images[img_file_name] | concat: thumbnail_images -%}
+{%- endunless -%}
+{%- assign thumbnail_images = thumbnail_images | reverse -%}
+
 {% include 'product__classes' with base_class: 'product-tile product-tile--collection js-product-gallery-tile' %}
-<article class="{{ product_classes }}">
+<article class="{{ product_classes }} {%- if thumbnail_images.size > 1 %} is-gallery-candidate{%- endif -%}">
   <a class="product-tile__link product-tile__gallery-wrapper" href="{{ product.url | within: collection }}" title="{{ product.title | escape }}">
     <ul class="product-tile__gallery">
-      {%- for image in product.images -%}
+      {%- for image in thumbnail_images -%}
         <li class="product-tile__gallery-image">
           <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
             class="product-tile__image product-tile__image--lazyload js-lazy-load"
-            data-src="{{ image | img_url: '500x500' | crop: 'center' }}"
+            data-src="{{ image | img_url: '500x500', crop: 'center' }}"
             alt="{{ product_tile.title | escape }} - {{ image.alt | escape }}"/>
           <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
             class="product-tile__image product-tile__image--placeholder"
             alt="{{ product_tile.title | escape }} - {{ image.alt | escape }}"/>
         </li>
-        {%- if forloop.index0 == 1 -%}
-          {%- break -%}
-        {% endif %}
       {%- endfor -%}
-      {%- if product.images.size == 0 -%}
+      {%- if thumbnail_images.size == 0 -%}
         <li class="product-tile__gallery-image">
           <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
             class="product-tile__image product-tile__image--placeholder"
-            alt="{{ product_tile.title | escape }} - {{ image.alt | escape }}"/>
+            alt="{{ product_tile.title | escape }}"/>
         </li>
       {%- endif -%}
     </ul>
