@@ -1,0 +1,118 @@
+.cart-delivery-methods {
+  margin-bottom: 0.625em;
+
+  &__list {
+    display: grid;
+    column-gap: 0.625em;
+    grid-template-columns: 1fr 1fr;
+
+    @include mq($from: tablet) {
+      column-gap: 0.75em;
+    }
+  }
+}
+
+$method_transition: 0.4s ease;
+
+.cart-delivery-method {
+  position: relative;
+
+  &--delivery::before,
+  &--delivery::after {
+    content: '';
+    height: 6px;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+
+  &--delivery::before {
+    background-color: $color-neutral2;
+    border: solid 1px $color-neutral4;
+  }
+  &--delivery::after {
+    background-color: $color-primary;
+    transition: transform $method_transition;
+    transform-origin: left center;
+  }
+
+  &__radio {
+    display: none;
+  }
+  &__label {
+    display: block;
+    border: solid 1px $color-black;
+    background-color: $color-background-light;
+    transition: background-color $method_transition;
+    padding: 0.5em;
+    color: $color-primary;
+    height: 100%;
+  }
+
+  &--delivery &__icon > svg > g{
+    fill: currentColor;
+    transition: fill $method_transition;
+  }
+
+  &--pickup &__icon > svg > g{
+    stroke: currentColor;
+    transition: stroke $method_transition;
+  }
+
+  &__header {
+    font-size: 0.875em;
+    color: currentColor;
+    text-transform: uppercase;
+    letter-spacing: 0.26px;
+    line-height: 1.29;
+    transition: color $method_transition;
+    margin: 0;
+  }
+
+  &__threshold {
+    color: $color-text-delivery-method-gray;
+    font-size: 0.688em;
+    font-weight: 300;
+  }
+
+  &__balance {
+    color: $color-primary;
+    font-weight: 500;
+  }
+
+  &__price {
+    color: $color-black;
+    font-size: 0.875em;
+    font-weight: 500;
+    letter-spacing: 0.26px;
+  }
+
+  &__lock {
+    vertical-align: middle;
+
+    & > svg {
+      width: 1.429em;
+      height: 1.429em;
+    }
+  }
+
+  &__window {
+    color: $color-text-delivery-method-gray;
+    font-size: 0.688em;
+    font-weight: 300;
+  }
+
+  $this: &;
+  &__radio:checked + &__label {
+    background-color: $color-black;
+    color: $color-white;
+
+    #{$this}__price,
+    #{$this}__window {
+      color: currentColor;
+    }
+  }
+
+
+}

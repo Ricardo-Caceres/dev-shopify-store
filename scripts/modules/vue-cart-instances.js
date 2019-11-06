@@ -35,7 +35,12 @@
     // Initialize the instance for the flyout
     new Vue({
       el: '.js-cart-flyout-app',
-      mixins: [cart_mixin]
+      mixins: [cart_mixin],
+      methods: {
+        submit(event) {
+          event.preventDefault();
+        }
+      }
     });
 
     // Initialize the instance for the header's subtotal indicator

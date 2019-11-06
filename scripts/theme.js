@@ -11,6 +11,7 @@
 // ------------------------------
 //=require components/cart-line-item.js
 //=require components/product-quantity-spinner.js
+//=require components/cart-delivery-methods.js
 
 // ------------------------------
 // MODULES

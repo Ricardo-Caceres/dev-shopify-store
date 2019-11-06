@@ -20,8 +20,6 @@
   background-color: $color-white;
   transform: translateX(100%);
   visibility: hidden;
-  display: flex;
-  flex-direction: column;
 
   @include mq($from: tablet) {
     width: 26em;
@@ -36,6 +34,12 @@
   .is-shown & {
     transform: translateX(0);
     visibility: visible;
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
   }
 
   &__wrapper {
