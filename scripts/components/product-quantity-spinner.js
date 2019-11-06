@@ -17,8 +17,7 @@
   Vue.component('product-quantity-spinner', {
     data() {
       return {
-        min: 1,
-        item_quantity: this.item.quantity
+        min: 1
       };
     },
     props: {
@@ -30,7 +29,7 @@
       },
       quantity: {
         get() {
-          return this.item_quantity;
+          return this.item.quantity;
         },
         set(value) {
           let requested_quantity = parseInt(value);
@@ -42,12 +41,12 @@
 
           let new_quantity = coerce(requested_quantity, this.min, this.max);
 
-          if (new_quantity === this.item_quantity) {
+          if (new_quantity === this.item.quantity) {
             this.$forceUpdate(); // Need to force update to propagate canceled changes to input elements
             return;
           }
 
-          this.item_quantity = new_quantity;
+          this.item.quantity = new_quantity;
           this.debouncedUpdate();
         }
       }

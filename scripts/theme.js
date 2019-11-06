@@ -41,3 +41,4 @@
 //=require partials/tile-preview.js
 //=require partials/product-qty.js
 //=require partials/tooltip.js
+//=require partials/product__atc.js

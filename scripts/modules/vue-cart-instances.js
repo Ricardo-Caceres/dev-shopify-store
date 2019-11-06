@@ -30,6 +30,7 @@
 
   function init() {
     cart_flyout = new theme.CartFlyout(document.querySelector('.js-cart-flyout'));
+    theme.cart_flyout = cart_flyout;
 
     // Initialize the instance for the flyout
     new Vue({
