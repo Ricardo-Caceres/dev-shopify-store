@@ -1,4 +1,4 @@
-((theme, $) => {
+((theme, Vue, $) => {
   let cart_flyout;
 
   // A mixin to be shared by instances that use
@@ -27,25 +27,6 @@
     }
   }
 
-  Vue.directive('flyout-focus', {
-    bind (el, binding, vnode) {
-      //console.log(this, el, vnode);
-      /*el.clickOutsideEvent = function (event) {
-        // here I check that click was outside the el and his childrens
-        if (!(el == event.target || el.contains(event.target))) {
-          // and if it did, call method provided in attribute value
-          vnode.context[binding.expression](event);
-        }
-      };*/
-      //document.body.addEventListener('click', el.clickOutsideEvent)
-      vnode.context[binding.expression].addFocusElement(el);
-    },
-    unbind (el) {
-      //document.body.removeEventListener('click', el.clickOutsideEvent)
-      vnode.context[binding.expression].removeFocusElement(el);
-    },
-  });
-
 
   function init() {
     cart_flyout = new theme.CartFlyout(document.querySelector('.js-cart-flyout'));
@@ -64,4 +45,4 @@
   }
 
   $(init);
-})(window.theme = window.theme || {}, jQuery);
+})(window.theme = window.theme || {}, window.Vue, jQuery);
