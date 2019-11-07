@@ -21,7 +21,9 @@
             {%- endcapture -%}
             {{- 'cart.fulfillment.delivery_balance_html' | t: balance: balance -}}
           </div>
-          <div class="cart-fulfillment-type__price">({{ settings.delivery_charge | plus: 0 | money }}/<span class="cart-fulfillment-type__lock">{%- include 'icon' with 'lock' -%}</span>{{ 'cart.fulfillment.free' | t }})</div>
+          <div class="cart-fulfillment-type__price">
+            (<span v-if="!customer_logged_in">{{ settings.delivery_charge | plus: 0 | money }}/<span class="cart-fulfillment-type__lock">{%- include 'icon' with 'lock' -%}</span></span>{{ 'cart.fulfillment.free' | t }})
+          </div>
           <div class="cart-fulfillment-type__window">Delivered Today</div>
         </label>
         <span class="cart-fulfillment-type__progress" v-bind:style="{ transform: `scaleX(${threshold_progress})` }"></span>

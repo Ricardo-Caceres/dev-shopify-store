@@ -9,7 +9,8 @@
     },
     data() {
       return {
-        id: null
+        id: null,
+        customer_logged_in: !!theme.customer
       }
     },
     computed: {
