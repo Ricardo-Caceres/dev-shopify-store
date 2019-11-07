@@ -21,7 +21,7 @@
         </div>
       </div>
       <div class="cart-flyout-footer" v-if="cart.content.item_count > 0">
-        <cart-fulfillment-types v-bind:cart="cart" v-bind:fulfillment_type="fulfillment_type"></cart-fulfillment-types>
+        <cart-fulfillment-types v-bind:cart="cart" v-bind:fulfillment_type="fulfillment_type" v-bind:shipping_schedule="shipping_schedule"></cart-fulfillment-types>
         <div class="cart-flyout-footer__checkout-wrapper" v-bind:class="{'is-disabled': !checkout_enabled}">
           <a href="/checkout" class="cart-flyout-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
         </div>

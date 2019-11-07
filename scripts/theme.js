@@ -12,6 +12,7 @@
 //=require components/cart-line-item.js
 //=require components/product-quantity-spinner.js
 //=require components/cart-fulfillment-types.js
+//=require components/cart-next-window.js
 
 // ------------------------------
 // MODULES
@@ -29,6 +30,7 @@
 //=require modules/blog-filters.js
 //=require modules/lazy-load.js
 //=require modules/fulfillment-type.js
+//=require modules/shipping-schedule.js
 //=require modules/vue-cart-instances.js
 
 // ------------------------------

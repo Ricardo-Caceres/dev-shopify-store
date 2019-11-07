@@ -5,7 +5,8 @@
   Vue.component('cart-fulfillment-types', {
     props: {
       cart: { type: Object, required: true },
-      fulfillment_type: { type: Object, required: true }
+      fulfillment_type: { type: Object, required: true },
+      shipping_schedule: { type: Object, required: true }
     },
     data() {
       return {

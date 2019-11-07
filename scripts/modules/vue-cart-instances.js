@@ -37,7 +37,8 @@
       el: '.js-cart-flyout-app',
       mixins: [cart_mixin],
       data: {
-        fulfillment_type: theme.currentFulfillmentType
+        fulfillment_type: theme.currentFulfillmentType,
+        shipping_schedule: theme.shipping_schedule
       },
       computed: {
         checkout_enabled() {

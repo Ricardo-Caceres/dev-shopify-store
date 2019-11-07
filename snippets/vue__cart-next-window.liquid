@@ -1,0 +1,11 @@
+<script id="js-cart-next-window" type="text/x-template">
+	<span>
+		<span v-if="fulfillment_type === 'in_store_pickup'">
+			Ready
+		</span>
+		<span v-else>
+			Delivered
+		</span>
+		<span v-text="formatted_window"></span>
+	</span>
+</script>
