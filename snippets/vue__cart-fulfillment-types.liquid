@@ -24,9 +24,7 @@
           <div class="cart-fulfillment-type__price">
             (<span v-if="!customer_logged_in">{{ settings.delivery_charge | plus: 0 | money }}/<span class="cart-fulfillment-type__lock">{%- include 'icon' with 'lock' -%}</span></span>{{ 'cart.fulfillment.free' | t }})
           </div>
-          <div class="cart-fulfillment-type__window">
-            <cart-next-window v-bind:fulfillment_type="'delivery'" v-bind:shipping_schedule="shipping_schedule"></cart-next-window>
-          </div>
+          <div class="cart-fulfillment-type__window">Delivered <span v-text="formatted_pickup_window"></span></div>
         </label>
         <span class="cart-fulfillment-type__progress" v-bind:style="{ transform: `scaleX(${threshold_progress})` }"></span>
       </div>
@@ -43,9 +41,7 @@
           </div>
           <h2 class="cart-fulfillment-type__header">{{ 'cart.fulfillment.pickup' | t }}</h2>
           <div class="cart-fulfillment-type__price">({{ 'cart.fulfillment.free' | t }})</div>
-          <div class="cart-fulfillment-type__window">
-            <cart-next-window v-bind:fulfillment_type="'in_store_pickup'" v-bind:shipping_schedule="shipping_schedule"></cart-next-window>
-          </div>
+          <div class="cart-fulfillment-type__window">Pick up <span v-text="formatted_delivery_window"></span></div>
         </label>
       </div>
     </div>

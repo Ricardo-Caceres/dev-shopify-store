@@ -12,7 +12,6 @@
 //=require components/cart-line-item.js
 //=require components/product-quantity-spinner.js
 //=require components/cart-fulfillment-types.js
-//=require components/cart-next-window.js
 
 // ------------------------------
 // MODULES
