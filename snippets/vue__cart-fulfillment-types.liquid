@@ -1,24 +1,27 @@
 <script id="js-cart-fulfillment-types" type="text/x-template">
   <div class="cart-fulfillment-types">
+    <p class="cart-fulfillment-types__instructions">Choose a fulfilmment method to checkout.</p>
     <div class="cart-fulfillment-types__list">
-      <div class="cart-fulfillment-type cart-fulfillment-type--delivery">
+      <div class="cart-fulfillment-type cart-fulfillment-type--delivery" v-bind:class="{ 'is-delivery-available': delivery_available }">
         <input v-bind:id="'fullfillment_' + id"
           type="radio"
           name="attributes[fulfillment_type]"
           v-model="fulfillment_type.current_fulfillment"
           value="delivery"
-          class="cart-fulfillment-type__radio"/>
+          class="cart-fulfillment-type__radio"
+          v-bind:disabled="!delivery_available"/>
         <label v-bind:for="'fullfillment_' + id" class="cart-fulfillment-type__label">
           <div class="cart-fulfillment-type__icon">
             {%- include 'icon' with 'truck' -%}
           </div>
-          <h2 class="cart-fulfillment-type__header">Ship to me</h2>
+          <h2 class="cart-fulfillment-type__header">Deliver to me</h2>
           <div class="cart-fulfillment-type__threshold">
-            You're only <span class="cart-fulfillment-type__balance">$0.00</span> away from delivery
+            You're only <span class="cart-fulfillment-type__balance" v-text="remaining_balance">$0.00</span> away from delivery
           </div>
           <div class="cart-fulfillment-type__price">($9.95/<span class="cart-fulfillment-type__lock">{%- include 'icon' with 'lock' -%}</span>FREE)</div>
           <div class="cart-fulfillment-type__window">Delivered Today</div>
         </label>
+        <span class="cart-fulfillment-type__progress" v-bind:style="{ transform: `scaleX(${threshold_progress})` }"></span>
       </div>
       <div class="cart-fulfillment-type cart-fulfillment-type--pickup">
         <input v-bind:id="'delivery_' + id"

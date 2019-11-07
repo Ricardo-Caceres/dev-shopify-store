@@ -181,6 +181,17 @@
     @extend %cart-flyout-cta;
 
     margin-bottom: 0.667em;
+    width: 100%;
+    transition: background-color 0.4s ease;
+
+    &-wrapper.is-disabled & {
+      pointer-events: none;
+      background-color: mix($color-background-dark, $color-background-light, 40%);
+    }
+  }
+
+  &__checkout-wrapper.is-disabled {
+    cursor: not-allowed;
   }
 
   &__continue {

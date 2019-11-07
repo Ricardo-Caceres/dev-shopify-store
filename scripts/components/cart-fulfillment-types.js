@@ -13,6 +13,17 @@
       }
     },
     computed: {
+      remaining_balance() {
+        return Shopify.formatMoney(
+          Math.max(theme.settings.delivery_threshold - this.cart.content.display_subtotal, 0)
+        );
+      },
+      threshold_progress() {
+        return Math.min(this.cart.content.display_subtotal / theme.settings.delivery_threshold, 1);
+      },
+      delivery_available() {
+        return this.cart.content.display_subtotal >= theme.settings.delivery_threshold;
+      }
     },
     methods: {
     },

@@ -80,6 +80,10 @@
     product_placeholder_image: {{ 'product-tile-placeholder.svg' | asset_url | json }}
   }
 
+  theme.settings = {
+    delivery_threshold: {{ settings.delivery_threshold | plus: 0 | json }}
+  };
+
   window.theme = theme;
 })(window.theme || {});
 </script>

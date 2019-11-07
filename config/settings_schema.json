@@ -249,5 +249,17 @@
         "default": 12
       }
     ]
+  },
+  {
+    "name": "Delivery",
+    "settings": [
+      {
+        "type": "text",
+        "id": "delivery_threshold",
+        "label": "Free shipping threshold",
+        "info": "Min cart subtotal for free shipping in cents",
+        "default": "5000"
+      }
+    ]
   }
 ]

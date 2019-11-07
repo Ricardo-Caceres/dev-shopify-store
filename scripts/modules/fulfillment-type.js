@@ -3,6 +3,9 @@
     constructor() {
       this._fulfillment_type = theme.cart.content.attributes.fulfillment_type;
       this._debouncedSave = $.debounce(500, this._saveFulfillmentType);
+
+      $(document).on('Cart:set', this._checkDeliveryThreshold.bind(this));
+      this._checkDeliveryThreshold(null, theme.cart.content);
     }
 
     get current_fulfillment() {
@@ -19,6 +22,12 @@
       theme.cart.updateAttributes({
         fulfillment_type: type
       });
+    }
+
+    _checkDeliveryThreshold(event, cart) {
+      if (this.current_fulfillment === 'delivery' && cart.display_subtotal < theme.settings.delivery_threshold) {
+        this.current_fulfillment = undefined;
+      }
     }
   }
 
