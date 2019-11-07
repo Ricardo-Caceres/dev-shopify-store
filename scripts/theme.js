@@ -11,7 +11,7 @@
 // ------------------------------
 //=require components/cart-line-item.js
 //=require components/product-quantity-spinner.js
-//=require components/cart-delivery-methods.js
+//=require components/cart-fulfillment-types.js
 
 // ------------------------------
 // MODULES
@@ -27,8 +27,9 @@
 //=require modules/dropdown.js
 //=require modules/account.js
 //=require modules/blog-filters.js
-//=require modules/vue-cart-instances.js
 //=require modules/lazy-load.js
+//=require modules/fulfillment-type.js
+//=require modules/vue-cart-instances.js
 
 // ------------------------------
 // PARTIALS

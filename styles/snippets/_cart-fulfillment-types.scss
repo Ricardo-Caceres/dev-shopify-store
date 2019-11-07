@@ -1,4 +1,4 @@
-.cart-delivery-methods {
+.cart-fulfillment-types {
   margin-bottom: 0.625em;
 
   &__list {
@@ -14,7 +14,7 @@
 
 $method_transition: 0.4s ease;
 
-.cart-delivery-method {
+.cart-fulfillment-type {
   position: relative;
 
   &--delivery::before,

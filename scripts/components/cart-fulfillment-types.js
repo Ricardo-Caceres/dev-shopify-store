@@ -2,9 +2,10 @@
   /**
    * A vue componen
    */
-  Vue.component('cart-delivery-methods', {
+  Vue.component('cart-fulfillment-types', {
     props: {
-      cart: { type: Object, required: true }
+      cart: { type: Object, required: true },
+      fulfillment_type: { type: Object, required: true }
     },
     data() {
       return {
@@ -18,6 +19,6 @@
     mounted() {
       this.id = this._uid;
     },
-    template: "#js-cart-delivery-methods"
+    template: "#js-cart-fulfillment-types"
   });
 })((window.theme = window.theme || {}), window.Vue, jQuery);

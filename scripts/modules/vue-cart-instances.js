@@ -36,6 +36,9 @@
     new Vue({
       el: '.js-cart-flyout-app',
       mixins: [cart_mixin],
+      data: {
+        fulfillment_type: theme.currentFulfillmentType
+      },
       methods: {
         submit(event) {
           event.preventDefault();

@@ -21,7 +21,7 @@
         </div>
       </div>
       <div class="cart-flyout-footer" v-if="cart.content.item_count > 0">
-        <cart-delivery-methods v-bind:cart="cart"></cart-delivery-methods>
+        <cart-fulfillment-types v-bind:cart="cart" v-bind:fulfillment_type="fulfillment_type"></cart-fulfillment-types>
         <a href="/checkout" class="cart-flyout-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
         <button class="cart-flyout-footer__continue" type="button" v-on:click="close">{{ 'cart.general.continue_shopping' | t }}</button>
       </div>

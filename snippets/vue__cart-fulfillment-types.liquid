@@ -1,0 +1,41 @@
+<script id="js-cart-fulfillment-types" type="text/x-template">
+  <div class="cart-fulfillment-types">
+    <div class="cart-fulfillment-types__list">
+      <div class="cart-fulfillment-type cart-fulfillment-type--delivery">
+        <input v-bind:id="'fullfillment_' + id"
+          type="radio"
+          name="attributes[fulfillment_type]"
+          v-model="fulfillment_type.current_fulfillment"
+          value="delivery"
+          class="cart-fulfillment-type__radio"/>
+        <label v-bind:for="'fullfillment_' + id" class="cart-fulfillment-type__label">
+          <div class="cart-fulfillment-type__icon">
+            {%- include 'icon' with 'truck' -%}
+          </div>
+          <h2 class="cart-fulfillment-type__header">Ship to me</h2>
+          <div class="cart-fulfillment-type__threshold">
+            You're only <span class="cart-fulfillment-type__balance">$0.00</span> away from delivery
+          </div>
+          <div class="cart-fulfillment-type__price">($9.95/<span class="cart-fulfillment-type__lock">{%- include 'icon' with 'lock' -%}</span>FREE)</div>
+          <div class="cart-fulfillment-type__window">Delivered Today</div>
+        </label>
+      </div>
+      <div class="cart-fulfillment-type cart-fulfillment-type--pickup">
+        <input v-bind:id="'delivery_' + id"
+          type="radio"
+          name="attributes[fulfillment_type]"
+          v-model="fulfillment_type.current_fulfillment"
+          value="in_store_pickup"
+          class="cart-fulfillment-type__radio"/>
+        <label v-bind:for="'delivery_' + id" class="cart-fulfillment-type__label">
+          <div class="cart-fulfillment-type__icon">
+            {%- include 'icon' with 'location--pin' -%}
+          </div>
+          <h2 class="cart-fulfillment-type__header">Pickup</h2>
+          <div class="cart-fulfillment-type__price">(FREE)</div>
+          <div class="cart-fulfillment-type__window">Ready in 59 minutes</div>
+        </label>
+      </div>
+    </div>
+  </div>
+</script>
