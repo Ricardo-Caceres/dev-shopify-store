@@ -34,6 +34,7 @@
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 //=require modules/vue__current-store.js
+//=require modules/vue__store-finder.js
 
 // ------------------------------
 // PARTIALS

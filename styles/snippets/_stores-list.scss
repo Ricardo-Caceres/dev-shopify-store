@@ -1,0 +1,26 @@
+.stores-list {
+  &__wrapper {
+    padding: 1.250em;
+
+    @include mq($from: laptop) {
+      width: 28.750em;
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.250em;;
+  }
+
+  &__title {
+    font-size: 0.875em;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  &__result-count {
+    font-size: 0.750em;
+  }
+}

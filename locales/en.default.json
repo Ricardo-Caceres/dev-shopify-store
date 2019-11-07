@@ -403,5 +403,13 @@
     "submit": "Submit",
     "zipcode": "Zipcode",
     "change_zip": "Change ZIP code"
+  },
+  "find_a_store": {
+    "listing": {
+      "title": "Store locations near: ",
+      "360_button_text": "Store view",
+      "directions_button_text": "Get Directions",
+      "store_details_text": "Store details"
+    }
   }
 }
