@@ -10,6 +10,7 @@
     "unit_price remove image"
   ;
   grid-template-rows: repeat(4, auto) 1fr;
+  column-gap: 0.5em;
 
   @include mq($from: tablet) {
     margin-bottom: 2.5em;
@@ -23,6 +24,7 @@
       "unit_price unit_price image"
     ;
     grid-template-rows: repeat(5, auto) 1fr;
+    column-gap: 1em;
   }
 
   &__title {
@@ -102,9 +104,5 @@
     font-weight: 300;
     font-size: 0.75em;
     cursor: pointer;
-
-    @include mq($from: tablet) {
-      margin-left: 1.25em;
-    }
   }
 }

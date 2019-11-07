@@ -1,6 +1,6 @@
 <script id="js-cart-fulfillment-types" type="text/x-template">
   <div class="cart-fulfillment-types">
-    <p class="cart-fulfillment-types__instructions">Choose a fulfilmment method to checkout.</p>
+    <p class="cart-fulfillment-types__instructions">{{ 'cart.fulfillment.instructions' | t }}</p>
     <div class="cart-fulfillment-types__list">
       <div class="cart-fulfillment-type cart-fulfillment-type--delivery" v-bind:class="{ 'is-delivery-available': delivery_available }">
         <input v-bind:id="'fullfillment_' + id"
@@ -14,11 +14,14 @@
           <div class="cart-fulfillment-type__icon">
             {%- include 'icon' with 'truck' -%}
           </div>
-          <h2 class="cart-fulfillment-type__header">Deliver to me</h2>
+          <h2 class="cart-fulfillment-type__header">{{ 'cart.fulfillment.deliver_to_me' | t }}</h2>
           <div class="cart-fulfillment-type__threshold">
-            You're only <span class="cart-fulfillment-type__balance" v-text="remaining_balance">$0.00</span> away from delivery
+            {%- capture balance -%}
+              <span class="cart-fulfillment-type__balance" v-text="remaining_balance">$0.00</span>
+            {%- endcapture -%}
+            {{- 'cart.fulfillment.delivery_balance_html' | t: balance: balance -}}
           </div>
-          <div class="cart-fulfillment-type__price">($9.95/<span class="cart-fulfillment-type__lock">{%- include 'icon' with 'lock' -%}</span>FREE)</div>
+          <div class="cart-fulfillment-type__price">({{ settings.delivery_charge | plus: 0 | money }}/<span class="cart-fulfillment-type__lock">{%- include 'icon' with 'lock' -%}</span>{{ 'cart.fulfillment.free' | t }})</div>
           <div class="cart-fulfillment-type__window">Delivered Today</div>
         </label>
         <span class="cart-fulfillment-type__progress" v-bind:style="{ transform: `scaleX(${threshold_progress})` }"></span>
@@ -34,8 +37,8 @@
           <div class="cart-fulfillment-type__icon">
             {%- include 'icon' with 'location--pin' -%}
           </div>
-          <h2 class="cart-fulfillment-type__header">Pickup</h2>
-          <div class="cart-fulfillment-type__price">(FREE)</div>
+          <h2 class="cart-fulfillment-type__header">{{ 'cart.fulfillment.pickup' | t }}</h2>
+          <div class="cart-fulfillment-type__price">({{ 'cart.fulfillment.free' | t }})</div>
           <div class="cart-fulfillment-type__window">Ready in 59 minutes</div>
         </label>
       </div>
