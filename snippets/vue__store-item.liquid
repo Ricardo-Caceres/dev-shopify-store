@@ -1,0 +1,52 @@
+<script id="vue-store-item" type="text/x-template">
+  <div class="store" :data-index="index + 1">
+    <div class="store__pin">
+      <span class="store__pin-icon" :data-index="index + 1">
+        {% include 'icon' with 'pin' %}
+      </span>
+      <div class="store__pin-text">${ store.distance }1061.83 MI</div>
+    </div>
+
+    <div class="store__content">
+      <h3 class="store__title">${ store.name } - ${ store.address.address1 }</h3>
+      <div class="store__today">
+        ${ todayHours(store.hours) }
+      </div>
+
+      <div class="store__actions">
+        <div class="store__buttons js-content-buttons">
+          <a href="#" class="store__button store__button--view-store js-open-store-view" data-store-index="0">
+            {% include 'icon' with '360' %}
+            {{ 'find_a_store.listing.360_button_text' | t }}
+          </a>
+          <a :href="directionLink(store)" class="store__button store__button--directions" target="_blank" title="Get Directions">
+            {% include 'icon' with 'direction' %}
+            <span>{{ 'find_a_store.listing.directions_button_text' | t }}</span>
+          </a>
+          <a :href="'tel:' + store.address.phone" class="store__button store__button--phone">
+            {% include 'icon' with 'phone' %}
+            <span>${ store.address.phone }</span>
+          </a>
+        </div>
+
+        <div class="store__details">
+          {% include 'icon' with 'bubble' %}
+          <div class="store__details-info">
+            ${ store.address.address1 }
+            <br>${ store.address.city }, ${ store.address.province }
+            <br>${ store.address.zip_code }
+          </div>
+          <ul class="store__details-hours">
+            <li v-for="(hours, index) in store.hours">${ shortDay(hours.day) }: ${ processAMPM(hours.start_time) } - ${ processAMPM(hours.end_time) } </li>
+          </ul>
+        </div>
+        <button class="store__details-toggle" @click="toggleDetails(index + 1)">
+          <span class="store__item-details-text">
+            {{ 'find_a_store.listing.store_details_text' | t }}
+          </span>
+          {% include 'icon' with 'down-arrow' %}
+        </button>
+      </div>
+    </div>
+  </div>
+</script>

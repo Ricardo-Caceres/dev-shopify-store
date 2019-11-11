@@ -10,7 +10,7 @@
   &__header {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 1.250em;;
+    margin-bottom: 1.250em;
   }
 
   &__title {
@@ -22,5 +22,9 @@
 
   &__result-count {
     font-size: 0.750em;
+  }
+
+  &__none {
+    margin: 3.125em 0 1.875em;
   }
 }

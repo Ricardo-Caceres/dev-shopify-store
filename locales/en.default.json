@@ -407,9 +407,14 @@
   "find_a_store": {
     "listing": {
       "title": "Store locations near: ",
+      "result": {
+        "one": "result",
+        "other": "results"
+      },
       "360_button_text": "Store view",
       "directions_button_text": "Get Directions",
-      "store_details_text": "Store details"
+      "store_details_text": "Store details",
+      "no_stores": "No stores found."
     }
   }
 }

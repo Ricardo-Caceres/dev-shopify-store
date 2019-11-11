@@ -16,6 +16,11 @@
 // ------------------------------
 // MODULES
 // ------------------------------
+//=require components/store-item.js
+
+// ------------------------------
+// MODULES
+// ------------------------------
 //=require modules/utilities.js
 //=require modules/cart.js
 //=require modules/products.js
