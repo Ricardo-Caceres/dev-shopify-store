@@ -1,0 +1,130 @@
+.store-search {
+  &__main {
+    display: flex;
+    flex-wrap: wrap;
+
+    @include mq($from: tablet) {
+      flex-wrap: no-wrap;
+      border-bottom: 1px solid $color-neutral2;
+      padding: 15px 20px;
+    }
+  }
+
+  &__title-wrapper {
+    @include mq($until: tablet) {
+      border-bottom: 1px solid $color-neutral2;
+      display: flex;
+      justify-content: center;
+      padding: 15px;
+      text-align: center;
+      width: 100%;
+    }
+
+    @include mq($from: tablet) {
+      display: flex;
+      align-items: flex-end;
+      padding: 0;
+      margin-right: 20px;
+    }
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__geolocate {
+    background: transparent;
+    display: flex;
+    align-items: center;
+    padding-top: 5px;
+    padding-bottom: 2px;
+
+    svg  {
+      width: 34px;
+      height: 34px;
+    }
+
+    &--mobile {
+      margin-left: 15px;
+
+      @include mq($from: tablet) {
+        display: none;
+      }
+    }
+
+    &--desktop {
+      border: 1px solid $color-black;
+      margin-right: 15px;
+
+      @include mq($until: tablet) {
+        display: none;
+      }
+    }
+  }
+
+  &__form-inputs {
+    border-bottom: 1px solid $color-neutral2;
+    display: flex;
+    padding: 15px;
+    width: 100%;
+
+    @include mq($from: tablet) {
+      border-bottom: none;
+      padding: 0;
+      width: auto;
+    }
+  }
+
+  &__input-wrapper {
+    border-bottom: 1px solid $color-black;
+    display: flex;
+    align-items: flex-end;
+    flex-grow: 1;
+    position: relative;
+    margin-right: 15px;
+
+    @include mq($from: tablet) {
+      flex-grow: 0;
+    }
+  }
+
+  &__input-icon {
+    margin-right: 15px;
+
+    @include mq($until: tablet) {
+      display: none;
+    }
+
+    path {
+      stroke: $color-black;
+    }
+  }
+
+  &__input {
+    border: none;
+    width: 100%;
+
+    @include mq($from: tablet) {
+      width: 300px;
+    }
+  }
+
+  &__distance {
+    border-bottom: 1px solid $color-neutral2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    width: 100%;
+
+    label + input {
+      margin-left: 20px;
+      background: red;
+    }
+
+    input {
+      margin-right: 5px;
+      margin-bottom: 2px;
+    }
+  }
+}
