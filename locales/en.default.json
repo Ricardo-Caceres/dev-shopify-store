@@ -75,7 +75,6 @@
     },
     "footer_store": {
       "title": "Tu tienda más cercana:",
-      "link": "pages/find-a-store",
       "link_text": "Mostrar en Mapa",
       "no_store_title": "No store",
       "no_store_text": "You are outside of the areas we serve. Feel free to browse the site (but you will be unable to purchase products)."

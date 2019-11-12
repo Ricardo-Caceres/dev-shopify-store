@@ -52,7 +52,7 @@
           <div class="footer-store__store-address">{{ storeAddress }}</div>
         {% endraw %}
 
-        <a href="{{ 'general.footer_store.link' | t }}" class="footer-store__store-link">{{ "general.footer_store.link_text" | t }}</a>
+        <a href="{{ section.settings.store-link }}" class="footer-store__store-link">{{ "general.footer_store.link_text" | t }}</a>
       </div>
 
       <div class="footer-store__no-store" v-if="error == true">
@@ -115,6 +115,15 @@
       "type": "text",
       "id": "youtube-link",
       "label": "Youtube Link"
+    },
+    {
+      "type": "header",
+      "content": "Current Store"
+    },
+    {
+      "type": "url",
+      "id": "store-link",
+      "label": "Store Link"
     },
     {
       "type": "header",
