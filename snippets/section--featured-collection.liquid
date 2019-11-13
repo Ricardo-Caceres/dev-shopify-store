@@ -6,10 +6,10 @@
 <section class="featured-collection image-slider js-scroll-reveal
           {%- if section.settings.light %} featured-collection--light-text{% endif -%}
           {%- if section.settings.background_size == 'full_screen' %} featured-collection--full-screen{% endif -%}
-         "
-         style="background-color: {{ section.settings.background_color }};
+        "
+        style="background-color: {{ section.settings.background_color }};
           {%- if section.settings.background_size == 'custom' -%}min-height: {{ background_height }};{%- endif -%}
-         "
+        "
 >
   <div class="featured-collection__content">
     {% if section.settings.title %}
@@ -52,9 +52,9 @@
       {%- endfor -%}
     </div>
 
-    {%- if block.settings.button_link and block.settings.button_text != blank -%}
-      <a href="{{ block.settings.button_link }}" class="button button--{{ block.settings.button_style }}">
-        {{ block.settings.button_text }}
+    {%- if section.settings.button_link and section.settings.button_text != blank -%}
+      <a href="{{ section.settings.button_link }}" class="featured-collection__button button button--{{ section.settings.button_style }}">
+        {{ section.settings.button_text }}
       </a>
     {% endif %}
   </div>

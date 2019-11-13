@@ -14,7 +14,15 @@
   }
 
   &--light-text {
-    color: $color-white
+    color: $color-white;
+
+    .product-tile--featured {
+      .product-tile__title {
+        a {
+          color: $color-white;
+        }
+      }
+    }
   }
 
   &__arrows {
@@ -103,5 +111,9 @@
   &__slide {
     padding: 0 0.625em;
     display: flex !important;
+  }
+
+  &__button {
+    margin-top: 2.813rem;
   }
 }
