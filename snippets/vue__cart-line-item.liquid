@@ -1,6 +1,6 @@
 <script id="js-cart-line-item" type="text/x-template">
   <div class="line-item">
-    <a class="line-item__title" v-bind:href="item.url" v-bind:title="item.title">
+    <a class="line-item__title" :href="item.url" :title="item.title">
       <h2 class="line-item__title-heading" v-text="item.title"></h2>
     </a>
     <div class="line-item__weight" v-if="item.properties && item.properties._net_weight">
@@ -11,13 +11,13 @@
       <span v-text="pieces"></span>
     </div>
     <div class="line-item__quantity">
-      <product-quantity-spinner v-bind:item="item"></product-quantity-spinner>
+      <product-quantity-spinner :item="item"></product-quantity-spinner>
     </div>
     <div class="line-item__price" v-text="display_price"></div>
     <div class="line-item__weight-price" v-if="item.properties && item.properties._price_per_unit">(<span v-text="price_per_unit"></span>/kg)</div>
-    <a class="line-item__image" v-bind:href="item.url" v-bind:title="item.title">
-      <img v-bind:src="featured_image"/>
+    <a class="line-item__image" :href="item.url" :title="item.title">
+      <img :src="featured_image"/>
     </a>
-    <button class="line-item__remove" type="button" v-on:click="remove">{{ 'cart.general.remove' | t }}</button>
+    <button class="line-item__remove" type="button" @click="remove">{{ 'cart.general.remove' | t }}</button>
   </div>
 </script>
