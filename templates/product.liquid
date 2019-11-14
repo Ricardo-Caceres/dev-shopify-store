@@ -26,9 +26,9 @@ Objects Referenced:
             <h2 class="product__subtitle">{{ product_subtitle }}</h2>
           {% endif %}
 
-          {%- include 'product__portions' with product -%}
-          {%- include 'product__weight' with product -%}
-          {%- include 'product__price' with product -%}
+          {%- include 'product__portions' -%}
+          {%- include 'product__weight' -%}
+          {%- include 'product__price' -%}
 
           {% include 'form--product' %}
 

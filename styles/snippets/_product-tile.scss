@@ -4,10 +4,12 @@
     margin-bottom: 0.688em;
   }
   .product-weight {
-    @extend %product-weight-divider;
-
     font-weight: 300;
     margin-bottom: 1.375em;
+
+    &__price-per-unit {
+      @extend %product-weight-divider;
+    }
   }
   .product-price {
     font-weight: 500;
