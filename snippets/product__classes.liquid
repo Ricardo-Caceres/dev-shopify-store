@@ -27,4 +27,8 @@ Objects Referenced:
   {%- assign product_classes = 'price--same' | concat: product_classes -%}
 {%- endif -%}
 
+{%- if product.images.size > 1 -%}
+  {%- assign product_classes = 'is-gallery-candidate' | concat: product_classes -%}
+{%- endif -%}
+
 {%- assign product_classes = product_classes | reverse | join: ' ' -%}

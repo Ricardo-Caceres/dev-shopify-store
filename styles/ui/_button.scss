@@ -40,6 +40,11 @@ input[type="reset"] {
       background-color: $color-primary;
       color: $color-white;
     }
+
+    &:disabled {
+      border-color: mix($color-primary, $color-white);
+      color: mix($color-primary, $color-white);
+    }
   }
 
   &--tertiary {

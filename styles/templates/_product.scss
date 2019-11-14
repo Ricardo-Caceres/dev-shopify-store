@@ -69,28 +69,19 @@
     margin-top: 0;
   }
 
-  &__portion,
-  &__qty-weight {
+  .product-portion,
+  .product-weight {
     @include mq($from: laptop) {
       font-size: 1.125em;
       line-height: 1.89;
     }
   }
 
-  &__qty-weight {
-    span + span {
-      &::before {
-        display: inline-block;
-        content: '|';
-
-        @include mq($from: laptop) {
-          margin: 0 0.556em;
-        }
-      }
-    }
+  .product-weight__price-per-unit {
+    @extend %product-weight-divider;
   }
 
-  &__price {
+  .product-price {
     font-size: 1.5em;
     font-weight: 500;
     line-height: 1.42;

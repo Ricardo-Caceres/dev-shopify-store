@@ -20,6 +20,7 @@
 //=require modules/dropdown.js
 //=require modules/account.js
 //=require modules/blog-filters.js
+//=require modules/lazy-load.js
 
 // ------------------------------
 // PARTIALS
@@ -29,5 +30,6 @@
 //=require partials/newsletter.js
 //=require partials/section-parallax.js
 //=require partials/scroll-reveal.js
+//=require partials/tile-preview.js
 //=require partials/product-qty.js
 //=require partials/tooltip.js

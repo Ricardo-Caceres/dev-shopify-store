@@ -7,17 +7,55 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{% include 'product__classes' with base_class: 'product-tile' %}
+{% include 'product__classes' with base_class: 'product-tile product-tile--collection js-product-gallery-tile' %}
 <article class="{{ product_classes }}">
-  {% if product.featured_image %}
-    <a class="product-tile__link" href="{{ product.url | within: collection }}">
-      {% include 'image--responsive' with image: product.featured_image, wrapper_class: 'product-tile__image', max_width: settings.product_tile_image_max %}
-    </a>
-  {% endif %}
+  <a class="product-tile__link product-tile__gallery-wrapper" href="{{ product.url | within: collection }}" title="{{ product.title | escape }}">
+    <ul class="product-tile__gallery">
+      {%- for image in product.images -%}
+        <li class="product-tile__gallery-image">
+          <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
+            class="product-tile__image product-tile__image--lazyload js-lazy-load"
+            data-src="{{ image | img_url: '500x500' | crop: 'center' }}"
+            alt="{{ product_tile.title | escape }} - {{ image.alt | escape }}"/>
+          <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
+            class="product-tile__image product-tile__image--placeholder"
+            alt="{{ product_tile.title | escape }} - {{ image.alt | escape }}"/>
+        </li>
+        {%- if forloop.index0 == 1 -%}
+          {%- break -%}
+        {% endif %}
+      {%- else -%}
+        <li class="product-tile__gallery-image">
+          <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
+            class="product-tile__image product-tile__image--placeholder"
+            alt="{{ product_tile.title | escape }} - {{ image.alt | escape }}"/>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if product.images.size > 1 -%}
+      <ul class="product-tile__dots">
+        <li role="presentation"><button type="button" role="tab">1</button></li>
+        <li role="presentation"><button type="button" role="tab">2</button></li>
+      </ul>
+    {%- endif -%}
+  </a>
   <h2 class="product-tile__title">
-    <a class="product-tile__link" href="{{ product.url | within: collection }}">{{ product.title }}</a>
+    <a class="product-tile__link" href="{{ product.url | within: collection }}" title="{{ product.title | escape }}">{{ product.title }}</a>
+    {%- unless product.metafields.wildfox.product_sub == blank -%}
+      <small class="product-tile__subtitle">{{ product.metafields.wildfox.product_sub }}</small>
+    {%- endunless -%}
   </h2>
-  {% include 'product__pricing' %}
-  {% include 'product__availability' %}
-  {% include 'product__tags' %}
+  <div class="product-tile__details">
+    {%- include 'product__portions' -%}
+    {%- include 'product__weight' -%}
+    {%- include 'product__price' -%}
+
+    {%- form 'product', product -%}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      <button type="submit" class="button button--secondary" name="add" {%- unless product.available %} disabled {%- endunless -%}>
+        {{- 'products.product.add_to_cart' | t -}}
+      </button>
+    {%- endform -%}
+  </div>
+
 </article>
