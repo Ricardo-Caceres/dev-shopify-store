@@ -1,6 +1,4 @@
-{%- assign product__portions = product__portions | default: product -%}
-
-{%- assign quantityUnitsPieces = product__portions.metafields.wildfox.quantity_units_pieces -%}
+{%- assign quantityUnitsPieces = product.metafields.wildfox.quantity_units_pieces -%}
 {%- unless quantityUnitsPieces == blank -%}
   <div class="product-portion">
     {%- assign portions = quantityUnitsPieces | ceil -%}

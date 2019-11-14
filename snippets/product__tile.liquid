@@ -24,14 +24,13 @@ Objects Referenced:
         {%- if forloop.index0 == 1 -%}
           {%- break -%}
         {% endif %}
-      {%- endfor -%}
-      {%- if product.images.size == 0 -%}
+      {%- else -%}
         <li class="product-tile__gallery-image">
           <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
             class="product-tile__image product-tile__image--placeholder"
             alt="{{ product_tile.title | escape }} - {{ image.alt | escape }}"/>
         </li>
-      {%- endif -%}
+      {%- endfor -%}
     </ul>
     {%- if product.images.size > 1 -%}
       <ul class="product-tile__dots">
@@ -47,13 +46,13 @@ Objects Referenced:
     {%- endunless -%}
   </h2>
   <div class="product-tile__details">
-    {%- include 'product__portions' with product -%}
-    {%- include 'product__weight' with product -%}
-    {%- include 'product__price' with product -%}
+    {%- include 'product__portions' -%}
+    {%- include 'product__weight' -%}
+    {%- include 'product__price' -%}
 
     {%- form 'product', product -%}
       <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-      <button type="submit" class="button button--secondary" name="add" {%- unless product.selected_or_first_available_variant.available %} disabled {%- endunless -%}>
+      <button type="submit" class="button button--secondary" name="add" {%- unless product.available %} disabled {%- endunless -%}>
         {{- 'products.product.add_to_cart' | t -}}
       </button>
     {%- endform -%}

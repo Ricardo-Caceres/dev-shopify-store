@@ -1,0 +1,12 @@
+{%- comment -%}
+  PRODUCT PRICE NOTICE
+
+  Generates the price notice popup for product tiles and PDP.
+{%- endcomment -%}
+
+<div class="tooltip-content">
+  <span class="tooltip-title">{{ 'products.product.price_notice.title' | t }}</span>
+  <p class="tooltip-body">{{ 'products.product.price_notice.text' | t }}</p>
+
+  <span class="price-estimate">Price estimate: {{ product.metafields.wildfox.display_price | money }} = ({{ product.metafields.wildfox.price_per_unit | times: 100 | money }}/kg&nbsp;X&nbsp;{{- product.metafields.wildfox.net_weight -}}&nbsp;kg)</span>
+</div>
