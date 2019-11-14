@@ -44,11 +44,6 @@
         checkout_enabled() {
           return !!this.fulfillment_type.current_fulfillment;
         }
-      },
-      methods: {
-        submit(event) {
-          event.preventDefault();
-        }
       }
     });
 
