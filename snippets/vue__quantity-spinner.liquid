@@ -1,13 +1,13 @@
 <script id="vue-quantity-spinner" type="text/x-template">
   <div class="qty-spinner">
-    <button class="qty-spinner__action qty-spinner__action--minus" type="button" v-on:click="decrement"></button>
+    <button class="qty-spinner__action qty-spinner__action--minus" type="button" @click="decrement"></button>
     <input type="number"
       class="qty-spinner__input"
       name="quantity"
-      v-bind:min="min"
-      v-bind:max="max"
+      :min="min"
+      :max="max"
       v-model.lazy="quantity"
       pattern="[0-9]*">
-    <button class="qty-spinner__action qty-spinner__action--plus" type="button" v-on:click="increment"></button>
+    <button class="qty-spinner__action qty-spinner__action--plus" type="button" @click="increment"></button>
   </div>
 </script>

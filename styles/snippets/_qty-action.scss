@@ -13,9 +13,10 @@
   background-color: transparent;
   cursor: pointer;
 
-  &::after, &::before {
-    width: 14px;
-    height: 2px;
+  &::after,
+  &::before {
+    width: 0.875em;
+    height: 0.125em;
     background: $color-neutral4;
     display: block;
     content: '';
@@ -30,8 +31,8 @@
   }
 
   &--plus::after {
-    height: 14px;
-    width: 2px;
+    height: 0.875em;
+    width: 0.125em;
   }
 }
 

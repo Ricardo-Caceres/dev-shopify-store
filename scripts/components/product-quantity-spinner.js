@@ -1,16 +1,5 @@
 ((theme, Vue, $) => {
   /**
-   * Coerce a value to be within a min and max range
-   * @param {Number} value - The input value
-   * @param {Number} min - The min value
-   * @param {Number} max - The max value
-   * @returns {Number} The coerced value
-   */
-  function coerce(value, min, max) {
-    return Math.max(Math.min(value, max), min);
-  }
-
-  /**
    * A vue component for a number spinner
    * for a product's quantity
    */
@@ -39,7 +28,7 @@
             return;
           }
 
-          let new_quantity = coerce(requested_quantity, this.min, this.max);
+          let new_quantity = theme.utils.coerce(requested_quantity, this.min, this.max);
 
           if (new_quantity === this.item.quantity) {
             this.$forceUpdate(); // Need to force update to propagate canceled changes to input elements
