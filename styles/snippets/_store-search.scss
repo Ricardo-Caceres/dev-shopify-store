@@ -34,6 +34,7 @@
 
   &__geolocate {
     background: transparent;
+    cursor: pointer;
     display: flex;
     align-items: center;
     padding-top: 5px;
@@ -109,17 +110,42 @@
     }
   }
 
+  &__distance-button {
+    align-self: flex-end;
+    margin-right: 15px;
+    display: flex;
+    align-items: center;
+
+    @include mq($until: tablet) {
+      display: none;
+    }
+
+    svg {
+      margin-bottom: 5px;
+      margin-left: 4px;
+
+      path {
+        stroke: $color-black;
+      }
+    }
+  }
+
   &__distance {
+    display: none;
+  }
+
+  &__distance-content {
     border-bottom: 1px solid $color-neutral2;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 15px;
     width: 100%;
+  }
 
-    label + input {
+  &__distance-item {
+    & + & {
       margin-left: 20px;
-      background: red;
     }
 
     input {

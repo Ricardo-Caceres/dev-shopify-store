@@ -1,5 +1,4 @@
 <div class="store-locator vue-store-finder">
-
   <div class="store-search">
     <form class="store-search__form">
       <div class="store-search__main">
@@ -16,24 +15,26 @@
             <div class="store-search__input-icon">
               {% include 'icon' with 'bubble' %}
             </div>
-            <input type="text" class="store-search__input js-search-input" placeholder="{{ 'find_a_store.search_placeholder' | t }}" name="search" value="{{ cart.attributes._user_location | default: checkout.attributes._user_location }}">
+            <input type="text" class="store-search__input js-search-input" placeholder="{{ 'find_a_store.search_placeholder' | t }}" name="search" v-model.lazy="address">
           </div>
-          <button type="button" class="store-search__geolocate store-search__geolocate--desktop js-geolocate">
+          <button type="button" class="store-search__geolocate store-search__geolocate--desktop js-geolocate" @click="geolocate()">
               {% include 'icon' with 'geolocation' %}
             </button>
-          <button class="store-search__search-button button button--secondary" type="submit">{{ 'find_a_store.go' | t }}</button>
+            <button type="button" class="store-search__distance-button" @click="openDistance()" >
+              ${ distanceSelected }
+              {% include 'icon' with 'down-arrow' %}
+            </button>
+          <button class="store-search__search-button button button--secondary" type="submit" @click.prevent="getStores">{{ 'find_a_store.go' | t }}</button>
         </div>
       </div>
 
       <div class="store-search__distance">
-        <input type="radio" id="distance__10km" class="store-search__distance-radio js-filter-radius" name="distance" value="10" data-title="10 {{ 'find_a_store.miles' | t }}"/>
-        <label class="store-search__distance-label" for="distance__10km">10 {{ 'find_a_store.miles' | t }}</label>
-        <input type="radio" id="distance__25km" class="store-search__distance-radio js-filter-radius" name="distance" value="25" data-title="25 {{ 'find_a_store.miles' | t }}"/>
-        <label class="store-search__distance-label" for="distance__25km">25 {{ 'find_a_store.miles' | t }}</label>
-        <input type="radio" id="distance__50km" class="store-search__distance-radio js-filter-radius" name="distance" value="50" data-title="50 {{ 'find_a_store.miles' | t }}"/>
-        <label class="store-search__distance-label" for="distance__50km">50 {{ 'find_a_store.miles' | t }}</label>
-        <input type="radio" id="distance__nolimit" class="store-search__distance-radio js-filter-radius" name="distance" value="30000" data-title="{{ 'find_a_store.no_limit' | t }}" checked/>
-        <label class="store-search__distance-label" for="distance__nolimit">{{ 'find_a_store.no_limit' | t }}</label>
+        <div class="store-search__distance-content">
+          <div class="store-search__distance-item" v-for="(distance) in distances">
+            <input type="radio" :id="`distance__${distance.value}km`" class="store-search__distance-radio js-filter-radius" name="distance" :value="distance.value" v-model="distanceSelected" />
+            <label class="store-search__distance-label" :for="`distance__${distance.value}km`">${distance.label}</label>
+          </div>
+        </div>
       </div>
     </form>
   </div>

@@ -5,7 +5,7 @@
       <span v-if="isLoaded">${resultCount}</span>
       <span v-if="isError">0</span>
       <span v-if="resultCount > 1">{{ 'find_a_store.listing.result' | t: count: 2 }}</span>
-      <span v-if="resultCount = 1 || isError">{{ 'find_a_store.listing.result' | t: count: 1 }}</span>
+      <span v-if="resultCount == 1 || isError">{{ 'find_a_store.listing.result' | t: count: 1 }}</span>
     </div>
   </div>
 
