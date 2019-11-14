@@ -1,0 +1,108 @@
+.testimonials {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+
+  &--full-screen {
+    height: calc(100vh - 8em);
+
+    @include mq($from: tablet) {
+      height: calc(100vh - 5em);
+    }
+  }
+
+  &--light-text {
+    color: $color-white
+  }
+
+  &__arrows {
+    @include mq($until: tablet) {
+      display: none;
+    }
+
+    .slick-arrow {
+      background: none;
+      width: 5.625rem;
+      height: 5.625rem;
+      z-index: 3;
+
+      &::after {
+        border-bottom-left-radius: 0.625rem;
+        border-width: 0 0 2px 2px;
+        width: 2.825rem;
+        height: 2.825rem;
+      }
+
+      &.slick-prev {
+        @include mq($from: laptop) {
+          left: 3.750rem;
+        }
+      }
+
+      &.slick-next {
+        @include mq($from: laptop) {
+          right: 3.750rem;
+        }
+      }
+    }
+  }
+
+  &__dots {
+    .slick-dots {
+      bottom: 1.250em;
+
+      @include mq($from: tablet) {
+        bottom: 2.188rem;
+      }
+    }
+  }
+
+  &__content {
+    position: relative;
+    margin: 0 auto;
+    padding: 11.250em 0;
+    width: 100%;
+    max-width: 120em;
+
+    @include mq($from: tablet) {
+      padding: 4.375em 0 6.250em;
+    }
+  }
+
+  &__title {
+    font-size: 1.125em;
+    font-weight: 300;
+    line-height: 2.78;
+    letter-spacing: 1.5px;
+    margin: 0 0 0.313rem;
+    position: relative;
+    text-transform: uppercase;
+    z-index: 1;
+  }
+
+  &__slider {
+    z-index: 2;
+  }
+
+  &__slide {
+    padding: 0 1.875em;
+    width: 100%;
+    max-width: 37.5em;
+  }
+
+  &__slide-text {
+    font-size: 1.5em;
+    font-weight: 500;
+    line-height: 1.42;
+    margin: 0;
+  }
+
+  &__slide-author {
+    font-size: 1.188em;
+    font-weight: 300;
+    line-height: 1.79;
+    margin: 0.938rem 0 0;
+  }
+}
