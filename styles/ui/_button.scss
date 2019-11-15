@@ -1,36 +1,61 @@
-@mixin button {
-  background: black;
-  border: 2px solid black;
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  appearance: none;
+  border: none;
+}
+
+.button {
+  background: $color-primary;
+  border: 0.125em solid $color-primary;
+  border-radius: 1.563em;
   color: white;
+  cursor: pointer;
   display: inline-block;
-  font-size: 1rem;
+  font-size: 0.938rem;
+  font-weight: 500;
   line-height: 1;
-  height: 2.65em;
-  padding: .75em 1.5em;
+  padding: 1em 1.333em;
   text-decoration: none;
-  text-transform: uppercase;
-  transition: background-color 200ms, color 200ms;
+  transition: color $transition, background-color $transition;
 
   &:hover,
   &:focus {
-    background: white;
-    color: black;
-  }
-
-  &:hover {
-    cursor: pointer;
+    background-color: $color-white;
+    color: $color-primary;
   }
 
   &:disabled {
     cursor: not-allowed;
+    pointer-events: none;
   }
-}
 
+  &--secondary {
+    background: $color-white;
+    color: $color-primary;
 
-button,
-.button,
-input[type="button"],
-input[type="submit"],
-input[type="reset"] {
-  @include button;
+    &:hover,
+    &:focus {
+      background-color: $color-primary;
+      color: $color-white;
+    }
+
+    &:disabled {
+      border-color: mix($color-primary, $color-white);
+      color: mix($color-primary, $color-white);
+    }
+  }
+
+  &--tertiary {
+    background: $color-secondary;
+    border-color: $color-secondary;
+    color: $color-white;
+
+    &:hover,
+    &:focus {
+      background-color: $color-white;
+      color: $color-secondary;
+    }
+  }
 }

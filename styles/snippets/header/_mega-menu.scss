@@ -1,0 +1,163 @@
+.mega-menu {
+  @include header_flyout;
+
+  font-size: 1rem;
+  color: $color-text;
+  text-align: left;
+  margin: 0;
+
+  @include mq($from: tablet) {
+    @include wrapper(90rem);
+    @include transition(0.4s ease, opacity, transform, visibility);
+    position: fixed;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: 50%;
+    top: $header_height_tablet;
+    opacity: 0;
+    z-index: -1;
+    background: transparent;
+    width: 100%;
+    max-height: calc(100% - #{$header_height_tablet});
+
+    &,
+    &.is-open {
+      pointer-events: none;
+      transform: translate(-50%, -10%);
+    }
+
+    .header-nav__item--mega-menu:hover & {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+      visibility: visible;
+    }
+  }
+
+  @include mq($from: laptop) {
+    top: $header_height_desktop;
+    max-height: calc(100% - #{$header_height_desktop});
+  }
+
+  &__container {
+    @include mq($from: tablet) {
+      display: flex;
+    }
+  }
+
+  &__menu {
+    background: $color-white;
+    padding: 0.625em;
+
+    &--featured {
+      background: $color-background-light;
+      border-bottom: 1px solid $color-border;
+    }
+
+    @include mq($from: tablet) {
+      padding: 3.125em 4% 1.25em 2.9%;
+
+      &--featured {
+        padding: 3.125em 2.9% 1.25em 4%;
+        border: 0;
+        border-right: 1px solid $color-border;
+        width: 27%;
+      }
+    }
+  }
+
+  &__menu-container {
+    @include ul--discrete;
+
+    @include mq($from: tablet) {
+      column-count: 3;
+
+      .mega-menu__menu--featured & {
+        column-count: auto;
+      }
+    }
+  }
+}
+
+.mega-item {
+  break-inside: avoid;
+
+  &:last-child &__title::after {
+    content: none;
+  }
+
+  &__title {
+    margin: 0;
+    position: relative;
+    font-size: 1em;
+
+    @include mq($from: tablet) {
+      margin-bottom: 0.75em;
+    }
+
+    & > svg {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 2em;
+      pointer-events: none;
+    }
+
+    &::after {
+      content: '';
+      margin-left: 2.875em;
+      display: block;
+      height: 1px;
+      width: 40px;
+      max-width: 100%;
+      background: $color-background-dark;
+    }
+  }
+
+  &__cta {
+    display: block;
+    font-size: 0.875em;
+    font-weight: 700;
+    padding: 0.857em 3.286em;
+    text-decoration: none;
+    background: transparent;
+    width: 100%;
+    text-transform: uppercase;
+    text-align: left;
+
+    &--action + &--link {
+      display: none;
+
+      @include mq($from: tablet) {
+        display: block;
+      }
+    }
+
+    @include mq($from: tablet) {
+      padding-right: 0;
+
+      &--action {
+        display: none;
+      }
+    }
+
+    & > svg {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%) rotateZ(-90deg);
+      right: 0;
+      height: 2.286em;
+      width: 2.286em;
+
+      path {
+        stroke: $color-black;
+      }
+
+      @include mq($from: tablet) {
+        display: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+<section class="cards">
+  {% for block in section.blocks %}
+    {% if block.settings.image and block.settings.link %}
+      <div class="card {% if section.settings.fade_in %}js-scroll-reveal{% endif %}">
+        <a href="{{ block.settings.link }}" class="card__img-wrapper">
+          <img src="{{ block.settings.image | img_url: '630x630', crop: 'center' }}" alt="{{ block.settings.title }}" class="card__img">
+        </a>
+
+        <a href="{{ block.settings.link }}" class="card__title">
+          {{ block.settings.title }}
+        </a>
+
+        <a href="{{ block.settings.link }}" class="button {%- if block.settings.button_style != blank %} button--{{ block.settings.button_style }}{% endif %}">
+          {{ block.settings.button_text }}
+        </a>
+      </div>
+    {% endif %}
+  {% endfor %}
+</section>

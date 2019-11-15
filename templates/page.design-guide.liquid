@@ -76,7 +76,8 @@
 
 {%- capture button -%}
 <a href="#" role="button">Link</a>
-<button type="submit">Button</button>
+<button type="submit" class="button">Button</button>
+<a href="" class="button button--secondary">Secondary button</a>
 <input type="button" value="Input">
 <input type="submit" value="Submit">
 <input type="reset" value="Reset">
@@ -166,6 +167,43 @@
 
   <section>
     <h1><a id="iconography">8. Iconography</a></h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Icon</th>
+        </tr>
+      </thead>
+
+      <style>
+        .icon--social path {
+          fill: black;
+        }
+
+        .icon--bubble path {
+          stroke: black;
+        }
+      </style>
+      <tbody>
+        <tr>
+          <td>social</td>
+          <td>
+            <span class="icon--social">
+              {% include 'icon' with 'social' %}
+            </span>
+          </td>
+        </tr>
+        <tr>
+          <td>bubble</td>
+          <td>
+            <span class="icon--bubble">
+              {% include 'icon' with 'bubble' %}
+            </span>
+          </td>
+          </tr>
+      </tbody>
+    </table>
   </section>
 
   <section>

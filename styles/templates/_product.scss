@@ -1,44 +1,195 @@
 .product {
-  @include wrapper;
+  background-color: $color-tertiary;
 
-  @include mq($from: tablet-w) {
-    display: grid;
-    grid-column-gap: 1em;
-    grid-template:
-      "images title"
-      "images price"
-      "images stock"
-      "images attributes"
-      "images form" 1fr
-      "description description" / 1fr 1fr;
-    ;
+  &__content {
+    @include mq($from: tablet-w) {
+      position: relative;
+    }
   }
-}
 
-.product__title {
-  grid-area: title;
-}
+  &__info-wrapper {
+    background-repeat: no-repeat;
+    padding: 1.250em;
+    position: relative;
 
-.product__images {
-  grid-area: images;
-}
+    @include mq($from: tablet-w) {
+      display: flex;
+      height: 100%;
+      width: 40%;
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translateY(-50%);
+    }
+  }
 
-.product .pricing {
-  grid-area: price;
-}
+  &__info {
+    background-color: $color-white;
+    box-shadow: 0 0.125em 0.250em 0 rgba(0, 0, 0, 0.5);
+    margin-top: -3.125em;
+    padding: 1.875em;
+    text-align: center;
+    width: 100%;
 
-.product .availability {
-  grid-area: stock;
-}
+    @include mq($from: tablet-w) {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: 0;
+      box-shadow: none;
+      z-index: 2;
+    }
 
-.product__attributes {
-  grid-area: attributes;
+    @include mq($from: laptop) {
+      padding: 4.063em 2.813em;
+    }
+  }
+
+  &__title {
+    font-size: 1.5em;
+    font-weight: 500;
+    line-height: 1.42;
+    margin: 0 0 0.938em;
+
+    @include mq($from: laptop) {
+      font-size: 1.875em;
+      line-height: 1.53;
+    }
+
+    &--with-subtitle {
+      margin-bottom: 0;
+    }
+  }
+
+  &__subtitle {
+    font-size: 0.750em;
+    font-weight: 400;
+    color: $color-neutral4;
+    margin-bottom: 1.875rem;
+    margin-top: 0;
+  }
+
+  .product-portion,
+  .product-weight {
+    @include mq($from: laptop) {
+      font-size: 1.125em;
+      line-height: 1.89;
+    }
+  }
+
+  .product-weight__price-per-unit {
+    @extend %product-weight-divider;
+  }
+
+  .product-price {
+    font-size: 1.5em;
+    font-weight: 500;
+    line-height: 1.42;
+    margin-top: 0.625em;
+    margin-bottom: 1.250em;
+
+    @include mq($from: laptop) {
+      margin-bottom: 1.667em;
+    }
+  }
+
+  .form--product {
+    @include mq($from: laptop) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .form-actions {
+      margin-top: 1.875em;
+
+      @include mq($from: laptop) {
+        margin-top: 0;
+      }
+    }
+  }
+
+  &__input-wrapper {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    margin: 0 auto;
+    position: relative;
+    width: 8.750em;
+
+    @include mq($from: laptop) {
+      margin: 0 2.188em 0 0;
+    }
+
+    input[type="number"] {
+      border: none;
+      font-size: 1.5em;
+      font-weight: 500;
+      height: 1.750em;
+      padding: 0;
+      text-align: center;
+
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+      }
+    }
+  }
+
+  &__seperator {
+    display: block;
+    height: 1px;
+    width: 100%;
+    max-width: 24.063em;
+    margin: 1.875em auto;
+    background-color: $color-neutral4;
+
+    @include mq($from: laptop) {
+      margin: 3.750em auto;
+    }
+  }
+
+  &__short-text {
+    @include mq($from: laptop) {
+      font-size: 1.125em;
+    }
+
+    + .product__more-info-link {
+      margin-top: 1.875em;
+
+      @include mq($from: laptop) {
+        margin-top: 1.250em;
+      }
+    }
+  }
+
+  &__more-info-link {
+    display: inline-block;
+    font-size: 0.938em;
+    font-weight: 500;
+  }
+
+  &__images {
+    grid-area: images;
+  }
+
+  & .pricing {
+    grid-area: price;
+  }
+
+  & .availability {
+    grid-area: stock;
+  }
+
+  &__attributes {
+    grid-area: attributes;
+  }
+
+  &__description {
+    grid-area: description;
+  }
 }
 
 .form--product {
   grid-area: form;
-}
-
-.product__description {
-  grid-area: description;
 }

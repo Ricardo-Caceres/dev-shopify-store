@@ -9,6 +9,11 @@
 @import '../node_modules/normalize-scss/sass/_normalize.scss';
 
 // ------------------------------
+//  VENDORS
+// ------------------------------
+@import './vendors/slick.scss';
+
+// ------------------------------
 //  VARIABLES
 // ------------------------------
 @import './vars/_animations.scss';
@@ -16,6 +21,8 @@
 @import './vars/_colors.scss';
 @import './vars/_fonts.scss';
 @import './vars/_utilities.scss';
+@import './vars/_header.scss';
+@import './vars/_product.scss';
 
 // ------------------------------
 //  UI
@@ -29,24 +36,41 @@
 @import './ui/_media.scss';
 @import './ui/_table.scss';
 @import './ui/_text.scss';
+@import './ui/_image-slider.scss';
 
 // ------------------------------
 //  SNIPPETS
 // ------------------------------
 @import './snippets/_availability.scss';
 @import './snippets/_form__status.scss';
-@import './snippets/_form--newsletter.scss';
 @import './snippets/_form--search.scss';
 @import './snippets/_footer.scss';
-@import './snippets/_header.scss';
+@import './snippets/header/_header.scss';
+@import './snippets/header/_header-nav.scss';
+@import './snippets/header/_mega-menu.scss';
+@import './snippets/header/_mega-menu-header.scss';
+@import './snippets/header/_mega-menu-subitems.scss';
+@import './snippets/_newsletter.scss';
+@import './snippets/_footer-blocks.scss';
+@import './snippets/_footer-social.scss';
+@import './snippets/_footer-nav.scss';
+@import './snippets/_copyright.scss';
 @import './snippets/_line_item.scss';
 @import './snippets/_nav.scss';
 @import './snippets/_pricing.scss';
 @import './snippets/_taglist.scss';
+@import './snippets/_product__gallery.scss';
+@import './snippets/_section.scss';
+@import './snippets/_product-tile.scss';
+@import './snippets/_qty-action.scss';
+@import './snippets/_tooltip.scss';
 
 // ------------------------------
 //  SECTIONS
 // ------------------------------
+@import './snippets/_hero-section.scss';
+@import './snippets/_card.scss';
+@import './snippets/_testimonials.scss';
 
 // ------------------------------
 //  TEMPLATES
@@ -66,5 +90,4 @@
 @import './templates/_product.scss';
 @import './templates/_page.scss';
 @import './templates/_password.scss';
-@import './templates/_product.scss';
 @import './templates/_search.scss';

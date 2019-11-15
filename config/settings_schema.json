@@ -4,8 +4,8 @@
     "theme_name": "Foxpad",
     "theme_author": "Diff",
     "theme_version": "3.0.0",
-    "theme_documentation_url": "https://www.diffagency.com/",
-    "theme_support_url": "https://www.diffagency.com/"
+    "theme_documentation_url": "https:\/\/www.diffagency.com\/",
+    "theme_support_url": "https:\/\/www.diffagency.com\/"
   },
   {
     "name": "Colors",
@@ -36,6 +36,21 @@
         "id": "favicon",
         "label": "Favicon image",
         "info": "Will be scaled down to 32 x 32px"
+      }
+    ]
+  },
+  {
+    "name": "Klaviyo",
+    "settings": [
+      {
+        "type": "text",
+        "id": "klaviyo_company_id",
+        "label": "Klaviyo Company Id"
+      },
+      {
+        "type": "text",
+        "id": "klaviyo_newsletter_id",
+        "label": "Klaviyo Newsletter Id"
       }
     ]
   },

@@ -9,15 +9,37 @@ Objects Referenced:
 
 {%- endcomment -%}
 
+{% assign product_subtitle = product.metafields.wildfox.product_sub %}
+
+
+
 {% include 'product__classes' with base_class: 'product' %}
 <article class="{{ product_classes }}">
-  <h1 class="product__title">{{ product.title }}</h1>
-  {% include 'product__images' %}
-  {% include 'product__pricing' %}
-  {% include 'product__availability' %}
-  {% include 'product__tags' %}
-  {% include 'product__attributes' %}
-  {% include 'form--product' %}
+  <div class="product__content">
+    {%- include 'product__gallery' -%}
+
+    <div class="product__info-wrapper">
+      <div class="product__info">
+        <div class="product__info-content">
+          <h1 class="product__title {% if product_subtitle != blank %} product__title--with-subtitle {% endif %}">{{ product.title }}</h1>
+          {% if product_subtitle != blank %}
+            <h2 class="product__subtitle">{{ product_subtitle }}</h2>
+          {% endif %}
+
+          {%- include 'product__portions' -%}
+          {%- include 'product__weight' -%}
+          {%- include 'product__price' -%}
+
+          {% include 'form--product' %}
+
+          <div class="product__seperator"></div>
+
+          {% section 'product-guarantee' %}
+        </div>
+      </div>
+    </div>
+  </div>
+
   {% if product.description != blank %}
     <div class="product__description">
       {{ product.description }}

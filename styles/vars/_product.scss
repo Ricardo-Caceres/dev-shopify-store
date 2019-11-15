@@ -1,0 +1,10 @@
+%product-weight-divider {
+  &::before {
+    display: inline-block;
+    content: '|';
+
+    @include mq($from: laptop) {
+      margin: 0 0.556em;
+    }
+  }
+}
