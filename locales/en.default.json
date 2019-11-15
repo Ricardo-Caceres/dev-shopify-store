@@ -345,5 +345,29 @@
       "add_to_apple_wallet": "Add to Apple Wallet",
       "qr_image_alt": "QR code — scan to redeem gift card"
     }
+  },
+  "trade_area": {
+    "welcome": {
+      "title": "Welcome to Meat Me",
+      "message": "We offer delivery and in-store pick-up to the Florida area with Free Shipping! Please enter your ZIP so we can serve you better.",
+      "zip": "Enter delivery ZIP code",
+      "primary_action": "Continue",
+      "unavailable_html": "We don't deliver to you. <strong>Change zip code<\/strong>"
+    },
+    "inside": {
+      "title_html": "We deliver to {{ zip }}",
+      "message": "We hope you're hungry, because an amazing meal is just a few clicks away!",
+      "primary_action": "Start shopping"
+    },
+    "outside": {
+      "title_html": "We don't deliver to {{ zip }}",
+      "message": "We only serve the Florida area right now but you are welcome to look around or come visit us in one of our stores.",
+      "primary_action": "Continue without shopping",
+      "secondary_action": "Notify me when you serve my zip code",
+      "signup": {
+        "success": "Thanks, we will email you when we serve your zip code.",
+        "fail_html": "We were unable to add your email to the mailing list. For more information, please <a href=\"\/pages\/contact-us\">contact us<\/a>."
+      }
+    }
   }
 }

@@ -39,6 +39,10 @@ Objects Referenced:
   {% section 'footer' %}
 
   {% if page_title != 'Password' %}
+    {% include 'trade-area' %}
+  {% endif %}
+
+  {% if page_title != 'Password' %}
     <!-- BEGIN KLAVIYO SIGNUP FORM CODE --><script type ="text/javascript">var __klKey = __klKey || '{{ settings.klaviyo_company_id }}';(function() {var s = document.createElement('script');s.type = 'text/javascript';s.async = true;s.src = '//static.klaviyo.com/forms/js/client.js';var x = document.getElementsByTagName('script')[0];x.parentNode.insertBefore(s, x);})();</script><!-- END KLAVIYO SIGNUP FORM CODE -->
     <!-- Klaviyo tracking code --><script async type="text/javascript" src="//static.klaviyo.com/onsite/js/klaviyo.js?company_id={{ settings.klaviyo_company_id }}"></script>
     <!-- Klaviyo tracking code --><script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
