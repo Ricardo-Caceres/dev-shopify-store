@@ -1,0 +1,111 @@
+.line-item {
+  display: grid;
+  margin-bottom: 1.25em;
+  grid-template-columns: 1fr 1fr 6.25em;
+  grid-template-areas:
+    "title title image"
+    "weight weight image"
+    "pieces pieces image"
+    "price quantity image"
+    "unit_price remove image"
+  ;
+  grid-template-rows: repeat(4, auto) 1fr;
+  width: 100%;
+
+  @include mq($from: tablet) {
+    margin-bottom: 2.5em;
+    grid-template-columns: auto 1fr 7.625em;
+    grid-template-areas:
+      "title title image"
+      "weight weight image"
+      "pieces pieces image"
+      "quantity remove image"
+      "price price image"
+      "unit_price unit_price image"
+    ;
+    grid-template-rows: repeat(5, auto) 1fr;
+  }
+
+  &__title {
+    grid-area: title;
+    font-size: 1em;
+    margin: 0;
+    margin-bottom: 0.5em;
+    line-height: 1.13;
+    text-decoration: none;
+
+    @include mq($from: tablet) {
+      font-size: 1.125em;
+      line-height: normal;
+    }
+  }
+
+  &__title-heading {
+    font-size: 1em;
+    margin: 0;
+  }
+
+  &__weight {
+    grid-area: weight;
+    font-size: 0.875em;
+    text-transform: lowercase;
+    line-height: 1.14;
+    font-weight: 300;
+  }
+
+  &__pieces {
+    grid-area: pieces;
+    font-size: 0.75em;
+    line-height: 1.33;
+    font-weight: 300;
+
+    @include mq($from: tablet) {
+      margin-bottom: 0.833em;
+    }
+  }
+
+  &__quantity {
+    grid-area: quantity;
+    width: auto;
+  }
+
+  &__price {
+    grid-area: price;
+    font-size: 1.125em;
+    font-weight: 500;
+    line-height: 1.89;
+  }
+
+  &__weight-price {
+    grid-area: unit_price;
+    font-size: 0.75em;
+    font-weight: 300;
+  }
+
+  &__image {
+    grid-area: image;
+    display: block;
+    width: 100%;
+
+    & > img {
+      width: 100%;
+      display: block;
+    }
+  }
+
+  &__remove {
+    grid-area: remove;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    text-decoration: underline;
+    text-align: left;
+    font-weight: 300;
+    font-size: 0.75em;
+    cursor: pointer;
+
+    @include mq($from: tablet) {
+      margin-left: 1.25em;
+    }
+  }
+}

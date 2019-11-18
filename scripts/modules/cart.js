@@ -48,8 +48,12 @@
     }
 
     set content(cart) {
+      let new_cart = cart || this._object;
+
+      this._updatePrices(new_cart);
+
       // The Cart class uses a private variable to keep track of the cart content.
-      this._object = cart || this._object;
+      this._object = new_cart;
 
       /**
        * The cart has been updated.
@@ -523,6 +527,20 @@
       }
 
       return this.updateAttributes(cleared_attributes, { silent: silent });
+    }
+
+    /**
+     * Update a cart's custom prices
+     */
+    _updatePrices(cart) {
+      // Calculate a subtotal of all the line items' display prices
+      cart.display_subtotal = cart.items.reduce((acc, cur) => {
+        let display_subtotal = parseInt(cur.properties && cur.properties._display_price);
+        if (isNaN(display_subtotal)) {
+          return acc + cur.price * cur.quantity;
+        }
+        return acc + display_subtotal * cur.quantity;
+      }, 0);
     }
   }
 
