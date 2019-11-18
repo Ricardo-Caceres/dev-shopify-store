@@ -384,6 +384,10 @@
         "success": "Thanks, we will email you when we serve your zip code.",
         "fail_html": "We were unable to add your email to the mailing list. For more information, please <a href=\"\/pages\/contact-us\">contact us<\/a>."
       }
-    }
+    },
+    "email": "Email",
+    "submit": "Submit",
+    "zipcode": "Zipcode",
+    "change_zip": "Change ZIP code"
   }
 }
