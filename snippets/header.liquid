@@ -28,13 +28,23 @@ Objects Referenced:
       {%- endunless -%}
       <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
     </a>
-    <a class="header-menu-item header-menu-item--cart" href="/cart">
-      <span class="header-menu-item__copy">{{ cart.total_price | money }}</span>
-      <span class="header-menu-item__icon">{%- include 'icon' with 'cart' -%}</span>
-    </a>
+    <div class="header-menu-item__cart js-cart-subtotal-app">
+      {%- capture cart_subtotal -%}
+        {%- include 'cart__display-subtotal' -%}
+      {%- endcapture -%}
+      <a class="header-menu-item header-menu-item--flyout-hover" v-on:mouseover="open" href="/cart">
+        <span class="header-menu-item__copy" v-text="total_price">{{ cart_subtotal }}</span>
+        <span class="header-menu-item__icon">{%- include 'icon' with 'cart' -%}</span>
+      </a>
+      <a class="header-menu-item header-menu-item--flyout-click" v-on:click="open" v-flyout-focus="cart_flyout" href="/cart">
+        <span class="header-menu-item__copy" v-text="total_price">{{ cart_subtotal }}</span>
+        <span class="header-menu-item__icon">{%- include 'icon' with 'cart' -%}</span>
+      </a>
+    </div>
     <button class="header-menu-item header-menu-item--hamburger js-menu-action" data-menu-action="open" href="/">
       <span class="header-menu-item__icon">{%- include 'icon' with 'hamburger' -%}</span>
     </button>
   </div>
+  {%- include 'cart--flyout' -%}
   {% include 'shop__schema' %}
 </header>

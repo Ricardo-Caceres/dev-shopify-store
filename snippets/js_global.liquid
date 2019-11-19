@@ -35,7 +35,14 @@
   };
 
   // 3. Locales
-  theme.locales = {};
+  theme.locales = {
+    product: {
+      pieces: {
+        one: {{ 'products.product.unit_pieces.one' | t | json }},
+        other: {{ 'products.product.unit_pieces.other' | t | json }}
+      }
+    }
+  };
 
   // 4. Cart Object
   theme.cart = {{ cart | json }};
@@ -68,6 +75,10 @@
   theme.product = {{ product | json }};
   theme.collection = {{ collection | json }};
   theme.page = {{ page | json }};
+
+  theme.assets = {
+    product_placeholder_image: {{ 'product-tile-placeholder.svg' | asset_url | json }}
+  }
 
   window.theme = theme;
 })(window.theme || {});

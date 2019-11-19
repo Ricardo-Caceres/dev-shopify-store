@@ -28,6 +28,7 @@ Objects Referenced:
   <script src="{{ 'js_theme.js' | asset_url }}" defer></script>
   <script>document.documentElement.classList.remove('js-noscript');</script>
   {% include 'js_global' %}
+  {%- include 'vue__global-components' -%}
   {{ content_for_header }}
 </head>
 <body class="template-{{ template.name }}">

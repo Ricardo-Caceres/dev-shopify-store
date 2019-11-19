@@ -55,12 +55,14 @@
 @import './snippets/_footer-social.scss';
 @import './snippets/_footer-nav.scss';
 @import './snippets/_copyright.scss';
-@import './snippets/_line_item.scss';
+@import './snippets/_line_item.scss'; // TODO: Remove with MEAT-94
+@import './snippets/_line-item.scss';
 @import './snippets/_nav.scss';
 @import './snippets/_pricing.scss';
 @import './snippets/_taglist.scss';
 @import './snippets/_product__gallery.scss';
 @import './snippets/_section.scss';
+@import './snippets/_cart-flyout.scss';
 @import './snippets/_product-tile.scss';
 @import './snippets/_qty-action.scss';
 @import './snippets/_tooltip.scss';
