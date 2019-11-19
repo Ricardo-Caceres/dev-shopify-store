@@ -87,4 +87,24 @@
       margin: 0 auto;
     }
   }
+
+  &__klaviyo-signup {
+    margin-top: 1em;
+  }
+
+  &__klaviyo-form {
+    margin-top: 1em;
+
+    & > .input-group {
+      margin: 1em 0;
+    }
+  }
+
+  &__email-wrapper {
+    display: flex;
+
+    & > .input-group {
+      flex-grow: 1;
+    }
+  }
 }

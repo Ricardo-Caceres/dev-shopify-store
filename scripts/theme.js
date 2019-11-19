@@ -28,6 +28,8 @@
 //=require modules/blog-filters.js
 //=require modules/vue-cart-instances.js
 //=require modules/lazy-load.js
+//=require modules/customer.js
+//=require modules/vue-trade-area.js
 
 // ------------------------------
 // PARTIALS
