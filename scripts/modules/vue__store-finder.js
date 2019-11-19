@@ -6,10 +6,8 @@
       data: {
         address: '',
         stores: null,
-        geolocation: {
-          latitude: '',
-          longitude: ''
-        },
+        latitude: '20',
+        longitude: '30',
         distances: [
           {
             value: 10,
@@ -24,12 +22,13 @@
             label: "50 km"
           },
           {
-            value: 30000,
+            value: 300000,
             label: "No limit"
           }
         ],
         distanceShown: false,
-        distanceSelected: 30000
+        distanceSelected: 300000,
+        geoKey: 'AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc'
       },
       computed: {
         isLoaded: function() {
@@ -41,6 +40,9 @@
         resultCount: function () {
           return this.isLoaded? this.stores.length : 0;
         },
+        selectedLabel: function() {
+          return this.distances.find(distance => distance.value === this.distanceSelected).label;
+        }
       },
       mounted: function () {
         this.$nextTick(function () {
@@ -48,10 +50,29 @@
         })
       },
       methods: {
-        getStores(params) {
+        searchStores() {
           const that = this;
 
-          $.get(`/apps/meat-me/stores?${params}&distance=${that.distanceSelected}&_=1573688018358`)
+          const params = {
+            address: that.address,
+            key: that.geoKey,
+            region: "mx"
+          }
+
+          $.get(`https://maps.googleapis.com/maps/api/geocode/json?${$.param(params)}`)
+            .then((data) => {
+              that.latitude = data.results[0].geometry.location.lat;
+              that.longitude = data.results[0].geometry.location.lng;
+
+              that.getStores();
+            }, (e) => {
+              that.stores = {};
+            });
+        },
+        getStores() {
+          const that = this;
+
+          $.get(`/apps/meat-me/stores?longitude=${that.longitude}&latitude=${that.longitude}&distance=${that.distanceSelected}`)
             .then((data) => {
               that.stores = data.stores;
             }, (e) => {
@@ -60,11 +81,11 @@
         },
         geolocate() {
           const that = this;
-          let geoParams = 'longitude=-0&latitude=0';
 
           navigator.geolocation.getCurrentPosition(function(position) {
-            geoParams = `longitude=-${position.coords.longitude}&latitude=${position.coords.latitude}`;
-            that.getStores(geoParams);
+            that.longitude = position.coords.longitude;
+            that.latitude = position.coords.latitude;
+            that.getStores();
           });
         },
         openDistance() {

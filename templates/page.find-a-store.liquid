@@ -21,10 +21,10 @@
               {% include 'icon' with 'geolocation' %}
             </button>
             <button type="button" class="store-search__distance-button" @click="openDistance()" >
-              ${ distanceSelected }
+              ${ selectedLabel }
               {% include 'icon' with 'down-arrow' %}
             </button>
-          <button class="store-search__search-button button button--secondary" type="submit" @click.prevent="getStores">{{ 'find_a_store.go' | t }}</button>
+          <button class="store-search__search-button button button--secondary" type="submit" @click.prevent="searchStores">{{ 'find_a_store.go' | t }}</button>
         </div>
       </div>
 

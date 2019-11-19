@@ -1,10 +1,13 @@
 .stores-list {
   &__wrapper {
-    padding: 1.250em;
-
     @include mq($from: laptop) {
+      border-right: 1px solid $color-neutral2;
       width: 28.750em;
     }
+  }
+
+  &__content {
+    padding: 1.250em;
   }
 
   &__header {
@@ -26,5 +29,11 @@
 
   &__none {
     margin: 3.125em 0 1.875em;
+  }
+
+  &__pagination {
+    border-top: 1px solid $color-neutral2;
+    padding: 1.250em;
+    text-align: center;
   }
 }

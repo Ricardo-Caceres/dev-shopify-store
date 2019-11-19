@@ -429,7 +429,8 @@
       "360_button_text": "Store view",
       "directions_button_text": "Get Directions",
       "store_details_text": "Store details",
-      "no_stores": "No stores found."
+      "no_stores": "No stores found.",
+      "pagination": "Showing results"
     }
   }
 }
