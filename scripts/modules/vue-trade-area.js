@@ -1,5 +1,8 @@
 ((theme, Vue, $) => {
 
+  /**
+   * A Vue instance for the trade area
+   */
   function init() {
     new Vue({
       el: '.js-trade-area-modal',
@@ -8,10 +11,15 @@
         inputted_zip: theme.customer.zip,
         state: 'welcome',
         klaviyo_form_shown: false,
-        klaviyo_state: 'input'
+        klaviyo_state: 'input',
+        modal_open: false
       },
       methods: {
         updateZip() {
+          if (!this.inputted_zip) {
+            return;
+          }
+
           this.customer.updateZip(this.inputted_zip, true)
             .done(() => this.state = 'inside')
             .fail(() => this.state = 'outside');
@@ -21,7 +29,36 @@
         },
         toggleKlaviyoForm() {
           this.klaviyo_form_shown = !this.klaviyo_form_shown;
+        },
+        closeModal() {
+          this.modal_open = false;
+        },
+        submit_klaviyo(event) {
+          let settings = {
+            'async': true,
+            'crossDomain': true,
+            'url': 'https://manage.kmail-lists.com/subscriptions/external/subscribe',
+            'method': 'POST',
+            'headers': {
+              'content-type': 'application/x-www-form-urlencoded',
+              'cache-control': 'no-cache'
+            },
+            'data': $(event.target).serialize()
+          };
+
+          $.ajax(settings).done((resp) => {
+            if (resp.success) { // 200 OK success = true
+              this.klaviyo_state = 'success';
+            } else { // 200 OK success = false
+              this.klaviyo_state = 'error';
+          }
+          }).fail((resp) => { // Not 200 OK
+            this.klaviyo_state = 'error';
+          });
         }
+      },
+      mounted() {
+        this.modal_open = !theme.customer.zip;
       }
     });
   }

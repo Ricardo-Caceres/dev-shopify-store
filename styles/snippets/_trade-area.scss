@@ -5,6 +5,7 @@
   align-items: center;
   box-shadow: 0 2px 20px 10px $color-border;
   text-align: center;
+  position: relative;
 
   @include mq($from: tablet) {
     min-height: 31.25em;
@@ -20,6 +21,15 @@
     background: rgba(255, 255, 255, 0.5);
     z-index: 2;
     overflow: scroll;
+    visibility: hidden;
+    opacity: 0;
+
+    @include transition($transition, visibility, opacity);
+
+    &.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
   }
 
   &__wrapper {
@@ -102,9 +112,43 @@
 
   &__email-wrapper {
     display: flex;
+    align-items: center;
 
     & > .input-group {
       flex-grow: 1;
+    }
+  }
+
+  &__change {
+    text-decoration: underline;
+    vertical-align: middle;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  &__change-wrapper {
+    margin-top: 1em;
+
+    & > svg {
+      vertical-align: middle;
+
+      & > path {
+        stroke: $color-black;
+      }
+    }
+  }
+
+  &__close {
+    position: absolute;
+    padding: 0;
+    top: 1em;
+    right: 1em;
+    background: transparent;
+    cursor: pointer;
+
+    & > svg {
+      display: block;
     }
   }
 }

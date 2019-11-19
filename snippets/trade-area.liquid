@@ -1,6 +1,6 @@
 {%- capture zip -%}<span v-text="customer.zip"></span>{%- endcapture -%}
 
-<section class="trade-area__outer js-trade-area-modal">
+<section class="trade-area__outer js-trade-area-modal" :class="{ 'is-open': modal_open }">
   <div class="trade-area__wrapper">
     <div class="trade-area">
       <div class="trade-area__content trade-area__content--welcome" v-if="state === 'welcome'">
@@ -14,10 +14,10 @@
       <div class="trade-area__content trade-area__content--inside" v-if="state === 'inside'">
         <h2 class="trade-area__title">{{ 'trade_area.inside.title_html' | t: zip: zip }}</h2>
         <p class="trade-area__copy">{{ 'trade_area.inside.message' | t }}</p>
-        <button type="button" class="button trade-area__submit">
+        <button type="button" class="button trade-area__submit" @click="closeModal">
           {{ 'trade_area.inside.primary_action' | t }}
         </button>
-        <div>
+        <div class="trade-area__change-wrapper">
           {%- include 'icon' with 'location' -%}
           <button type="button" class="trade-area__change" @click="changeZip">{{ 'trade_area.change_zip' | t }}</button>
         </div>
@@ -26,20 +26,20 @@
         <h2 class="trade-area__title">{{ 'trade_area.outside.title_html' | t: zip: zip }}</h2>
         <p class="trade-area__copy">{{ 'trade_area.outside.message' | t }}</p>
 
-        <button class="button trade-area__submit" type="submit">{{ 'trade_area.outside.primary_action' | t }}</button>
+        <button class="button trade-area__submit" type="submit" @click="closeModal">{{ 'trade_area.outside.primary_action' | t }}</button>
 
         <div class="trade-area__klaviyo-signup" v-if="klaviyo_state === 'input'">
           <button type="button" class="button button--secondary" @click="toggleKlaviyoForm">
             {{ 'trade_area.outside.secondary_action' | t }}
           </button>
 
-          <form accept-charset="UTF-8" v-if="klaviyo_form_shown" class="trade-area__klaviyo-form">
+          <form accept-charset="UTF-8" v-if="klaviyo_form_shown" class="trade-area__klaviyo-form" @submit.prevent="submit_klaviyo">
             <input type="hidden" name="g" value="{{ settings.out_of_trade_id }}">
             <input type="hidden" name="$fields" value="$source">
             <input type="hidden" name="$source" value="Shopify form">
 
             <div class="input-group">
-              <input type="text" id="TradeAreaZip" name="zip" maxlength="5" pattern="[0-9]{5}" value="" class="text-input" placeholder="{{ 'trade_area.zipcode' | t }}" required/>
+              <input type="text" id="TradeAreaZip" name="zip" maxlength="5" pattern="[0-9]{5}" :value="customer.zip" class="text-input" placeholder="{{ 'trade_area.zipcode' | t }}" required/>
               <label for="TradeAreaZip">{{ 'trade_area.zipcode' | t }}</label>
             </div>
 
@@ -58,13 +58,18 @@
           <p>{{ 'trade_area.outside.signup.success' | t }}</p>
         </div>
 
-        <div v-if="klaviyo_state === 'fail'">
+        <div v-if="klaviyo_state === 'error'">
           <p>{{ 'trade_area.outside.signup.fail_html' | t }}</p>
         </div>
 
-        <i class="icon icon-pin"></i>
-        <button type="button" class="trade-area__change" @click="changeZip">{{ 'trade_area.change_zip' | t }}</button>
+        <div class="trade-area__change-wrapper">
+          {%- include 'icon' with 'location' -%}
+          <button type="button" class="trade-area__change" @click="changeZip">{{ 'trade_area.change_zip' | t }}</button>
+        </div>
       </div>
+      <button type="button" class="trade-area__close" @click="closeModal" v-if="customer.zip">
+        {%- include 'icon' with 'close' -%}
+      </button>
     </div>
   </div>
 </section>
