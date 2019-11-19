@@ -110,7 +110,7 @@
 
   &__slide {
     padding: 0 0.625em;
-    display: flex !important;
+    display: flex !important; // To override inline styles added by slick slider
   }
 
   &__button {

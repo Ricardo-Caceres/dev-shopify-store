@@ -1,9 +1,9 @@
 ((theme, $) => {
   $(() => {
-    $('.featured-collection').each(function() {
+    $('.js-featured-collection').each(function() {
       const $this = $(this);
-      const $slider = $this.find('.js-featured-collection');
-      const $arrows = $this.find('.featured-collection__arrows');
+      const $slider = $this.find('.js-slider');
+      const $arrows = $this.find('.js-arrows');
 
       $slider.slick({
         infinite: true,
