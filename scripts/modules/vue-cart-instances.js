@@ -34,7 +34,7 @@
 
     // Initialize the instance for the flyout
     new Vue({
-      el: '.js-cart-flyout-app',
+      el: '.vue-cart-fulfillment-type',
       mixins: [cart_mixin],
       data: {
         fulfillment_type: theme.currentFulfillmentType,
