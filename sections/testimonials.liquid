@@ -1,0 +1,151 @@
+{% include 'section--testimonials' %}
+
+{% schema %}
+  {
+    "name": "Testimonial section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Desktop Background Image",
+        "info": "Desktop: Set the desktop background image."
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image_mb",
+        "label": "Mobile Background Image",
+        "info": "Mobile: Set the mobile background image."
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "info": "Set the background's color.",
+        "default": "#d22630"
+      },
+      {
+        "type": "select",
+        "id": "background_size",
+        "label": "Background Size",
+        "options": [
+          {
+            "value": "fit_content",
+            "label": "Fit Content"
+          },
+          {
+            "value": "full_screen",
+            "label": "Full Screen"
+          },
+          {
+            "value": "custom",
+            "label": "Custom"
+          }
+        ],
+        "info": "Select 'Custom' for the setting below to take effect."
+      },
+      {
+        "type": "range",
+        "id": "background_size_custom",
+        "min": 100,
+        "max": 750,
+        "step": 25,
+        "unit": "px",
+        "label": "Custom Background Size",
+        "default": 300,
+        "info": "Minimum section height."
+      },
+      { "type": "checkbox",
+        "id": "light",
+        "label": "Light text",
+        "info": "Check this box to adjust text color for darker backgrounds.",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "testimonios"
+      },
+      {
+        "type": "range",
+        "id": "slides_to_show",
+        "min": 1,
+        "max": 3,
+        "step": 1,
+        "label": "Slides To Show",
+        "default": 1,
+        "info": "Mobile will always show one slide. Save changes to apply."
+      },
+      {
+        "type": "checkbox",
+        "id": "slider_arrows",
+        "label": "Slider Arrows",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "slider_dots",
+        "label": "Slider Dots",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "autoplay_speed",
+        "min": 0,
+        "max": 9,
+        "step": 3,
+        "unit": "s",
+        "label": "Autoplay Speed",
+        "default": 0,
+        "info": "Time between slide transitions. Set to 0 to disable autoplay."
+      }
+    ],
+    "max_blocks": 12,
+    "blocks": [
+      {
+        "type": "slide",
+        "name": "Slide",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Content"
+          },
+          {
+            "type": "textarea",
+            "id": "text",
+            "label": "Text",
+            "default": "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Optio facilis sed iste id beatae molestiae dolor, quam laudantium cupiditate aliquam,"
+          },
+          {
+            "type": "text",
+            "id": "author",
+            "label": "Author",
+            "default": "Meat.Me"
+          }
+        ]
+      }
+
+    ],
+    "presets": [
+      {
+        "name": "Testimonial",
+        "category": "Sections",
+        "blocks": [
+          {
+            "type": "slide"
+          },
+          {
+            "type": "slide"
+          },
+          {
+            "type": "slide"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

@@ -14,11 +14,7 @@
         </div>
       </div>
       <div class="cart-flyout-items" v-if="cart.content.item_count > 0">
-        <div class="cart-flyout-items__wrapper">
-          <div class="cart-flyout-items__inner">
-            <cart-line-item v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
-          </div>
-        </div>
+        <cart-line-item v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
       </div>
       <div class="cart-flyout-footer" v-if="cart.content.item_count > 0">
         <cart-fulfillment-types :cart="cart" :fulfillment_type="fulfillment_type" :shipping_schedule="shipping_schedule"></cart-fulfillment-types>
