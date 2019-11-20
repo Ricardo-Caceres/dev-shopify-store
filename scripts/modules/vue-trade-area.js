@@ -5,7 +5,7 @@
    */
   function init() {
     new Vue({
-      el: '.js-trade-area-modal',
+      el: '.vue-trade-area-modal',
       data: {
         customer: theme.customer,
         inputted_zip: theme.customer.zip,
@@ -20,7 +20,7 @@
             return;
           }
 
-          this.customer.updateZip(this.inputted_zip, true)
+          this.customer.setZip(this.inputted_zip, true)
             .done(() => this.state = 'inside')
             .fail(() => this.state = 'outside');
         },
