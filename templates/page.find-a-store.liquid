@@ -1,6 +1,6 @@
 <div class="store-locator vue-store-finder">
   <div class="store-search">
-    <form class="store-search__form">
+    <form class="store-search__form" @submit.prevent="searchStores">
       <div class="store-search__main">
         <div class="store-search__title-wrapper">
           <h1 class="store-search__title">
@@ -24,7 +24,7 @@
               ${ selectedLabel }
               {% include 'icon' with 'down-arrow' %}
             </button>
-          <button class="store-search__search-button button button--secondary" type="submit" @click.prevent="searchStores">{{ 'find_a_store.go' | t }}</button>
+          <button class="store-search__search-button button button--secondary" type="submit">{{ 'find_a_store.go' | t }}</button>
         </div>
       </div>
 

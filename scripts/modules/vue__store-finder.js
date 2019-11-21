@@ -28,7 +28,8 @@
         ],
         distanceShown: false,
         distanceSelected: 300000,
-        geoKey: 'AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc'
+        geoKey: 'AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc',
+        distanceEl: null
       },
       computed: {
         isLoaded: function() {
@@ -45,51 +46,47 @@
         }
       },
       mounted: function () {
+        console.log(this);
         this.$nextTick(function () {
+          this.distanceEl = $('.store-search__distance');
           this.getStores();
         })
       },
       methods: {
         searchStores() {
-          const that = this;
-
           const params = {
-            address: that.address,
-            key: that.geoKey,
+            address: this.address,
+            key: this.geoKey,
             region: "mx"
           }
 
           $.get(`https://maps.googleapis.com/maps/api/geocode/json?${$.param(params)}`)
             .then((data) => {
-              that.latitude = data.results[0].geometry.location.lat;
-              that.longitude = data.results[0].geometry.location.lng;
+              this.latitude = data.results[0].geometry.location.lat;
+              this.longitude = data.results[0].geometry.location.lng;
 
-              that.getStores();
+              this.getStores();
             }, (e) => {
-              that.stores = {};
+              this.stores = [];
             });
         },
         getStores() {
-          const that = this;
-
-          $.get(`/apps/meat-me/stores?longitude=${that.longitude}&latitude=${that.longitude}&distance=${that.distanceSelected}`)
+          $.get(`/apps/meat-me/stores?longitude=${this.longitude}&latitude=${this.latitude}&distance=${this.distanceSelected}`)
             .then((data) => {
-              that.stores = data.stores;
+              this.stores = data.stores;
             }, (e) => {
-              that.stores = {};
+              this.stores = [];
             })
         },
         geolocate() {
-          const that = this;
-
-          navigator.geolocation.getCurrentPosition(function(position) {
-            that.longitude = position.coords.longitude;
-            that.latitude = position.coords.latitude;
-            that.getStores();
+          navigator.geolocation.getCurrentPosition((position) => {
+            this.longitude = position.coords.longitude;
+            this.latitude = position.coords.latitude;
+            this.getStores();
           });
         },
         openDistance() {
-          $('.store-search__distance').slideToggle();
+          this.distanceEl.slideToggle();
         },
       }
     });
