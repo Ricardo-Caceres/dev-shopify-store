@@ -25,6 +25,8 @@
 
   &__result-count {
     font-size: 0.750em;
+    flex-shrink: 0;
+    padding-left: 0.833rem;
   }
 
   &__none {
