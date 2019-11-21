@@ -65,11 +65,17 @@
       }).then(this._setStoreForZip.bind(this, zip));
     }
 
+    /**
+     * Update the store and store id for the customer
+     * @private
+     * @param {Object} store - The store assigned to the customer
+     * @returns {Promise} - The request to update the cart attributes
+     */
     _setStore(store) {
       this._store = store;
       this._store_id = store ? store.id : null;
 
-      theme.cart.updateAttributes({
+      return theme.cart.updateAttributes({
         store: store ? JSON.stringify(store) : '',
         store_id: this.cart_store_id || ''
       });
@@ -77,6 +83,7 @@
 
     /**
      * Set the customer's store based on a zip code
+     * @private
      * @param {String} zip - Zip code to look
      * @returns {Promise} - The request to locate a store
      */
@@ -96,6 +103,7 @@
      * If we're missing a cart attribute, and the user previously set their zip
      * code, set their zip code and this will trigger the flow to update
      * the store and store id attributes
+     * @private
      */
     _restoreCartAttributes() {
       const local_zip = localStorage.getItem(LOCALSTORAGE_USER_ZIP);
