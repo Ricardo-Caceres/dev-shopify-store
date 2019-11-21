@@ -32,6 +32,7 @@
 // ------------------------------
 // PARTIALS
 // ------------------------------
+//=require partials/featured-collection.js
 //=require partials/product__gallery.js
 //=require partials/testimonials.js
 //=require partials/hamburger-menu.js
