@@ -1,7 +1,11 @@
 <div class="stores-list__wrapper" v-if="stores != null">
   <div class="stores-list__content">
     <div class="stores-list__header">
-      <h2 class="stores-list__title">{{ 'find_a_store.listing.title' | t }} 10003</h2>
+      <h2 class="stores-list__title">
+        {{- 'find_a_store.listing.title' | t }}
+        <span class="stores-list__current-search" v-if="!usedGeolocation">${currentLocation}</span>
+        <span class="stores-list__geolocated" v-if="usedGeolocation">{{ 'find_a_store.you' | t }}</span>
+      </h2>
       <div class="stores-list__result-count">
         <span v-if="isLoaded">${resultCount}</span>
         <span v-if="isError">0</span>

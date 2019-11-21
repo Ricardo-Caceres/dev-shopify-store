@@ -29,7 +29,9 @@
         distanceShown: false,
         distanceSelected: 300000,
         geoKey: 'AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc',
-        distanceEl: null
+        distanceEl: null,
+        usedGeolocation: false,
+        currentLocation: ''
       },
       computed: {
         isLoaded: function() {
@@ -48,7 +50,6 @@
       mounted: function () {
         this.$nextTick(function () {
           this.distanceEl = $('.store-search__distance', this.$el);
-          this.getStores();
         })
       },
       methods: {
@@ -68,6 +69,9 @@
             }, (e) => {
               this.stores = [];
             });
+
+          this.usedGeolocation = false;
+          this.currentLocation = this.address;
         },
         getStores() {
           $.get(`/apps/meat-me/stores?longitude=${this.longitude}&latitude=${this.latitude}&distance=${this.distanceSelected}`)
@@ -82,6 +86,7 @@
             this.longitude = position.coords.longitude;
             this.latitude = position.coords.latitude;
             this.getStores();
+            this.usedGeolocation = true;
           });
         },
         openDistance() {
