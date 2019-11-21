@@ -67,7 +67,7 @@
           <button type="button" class="trade-area__change" @click="changeZip">{{ 'trade_area.change_zip' | t }}</button>
         </div>
       </div>
-      <button type="button" class="trade-area__close" @click="closeModal" v-if="customer.zip">
+      <button type="button" class="trade-area__close" @click="closeModal" v-if="state !== 'welcome'">
         {%- include 'icon' with 'close' -%}
       </button>
     </div>
