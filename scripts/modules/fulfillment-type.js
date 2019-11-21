@@ -25,7 +25,12 @@
     }
 
     _checkDeliveryThreshold(event, cart) {
-      if (this.current_fulfillment === 'delivery' && cart.display_subtotal < theme.settings.delivery_threshold) {
+      // Reset the fulfillment type if the user drops below the delivery threshold
+      // or the cart is empty
+      if (
+        (this.current_fulfillment === 'delivery' && cart.display_subtotal < theme.settings.delivery_threshold) ||
+        (this.current_fulfillment && cart.item_count === 0)
+      ) {
         this.current_fulfillment = undefined;
       }
     }
