@@ -45,13 +45,21 @@
       }
 
       &.slick-prev {
-        @include mq($from: laptop) {
+        @include mq($from: tablet) {
+          left: 0;
+        }
+
+        @include mq($from: laptop-l) {
           left: 3.750rem;
         }
       }
 
       &.slick-next {
-        @include mq($from: laptop) {
+        @include mq($from: tablet) {
+          right: 0;
+        }
+
+        @include mq($from: laptop-l) {
           right: 3.750rem;
         }
       }
@@ -89,9 +97,14 @@
     @include wrapper(65em);
     z-index: 2;
 
-    @include mq($until: tablet) {
+    @include mq($until: mobile-w) {
       padding-right: 0;
       margin-left: -6.250em;
+    }
+
+    @include mq($from: tablet, $until: laptop-l) {
+      padding-left: 5.625em;
+      padding-right: 5.625em;
     }
 
     .slick-track {

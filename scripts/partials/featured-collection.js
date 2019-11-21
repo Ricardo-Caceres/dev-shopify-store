@@ -17,7 +17,22 @@
         centerPadding: '100px',
         responsive: [
           {
+            breakpoint: 480,
+            settings: {
+              slidesToShow: 2,
+              centerMode: false,
+            }
+          },
+          {
             breakpoint: 720,
+            settings: {
+              slidesToShow: 3,
+              slidesToScroll: 1,
+              centerMode: false,
+            }
+          },
+          {
+            breakpoint: 1200,
             settings: {
               slidesToShow: $slider.data('slides-to-show'),
               slidesToScroll: 1,
