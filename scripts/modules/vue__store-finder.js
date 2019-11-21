@@ -46,9 +46,8 @@
         }
       },
       mounted: function () {
-        console.log(this);
         this.$nextTick(function () {
-          this.distanceEl = $('.store-search__distance');
+          this.distanceEl = $('.store-search__distance', this.$el);
           this.getStores();
         })
       },
