@@ -18,6 +18,6 @@
     <a class="line-item__image" :href="item.url" :title="item.title">
       <img :src="featured_image"/>
     </a>
-    <button class="line-item__remove" @click="remove">{{ 'cart.general.remove' | t }}</button>
+    <button class="line-item__remove" type="button" @click="remove">{{ 'cart.general.remove' | t }}</button>
   </div>
 </script>

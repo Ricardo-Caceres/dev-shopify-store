@@ -1,27 +1,32 @@
-<div class="cart-flyout__wrapper js-cart-flyout js-cart-flyout-app" :class="{ 'is-shown': cart_flyout.open }">
+<div class="cart-flyout__wrapper js-cart-flyout vue-cart-fulfillment-type" :class="{ 'is-shown': cart_flyout.open }">
   <aside class="cart-flyout js-flyout-panel" v-flyout-focus="cart_flyout">
-    <div class="cart-flyout-header">
-      <button class="cart-flyout-header__close" @click="close">
-        {%- include 'icon' with 'close' -%}
-      </button>
-      <span class="cart-flyout-header__cart">
-        {%- include 'icon' with 'cart' -%}
-        <span class="cart-flyout-header__count" v-text="cart.content.item_count"></span>
-      </span>
-      <div class="cart-flyout-header__subtotal">
-        {{ 'cart.general.subtotal' | t }}<span class="cart-flyout-header__subtotal-price" v-text="total_price">{{ cart.total_price | money }}</span>
+    <form class="cart-flyout__inner" action="/cart" method="post" @submit.prevent>
+      <div class="cart-flyout-header">
+        <button class="cart-flyout-header__close" type="button" @click="close">
+          {%- include 'icon' with 'close' -%}
+        </button>
+        <span class="cart-flyout-header__cart">
+          {%- include 'icon' with 'cart' -%}
+          <span class="cart-flyout-header__count" v-text="cart.content.item_count"></span>
+        </span>
+        <div class="cart-flyout-header__subtotal">
+          {{ 'cart.general.subtotal' | t }}<span class="cart-flyout-header__subtotal-price" v-text="total_price">{{ cart.total_price | money }}</span>
+        </div>
       </div>
-    </div>
-    <div class="cart-flyout-items" v-if="cart.content.item_count > 0">
-      <cart-line-item v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
-    </div>
-    <div class="cart-flyout-footer" v-if="cart.content.item_count > 0">
-      <a href="/checkout" class="cart-flyout-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
-      <button class="cart-flyout-footer__continue" @click="close">{{ 'cart.general.continue_shopping' | t }}</button>
-    </div>
-    <div class="cart-flyout-empty" v-if="cart.content.item_count == 0">
-      <p>{{ 'cart.general.empty' | t }}</p>
-      <button class="cart-flyout-empty__continue" @click="close">{{ 'cart.general.continue_shopping' | t }}</button>
-    </div>
+      <div class="cart-flyout-items" v-if="cart.content.item_count > 0">
+        <cart-line-item v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
+      </div>
+      <div class="cart-flyout-footer" v-if="cart.content.item_count > 0">
+        <cart-fulfillment-types :cart="cart" :fulfillment_type="fulfillment_type" :shipping_schedule="shipping_schedule"></cart-fulfillment-types>
+        <div class="cart-flyout-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
+          <a href="/checkout" class="cart-flyout-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
+        </div>
+        <button class="cart-flyout-footer__continue" type="button" @click="close">{{ 'cart.general.continue_shopping' | t }}</button>
+      </div>
+      <div class="cart-flyout-empty" v-if="cart.content.item_count == 0">
+        <p>{{ 'cart.general.empty' | t }}</p>
+        <button class="cart-flyout-empty__continue" type="button" @click="close">{{ 'cart.general.continue_shopping' | t }}</button>
+      </div>
+    </form>
   </aside>
 </div>

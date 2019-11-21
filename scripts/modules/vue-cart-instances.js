@@ -34,8 +34,17 @@
 
     // Initialize the instance for the flyout
     new Vue({
-      el: '.js-cart-flyout-app',
-      mixins: [cart_mixin]
+      el: '.vue-cart-fulfillment-type',
+      mixins: [cart_mixin],
+      data: {
+        fulfillment_type: theme.currentFulfillmentType,
+        shipping_schedule: theme.shipping_schedule
+      },
+      computed: {
+        checkout_enabled() {
+          return !!this.fulfillment_type.current_fulfillment;
+        }
+      }
     });
 
     // Initialize the instance for the header's subtotal indicator
