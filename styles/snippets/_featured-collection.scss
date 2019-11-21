@@ -1,0 +1,132 @@
+.featured-collection {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  width: 100%;
+
+  &--full-screen {
+    height: calc(100vh - 8em);
+
+    @include mq($from: tablet) {
+      height: calc(100vh - 5em);
+    }
+  }
+
+  &--light-text {
+    color: $color-white;
+
+    .product-tile--featured {
+      .product-tile__title {
+        a {
+          color: $color-white;
+        }
+      }
+    }
+  }
+
+  &__arrows {
+    @include mq($until: tablet) {
+      display: none;
+    }
+
+    .slick-arrow {
+      background: none;
+      width: 5.625rem;
+      height: 5.625rem;
+      z-index: 3;
+
+      &::after {
+        border-color: $color-neutral4;
+        border-bottom-left-radius: 0.625rem;
+        border-width: 0 0 2px 2px;
+        width: 2.825rem;
+        height: 2.825rem;
+      }
+
+      &.slick-prev {
+        @include mq($from: tablet) {
+          left: 0;
+        }
+
+        @include mq($from: laptop-l) {
+          left: 3.750rem;
+        }
+      }
+
+      &.slick-next {
+        @include mq($from: tablet) {
+          right: 0;
+        }
+
+        @include mq($from: laptop-l) {
+          right: 3.750rem;
+        }
+      }
+    }
+  }
+
+  &__content {
+    position: relative;
+    margin: 0 auto;
+    padding: 11.250em 0;
+    width: 100%;
+    max-width: 120em;
+
+    @include mq($from: tablet) {
+      padding: 4.375em 0 6.250em;
+    }
+  }
+
+  &__title {
+    font-size: 1.5em;
+    font-weight: 500;
+    line-height: 1.42;
+    margin: 0 0 2.188rem;
+    position: relative;
+    z-index: 1;
+
+    @include mq($from: tablet) {
+      font-size: 2.250em;
+      line-height: 1.39;
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  &__slider {
+    @include wrapper(65em);
+    z-index: 2;
+
+    @include mq($until: mobile-w) {
+      padding-right: 0;
+      margin-left: -6.250em;
+    }
+
+    @include mq($from: tablet, $until: laptop-l) {
+      padding-left: 5.625em;
+      padding-right: 5.625em;
+    }
+
+    .slick-track {
+      display: flex;
+
+      .slick-slide {
+        display: flex;
+        height: auto;
+
+        > div {
+          display: flex;
+        }
+      }
+    }
+  }
+
+  &__slide {
+    padding: 0 0.625em;
+    display: flex !important; // To override inline styles added by slick slider
+  }
+
+  &__button {
+    margin-top: 2.813rem;
+  }
+}

@@ -1,0 +1,206 @@
+.cart-fulfillment-types {
+  margin-bottom: 0.625em;
+
+  @include mq($from: tablet) {
+    margin-bottom: 1.25em;
+  }
+
+  &__list {
+    display: grid;
+    column-gap: 0.625em;
+    grid-template-columns: 1fr 1fr;
+
+    @include mq($from: tablet) {
+      column-gap: 0.75em;
+    }
+  }
+
+  &__instructions {
+    font-size: 0.688em;
+    line-height: normal;
+    margin-bottom: 1.091em;
+    font-weight: 300;
+
+    @include mq($from: tablet) {
+      font-size: 0.875em;
+      line-height: 1.14;
+      margin-bottom: 1.214em;
+    }
+  }
+}
+
+$method_transition: 0.4s ease;
+
+.cart-fulfillment-type {
+  position: relative;
+
+  &__radio {
+    display: none;
+  }
+
+  &__label {
+    display: flex;
+    flex-direction: column;
+    border: solid 1px $color-black;
+    background-color: $color-background-light;
+    transition: background-color $method_transition;
+    padding: 0.5em;
+    color: $color-primary;
+    height: 100%;
+    cursor: pointer;
+
+    @include mq($from: tablet) {
+      padding: 0.875em;
+    }
+  }
+
+  &__icon > svg {
+    display: block;
+    margin: 0 auto;
+  }
+
+  &--delivery &__icon > svg > g {
+    fill: currentColor;
+    transition: fill $method_transition;
+  }
+
+  &--pickup &__icon > svg > g {
+    stroke: currentColor;
+    transition: stroke $method_transition;
+  }
+
+  &__header {
+    font-size: 0.875em;
+    color: currentColor;
+    text-transform: uppercase;
+    letter-spacing: 0.26px;
+    line-height: 1.29;
+    transition: color $method_transition;
+    margin: 0;
+  }
+
+  &__threshold {
+    color: $color-text-delivery-method-gray;
+    font-size: 0.688em;
+    font-weight: 300;
+    margin: 0.455em 0;
+    line-height: normal;
+    flex-grow: 1;
+  }
+
+  &__balance {
+    color: $color-primary;
+    font-weight: 500;
+  }
+
+  &__price {
+    color: $color-black;
+    font-size: 0.875em;
+    font-weight: 500;
+    letter-spacing: 0.26px;
+    flex-grow: 1;
+    margin-top: 0.214em;
+    min-height: 1.5em;
+  }
+
+  &__lock {
+    vertical-align: middle;
+
+    & > svg {
+      width: 1.429em;
+      height: 1.429em;
+
+      & > g {
+        stroke: currentColor;
+        transition: stroke $method_transition;
+      }
+    }
+  }
+
+  &__window {
+    color: $color-text-delivery-method-gray;
+    font-size: 0.688em;
+    font-weight: 300;
+  }
+
+  $this: &;
+  &__radio:checked + &__label {
+    background-color: $color-black;
+    color: $color-white;
+
+    #{$this}__price,
+    #{$this}__window {
+      color: currentColor;
+    }
+  }
+}
+
+.cart-fulfillment-type--delivery {
+  $this: '.cart-fulfillment-type';
+
+  &::after,
+  #{$this}__progress {
+    content: '';
+    height: 6px;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    opacity: 1;
+    transition: opacity $method_transition;
+  }
+
+  &::after {
+    background-color: $color-neutral2;
+    border: solid 1px $color-neutral4;
+  }
+
+  #{$this}__progress {
+    @include transition($method_transition, opacity, transform);
+
+    background-color: $color-primary;
+    transform-origin: left center;
+    z-index: 1; // Get ontop of the after element
+  }
+
+  #{$this}__label {
+    color: mix($color-primary, $color-background-light, 40%);
+    cursor: not-allowed;
+  }
+
+  #{$this}__price,
+  #{$this}__window {
+    display: none;
+  }
+
+  &.is-delivery-available {
+    &::after,
+    #{$this}__progress {
+      opacity: 0;
+    }
+
+    #{$this}__label {
+      color: $color-primary;
+      cursor: pointer;
+    }
+
+    #{$this}__threshold {
+      display: none;
+    }
+
+    #{$this}__price,
+    #{$this}__window {
+      display: block;
+    }
+
+    #{$this}__radio:checked + #{$this}__label {
+      background-color: $color-black;
+      color: $color-white;
+
+      #{$this}__price,
+      #{$this}__window {
+        color: currentColor;
+      }
+    }
+  }
+}

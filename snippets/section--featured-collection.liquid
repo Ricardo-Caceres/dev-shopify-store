@@ -1,0 +1,61 @@
+{%- if section.settings.background_size == 'custom' -%}
+  {%- assign background_height = section.settings.background_size_custom | append: 'px' -%}
+{%- endif -%}
+{%- assign featured_collection = collections[section.settings.featured_collection] -%}
+
+<section class="featured-collection js-featured-collection image-slider js-scroll-reveal
+          {%- if section.settings.light %} featured-collection--light-text{% endif -%}
+          {%- if section.settings.background_size == 'full_screen' %} featured-collection--full-screen{% endif -%}
+        "
+        style="background-color: {{ section.settings.background_color }};
+          {%- if section.settings.background_size == 'custom' -%}min-height: {{ background_height }};{%- endif -%}
+        "
+>
+  <div class="featured-collection__content">
+    {% if section.settings.title %}
+      <h2 class="featured-collection__title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    <div class="featured-collection__arrows js-arrows"></div>
+
+    <div class="featured-collection__slider js-slider"
+      data-autoplay-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+      data-slides-to-show="{{ section.settings.slides_to_show }}"
+    >
+      {%- for product in featured_collection.products limit: section.settings.product_limit -%}
+        <div class="featured-collection__slide">
+          {% include 'product__classes' with base_class: 'product-tile product-tile--featured' %}
+          <article class="{{ product_classes }}">
+            <a class="product-tile__link product-tile__gallery-wrapper" href="{{ product.url | within: collection }}" title="{{ product.title | escape }}">
+              <div class="product-tile__gallery">
+                {%- unless product.images == 0 -%}
+                  <img src="{{ product.featured_image | img_url: '500x500', crop: 'center' }}"
+                    class="product-tile__image"
+                    alt="{{ product_tile.title | escape }} - {{ image.alt | escape }}"/>
+                {%- else -%}
+                  <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
+                    class="product-tile__image product-tile__image--placeholder"
+                    alt="{{ product_tile.title | escape }} - {{ image.alt | escape }}"/>
+                {%- endunless -%}
+              </div>
+            </a>
+            <h2 class="product-tile__title">
+              <a class="product-tile__link" href="{{ product.url | within: collection }}" title="{{ product.title | escape }}">{{ product.title }}</a>
+            </h2>
+            <div class="product-tile__details">
+              {%- include 'product__portions' with product -%}
+              {%- include 'product__weight' with product -%}
+              {%- include 'product__price' with product -%}
+            </div>
+          </article>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.button_link and section.settings.button_text != blank -%}
+      <a href="{{ section.settings.button_link }}" class="featured-collection__button button button--{{ section.settings.button_style }}">
+        {{ section.settings.button_text }}
+      </a>
+    {% endif %}
+  </div>
+</section>

@@ -264,5 +264,24 @@
         "default": "J3YZWQ"
       }
     ]
+  },
+  {
+    "name": "Delivery",
+    "settings": [
+      {
+        "type": "text",
+        "id": "delivery_threshold",
+        "label": "Free shipping threshold",
+        "info": "Min cart subtotal for free shipping in cents",
+        "default": "5000"
+      },
+      {
+        "type": "text",
+        "id": "delivery_charge",
+        "label": "Delivery Charge",
+        "info": "Delivery charge in cents",
+        "default": "995"
+      }
+    ]
   }
 ]

@@ -155,6 +155,13 @@
       "price": "Precio",
       "quantity": "Cantidad",
       "total": "Total"
+    },
+    "fulfillment": {
+      "instructions": "Elija un método de cumplimiento para pagar.",
+      "deliver_to_me": "Entregame",
+      "delivery_balance_html": "Estás a solo {{ balance }} de la entrega",
+      "free": "GRATIS",
+      "pickup": "Recoger"
     }
   },
   "collections": {
