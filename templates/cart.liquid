@@ -35,11 +35,11 @@ Objects Referenced:
       <div class="cart-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
         <a href="/checkout" class="cart-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
       </div>
-      <a href="/" class="cart-footer__continue">{{ 'cart.general.continue_shopping' | t }}</a>
+      <a href="/collections/all" class="cart-footer__continue">{{ 'cart.general.continue_shopping' | t }}</a>
     </div>
   </form>
   <div class="cart-empty" v-if="cart.content.item_count == 0">
     <p>{{ 'cart.general.empty' | t }}</p>
-    <a href="/" class="cart-empty__continue">{{ 'cart.general.continue_shopping' | t }}</a>
+    <a href="/collections/all" class="cart-empty__continue">{{ 'cart.general.continue_shopping' | t }}</a>
   </div>
 </article>
