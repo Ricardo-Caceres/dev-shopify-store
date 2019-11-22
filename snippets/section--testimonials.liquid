@@ -1,13 +1,14 @@
 {%- if section.settings.background_size == 'custom' -%}
   {%- assign background_height = section.settings.background_size_custom | append: 'px' -%}
-{%- elsif section.settings.background_size == 'full_screen' -%}
-  {%- assign background_height = '90vh' -%}
-{%- else -%}
-  {% assign background_height = 'auto' %}
 {%- endif -%}
 
-<section class="testimonials image-slider js-scroll-reveal {% if section.settings.light %} testimonials--light-text{% endif %}"
-         style="background-color: {{ section.settings.background_color }}; min-height: {{ background_height }}"
+<section class="testimonials image-slider js-scroll-reveal
+          {%- if section.settings.light %} testimonials--light-text{% endif -%}
+          {%- if section.settings.background_size == 'full_screen' %} testimonials--full-screen{% endif -%}
+         "
+         style="background-color: {{ section.settings.background_color }};
+          {%- if section.settings.background_size == 'custom' -%}min-height: {{ background_height }};{%- endif -%}
+         "
 >
   {% if section.settings.background_image %}
     {% comment %}
@@ -24,12 +25,11 @@
     </div>
   {% endif %}
 
-  {% if section.settings.title %}
-    <h2 class="testimonials__title">{{ section.settings.title }}</h2>
-  {% endif %}
+  <div class="testimonials__content">
+    {% if section.settings.title %}
+      <h2 class="testimonials__title">{{ section.settings.title }}</h2>
+    {% endif %}
 
-
-  <div class="testimonials__slider-wrapper">
     {% if section.settings.slider_arrows %}
       <div class="testimonials__arrows"></div>
     {% endif %}
@@ -43,7 +43,7 @@
       {% for block in section.blocks %}
         {%- unless block.settings.text == blank -%}
           <div class="testimonials__slide">
-            <div class="testimonials__content">
+            <div class="testimonials__slide-content">
               <p class="testimonials__slide-text">{{ block.settings.text }}</p>
               <p class="testimonials__slide-author">{{ block.settings.author }}</p>
             </div>
@@ -51,9 +51,9 @@
         {%- endunless -%}
       {% endfor %}
     </div>
-  </div>
 
-  {% if section.settings.slider_dots %}
-    <div class="testimonials__dots"></div>
-  {% endif %}
+    {% if section.settings.slider_dots %}
+      <div class="testimonials__dots"></div>
+    {% endif %}
+  </div>
 </section>

@@ -11,8 +11,6 @@ Objects Referenced:
 
 {% assign product_subtitle = product.metafields.wildfox.product_sub %}
 
-
-
 {% include 'product__classes' with base_class: 'product' %}
 <article class="{{ product_classes }}">
   <div class="product__content">
@@ -26,34 +24,10 @@ Objects Referenced:
             <h2 class="product__subtitle">{{ product_subtitle }}</h2>
           {% endif %}
 
-          {% assign quantityUnitsPieces = product.metafields.wildfox.quantity_units_pieces | ceil %}
+          {%- include 'product__portions' -%}
+          {%- include 'product__weight' -%}
+          {%- include 'product__price' -%}
 
-          <div class="product__portion">
-            {{ product.metafields.wildfox.quantity_units_pieces }} {{ 'products.product.unit_pieces' | t: count: quantityUnitsPieces }}
-          </div>
-          <div class="product__qty-weight">
-            <span>
-              {% if product.metafields.wildfox.variable_weight == 'true' %}{{ "products.product.approximative" | t }}{% endif %}
-              {{ product.metafields.wildfox.net_weight }} kg
-            </span>
-
-            <span>
-              {{ product.metafields.wildfox.price_per_unit | price }}/kg
-            </span>
-          </div>
-
-          <div class="product__price">
-            {{ product.metafields.wildfox.display_price | money }}
-
-            {% if product.metafields.wildfox.variable_weight == 'true' %}
-              <div class="tooltip">
-                <span class="tooltip__icon js-tooltip">
-                  {% include 'icon' with 'help' %}
-                </span>
-                {% include 'price-notice' with product_price, price_per_unit: price_per_unit, weight: product_weight %}
-              </div>
-            {% endif %}
-          </div>
           {% include 'form--product' %}
 
           <div class="product__seperator"></div>
@@ -69,5 +43,7 @@ Objects Referenced:
       {{ product.description }}
     </div>
   {% endif %}
+
+  {% section 'product--hero' %}
 </article>
 {% include 'product__schema' %}

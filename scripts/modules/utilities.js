@@ -478,6 +478,18 @@
       return id;
     }
 
+      /**
+     * Coerce a value to be within a min and max range
+     * @param {Number} value - The input value
+     * @param {Number} min - The min value
+     * @param {Number} max - The max value
+     * @returns {Number} The coerced value
+     */
+    coerce(value, min, max) {
+      return Math.max(Math.min(value, max), min);
+    }
+
+
   }
 
   // Global export

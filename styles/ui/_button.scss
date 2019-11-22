@@ -18,7 +18,7 @@ input[type="reset"] {
   line-height: 1;
   padding: 1em 1.333em;
   text-decoration: none;
-  transition: color $transition, background-color $transition;
+  transition: color $transition, background-color $transition, border-color $transition;
 
   &:hover,
   &:focus {
@@ -31,6 +31,17 @@ input[type="reset"] {
     pointer-events: none;
   }
 
+  &--inverted {
+    background-color: $color-primary;
+    border-color: $color-white;
+
+    &:hover,
+    &:focus {
+      background-color: $color-white;
+      color: $color-primary;
+    }
+  }
+
   &--secondary {
     background: $color-white;
     color: $color-primary;
@@ -38,6 +49,24 @@ input[type="reset"] {
     &:hover,
     &:focus {
       background-color: $color-primary;
+      color: $color-white;
+    }
+
+    &:disabled {
+      border-color: mix($color-primary, $color-white);
+      color: mix($color-primary, $color-white);
+    }
+  }
+
+
+  &--secondary-inverted {
+    background-color: $color-white;
+    color: $color-primary;
+
+    &:hover,
+    &:focus {
+      background-color: $color-primary;
+      border-color: $color-white;
       color: $color-white;
     }
   }
@@ -50,6 +79,16 @@ input[type="reset"] {
     &:hover,
     &:focus {
       background-color: $color-white;
+      color: $color-secondary;
+    }
+  }
+
+  &--tertiary-inverted {
+    background-color: $color-secondary;
+    border-color: $color-white;
+
+    &:hover,
+    &:focus {
       color: $color-secondary;
     }
   }

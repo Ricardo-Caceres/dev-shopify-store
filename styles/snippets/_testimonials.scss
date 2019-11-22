@@ -2,13 +2,15 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 11.250em 0;
-  position: relative;
   text-align: center;
   width: 100%;
 
-  @include mq($from: tablet) {
-    padding: 4.375em 0 6.250em;
+  &--full-screen {
+    height: calc(100vh - 8em);
+
+    @include mq($from: tablet) {
+      height: calc(100vh - 5em);
+    }
   }
 
   &--light-text {
@@ -57,6 +59,18 @@
     }
   }
 
+  &__content {
+    position: relative;
+    margin: 0 auto;
+    padding: 11.250em 0;
+    width: 100%;
+    max-width: 120em;
+
+    @include mq($from: tablet) {
+      padding: 4.375em 0 6.250em;
+    }
+  }
+
   &__title {
     font-size: 1.125em;
     font-weight: 300;
@@ -68,16 +82,7 @@
     z-index: 1;
   }
 
-  &__slider-wrapper {
-    width: 100%;
-    max-width: 120rem;
-    margin: 0 auto;
-    position: relative;
-  }
-
   &__slider {
-    max-width: 120rem;
-    margin: 0 auto;
     z-index: 2;
   }
 

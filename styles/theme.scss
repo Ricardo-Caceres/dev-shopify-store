@@ -22,6 +22,7 @@
 @import './vars/_fonts.scss';
 @import './vars/_utilities.scss';
 @import './vars/_header.scss';
+@import './vars/_product.scss';
 
 // ------------------------------
 //  UI
@@ -55,14 +56,19 @@
 @import './snippets/_footer-store.scss';
 @import './snippets/_footer-nav.scss';
 @import './snippets/_copyright.scss';
-@import './snippets/_line_item.scss';
+@import './snippets/_line_item.scss'; // TODO: Remove with MEAT-94
+@import './snippets/_line-item.scss';
 @import './snippets/_nav.scss';
 @import './snippets/_pricing.scss';
 @import './snippets/_taglist.scss';
 @import './snippets/_product__gallery.scss';
 @import './snippets/_section.scss';
+@import './snippets/_cart-flyout.scss';
+@import './snippets/_product-tile.scss';
 @import './snippets/_qty-action.scss';
 @import './snippets/_tooltip.scss';
+@import './snippets/_trade-area.scss';
+@import './snippets/_cart-fulfillment-types.scss';
 
 // ------------------------------
 //  SECTIONS
@@ -70,6 +76,8 @@
 @import './snippets/_hero-section.scss';
 @import './snippets/_card.scss';
 @import './snippets/_testimonials.scss';
+@import './snippets/_featured-collection.scss';
+@import './snippets/_product-hero.scss';
 
 // ------------------------------
 //  TEMPLATES
