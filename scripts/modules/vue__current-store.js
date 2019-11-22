@@ -3,20 +3,20 @@
     new Vue({
       el: '.vue-footer-store',
       data: {
-        currentStore: theme.currentStore
+        customer: theme.customer
       },
       computed: {
         storeName: function () {
-          return this.currentStore.store.store.name;
+          return this.customer.store.name;
         },
         storeAddress: function () {
-          return this.currentStore.store.store.address.address1;
+          return this.customer.store.address.address1;
         },
         loaded: function () {
-          return this.currentStore.isLoaded();
+          return !!this.customer.store;
         },
         error: function () {
-          return this.currentStore.isError();
+          return !this.customer.store && !!this.customer.zip;
         }
       }
     });

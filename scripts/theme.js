@@ -27,7 +27,6 @@
 //=require modules/dropdown.js
 //=require modules/account.js
 //=require modules/blog-filters.js
-//=require modules/currentStore.js
 //=require modules/lazy-load.js
 //=require modules/customer.js
 //=require modules/fulfillment-type.js

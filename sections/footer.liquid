@@ -45,7 +45,7 @@
         {% include 'icon' with 'bubble' %}
       </div>
 
-      <div class="footer-store__store-found" v-if="loaded == true">
+      <div class="footer-store__store-found" v-if="loaded">
         <h2 class="footer-store__title">{{ "general.footer_store.title" | t }}</h2>
         {% raw %}
           <div class="footer-store__store-name">{{ storeName }}</div>
@@ -55,7 +55,7 @@
         <a href="{{ section.settings.store-link }}" class="footer-store__store-link">{{ "general.footer_store.link_text" | t }}</a>
       </div>
 
-      <div class="footer-store__no-store" v-if="error == true">
+      <div class="footer-store__no-store" v-if="error">
         <h2 class="footer-store__title">{{ "general.footer_store.no_store_title" | t }}</h2>
         <div class="footer-store__store-address">{{ "general.footer_store.no_store_text" | t }}</div>
       </div>
