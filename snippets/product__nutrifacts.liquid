@@ -54,7 +54,7 @@
 
   {% if nutritional_table != 'none' %}
     <a href="{{ nutritional_table | img_url: '400x' }}" data-modal-target="#nutritional-table" class="product-details__nutrition-cta js-open-modal" target="_blank" title="{{ 'product-details.view_all_facts' | t }}">{{ 'product-details.view_all_facts' | t }}</a>
-    <div id="nutritional-table" class="product-details__nutrition-content modal-content" data-modal-options="{ 'closeOnEscape': false, 'closeOnOverlayClick': false }">
+    <div id="nutritional-table" class="product-details__nutrition-content modal-content">
       <button type="button" class="modal-close js-close-modal hidden">
         {%- include 'icon' with 'close' -%}
       </button>
