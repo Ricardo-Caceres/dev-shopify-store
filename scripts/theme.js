@@ -28,8 +28,10 @@
 //=require modules/account.js
 //=require modules/blog-filters.js
 //=require modules/lazy-load.js
+//=require modules/customer.js
 //=require modules/fulfillment-type.js
 //=require modules/shipping-schedule.js
+//=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 
 // ------------------------------

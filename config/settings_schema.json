@@ -251,6 +251,21 @@
     ]
   },
   {
+    "name": "Trade Modal Settings",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Out of Trade Area"
+      },
+      {
+        "type": "text",
+        "id": "out_of_trade_id",
+        "label": "Klaviyo Subscription List ID",
+        "default": "J3YZWQ"
+      }
+    ]
+  },
+  {
     "name": "Delivery",
     "settings": [
       {
