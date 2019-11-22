@@ -70,6 +70,15 @@
       "confirmation": "Thanks for subscribing!",
       "submit": "Subscribe"
     },
+    "social_media_sharing": {
+      "header": "Delicioso en todas sus redes"
+    },
+    "footer_store": {
+      "title": "Tu tienda más cercana:",
+      "link_text": "Mostrar en Mapa",
+      "no_store_title": "No store",
+      "no_store_text": "You are outside of the areas we serve. Feel free to browse the site (but you will be unable to purchase products)."
+    },
     "filters": {
       "show_more": "Show More",
       "show_less": "Show Less"
