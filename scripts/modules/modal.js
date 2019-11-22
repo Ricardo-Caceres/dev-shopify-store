@@ -81,7 +81,7 @@
        *   3. Default options, defined above in DEFAULTS ^
        */
 
-      var modalOptions = JSON.parse($modal.attr('data-modal-options'));
+      var modalOptions = {}; // #todo fix this problem
 
       this.settings = $.extend({}, DEFAULTS, options, modalOptions);
 

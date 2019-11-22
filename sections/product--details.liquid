@@ -1,0 +1,51 @@
+<section class="product-details js-scroll-reveal">
+  <div class="product-details__content">
+    <h2 class="product-details__title">{{ 'product-details.title' | t }}</h2>
+
+    {%- unless product.description == blank -%}
+      <div class="product-details__description">{{ product.description }}</div>
+    {%- endunless -%}
+
+    {%- unless section.settings.guide_url == blank -%}
+      <div class="wrapper flex-columns grade-guide">
+        <i class="icon icon-knife" aria-hidden="true" style="font-size: 36px;"></i>
+        <a class="decorated-link" href="{{ section.settings.guide_url }}" title="{{ section.settings.guide_url_text }}">{{ section.settings.guide_url_text }}</a>
+      </div>
+    {%- endunless -%}
+
+    <div class="product-details__nutrifacts-wrapper">
+      {% include 'product__nutrifacts' with product %}
+    </div>
+  </div>
+
+
+</section>
+
+{% schema %}
+{
+  "name": "Product",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Product Details Section"
+    },
+    {
+      "type": "url",
+      "id": "guide_url",
+      "label": "Product Guide Link",
+      "info": "If left blank, link won't be displayed"
+    },
+    {
+      "type": "text",
+      "id": "guide_url_text",
+      "label": "Product Guide Link Text"
+    },
+    {
+      "type": "url",
+      "id": "guarantee_url",
+      "label": "Product Guarantee Link",
+      "info": "If left blank, link won't be displayed"
+    }
+  ]
+}
+{% endschema %}
