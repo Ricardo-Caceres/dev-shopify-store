@@ -9,161 +9,76 @@
     Default: product object
 {%- endcomment -%}
 
-{% assign product_nutrifacts = product_nutrifacts | default: product %}
 
-{% assign calories = product_nutrifacts.metafields.wildfox.calories %}
-{% assign quantity = product_nutrifacts.metafields.wildfox.quantity %}
-{% assign ingredients = product_nutrifacts.metafields.wildfox.ingredients %}
-{% assign aging = product_nutrifacts.metafields.wildfox.aging %}
-{% assign thickness = product_nutrifacts.metafields.wildfox.thickness %}
-{% assign allergens = product_nutrifacts.metafields.wildfox.allergens %}
-{% assign diet = product_nutrifacts.metafields.wildfox.diet %}
-{% assign religion = product_nutrifacts.metafields.wildfox.religion %}
-{% assign country_origin = product_nutrifacts.metafields.wildfox.country_of_origin %}
-{% assign package_type = product_nutrifacts.metafields.wildfox.package_type %}
-{% assign package_dimensions = product_nutrifacts.metafields.wildfox.package_dimensions %}
+{% assign nutrifactsString = 'calories,quantity,ingredients,aging,thickness,allergens,diet,religion,country_of_origin,package_dimensions' %}
+{% assign nutrifactsFilledString = "" %}
+{% assign nutriFacts = nutrifactsString | split: "," %}
 
-{%- assign nutrifacts = false -%}
-{% if
-  calories != blank
-  or quantity != blank
-  or ingredients != blank
-  or aging != blank
-  or thickness != blank
-  or allergens != blank
-  or diet != blank
-  or religion != blank
-  or country_origin != blank
-  or package_type != blank
-  or package_dimensions != blank
-%}
-  {% assign nutrifacts = true %}
-{% endif %}
-
-{% if nutrifacts %}
-<div class="nutrition-facts">
-  {% if nutritional_table == blank %}
-    {% assign nutritional_table = 'none' %}
-    {% for image in product_nutrifacts.images %}
-      {% if image.alt == 'nutritional table' %}
-        {% assign nutritional_table = image %}
-        {% break %}
-      {% endif %}
-    {% endfor %}
+{% for nutriFact in nutriFacts %}
+  {% if product.metafields.wildfox[nutriFact] != blank %}
+    {% assign nutrifactsFilledString = nutrifactsFilledString |  append: ',' | append: nutriFact %}
   {% endif %}
+{% endfor %}
 
-  {% if nutritional_table != 'none' %}
-    <a href="{{ nutritional_table | img_url: '400x' }}" data-modal-target="#nutritional-table" class="product-details__nutrition-cta js-open-modal" target="_blank" title="{{ 'product-details.view_all_facts' | t }}">{{ 'product-details.view_all_facts' | t }}</a>
-    <div id="nutritional-table" class="product-details__nutrition-content modal-content">
-      <button type="button" class="modal-close js-close-modal hidden">
-        {%- include 'icon' with 'close' -%}
-      </button>
-      <img class="modal__image" src="{{ nutritional_table | img_url: '400x' }}"/>
-    </div>
-  {% endif %}
+{% assign nutrifactsFilledString = nutrifactsFilledString | remove_first: "," %}
+{% assign nutrifactsFilled = nutrifactsFilledString | split: "," %}
 
-  <table class="fact-table">
-    <thead>
-      <tr>
-        <td>Fact</td>
-        <td>Value</td>
-      </tr>
-    </thead>
-    <tbody>
-    {% if calories != blank %}
-      <tr>
-        <td class="fact-title">{{ 'product-details.nutrifacts.calories' | t }}</td>
-        <td class="fact-value">{{ calories }}</td>
-      </tr>
-    {% endif %}
-    {% if quantity != blank %}
-      <tr>
-        <td class="fact-title">{{ 'product-details.nutrifacts.quantity' | t }}</td>
-        <td class="fact-value">{{ quantity }}</td>
-      </tr>
-    {% endif %}
-    {% if ingredients != blank %}
-      <tr>
-        <td class="fact-title">{{ 'product-details.nutrifacts.ingredients' | t }}</td>
-        <td class="fact-value">{{ ingredients }}</td>
-      </tr>
-    {% endif %}
-    {% if aging != blank %}
-      <tr>
-        <td class="fact-title">{{ 'product-details.nutrifacts.aging' | t }}</td>
-        <td class="fact-value">{{ aging }}</td>
-      </tr>
-    {% endif %}
-    {% if thickness != blank %}
-      <tr>
-        <td class="fact-title">{{ 'product-details.nutrifacts.thickness' | t }}</td>
-        <td class="fact-value">{{ thickness }}</td>
-      </tr>
-    {% endif %}
-    {% if allergens != blank %}
-      <tr>
-        <td class="fact-title">{{ 'product-details.nutrifacts.allergens' | t }}</td>
-        <td class="fact-value">{{ allergens }}</td>
-      </tr>
-    {% endif %}
-    {% if diet != blank %}
-      <tr>
-        <td class="fact-title">{{ 'product-details.nutrifacts.diet' | t }}</td>
-        <td class="fact-value">{{ diet }}</td>
-      </tr>
-    {% endif %}
-    {% if religion != blank %}
-      <tr>
-        <td class="fact-title">{{ 'product-details.nutrifacts.religion' | t }}</td>
-        <td class="fact-value">{{ religion }}</td>
-      </tr>
-    {% endif %}
-    {% if country_origin != blank %}
-      <tr>
-        <td class="fact-title">{{ 'product-details.nutrifacts.country_origin' | t }}</td>
-        <td class="fact-value">{{ country_origin }}</td>
-      </tr>
-    {% endif %}
-    {% if package_type != blank %}
-      <tr>
-        <td class="fact-title">{{ 'product-details.nutrifacts.package_type' | t }}</td>
-        <td class="fact-value">{{ package_type }}</td>
-      </tr>
-      {% for block in section.blocks %}
-        {% if block.type == 'package_type' %}
-          {% if block.settings.package_type_title == package_type %}
-            <tr style="display:none"></tr> <!-- To account for striped table -->
-            <tr>
-              <td class="package-img" colspan="2">
-                <img src="{{ block.settings.package_type_img | img_url: '250x250', crop: 'center' }}" alt="{{ package_type }}" />
-              </td>
-            </tr>
-            {% break %}
-          {% endif %}
+{% if nutrifactsFilled.size > 0  or nutritional_table != 'none' %}
+  <div class="nutrition-facts">
+    {% if nutritional_table == blank %}
+      {% assign nutritional_table = 'none' %}
+      {% for image in product.images %}
+        {% if image.alt == 'nutritional table' %}
+          {% assign nutritional_table = image %}
+          {% break %}
         {% endif %}
       {% endfor %}
     {% endif %}
-    {% if package_dimensions != blank %}
-      <tr>
-        <td class="fact-title">{{ 'product-details.nutrifacts.package_dimensions' | t }}</td>
-        <td class="fact-value">{{ package_dimensions }}</td>
-      </tr>
-    {% endif %}
-    </tbody>
-  </table>
-</div>
-{% endif %}
 
-{% comment %} Reset variables to avoid duplicates {% endcomment %}
-{% assign product_nutrifacts = blank %}
-{% assign calories = blank %}
-{% assign quantity = blank %}
-{% assign ingredients = blank %}
-{% assign aging = blank %}
-{% assign thickness = blank %}
-{% assign allergens = blank %}
-{% assign diet = blank %}
-{% assign religion = blank %}
-{% assign country_origin = blank %}
-{% assign package_type = blank %}
-{% assign package_dimensions = blank %}
+    {% if nutritional_table != 'none' %}
+      <a href="{{ nutritional_table | img_url: '400x' }}" data-modal-target="#nutritional-table" class="product-details__nutrition-cta js-open-modal" target="_blank" title="{{ 'product-details.view_all_facts' | t }}">{{ 'product-details.view_all_facts' | t }}</a>
+      <div id="nutritional-table" class="product-details__nutrition-content modal-content">
+        <button type="button" class="modal-close js-close-modal hidden">
+          {%- include 'icon' with 'close' -%}
+        </button>
+        <img class="modal__image" src="{{ nutritional_table | img_url: '400x' }}"/>
+      </div>
+    {% endif %}
+
+    {% if nutrifactsFilled.size > 0 %}
+      <table class="fact-table">
+        <thead>
+          <tr>
+            <td>Fact</td>
+            <td>Value</td>
+          </tr>
+        </thead>
+        <tbody>
+
+        {% for nutriFact in nutrifactsFilled %}
+          <tr>
+            <td class="fact-title">{{ 'product-details.nutrifacts.' | append: nutriFact | t }}</td>
+            <td class="fact-value">{{ product.metafields.wildfox[nutriFact] }}</td>
+          </tr>
+
+          {% if nutriFact == "package_type" %}
+            {% for block in section.blocks %}
+              {% if block.type == 'package_type' %}
+                {% if block.settings.package_type_title == package_type %}
+                  <tr style="display:none"></tr> <!-- To account for striped table -->
+                  <tr>
+                    <td class="package-img" colspan="2">
+                      <img src="{{ block.settings.package_type_img | img_url: '250x250', crop: 'center' }}" alt="{{ package_type }}" />
+                    </td>
+                  </tr>
+                  {% break %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+          {% endif %}
+        {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+{% endif %}
