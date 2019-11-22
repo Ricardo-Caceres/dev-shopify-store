@@ -30,6 +30,7 @@
         distanceSelected: 300000,
         geoKey: 'AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc',
         distanceEl: null,
+        distanceOpenClass: 'vue-is-opened',
         usedGeolocation: false,
         currentLocation: ''
       },
@@ -89,7 +90,8 @@
             this.usedGeolocation = true;
           });
         },
-        openDistance() {
+        openDistance(event) {
+          event.target.classList.toggle(this.distanceOpenClass);
           this.distanceEl.slideToggle();
         },
       }

@@ -20,7 +20,7 @@
           <button type="button" class="store-search__geolocate store-search__geolocate--desktop" @click="geolocate()">
               {% include 'icon' with 'geolocation' %}
             </button>
-            <button type="button" class="store-search__distance-button" @click="openDistance()" >
+            <button type="button" class="store-search__distance-button" @click="openDistance($event)" >
               ${ selectedLabel }
               {% include 'icon' with 'down-arrow' %}
             </button>

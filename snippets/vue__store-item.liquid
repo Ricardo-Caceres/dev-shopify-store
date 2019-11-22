@@ -10,7 +10,7 @@
     <div class="store__content">
       <h3 class="store__title">${ store.name } - ${ store.address.address1 }</h3>
       <div class="store__today">
-        ${ todayHours(store.hours) }
+        ${ todayHours }
       </div>
 
       <div class="store__actions">
@@ -19,7 +19,7 @@
             {% include 'icon' with '360' %}
             {{ 'find_a_store.listing.360_button_text' | t }}
           </a>
-          <a :href="directionLink(store)" class="store__button store__button--directions" target="_blank" title="Get Directions">
+          <a :href="directionLink" class="store__button store__button--directions" target="_blank" title="Get Directions">
             {% include 'icon' with 'direction' %}
             <span>{{ 'find_a_store.listing.directions_button_text' | t }}</span>
           </a>
