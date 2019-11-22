@@ -138,7 +138,9 @@
       "cookies_required": "Enable cookies to use the shopping cart",
       "edit": "Edit",
       "cancel": "Cancel",
-      "continue_shopping": "Continue shopping"
+      "continue_shopping": "Continue shopping",
+      "unlock": "Unlock Free Delivery",
+      "join_login": "Join / Log In"
     },
     "label": {
       "product": "Product",

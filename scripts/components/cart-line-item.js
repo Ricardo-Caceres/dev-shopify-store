@@ -18,7 +18,7 @@
         if (!this.item.featured_image.url) {
           return theme.assets.product_placeholder_image;
         }
-        return theme.utils.getSizedImageUrl(this.item.featured_image.url, '122x122_crop_center');
+        return theme.utils.getSizedImageUrl(this.item.featured_image.url, '166x166_crop_center');
       },
       pieces() {
         let unit_pieces = this.item.properties._quantity_units_pieces;
