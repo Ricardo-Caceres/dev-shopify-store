@@ -8,22 +8,22 @@
     </span>
     <div class="trade-header__label" v-cloak>
       <div v-if="trade_state === 'inside'">
-        We deliver to <span class="trade-header__inside-zip" v-text="customer.zip"></span>
+        {{ 'header.trade_area.we_deliver' | t }} <span class="trade-header__inside-zip" v-text="customer.zip"></span>
       </div>
       <div class="trade-header__outside" v-if="trade_state === 'outside'">
-        <span class="trade-header__outside-delivery">We don't deliver to <span class="trade-header__outside-zip" v-text="customer.zip"></span>.</span>
-        <span class="trade-header__outside-change">Change ZIP Code</span>
+        <span class="trade-header__outside-delivery">{{ 'header.trade_area.we_dont_deliver' | t }} <span class="trade-header__outside-zip" v-text="customer.zip"></span>.</span>
+        <span class="trade-header__outside-change">{{ 'header.trade_area.change' | t }}</span>
       </div>
     </div>
     <div class="trade-header__label trade-header__label--loading" v-cloak>
-      Loading...
+      {{ 'header.trade_area.loading' | t }}...
     </div>
     <span class="trade-header__icon trade-header__icon--down" :class="{'is-active': popup_shown}">
       {%- include 'icon' with 'down-arrow' -%}
     </span>
   </button>
   <div class="trade-popup" :class="{'is-shown': popup_shown}">
-    <p v-if="trade_state === 'outside'">We only serve the Florida area right now, but you are welcome to look around.</p>
-    <button class="button" @click="openTradeModal">Change Zip Code</button>
+    <p v-if="trade_state === 'outside'">{{ 'header.trade_area.serving_area' | t }}</p>
+    <button class="button" @click="openTradeModal">{{ 'header.trade_area.change' | t }}</button>
   </div>
 </div>
