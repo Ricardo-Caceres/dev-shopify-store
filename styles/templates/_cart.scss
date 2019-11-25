@@ -37,7 +37,7 @@
 }
 
 .cart-footer {
-  background-color: #f5f5f5;
+  background-color: $color-background-light;
   padding: 0.875em 0.938em 1.25em;
 
   @include mq($from: tablet) {
@@ -71,6 +71,7 @@
       vertical-align: middle;
     }
   }
+
   &__login {
     color: $color-primary;
     text-decoration: underline;
@@ -94,6 +95,7 @@
       background-color: mix($color-background-dark, $color-background-light, 40%);
     }
   }
+
   &__checkout-wrapper.is-disabled {
     cursor: not-allowed;
   }
