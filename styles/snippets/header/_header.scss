@@ -69,63 +69,11 @@
 
 .site-header__trade {
   grid-area: trade;
-  font-size: 0.875em;
-  display: flex;
-  font-family: $font-body;
-  align-items: center;
-  justify-content: center;
-  margin: 0 -1.071em;
-  padding: 0.214em;
-  background: $color-background-dark;
-  color: $color-white;
-  font-weight: 500;
-
-  &-label {
-    margin: 0 1em;
-  }
-
-  &-icon > svg {
-    display: block;
-  }
-
-  &-icon > svg > path {
-    stroke: $color-white;
-  }
-
-  &-icon--down > svg {
-    max-width: 1.429em;
-  }
-
-  &-icon--location {
-    display: none;
-  }
+  margin: 0 -0.9375em;
+  position: relative;
 
   @include mq($from: tablet) {
     margin: 0;
-    padding: 0.5em;
-    background: $color-white;
-    color: $color-text;
-    font-weight: normal;
-
-    &-label {
-      margin-left: 0.286em;
-      margin-right: 2em;
-    }
-
-    &-icon > svg > path {
-      stroke: $color-primary;
-    }
-
-    &-icon--down > svg {
-      max-width: 100%;
-    }
-
-    &-icon--location {
-      display: block;
-    }
-    &-icon--truck {
-      display: none;
-    }
   }
 }
 

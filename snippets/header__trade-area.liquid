@@ -1,12 +1,29 @@
-<button class="site-header__trade">
-  <span class="site-header__trade-icon site-header__trade-icon--truck">
-    {%- include 'icon' with 'truck' -%}
-  </span>
-  <span class="site-header__trade-icon site-header__trade-icon--location">
-    {%- include 'icon' with 'location' -%}
-  </span>
-  <span class="site-header__trade-label">We deliver</span>
-  <span class="site-header__trade-icon site-header__trade-icon--down">
-    {%- include 'icon' with 'down-arrow' -%}
-  </span>
-</button>
+<div class="site-header__trade vue-trade-area-header">
+  <button class="trade-header" @click="togglePopup">
+    <span class="trade-header__icon trade-header__icon--truck">
+      {%- include 'icon' with 'truck' -%}
+    </span>
+    <span class="trade-header__icon trade-header__icon--location">
+      {%- include 'icon' with 'location' -%}
+    </span>
+    <div class="trade-header__label" v-cloak>
+      <div v-if="trade_state === 'inside'">
+        We deliver to <span class="trade-header__inside-zip" v-text="customer.zip"></span>
+      </div>
+      <div class="trade-header__outside" v-if="trade_state === 'outside'">
+        <span class="trade-header__outside-delivery">We don't deliver to <span class="trade-header__outside-zip" v-text="customer.zip"></span>.</span>
+        <span class="trade-header__outside-change">Change ZIP Code</span>
+      </div>
+    </div>
+    <div class="trade-header__label trade-header__label--loading" v-cloak>
+      Loading...
+    </div>
+    <span class="trade-header__icon trade-header__icon--down" :class="{'is-active': popup_shown}">
+      {%- include 'icon' with 'down-arrow' -%}
+    </span>
+  </button>
+  <div class="trade-popup" :class="{'is-shown': popup_shown}">
+    <p v-if="trade_state === 'outside'">We only serve the Florida area right now, but you are welcome to look around.</p>
+    <button class="button" @click="openTradeModal">Change Zip Code</button>
+  </div>
+</div>
