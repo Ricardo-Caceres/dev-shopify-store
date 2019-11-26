@@ -1,0 +1,129 @@
+.store {
+  border: 1px solid $color-neutral2;
+  display: grid;
+  grid-template-columns: 4.375em 1fr;
+  grid-column-gap: 1.250em;
+  padding: 1.250em 0;
+  text-align: center;
+
+  & + & {
+    margin-top: 1.250em;
+  }
+
+  &__pin {
+    border-right: 1px solid $color-neutral2;
+  }
+
+  &__pin-icon {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.625rem;
+
+    &::after {
+      content: attr(data-index);
+      color: $color-white;
+      font-size: 0.625em;
+      position: absolute;
+      top: 0.313rem;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      width: 100%;
+    }
+  }
+
+  &__pin-text {
+    font-size: 0.750em;
+    text-align: center;
+  }
+
+  &__content {
+    font-size: 0.750em;
+    padding-right: 1.250em;
+  }
+
+  &__title {
+    font-size: 1.167em;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin: 0 0 0.357em;
+  }
+
+  &__today {
+    margin-bottom: 1.250em;
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 0.833em;
+  }
+
+  &__button {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    margin: 0 0.5rem 0.625em;
+
+    svg {
+      margin-right: 5px;
+      height: 2.083em;
+      width: 2.083em;
+    }
+  }
+
+  &__details {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    line-height: 2;
+
+    .js-info-active & {
+      display: flex;
+    }
+
+    svg {
+      height: 2.083em;
+      width: 1.667em;
+
+      path {
+        stroke: $color-black;
+      }
+    }
+  }
+
+  &__details-hours {
+    @include ul--discrete;
+    margin-bottom: 0.625em;
+  }
+
+  &__details-toggle {
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+
+    span {
+      text-decoration: underline;
+    }
+
+    svg {
+      margin-left: 0.417em;
+      height: 1.250em;
+      width: 1.250em;
+
+      .js-info-active & {
+        transform: rotateZ(180deg);
+      }
+
+      path {
+        stroke: $color-black;
+      }
+    }
+  }
+}

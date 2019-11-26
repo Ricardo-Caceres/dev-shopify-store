@@ -4,6 +4,7 @@ input[type="submit"],
 input[type="reset"] {
   appearance: none;
   border: none;
+  font-family: $font-body;
 }
 
 .button {
