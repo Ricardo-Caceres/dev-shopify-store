@@ -2,50 +2,53 @@
   PRODUCT NUTRITIONAL FACTS
 
   Creates a product's nutritional facts table to be used throughout the site.
-
-  Variables:
-  1. product_nutrifacts (optional)
-    The product to render.
-    Default: product object
 {%- endcomment -%}
 
 
-{% assign nutrifactsString = 'calories,quantity,ingredients,aging,thickness,allergens,diet,religion,country_of_origin,package_dimensions' %}
-{% assign nutrifactsFilledString = "" %}
-{% assign nutriFacts = nutrifactsString | split: "," %}
+{% assign nutrifacts = 'calories,quantity,ingredients,aging,thickness,allergens,diet,religion,country_of_origin,package_type,package_dimensions' | split: ',' %}
 
-{% for nutriFact in nutriFacts %}
-  {% if product.metafields.wildfox[nutriFact] != blank %}
-    {% assign nutrifactsFilledString = nutrifactsFilledString |  append: ',' | append: nutriFact %}
-  {% endif %}
-{% endfor %}
-
-{% assign nutrifactsFilledString = nutrifactsFilledString | remove_first: "," %}
-{% assign nutrifactsFilled = nutrifactsFilledString | split: "," %}
-
-{% if nutrifactsFilled.size > 0  or nutritional_table != 'none' %}
-  <div class="nutrition-facts">
-    {% if nutritional_table == blank %}
-      {% assign nutritional_table = 'none' %}
-      {% for image in product.images %}
-        {% if image.alt == 'nutritional table' %}
-          {% assign nutritional_table = image %}
-          {% break %}
-        {% endif %}
-      {% endfor %}
+{% capture nutrifacts_table %}
+  {% for nutriFact in nutrifacts %}
+    {% if product.metafields.wildfox[nutriFact] == blank %}
+      {% continue %}
     {% endif %}
 
-    {% if nutritional_table != 'none' %}
-      <a href="{{ nutritional_table | img_url: '400x' }}" data-modal-target="#nutritional-table" class="product-details__nutrition-cta js-open-modal" target="_blank" title="{{ 'product-details.view_all_facts' | t }}">{{ 'product-details.view_all_facts' | t }}</a>
+    <tr>
+      <td class="fact-title">{{ 'product-details.nutrifacts.' | append: nutriFact | t }}</td>
+      <td class="fact-value">{{ product.metafields.wildfox[nutriFact] }}</td>
+    </tr>
+
+    {% if nutriFact == 'package_type' %}
+      {% assign package_type = section.blocks | where: 'type', 'package_type' | map: 'settings' | where: 'package_type_title', product.metafields.wildfox[nutriFact] | first %}
+
+      {% if package_type.package_type_img %}
+        <tr style="display:none"></tr> <!-- To account for striped table -->
+        <tr>
+          <td class="package-img" colspan="2">
+            <img src="{{ package_type.package_type_img | img_url: '250x250', crop: 'center' }}" alt="{{ package_type.package_type_title }}" />
+          </td>
+        </tr>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+
+{% assign nutritional_image = product.images | where: 'alt', 'nutritional table' | first %}
+
+{% if nutrifacts_table != blank or nutritional_image %}
+  <div class="nutrition-facts">
+
+    {% if nutritional_image %}
+      <a href="{{ nutritional_image | img_url: '400x' }}" data-modal-target="#nutritional-table" class="product-details__nutrition-cta js-open-modal" target="_blank" title="{{ 'product-details.view_all_facts' | t }}">{{ 'product-details.view_all_facts' | t }}</a>
       <div id="nutritional-table" class="product-details__nutrition-content modal-content">
         <button type="button" class="modal-close js-close-modal hidden">
           {%- include 'icon' with 'close' -%}
         </button>
-        <img class="modal__image" src="{{ nutritional_table | img_url: '400x' }}"/>
+        <img class="modal__image" src="{{ nutritional_image | img_url: '400x' }}"/>
       </div>
     {% endif %}
 
-    {% if nutrifactsFilled.size > 0 %}
+    {% if nutrifacts_table != blank %}
       <table class="fact-table">
         <thead>
           <tr>
@@ -54,29 +57,7 @@
           </tr>
         </thead>
         <tbody>
-
-        {% for nutriFact in nutrifactsFilled %}
-          <tr>
-            <td class="fact-title">{{ 'product-details.nutrifacts.' | append: nutriFact | t }}</td>
-            <td class="fact-value">{{ product.metafields.wildfox[nutriFact] }}</td>
-          </tr>
-
-          {% if nutriFact == "package_type" %}
-            {% for block in section.blocks %}
-              {% if block.type == 'package_type' %}
-                {% if block.settings.package_type_title == package_type %}
-                  <tr style="display:none"></tr> <!-- To account for striped table -->
-                  <tr>
-                    <td class="package-img" colspan="2">
-                      <img src="{{ block.settings.package_type_img | img_url: '250x250', crop: 'center' }}" alt="{{ package_type }}" />
-                    </td>
-                  </tr>
-                  {% break %}
-                {% endif %}
-              {% endif %}
-            {% endfor %}
-          {% endif %}
-        {% endfor %}
+          {{ nutrifacts_table }}
         </tbody>
       </table>
     {% endif %}
