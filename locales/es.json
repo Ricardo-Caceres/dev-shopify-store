@@ -154,7 +154,9 @@
       "cookies_required": "Habilitar cookies para usar el carrito de compras",
       "edit": "Editar",
       "cancel": "Cancelar",
-      "continue_shopping": "Seguir comprando"
+      "continue_shopping": "Seguir comprando",
+      "unlock": "Unlock Free Delivery",
+      "join_login": "Join / Log In"
     },
     "label": {
       "product": "Producto",
