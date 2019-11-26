@@ -341,6 +341,25 @@
       "variant_label": "Variant"
     }
   },
+  "product-details": {
+    "title": "Producto e Información Nutricional",
+    "nutrifacts": {
+      "fact": "fact",
+      "value": "value",
+      "calories": "Calories (per #g serving)",
+      "quantity": "Quantity\/Pieces",
+      "ingredients": "Ingredients",
+      "aging": "Aging",
+      "thickness": "Thickness",
+      "allergens": "Allergens",
+      "diet": "Diet",
+      "religion": "Religious Consideration",
+      "country_origin": "Country of Origin",
+      "package_type": "Package Type",
+      "package_dimensions": "Package Dimensions"
+    },
+    "view_all_facts": "Ver la Guía de Cortes y Calificaciones"
+  },
   "gift_cards": {
     "issued": {
       "title_html": "Here's your {{ value }} gift card for {{ shop }}!",

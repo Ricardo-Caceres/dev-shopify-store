@@ -1,0 +1,55 @@
+body.noscroll {
+  overflow: hidden;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.5);
+  z-index: 1001;
+  overflow-y: scroll;
+
+  &.hidden {
+    display: none;
+  }
+}
+
+.modal-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: $color-white;
+  box-shadow: 0 2px 20px 10px #c6c6c6;
+  z-index: 1003;
+
+  &.is-closed {
+    display: none;
+  }
+
+  &.is-opened {
+    display: block;
+  }
+}
+
+.modal-close {
+  background-color: white;
+  border-radius: 50%;
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform: translate(50%, -50%);
+  min-width: 0;
+  height: 2.25em;
+  width: 2.25em;
+  z-index: 10;
+  cursor: pointer;
+}
+
+button.modal-close {
+  padding: 0;
+  border: 0;
+}
