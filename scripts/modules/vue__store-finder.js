@@ -33,10 +33,10 @@
         distanceOpenClass: 'vue-is-opened',
         usedGeolocation: false,
         currentLocation: '',
-        mapTrigger: null,
         mapOpened: true,
         mapWrapper: null,
         mapEl: null,
+        mapObj: null
       },
       computed: {
         isLoaded: function() {
@@ -55,9 +55,10 @@
       mounted: function () {
         this.$nextTick(function () {
           this.distanceEl = $('.store-search__distance', this.$el);
-          this.mapTrigger = $('.store-search__map-trigger', this.$el);
-          this.mapWrapper = $('.store-locator__map', this.$el);
-          this.mapEl = document.querySelector('.store-locator__map-content');
+          this.mapWrapper = $('.vue-map-wrapper', this.$el);
+          this.mapEl = this.$el.querySelector('.vue-map');
+
+          this.initMap();
         });
       },
       methods: {
@@ -86,10 +87,11 @@
           $.get(`/apps/meat-me/stores?longitude=${this.longitude}&latitude=${this.latitude}&distance=${this.distanceSelected}`)
             .then((data) => {
               this.stores = data.stores;
-              this.initMap();
             }, (e) => {
               this.stores = [];
-              this.initMap();
+            })
+            .always(() => {
+              this.addMarkers();
             })
         },
         geolocate() {
@@ -105,7 +107,6 @@
           this.distanceEl.slideToggle();
         },
         toggleMap() {
-          console.log(this.mapWrapper);
           if(this.mapOpened) {
             this.mapWrapper.slideUp();
             this.mapOpened = false;
@@ -115,11 +116,13 @@
           }
         },
         initMap() {
-          const map = new google.maps.Map(this.mapEl);
+          this.mapObj = new google.maps.Map(this.mapEl);
+        },
 
+        addMarkers() {
           if(this.stores.length == 0) {
-            map.setCenter(new google.maps.LatLng(this.latitude, this.longitude));
-            map.setZoom(10);
+            this.mapObj.setCenter(new google.maps.LatLng(this.latitude, this.longitude));
+            this.mapObj.setZoom(10);
             return;
           }
 
@@ -128,16 +131,16 @@
           for (var i = 0; i < this.stores.length; i++) {
             var marker = new google.maps.Marker({
               position: new google.maps.LatLng(this.stores[i].location.latitude, this.stores[i].location.longitude),
-              map: map
+              map: this.mapObj
             });
 
             bounds.extend(marker.position);
-            map.fitBounds(bounds);
+            this.mapObj.fitBounds(bounds);
           }
 
-          const listener = google.maps.event.addListener(map, "idle", () => {
+          const listener = google.maps.event.addListener(this.mapObj, "idle", () => {
             if(this.stores.length == 1) {
-              map.setZoom(10);
+              this.mapObj.setZoom(10);
             }
             google.maps.event.removeListener(listener);
           });
