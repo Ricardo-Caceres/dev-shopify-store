@@ -1,10 +1,10 @@
 ((theme, $) => {
   function init() {
-    window.vueTest = new Vue({
+    new Vue({
       el: '.vue-store-finder',
       delimiters: ['${', '}'],
       data: {
-        address: '',
+        address: theme.customer.zip,
         stores: null,
         latitude: '',
         longitude: '',
@@ -28,7 +28,6 @@
         ],
         distanceShown: false,
         distanceSelected: 300000,
-        geoKey: 'AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc',
         distanceEl: null,
         distanceOpenClass: 'vue-is-opened',
         usedGeolocation: false,
@@ -36,7 +35,8 @@
         mapOpened: true,
         mapWrapper: null,
         mapEl: null,
-        mapObj: null
+        mapObj: null,
+        markers: []
       },
       computed: {
         isLoaded: function() {
@@ -117,9 +117,11 @@
         },
         initMap() {
           this.mapObj = new google.maps.Map(this.mapEl);
+          this.searchStores();
         },
-
         addMarkers() {
+          this.clearMarkers();
+
           if(this.stores.length == 0) {
             this.mapObj.setCenter(new google.maps.LatLng(this.latitude, this.longitude));
             this.mapObj.setZoom(10);
@@ -128,12 +130,13 @@
 
           let bounds = new google.maps.LatLngBounds();
 
-          for (var i = 0; i < this.stores.length; i++) {
+          for (let i = 0; i < this.stores.length; i++) {
             var marker = new google.maps.Marker({
               position: new google.maps.LatLng(this.stores[i].location.latitude, this.stores[i].location.longitude),
               map: this.mapObj
             });
 
+            this.markers.push(marker);
             bounds.extend(marker.position);
             this.mapObj.fitBounds(bounds);
           }
@@ -144,6 +147,10 @@
             }
             google.maps.event.removeListener(listener);
           });
+        },
+        clearMarkers() {
+          this.markers.forEach(marker => marker.setMap(null));
+          this.markers = [];
         }
       }
     });
