@@ -8,11 +8,11 @@
     },
     computed: {
       display_price() {
-        let price = (this.item.properties && this.item.properties._display_price) || this.item.price;
+        let price = parseInt(this.item.properties && this.item.properties._display_price) || this.item.price;
         return Shopify.formatMoney(price);
       },
       price_per_unit() {
-        return Shopify.formatMoney(this.item.properties._price_per_unit);
+        return Shopify.formatMoney(parseInt(this.item.properties._price_per_unit));
       },
       featured_image() {
         if (!this.item.featured_image.url) {
