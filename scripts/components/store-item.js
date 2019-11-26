@@ -19,6 +19,22 @@
         infoToggleClass: 'js-info-active'
       };
     },
+    computed: {
+      todayHours: function() {
+        let today = new Date().getUTCDay();
+
+        if(today === 0) {
+          today = 6;
+        } else {
+          today -= 1;
+        }
+
+        return `${this.processAMPM(this.store.hours[today].start_time)} - ${this.processAMPM(this.store.hours[today].end_time)}`;
+      },
+      directionLink: function() {
+        return `https://www.google.com/maps/dir/?api=1&${$.param({destination: [this.store.address.address1, this.store.address.address2, this.store.address.city, this.store.address.zip_code].join(' ')})}`
+      }
+    },
     methods: {
       processAMPM(string) {
         const times = string.split(':');
@@ -46,22 +62,8 @@
 
         return ampmOutput.join('');
       },
-      todayHours(hours) {
-        let today = new Date().getUTCDay();
-
-        if(today === 0) {
-          today = 6;
-        } else {
-          today -= 1;
-        }
-
-        return `${this.processAMPM(hours[today].start_time)} - ${this.processAMPM(hours[today].end_time)}`;
-      },
       shortDay(string) {
         return string.slice(0,3);
-      },
-      directionLink(store) {
-        return `https://www.google.com/maps/dir/?api=1&${$.param({destination: [store.address.address1, store.address.address2, store.address.city, store.address.zip_code].join(' ')})}`
       },
       toggleDetails(index) {
         const element = document.querySelector(`.store[data-index='${index}']`);

@@ -1,10 +1,38 @@
 ((theme, $) => {
   function init() {
-    new Vue({
+    window.vueTest = new Vue({
       el: '.vue-store-finder',
       delimiters: ['${', '}'],
       data: {
-        stores: null
+        address: '',
+        stores: null,
+        latitude: '20',
+        longitude: '30',
+        distances: [
+          {
+            value: 10,
+            label: "10 km"
+          },
+          {
+            value: 25,
+            label: "25 km"
+          },
+          {
+            value: 50,
+            label: "50 km"
+          },
+          {
+            value: 300000,
+            label: "No limit"
+          }
+        ],
+        distanceShown: false,
+        distanceSelected: 300000,
+        geoKey: 'AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc',
+        distanceEl: null,
+        distanceOpenClass: 'vue-is-opened',
+        usedGeolocation: false,
+        currentLocation: ''
       },
       computed: {
         isLoaded: function() {
@@ -14,27 +42,58 @@
           return this.stores && Object.keys(this.stores).length === 0;
         },
         resultCount: function () {
-          return this.stores.length;
+          return this.isLoaded? this.stores.length : 0;
         },
-
+        selectedLabel: function() {
+          return this.distances.find(distance => distance.value === this.distanceSelected).label;
+        }
       },
       mounted: function () {
         this.$nextTick(function () {
-          this.getStores();
+          this.distanceEl = $('.store-search__distance', this.$el);
         })
       },
       methods: {
-        getStores() {
-          const that = this;
+        searchStores() {
+          const params = {
+            address: this.address,
+            key: this.geoKey,
+            region: "mx"
+          }
 
-          $.get('https://dev-meatme-mx.myshopify.com/collections/hamburguesas/products/hamburguesa-de-res-kosher?view=stores')
+          $.get(`https://maps.googleapis.com/maps/api/geocode/json?${$.param(params)}`)
             .then((data) => {
-              let temp = JSON.parse(data);
-              that.stores = temp.stores;
+              this.latitude = data.results[0].geometry.location.lat;
+              this.longitude = data.results[0].geometry.location.lng;
+
+              this.getStores();
             }, (e) => {
-              that.stores = {};
+              this.stores = [];
+            });
+
+          this.usedGeolocation = false;
+          this.currentLocation = this.address;
+        },
+        getStores() {
+          $.get(`/apps/meat-me/stores?longitude=${this.longitude}&latitude=${this.latitude}&distance=${this.distanceSelected}`)
+            .then((data) => {
+              this.stores = data.stores;
+            }, (e) => {
+              this.stores = [];
             })
-        }
+        },
+        geolocate() {
+          navigator.geolocation.getCurrentPosition((position) => {
+            this.longitude = position.coords.longitude;
+            this.latitude = position.coords.latitude;
+            this.getStores();
+            this.usedGeolocation = true;
+          });
+        },
+        openDistance(event) {
+          event.target.classList.toggle(this.distanceOpenClass);
+          this.distanceEl.slideToggle();
+        },
       }
     });
   }

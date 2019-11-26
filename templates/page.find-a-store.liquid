@@ -1,5 +1,43 @@
 <div class="store-locator vue-store-finder">
-  <h1 class="store-locator__page-title">{{ page.title }}</h1>
+  <div class="store-search">
+    <form class="store-search__form" @submit.prevent="searchStores">
+      <div class="store-search__main">
+        <div class="store-search__title-wrapper">
+          <h1 class="store-search__title">
+            {{ page.title }}
+          </h1>
+          <button type="button" class="store-search__geolocate store-search__geolocate--mobile" @click="geolocate()">
+            {% include 'icon' with 'geolocation' %}
+          </button>
+        </div>
+        <div class="store-search__form-inputs">
+          <div class="store-search__input-wrapper">
+            <div class="store-search__input-icon">
+              {% include 'icon' with 'bubble' %}
+            </div>
+            <input type="text" class="store-search__input js-search-input" placeholder="{{ 'find_a_store.search_placeholder' | t }}" name="search" v-model.lazy="address">
+          </div>
+          <button type="button" class="store-search__geolocate store-search__geolocate--desktop" @click="geolocate()">
+              {% include 'icon' with 'geolocation' %}
+            </button>
+            <button type="button" class="store-search__distance-button" @click="openDistance($event)" >
+              ${ selectedLabel }
+              {% include 'icon' with 'down-arrow' %}
+            </button>
+          <button class="store-search__search-button button button--secondary" type="submit">{{ 'find_a_store.go' | t }}</button>
+        </div>
+      </div>
+
+      <div class="store-search__distance">
+        <div class="store-search__distance-content">
+          <div class="store-search__distance-item" v-for="(distance) in distances">
+            <input type="radio" :id="`distance__${distance.value}km`" class="store-search__distance-radio js-filter-radius" name="distance" :value="distance.value" v-model="distanceSelected" />
+            <label class="store-search__distance-label" :for="`distance__${distance.value}km`">${distance.label}</label>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
 
   {% include 'stores-list' %}
 </div>

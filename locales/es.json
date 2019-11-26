@@ -425,6 +425,21 @@
     "change_zip": "Change ZIP code"
   },
   "find_a_store": {
+    "distance": "Distance",
+    "go": "Go",
+    "no_limit": "No Limit",
+    "open": "Show Map",
+    "close": "Hide Map",
+    "nearby": "Locations Near:",
+    "stores_nearby": "Store Locations Near",
+    "you": "You",
+    "results": "Results",
+    "miles": "Miles",
+    "search_placeholder": "Enter a City or ZIP",
+    "page": "Showing results",
+    "load_more": "Load More",
+    "closed": "Closed",
+    "label": "Stores",
     "listing": {
       "title": "Store locations near: ",
       "result": {
@@ -434,7 +449,8 @@
       "360_button_text": "Store view",
       "directions_button_text": "Get Directions",
       "store_details_text": "Store details",
-      "no_stores": "No stores found."
+      "no_stores": "No stores found.",
+      "pagination": "Showing results"
     }
   }
 }
