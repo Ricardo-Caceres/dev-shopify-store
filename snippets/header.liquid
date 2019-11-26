@@ -19,10 +19,10 @@ Objects Referenced:
       <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
       {% comment %} {% include 'form--search' %} {% endcomment %}
     </a>
-    <div class="header-menu-item header-menu-item--search-menu">
+    <div class="header-menu-item header-menu-item--search-menu vue-header-search">
       <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
       <form class="header-menu-item__search-form">
-        <input type="text" name="q" placeholder="{{ 'header.search' | t }}" />
+        <search-box :search_query="search_query"></search-box>
       </form>
       <button class="header-menu-item__search-close">{%- include 'icon' with 'close' -%}</button>
     </div>

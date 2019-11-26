@@ -12,6 +12,7 @@
 //=require components/cart-line-item.js
 //=require components/product-quantity-spinner.js
 //=require components/cart-fulfillment-types.js
+//=require components/search-box.js
 
 // ------------------------------
 // MODULES
@@ -34,6 +35,7 @@
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 //=require modules/vue__current-store.js
+//=require modules/vue-search-instances.js
 
 // ------------------------------
 // PARTIALS

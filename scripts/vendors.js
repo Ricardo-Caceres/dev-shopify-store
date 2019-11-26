@@ -17,3 +17,5 @@
 //=require vendors/shopify-option-selection.js
 //=require vendors/lazyload.min.js
 //=require vendors/tippy.min.js
+//=require vendors/algoliasearchLite.min.js
+//=require vendors/algoliasearch.helper.min.js
