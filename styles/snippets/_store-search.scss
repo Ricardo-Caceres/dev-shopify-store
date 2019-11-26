@@ -1,12 +1,15 @@
 .store-search {
   &__main {
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
 
     @include mq($from: tablet) {
-      flex-wrap: nowrap;
       border-bottom: 1px solid $color-neutral2;
       padding: 15px 20px;
+    }
+
+    @include mq($from: tablet-w) {
+      flex-direction: row;
     }
   }
 
