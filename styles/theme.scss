@@ -56,7 +56,7 @@
 @import './snippets/_footer-store.scss';
 @import './snippets/_footer-nav.scss';
 @import './snippets/_copyright.scss';
-@import './snippets/_line_item.scss'; // TODO: Remove with MEAT-94
+@import './snippets/_line_item.scss'; // TODO: Remove when account orders are redesigned
 @import './snippets/_line-item.scss';
 @import './snippets/_nav.scss';
 @import './snippets/_pricing.scss';
@@ -70,6 +70,10 @@
 @import './snippets/_trade-area.scss';
 @import './snippets/_cart-fulfillment-types.scss';
 @import './snippets/header/_header-search.scss';
+@import './snippets/_modal.scss';
+@import './snippets/_store-search.scss';
+@import './snippets/_stores-list.scss';
+@import './snippets/_store.scss';
 
 // ------------------------------
 //  SECTIONS
@@ -78,6 +82,7 @@
 @import './snippets/_card.scss';
 @import './snippets/_testimonials.scss';
 @import './snippets/_featured-collection.scss';
+@import './snippets/_product-details.scss';
 @import './snippets/_product-hero.scss';
 
 // ------------------------------

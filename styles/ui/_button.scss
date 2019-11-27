@@ -4,6 +4,7 @@ input[type="submit"],
 input[type="reset"] {
   appearance: none;
   border: none;
+  font-family: $font-body;
 }
 
 .button {
@@ -92,4 +93,16 @@ input[type="reset"] {
       color: $color-secondary;
     }
   }
+}
+
+%cart-flyout-cta {
+  display: block;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.938em;
+  border-radius: 1.7em;
+  padding: 0.867em 2.667em;
+  color: $color-white;
+  background-color: $color-background-dark;
+  font-weight: 500;
 }

@@ -155,7 +155,9 @@
       "cookies_required": "Enable cookies to use the shopping cart",
       "edit": "Edit",
       "cancel": "Cancel",
-      "continue_shopping": "Continue shopping"
+      "continue_shopping": "Continue shopping",
+      "unlock": "Unlock Free Delivery",
+      "join_login": "Join / Log In"
     },
     "label": {
       "product": "Product",
@@ -347,6 +349,25 @@
       "variant_label": "Variant"
     }
   },
+  "product-details": {
+    "title": "Producto e Información Nutricional",
+    "nutrifacts": {
+      "fact": "fact",
+      "value": "value",
+      "calories": "Calories (per #g serving)",
+      "quantity": "Quantity\/Pieces",
+      "ingredients": "Ingredients",
+      "aging": "Aging",
+      "thickness": "Thickness",
+      "allergens": "Allergens",
+      "diet": "Diet",
+      "religion": "Religious Consideration",
+      "country_origin": "Country of Origin",
+      "package_type": "Package Type",
+      "package_dimensions": "Package Dimensions"
+    },
+    "view_all_facts": "Ver la Guía de Cortes y Calificaciones"
+  },
   "gift_cards": {
     "issued": {
       "title_html": "Here's your {{ value }} gift card for {{ shop }}!",
@@ -390,5 +411,34 @@
     "submit": "Submit",
     "zipcode": "Zipcode",
     "change_zip": "Change ZIP code"
+  },
+  "find_a_store": {
+    "distance": "Distance",
+    "go": "Go",
+    "no_limit": "No Limit",
+    "open": "Show Map",
+    "close": "Hide Map",
+    "nearby": "Locations Near:",
+    "stores_nearby": "Store Locations Near",
+    "you": "You",
+    "results": "Results",
+    "miles": "Miles",
+    "search_placeholder": "Enter a City or ZIP",
+    "page": "Showing results",
+    "load_more": "Load More",
+    "closed": "Closed",
+    "label": "Stores",
+    "listing": {
+      "title": "Store locations near: ",
+      "result": {
+        "one": "result",
+        "other": "results"
+      },
+      "360_button_text": "Store view",
+      "directions_button_text": "Get Directions",
+      "store_details_text": "Store details",
+      "no_stores": "No stores found.",
+      "pagination": "Showing results"
+    }
   }
 }
