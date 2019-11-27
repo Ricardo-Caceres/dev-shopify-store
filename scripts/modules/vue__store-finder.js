@@ -55,8 +55,8 @@
       mounted: function () {
         this.$nextTick(function () {
           this.distanceEl = $('.store-search__distance', this.$el);
-          this.mapWrapper = $('.vue-map-wrapper', this.$el);
-          this.mapEl = this.$el.querySelector('.vue-map');
+          this.mapWrapper = $('.js-map-wrapper', this.$el);
+          this.mapEl = this.$el.querySelector('.js-map');
 
           this.initMap();
         });
@@ -65,7 +65,7 @@
         searchStores() {
           const geocoder = new google.maps.Geocoder();
 
-          geocoder.geocode({'address': this.address}, (results, status) => {
+          geocoder.geocode({'address': this.address, 'region': 'MX'}, (results, status) => {
             switch (status) {
               case 'OK':
                 this.latitude = results[0].geometry.location.lat();
@@ -103,10 +103,23 @@
           });
         },
         openDistance(event) {
-          event.target.classList.toggle(this.distanceOpenClass);
-          this.distanceEl.slideToggle();
+          this.distanceEl.clearQueue();
+          this.distanceEl.stop();
+
+          if(this.distanceShown) {
+            event.target.classList.remove(this.distanceOpenClass);
+            this.distanceEl.slideUp();
+            this.distanceShown = false;
+          } else {
+            event.target.classList.add(this.distanceOpenClass);
+            this.distanceEl.slideDown();
+            this.distanceShown = true;
+          }
         },
         toggleMap() {
+          this.mapWrapper.clearQueue();
+          this.mapWrapper.stop();
+
           if(this.mapOpened) {
             this.mapWrapper.slideUp();
             this.mapOpened = false;
