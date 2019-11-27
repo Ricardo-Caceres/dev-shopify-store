@@ -1,0 +1,28 @@
+.store-view {
+  width: 90vw;
+  height: 60vh;
+  max-width: 650px;
+  max-height: 800px;
+  padding-top: 2rem;
+
+  &__close {
+    top: 0;
+    right: 0;
+    transform: none;
+    background: none;
+    border-radius: 0;
+  }
+
+  &__title {
+    margin: 0;
+    padding: 0 2rem;
+    margin-bottom: 0.938rem;
+    font-size: 1.125rem;
+    text-align: center;
+    width: 100%;
+
+    @include mq($from: tablet) {
+      font-size: 1.5rem
+    }
+  }
+}

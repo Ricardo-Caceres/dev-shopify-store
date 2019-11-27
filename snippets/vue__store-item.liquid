@@ -15,7 +15,7 @@
 
       <div class="store__actions">
         <div class="store__buttons js-content-buttons">
-          <a href="#" class="store__button store__button--view-store js-open-store-view" data-store-index="0">
+          <a href="#" class="store__button store__button--view-store js-open-modal" :data-modal-target="'#store-view-' + index" :data-store-index="index">
             {% include 'icon' with '360' %}
             {{ 'find_a_store.listing.360_button_text' | t }}
           </a>
@@ -47,6 +47,14 @@
           {% include 'icon' with 'down-arrow' %}
         </button>
       </div>
+    </div>
+
+    <div class="store-view modal-content is-closed" :data-modal-index="'store-view-' + index" data-modal-options='{ "closeOnEscape": true, "closeOnOverlayClick": true }'>
+      <button type="button" class="modal-close js-close-modal store-view__close">
+        {%- include 'icon' with 'close' -%}
+      </button>
+      <h2 class="store-view__title">${store.name} - ${store.address.address1}</h2>
+      <iframe class="store-view__iframe" src="https://www.google.com/maps/embed?pb=!4v1558013520759!6m8!1m7!1sCAoSK0FGMVFpcE9mdFJYMG9YNTdXTDRJYXprblRvYUJzc043amJCMVFoeEtmdkk.!2m2!1d26.266196357884!2d-80.250739496942!3f243.66!4f-18.950000000000003!5f0.7820865974627469" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
     </div>
   </div>
 </script>
