@@ -103,9 +103,16 @@
   },
   "header": {
     "login": "Inicio",
-    "search": "Buscar",
     "account": "Cuenta",
-    "shop_all": "Comprar todo"
+    "shop_all": "Comprar todo",
+    "search": {
+      "search": "Search",
+      "products": "Products",
+      "see_all": "See all",
+      "product_see_all": "products",
+      "see_all_results": "See all results",
+      "close": "Close"
+    }
   },
   "blogs": {
     "article": {

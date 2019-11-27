@@ -8,23 +8,24 @@ Objects Referenced:
 {%- endcomment -%}
 
 <header class="site-header">
-  <div class="site-header__wrapper js-main-menu js-menu-container is-search-open">
+  <div class="site-header__wrapper js-main-menu js-menu-container js-main-search">
     <{% if template.name == 'index' %}h1{% else %}div{% endif %} class="site-logo">
       {%- section 'header__logo' -%}
     </{% if template.name == 'index' %}h1{% else %}div{% endif %}>
     {% include 'form--currency' %}
     {%- section 'section--header-menus' -%}
-    <a class="header-menu-item header-menu-item--search" href="/search">
-      <span class="header-menu-item__copy">{{ 'header.search' | t }}</span>
+    <a class="header-menu-item header-menu-item--search js-search-open" href="/search">
+      <span class="header-menu-item__copy">{{ 'header.search.search' | t }}</span>
       <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
       {% comment %} {% include 'form--search' %} {% endcomment %}
     </a>
     <div class="header-menu-item header-menu-item--search-menu vue-header-search">
       <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
       <form class="header-menu-item__search-form">
-        <search-box :search_query="search_query"></search-box>
+        <input type="text" name="q" placeholder="{{ 'header.search.search' | t }}" v-model="query"/>
       </form>
-      <button class="header-menu-item__search-close">{%- include 'icon' with 'close' -%}</button>
+      <button class="header-menu-item__search-close js-search-close">{%- include 'icon' with 'close' -%}</button>
+      {%- include 'header__search-results' -%}
     </div>
     {%- include 'header__trade-area' -%}
     <a class="header-menu-item header-menu-item--account" href="/account">

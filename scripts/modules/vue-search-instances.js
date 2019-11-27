@@ -2,30 +2,29 @@
   function init() {
     const searchClient = algoliasearch('BXPAJMX7R1', '4f9f2bc12d11216e691d44bb70c24c65');
 
-    const search_query = {
-      query: ''
-    };
-
-    window.test = new Vue({
+    new Vue({
       el: '.vue-header-search',
       data: {
-        search_query: search_query
-      },
-      computed: {
-        query() {
-          return this.search_query.query;
-        }
+        query: '',
+        hits: []
       },
       created() {
         this.helper = algoliasearchHelper(searchClient, 'shopify_products');
         this.helper.setQueryParameter('hitsPerPage', 4);
-        this.helper.on('result', function(event) {
-          console.log('results', event.results);
+        this.helper.on('result', (event) => {
+          this.hits = event.results.hits;
         });
+
+        this.throttledSearch = $.throttle(200, this.search);
       },
       watch: {
         query() {
           this.helper.setQuery(this.query);
+          this.throttledSearch();
+        }
+      },
+      methods: {
+        search() {
           this.helper.search();
         }
       }

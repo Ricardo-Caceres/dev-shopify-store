@@ -75,7 +75,7 @@
   align-items: center;
   justify-content: center;
   margin: 0 -1.071em;
-  padding: 0.214em;
+  padding: 0.0714em 0.214em;
   background: $color-background-dark;
   color: $color-white;
   font-weight: 500;
@@ -203,6 +203,8 @@
 
     @include mq($from: tablet) {
       grid-column: 2 / span 2;
+      height: 100%;
+      padding: 1.5em 0;
     }
   }
 
@@ -223,10 +225,6 @@
     padding: 0;
     border: 0;
     background: transparent;
-
-    @include mq($from: tablet) {
-      padding: 0.5em 0;
-    }
 
     & > svg {
       display: block;

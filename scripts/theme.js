@@ -12,7 +12,7 @@
 //=require components/cart-line-item.js
 //=require components/product-quantity-spinner.js
 //=require components/cart-fulfillment-types.js
-//=require components/search-box.js
+//=require components/product-search-tile.js
 
 // ------------------------------
 // MODULES
@@ -52,3 +52,4 @@
 //=require partials/product-qty.js
 //=require partials/tooltip.js
 //=require partials/product__atc.js
+//=require partials/main-search-menu.js

@@ -1,0 +1,20 @@
+<div class="header-search-results" v-show="!!query">
+  <div class="header-search-results__inner">
+    <div class="header-search-results__container">
+      <div class="header-search-results__header">
+        <h2 class="header-search-results__title">{{ 'header.search.products' | t }}</h2>
+        <a class="header-search-results__link" :href="'/search?view=products&q=' + query">{{ 'header.search.see_all' | t }}
+          <span class="header-search-results__link-full"> {{ 'header.search.product_see_all' | t }}</span>
+        </a>
+      </div>
+      <div class="header-search-results__hits">
+        <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
+      </div>
+    </div>
+    <div class="header-search-results__footer">
+      <a class="button header-search-results__view-all" :href="'/search?q=' + query">{{ 'header.search.see_all_results' | t }}</a>
+      <br>
+      <button class="header-search-results__footer-close js-search-close">{{ 'header.search.close' | t }}</button>
+    </div>
+  </div>
+</div>
