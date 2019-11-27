@@ -104,7 +104,8 @@
       "see_all": "See all",
       "product_see_all": "products",
       "see_all_results": "See all results",
-      "close": "Close"
+      "close": "Close",
+      "no_results": "No results for"
     }
   },
   "blogs": {

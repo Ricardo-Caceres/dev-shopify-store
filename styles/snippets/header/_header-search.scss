@@ -10,6 +10,16 @@
   overflow: scroll;
   z-index: -3; // Appear behind the cart flyout
 
+  @include mq($from: tablet) {
+    top: $header_height_tablet;
+    max-height: calc(100% - #{$header_height_tablet});
+  }
+
+  @include mq($from: laptop) {
+    top: $header_height_desktop;
+    max-height: calc(100% - #{$header_height_desktop});
+  }
+
   &__inner {
     @include wrapper;
 
@@ -45,6 +55,14 @@
     @include mq($from: tablet) {
       background-color: $color-border;
     }
+  }
+
+  &__no-hits {
+    padding: 3.6435em 0;
+    grid-column: 1 / -1;
+    text-align: center;
+    font-style: italic;
+    font-size: 0.875em;
   }
 
   &__title {
