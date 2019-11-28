@@ -38,11 +38,7 @@ Objects Referenced:
     </div>
   </div>
 
-  {% if product.description != blank %}
-    <div class="product__description">
-      {{ product.description }}
-    </div>
-  {% endif %}
+  {% section 'product--details' %}
 
   {% section 'product--hero' %}
 </article>

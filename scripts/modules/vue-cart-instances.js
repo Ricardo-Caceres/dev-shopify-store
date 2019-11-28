@@ -27,6 +27,20 @@
     }
   }
 
+  const fulfillment_mixin = {
+    data() {
+      return {
+        fulfillment_type: theme.currentFulfillmentType,
+        shipping_schedule: theme.shipping_schedule
+      };
+    },
+    computed: {
+      checkout_enabled() {
+        return !!this.fulfillment_type.current_fulfillment;
+      }
+    }
+  }
+
 
   function init() {
     cart_flyout = new theme.CartFlyout(document.querySelector('.js-cart-flyout'));
@@ -35,23 +49,19 @@
     // Initialize the instance for the flyout
     new Vue({
       el: '.vue-cart-fulfillment-type',
-      mixins: [cart_mixin],
-      data: {
-        fulfillment_type: theme.currentFulfillmentType,
-        shipping_schedule: theme.shipping_schedule
-      },
-      computed: {
-        checkout_enabled() {
-          return !!this.fulfillment_type.current_fulfillment;
-        }
-      }
+      mixins: [cart_mixin, fulfillment_mixin]
     });
 
     // Initialize the instance for the header's subtotal indicator
     new Vue({
-      el: '.js-cart-subtotal-app',
+      el: '.vue-cart-subtotal-app',
       mixins: [cart_mixin]
     });
+
+    new Vue({
+      el: '.vue-cart-page',
+      mixins: [cart_mixin, fulfillment_mixin]
+    })
   }
 
   $(init);

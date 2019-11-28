@@ -1,0 +1,27 @@
+<div class="stores-list__wrapper" v-if="stores != null">
+  <div class="stores-list__content">
+    <div class="stores-list__header">
+      <h2 class="stores-list__title">
+        {{- 'find_a_store.listing.title' | t }}
+        <span class="stores-list__current-search" v-if="!usedGeolocation">${currentLocation}</span>
+        <span class="stores-list__geolocated" v-if="usedGeolocation">{{ 'find_a_store.you' | t }}</span>
+      </h2>
+      <div class="stores-list__result-count">
+        <span v-if="isLoaded">${resultCount}</span>
+        <span v-if="isError">0</span>
+        <span v-if="resultCount > 1">{{ 'find_a_store.listing.result' | t: count: 2 }}</span>
+        <span v-if="resultCount == 1 || isError">{{ 'find_a_store.listing.result' | t: count: 1 }}</span>
+      </div>
+    </div>
+
+    <div class="stores-list__none" v-if="isError">{{ 'find_a_store.listing.no_stores' | t }}</div>
+
+    <div class="stores-list" v-if="isLoaded">
+      <store-item v-for="(store, index) in stores" :store="store" :index="index" :key="store.id"></store-item>
+    </div>
+  </div>
+
+  <div class="stores-list__pagination" v-if="resultCount > 0">
+    {{ 'find_a_store.listing.pagination' | t }} 1 - ${resultCount}
+  </div>
+</div>

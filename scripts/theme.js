@@ -16,6 +16,16 @@
 // ------------------------------
 // MODULES
 // ------------------------------
+//=require components/store-item.js
+
+// ------------------------------
+// MODULES
+// ------------------------------
+//=require components/store-item.js
+
+// ------------------------------
+// MODULES
+// ------------------------------
 //=require modules/utilities.js
 //=require modules/cart.js
 //=require modules/products.js
@@ -34,6 +44,7 @@
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 //=require modules/vue__current-store.js
+//=require modules/vue__store-finder.js
 
 // ------------------------------
 // PARTIALS
