@@ -1,0 +1,95 @@
+.trade-header {
+  font-size: 0.875em;
+  padding: 0.214em;
+  background: $color-background-dark;
+  color: $color-white;
+  font-weight: 500;
+  display: flex;
+  font-family: $font-body;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+  &__label {
+    margin: 0 1em;
+
+    &[v-cloak] {
+      display: none;
+    }
+
+    &--loading[v-cloak] {
+      display: block;
+    }
+
+    &--loading:not([v-cloak]) {
+      display: none;
+    }
+  }
+
+  &__icon > svg {
+    display: block;
+  }
+
+  &__icon > svg > path {
+    stroke: $color-white;
+  }
+
+  &__icon--down > svg {
+    max-width: 1.429em;
+    transition: transform $transition;
+  }
+
+  &__icon--down.is-active > svg {
+    transform: rotateZ(180deg);
+  }
+
+  &__icon--location {
+    display: none;
+  }
+
+  &__inside-zip {
+    font-weight: 600;
+  }
+
+  &__outside-change,
+  &__outside-zip {
+    font-weight: 600;
+  }
+
+  @include mq($from: tablet) {
+    padding: 0.286em 0.5em;
+    background: $color-white;
+    color: $color-text;
+    font-weight: normal;
+
+    &__label {
+      margin-left: 0.286em;
+      margin-right: 1.5em;
+      text-align: left;
+    }
+
+    &__icon > svg > path {
+      stroke: $color-primary;
+    }
+
+    &__icon--down > svg {
+      max-width: 100%;
+    }
+
+    &__icon--location {
+      display: block;
+    }
+    &__icon--truck {
+      display: none;
+    }
+
+    &__inside-zip {
+      font-weight: 500;
+    }
+
+    &__outside-delivery,
+    &__outside-change {
+      display: block;
+    }
+  }
+}
