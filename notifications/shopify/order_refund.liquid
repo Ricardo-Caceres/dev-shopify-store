@@ -1,0 +1,888 @@
+{% if refund_line_items.size == item_count %}
+  {% capture email_title %}Your order has been refunded {% endcapture %}
+{% elsif refund_line_items.size == 0 %}
+  {% capture email_title %}You have received a refund {% endcapture %}
+{% else %}
+  {% capture email_title %}Some items in your order have been refunded {% endcapture %}
+{% endif %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>{{ email_title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width">
+
+  <style type="text/css">
+    html {
+      font-size: 62.5%;
+    }
+
+    body {
+      font: 300 1.4rem/2.0rem "Montserrat", sans-serif;
+      color: #3d3935;
+      background-color: #e0e0e0;
+      position: relative;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    .h1,
+    .h2,
+    .h3,
+    .h4,
+    .h5,
+    .h6 {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      line-height: normal;
+      letter-spacing: 0.1px;
+      text-transform: uppercase;
+    }
+
+    h1,
+    .h1 {
+      font-size: 3.0rem;
+      line-height: 40px;
+      margin-bottom: 24px;
+    }
+
+    h2,
+    .h2 {
+      font-size: 2.4rem;
+      line-height: 32px;
+      margin-bottom: 18px;
+    }
+
+    h3,
+    .h3 {
+      font-size: 21px;
+      line-height: 21px;
+      margin-bottom: 16px;
+    }
+
+    h4,
+    .h4 {
+      font-size: 1.6rem;
+    }
+
+    h5,
+    .h5 {
+      font-size: 1.4rem;
+    }
+
+    h6,
+    .h6 {
+      font-size: 1.2rem;
+    }
+
+    p {
+      text-align: center;
+      line-height: 1.43;
+      margin: 12px 0;
+      padding-bottom: 1em;
+    }
+
+    a {
+      font-size: inherit;
+      border-bottom: solid 1px;
+      color: black;
+      text-decoration: underline;
+    }
+
+    a.discrete {
+      border-bottom: 0;
+    }
+
+    table {
+      border-collapse: collapse;
+      table-layout: auto;
+      padding: 0;
+      height: 100%;
+      margin: auto;
+      width: 100%;
+      max-width: 600px;
+      min-width: 320px;
+    }
+
+    table a {
+      border: none;
+    }
+
+    table tr td:first-of-type {
+      padding-left: 10px;
+    }
+
+    table tr td:last-of-type {
+      padding-right: 10px;
+    }
+
+    .logo-table__logo {
+      width: 150px;
+      padding-bottom: 60px;
+      padding-top: 20px;
+    }
+
+    .top-order-number {
+      text-align: right;
+      font-size: 14px;
+      padding-right: 10px;
+      color: #3d3935;
+      text-transform: uppercase;
+    }
+
+    .message-table__header {
+      text-transform: none;
+      padding-bottom: 15px;
+      font-size: 21px;
+      color: #000000;
+    }
+
+    .message-table__message td {
+      padding-bottom: 15px;
+    }
+
+    .message-table__message p {
+      text-align: left;
+      font-size: 16px;
+      padding: 0 !important;
+    }
+
+    .message-table__message a {
+      color: #d22630;
+      text-decoration: none;
+    }
+
+    .message-table__tracking-row {
+      padding-top: 10px;
+      padding-bottom: 40px;
+    }
+
+    .message-table__tracking-row a {
+      font-size: 16px;
+      color: #d22630;
+    }
+
+    .delivery-table__title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      text-align: center;
+      color: #000000;
+    }
+
+    .delivery-table__estimate-row {
+      padding: 0 10px 25px 10px;
+    }
+
+    .delivery-table__order-row {
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .delivery-table__note {
+      font-size: 16px;
+      font-weight: 300;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      text-align: left;
+      padding-right: 20px;
+    }
+
+    .note {
+      font-weight: 500;
+      color: #d22630;
+    }
+
+
+    .tracking-number {
+      display: none;
+    }
+
+    .delivery-estimate,
+    .time-estimate {
+      border-bottom: 1px solid #d22630;
+      text-align: center;
+    }
+
+    .delivery-estimate__title,
+    .time-estimate__title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      text-align: center;
+      color: #000000;
+    }
+
+    .order-info-header {
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 0 !important;
+      color: #000000;
+    }
+
+    .order-info-content {
+      font-family: "Montserrat", sans-serif;
+      font-size: 16px;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      margin: 0;
+      text-align: left;
+      font-weight: 300;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .order-info__order-number {
+      width: 250px;
+    }
+
+    .order-info__order-date {
+      width: 250px;
+    }
+
+    .order-info__deliver-to {
+      width: 250px;
+    }
+
+    .order-info__ship-method {
+      width: 250px;
+    }
+
+    .view-order-table {
+      text-align: center;
+    }
+
+    .view-order__title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 16px;
+      font-weight: 500;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .view-order-table__row {
+      text-align: center;
+      padding-top: 40px;
+      padding-bottom: 60px;
+      text-align: center;
+    }
+
+    .view-order-table__row a {
+      font-size: 14px;
+    }
+
+    .view-order__visit {
+      font-size: 14px;
+      color: black;
+    }
+
+    .view-order__btn {
+      font-size: 14px;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: 1.14;
+      letter-spacing: normal;
+      text-align: center;
+      padding: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 16px;
+      color: #d22630;
+      border: 1px solid black;
+      text-decoration: none;
+      padding: 21px 41px;
+    }
+
+    .order-summary-table tr:first-child td {
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .order-summary-table tr:not(:first-child) td {
+      border-top: solid 1px #e0e0e0;
+      border-bottom: solid 1px #e0e0e0;
+    }
+
+    .order-summary-table__title {
+      margin: 0;
+      text-align: left;
+      padding-bottom: 25px;
+      padding-left: 10px;
+      color: #000000;
+      background-color: #ffffff;
+    }
+
+    .time-block,
+    .delivery-block {
+      background-color: #3d3935;
+      width: 130px;
+      height: 95px;
+      color: #ffffff;
+      padding: 0px 2px 0px 2px;
+      padding-top: 10px;
+      vertical-align: top;
+      margin-left: 7px;
+      margin-right: 7px;
+    }
+
+    .time-block__day-of-week,
+    .time-block__month,
+    .time-block__day,
+    .time-block__from,
+    .time-block__to-label,
+    .time-block__to,
+    .delivery-block__day-of-week,
+    .delivery-block__month,
+    .delivery-block__day,
+    .delivery-block__from,
+    .delivery-block__to-label,
+    .delivery-block__to {
+      font-family: "Oswald", sans-serif;
+      text-transform: uppercase;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      margin: 4px 4px;
+      text-align: center;
+      margin-bottom: 7px;
+      color: #ffffff;
+    }
+
+    .delivery-block__day-of-week {
+      font-size: 16px;
+      font-weight: 100;
+    }
+
+    .delivery-block__month {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .delivery-block__day {
+      font-weight: 600;
+      font-size: 21px;
+    }
+
+    .time-block__from {
+      font-size: 16px;
+    }
+
+    .time-block__to-label {
+      font-size: 10px;
+    }
+
+    .time-block__to {
+      font-size: 16px;
+    }
+
+    .order-summary-table__row {
+      border-bottom: 1px solid #e0e0e0;
+    }
+
+    .order-row__img-container {
+      padding-right: 10px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+      width: 105px;
+    }
+
+    .order-row__img-container a {
+      border-style: none;
+    }
+
+    .order-row__info {
+      text-align: left;
+      vertical-align: top;
+      width: 250px;
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+
+    .order-row__info__title {
+      font-family: "Oswald", sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 16px;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: 1;
+      letter-spacing: 0.3px;
+      text-align: left;
+      color: #000000;
+    }
+
+    .order-row__info__title a {
+      text-decoration: none;
+    }
+
+    .order-row__info__details {
+      font-size: 12px;
+      font-weight: 700;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: 1;
+      letter-spacing: 0.3px;
+      text-align: left;
+      margin-bottom: 12px;
+      margin-top: 6px;
+      padding-bottom: 0;
+    }
+
+    .order-row__info__qty {
+      font-weight: 300;
+      text-align: left;
+      margin-bottom: 0;
+      font-size: 14px;
+    }
+
+    .order-row__prices {
+      vertical-align: top;
+      padding-top: 20px;
+    }
+
+    .order-row__prices__price {
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-weight: 500;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      color: #000000;
+    }
+
+    .order-subtotal {
+      padding-bottom: 25px;
+    }
+
+    .order-subtotal__title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      padding-top: 20px;
+      padding-bottom: 14px;
+      font-size: 16px;
+      color: #000000;
+    }
+
+    .order-subtotal__price {
+      font-weight: 500;
+      padding-top: 20px;
+      padding-bottom: 14px;
+      font-size: 16px;
+    }
+
+    .order-total {
+      border-top: 1px solid #e0e0e0;
+    }
+
+    .order-delivery__title {
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      padding-bottom: 20px;
+      font-size: 16px;
+      color: #000000;
+    }
+
+    .order-delivery__price {
+      font-weight: 500;
+      padding-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .order-total * {
+      font-size: 16px;
+      font-weight: 300;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      font-family: "Montserrat", sans-serif;
+    }
+
+    .order-total__price {
+      font-weight: 500;
+      font-size: 21px;
+      padding-bottom: 33px;
+      padding-top: 33px;
+    }
+
+    .order-refund {
+      border-top: 1px solid #e1e0e1;
+      border-bottom: 1px solid #e1e0e1;
+    }
+
+    .order-refund__title {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      padding-bottom: 10px;
+      padding-top: 10px;
+      font-size: 16px;
+    }
+
+    .order-refund__price {
+      font-weight: 500;
+      padding-bottom: 10px;
+      padding-top: 10px;
+      font-size: 16px;
+      text-align: right;
+    }
+
+    .customer-info *:not(h3) {
+      font-family: "Montserrat", sans-serif;
+      font-size: 14px;
+      font-style: normal;
+      font-stretch: normal;
+      line-height: normal;
+      letter-spacing: normal;
+      text-align: left;
+    }
+
+    .customer-info-table__header {
+      margin: 0;
+      text-align: left;
+      padding-bottom: 25px;
+      background-color: #ffffff;
+      padding-left: 10px;
+    }
+
+    .customer-info__customer,
+    .customer-info__bill-address,
+    .customer-info__ship-method,
+    .customer-info__payment {
+      width: 250px;
+      text-align: left;
+      padding-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .customer-info__ship-method {
+      padding-bottom: 60px;
+    }
+
+    .customer-info__payment {
+      padding-bottom: 60px;
+    }
+
+    .customer-info-table .customer-info-header {
+      font-weight: 700;
+      text-align: left;
+      margin-top: 0;
+      font-size: 14px;
+      color: #000000;
+    }
+
+    .customer-info-table .customer-info-content {
+      font-weight: 300;
+      text-align: left;
+      margin: 0 !important;
+      font-size: 14px;
+      padding: 0 !important;
+    }
+
+    /* Overrides the css from notifications style */
+
+    .customer-info__item-content {
+      padding: 0 !important;
+      margin: 0 !important;
+      text-align: left;
+    }
+
+    .footer-table__message {
+      padding-top: 30px;
+    }
+
+    .footer-table__message p {
+      padding: 0 !important;
+      margin: 0 !important;
+      font-size: 14px;
+    }
+
+    .footer-table__message a {
+      color: #d22630;
+      text-decoration: none;
+    }
+
+    .footer-table__legal-left {
+      border-right: 1px solid black;
+      padding: 0px 6px;
+      font-size: 12px;
+    }
+
+    .footer-table__legal-center {
+      border-right: 1px solid black;
+      padding: 0px 6px;
+      font-size: 12px;
+    }
+
+    .footer-table__legal-right {
+      padding: 0px 6px;
+      font-size: 12px;
+    }
+
+    .footer-table__logo {
+      padding-top: 30px;
+    }
+
+    .footer-table__logo img {
+      width: 40px;
+      height: 40px;
+    }
+
+    .footer-table__copyright {
+      margin: 0 !important;
+      color: #d22630;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <!---
+  =========================
+    Logo Table
+  =========================
+  -->
+  <table align="center" bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="logo-table" style="mso-table-lspace:0;mso-table-rspace:0;">
+    <tbody>
+      <tr>
+        <td>
+          {% if shop.email_logo_url  %}
+            <a href="{{ shop.url }}"><img class="logo-table__logo" src="{{ shop.email_logo_url }}" alt="{{ shop.name }}"></a>
+          {% else %}
+            <h1 class="shop-name__text">
+              <a href="{{ shop.url }}">{{ shop.name }}</a>
+            </h1>
+          {% endif %}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <!---
+  =========================
+    END OF: Logo Table
+  =========================
+  --><!---
+  =========================
+    Message Table
+  =========================
+  -->
+  <table align="center" bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="message-table" style="mso-table-lspace:0;mso-table-rspace:0;">
+    <tbody>
+      <tr align="left">
+        <td align="left" class="message-table__header h3">{{ email_title }}</td>
+      </tr>
+      <tr class="message-table__message">
+        <td>
+          <p>Hi {{ customer.first_name }}, the following items from order {{ order_name }} were refunded at your request. Please allow 5-7 business days for the refund to appear on your credit card statement.</p>
+          <p>If you have any further questions or concerns, you can contact us by phone at {{ shop.number }} or by email at <a href="mailto:talk@wildforkfoods.com">talk@wildforkfoods.com</a>.</p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <!---
+  =========================
+    END OF: Message Table
+  =========================
+  --><!---
+  =========================
+    View Order Table
+  =========================
+  -->
+  <table align="center" bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="view-order-table" style="mso-table-lspace:0;mso-table-rspace:0;">
+    <tbody>
+      <tr align="center">
+        <td class="view-order-table__row" colspan="2">
+          <p><a href="{{ order_status_url }}" class="view-order__btn ">View Your Order</a></p>
+          <p><a class="view-order__visit" href="{{ shop.url }}" >O visita nuestro sitio</a></p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <!---
+  =========================
+    END OF: View Order Table
+  =========================
+  --><!---
+  =========================
+    Order Summary Table
+  =========================
+  -->
+  <table align="center" bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="order-summary-table" style="mso-table-lspace:0;mso-table-rspace:0;">
+    <caption class="order-summary-table__title h3">Refunded Items</caption>
+    <tbody>
+      {% for refund_line in  refund_line_items%}
+        {%- assign line = refund_line.line_item -%}
+        {%- assign item_product = line.product -%}
+        {%- assign product_net_weight = item_product.selected_or_first_available_variant.metafields.wildfox.net_weight -%}
+        {%- assign product_max_weight = item_product.metafields.wildfox.max_weight -%}
+        {%- assign weight_unit = item_product.metafields.wildfox.weight_unit | default: 'LB' -%}
+
+        {%- if product_max_weight != blank -%}
+          {%- if product_net_weight == blank -%}
+            {%- assign item_weight = product_max_weight | minus: 0 -%}
+          {%- else -%}
+            {%- assign item_weight = product_net_weight | minus: 0 -%}
+          {%- endif -%}
+        {%- elsif product_net_weight != blank -%}
+          {%- assign item_weight = product_net_weight | minus: 0 -%}
+        {% else %}
+          {%- assign item_weight = 0 -%}
+        {%- endif -%}
+
+        <tr class="order-summary-table__row">
+          <td class="order-row__img-container">
+            <a href="{{ shop.url }}/{{ line.product.url }}">
+              <img src="{{ line.image | img_url: '110x98' }}">
+            </a>
+          </td>
+          <td class="order-row__info">
+            <div class="order-row__info__title">
+              <a href="{{ shop.url }}/{{ line.product.url }}">{{ line.product.title }}</a>
+            </div>
+            <p class="order-row__info__details">
+              {{ item_weight | append: weight_unit }}
+            </p>
+            <p class="order-row__info__qty">QTY: {{ line.quantity }}</p>
+          </td>
+          <td align="right" class="order-row__prices">
+            <div class="order-row__prices__price">
+              {% comment %} Price calculation {% endcomment %}
+              <strong>
+                {% if line.properties._price != blank %}
+                  {{- line.properties._price | money -}}
+                  {%- assign cart_total = line.properties._price | times: line.quantity | plus: cart_total -%}
+                {% else %}
+                  {{- line.price | money -}}
+                  {%- assign cart_total = line.price | times: line.quantity | plus: cart_total -%}
+                {% endif %}
+              </strong>
+
+              <br />
+
+              {% comment %} Price per weight calculation {% endcomment %}
+              ({%- if product_max_weight == blank -%}
+                {%- assign price_per_unit = line.price | money_without_currency | divided_by: item_weight -%}
+                {{- price_per_unit | times: 100 | money -}}
+              {%- else -%}
+                {{- item_product.metafields.wildfox.price_per_unit | times: 100 | money -}}
+              {%- endif -%}
+
+              {{- '/' | append: weight_unit -}})
+            </div>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <!---
+  =========================
+    END OF: Order Summary Table
+  =========================
+  --><!---
+  =========================
+    Price Table
+  =========================
+  -->
+  <table align="center" bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="price-table" style="mso-table-lspace:0;mso-table-rspace:0;">
+    <tbody>
+      {% if discounts %}
+        <tr>
+          <td align="left" class="order-subtotal__title">Descuento</td>
+          <td align="right" class="order-subtotal__price">{{ discounts_savings | money }}</td>
+        </tr>
+      {% endif %}
+      <tr class="order-subtotal">
+        <td align="left" class="order-subtotal__title">Subtotal</td>
+        <td align="right" class="order-subtotal__price">{{ cart_total | money }}</td>
+      </tr>
+      {% if tax_price > 0 %}
+        <tr class="order-subtotal">
+          <td align="left" class="order-subtotal__title">Impuestos</td>
+          <td align="right" class="order-subtotal__price">
+            {{ tax_price | money }}
+          </td>
+        </tr>
+      {% endif %}
+      {% if requires_shipping and shipping_price > 0 %}
+        <tr class="order-delivery">
+          <td align="left" class="order-delivery__title">Delivery</td>
+          <td align="right" class="order-delivery__price">{{ shipping_price | money }}</td>
+        </tr>
+      {% endif %}
+      <tr class="order-total">
+        <td align="left" class="order-total__title">Total</td>
+        <td align="right" class="order-total__price">{{ cart_total | money_with_currency }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <!---
+  =========================
+    END OF: Price Table
+  =========================
+  -->
+  <table align="center" bgcolor="#e0e0e0" border="0" cellpadding="0" cellspacing="0" class="footer-table">
+    <tbody>
+      <tr>
+        <td align="center"  class="footer-table__message">
+          <p>
+            Si tienes preguntas o comentarios acerca de tu pedido, por favor contáctanos vía telefónica al (800) 999-0683 o mándanos un correo a <a href="mailto:soporte@meatme.mx">soporte@meatme.mx</a>.
+          </p>
+        </td>
+      </tr>
+      <tr>
+        <td align="center">
+          <span  class="footer-table__legal-left" >Términos de servicio</span><span  class="footer-table__legal-center" >Política de privacidad</span><span  class="footer-table__legal-right" >Returns Policy<s/pan>
+        </td>
+      </tr>
+      <tr>
+        <td align="center"  class="footer-table__logo">
+          <a href="{{ shop.url }}">
+            <img src="https://cdn.shopify.com/s/files/1/0126/8504/9920/files/logo-red.svg?798">
+          </a>
+          <p class="footer-table__copyright" >{{ 'now' | date: '%Y' }} meatme®</p>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</body>
+</html>
