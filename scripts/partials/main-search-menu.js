@@ -19,6 +19,8 @@
 
     open() {
       this.container.classList.add('is-search-open');
+
+      // Wait for CSS animation to complete before focusing
       setTimeout(() => { this.input.focus() }, 250);
     }
 
@@ -30,7 +32,7 @@
   $(() => {
     const search_menu = document.querySelector('.js-main-search');
     if (search_menu) {
-      window.foo = new SearchMenu(search_menu);
+      new SearchMenu(search_menu);
     }
   })
 })(window.theme = window.theme || {}, jQuery);
