@@ -15,7 +15,7 @@
 
       <div class="store__actions">
         <div class="store__buttons js-content-buttons">
-          <a href="#" class="store__button store__button--view-store js-open-modal" :data-modal-target="'#store-view-' + index" :data-store-index="index">
+          <a href="#" class="store__button store__button--view-store js-open-modal" @click.prevent="openModal(index)">
             {% include 'icon' with '360' %}
             {{ 'find_a_store.listing.360_button_text' | t }}
           </a>

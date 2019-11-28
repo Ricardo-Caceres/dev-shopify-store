@@ -35,12 +35,6 @@
         return `https://www.google.com/maps/dir/?api=1&${$.param({destination: [this.store.address.address1, this.store.address.address2, this.store.address.city, this.store.address.zip_code].join(' ')})}`
       }
     },
-    mounted: function() {
-      $('.js-open-modal', this.$el).on('click',function() {
-        const store_index = $(this).data("store-index");
-        theme.modal.showModal(`store-view-${store_index}`);
-      })
-    },
     methods: {
       processAMPM(string) {
         const times = string.split(':');
@@ -79,6 +73,9 @@
         } else {
           element.classList.add(this.infoToggleClass);
         }
+      },
+      openModal(index) {
+        theme.modal.showModal(`store-view-${index}`);
       }
     },
     template: "#vue-store-item"
