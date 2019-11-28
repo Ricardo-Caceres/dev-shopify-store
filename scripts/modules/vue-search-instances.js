@@ -1,4 +1,10 @@
 ((theme, Vue, $) => {
+  Vue.directive('$model', {
+    bind: function (el, binding, vnode) {
+      el.oninput = () => (vnode.context[binding.expression] = el.value)
+    }
+  });
+
   function init() {
     const searchClient = algoliasearch('BXPAJMX7R1', '4f9f2bc12d11216e691d44bb70c24c65');
 
