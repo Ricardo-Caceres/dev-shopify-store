@@ -54,6 +54,9 @@
         "one": "{{ count }} result for \"{{ terms }}\"",
         "other": "{{ count }} results for \"{{ terms }}\""
       },
+      "results_for": "Search results for: \"{{ terms }}\"",
+      "results_found_html": "result(s) found for <strong>\"{{ terms }}\"</strong>",
+      "no_results": "No",
       "title": "Search our site",
       "placeholder": "Search",
       "submit": "Submit",
@@ -61,7 +64,8 @@
       "heading": {
         "one": "Search result",
         "other": "Search results"
-      }
+      },
+      "products": "Products"
     },
     "newsletter_form": {
       "title": "Subscribe to our mailing list",

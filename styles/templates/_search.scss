@@ -1,3 +1,35 @@
 .search {
-  @include wrapper;
+  &__header {
+    @include wrapper;
+
+    text-align: center;
+    margin-bottom: 2em;
+  }
+
+  &__title {
+    font-size: 1.125em;
+    font-weight: 400;
+  }
+
+  &__results-header {
+    @include wrapper;
+
+    text-align: center;
+  }
+
+  &__results-title {
+    margin: 0;
+    margin-bottom: 0.125em;
+  }
+
+  &__results-subtitle {
+    font-size: 1.125em;
+    font-weight: 400;
+    margin: 0;
+    margin-top: 0.125em;
+  }
+
+  &__hits {
+    @include product-tile-grid;
+  }
 }

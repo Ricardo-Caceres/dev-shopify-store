@@ -31,6 +31,6 @@
         return `${unit_pieces} ${theme.locales.product.pieces[pieces_plurality]}`;
       }
     },
-    template: "#vue-product-search-tile"
+    template: "#vue-product-search-thumbnail"
   });
 })((window.theme = window.theme || {}), window.Vue, jQuery);

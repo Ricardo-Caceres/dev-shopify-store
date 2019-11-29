@@ -54,6 +54,9 @@
         "one": "{{ count }} resultado para \"{{ terms }}\"",
         "other": "{{ count }} resultados para \"{{ terms }}\""
       },
+      "results_for": "Search results for: \"{{ terms }}\"",
+      "results_found_html": "result(s) found for <strong>\"{{ terms }}\"</strong>",
+      "no_results": "No",
       "title": "Busca en nuestro sitio",
       "placeholder": "Buscar",
       "submit": "Enviar",
@@ -61,7 +64,8 @@
       "heading": {
         "one": "Resultado de búsqueda",
         "other": "Resultados de la búsqueda"
-      }
+      },
+      "products": "Products"
     },
     "newsletter_form": {
       "title": "Disfruta de una bandeja de entrada más sabrosa",
