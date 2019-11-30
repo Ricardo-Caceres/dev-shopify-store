@@ -350,7 +350,8 @@
       "include_taxes": "Tax included.",
       "shipping_policy_html": "<a href=\"{{ link }}\">Shipping<\/a> calculated at checkout.",
       "starting_at": "Starting at",
-      "variant_label": "Variant"
+      "variant_label": "Variant",
+      "price_estimate": "Price estimate"
     }
   },
   "product-details": {

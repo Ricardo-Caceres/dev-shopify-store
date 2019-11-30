@@ -371,7 +371,8 @@
       "price_notice": {
         "title": "* Price Estimate",
         "text": "The price of individual products may vary based on weight.  However, your credit card will only be charged for the actual weight of the product."
-      }
+      },
+      "price_estimate": "Price estimate"
     }
   },
   "product-details": {

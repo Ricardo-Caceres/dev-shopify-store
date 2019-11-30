@@ -33,6 +33,7 @@ Objects Referenced:
       </h3>
     </div>
     <div class="search__hits">
+      <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
     </div>
   </div>
 </article>

@@ -47,12 +47,18 @@
       },
       created() {
         this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX);
+        this.helper.setQueryParameter('hitsPerPage', 9);
         this.helper.on('result', (event) => {
           this.hits = event.results.hits;
           this.hits_count = event.results.nbHits;
         });
         this.helper.setQuery(this.query);
         this.helper.search();
+      },
+      updated() {
+        this.$nextTick(function () {
+          theme.lazy_load_instance.update();
+        });
       }
     })
   }
