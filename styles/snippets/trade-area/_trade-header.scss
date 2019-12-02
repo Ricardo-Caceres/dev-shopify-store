@@ -1,5 +1,5 @@
 .trade-header {
-  font-size: 0.875em;
+  font-size: 1em;
   padding: 0.214em;
   background: $color-background-dark;
   color: $color-white;
@@ -60,6 +60,7 @@
     background: $color-white;
     color: $color-text;
     font-weight: normal;
+    height: 100%;
 
     &__label {
       margin-left: 0.286em;
