@@ -30,6 +30,10 @@
   flex-shrink: 0;
 }
 
+.collection__sort {
+  margin-left: auto;
+}
+
 .collection__products {
   display: grid;
   grid-gap: 1em;
@@ -79,4 +83,10 @@
       width: auto;
     }
   }
+}
+
+.collection .pagination {
+  @include wrapper;
+
+  margin-top: 1em;
 }
