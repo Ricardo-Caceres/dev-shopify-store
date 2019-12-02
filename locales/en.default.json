@@ -96,9 +96,17 @@
   },
   "header": {
     "login": "Login",
-    "search": "Search",
     "account": "Account",
-    "shop_all": "Shop All"
+    "shop_all": "Shop All",
+    "search": {
+      "search": "Search",
+      "products": "Products",
+      "see_all": "See all",
+      "product_see_all": "products",
+      "see_all_results": "See all results",
+      "close": "Close",
+      "no_results": "No results for"
+    }
   },
   "blogs": {
     "article": {

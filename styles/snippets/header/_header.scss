@@ -75,7 +75,7 @@
   align-items: center;
   justify-content: center;
   margin: 0 -1.071em;
-  padding: 0.214em;
+  padding: 0.0714em 0.214em;
   background: $color-background-dark;
   color: $color-white;
   font-weight: 500;
@@ -187,6 +187,62 @@
 
     .header-menu-item__copy {
       display: block;
+    }
+  }
+
+  &--search-menu {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    position: relative;
+    background-color: $color-primary;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    @include transition($transition, opacity, visibility);
+
+    @include mq($from: tablet) {
+      grid-column: 2 / span 2;
+      height: 100%;
+      padding: 1.5em 0;
+    }
+  }
+
+  &__search-form {
+    flex-grow: 1;
+    padding: 0 0.5em;
+    align-self: stretch;
+
+    [name="q"] {
+      width: 100%;
+      padding: 7px;
+      border: 0;
+      height: 100%;
+    }
+  }
+
+  &__search-close {
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    & > svg {
+      display: block;
+      width: 1.714em;
+      height: 1.714em;
+
+      & > g {
+        stroke: $color-white;
+      }
+    }
+  }
+
+  $this: &;
+  .is-search-open > & {
+    &#{$this}--search-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
   }
 

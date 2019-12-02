@@ -1,0 +1,101 @@
+.header-search-results {
+  position: fixed;
+  font-size: 1rem;
+  top: $header_height_mobile;
+  left: 0;
+  max-height: calc(100% - #{$header_height_mobile});
+  width: 100%;
+  background-color: $color-white;
+  color: $color-black;
+  overflow: scroll;
+  z-index: -3; // Appear behind the cart flyout
+
+  @include mq($from: tablet) {
+    top: $header_height_tablet;
+    max-height: calc(100% - #{$header_height_tablet});
+  }
+
+  @include mq($from: laptop) {
+    top: $header_height_desktop;
+    max-height: calc(100% - #{$header_height_desktop});
+  }
+
+  &__inner {
+    @include wrapper;
+
+    padding-bottom: 0.938em;
+
+    @include mq($from: tablet) {
+      padding-top: 0.938em;
+    }
+  }
+
+  &__hits {
+    display: grid;
+    padding: 0.625em;
+    border: 1px solid $color-border;
+    row-gap: 0.625em;
+    column-gap: 0.625em;
+
+    @include mq($from: tablet) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq($from: laptop) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__header {
+    padding: 0.625em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    @include mq($from: tablet) {
+      background-color: $color-border;
+    }
+  }
+
+  &__no-hits {
+    padding: 3.6435em 0;
+    grid-column: 1 / -1;
+    text-align: center;
+    font-style: italic;
+    font-size: 0.875em;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1em;
+  }
+
+  &__link {
+    font-size: 0.6875em;
+  }
+
+  &__link-full {
+    display: none;
+
+    @include mq($from: tablet) {
+      display: inline;
+    }
+  }
+
+  &__footer {
+    padding-top: 0.625em;
+    text-align: center;
+  }
+
+  &__view-all {
+    font-size: 0.875em;
+    margin-bottom: 0.5em;
+  }
+
+  &__footer-close {
+    font-size: 0.875em;
+    background: transparent;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}
