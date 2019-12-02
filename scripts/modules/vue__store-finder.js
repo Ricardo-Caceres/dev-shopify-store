@@ -1,13 +1,13 @@
 ((theme, $) => {
   function init() {
-    window.vueTest = new Vue({
+    new Vue({
       el: '.vue-store-finder',
       delimiters: ['${', '}'],
       data: {
-        address: '',
+        address: theme.customer.zip,
         stores: null,
-        latitude: '20',
-        longitude: '30',
+        latitude: '',
+        longitude: '',
         distances: [
           {
             value: 10,
@@ -28,11 +28,15 @@
         ],
         distanceShown: false,
         distanceSelected: 300000,
-        geoKey: 'AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc',
         distanceEl: null,
         distanceOpenClass: 'vue-is-opened',
         usedGeolocation: false,
-        currentLocation: ''
+        currentLocation: '',
+        mapOpened: true,
+        mapWrapper: null,
+        mapEl: null,
+        mapObj: null,
+        markers: []
       },
       computed: {
         isLoaded: function() {
@@ -51,25 +55,30 @@
       mounted: function () {
         this.$nextTick(function () {
           this.distanceEl = $('.store-search__distance', this.$el);
-        })
+          this.mapWrapper = $('.js-map-wrapper', this.$el);
+          this.mapEl = this.$el.querySelector('.js-map');
+
+          this.initMap();
+        });
       },
       methods: {
         searchStores() {
-          const params = {
-            address: this.address,
-            key: this.geoKey,
-            region: "mx"
-          }
+          const geocoder = new google.maps.Geocoder();
 
-          $.get(`https://maps.googleapis.com/maps/api/geocode/json?${$.param(params)}`)
-            .then((data) => {
-              this.latitude = data.results[0].geometry.location.lat;
-              this.longitude = data.results[0].geometry.location.lng;
-
-              this.getStores();
-            }, (e) => {
-              this.stores = [];
-            });
+          geocoder.geocode({'address': this.address, 'region': 'MX'}, (results, status) => {
+            switch (status) {
+              case 'OK':
+                this.latitude = results[0].geometry.location.lat();
+                this.longitude = results[0].geometry.location.lng();
+                this.getStores();
+                break;
+              default:
+                setTimeout(function () {
+                  this.stores = [];
+                }, 100);
+                break;
+            }
+          });
 
           this.usedGeolocation = false;
           this.currentLocation = this.address;
@@ -81,6 +90,9 @@
             }, (e) => {
               this.stores = [];
             })
+            .always(() => {
+              this.addMarkers();
+            })
         },
         geolocate() {
           navigator.geolocation.getCurrentPosition((position) => {
@@ -91,9 +103,68 @@
           });
         },
         openDistance(event) {
-          event.target.classList.toggle(this.distanceOpenClass);
-          this.distanceEl.slideToggle();
+          this.distanceEl.clearQueue();
+          this.distanceEl.stop();
+
+          if(this.distanceShown) {
+            event.target.classList.remove(this.distanceOpenClass);
+            this.distanceEl.slideUp();
+            this.distanceShown = false;
+          } else {
+            event.target.classList.add(this.distanceOpenClass);
+            this.distanceEl.slideDown();
+            this.distanceShown = true;
+          }
         },
+        toggleMap() {
+          this.mapWrapper.clearQueue();
+          this.mapWrapper.stop();
+
+          if(this.mapOpened) {
+            this.mapWrapper.slideUp();
+            this.mapOpened = false;
+          } else {
+            this.mapWrapper.slideDown();
+            this.mapOpened = true;
+          }
+        },
+        initMap() {
+          this.mapObj = new google.maps.Map(this.mapEl);
+          this.searchStores();
+        },
+        addMarkers() {
+          this.clearMarkers();
+
+          if(this.stores.length == 0) {
+            this.mapObj.setCenter(new google.maps.LatLng(this.latitude, this.longitude));
+            this.mapObj.setZoom(10);
+            return;
+          }
+
+          let bounds = new google.maps.LatLngBounds();
+
+          for (let i = 0; i < this.stores.length; i++) {
+            var marker = new google.maps.Marker({
+              position: new google.maps.LatLng(this.stores[i].location.latitude, this.stores[i].location.longitude),
+              map: this.mapObj
+            });
+
+            this.markers.push(marker);
+            bounds.extend(marker.position);
+            this.mapObj.fitBounds(bounds);
+          }
+
+          const listener = google.maps.event.addListener(this.mapObj, "idle", () => {
+            if(this.stores.length == 1) {
+              this.mapObj.setZoom(10);
+            }
+            google.maps.event.removeListener(listener);
+          });
+        },
+        clearMarkers() {
+          this.markers.forEach(marker => marker.setMap(null));
+          this.markers = [];
+        }
       }
     });
   }

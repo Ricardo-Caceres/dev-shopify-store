@@ -1,5 +1,5 @@
 <div class="store-locator vue-store-finder">
-  <div class="store-search">
+  <div class="store-search store-locator__search">
     <form class="store-search__form" @submit.prevent="searchStores">
       <div class="store-search__main">
         <div class="store-search__title-wrapper">
@@ -26,6 +26,11 @@
             </button>
           <button class="store-search__search-button button button--secondary" type="submit">{{ 'find_a_store.go' | t }}</button>
         </div>
+
+        <button class="store-search__map-trigger" @click="toggleMap">
+          <span v-if="mapOpened">Close Map</span>
+          <span v-if="!mapOpened">Open Map</span>
+        </button>
       </div>
 
       <div class="store-search__distance">
@@ -38,6 +43,9 @@
       </div>
     </form>
   </div>
-
   {% include 'stores-list' %}
+
+  <div class="store-locator__map js-map-wrapper">
+    <div class="store-locator__map-content js-map"></div>
+  </div>
 </div>
