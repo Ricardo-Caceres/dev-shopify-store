@@ -1,5 +1,5 @@
 <script id="vue-product-search-tile" type="text/x-template">
-  <article class="product-tile product-tile--collection" :class="{ 'is-gallery-candidate': gallery }">
+  <article class="product-tile product-tile--collection" :class="{ 'is-gallery-candidate': is_gallery }">
     <a class="product-tile__link product-tile__gallery-wrapper" :href="'/products/' + hit.handle" :title="hit.title">
       <ul class="product-tile__gallery">
         <li class="product-tile__gallery-image" v-for="image in images">
@@ -17,7 +17,7 @@
             :alt="hit.title"/>
         </li>
       </ul>
-      <ul class="product-tile__dots" v-if="gallery">
+      <ul class="product-tile__dots" v-if="is_gallery">
         <li role="presentation"><button type="button" role="tab">1</button></li>
         <li role="presentation"><button type="button" role="tab">2</button></li>
       </ul>
@@ -61,15 +61,16 @@
         </div>
       </div>
 
-      <form method="post" action="/cart/add" accept-charset="UTF-8" enctype="multipart/form-data">
-        <input type="hidden" name="id" :value="hit.id">
+      <form class="product-tile__form" method="post" action="/cart/add" accept-charset="UTF-8" enctype="multipart/form-data" v-product-atc>
+        <input type="hidden" name="id" :value="hit.objectID">
+        <input type="hidden" name="quantity" value="1"/>
 
         <input type="hidden" name="properties[_variable_weight]" :value="metafields.variable_weight || ''">
         <input type="hidden" name="properties[_net_weight]" :value="metafields.net_weight || ''">
         <input type="hidden" name="properties[_price_per_unit]" :value="metafields.price_per_unit || ''">
         <input type="hidden" name="properties[_display_price]" :value="metafields.display_price || ''">
         <input type="hidden" name="properties[_quantity_units_pieces]" :value="metafields.quantity_units_pieces || ''">
-        <input type="hidden" name="properties[_inventory]" value="TODO!!!">
+        <input type="hidden" name="properties[_inventory]" :value="hit.inventory_quantity">
 
         <button type="submit" class="button button--secondary" name="add" :disabled="hit.inventory_quantity === 0">
           {{- 'products.product.add_to_cart' | t -}}

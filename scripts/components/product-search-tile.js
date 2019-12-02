@@ -1,11 +1,29 @@
 ((theme, Vue, $) => {
 
+  /**
+   * A custom directive to show activate the tippy
+   * tooltip on tooltip elements
+   */
   Vue.directive('tippy-tooltip', {
-    inserted: function (el, binding, vnode) {
+    inserted(el) {
       theme.createTooltip(el);
     }
   });
 
+  /**
+   * A custom directive add an ajax atc
+   * listener to a product form
+   */
+  Vue.directive('product-atc', {
+    inserted(el) {
+      theme.productAtc(el);
+    }
+  });
+
+  /**
+   * A vue mixin to represent a single product
+   * result from an Algolia search
+   */
   const search_result_mixin = {
     props: {
       hit: { type: Object, required: true }
@@ -31,8 +49,7 @@
   }
 
   /**
-   * A vue component to represent a single product
-   * result from an Algolia search
+   * A component for product preview thumbnails
    */
   Vue.component('product-search-thumbnail', {
     mixins: [search_result_mixin],
@@ -47,6 +64,9 @@
     template: "#vue-product-search-thumbnail"
   });
 
+  /**
+   * A component for full gallery product tiles
+   */
   Vue.component('product-search-tile', {
     mixins: [search_result_mixin],
     data() {
@@ -67,12 +87,12 @@
 
         return images;
       },
-      gallery() {
+      is_gallery() {
         return this.images.length > 1;
       }
     },
     mounted() {
-      if (this.gallery) {
+      if (this.is_gallery) {
         theme.tileSlideshowPreview.addTile(this.$el);
       }
     },

@@ -42,14 +42,15 @@
       el: '.vue-search-results',
       data: {
         query: theme.utils.getURLParams().q,
-        hits: [],
+        hits: null,
         hits_count: 0
       },
       created() {
         this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX);
         this.helper.setQueryParameter('hitsPerPage', 9);
         this.helper.on('result', (event) => {
-          this.hits = event.results.hits;
+          this.hits = this.hits || [];
+          this.hits = this.hits.concat(event.results.hits);
           this.hits_count = event.results.nbHits;
         });
         this.helper.setQuery(this.query);
@@ -59,6 +60,12 @@
         this.$nextTick(function () {
           theme.lazy_load_instance.update();
         });
+      },
+      methods: {
+        loadMore() {
+          this.helper.nextPage();
+          this.helper.search();
+        }
       }
     })
   }
