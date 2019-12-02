@@ -37,5 +37,7 @@
     );
   }
 
+  theme.productAtc = productAtc;
+
   $(init);
 })(window.theme = window.theme || {}, jQuery);

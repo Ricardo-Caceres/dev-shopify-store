@@ -8,7 +8,7 @@
         </a>
       </div>
       <div class="header-search-results__hits">
-        <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
+        <product-search-thumbnail v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-thumbnail>
         <div class="header-search-results__no-hits" v-if="hits.length === 0">
           {{ 'header.search.no_results' | t }} <span v-text="query"></span>
         </div>
