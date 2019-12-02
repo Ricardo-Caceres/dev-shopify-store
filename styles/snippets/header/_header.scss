@@ -69,6 +69,7 @@
 
 .site-header__trade {
   grid-area: trade;
+  position: relative;
   font-size: 0.875em;
   display: flex;
   font-family: $font-body;
@@ -102,30 +103,9 @@
 
   @include mq($from: tablet) {
     margin: 0;
-    padding: 0.5em;
-    background: $color-white;
-    color: $color-text;
-    font-weight: normal;
-
-    &-label {
-      margin-left: 0.286em;
-      margin-right: 2em;
-    }
-
-    &-icon > svg > path {
-      stroke: $color-primary;
-    }
-
-    &-icon--down > svg {
-      max-width: 100%;
-    }
-
-    &-icon--location {
-      display: block;
-    }
-    &-icon--truck {
-      display: none;
-    }
+    padding: 1.5em 0;
+    height: 100%;
+    background: transparent;
   }
 }
 

@@ -1,0 +1,51 @@
+.trade-popup {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  background: $color-white;
+  top: 4.167em;
+  left: 50%;
+  font-size: 0.857em;
+  padding: 0.833em;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -10%);
+  max-width: 18.75em;
+  color: $color-text;
+
+  @include transition($transition, opacity, transform, visibility);
+
+  @include mq($from: tablet) {
+    left: auto;
+    top: 6em;
+    max-width: none;
+    transform: translateY(-10%);
+  }
+
+  &.is-shown {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+
+    @include mq($from: tablet) {
+      transform: translateY(0);
+    }
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    background: $color-white;
+    width: 0.833em;
+    height: 0.833em;
+    transform: rotate(45deg);
+    top: -0.4em;
+    right: 1.175em;
+  }
+
+  .button {
+    font-size: 1em;
+  }
+}

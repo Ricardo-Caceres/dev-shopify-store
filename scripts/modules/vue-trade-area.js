@@ -4,7 +4,7 @@
    * A Vue instance for the trade area
    */
   function init() {
-    new Vue({
+    const trade_area_modal = new Vue({
       el: '.vue-trade-area-modal',
       data: {
         customer: theme.customer,
@@ -20,7 +20,7 @@
             return;
           }
 
-          this.customer.setZip(this.inputted_zip, true)
+          this.customer.setZip(this.inputted_zip)
             .done(() => this.state = 'inside')
             .fail(() => this.state = 'outside');
         },
@@ -29,6 +29,10 @@
         },
         toggleKlaviyoForm() {
           this.klaviyo_form_shown = !this.klaviyo_form_shown;
+        },
+        openModal() {
+          trade_area_modal.state = 'welcome';
+          this.modal_open = true;
         },
         closeModal() {
           this.modal_open = false;
@@ -61,6 +65,34 @@
         this.modal_open = !theme.customer.zip;
       }
     });
+
+    new Vue({
+      el: '.vue-trade-area-header',
+      data: {
+        customer: theme.customer,
+        popup_shown: false
+      },
+      computed: {
+        trade_state() {
+          if (!this.customer.zip && !this.customer.store) {
+            return 'welcome';
+          } else if (this.customer.zip && this.customer.store) {
+            return 'inside';
+          } else {
+            return 'outside';
+          }
+        }
+      },
+      methods: {
+        openTradeModal() {
+          trade_area_modal.openModal();
+          this.popup_shown = false;
+        },
+        togglePopup() {
+          this.popup_shown = !this.popup_shown;
+        }
+      }
+    })
   }
 
   $(init);

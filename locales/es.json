@@ -105,6 +105,13 @@
     "login": "Inicio",
     "account": "Cuenta",
     "shop_all": "Comprar todo",
+    "trade_area": {
+      "loading": "Loading",
+      "change": "Change ZIP Code",
+      "we_deliver": "We deliver to",
+      "we_dont_deliver": "We don't deliver to",
+      "serving_area": "We only serve the Florida area right now, but you are welcome to look around."
+    },
     "search": {
       "search": "Search",
       "products": "Products",
