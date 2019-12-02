@@ -68,6 +68,80 @@
         }
       }
     })
+
+    new Vue({
+      el: '.vue-collection-results',
+      data: {
+        current_page: parseInt(theme.utils.getURLParams().page) || 1,
+        current_infinite: false,
+        hits: null,
+        hits_count: 0,
+        handle: '',
+        nbPages: 0
+      },
+      mounted() {
+        this.handle = this.$el.dataset.collectionHandle;
+        this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX, {
+          facets: ['collections']
+        });
+        this.helper.setQueryParameter('hitsPerPage', 24);
+        this.helper.addFacetRefinement('collections', this.handle);
+        this.helper.setPage(this.current_page - 1);
+
+        this.helper.on('result', (event) => {
+          if (event.results.page === 0 || !this.infinite) {
+            this.hits = event.results.hits;
+          } else {
+            this.hits = this.hits.concat(event.results.hits);
+          }
+
+          this.hits_count = event.results.nbHits;
+          this.nbPages = event.results.nbPages;
+        });
+
+        this.helper.search();
+      },
+      updated() {
+        this.$nextTick(function () {
+          theme.lazy_load_instance.update();
+        });
+      },
+      computed: {
+        page: {
+          get() {
+            return this.current_page;
+          },
+          set(value) {
+            this.current_page = theme.utils.coerce(value, 1, this.nbPages);
+            this.helper.setPage(this.current_page - 1);
+            this.helper.search();
+          }
+        },
+        infinite: {
+          get() {
+            return this.current_infinite;
+          },
+          set(value) {
+            this.current_infinite = value;
+            this.page = 1;
+          }
+        }
+      },
+      methods: {
+        next() {
+          this.page++;
+        },
+        previous() {
+          this.page--;
+        },
+        viewAll() {
+          this.infinite = true;
+        },
+        paginate() {
+          this.infinite = false;
+        }
+      }
+    })
   }
 
   $(init);
