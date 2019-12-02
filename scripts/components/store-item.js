@@ -73,6 +73,9 @@
         } else {
           element.classList.add(this.infoToggleClass);
         }
+      },
+      openModal(index) {
+        theme.modal.showModal(`store-view-${index}`);
       }
     },
     template: "#vue-store-item"

@@ -103,7 +103,6 @@
   },
   "header": {
     "login": "Inicio",
-    "search": "Buscar",
     "account": "Cuenta",
     "shop_all": "Comprar todo",
     "trade_area": {
@@ -112,6 +111,15 @@
       "we_deliver": "We deliver to",
       "we_dont_deliver": "We don't deliver to",
       "serving_area": "We only serve the Florida area right now, but you are welcome to look around."
+    },
+    "search": {
+      "search": "Search",
+      "products": "Products",
+      "see_all": "See all",
+      "product_see_all": "products",
+      "see_all_results": "See all results",
+      "close": "Close",
+      "no_results": "No results for"
     }
   },
   "blogs": {

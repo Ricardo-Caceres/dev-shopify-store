@@ -42,6 +42,7 @@
     align-items: center;
     padding-top: 5px;
     padding-bottom: 2px;
+    flex-shrink: 0;
 
     svg  {
       width: 34px;
@@ -69,6 +70,7 @@
   &__form-inputs {
     border-bottom: 1px solid $color-neutral2;
     display: flex;
+    flex-grow: 1;
     padding: 15px;
     width: 100%;
 
@@ -88,7 +90,7 @@
     margin-right: 15px;
 
     @include mq($from: tablet) {
-      flex-grow: 0;
+      max-width: 350px;
     }
   }
 
@@ -109,7 +111,7 @@
     width: 100%;
 
     @include mq($from: tablet) {
-      width: 300px;
+      max-width: 300px;
     }
   }
 
@@ -121,6 +123,7 @@
     align-items: center;
     align-self: flex-end;
     margin-right: 15px;
+    flex-shrink: 0;
 
     @include mq($until: tablet) {
       display: none;
@@ -164,6 +167,16 @@
     input {
       margin-right: 5px;
       margin-bottom: 2px;
+    }
+  }
+
+  &__map-trigger {
+    background: transparent;
+    text-decoration: underline;
+    margin: 10px auto;
+
+    @include mq($from: tablet) {
+      display: none;
     }
   }
 }

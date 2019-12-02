@@ -1,0 +1,22 @@
+<script id="vue-product-search-tile" type="text/x-template">
+  <a class="product-tile product-tile--search" :href="'/products/' + hit.handle">
+    <div class="product-tile__content">
+      <h3 class="product-tile__title" v-text="hit.title"></h3>
+      <div class="product-portion" v-if="metafields.quantity_units_pieces" v-text="pieces"></div>
+      <div class="product-weight" v-if="metafields.net_weight">
+        <span>
+          <span v-if="metafields.variable_weight === 'true'">{{ 'products.product.approximative' | t }} </span>
+          <span class="product-weight__value" v-text="metafields.net_weight"></span>&nbsp;<span class="product-weight__unit">kg</span>
+        </span>
+        <span class="product-weight__price-per-unit" v-if="metafields.price_per_unit">
+          &nbsp;<span v-text="price_per_unit"></span>/kg
+        </span>
+      </div>
+      <div class="product-price" v-text="display_price">
+      </div>
+    </div>
+    <div class="product-tile__image">
+      <img :src="featured_image" :alt="hit.title"/>
+    </div>
+  </a>
+</script>
