@@ -12,25 +12,4 @@ Objects Referenced:
   <div class="pagination">
     {{ paginate | default_pagination }}
   </div>
-  <div class="pagination">
-    {% if paginate.previous %}
-      <span class="part part--previous">
-        <a class="part__link" href="{{ paginate.previous.url }}">{{ 'general.pagination.previous' | t }}</a>
-      </span>
-    {% endif %}
-    {% for part in paginate.parts %}
-      <span class="part">
-        {% if part.is_link %}
-          <a class="part__link" href="{{ part.url }}">{{ part.title }}</a>
-        {% else %}
-          <span part__decoration>{{ part.title }}</span>
-        {% endif %}
-      </span>
-    {% endfor %}
-    {% if paginate.next %}
-      <span class="part part--next">
-        <a class="part__link" href="{{ paginate.next.url }}">{{ 'general.pagination.next' | t }}</a>
-      </span>
-    {% endif %}
-  </div>
 {% endif %}
