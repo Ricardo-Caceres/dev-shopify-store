@@ -142,6 +142,10 @@ $this: '.product-tile';
       background-color: $color-accent;
     }
   }
+
+  #{$this}__form {
+    margin-top: 0.5em;
+  }
 }
 
 .product-tile--featured {

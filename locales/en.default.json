@@ -54,6 +54,9 @@
         "one": "{{ count }} result for \"{{ terms }}\"",
         "other": "{{ count }} results for \"{{ terms }}\""
       },
+      "results_for": "Search results for: \"{{ terms }}\"",
+      "results_found_html": "result(s) found for <strong>\"{{ terms }}\"</strong>",
+      "no_results": "No",
       "title": "Search our site",
       "placeholder": "Search",
       "submit": "Submit",
@@ -61,7 +64,9 @@
       "heading": {
         "one": "Search result",
         "other": "Search results"
-      }
+      },
+      "products": "Products",
+      "see_more": "See More"
     },
     "newsletter_form": {
       "title": "Subscribe to our mailing list",
@@ -353,7 +358,8 @@
       "include_taxes": "Tax included.",
       "shipping_policy_html": "<a href=\"{{ link }}\">Shipping<\/a> calculated at checkout.",
       "starting_at": "Starting at",
-      "variant_label": "Variant"
+      "variant_label": "Variant",
+      "price_estimate": "Price estimate"
     }
   },
   "product-details": {

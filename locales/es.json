@@ -54,6 +54,9 @@
         "one": "{{ count }} resultado para \"{{ terms }}\"",
         "other": "{{ count }} resultados para \"{{ terms }}\""
       },
+      "results_for": "Search results for: \"{{ terms }}\"",
+      "results_found_html": "result(s) found for <strong>\"{{ terms }}\"</strong>",
+      "no_results": "No",
       "title": "Busca en nuestro sitio",
       "placeholder": "Buscar",
       "submit": "Enviar",
@@ -61,7 +64,9 @@
       "heading": {
         "one": "Resultado de búsqueda",
         "other": "Resultados de la búsqueda"
-      }
+      },
+      "products": "Products",
+      "see_more": "See More"
     },
     "newsletter_form": {
       "title": "Disfruta de una bandeja de entrada más sabrosa",
@@ -374,7 +379,8 @@
       "price_notice": {
         "title": "* Price Estimate",
         "text": "The price of individual products may vary based on weight.  However, your credit card will only be charged for the actual weight of the product."
-      }
+      },
+      "price_estimate": "Price estimate"
     }
   },
   "product-details": {
