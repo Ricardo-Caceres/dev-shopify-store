@@ -100,6 +100,10 @@
         });
 
         this.helper.search();
+
+        this.trottledScrollCheck = $.throttle(250, this.checkScroll);
+
+        //document.addEventListener('scroll', this.checkScroll.bind(this));
       },
       updated() {
         this.$nextTick(function () {
@@ -112,7 +116,13 @@
             return this.current_page;
           },
           set(value) {
-            this.current_page = theme.utils.coerce(value, 1, this.nbPages);
+            const new_page = theme.utils.coerce(value, 1, this.nbPages);
+
+            if (new_page == this.current_page) {
+              return;
+            }
+
+            this.current_page = new_page;
             this.helper.setPage(this.current_page - 1);
             this.helper.search();
           }
@@ -124,6 +134,13 @@
           set(value) {
             this.current_infinite = value;
             this.page = 1;
+
+            if (this.current_infinite) {
+              document.addEventListener('scroll', this.trottledScrollCheck);
+              this.checkScroll();
+            } else {
+              document.removeEventListener('scroll', this.trottledScrollCheck);
+            }
           }
         }
       },
@@ -139,6 +156,12 @@
         },
         paginate() {
           this.infinite = false;
+        },
+        checkScroll() {
+          if ((window.pageYOffset + window.innerHeight) > (this.$el.offsetTop + this.$el.offsetHeight - 800)) {
+            console.log('Infinite load!');
+            this.next();
+          }
         }
       }
     })
