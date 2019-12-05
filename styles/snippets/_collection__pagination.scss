@@ -4,6 +4,11 @@
   margin-top: 1em;
   margin-bottom: 1.875em;
   text-align: right;
+  font-size: 0.8em;
+
+  @include mq($from: tablet) {
+    font-size: 1em;
+  }
 
   &__mode {
     background: transparent;
