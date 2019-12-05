@@ -13,6 +13,8 @@ Objects Referenced:
 <article class="collection">
   {%- include 'collection__header' -%}
 
+  {%- section 'collection__filter-sort' -%}
+
   <div class="collection__search vue-collection-results" data-collection-handle="{{ collection.handle }}" v-cloak>
     <div class="collection__products" v-if="hits">
       <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>

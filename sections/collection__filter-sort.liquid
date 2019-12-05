@@ -1,0 +1,155 @@
+<script>
+  (function(theme) {
+    theme.collection_search_config = {
+      sort_orders: [
+        {%- if section.settings.recently_ordered_count_desc -%}
+          {
+            index: 'recently_ordered_count_desc',
+            title: {{ 'collections.sort.recently_ordered_count_desc' | t | json }}
+          },
+        {%- endif -%}
+        {%- if section.settings.price_asc -%}
+          {
+            index: 'price_asc',
+            title: {{ 'collections.sort.price_asc' | t | json }}
+          },
+        {%- endif -%}
+        {%- if section.settings.price_desc -%}
+          {
+            index: 'price_desc',
+            title: {{ 'collections.sort.price_desc' | t | json }}
+          },
+        {%- endif -%}
+        {%- if section.settings.published_at_desc -%}
+          {
+            index: 'published_at_desc',
+            title: {{ 'collections.sort.published_at_desc' | t | json }}
+          },
+        {%- endif -%}
+        {%- if section.settings.published_at_asc -%}
+          {
+            index: 'published_at_asc',
+            title: {{ 'collections.sort.published_at_asc' | t | json }}
+          },
+        {%- endif -%}
+        {%- if section.settings.title_asc -%}
+          {
+            index: 'title_asc',
+            title: {{ 'collections.sort.title_asc' | t | json }}
+          },
+        {%- endif -%}
+        {%- if section.settings.title_desc -%}
+          {
+            index: 'title_desc',
+            title: {{ 'collections.sort.title_desc' | t | json }}
+          },
+        {%- endif -%}
+      ],
+      filters: [
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'type' -%}
+              {
+                facet: 'product_type',
+                title: {{ block.settings.title | json }}
+              },
+            {%- when 'meta' -%}
+              {
+                facet: 'meta.{{ block.settings.namespace | escape }}.{{ block.settings.key | escape }}',
+                title: {{ block.settings.title | json }}
+              },
+          {%- endcase -%}
+        {%- endfor -%}
+      ]
+    };
+  })(window.theme = window.theme || {});
+</script>
+
+{% schema %}
+  {
+    "name": "Filters",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Sorting"
+      },
+      {
+        "id": "recently_ordered_count_desc",
+        "type": "checkbox",
+        "label": "Most popular",
+        "default": true
+      },
+      {
+        "id": "price_asc",
+        "type": "checkbox",
+        "label": "Cheapest first",
+        "default": false
+      },
+      {
+        "id": "price_desc",
+        "type": "checkbox",
+        "label": "Cheapest last",
+        "default": true
+      },
+      {
+        "id": "published_at_desc",
+        "type": "checkbox",
+        "label": "Newest first",
+        "default": false
+      },
+      {
+        "id": "published_at_asc",
+        "type": "checkbox",
+        "label": "Oldest first",
+        "default": false
+      },
+      {
+        "id": "title_asc",
+        "type": "checkbox",
+        "label": "Title Ascending",
+        "default": true
+      },
+      {
+        "id": "title_desc",
+        "type": "checkbox",
+        "label": "Title Descending",
+        "default": true
+      }
+    ],
+    "blocks": [
+      {
+        "type": "meta",
+        "name": "Metafield",
+        "settings": [
+          {
+            "type": "text",
+            "label": "Filter Name",
+            "id": "title"
+          },
+          {
+            "type": "text",
+            "label": "Metafield Namespace",
+            "id": "namespace"
+          },
+          {
+            "type": "text",
+            "label": "Metafield Key",
+            "id": "key"
+          }
+        ]
+      },
+      {
+        "type": "type",
+        "name": "Type",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "label": "Filter Name",
+            "id": "title"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

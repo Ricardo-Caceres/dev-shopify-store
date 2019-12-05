@@ -203,6 +203,16 @@
       "title": "Ordenar por",
       "submit": "Ordenar"
     },
+    "sort": {
+      "sort": "Sort By:",
+      "recently_ordered_count_desc": "Most Popular",
+      "price_asc": "Price (Low - High)",
+      "price_desc": "Price (High - Low)",
+      "published_at_desc": "Newest First",
+      "published_at_asc": "Oldest First",
+      "title_asc": "Title (A - Z)",
+      "title_desc": "Title (Z - A)"
+    },
     "filters": {
       "title_tags": "Filtrar por",
       "all_tags": "Todos los productos"

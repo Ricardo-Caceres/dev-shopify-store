@@ -28,6 +28,15 @@
     "comments_page_size": 12,
     "addresses_page_size": 12,
     "orders_page_size": 12,
+    "out_of_trade_id": "J3YZWQ",
+    "delivery_threshold": "5000",
+    "delivery_charge": "995",
+    "dev_algolia_prefix": "shopify_",
+    "dev_algolia_id": "BXPAJMX7R1",
+    "dev_algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",
+    "prod_algolia_prefix": "shopify_",
+    "prod_algolia_id": "XEROBHNREF",
+    "prod_algolia_key": "b82776a1c3c0c676971a73a9b2f0aafa",
     "checkout_header_image": "",
     "checkout_logo_image": "",
     "checkout_logo_position": "left",
@@ -111,9 +120,11 @@
       "footer": {
         "type": "footer",
         "settings": {
+          "klaviyo_newsletter_id": "",
           "facebook-link": "http:\/\/www.facebook.com",
           "instagram-link": "http:\/\/www.insagram.com",
           "youtube-link": "http:\/\/www.youtube.com",
+          "store-link": "",
           "menu": "footer",
           "copyright-logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-red.svg?798"
         }
@@ -122,6 +133,56 @@
         "type": "product-guarantee",
         "settings": {
           "guarantee_url": "shopify:\/\/pages\/donde-estamos"
+        }
+      },
+      "collection__filter-sort": {
+        "type": "collection__filter-sort",
+        "blocks": {
+          "1575586561413": {
+            "type": "type",
+            "settings": {
+              "title": "Type"
+            }
+          },
+          "1575586569613": {
+            "type": "meta",
+            "settings": {
+              "title": "USDA Grade",
+              "namespace": "wildfox",
+              "key": "usda_grade"
+            }
+          },
+          "1575586592087": {
+            "type": "meta",
+            "settings": {
+              "title": "Diet & Nutrition",
+              "namespace": "wildfox",
+              "key": "diet"
+            }
+          },
+          "1575586604338": {
+            "type": "meta",
+            "settings": {
+              "title": "Serving Size",
+              "namespace": "wildfox",
+              "key": "serving"
+            }
+          }
+        },
+        "block_order": [
+          "1575586561413",
+          "1575586569613",
+          "1575586592087",
+          "1575586604338"
+        ],
+        "settings": {
+          "recently_ordered_count_desc": true,
+          "price_asc": false,
+          "price_desc": true,
+          "published_at_desc": false,
+          "published_at_asc": false,
+          "title_asc": true,
+          "title_desc": true
         }
       }
     },

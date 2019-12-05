@@ -1,5 +1,5 @@
 ((theme, Vue, $) => {
-  const DEFAULT_INDEX = 'shopify_products';
+  const DEFAULT_INDEX = theme.algolia_config.prefix + 'products';
 
   Vue.directive('$model', {
     bind: function (el, binding, vnode) {
@@ -8,7 +8,7 @@
   });
 
   function init() {
-    const searchClient = algoliasearch('BXPAJMX7R1', '4f9f2bc12d11216e691d44bb70c24c65');
+    const searchClient = algoliasearch(theme.algolia_config.id, theme.algolia_config.key);
 
     new Vue({
       el: '.vue-header-search',
