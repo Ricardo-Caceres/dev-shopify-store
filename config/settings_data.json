@@ -114,9 +114,11 @@
       "footer": {
         "type": "footer",
         "settings": {
+          "klaviyo_newsletter_id": "",
           "facebook-link": "http:\/\/www.facebook.com",
           "instagram-link": "http:\/\/www.insagram.com",
           "youtube-link": "http:\/\/www.youtube.com",
+          "store-link": "",
           "menu": "footer",
           "copyright-logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-red.svg?798"
         }
