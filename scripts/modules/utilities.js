@@ -401,6 +401,10 @@
         query_string = '?' + query_array.join('&');
       }
 
+      if (!query_string) {
+        query_string = window.location.href.split('?')[0];
+      }
+
       if (options.push_state) {
         window.history.pushState({}, null, query_string);
       } else {

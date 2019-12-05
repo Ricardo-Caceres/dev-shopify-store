@@ -13,32 +13,10 @@ Objects Referenced:
 <article class="collection">
   {%- include 'collection__header' -%}
 
-  <div class="vue-collection-results" data-collection-handle="{{ collection.handle }}">
+  <div class="collection__search vue-collection-results" data-collection-handle="{{ collection.handle }}" v-cloak>
     <div class="collection__products" v-if="hits">
       <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
     </div>
-    <div class="collection-pagination">
-      <button class="collection-pagination__mode" @click="paginate" v-if="infinite">Paginate</button>
-      <button class="collection-pagination__mode" @click="viewAll" v-if="!infinite">View All</button>
-      <span v-if="!infinite">
-        <a class="collection-pagination__chevron collection-pagination__chevron--prev" :href="`/collections/${handle}?page=${Math.max(page - 1, 1)}`" @click.prevent="previous">
-          {%- include 'icon' with 'left-arrow' -%}
-          <span class="collection-pagination__chevron-copy">Prev</span>
-        </a>
-        <span class="collection-pagination__text">Page</span>
-        <span class="collection-pagination__dropdown-wrapper">
-          <select class="collection-pagination__dropdown" v-model="page">
-            <option v-for="i in nbPages" :value="i" v-text="i"></option>
-          </select>
-        </span>
-        <span class="collection-pagination__text">
-          of <span v-text="nbPages"></span>
-        </span>
-        <a class="collection-pagination__chevron collection-pagination__chevron--next" :href="`/collections/${handle}?page=${Math.min(page + 1, nbPages)}`" @click.prevent="next">
-          {%- include 'icon' with 'left-arrow' -%}
-          <span class="collection-pagination__chevron-copy">Next</span>
-        </a>
-      </span>
-    </div>
+    {%- include 'collection__pagination' -%}
   </div>
 </article>

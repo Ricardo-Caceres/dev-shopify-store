@@ -102,8 +102,7 @@
         this.helper.search();
 
         this.trottledScrollCheck = $.throttle(250, this.checkScroll);
-
-        //document.addEventListener('scroll', this.checkScroll.bind(this));
+        this.trottledURLParamUpdate = $.throttle(250, this.updateParams);
       },
       updated() {
         this.$nextTick(function () {
@@ -125,6 +124,7 @@
             this.current_page = new_page;
             this.helper.setPage(this.current_page - 1);
             this.helper.search();
+            this.scrollIntoView();
           }
         },
         infinite: {
@@ -142,6 +142,14 @@
               document.removeEventListener('scroll', this.trottledScrollCheck);
             }
           }
+        },
+        routingParams() {
+          if (this.infinite || this.page < 2) {
+            return {};
+          }
+          return {
+            page: this.page
+          };
         }
       },
       methods: {
@@ -159,9 +167,28 @@
         },
         checkScroll() {
           if ((window.pageYOffset + window.innerHeight) > (this.$el.offsetTop + this.$el.offsetHeight - 800)) {
-            console.log('Infinite load!');
             this.next();
           }
+        },
+        updateParams() {
+          theme.utils.setURLParams(this.routingParams, {
+            clear: true
+          });
+        },
+        scrollIntoView() {
+          let top = this.$el.offsetTop;
+          if ((window.pageYOffset - top) > window.innerHeight) {
+            window.scroll({
+              top: top - 200,
+              left: 0,
+              behavior: 'smooth'
+            });
+          }
+        }
+      },
+      watch: {
+        routingParams() {
+          this.trottledURLParamUpdate();
         }
       }
     })

@@ -21,9 +21,12 @@
       "link": "Continue shopping"
     },
     "pagination": {
-      "previous": "Previous page",
-      "next": "Next page",
-      "current_page": "Page {{ current }} of {{ total }}"
+      "previous": "Previous",
+      "next": "Next",
+      "current_page": "Page {{ current }} of {{ total }}",
+      "page": "Page",
+      "paginate": "Paginate",
+      "view_all": "View All"
     },
     "password_page": {
       "opening_soon": "Opening Soon",
