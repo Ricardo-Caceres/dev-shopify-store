@@ -69,6 +69,10 @@
       }
     })
 
+    /**
+     * Create the vue instance for the collection page
+     * tiles and pagination
+     */
     new Vue({
       el: '.vue-collection-results',
       data: {
@@ -81,13 +85,19 @@
       },
       mounted() {
         this.handle = this.$el.dataset.collectionHandle;
+
+        // Setup the helper
         this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX, {
           facets: ['collections']
         });
+
+        // Setup the initial search parameters
         this.helper.setQueryParameter('hitsPerPage', 24);
         this.helper.addFacetRefinement('collections', this.handle);
         this.helper.setPage(this.current_page - 1);
 
+        // Create the result listner, update the hits,
+        // hits_count, and number of pages
         this.helper.on('result', (event) => {
           if (event.results.page === 0 || !this.infinite) {
             this.hits = event.results.hits;
@@ -99,17 +109,24 @@
           this.nbPages = event.results.nbPages;
         });
 
+        // Trigger the search
         this.helper.search();
 
+        // Setup trottled functions
         this.trottledScrollCheck = $.throttle(250, this.checkScroll);
         this.trottledURLParamUpdate = $.throttle(250, this.updateParams);
       },
       updated() {
+        // Update the lazy load instance to
+        // lazy load the product tile images
         this.$nextTick(function () {
           theme.lazy_load_instance.update();
         });
       },
       computed: {
+        /**
+         * When the page is updated, trigger a new search
+         */
         page: {
           get() {
             return this.current_page;
@@ -143,6 +160,10 @@
             }
           }
         },
+        /**
+         * Compute the current URL parameters as
+         * an object
+         */
         routingParams() {
           if (this.infinite || this.page < 2) {
             return {};
@@ -165,16 +186,26 @@
         paginate() {
           this.infinite = false;
         },
+        /**
+         * Check if the user's scrolled past the threshold
+         * and load the next page
+         */
         checkScroll() {
           if ((window.pageYOffset + window.innerHeight) > (this.$el.offsetTop + this.$el.offsetHeight - 800)) {
             this.next();
           }
         },
+        /**
+         * Update the URL parameters for the current search
+         */
         updateParams() {
           theme.utils.setURLParams(this.routingParams, {
             clear: true
           });
         },
+        /**
+         * Scroll the main container into view
+         */
         scrollIntoView() {
           let top = this.$el.offsetTop;
           if ((window.pageYOffset - top) > window.innerHeight) {
