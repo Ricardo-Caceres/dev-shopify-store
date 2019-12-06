@@ -183,12 +183,17 @@
          * an object
          */
         routingParams() {
-          if (this.infinite || this.page < 2) {
-            return {};
+          let params = {};
+
+          if (this.index !== DEFAULT_INDEX) {
+            params.sort = this.index;
           }
-          return {
-            page: this.page
-          };
+
+          if (!this.infinite && this.page > 1) {
+            params.page = this.page;
+          }
+
+          return params;
         }
       },
       methods: {
