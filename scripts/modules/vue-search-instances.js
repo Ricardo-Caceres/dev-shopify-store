@@ -78,7 +78,7 @@
       data: {
         page: parseInt(theme.utils.getURLParams().page) || 1,
         infinite: false,
-        current_index: DEFAULT_INDEX,
+        current_index: theme.utils.getURLParams().sort || DEFAULT_INDEX,
         hits: null,
         hits_count: 0,
         handle: '',
@@ -96,9 +96,14 @@
             }
 
             this.current_index = value;
-            this.helper.setIndex(value);
             this.page = 1;
           }
+        },
+        searchState() {
+          return {
+            page: this.page,
+            index: this.index
+          };
         },
         /**
          * Compute the current URL parameters as
@@ -220,8 +225,9 @@
         }
       },
       watch: {
-        page(value) {
-          this.helper.setPage(value - 1);
+        searchState(value) {
+          this.helper.setPage(value.page - 1);
+          this.helper.setIndex(value.index);
           this.helper.search();
         },
         infinite(value) {
