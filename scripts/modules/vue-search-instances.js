@@ -76,12 +76,26 @@
     new Vue({
       el: '.vue-collection-results',
       data: {
-        current_page: parseInt(theme.utils.getURLParams().page) || 1,
-        current_infinite: false,
+        page: parseInt(theme.utils.getURLParams().page) || 1,
+        infinite: false,
         hits: null,
         hits_count: 0,
         handle: '',
         nbPages: 0
+      },
+      computed: {
+        /**
+         * Compute the current URL parameters as
+         * an object
+         */
+        routingParams() {
+          if (this.infinite || this.page < 2) {
+            return {};
+          }
+          return {
+            page: this.page
+          };
+        }
       },
       mounted() {
         this.handle = this.$el.dataset.collectionHandle;
@@ -94,12 +108,13 @@
         // Setup the initial search parameters
         this.helper.setQueryParameter('hitsPerPage', 24);
         this.helper.addFacetRefinement('collections', this.handle);
-        this.helper.setPage(this.current_page - 1);
+        this.helper.setPage(this.page - 1);
 
         // Create the result listner, update the hits,
         // hits_count, and number of pages
         this.helper.on('result', (event) => {
           if (event.results.page === 0 || !this.infinite) {
+            this.scrollIntoView();
             this.hits = event.results.hits;
           } else {
             this.hits = this.hits.concat(event.results.hits);
@@ -123,68 +138,33 @@
           theme.lazy_load_instance.update();
         });
       },
-      computed: {
-        /**
-         * When the page is updated, trigger a new search
-         */
-        page: {
-          get() {
-            return this.current_page;
-          },
-          set(value) {
-            const new_page = theme.utils.coerce(value, 1, this.nbPages);
-
-            if (new_page == this.current_page) {
-              return;
-            }
-
-            this.current_page = new_page;
-            this.helper.setPage(this.current_page - 1);
-            this.helper.search();
-            this.scrollIntoView();
-          }
-        },
-        infinite: {
-          get() {
-            return this.current_infinite;
-          },
-          set(value) {
-            this.current_infinite = value;
-            this.page = 1;
-
-            if (this.current_infinite) {
-              document.addEventListener('scroll', this.trottledScrollCheck);
-              this.checkScroll();
-            } else {
-              document.removeEventListener('scroll', this.trottledScrollCheck);
-            }
-          }
-        },
-        /**
-         * Compute the current URL parameters as
-         * an object
-         */
-        routingParams() {
-          if (this.infinite || this.page < 2) {
-            return {};
-          }
-          return {
-            page: this.page
-          };
-        }
-      },
       methods: {
         next() {
-          this.page++;
+          this.goToPage(this.page + 1);
         },
         previous() {
-          this.page--;
+          this.goToPage(this.page - 1);
+        },
+        /**
+         * Set a new page to trigger a search
+         * @param {Number} page - New page
+         */
+        goToPage(page) {
+          this.page = theme.utils.coerce(page, 1, this.nbPages);
         },
         viewAll() {
-          this.infinite = true;
+          this.togglePagination(true);
         },
         paginate() {
-          this.infinite = false;
+          this.togglePagination(false);
+        },
+        /**
+         * Set pagination mode and page to trigger a search
+         * @param {Boolean} infinite - Whether infinite mode should be enabled
+         */
+        togglePagination(infinite) {
+          this.infinite = infinite;
+          this.page = 1;
         },
         /**
          * Check if the user's scrolled past the threshold
@@ -218,6 +198,17 @@
         }
       },
       watch: {
+        page(value) {
+          this.helper.setPage(value - 1);
+          this.helper.search();
+        },
+        infinite(value) {
+          if (value) {
+            document.addEventListener('scroll', this.trottledScrollCheck);
+          } else {
+            document.removeEventListener('scroll', this.trottledScrollCheck);
+          }
+        },
         routingParams() {
           this.trottledURLParamUpdate();
         }
