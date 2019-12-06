@@ -173,6 +173,16 @@
     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="21" viewBox="0 0 12 21">
       <path fill="none" fill-rule="evenodd" stroke="#3D3935" d="M11 1L1 10.757 11 21"/>
     </svg>
+  {%- when 'filter' -%}
+    <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30">
+      <g fill="none" fill-rule="evenodd" stroke="#3D3935">
+        <path d="M7 9.5h3.5M7 15.5h12.5M7 21.5h7.5M11.5 7v5M20.5 13v5"/>
+        <g>
+          <path d="M15.5 19v5"/>
+        </g>
+        <path d="M11.5 9.5H23M20.5 15.5H23M15.5 21.5H23"/>
+      </g>
+    </svg>
   {% else %}
     {%- assign icon = icon | default: blank -%}
     {%- assign icon_color = icon_color | default: blank -%}

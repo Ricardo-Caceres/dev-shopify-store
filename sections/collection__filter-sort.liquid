@@ -1,46 +1,53 @@
 <script>
+  {%- case shop.permanent_domain -%}
+    {%- when 'dev-meatme-mx.myshopify.com' -%}
+      {%- assign prefix = settings.dev_algolia_prefix -%}
+    {%- else -%}
+      {%- assign prefix = settings.prod_algolia_prefix -%}
+  {%- endcase -%}
+
   (function(theme) {
     theme.collection_search_config = {
       sort_orders: [
         {%- if section.settings.recently_ordered_count_desc -%}
           {
-            index: 'recently_ordered_count_desc',
+            index: '{{ prefix }}products_recently_ordered_count_desc',
             title: {{ 'collections.sort.recently_ordered_count_desc' | t | json }}
           },
         {%- endif -%}
         {%- if section.settings.price_asc -%}
           {
-            index: 'price_asc',
+            index: '{{ prefix }}products_price_asc',
             title: {{ 'collections.sort.price_asc' | t | json }}
           },
         {%- endif -%}
         {%- if section.settings.price_desc -%}
           {
-            index: 'price_desc',
+            index: '{{ prefix }}products_price_desc',
             title: {{ 'collections.sort.price_desc' | t | json }}
           },
         {%- endif -%}
         {%- if section.settings.published_at_desc -%}
           {
-            index: 'published_at_desc',
+            index: '{{ prefix }}published_at_desc',
             title: {{ 'collections.sort.published_at_desc' | t | json }}
           },
         {%- endif -%}
         {%- if section.settings.published_at_asc -%}
           {
-            index: 'published_at_asc',
+            index: '{{ prefix }}products_published_at_asc',
             title: {{ 'collections.sort.published_at_asc' | t | json }}
           },
         {%- endif -%}
         {%- if section.settings.title_asc -%}
           {
-            index: 'title_asc',
+            index: '{{ prefix }}products_title_asc',
             title: {{ 'collections.sort.title_asc' | t | json }}
           },
         {%- endif -%}
         {%- if section.settings.title_desc -%}
           {
-            index: 'title_desc',
+            index: '{{ prefix }}products_title_desc',
             title: {{ 'collections.sort.title_desc' | t | json }}
           },
         {%- endif -%}

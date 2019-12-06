@@ -77,17 +77,20 @@
       el: '.vue-collection-results',
       data: {
         current_page: parseInt(theme.utils.getURLParams().page) || 1,
+        current_index: DEFAULT_INDEX,
         current_infinite: false,
         hits: null,
         hits_count: 0,
         handle: '',
-        nbPages: 0
+        nbPages: 0,
+        sort_orders: theme.collection_search_config.sort_orders
       },
       mounted() {
         this.handle = this.$el.dataset.collectionHandle;
+        this.id = this._uid;
 
         // Setup the helper
-        this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX, {
+        this.helper = algoliasearchHelper(searchClient, this.index, {
           facets: ['collections']
         });
 
@@ -158,6 +161,21 @@
             } else {
               document.removeEventListener('scroll', this.trottledScrollCheck);
             }
+          }
+        },
+        index: {
+          get() {
+            return this.current_index;
+          },
+          set(value) {
+            if (value === this.current_index) {
+              return;
+            }
+
+            this.current_index = value;
+            this.current_page = 1;
+            this.helper.setIndex(value);
+            this.helper.search();
           }
         },
         /**

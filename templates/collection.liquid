@@ -16,6 +16,22 @@ Objects Referenced:
   {%- section 'collection__filter-sort' -%}
 
   <div class="collection__search vue-collection-results" data-collection-handle="{{ collection.handle }}" v-cloak>
+    <form class="collection__toolbar">
+      <div class="collection__filter-menu">
+        <div class="collection__filters">
+        </div>
+        <div class="collection-sort">
+          <button>Sort By <span>{% include 'icon' with 'down-arrow' %}</span></button>
+          <div>
+            <div v-for="(sort, i) in sort_orders">
+              <input type="radio" :id="`sort_${sort.index}_${i}`" name="index" :value="sort.index" v-model="index"/>
+              <label :for="`sort_${sort.index}_${i}`" v-text="sort.title"></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button type="button">{% include 'icon' with 'filter' %}</button>
+    </form>
     <div class="collection__products" v-if="hits">
       <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
     </div>
