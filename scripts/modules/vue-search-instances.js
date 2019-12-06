@@ -7,6 +7,36 @@
     }
   });
 
+  Vue.directive('search-dropdown', {
+    bind(el, binding, vnode) {
+      el.dropdownBlur = event => {
+        console.log('chekcing blur')
+        if (!el.contains(event.target)) {
+          console.log('not in blur', binding.expression);
+          console.log('target', vnode[binding.expression]);
+          console.log('vnode', vnode);
+          vnode.context[binding.expression] = false;
+        }
+      };
+      document.addEventListener('click', el.dropdownBlur);
+    },
+    inserted(el) {
+      el.style.height = el.scrollHeight + 'px';
+    },
+    // update(el, binding, vnode){
+    //   if (binding.value) {
+    //     el.style.height = el.scrollHeight + 'px';
+    //     el.style.opacity = 1;
+    //   } else {
+    //     el.style.height = 0;
+    //     el.style.opacity = 0;
+    //   }
+    // },
+    unbind(el, binding, vnode) {
+      document.removeEventListener('click', el.dropdownBlur);
+    }
+  });
+
   function init() {
     const searchClient = algoliasearch(theme.algolia_config.id, theme.algolia_config.key);
 
@@ -83,7 +113,8 @@
         hits_count: 0,
         handle: '',
         nbPages: 0,
-        sort_orders: theme.collection_search_config.sort_orders
+        sort_orders: theme.collection_search_config.sort_orders,
+        sort_open: false
       },
       computed: {
         index: {
@@ -222,6 +253,9 @@
               behavior: 'smooth'
             });
           }
+        },
+        toggleSortDropdown() {
+          this.sort_open = !this.sort_open;
         }
       },
       watch: {

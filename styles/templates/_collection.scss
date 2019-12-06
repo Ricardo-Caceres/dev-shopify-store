@@ -77,3 +77,23 @@
     }
   }
 }
+
+.collection-sort {
+  &__dropdown {
+    position: absolute;
+    overflow: hidden;
+    background: $color-white;
+    border: 1px solid $color-border;
+    opacity: 1;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
+    padding: 0 0.625em;
+    z-index: 1;
+
+    @include transition($transition, height, opacity);
+
+    &:not(.is-open) {
+      height: 0 !important;
+      opacity: 0;
+    }
+  }
+}
