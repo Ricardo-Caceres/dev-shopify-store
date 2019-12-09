@@ -28,9 +28,6 @@
     "comments_page_size": 12,
     "addresses_page_size": 12,
     "orders_page_size": 12,
-    "out_of_trade_id": "J3YZWQ",
-    "delivery_threshold": "5000",
-    "delivery_charge": "995",
     "checkout_header_image": "",
     "checkout_logo_image": "",
     "checkout_logo_position": "left",
@@ -114,11 +111,9 @@
       "footer": {
         "type": "footer",
         "settings": {
-          "klaviyo_newsletter_id": "",
           "facebook-link": "http:\/\/www.facebook.com",
           "instagram-link": "http:\/\/www.insagram.com",
           "youtube-link": "http:\/\/www.youtube.com",
-          "store-link": "",
           "menu": "footer",
           "copyright-logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-red.svg?798"
         }
