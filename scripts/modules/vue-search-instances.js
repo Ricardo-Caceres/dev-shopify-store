@@ -20,20 +20,25 @@
       };
       document.addEventListener('click', el.dropdownBlur);
     },
-    inserted(el) {
-      el.style.height = el.scrollHeight + 'px';
-    },
-    // update(el, binding, vnode){
-    //   if (binding.value) {
-    //     el.style.height = el.scrollHeight + 'px';
-    //     el.style.opacity = 1;
-    //   } else {
-    //     el.style.height = 0;
-    //     el.style.opacity = 0;
-    //   }
-    // },
     unbind(el, binding, vnode) {
       document.removeEventListener('click', el.dropdownBlur);
+    }
+  });
+
+  Vue.directive('search-dropdown-content', {
+    bind(el) {
+      el.calculateHeight = $.throttle(200, () => {
+        console.log('calculating height');
+        el.style.height = el.scrollHeight + 'px';
+      });
+
+      window.addEventListener('resize', el.calculateHeight);
+    },
+    inserted(el) {
+      el.calculateHeight();
+    },
+    unbind(el) {
+      window.removeEventListener('resize', el.calculateHeight);
     }
   });
 
@@ -114,7 +119,10 @@
         handle: '',
         nbPages: 0,
         sort_orders: theme.collection_search_config.sort_orders,
-        sort_open: false
+        sort_open: false,
+        menu_open: false,
+        filters: theme.collection_search_config.filters,
+        algolia_facets: []
       },
       computed: {
         index: {
@@ -152,15 +160,31 @@
           }
 
           return params;
+        },
+        facets() {
+          return this.filters.reduce((acc, cur) => {
+            let algolia_facet = this.algolia_facets.find(facet => facet.name === cur.facet);
+
+            if (algolia_facet) {
+              acc.push({
+                facet: cur.facet,
+                title: cur.title,
+                refinements: algolia_facet.data
+              });
+            }
+            return acc;
+          }, []);
         }
       },
       mounted() {
         this.handle = this.$el.dataset.collectionHandle;
         this.id = this._uid;
 
+        let filter_facets = this.filters.map(filter => filter.facet);
+
         // Setup the helper
         this.helper = algoliasearchHelper(searchClient, this.index, {
-          facets: ['collections']
+          facets: ['collections', ...filter_facets]
         });
 
         // Setup the initial search parameters
@@ -180,6 +204,7 @@
 
           this.hits_count = event.results.nbHits;
           this.nbPages = event.results.nbPages;
+          this.algolia_facets = event.results.facets;
         });
 
         // Trigger the search
@@ -256,6 +281,9 @@
         },
         toggleSortDropdown() {
           this.sort_open = !this.sort_open;
+        },
+        toggleMenu() {
+          this.menu_open = !this.menu_open;
         }
       },
       watch: {

@@ -17,12 +17,23 @@ Objects Referenced:
 
   <div class="collection__search vue-collection-results" data-collection-handle="{{ collection.handle }}" v-cloak>
     <form class="collection__toolbar">
-      <div class="collection__filter-menu">
+      <div class="collection__filter-menu" v-search-dropdown-content :class="{'is-open': menu_open}">
         <div class="collection__filters">
+          <div v-for="facet in facets">
+            <button type="button" v-text="facet.title"></button>
+            <div>
+              <div v-for="(count, refinement) in facet.refinements">
+                <span v-text="refinement"></span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="collection-sort">
-          <button type="button" @click="toggleSortDropdown">Sort By <span>{% include 'icon' with 'down-arrow' %}</span></button>
-          <div class="collection-sort__dropdown" v-search-dropdown="sort_open" :class="{'is-open': sort_open}">
+        <div class="collection-sort" v-search-dropdown="sort_open" :class="{'is-open': sort_open}">
+          <button class="collection-sort__toggle" type="button" @click="toggleSortDropdown">
+            <span class="collection-sort__toggle-content">Sort By</span>
+            <span class="collection-sort__toggle-icon">{% include 'icon' with 'down-arrow' %}</span>
+          </button>
+          <div class="collection-sort__dropdown" v-search-dropdown-content>
             <div v-for="(sort, i) in sort_orders">
               <input type="radio" :id="`sort_${sort.index}_${i}`" name="index" :value="sort.index" v-model="index"/>
               <label :for="`sort_${sort.index}_${i}`" v-text="sort.title"></label>
@@ -30,9 +41,9 @@ Objects Referenced:
           </div>
         </div>
       </div>
-      <button type="button">{% include 'icon' with 'filter' %}</button>
+      <button type="button" @click="toggleMenu">{% include 'icon' with 'filter' %}</button>
     </form>
-    <div class="collection__products" v-if="hits_count > -1">
+    <div class="collection__products" v-if="hits">
       <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
     </div>
     {%- include 'collection__pagination' -%}

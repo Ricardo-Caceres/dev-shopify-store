@@ -78,22 +78,63 @@
   }
 }
 
+.collection__filter-menu {
+  transition: height $transition;
+  overflow: hidden;
+
+  @include mq($from: tablet) {
+    height: auto !important;
+  }
+
+  &:not(.is-open) {
+    height: 0 !important;
+
+    @include mq($from: tablet) {
+      height: auto !important;
+    }
+  }
+}
+
 .collection-sort {
+  &__toggle {
+    padding: 0;
+    background: transparent;
+    outline: 0;
+
+    &-content {
+      vertical-align: middle;
+    }
+
+    &-icon {
+      svg {
+        vertical-align: middle;
+        transition: transform $transition;
+      }
+      svg path {
+        stroke: $color-text;
+      }
+    }
+  }
+
   &__dropdown {
     position: absolute;
     overflow: hidden;
     background: $color-white;
     border: 1px solid $color-border;
-    opacity: 1;
     box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
     padding: 0 0.625em;
     z-index: 1;
 
-    @include transition($transition, height, opacity);
+    @include transition($transition, height, box-shadow, border-color);
+  }
 
-    &:not(.is-open) {
-      height: 0 !important;
-      opacity: 0;
-    }
+  &:not(.is-open) > &__dropdown {
+    height: 0 !important; // Need to override calculated inline height
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0);
+    border-color: transparent;
+  }
+
+  &.is-open &__toggle-icon svg {
+    transform: rotateZ(180deg);
   }
 }
