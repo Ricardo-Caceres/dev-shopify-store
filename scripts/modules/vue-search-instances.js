@@ -78,8 +78,8 @@
       data: {
         page: parseInt(theme.utils.getURLParams().page) || 1,
         infinite: false,
-        hits: null,
-        hits_count: 0,
+        hits: [],
+        hits_count: -1,
         handle: '',
         nbPages: 0
       },
@@ -89,12 +89,13 @@
          * an object
          */
         routingParams() {
-          if (this.infinite || this.page < 2) {
-            return {};
+          let params = {};
+
+          if (!this.infinite && this.page > 1) {
+            params.page = this.page;
           }
-          return {
-            page: this.page
-          };
+
+          return params;
         }
       },
       mounted() {

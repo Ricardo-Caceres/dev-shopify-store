@@ -14,7 +14,7 @@ Objects Referenced:
   {%- include 'collection__header' -%}
 
   <div class="collection__search vue-collection-results" data-collection-handle="{{ collection.handle }}" v-cloak>
-    <div class="collection__products" v-if="hits">
+    <div class="collection__products" v-if="hits_count > -1">
       <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
     </div>
     {%- include 'collection__pagination' -%}
