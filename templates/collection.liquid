@@ -32,7 +32,7 @@ Objects Referenced:
       </div>
       <button type="button">{% include 'icon' with 'filter' %}</button>
     </form>
-    <div class="collection__products" v-if="hits">
+    <div class="collection__products" v-if="hits_count > -1">
       <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
     </div>
     {%- include 'collection__pagination' -%}

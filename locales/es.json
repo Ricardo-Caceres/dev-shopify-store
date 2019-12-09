@@ -21,12 +21,12 @@
       "link": "Seguir comprando"
     },
     "pagination": {
-      "previous": "Previous",
-      "next": "Next",
-      "current_page": "Page {{ current }} of {{ total }}",
-      "page": "Page",
-      "paginate": "Paginate",
-      "view_all": "View All"
+      "previous": "Anterior",
+      "next": "Próximo",
+      "current_page": "Página {{ current }} de {{ total }}",
+      "page": "Página",
+      "paginate": "Paginar",
+      "view_all": "Ver todo"
     },
     "password_page": {
       "opening_soon": "Próxima apertura",
