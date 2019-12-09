@@ -17,26 +17,19 @@ Objects Referenced:
 
   <div class="collection__search vue-collection-results" data-collection-handle="{{ collection.handle }}" v-cloak>
     <form class="collection__toolbar">
-      <div class="collection__filter-menu" v-search-dropdown-content :class="{'is-open': menu_open}">
+      <div class="collection__filter-menu" v-search-dropdown-content="menu_open" :class="{'is-open': menu_open}">
         <div class="collection__filters">
-          <div v-for="facet in facets">
-            <button type="button" v-text="facet.title"></button>
-            <div>
-              <div v-for="(count, refinement) in facet.refinements">
-                <span v-text="refinement"></span>
-              </div>
-            </div>
-          </div>
+          <search-facet-dropdown v-for="facet in facets" :facet="facet" :key="facet.facet"></search-facet-dropdown>
         </div>
         <div class="collection-sort" v-search-dropdown="sort_open" :class="{'is-open': sort_open}">
           <button class="collection-sort__toggle" type="button" @click="toggleSortDropdown">
             <span class="collection-sort__toggle-content">Sort By</span>
             <span class="collection-sort__toggle-icon">{% include 'icon' with 'down-arrow' %}</span>
           </button>
-          <div class="collection-sort__dropdown" v-search-dropdown-content>
-            <div v-for="(sort, i) in sort_orders">
-              <input type="radio" :id="`sort_${sort.index}_${i}`" name="index" :value="sort.index" v-model="index"/>
-              <label :for="`sort_${sort.index}_${i}`" v-text="sort.title"></label>
+          <div class="collection-sort__dropdown" v-search-dropdown-content="sort_open">
+            <div class="collection-sort__option" v-for="(sort, i) in sort_orders">
+              <input class="collection-sort__input" type="radio" :id="`sort_${sort.index}_${i}`" name="index" :value="sort.index" v-model="index"/>
+              <label class="collection-sort__label" :for="`sort_${sort.index}_${i}`" v-text="sort.title"></label>
             </div>
           </div>
         </div>

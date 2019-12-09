@@ -10,11 +10,11 @@
   Vue.directive('search-dropdown', {
     bind(el, binding, vnode) {
       el.dropdownBlur = event => {
-        console.log('chekcing blur')
+        // console.log('chekcing blur')
         if (!el.contains(event.target)) {
-          console.log('not in blur', binding.expression);
-          console.log('target', vnode[binding.expression]);
-          console.log('vnode', vnode);
+          // console.log('not in blur', binding.expression);
+          // console.log('target', vnode[binding.expression]);
+          // console.log('vnode', vnode);
           vnode.context[binding.expression] = false;
         }
       };
@@ -28,7 +28,6 @@
   Vue.directive('search-dropdown-content', {
     bind(el) {
       el.calculateHeight = $.throttle(200, () => {
-        console.log('calculating height');
         el.style.height = el.scrollHeight + 'px';
       });
 
@@ -36,6 +35,12 @@
     },
     inserted(el) {
       el.calculateHeight();
+    },
+    update(el, binding) {
+      // console.log('old then new values for', binding.expression, binding.oldValue, binding.value);
+      if (!binding.oldValue && binding.value) {
+        el.calculateHeight();
+      }
     },
     unbind(el) {
       window.removeEventListener('resize', el.calculateHeight);

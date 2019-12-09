@@ -13,6 +13,7 @@
 //=require components/product-quantity-spinner.js
 //=require components/cart-fulfillment-types.js
 //=require components/product-search-tile.js
+//=require components/search-facet-dropdown.js
 
 // ------------------------------
 // MODULES
