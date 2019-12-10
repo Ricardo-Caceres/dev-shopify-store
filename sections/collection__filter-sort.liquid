@@ -8,6 +8,7 @@
 
   (function(theme) {
     theme.collection_search_config = {
+      collection: {{ collection.handle | json }},
       sort_orders: [
         {%- if section.settings.recently_ordered_count_desc -%}
           {

@@ -10,11 +10,7 @@
   Vue.directive('search-dropdown', {
     bind(el, binding, vnode) {
       el.dropdownBlur = event => {
-        // console.log('chekcing blur')
         if (!el.contains(event.target)) {
-          // console.log('not in blur', binding.expression);
-          // console.log('target', vnode[binding.expression]);
-          // console.log('vnode', vnode);
           vnode.context[binding.expression] = false;
         }
       };
@@ -26,32 +22,17 @@
   });
 
   Vue.directive('search-dropdown-content', {
-    bind(el) {
-      // el.calculateHeight = $.throttle(200, () => {
-      //   el.style.height = el.scrollHeight + 'px';
-      // });
-
-      // window.addEventListener('resize', el.calculateHeight);
-
-    },
     inserted(el) {
       el.$el = $(el);
-      //el.calculateHeight();
     },
     update(el, binding) {
-      // console.log('old then new values for', binding.expression, binding.oldValue, binding.value);
       if (binding.oldValue !== binding.value) {
-        // el.calculateHeight();
-        console.log('Updated value', binding.value, 'old', binding.oldValue, 'for', binding.expression);
         if (binding.value) {
           el.$el.slideDown(200);
         } else {
           el.$el.slideUp(200);
         }
       }
-    },
-    unbind(el) {
-      // window.removeEventListener('resize', el.calculateHeight);
     }
   });
 
@@ -115,7 +96,9 @@
           this.helper.search();
         }
       }
-    })
+    });
+
+    const refinements_store = {};
 
     /**
      * Create the vue instance for the collection page
@@ -124,18 +107,19 @@
     new Vue({
       el: '.vue-collection-results',
       data: {
+        handle: theme.collection_search_config.collection,
         page: parseInt(theme.utils.getURLParams().page) || 1,
         infinite: false,
         current_index: theme.utils.getURLParams().sort || DEFAULT_INDEX,
         hits: [],
         hits_count: -1,
-        handle: '',
         nbPages: 0,
         sort_orders: theme.collection_search_config.sort_orders,
         sort_open: false,
         menu_open: false,
         filters: theme.collection_search_config.filters,
-        algolia_facets: []
+        algolia_facets: [],
+        refinements_store
       },
       computed: {
         index: {
@@ -154,7 +138,8 @@
         searchState() {
           return {
             page: this.page,
-            index: this.index
+            index: this.index,
+            facets: this.refinements_store
           };
         },
         /**
@@ -193,10 +178,7 @@
           return current_sort ? current_sort.title : '';
         }
       },
-      mounted() {
-        this.handle = this.$el.dataset.collectionHandle;
-        this.id = this._uid;
-
+      created() {
         let filter_facets = this.filters.map(filter => filter.facet);
 
         // Setup the helper
@@ -230,6 +212,9 @@
         // Setup trottled functions
         this.trottledScrollCheck = $.throttle(250, this.checkScroll);
         this.trottledURLParamUpdate = $.throttle(250, this.updateParams);
+      },
+      mounted() {
+        this.id = this._uid;
       },
       updated() {
         // Update the lazy load instance to

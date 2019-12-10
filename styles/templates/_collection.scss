@@ -179,6 +179,7 @@
     text-transform: uppercase;
     font-size: 0.875em;
     padding: 0.286em 0.714em;
+    white-space: nowrap;
 
     @include transition($transition, background-color, border-color, color);
   }
