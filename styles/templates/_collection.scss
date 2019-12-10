@@ -1,13 +1,9 @@
 .collection__toolbar {
-  @include wrapper;
-}
+  //@include wrapper;
 
-.collection__toolbar {
   margin-bottom: 1em;
   margin-top: 1em;
-}
 
-.collection__toolbar {
   @include mq($from: tablet) {
     display: flex;
   }
@@ -79,27 +75,48 @@
 }
 
 .collection__filter-menu {
-  transition: height $transition;
+  display: none;
   overflow: hidden;
+  border: 1px solid $color-border;
+  border-width: 1px 0;
 
-  @include mq($from: tablet) {
-    height: auto !important;
+  &-container {
+    display: flex;
+    flex-wrap: wrap;
   }
 
-  &:not(.is-open) {
-    height: 0 !important;
+  @include wrapper;
 
-    @include mq($from: tablet) {
-      height: auto !important;
-    }
+  @include mq($from: tablet) {
+    display: block !important;
+  }
+
+  // &:not(.is-open) {
+  //   height: 0 !important;
+
+  //   @include mq($from: tablet) {
+  //     height: auto !important;
+  //   }
+  // }
+}
+
+.collection__filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  &-title {
+    font-size: 0.875em;
+    padding-right: 0.714em;
   }
 }
 
 .collection-sort, .collection-facet {
   &__toggle {
-    padding: 0;
     background: transparent;
     outline: 0;
+    font-size: 0.875em;
+    padding: 0.714em 1.429em;
 
     &-content {
       vertical-align: middle;
@@ -114,25 +131,29 @@
         stroke: $color-text;
       }
     }
+
+    &-selected {
+      font-weight: 700;
+    }
   }
 
   &__dropdown {
     position: absolute;
     overflow: hidden;
+    display: none;
     background: $color-white;
-    border: 1px solid $color-black;
     box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
-    padding: 0 0.625em;
     z-index: 1;
+    border: 1px solid $color-black;
+    padding: 0 0.625em;
 
-    @include transition($transition, height, box-shadow, border-color);
+    //@include transition($transition, height, box-shadow);
   }
 
-  &:not(.is-open) > &__dropdown {
-    height: 0 !important; // Need to override calculated inline height
-    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0);
-    border-color: transparent;
-  }
+  // &:not(.is-open) > &__dropdown {
+  //   height: 0 !important; // Need to override calculated inline height
+  //   box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0);
+  // }
 
   &.is-open &__toggle-icon svg {
     transform: rotateZ(180deg);
@@ -153,5 +174,60 @@
     text-transform: uppercase;
     font-size: 0.875em;
     padding: 0.286em 0.714em;
+
+    @include transition($transition, background-color, border-color, color);
+  }
+
+  &__input:checked + &__label {
+    background-color: $color-black;
+    border-color: $color-black;
+    color: $color-white;
+  }
+}
+
+.collection-sort {
+  margin-left: auto;
+
+  &__dropdown {
+    right: 0.938em;
+  }
+}
+
+.collection-facet {
+  &__toggle-content {
+    font-weight: 700;
+  }
+
+  &__label {
+    position: relative;
+    padding-right: 2.143em;
+
+    &::before, &::after {
+      content: '';
+      position: absolute;
+      right: 0.714em;
+      top: 50%;
+      height: 1px;
+      width: 0.714em;
+      background-color: $color-border;
+
+      @include transition($transition, transform, background-color);
+    }
+
+    &::after {
+      transform: translateY(-50%) rotate(90deg);
+    }
+  }
+
+  &__input:checked + &__label {
+    &::before {
+      background-color: $color-white;
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    &::after {
+      background-color: $color-white;
+      transform: translateY(-50%) rotate(135deg);
+    }
   }
 }

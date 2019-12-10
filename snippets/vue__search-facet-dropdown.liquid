@@ -5,9 +5,9 @@
       <span class="collection-facet__toggle-icon">{% include 'icon' with 'down-arrow' %}</span>
     </button>
     <div class="collection-facet__dropdown" v-search-dropdown-content="facet_expanded">
-      <div v-for="(count, refinement) in facet.refinements">
-        <input type="checkbox" :id="`sort_${facet.facet}_${refinement}`" :name="facet.facet" :value="refinement" v-model="refinements"/>
-        <label :for="`sort_${facet.facet}_${refinement}`" v-text="refinement"></label>
+      <div class="collection-facet__option" v-for="(count, refinement) in facet.refinements">
+        <input class="collection-facet__input" type="checkbox" :id="`facet_${facet.facet}_${refinement}`" :name="facet.facet" :value="refinement" v-model="refinements"/>
+        <label class="collection-facet__label" :for="`facet_${facet.facet}_${refinement}`" v-text="refinement"></label>
       </div>
     </div>
   </div>

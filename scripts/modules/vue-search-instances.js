@@ -27,23 +27,29 @@
 
   Vue.directive('search-dropdown-content', {
     bind(el) {
-      el.calculateHeight = $.throttle(200, () => {
-        el.style.height = el.scrollHeight + 'px';
-      });
+      // el.calculateHeight = $.throttle(200, () => {
+      //   el.style.height = el.scrollHeight + 'px';
+      // });
 
-      window.addEventListener('resize', el.calculateHeight);
+      // window.addEventListener('resize', el.calculateHeight);
     },
     inserted(el) {
-      el.calculateHeight();
+      //el.calculateHeight();
     },
     update(el, binding) {
       // console.log('old then new values for', binding.expression, binding.oldValue, binding.value);
-      if (!binding.oldValue && binding.value) {
-        el.calculateHeight();
+      if (binding.oldValue !== binding.value) {
+        // el.calculateHeight();
+        console.log('Updated value', binding.value, 'old', binding.oldValue, 'for', binding.expression);
+        if (binding.value) {
+          $(el).slideDown();
+        } else {
+          $(el).slideUp();
+        }
       }
     },
     unbind(el) {
-      window.removeEventListener('resize', el.calculateHeight);
+      // window.removeEventListener('resize', el.calculateHeight);
     }
   });
 
@@ -179,6 +185,10 @@
             }
             return acc;
           }, []);
+        },
+        selected_sort_title() {
+          let current_sort = this.sort_orders.find(sort => sort.index === this.index);
+          return current_sort ? current_sort.title : '';
         }
       },
       mounted() {
