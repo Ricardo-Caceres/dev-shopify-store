@@ -17,7 +17,9 @@ Objects Referenced:
 
   <div class="collection__search vue-collection-results" data-collection-handle="{{ collection.handle }}" v-cloak>
     <form class="collection__toolbar">
-      <button type="button" @click="toggleMenu">{% include 'icon' with 'filter' %}</button>
+      <div class="collection__toolbar-header">
+        <button class="collection__toolbar-toggle" type="button" @click="toggleMenu">{% include 'icon' with 'filter' %}</button>
+      </div>
       <div class="collection__filter-menu" v-search-dropdown-content="menu_open" :class="{'is-open': menu_open}">
         <div class="collection__filter-menu-container">
           <div class="collection__filters">

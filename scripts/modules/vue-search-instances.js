@@ -32,8 +32,10 @@
       // });
 
       // window.addEventListener('resize', el.calculateHeight);
+
     },
     inserted(el) {
+      el.$el = $(el);
       //el.calculateHeight();
     },
     update(el, binding) {
@@ -42,9 +44,9 @@
         // el.calculateHeight();
         console.log('Updated value', binding.value, 'old', binding.oldValue, 'for', binding.expression);
         if (binding.value) {
-          $(el).slideDown();
+          el.$el.slideDown(200);
         } else {
-          $(el).slideUp();
+          el.$el.slideUp(200);
         }
       }
     },

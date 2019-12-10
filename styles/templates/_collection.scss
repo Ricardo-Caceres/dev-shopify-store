@@ -6,6 +6,22 @@
 
   @include mq($from: tablet) {
     display: flex;
+    border: 1px solid $color-border;
+    border-width: 1px 0;
+  }
+
+  &-header {
+    @include wrapper;
+    text-align: right;
+
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+
+  &-toggle {
+    padding: 0;
+    background: transparent;
   }
 }
 
@@ -76,7 +92,6 @@
 
 .collection__filter-menu {
   display: none;
-  overflow: hidden;
   border: 1px solid $color-border;
   border-width: 1px 0;
 
@@ -89,15 +104,11 @@
 
   @include mq($from: tablet) {
     display: block !important;
+    width: 100%;
+    border: 0;
+    padding-top: 0.25em;
+    padding-bottom: 0.25em;
   }
-
-  // &:not(.is-open) {
-  //   height: 0 !important;
-
-  //   @include mq($from: tablet) {
-  //     height: auto !important;
-  //   }
-  // }
 }
 
 .collection__filters {
@@ -112,6 +123,8 @@
 }
 
 .collection-sort, .collection-facet {
+  position: relative;
+
   &__toggle {
     background: transparent;
     outline: 0;
@@ -139,21 +152,13 @@
 
   &__dropdown {
     position: absolute;
-    overflow: hidden;
     display: none;
     background: $color-white;
     box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
     z-index: 1;
     border: 1px solid $color-black;
     padding: 0 0.625em;
-
-    //@include transition($transition, height, box-shadow);
   }
-
-  // &:not(.is-open) > &__dropdown {
-  //   height: 0 !important; // Need to override calculated inline height
-  //   box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0);
-  // }
 
   &.is-open &__toggle-icon svg {
     transform: rotateZ(180deg);
@@ -188,8 +193,12 @@
 .collection-sort {
   margin-left: auto;
 
+  &__toggle {
+    padding-right: 0;
+  }
+
   &__dropdown {
-    right: 0.938em;
+    right: 0;
   }
 }
 
