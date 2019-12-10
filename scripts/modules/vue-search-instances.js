@@ -98,6 +98,57 @@
       }
     });
 
+    class SearchState {
+      constructor() {
+        this._page = parseInt(theme.utils.getURLParams().page) - 1 || 0;
+        this._index = theme.utils.getURLParams().sort || DEFAULT_INDEX;
+        this.filters = theme.collection_search_config.filters;
+
+        let filter_facets = this.filters.map(filter => filter.facet);
+        let collection_handle = theme.collection_search_config.collection;
+
+        // Setup the helper
+        this.helper = algoliasearchHelper(searchClient, this.index, {
+          facets: ['collections', ...filter_facets]
+        });
+
+        // Setup the initial search parameters
+        this.helper.setQueryParameter('hitsPerPage', 24);
+        this.helper.addFacetRefinement('collections', collection_handle);
+        this.helper.setPage(this.page);
+      }
+
+      get index() {
+        return this._index;
+      }
+
+      set index(value) {
+        if (this._index === value) {
+          return;
+        }
+
+        this._index = value;
+        this._page = 0;
+        this.helper.setIndex(value);
+        this.helper.search();
+      }
+
+      get page() {
+        return this._page;
+      }
+
+      set page(value) {
+        if (this._page === value) {
+          return;
+        }
+
+        this._page = value;
+        this.helper.setPage(value);
+        this.helper.search();
+      }
+    }
+
+    const search_state = new SearchState();
     const refinements_store = {};
 
     /**
@@ -108,9 +159,7 @@
       el: '.vue-collection-results',
       data: {
         handle: theme.collection_search_config.collection,
-        page: parseInt(theme.utils.getURLParams().page) || 1,
         infinite: false,
-        current_index: theme.utils.getURLParams().sort || DEFAULT_INDEX,
         hits: [],
         hits_count: -1,
         nbPages: 0,
@@ -119,20 +168,24 @@
         menu_open: false,
         filters: theme.collection_search_config.filters,
         algolia_facets: [],
-        refinements_store
+        refinements_store,
+        search_state
       },
       computed: {
-        index: {
+        page: {
           get() {
-            return this.current_index;
+            return search_state.page + 1;
           },
           set(value) {
-            if (value === this.current_index) {
-              return;
-            }
-
-            this.current_index = value;
-            this.page = 1;
+            search_state.page = value - 1;
+          }
+        },
+        index: {
+          get() {
+            return search_state.index;
+          },
+          set(value) {
+            search_state.index = value;
           }
         },
         searchState() {
@@ -179,21 +232,21 @@
         }
       },
       created() {
-        let filter_facets = this.filters.map(filter => filter.facet);
 
-        // Setup the helper
-        this.helper = algoliasearchHelper(searchClient, this.index, {
-          facets: ['collections', ...filter_facets]
-        });
+        //this.page = parseInt(theme.utils.getURLParams().page) || 1;
+        //this.index = theme.utils.getURLParams().sort || DEFAULT_INDEX;
 
-        // Setup the initial search parameters
-        this.helper.setQueryParameter('hitsPerPage', 24);
-        this.helper.addFacetRefinement('collections', this.handle);
-        this.helper.setPage(this.page - 1);
+
+        console.log('initial page');
+
+
+        // this.helper.searchOnce({}).then(({content}) => {
+        //   console.log(content);
+        // });
 
         // Create the result listner, update the hits,
         // hits_count, and number of pages
-        this.helper.on('result', (event) => {
+        this.search_state.helper.on('result', (event) => {
           if (event.results.page === 0 || !this.infinite) {
             this.scrollIntoView();
             this.hits = event.results.hits;
@@ -207,7 +260,7 @@
         });
 
         // Trigger the search
-        this.helper.search();
+        this.search_state.helper.search();
 
         // Setup trottled functions
         this.trottledScrollCheck = $.throttle(250, this.checkScroll);
@@ -290,9 +343,13 @@
       },
       watch: {
         searchState(value) {
-          this.helper.setPage(value.page - 1);
-          this.helper.setIndex(value.index);
-          this.helper.search();
+          console.log('state updated', value, 'page', value.page - 1);
+          //this.helper.setIndex(value.index);
+          //this.helper.setPage(value.page - 1);
+          //console.log('state updated to', this.helper.getPage());
+          //console.log('state check to', this.helper.getPage());
+
+          //this.helper.search();
         },
         infinite(value) {
           if (value) {
