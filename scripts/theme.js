@@ -64,3 +64,4 @@
 //=require partials/tooltip.js
 //=require partials/product__atc.js
 //=require partials/main-search-menu.js
+//=require partials/notification-bar.js

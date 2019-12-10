@@ -1,0 +1,20 @@
+{% if section.settings.notification_text != blank and template.name == "index" %}
+  <div class="notification-bar js-notification-bar">
+    <div class="notification-bar__content">
+      {{ section.settings.notification_text }}
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Notification Bar",
+    "settings": [
+      {
+        "type": "richtext",
+        "id": "notification_text",
+        "label": "Notification text"
+      }
+    ]
+  }
+{% endschema %}
