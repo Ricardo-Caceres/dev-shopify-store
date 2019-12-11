@@ -384,6 +384,11 @@
     },
     "view_all_facts": "Ver la Guía de Cortes y Calificaciones"
   },
+  "recipes": {
+    "title": "Recipe Ideas",
+    "cta_header": "Need more advice?",
+    "cta_text": "Read more recipes"
+  },
   "gift_cards": {
     "issued": {
       "title_html": "Here's your {{ value }} gift card for {{ shop }}!",

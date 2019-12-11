@@ -405,6 +405,11 @@
     },
     "view_all_facts": "Ver la Guía de Cortes y Calificaciones"
   },
+  "recipes": {
+    "title": "Ideas de Recetas",
+    "cta_header": "Inspiración en la punta de los dedos",
+    "cta_text": "Más Recetas"
+  },
   "gift_cards": {
     "issued": {
       "subtext": "Su tarjeta de regalo",

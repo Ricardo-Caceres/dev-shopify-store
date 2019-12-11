@@ -14,7 +14,7 @@
         autoplaySpeed: $slider.data('autoplay-speed'),
         arrows: true,
         appendArrows: $arrows,
-        centerPadding: '100px',
+        centerPadding: '95px',
         responsive: [
           {
             breakpoint: 480,

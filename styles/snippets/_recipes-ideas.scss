@@ -1,0 +1,88 @@
+.recipes-ideas {
+  background-color: $color-white;
+  border-bottom: 2px solid $color-neutral4;
+  width: 100%;
+
+  &__content {
+    position: relative;
+    margin: 0 auto;
+    padding: 5em 0 6.250em;
+    width: 100%;
+    max-width: 84.375em;
+
+    @include mq($from: tablet) {
+      padding-top: 5.625em;
+    }
+  }
+
+  &__title {
+    display: block;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.42;
+    margin-top: 0;
+    margin-bottom: 30px;
+    text-align: center;
+
+    @include mq($from: tablet) {
+      font-size: 36px;
+      line-height: 1.39;
+      margin-bottom: 40px;
+    }
+  }
+
+  &__slider {
+    @include wrapper(65em);
+    z-index: 2;
+    margin-bottom: 4.063em;
+
+    @include mq($until: mobile-w) {
+      padding-right: 0;
+      margin-left: -6.250em;
+    }
+
+    @include mq($from: tablet, $until: laptop-l) {
+      padding-left: 5.625em;
+      padding-right: 5.625em;
+    }
+  }
+
+  &__slide {
+    padding: 0 0.625em;
+  }
+
+  &__slide-link {
+    display: block;
+    position: relative;
+    text-decoration: none;
+  }
+
+  &__slide-img {
+    width: 100%;
+  }
+
+  &__slide-title {
+    position: absolute;
+    bottom: 45px;
+    left: 0;
+    padding: 5px 10px 5px 25px;
+    background-color: $color-white;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.29;
+    max-width: 71%;
+    transition: background-color $transition;
+
+    @include mq($from: tablet) {
+      font-size: 18px;
+    }
+
+    .recipes-ideas__slide-link:hover & {
+      background-color: #f0b323;
+    }
+  }
+
+  &__cta-wrapper {
+    text-align: center;
+  }
+}
