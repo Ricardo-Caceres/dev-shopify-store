@@ -99,9 +99,10 @@
     });
 
     class Refinement {
-      constructor(facet, refinement, state) {
+      constructor(facet, refinement, refined, state) {
         this.facet = facet;
         this.refinement = refinement;
+        this._refined = refined;
         this.state = state;
       }
 
@@ -118,10 +119,12 @@
 
     class SearchState {
       constructor() {
-        this._page = parseInt(theme.utils.getURLParams().page) - 1 || 0;
-        this._index = theme.utils.getURLParams().sort || DEFAULT_INDEX;
+        let url_parameters = theme.utils.getURLParams();
+        this._page = parseInt(url_parameters.page) - 1 || 0;
+        this._index = url_parameters.sort || DEFAULT_INDEX;
         this.filters = theme.collection_search_config.filters;
-        this.facets = {};
+        this.facets = [];
+        this.initial_facets = url_parameters.facets ? this.decodeInitialRefinements(url_parameters.facets) : {};
 
         let filter_facets = this.filters.map(filter => filter.facet);
         let collection_handle = theme.collection_search_config.collection;
@@ -135,11 +138,17 @@
         // Setup the initial search parameters
         this.helper.setQueryParameter('hitsPerPage', 24);
         this.helper.addFacetRefinement('collections', collection_handle);
-        this.helper.setPage(this.page);
 
         this.helper.searchOnce({}).then(({content}) => {
           this.initFacets(content.disjunctiveFacets);
         });
+
+        for (const facet in this.initial_facets) {
+          this.initial_facets[facet].forEach(refinement => {
+            this.helper.addDisjunctiveFacetRefinement(facet, refinement);
+          })
+        }
+        this.helper.setPage(this.page);
       }
 
       get index() {
@@ -171,6 +180,15 @@
         this.helper.search();
       }
 
+      decodeInitialRefinements(facets) {
+        return facets.split(':').reduce((accumulated_facets, current_facet) => {
+          let facet_parts = current_facet.split('=');
+          accumulated_facets[facet_parts[0]] = facet_parts[1].split(',');
+
+          return accumulated_facets;
+        }, {});
+      }
+
       initFacets(facets) {
         console.log('initing facets', facets);
         this.facets = this.filters.reduce((acc, cur) => {
@@ -181,7 +199,10 @@
             acc.push({
               facet: cur.facet,
               title: cur.title,
-              refinements: Object.keys(algolia_facet.data).map(refinement => new Refinement(cur.facet, refinement, this))
+              refinements: Object.keys(algolia_facet.data).map(refinement => {
+                let refined = this.initial_facets[cur.facet] && this.initial_facets[cur.facet].indexOf(refinement) > -1;
+                return new Refinement(cur.facet, refinement, refined, this)
+              })
             });
           }
           return acc;
@@ -196,13 +217,11 @@
         }
 
         this._page = 0;
-        this.helper.setPage(0);
         this.helper.search();
       }
     }
 
     const search_state = new SearchState();
-    const refinements_store = {};
 
     /**
      * Create the vue instance for the collection page
@@ -239,23 +258,6 @@
             search_state.index = value;
           }
         },
-        /**
-         * Compute the current URL parameters as
-         * an object
-         */
-        routingParams() {
-          let params = {};
-
-          if (this.index !== DEFAULT_INDEX) {
-            params.sort = this.index;
-          }
-
-          if (!this.infinite && this.page > 1) {
-            params.page = this.page;
-          }
-
-          return params;
-        },
         facets() {
           return this.search_state.facets;
         },
@@ -265,6 +267,10 @@
         }
       },
       created() {
+        // Setup trottled functions
+        this.trottledScrollCheck = $.throttle(250, this.checkScroll);
+        this.trottledURLParamUpdate = $.throttle(250, this.updateParams);
+
         this.search_state.helper.on('result', (event) => {
           if (event.results.page === 0 || !this.infinite) {
             this.scrollIntoView();
@@ -277,12 +283,10 @@
           this.nbPages = event.results.nbPages;
         });
 
+        this.search_state.helper.on('change', this.trottledURLParamUpdate.bind(this));
+
         // Trigger the search
         this.search_state.helper.search();
-
-        // Setup trottled functions
-        this.trottledScrollCheck = $.throttle(250, this.checkScroll);
-        this.trottledURLParamUpdate = $.throttle(250, this.updateParams);
       },
       mounted() {
         this.id = this._uid;
@@ -335,7 +339,7 @@
          * Update the URL parameters for the current search
          */
         updateParams() {
-          theme.utils.setURLParams(this.routingParams, {
+          theme.utils.setURLParams(this.routingParams(), {
             clear: true
           });
         },
@@ -357,6 +361,42 @@
         },
         toggleMenu() {
           this.menu_open = !this.menu_open;
+        },
+        /**
+         * Compute the current URL parameters as
+         * an object
+         */
+        routingParams() {
+          let params = {};
+
+          if (this.index !== DEFAULT_INDEX) {
+            params.sort = this.index;
+          }
+
+          if (!this.infinite && this.page > 1) {
+            params.page = this.page;
+          }
+
+          let applied_facets = this.facets.reduce((accumulated_facets, current_facet) => {
+            let applied_refinements = current_facet.refinements.reduce((accumulated_refinements, current_refinement) => {
+              if (current_refinement.refined) {
+                accumulated_refinements.push(encodeURIComponent(current_refinement.refinement));
+              }
+              return accumulated_refinements;
+            }, []);
+
+            if (applied_refinements.length > 0) {
+              accumulated_facets.push(`${encodeURIComponent(current_facet.facet)}=${applied_refinements.join(',')}`)
+            }
+
+            return accumulated_facets;
+          }, []);
+
+          if (applied_facets.length > 0) {
+            params.facets = applied_facets.join(':');
+          }
+
+          return params;
         }
       },
       watch: {
@@ -366,9 +406,6 @@
           } else {
             document.removeEventListener('scroll', this.trottledScrollCheck);
           }
-        },
-        routingParams() {
-          this.trottledURLParamUpdate();
         }
       }
     })
