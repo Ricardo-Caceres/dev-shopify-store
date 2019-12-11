@@ -4,19 +4,13 @@
   text-align: center;
   padding: 0.813em 1.250em;
   position: absolute;
-  top: 100%;
+  top: 0;
   left: 0;
   width: 100%;
-  z-index: -2;
-  transition: opacity $transition, visibility $transition, transform $transition;
+  z-index: 1;
 
   @include mq($from: tablet) {
     padding: 1.438em 1.250em;
-  }
-
-  &.hide {
-    transform: translateY(-100%);
-    opacity: 0;
   }
 
   &__content {

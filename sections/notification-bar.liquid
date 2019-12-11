@@ -1,5 +1,5 @@
-{% if section.settings.notification_text != blank and template.name == "index" %}
-  <div class="notification-bar js-notification-bar">
+{% if section.settings.notification_text != blank %}
+  <div class="notification-bar">
     <div class="notification-bar__content">
       {{ section.settings.notification_text }}
     </div>
