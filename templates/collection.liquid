@@ -24,7 +24,7 @@ Objects Referenced:
         <div class="collection__filter-menu-container">
           <div class="collection__filters">
             <span class="collection__filters-title">Filter by:</span>
-            <search-facet-dropdown v-for="facet in facets" :facet="facet" :refinements_store="refinements_store" :key="facet.facet"></search-facet-dropdown>
+            <search-facet-dropdown v-for="facet in facets" :facet="facet" :key="facet.facet"></search-facet-dropdown>
           </div>
           <div class="collection-sort" v-search-dropdown="sort_open" :class="{'is-open': sort_open}">
             <button class="collection-sort__toggle" type="button" @click="toggleSortDropdown">

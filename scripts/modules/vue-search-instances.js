@@ -98,24 +98,48 @@
       }
     });
 
+    class Refinement {
+      constructor(facet, refinement, state) {
+        this.facet = facet;
+        this.refinement = refinement;
+        this.state = state;
+      }
+
+      get refined() {
+        return this._refined;
+      }
+
+      set refined(value) {
+        this._refined = value;
+
+        this.state.toggleRefinement(this.facet, this.refinement, value);
+      }
+    }
+
     class SearchState {
       constructor() {
         this._page = parseInt(theme.utils.getURLParams().page) - 1 || 0;
         this._index = theme.utils.getURLParams().sort || DEFAULT_INDEX;
         this.filters = theme.collection_search_config.filters;
+        this.facets = {};
 
         let filter_facets = this.filters.map(filter => filter.facet);
         let collection_handle = theme.collection_search_config.collection;
 
         // Setup the helper
         this.helper = algoliasearchHelper(searchClient, this.index, {
-          facets: ['collections', ...filter_facets]
+          facets: ['collections'],
+          disjunctiveFacets: filter_facets
         });
 
         // Setup the initial search parameters
         this.helper.setQueryParameter('hitsPerPage', 24);
         this.helper.addFacetRefinement('collections', collection_handle);
         this.helper.setPage(this.page);
+
+        this.helper.searchOnce({}).then(({content}) => {
+          this.initFacets(content.disjunctiveFacets);
+        });
       }
 
       get index() {
@@ -146,6 +170,35 @@
         this.helper.setPage(value);
         this.helper.search();
       }
+
+      initFacets(facets) {
+        console.log('initing facets', facets);
+        this.facets = this.filters.reduce((acc, cur) => {
+          let algolia_facet = facets.find(facet => facet.name === cur.facet);
+
+          if (algolia_facet) {
+            console.log(algolia_facet);
+            acc.push({
+              facet: cur.facet,
+              title: cur.title,
+              refinements: Object.keys(algolia_facet.data).map(refinement => new Refinement(cur.facet, refinement, this))
+            });
+          }
+          return acc;
+        }, []);
+      }
+
+      toggleRefinement(facet, refinement, refined) {
+        if (refined) {
+          this.helper.addDisjunctiveFacetRefinement(facet, refinement);
+        } else {
+          this.helper.removeDisjunctiveFacetRefinement(facet, refinement);
+        }
+
+        this._page = 0;
+        this.helper.setPage(0);
+        this.helper.search();
+      }
     }
 
     const search_state = new SearchState();
@@ -166,9 +219,7 @@
         sort_orders: theme.collection_search_config.sort_orders,
         sort_open: false,
         menu_open: false,
-        filters: theme.collection_search_config.filters,
         algolia_facets: [],
-        refinements_store,
         search_state
       },
       computed: {
@@ -188,13 +239,6 @@
             search_state.index = value;
           }
         },
-        searchState() {
-          return {
-            page: this.page,
-            index: this.index,
-            facets: this.refinements_store
-          };
-        },
         /**
          * Compute the current URL parameters as
          * an object
@@ -213,18 +257,7 @@
           return params;
         },
         facets() {
-          return this.filters.reduce((acc, cur) => {
-            let algolia_facet = this.algolia_facets.find(facet => facet.name === cur.facet);
-
-            if (algolia_facet) {
-              acc.push({
-                facet: cur.facet,
-                title: cur.title,
-                refinements: algolia_facet.data
-              });
-            }
-            return acc;
-          }, []);
+          return this.search_state.facets;
         },
         selected_sort_title() {
           let current_sort = this.sort_orders.find(sort => sort.index === this.index);
@@ -232,20 +265,6 @@
         }
       },
       created() {
-
-        //this.page = parseInt(theme.utils.getURLParams().page) || 1;
-        //this.index = theme.utils.getURLParams().sort || DEFAULT_INDEX;
-
-
-        console.log('initial page');
-
-
-        // this.helper.searchOnce({}).then(({content}) => {
-        //   console.log(content);
-        // });
-
-        // Create the result listner, update the hits,
-        // hits_count, and number of pages
         this.search_state.helper.on('result', (event) => {
           if (event.results.page === 0 || !this.infinite) {
             this.scrollIntoView();
@@ -256,7 +275,6 @@
 
           this.hits_count = event.results.nbHits;
           this.nbPages = event.results.nbPages;
-          this.algolia_facets = event.results.facets;
         });
 
         // Trigger the search
@@ -342,15 +360,6 @@
         }
       },
       watch: {
-        searchState(value) {
-          console.log('state updated', value, 'page', value.page - 1);
-          //this.helper.setIndex(value.index);
-          //this.helper.setPage(value.page - 1);
-          //console.log('state updated to', this.helper.getPage());
-          //console.log('state check to', this.helper.getPage());
-
-          //this.helper.search();
-        },
         infinite(value) {
           if (value) {
             document.addEventListener('scroll', this.trottledScrollCheck);

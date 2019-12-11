@@ -1,8 +1,7 @@
 ((theme, Vue) => {
   Vue.component('search-facet-dropdown', {
     props: {
-      facet: { type: Object, required: true },
-      refinements_store: { type: Object, required: true }
+      facet: { type: Object, required: true }
     },
     data() {
       return {
@@ -11,17 +10,12 @@
       };
     },
     computed: {
-      refinements: {
-        get() {
-          return this.refinements_store[this.facet.facet];
-        },
-        set(value) {
-          this.refinements_store[this.facet.facet] = value;
-        }
-      }
+      // refinements() {
+      //   return facet.refinements;
+      // }
     },
     created() {
-      this.refinements_store[this.facet.facet] = [];
+      // this.refinements_store[this.facet.facet] = [];
     },
     methods: {
       toggleDropdown() {
@@ -29,7 +23,7 @@
       }
     },
     destroyed() {
-      delete this.refinements_store[this.facet.facet];
+      // delete this.refinements_store[this.facet.facet];
     },
     template: '#vue-search-facet-dropdown'
   });
