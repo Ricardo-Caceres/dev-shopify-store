@@ -5,25 +5,13 @@
     },
     data() {
       return {
-        facet_expanded: false,
-        //refinements: []
+        facet_expanded: false
       };
-    },
-    computed: {
-      // refinements() {
-      //   return facet.refinements;
-      // }
-    },
-    created() {
-      // this.refinements_store[this.facet.facet] = [];
     },
     methods: {
       toggleDropdown() {
         this.facet_expanded = !this.facet_expanded;
       }
-    },
-    destroyed() {
-      // delete this.refinements_store[this.facet.facet];
     },
     template: '#vue-search-facet-dropdown'
   });
