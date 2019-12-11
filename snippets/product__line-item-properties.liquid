@@ -3,4 +3,5 @@
 <input type="hidden" name="properties[_price_per_unit]" value="{{ product.metafields.wildfox.price_per_unit }}">
 <input type="hidden" name="properties[_display_price]" value="{{ product.metafields.wildfox.display_price }}">
 <input type="hidden" name="properties[_quantity_units_pieces]" value="{{ product.metafields.wildfox.quantity_units_pieces }}">
-<input type="hidden" name="properties[_inventory]" value="{{ current_variant.inventory_quantity }}">
+{%- assign inventory_variant = current_variant | default: product.selected_or_first_available_variant -%}
+<input type="hidden" name="properties[_inventory]" value="{{ inventory_variant.inventory_quantity }}">

@@ -68,6 +68,154 @@
         }
       }
     })
+
+    /**
+     * Create the vue instance for the collection page
+     * tiles and pagination
+     */
+    new Vue({
+      el: '.vue-collection-results',
+      data: {
+        page: parseInt(theme.utils.getURLParams().page) || 1,
+        infinite: false,
+        hits: [],
+        hits_count: -1,
+        handle: '',
+        nbPages: 0
+      },
+      computed: {
+        /**
+         * Compute the current URL parameters as
+         * an object
+         */
+        routingParams() {
+          let params = {};
+
+          if (!this.infinite && this.page > 1) {
+            params.page = this.page;
+          }
+
+          return params;
+        }
+      },
+      mounted() {
+        this.handle = this.$el.dataset.collectionHandle;
+
+        // Setup the helper
+        this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX, {
+          facets: ['collections']
+        });
+
+        // Setup the initial search parameters
+        this.helper.setQueryParameter('hitsPerPage', 24);
+        this.helper.addFacetRefinement('collections', this.handle);
+        this.helper.setPage(this.page - 1);
+
+        // Create the result listner, update the hits,
+        // hits_count, and number of pages
+        this.helper.on('result', (event) => {
+          if (event.results.page === 0 || !this.infinite) {
+            this.scrollIntoView();
+            this.hits = event.results.hits;
+          } else {
+            this.hits = this.hits.concat(event.results.hits);
+          }
+
+          this.hits_count = event.results.nbHits;
+          this.nbPages = event.results.nbPages;
+        });
+
+        // Trigger the search
+        this.helper.search();
+
+        // Setup trottled functions
+        this.trottledScrollCheck = $.throttle(250, this.checkScroll);
+        this.trottledURLParamUpdate = $.throttle(250, this.updateParams);
+
+        this.$scroll_target = $('html, body');
+      },
+      updated() {
+        // Update the lazy load instance to
+        // lazy load the product tile images
+        this.$nextTick(function () {
+          theme.lazy_load_instance.update();
+        });
+      },
+      methods: {
+        next() {
+          this.goToPage(this.page + 1);
+        },
+        previous() {
+          this.goToPage(this.page - 1);
+        },
+        /**
+         * Set a new page to trigger a search
+         * @param {Number} page - New page
+         */
+        goToPage(page) {
+          this.page = theme.utils.coerce(page, 1, this.nbPages);
+        },
+        viewAll() {
+          this.togglePagination(true);
+        },
+        paginate() {
+          this.togglePagination(false);
+        },
+        /**
+         * Set pagination mode and page to trigger a search
+         * @param {Boolean} infinite - Whether infinite mode should be enabled
+         */
+        togglePagination(infinite) {
+          this.infinite = infinite;
+          this.page = 1;
+        },
+        /**
+         * Check if the user's scrolled past the threshold
+         * and load the next page
+         */
+        checkScroll() {
+          if ((window.pageYOffset + window.innerHeight) > (this.$el.offsetTop + this.$el.offsetHeight - 800)) {
+            this.next();
+          }
+        },
+        /**
+         * Update the URL parameters for the current search
+         */
+        updateParams() {
+          theme.utils.setURLParams(this.routingParams, {
+            clear: true
+          });
+        },
+        /**
+         * Scroll the main container into view
+         */
+        scrollIntoView() {
+          let top = this.$el.offsetTop;
+
+          if ((window.pageYOffset - top) > window.innerHeight) {
+            this.$scroll_target.animate({
+              scrollTop: top - 200
+            }, 400);
+          }
+        }
+      },
+      watch: {
+        page(value) {
+          this.helper.setPage(value - 1);
+          this.helper.search();
+        },
+        infinite(value) {
+          if (value) {
+            document.addEventListener('scroll', this.trottledScrollCheck);
+          } else {
+            document.removeEventListener('scroll', this.trottledScrollCheck);
+          }
+        },
+        routingParams() {
+          this.trottledURLParamUpdate();
+        }
+      }
+    })
   }
 
   $(init);

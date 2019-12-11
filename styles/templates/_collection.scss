@@ -34,6 +34,10 @@
   margin-left: auto;
 }
 
+.collection__search[v-cloak] {
+  display: none;
+}
+
 .collection__products {
   @include product-tile-grid;
 }
@@ -72,10 +76,4 @@
       width: auto;
     }
   }
-}
-
-.collection .pagination {
-  @include wrapper;
-
-  margin-top: 1em;
 }

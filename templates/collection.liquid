@@ -13,17 +13,10 @@ Objects Referenced:
 <article class="collection">
   {%- include 'collection__header' -%}
 
-  {% paginate collection.products by settings.products_page_size %}
-    {% include 'collection__toolbar' %}
-    <div class="collection__products">
-      {% for product in collection.products %}
-        {% include 'product__tile' %}
-      {% else %}
-        <div class="collection__empty">
-          <p>{{ 'collections.general.no_matches' | t }}</p>
-        </div>
-      {% endfor %}
+  <div class="collection__search vue-collection-results" data-collection-handle="{{ collection.handle }}" v-cloak>
+    <div class="collection__products" v-if="hits_count > -1">
+      <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
     </div>
-    {% include 'paginate' %}
-  {% endpaginate %}
+    {%- include 'collection__pagination' -%}
+  </div>
 </article>
