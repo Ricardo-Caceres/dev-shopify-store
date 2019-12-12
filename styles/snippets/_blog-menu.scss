@@ -1,0 +1,53 @@
+.blog-menu {
+  background-color: $color-neutral3;
+  width: 100%;
+
+  @include mq($from: tablet) {
+    background-color: transparent;
+    border-top: 1px solid $color-neutral4;
+    border-bottom: 1px solid $color-neutral4;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__content {
+    background-color: $color-white;
+    padding: 20px;
+    list-style: none;
+    margin: 0px auto 0;
+    width: calc(100% - 1.875rem);
+
+    @include mq($from: tablet) {
+      margin: 0 auto;
+      width: auto;
+    }
+  }
+
+  &__item {
+    @include mq($from: tablet) {
+      display: inline-block;
+    }
+
+    & + & {
+      margin-top: 5px;
+
+      @include mq($from: tablet) {
+        margin-left: 1.250em;
+        margin-top: 0;
+      }
+    }
+  }
+
+  &__link {
+    display: inline-block;
+    font-weight: 500;
+    font-size: 1.125em;
+    padding: 5px 0;
+    text-decoration: none;
+    text-transform: uppercase;
+
+    @include mq($from: tablet) {
+      padding: 0;
+    }
+  }
+}

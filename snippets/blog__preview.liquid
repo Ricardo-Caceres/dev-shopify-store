@@ -1,0 +1,23 @@
+
+{% assign blog = blogs[block.settings.blog_handle] %}
+
+{% if block.settings.cta_link %}
+  {% assign ctaText = block.settings.cta_text %}
+{% else %}
+  {% assign ctaText = blog.title %}
+{% endif %}
+
+
+<div class="blog__content">
+  <h2 class="blog__heading">{{ block.settings.heading }}</h2>
+
+  <div class="blog__articles">
+    {% for article in blog.articles %}
+      {% include 'article__tile' %}
+    {% endfor %}
+  </div>
+
+  <a href="{{blog.url}}" class="blog__link" title="{{ ctaText }}">
+    {{ ctaText }}
+  </a>
+</div>
