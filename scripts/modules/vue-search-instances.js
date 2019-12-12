@@ -7,6 +7,8 @@
     }
   });
 
+  // A directive to set the binding's value to false
+  // when the user clicks outside of the directive's element
   Vue.directive('search-dropdown', {
     bind(el, binding, vnode) {
       el.dropdownBlur = event => {
@@ -21,6 +23,8 @@
     }
   });
 
+  // Apply jQuery's slide down or up based on
+  // the value of the bound value
   Vue.directive('search-dropdown-content', {
     inserted(el) {
       el.$el = $(el);
