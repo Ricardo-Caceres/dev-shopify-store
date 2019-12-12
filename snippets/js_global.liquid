@@ -30,7 +30,7 @@
 
   // 2. Template
   theme.template = {
-    name: {{ template.name | json }},
+    name: {% if checkout != blank %}'checkout'{% else %}{{ template.name | json }}{% endif %},
     suffix: {{ template.suffix | json }}
   };
 
@@ -41,7 +41,23 @@
         one: {{ 'products.product.unit_pieces.one' | t | json }},
         other: {{ 'products.product.unit_pieces.other' | t | json }}
       }
-    }
+    },
+		checkout: {
+			price_notice: {{ 'checkout.price_notice' | t | json }}
+		},
+		cart: {
+			unavailable: {
+				title: {
+					singular: {{ 'cart.unavailable.title.singular' | t | json }},
+					plural: {{ 'cart.unavailable.title.plural' | t | json }}
+				},
+				subtitle: {{ 'cart.unavailable.subtitle' | t | json }},
+				adjusted: {{ 'cart.unavailable.adjusted' | t | json }},
+				removed: {{ 'cart.unavailable.removed' | t | json }},
+				quantity: {{ 'cart.unavailable.quantity' | t | json }},
+				confirm: {{ 'cart.unavailable.confirm' | t | json }}
+			}
+		}
   };
 
   // 4. Cart Object
@@ -97,6 +113,48 @@
         key: {{ settings.prod_algolia_key | json }}
     {%- endcase -%}
   };
+
+  // 9.Checkout
+	{% if checkout != blank %}
+		theme.checkout = {
+			id: {{ checkout.id | json }},
+			attributes: {{ checkout.attributes | json }},
+			email: {{ checkout.email | json }},
+			shipping_address: {{ checkout.shipping_address | json }},
+			order_status: {{ checkout.order.attributes.order_state | json }},
+			line_items: [{%- for item in checkout.line_items -%}
+				{
+					discounts: {{ item.discounts | json }},
+					fulfillment: {{ item.fulfillment | json }},
+					fulfillment_service: {{ item.fulfillment_service | json }},
+					gift_card: {{ item.gift_card | json }},
+					grams: {{ item.grams | json }},
+					image: {{ item.image | json }},
+					key: {{ item.key | json }},
+					line_price: {{ item.line_price | json }},
+					message: {{ item.message | json }},
+					original_line_price: {{ item.original_line_price | json }},
+					original_price: {{ item.original_price | json }},
+					price: {{ item.price | json }},
+					product: {{ item.product | json }},
+					product_id: {{ item.product_id | json }},
+					properties: {{ item.properties | json }},
+					quantity: {{ item.quantity | json }},
+					requires_shipping: {{ item.requires_shipping | json }},
+					sku: {{ item.sku | json }},
+					successfully_fulfilled_quantity: {{ item.successfully_fulfilled_quantity | json }},
+					taxable: {{ item.taxable | json }},
+					title: {{ item.title | json }},
+					total_discount: {{ item.total_discount | json }},
+					url: {{ item.url | json }},
+					variant: {{ item.variant | json }},
+					variant_id: {{ item.variant_id | json }},
+					vendor: {{ item.vendor | json }},
+					id: {{ item.id | json }}
+				}{%- unless forloop.last -%},{% endunless %}
+		{%- endfor -%}]
+	};
+	{% endif %}
 
   window.theme = theme;
 })(window.theme || {});

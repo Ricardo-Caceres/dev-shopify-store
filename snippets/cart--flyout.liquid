@@ -19,7 +19,7 @@
       <div class="cart-flyout-footer" v-if="cart.content.item_count > 0">
         <cart-fulfillment-types :cart="cart" :fulfillment_type="fulfillment_type" :shipping_schedule="shipping_schedule"></cart-fulfillment-types>
         <div class="cart-flyout-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
-          <a href="/checkout" class="cart-flyout-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
+          <a href="/pages/checkout" class="cart-flyout-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
         </div>
         <button class="cart-flyout-footer__continue" type="button" @click="close">{{ 'cart.general.continue_shopping' | t }}</button>
       </div>

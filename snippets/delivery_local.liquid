@@ -1,0 +1,26 @@
+<!-- Deliv -->
+<div class="delivery-picker delivery-picker--local" style="display:none">
+	<div class="delivery-windows">
+		<div id="shipping-slider">
+			<h3>{{ 'checkout.local.when_question' | t }}</h3>
+			<div class="slider-container">
+				<i role="button" class="delivery-nav dates delivery-nav--prev icon icon-chevron-left"></i>
+				<div id="dates"></div>
+				<i role="button" class="delivery-nav dates delivery-nav--next icon icon-chevron-right"></i>
+			</div>
+			<h3>{{ 'checkout.local.time_question' | t }}</h3>
+			<div class="slider-container">
+				<i role="button" class="delivery-nav timetable delivery-nav--prev icon icon-chevron-left"></i>
+				<div id="timetable"></div>
+				<i role="button" class="delivery-nav timetable delivery-nav--next icon icon-chevron-right"></i>
+			</div>
+		</div>
+		<!-- DELIVERY METHOD -->
+		<p class="shipping-notice">{{ 'checkout.local.delivery_caption_html' | t }}</p>
+	</div>
+	<div class="delivery-confirmation">
+		<textarea id="DeliveryNote" placeholder="{{ 'checkout.local.instructions' | t }}" maxlength="250"></textarea>
+		{% include 'checkout-gift', lang_var: lang_var %}
+		<button class="btn btn__primary js-submit-time">{{ 'checkout.ground.confirm' | t }}</button>
+	</div>
+</div>

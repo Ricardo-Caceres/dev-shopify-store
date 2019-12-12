@@ -193,6 +193,46 @@
       "delivery_balance_html": "Estás a solo {{ balance }} de la entrega",
       "free": "GRATIS",
       "pickup": "Recoger"
+    },
+    "title": "Basket",
+    "cart_empty": "Basket Empty",
+    "continue_shopping": "Continue Shopping",
+    "subtotal": "Subtotal",
+    "delivery": "Delivery",
+    "taxes": "Taxes",
+    "at_checkout": "AT CHECKOUT",
+    "total": "TOTAL",
+    "checkout": "Checkout",
+    "return_to_cart": "Return to basket",
+    "choose": "Choose the fulfillment method to checkout",
+    "scroll_more": "Scroll for more items",
+    "item": {
+      "quantity": "Quantity",
+      "save": "Save for later"
+    },
+    "ship": {
+      "title": "Deliver to Me",
+      "price": "Free",
+      "free_delivery_html": "You're only <span class=\"accent\">{{ price }}<\/span> away."
+    },
+    "pick_up": {
+      "title": "Store Pick-Up",
+      "price": "Free"
+    },
+    "outside": {
+      "message_html": "We're sorry, but your zip code ({{ zipcode }}) is outside our delivery range.",
+      "change_location": "Change my zip code"
+    },
+    "unavailable": {
+      "title": {
+        "singular": "item has been updated",
+        "plural": "items have been updated"
+      },
+      "subtitle": "Please review the changes. Your subtotal has been updated.",
+      "adjusted": "Item quantity adjusted",
+      "removed": "Item removed",
+      "quantity": "Quantity",
+      "confirm": "Confirm"
     }
   },
   "collections": {
@@ -492,6 +532,254 @@
       "store_details_text": "Store details",
       "no_stores": "No stores found.",
       "pagination": "Showing results"
+    }
+  },
+  "checkout": {
+    "unavailable": "There are no available windows for delivery.",
+    "price_notice": "Variable weight item price notice",
+    "label": {
+      "info": "Info",
+      "shipping": "Shipping",
+      "payment": "Payment",
+      "customer_info": "Customer information"
+    },
+    "pick_up": {
+      "pick_up": "Pick-up",
+      "heading": "In-store pick up",
+      "location_heading": "Pick-up location",
+      "change_link_txt": "Change pick-up store",
+      "hours_heading": "Store Hours",
+      "details_link_txt": "Store details",
+      "when_question": "When will you pick-up your order?",
+      "time_question": "At what time?",
+      "pickup_delay": "Your order must be picked up within 7 days.",
+      "why": "Why?",
+      "confirm": "Confirm Pick-up & Continue"
+    },
+    "local": {
+      "heading": "Deliver to me",
+      "delivery": "Delivery",
+      "when_question": "When should we deliver your order?",
+      "time_question": "At what time?",
+      "instructions": "Instructions for your delivery driver (maximum 250 characters)",
+      "confirm": "Confirm Delivery & Continue",
+      "delivery_caption_html": "Items will be left on your doorstep even if no one is home! <a href=\"\/pages\/faq\">Learn more<\/a>."
+    },
+    "ground": {
+      "heading": "Delivery",
+      "next_day_html": "UPS next day delivery - <span class='delivry-price'>$9.95<\/span>",
+      "estimated_date": "Estimated UPS delivery date",
+      "confirm": "Confirm Delivery & Continue"
+    },
+    "pickup": {
+      "address_title": "Pickup address"
+    },
+    "delivery_error_modal": {
+      "heading": "The delivery window selected is no longer available.",
+      "cta_text": "Please choose another delivery window.",
+      "btn_text": "Continue"
+    },
+    "shipping_error_modal": {
+      "heading": "Thank you for your interest in wild fork",
+      "cta_text_html": "We will let you know when our products are available in your area.<br\/><br\/>Feel free to browse the site in the meantime (but you will be unable to purchase products).",
+      "btn_text": "Continue"
+    },
+    "gift": {
+      "title": "Gift Option",
+      "label": "This order is a gift",
+      "placeholder": "Enter a personalized gift message"
+    }
+  },
+  "product": {
+    "variant_selection": "Select",
+    "add_to_cart": "Add to basket",
+    "out_of_stock": "Back Soon",
+    "notify_me": "Notify Me",
+    "out_of_trade": "Change zip code to shop",
+    "remove": "Remove",
+    "quantity_unit": {
+      "zero": "",
+      "one": "{{ quantity }} piece",
+      "other": "{{ quantity }} pieces"
+    },
+    "weight-value": "{{ weightlbs }}",
+    "weight-unit": "lbs",
+    "price_per_lb": "{{ priceperlb }}\/lb",
+    "approx_weight": "approx {{ approx_weight }}",
+    "approx_weight_abbr": "~ {{ approx_weight }}",
+    "price_notice": {
+      "message": "Final price may vary based on weight.",
+      "link": "Why is this?"
+    },
+    "slider": {
+      "view_video": "View Video"
+    },
+    "bundle": {
+      "heading": "What's in the box?",
+      "serves": "Serves {{ servings }}",
+      "pieces": "({{ pieces }} pieces)"
+    }
+  },
+  "customer": {
+    "show_all": "Show all",
+    "login": {
+      "title": "Login",
+      "logout": "Logout",
+      "email": "Enter Email",
+      "password": "Password",
+      "sign_in": "Secure Login",
+      "register": "Don't have an account?",
+      "forgot_password": "Forgot Password?"
+    },
+    "password_recovery": {
+      "title": "Recover your password",
+      "email": "Email Address",
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "success": "A reset link has been sent to your email"
+    },
+    "password_reset": {
+      "title": "Reset your password",
+      "new_password": "New Password",
+      "confirm_password": "Confirm New Password",
+      "submit": "Submit"
+    },
+    "register": {
+      "title": "Register",
+      "subtitle": "Registering makes checkout fast and easy and saves your order information in your account.",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Enter Email",
+      "password": "Password",
+      "password_confirm": "Confirm Password",
+      "sign_up": "Sign up",
+      "login": "Already have an account?",
+      "newsletter": "Enter your email to receive free shipping, exclusive deals, promotions, recipes, and more!"
+    },
+    "address": {
+      "add_new_address": "Add New Address",
+      "edit_address": "Edit Address",
+      "cancel": "Cancel",
+      "address_label": "ADDRESS LABEL",
+      "my_primary_address": "My primary address",
+      "make_my_primary_address": "Make my primary address",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "company": "Company",
+      "address_number": "Address {{ number }}",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "zipcode": "Zipcode",
+      "phone_number": "Phone Number"
+    },
+    "account": {
+      "title": "Account",
+      "header": "My {{ shop_name }} Account",
+      "my_account": "My Account",
+      "view_addresses": "My Addresses",
+      "home_address": "Home Address",
+      "work_address": "Work Address",
+      "edit_address": "Edit Address",
+      "for": "For",
+      "primary_address": "My Primary Address",
+      "add_new_address": "Add New Address",
+      "information": "My Information",
+      "help": "Help",
+      "welcome": "Welcome",
+      "favorites": "Favorites",
+      "my_favorites": "My Favorites",
+      "favorites_list": "My Favorites List",
+      "show_all": "Show all",
+      "problems_questions": "Problems\/Questions?",
+      "orders": {
+        "title": "My Orders",
+        "empty": "No orders yet!",
+        "unavailable": "No information on your previous order is available",
+        "order_number": "Order Number",
+        "date": "Date",
+        "payment_status": "Payment Status",
+        "fulfillment_status": "Fulfillment Status",
+        "total": "Order Total",
+        "delivered": "Delivered",
+        "in_progress": "In Progress",
+        "canceled": "Canceled",
+        "previously_ordered": "Previously Ordered",
+        "latest_order": "My Latest Order",
+        "reorder": "Reorder",
+        "reorder_items": "Reorder These Items",
+        "orders_in_progress": "Orders In Progress",
+        "orders_completed": "Completed Orders",
+        "refunded": "Refunded"
+      }
+    },
+    "order": {
+      "order": "Order",
+      "title": "Order {{ order_number }}",
+      "billing_address": "Billing address",
+      "shipping_address": "Shipping address",
+      "order_details": "Order details",
+      "item_name": "Item Name",
+      "quantity": "Quantity",
+      "qty": "Qty",
+      "price": "Price",
+      "subtotal": "Subtotal",
+      "tax": "Tax",
+      "taxes": "Taxes",
+      "shipping": "Shipping",
+      "total": "Total",
+      "order_status": "Order status",
+      "status": "Status",
+      "order_summary": "Order Summary",
+      "order_placed": "Order Placed",
+      "in_this_order": "In This Order",
+      "pick_up_info": "Pick-up Information",
+      "shipping_info": "Shipping Information",
+      "product_image": "Product image",
+      "description": "Description",
+      "updated_total_price": "Updated total price",
+      "shopping_cart": "Shopping cart",
+      "cost_summary": "Cost summary",
+      "not_yet_available": "Not yet available"
+    },
+    "latest_order": {
+      "order": "Order: ",
+      "placed": "Placed: ",
+      "status": "Status: ",
+      "pick_up_location": "Pick Up Location",
+      "hours": "HOURS",
+      "date": "Monday - Friday",
+      "time": "8AM - 11PM",
+      "pickup": "Pickup",
+      "delivery": "Delivery",
+      "get_directions": "Get Directions",
+      "track_my_order": "Track My Order",
+      "order_details": "Order Details",
+      "reorder": "Reorder",
+      "pick_up_information": "Pick-up Information",
+      "shipping_information": "Shipping Information",
+      "home_address": "Home Address",
+      "quantity": "Qty: ",
+      "add_to_basket": "Add To Basket"
+    },
+    "activate": {
+      "title": "Account Activation",
+      "password": "Password",
+      "password_confirmation": "Password Confirmation",
+      "activate_account": "Activate",
+      "decline": "Decline Invitation"
+    },
+    "form_errors": {
+      "invalid_email": "The e-mail address you entered is incorrect.",
+      "existing_account_html": "This email address is already associated with an account. If this account is yours, you can <a href=\"\/account\/login#recover\"> reset your password<\/a>.",
+      "short_password": "Your password must be at least 5 characters long.",
+      "blank_email": "Please enter a valid e-mail address.",
+      "blank_password": "Please enter a valid password.",
+      "blank_field": "Certain fields must be filled.",
+      "invalid_login_credentials": "Invalid login credentials",
+      "reset_password": "Please reset your password.",
+      "account_not_found": "No account found with that email.",
+      "password_error": "There was an error resetting your password. Remember that your password must be at least 5 characters long and that the passwords must match."
     }
   }
 }

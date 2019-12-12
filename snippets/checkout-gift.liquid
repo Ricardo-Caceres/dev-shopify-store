@@ -1,0 +1,9 @@
+<div class="gift-option">
+	<h3 class="gift-option__title">{{ 'checkout.gift.title' | t }}</h3>
+	<div class="gift-option__fieldset">
+		<input type="checkbox" id="gift-option-active" class="gift-option__checkbox"  name="is_gift" value="true" {% if cart.attributes.is_gift == 'true' %}checked{% endif %}>
+		<label for="gift-option-active">{{ 'checkout.gift.label' | t }}</label>
+		<textarea id="gift-option-note" name="gift_note" class="gift-option__textarea" placeholder="{{ 'checkout.gift.placeholder' | t }}"
+			>{{ cart.attributes.gift_note }}</textarea>
+	</div>
+</div>
