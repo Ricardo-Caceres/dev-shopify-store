@@ -167,6 +167,8 @@
       },
       mounted() {
         this.id = this._uid;
+
+        this.$scroll_target = $('html, body');
       },
       updated() {
         // Update the lazy load instance to
@@ -225,12 +227,11 @@
          */
         scrollIntoView() {
           let top = this.$el.offsetTop;
+
           if ((window.pageYOffset - top) > window.innerHeight) {
-            window.scroll({
-              top: top - 200,
-              left: 0,
-              behavior: 'smooth'
-            });
+            this.$scroll_target.animate({
+              scrollTop: top - 200
+            }, 400);
           }
         },
         toggleSortDropdown() {

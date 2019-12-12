@@ -106,6 +106,13 @@
     "login": "Login",
     "account": "Account",
     "shop_all": "Shop All",
+    "trade_area": {
+      "loading": "Loading",
+      "change": "Change ZIP Code",
+      "we_deliver": "We deliver to",
+      "we_dont_deliver": "We don't deliver to",
+      "serving_area": "We only serve the Florida area right now, but you are welcome to look around."
+    },
     "search": {
       "search": "Search",
       "products": "Products",

@@ -81,7 +81,8 @@
   }
 
   theme.settings = {
-    delivery_threshold: {{ settings.delivery_threshold | plus: 0 | json }}
+    delivery_threshold: {{ settings.delivery_threshold | plus: 0 | json }},
+    products_page_size: {{ settings.products_page_size | plus: 0 | json }}
   };
 
   theme.algolia_config = {

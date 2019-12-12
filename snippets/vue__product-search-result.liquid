@@ -24,7 +24,7 @@
     </a>
     <h2 class="product-tile__title">
       <a class="product-tile__link" :href="'/products/' + hit.handle" :title="hit.title" v-text="hit.title"></a>
-      <small class="product-tile__subtitle" v-if="metafields.subtitle" v-text="metafields.subtitle"></small>
+      <small class="product-tile__subtitle" v-if="metafields.product_sub" v-text="metafields.product_sub"></small>
     </h2>
     <div class="product-tile__details">
       <div class="product-portion" v-if="metafields.quantity_units_pieces">
@@ -72,7 +72,7 @@
         <input type="hidden" name="properties[_quantity_units_pieces]" :value="metafields.quantity_units_pieces || ''">
         <input type="hidden" name="properties[_inventory]" :value="hit.inventory_quantity">
 
-        <button type="submit" class="button button--secondary" name="add" :disabled="hit.inventory_quantity === 0">
+        <button type="submit" class="button button--secondary" name="add" :disabled="hit.inventory_quantity <= 0 && !!hit.inventory_management">
           {{- 'products.product.add_to_cart' | t -}}
         </button>
       </form>

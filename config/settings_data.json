@@ -22,7 +22,7 @@
     "collection_tile_image_max": 800,
     "line_item_image_max": 400,
     "responsive_sizes": "360,540,720,900,1080,1440,2160,3240",
-    "products_page_size": 12,
+    "products_page_size": 24,
     "results_page_size": 12,
     "articles_page_size": 12,
     "comments_page_size": 12,
