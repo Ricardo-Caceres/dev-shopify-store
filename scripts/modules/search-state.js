@@ -57,7 +57,7 @@
       });
 
       // Setup the initial search parameters
-      this.helper.setQueryParameter('hitsPerPage', 24);
+      this.helper.setQueryParameter('hitsPerPage', theme.settings.products_page_size);
       this.helper.addFacetRefinement('collections', collection_handle);
 
       // Perform an initial search to load facets and refinements
