@@ -72,9 +72,7 @@
         <input type="hidden" name="properties[_quantity_units_pieces]" :value="metafields.quantity_units_pieces || ''">
         <input type="hidden" name="properties[_inventory]" :value="hit.inventory_quantity">
 
-        <button type="submit" class="button button--secondary" name="add" :disabled="hit.inventory_quantity <= 0 && !!hit.inventory_management">
-          {{- 'products.product.add_to_cart' | t -}}
-        </button>
+        <atc-button :product_id="product_id"></atc-button>
       </form>
     </div>
   </article>

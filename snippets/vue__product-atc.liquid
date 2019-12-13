@@ -1,0 +1,6 @@
+<script id="vue-product-atc-button" type="text/x-template">
+  <button type="submit" class="button button--secondary" name="add" :disabled="quantity === null || quantity < 1" v-show="quantity !== null">
+    <span v-if="quantity > 0">{{- 'products.product.add_to_cart' | t -}}</span>
+    <span v-else>Back Soon</span>
+  </button>
+</script>
