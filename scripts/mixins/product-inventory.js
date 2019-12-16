@@ -13,6 +13,9 @@
     computed: {
       store_id() {
         return theme.customer.cart_store_id;
+      },
+      no_store() {
+        return !this.store_id && this.store_id !== 0;
       }
     },
     created() {
@@ -25,7 +28,13 @@
     },
     methods: {
       updateInventory() {
+        if (this.no_store) {
+          this.inventory = 0;
+          return;
+        }
+
         this.inventory = null;
+
         theme.product_inventory.getInventory(this.store_id)
           .done(store => {
             const product = store[this.product_id];

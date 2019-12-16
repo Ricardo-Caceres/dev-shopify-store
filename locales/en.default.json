@@ -354,6 +354,8 @@
       "sale_price": "Sale price",
       "quantity": "Quantity",
       "add_to_cart": "Add to cart",
+      "back_soon": "Back Soon",
+      "change_zip": "Change ZIP to shop",
       "back_to_collection": "Back to {{ title }}",
       "type": "Type",
       "vendor": "Vendor",
