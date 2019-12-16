@@ -43,6 +43,10 @@
     }
   };
 
+  /**
+   * A vue component for a number spinner
+   * for a line item's quantity
+   */
   Vue.component('product-quantity-spinner', {
     mixins: [quantity_mixin],
     props: {
@@ -55,9 +59,10 @@
     },
     template: "#vue-quantity-spinner"
   });
+
   /**
    * A vue component for a number spinner
-   * for a product's quantity
+   * for a line item's quantity
    */
   Vue.component('lineitem-quantity-spinner', {
     mixins: [quantity_mixin],

@@ -10,6 +10,10 @@
 
     const product_id = parseInt(el.dataset.productId);
 
+    /**
+     * Setup a vue instance for the main product form
+     * on the PDP
+     */
     new Vue({
       el: PDP_FORM_SELECTOR,
       data: {

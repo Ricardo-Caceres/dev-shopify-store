@@ -1,4 +1,8 @@
-((theme, Vue, $) => {
+((theme, Vue) => {
+  // A component that renders the atc button
+  // for a product. The status of the button
+  // is updated based on the available inventory
+  // for the product.
   Vue.component('atc-button', {
     mixins: [theme.inventory_mixin],
     props: {
@@ -14,4 +18,4 @@
     },
     template: '#vue-product-atc-button'
   });
-})(window.theme = window.theme || {}, window.Vue, jQuery);
+})(window.theme = window.theme || {}, window.Vue);

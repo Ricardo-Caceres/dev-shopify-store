@@ -1,5 +1,10 @@
 ((theme) => {
-	theme.inventory_mixin = {
+  /**
+   * The inventory mixin checked a 'product_id' property
+   * and updates an 'inventory' property with the available
+   * quantity for the product
+   */
+  theme.inventory_mixin = {
     data() {
       return {
         inventory: null
