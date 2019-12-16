@@ -1,40 +1,4 @@
 ((theme, Vue, $) => {
-
-
-  theme.inventory_mixin = {
-    data() {
-      return {
-        inventory: null
-      }
-    },
-    computed: {
-      store_id() {
-        return theme.customer.cart_store_id;
-      }
-    },
-    created() {
-      this.updateInventory();
-    },
-    watch: {
-      store_id() {
-        this.updateInventory();
-      }
-    },
-    methods: {
-      updateInventory() {
-        this.inventory = null;
-        theme.product_inventory.getInventory(this.store_id)
-          .done(store => {
-            const product = store[this.product_id];
-            this.inventory = product ? product.quantity : 0;
-          })
-          .fail(() => {
-            this.inventory = 0;
-          });
-      }
-    }
-  }
-
   const quantity_mixin = {
     mixins: [theme.inventory_mixin],
     data() {
@@ -77,7 +41,7 @@
         this.quantity -= 1;
       }
     }
-  }
+  };
 
   Vue.component('product-quantity-spinner', {
     mixins: [quantity_mixin],
