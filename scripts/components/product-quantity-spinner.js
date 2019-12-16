@@ -1,25 +1,54 @@
 ((theme, Vue, $) => {
-  /**
-   * A vue component for a number spinner
-   * for a product's quantity
-   */
-  Vue.component('product-quantity-spinner', {
+
+
+  theme.inventory_mixin = {
     data() {
       return {
-        min: 1,
-        max: null
-      };
-    },
-    props: {
-      item: { type: Object, required: true }
+        inventory: null
+      }
     },
     computed: {
       store_id() {
         return theme.customer.cart_store_id;
+      }
+    },
+    created() {
+      this.updateInventory();
+    },
+    watch: {
+      store_id() {
+        this.updateInventory();
+      }
+    },
+    methods: {
+      updateInventory() {
+        this.inventory = null;
+        theme.product_inventory.getInventory(this.store_id)
+          .done(store => {
+            const product = store[this.product_id];
+            this.inventory = product ? product.quantity : 0;
+          })
+          .fail(() => {
+            this.inventory = 0;
+          });
+      }
+    }
+  }
+
+  const quantity_mixin = {
+    mixins: [theme.inventory_mixin],
+    data() {
+      return {
+        min: 1,
+      }
+    },
+    computed: {
+      max() {
+        return this.inventory
       },
       quantity: {
         get() {
-          return this.item.quantity;
+          return this.current_quantity;
         },
         set(value) {
           let requested_quantity = parseInt(value);
@@ -31,19 +60,14 @@
 
           let new_quantity = theme.utils.coerce(requested_quantity, this.min, this.max);
 
-          if (new_quantity === this.item.quantity) {
+          if (new_quantity === this.current_quantity) {
             this.$forceUpdate(); // Need to force update to propagate canceled changes to input elements
             return;
           }
 
-          this.item.quantity = new_quantity;
-          this.debouncedUpdate();
+          this.current_quantity = new_quantity;
         }
       }
-    },
-    created() {
-      this.debouncedUpdate = $.debounce(500, this.updateItem);
-      this.updateInventory();
     },
     methods: {
       increment() {
@@ -51,27 +75,53 @@
       },
       decrement() {
         this.quantity -= 1;
+      }
+    }
+  }
+
+  Vue.component('product-quantity-spinner', {
+    mixins: [quantity_mixin],
+    props: {
+      product_id: { type: Number, required: true }
+    },
+    data() {
+      return {
+        current_quantity: 1
+      }
+    },
+    template: "#vue-quantity-spinner"
+  });
+  /**
+   * A vue component for a number spinner
+   * for a product's quantity
+   */
+  Vue.component('lineitem-quantity-spinner', {
+    mixins: [quantity_mixin],
+    props: {
+      item: { type: Object, required: true }
+    },
+    computed: {
+      current_quantity: {
+        get() {
+          return this.item.quantity;
+        },
+        set(value) {
+          this.item.quantity = value;
+          this.debouncedUpdate();
+        }
       },
+      product_id() {
+        return this.item.product_id;
+      }
+    },
+    created() {
+      this.debouncedUpdate = $.debounce(500, this.updateItem);
+    },
+    methods: {
       updateItem() {
         theme.cart.update({
           id: this.item.key, quantity: this.quantity
         });
-      },
-      updateInventory() {
-        this.max = null;
-        theme.product_inventory.getInventory(this.store_id)
-          .done(store => {
-            const product = store[this.item.product_id];
-            this.max = product ? product.quantity : 0;
-          })
-          .fail(() => {
-            this.max = 0;
-          });
-      }
-    },
-    watch: {
-      store_id() {
-        this.updateInventory();
       }
     },
     template: "#vue-quantity-spinner"

@@ -49,6 +49,7 @@
 //=require modules/vue__current-store.js
 //=require modules/vue-search-instances.js
 //=require modules/vue__store-finder.js
+//=require modules/vue-pdp-instances.js
 
 // ------------------------------
 // PARTIALS
