@@ -6,15 +6,16 @@
   Vue.component('product-quantity-spinner', {
     data() {
       return {
-        min: 1
+        min: 1,
+        max: null
       };
     },
     props: {
       item: { type: Object, required: true }
     },
     computed: {
-      max() {
-        return (this.item.properties && parseInt(this.item.properties._inventory)) || Number.MAX_SAFE_INTEGER;
+      store_id() {
+        return theme.customer.cart_store_id;
       },
       quantity: {
         get() {
@@ -42,6 +43,7 @@
     },
     created() {
       this.debouncedUpdate = $.debounce(500, this.updateItem);
+      this.updateInventory();
     },
     methods: {
       increment() {
@@ -54,6 +56,22 @@
         theme.cart.update({
           id: this.item.key, quantity: this.quantity
         });
+      },
+      updateInventory() {
+        this.max = null;
+        theme.product_inventory.getInventory(this.store_id)
+          .done(store => {
+            const product = store[this.item.product_id];
+            this.max = product ? product.quantity : 0;
+          })
+          .fail(() => {
+            this.max = 0;
+          });
+      }
+    },
+    watch: {
+      store_id() {
+        this.updateInventory();
       }
     },
     template: "#vue-quantity-spinner"
