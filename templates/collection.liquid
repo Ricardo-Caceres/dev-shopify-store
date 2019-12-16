@@ -16,9 +16,9 @@ Objects Referenced:
   {%- section 'collection__filter-sort' -%}
 
   <div class="collection__search vue-collection-results" v-cloak>
-    <form class="collection__toolbar">
-      <div class="collection__toolbar-header">
-        <button class="collection__toolbar-toggle" type="button" @click="toggleMenu">{% include 'icon' with 'filter' %}</button>
+    <form class="collection-toolbar">
+      <div class="collection-toolbar__header">
+        <button class="collection-toolbar__toggle" type="button" @click="toggleMenu">{% include 'icon' with 'filter' %}</button>
       </div>
       <div class="collection__filter-menu" v-search-dropdown-content="menu_open" :class="{'is-open': menu_open}">
         <div class="collection__filter-menu-container">

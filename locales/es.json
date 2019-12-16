@@ -211,14 +211,14 @@
       "submit": "Ordenar"
     },
     "sort": {
-      "sort": "Sort By:",
-      "recently_ordered_count_desc": "Most Popular",
-      "price_asc": "Price (Low - High)",
-      "price_desc": "Price (High - Low)",
-      "published_at_desc": "Newest First",
-      "published_at_asc": "Oldest First",
-      "title_asc": "Title (A - Z)",
-      "title_desc": "Title (Z - A)"
+      "sort": "Ordenar por:",
+      "recently_ordered_count_desc": "Más popular",
+      "price_asc": "Precio (bajo - alto)",
+      "price_desc": "Precio (alto - bajo)",
+      "published_at_desc": "El más reciente primero",
+      "published_at_asc": "Los más viejos primero",
+      "title_asc": "Título (A - Z)",
+      "title_desc": "Título (Z - A)"
     },
     "filters": {
       "title_tags": "Filtrar por",

@@ -167,13 +167,31 @@
               "namespace": "wildfox",
               "key": "serving"
             }
+          },
+          "1576527964914": {
+            "type": "meta",
+            "settings": {
+              "title": "Weight",
+              "namespace": "wildfox",
+              "key": "net_weight"
+            }
+          },
+          "1576527983733": {
+            "type": "meta",
+            "settings": {
+              "title": "Variable",
+              "namespace": "wildfox",
+              "key": "variable_weight"
+            }
           }
         },
         "block_order": [
           "1575586561413",
           "1575586569613",
           "1575586592087",
-          "1575586604338"
+          "1575586604338",
+          "1576527964914",
+          "1576527983733"
         ],
         "settings": {
           "recently_ordered_count_desc": true,

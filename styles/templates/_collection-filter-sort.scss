@@ -1,0 +1,121 @@
+.collection-sort,
+.collection-facet {
+  position: relative;
+
+  &__toggle {
+    background: transparent;
+    outline: 0;
+    font-size: 0.875em;
+    padding: 0.714em 1.429em;
+
+    &-content {
+      vertical-align: middle;
+    }
+
+    &-icon {
+      svg {
+        vertical-align: middle;
+        transition: transform $transition;
+      }
+      svg path {
+        stroke: $color-text;
+      }
+    }
+
+    &-selected {
+      font-weight: 700;
+    }
+  }
+
+  &__dropdown {
+    position: absolute;
+    display: none;
+    background: $color-white;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
+    z-index: 1;
+    border: 1px solid $color-black;
+    padding: 0 0.625em;
+  }
+
+  &.is-open &__toggle-icon svg {
+    transform: rotateZ(180deg);
+  }
+
+  &__option {
+    margin: 0.625em 0;
+  }
+
+  &__input {
+    display: none;
+  }
+
+  &__label {
+    display: block;
+    border: 1px solid $color-border;
+    background-color: $color-white;
+    text-transform: uppercase;
+    font-size: 0.875em;
+    padding: 0.286em 0.714em;
+    white-space: nowrap;
+
+    @include transition($transition, background-color, border-color, color);
+  }
+
+  &__input:checked + &__label {
+    background-color: $color-black;
+    border-color: $color-black;
+    color: $color-white;
+  }
+}
+
+.collection-sort {
+  margin-left: auto;
+
+  &__toggle {
+    padding-right: 0;
+  }
+
+  &__dropdown {
+    right: 0;
+  }
+}
+
+.collection-facet {
+  &__toggle-content {
+    font-weight: 700;
+  }
+
+  &__label {
+    position: relative;
+    padding-right: 2.143em;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      right: 0.714em;
+      top: 50%;
+      height: 1px;
+      width: 0.714em;
+      background-color: $color-border;
+
+      @include transition($transition, transform, background-color);
+    }
+
+    &::after {
+      transform: translateY(-50%) rotate(90deg);
+    }
+  }
+
+  &__input:checked + &__label {
+    &::before {
+      background-color: $color-white;
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    &::after {
+      background-color: $color-white;
+      transform: translateY(-50%) rotate(135deg);
+    }
+  }
+}
