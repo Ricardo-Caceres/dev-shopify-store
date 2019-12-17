@@ -65,7 +65,6 @@
 
     @include mq($from: tablet) {
       display: flex;
-      align-items: center;
       margin: 0 -1em;
     }
 
