@@ -114,11 +114,11 @@
     "account": "Cuenta",
     "shop_all": "Comprar todo",
     "trade_area": {
-      "loading": "Loading",
-      "change": "Change ZIP Code",
-      "we_deliver": "We deliver to",
-      "we_dont_deliver": "We don't deliver to",
-      "serving_area": "We only serve the Florida area right now, but you are welcome to look around."
+      "loading": "Cargando",
+      "change": "Cambiar código postal",
+      "we_deliver": "Enviamos a",
+      "we_dont_deliver": "No enviamos a",
+      "serving_area": "En este momento solo servimos en el área de la Ciudad de México, pero puedes mirar alrededor."
     },
     "search": {
       "search": "Search",
@@ -422,31 +422,31 @@
   },
   "trade_area": {
     "welcome": {
-      "title": "Welcome to Meat Me",
-      "message": "We offer delivery and in-store pick-up to the Florida area with Free Shipping! Please enter your ZIP so we can serve you better.",
-      "zip": "Enter delivery ZIP code",
-      "primary_action": "Continue",
-      "unavailable_html": "We don't deliver to you. <strong>Change zip code<\/strong>"
+      "title": "Bienvenido a Meat Me",
+      "message": "¡Ofrecemos entrega y recogida en la tienda al área de la Ciudad de México con envío gratis! Ingrese su código postal para que podamos servirle mejor.",
+      "zip": "Ingrese el código postal de entrega",
+      "primary_action": "Continuar",
+      "unavailable_html": "No te lo entregamos. <strong>Cambiar código postal<\/strong>"
     },
     "inside": {
-      "title_html": "We deliver to {{ zip }}",
-      "message": "We hope you're hungry, because an amazing meal is just a few clicks away!",
-      "primary_action": "Start shopping"
+      "title_html": "Enviamos a {{ zip }}",
+      "message": "Esperamos que tenga hambre, ¡porque una comida increíble está a solo unos clics de distancia!",
+      "primary_action": "Empieza a comprar"
     },
     "outside": {
-      "title_html": "We don't deliver to {{ zip }}",
-      "message": "We only serve the Florida area right now but you are welcome to look around or come visit us in one of our stores.",
-      "primary_action": "Continue without shopping",
-      "secondary_action": "Notify me when you serve my zip code",
+      "title_html": "No enviamos a {{ zip }}",
+      "message": "En este momento solo servimos en el área de la Ciudad de México, pero puedes visitarnos o visitarnos en una de nuestras tiendas.",
+      "primary_action": "Continuar sin comprar",
+      "secondary_action": "Notificarme cuando entregue mi código postal",
       "signup": {
-        "success": "Thanks, we will email you when we serve your zip code.",
-        "fail_html": "We were unable to add your email to the mailing list. For more information, please <a href=\"\/pages\/contact-us\">contact us<\/a>."
+        "success": "Gracias, le enviaremos un correo electrónico cuando le enviemos su código postal.",
+        "fail_html": "No pudimos agregar su correo electrónico a la lista de correo. Para más información, <a href=\"\/pages\/contact-us\">contáctenos<\/a>."
       }
     },
     "email": "Email",
-    "submit": "Submit",
-    "zipcode": "Zipcode",
-    "change_zip": "Change ZIP code"
+    "submit": "Enviar",
+    "zipcode": "Código postal",
+    "change_zip": "Cambiar código postal"
   },
   "find_a_store": {
     "distance": "Distance",
