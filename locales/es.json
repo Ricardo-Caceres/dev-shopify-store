@@ -121,13 +121,13 @@
       "serving_area": "En este momento solo servimos en el área de la Ciudad de México, pero puedes mirar alrededor."
     },
     "search": {
-      "search": "Search",
-      "products": "Products",
-      "see_all": "See all",
-      "product_see_all": "products",
-      "see_all_results": "See all results",
-      "close": "Close",
-      "no_results": "No results for"
+      "search": "Buscar",
+      "products": "Productos",
+      "see_all": "Ver todos",
+      "product_see_all": "productos",
+      "see_all_results": "Ver todos los resultados",
+      "close": "Cerca",
+      "no_results": "No hay resultados para"
     }
   },
   "blogs": {
