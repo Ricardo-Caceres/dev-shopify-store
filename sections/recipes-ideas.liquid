@@ -2,8 +2,6 @@
 {% assign related_recipes = 0 %}
 {% assign min_recipe_blocks = 4 %}
 
-{% comment %} Add logic to filter by tags? {% endcomment %}
-
 <section id="recipes" class="recipes-ideas js-scroll-reveal js-recipes-ideas">
   <div class="recipes-ideas__content image-slider image-slider--alt-arrows">
     <h2 class="recipes-ideas__title">{{ 'recipes.title' | t }}</h2>
@@ -19,7 +17,7 @@
             {% assign related_recipes = related_recipes | plus: 1 %}
 
             <div class="recipes-ideas__slide">
-              <a class="recipes-ideas__slide-link" href="{{ recipe.url }}" title="{{ recipe.title }}">
+              <a class="recipes-ideas__slide-link" href="{{ recipe.url }}" title="{{ recipe.title | escape }}">
                 <img src="{{ recipe | img_url: '320x537', crop: 'center' }}" class="recipes-ideas__slide-img" />
                 <div class="recipes-ideas__slide-title">
                   {{ recipe.title }}
