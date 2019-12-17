@@ -74,3 +74,4 @@
 //=require partials/main-search-menu.js
 //=require partials/notification-bar.js
 //=require partials/recipes-ideas.js
+//=require partials/scroll-to.js

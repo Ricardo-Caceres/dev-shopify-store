@@ -1,18 +1,17 @@
 
 {% assign blog = blogs[block.settings.blog_handle] %}
 
-{% if block.settings.cta_link %}
+{% if block.settings.cta_text != blank %}
   {% assign ctaText = block.settings.cta_text %}
 {% else %}
   {% assign ctaText = blog.title %}
 {% endif %}
 
-
 <div class="blog__content">
   <h2 class="blog__heading">{{ block.settings.heading }}</h2>
 
   <div class="blog__articles">
-    {% for article in blog.articles %}
+    {% for article in blog.articles limit: block.settings.number_of_articles %}
       {% include 'article__tile' %}
     {% endfor %}
   </div>
