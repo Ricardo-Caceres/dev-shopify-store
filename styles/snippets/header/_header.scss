@@ -103,9 +103,12 @@
 
   @include mq($from: tablet) {
     margin: 0;
-    padding: 1.5em 0;
     height: 100%;
     background: transparent;
+  }
+
+  @include mq($from: laptop) {
+    padding: 1.5em 0;
   }
 }
 
@@ -184,6 +187,9 @@
     @include mq($from: tablet) {
       grid-column: 2 / span 2;
       height: 100%;
+    }
+
+    @include mq($from: laptop) {
       padding: 1.5em 0;
     }
   }
