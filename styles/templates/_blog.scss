@@ -55,6 +55,14 @@
       line-height: 1.39;
       margin-bottom: 2.813rem;
     }
+
+    &--no-banner {
+      margin-top: 2.813rem;
+
+      @include mq($from: tablet) {
+        margin-top: 4.375rem;
+      }
+    }
   }
 
   &__content {

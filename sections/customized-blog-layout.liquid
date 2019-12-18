@@ -1,0 +1,90 @@
+{% assign customizedBlog = false %}
+
+{% comment %} Customized blog Styling {% endcomment %}
+{% for block in section.blocks %}
+  {% if block.settings.handle == blog.handle %}
+    {% assign customizedBlog = true %}
+
+    <section class="blog__banner">
+      {% if block.settings.banner_img %}
+      {% comment %}
+        Checks if mobile background is present so that if it is not, the desktop background is used for both.
+      {% endcomment %}
+        <div class="section__background{% if block.settings.mobile_banner_img %} section__background--desktop{% endif %}">
+          <img src="{{ block.settings.banner_img | img_url: '1920x' }}" alt="{{ blog.title }}" class="section__background-image">
+        </div>
+      {% endif %}
+
+      {% if block.settings.mobile_banner_img %}
+        <div class="section__background section__background--mobile">
+          <img src="{{ block.settings.mobile_banner_img | img_url: '960x' }}" alt="{{ blog.title }}" class="section__background-image">
+        </div>
+      {% endif %}
+
+      <div class="blog__banner-content">
+        <h1 class="blog__banner-title section__title section__title--hero">{{ blog.title }}</h1>
+      </div>
+    </section>
+  {% endif %}
+{% endfor %}
+
+{% comment %} Default Blog Layout {% endcomment %}
+{% if customizedBlog == false %}
+  <h1 class="blog__heading blog__heading--no-banner">{{ blog.title }}</h1>
+{% endif %}
+
+<div class="blog__content js-recipe-search">
+  <div class="search-blog">
+  <form >
+    <i class="icon icon-search"></i>
+    <span><input type="text" class="search-blog__input js-recipe-search-input" name="query" placeholder="{{ 'search.search_all' | prepend: lang_var | t: inside: blog.title }}"/></span>
+    <i class="icon icon-filters"></i>
+  </form>
+</div>
+
+<article class="blog">
+  <div class="blog__articles vue-search-recipes">
+    {% for article in blog.articles %}
+      {% include 'article__tile' %}
+    {% else %}
+      <div class="blog__empty">
+        <p>{{ 'blogs.article.empty' | t }}</p>
+      </div>
+    {% endfor %}
+
+    <div class="load-more">
+      <button class="button js-recipe-load-more" @click="search()">{{ 'section.load_more' | prepend: lang_var | t }}</button>
+    </div>
+  </div>
+</article>
+</div>
+
+{% schema %}
+{
+  "name": "Customize specific blogs",
+  "blocks": [
+    {
+      "type": "image-and-text-below",
+      "name": "Article img & text below",
+      "settings": [
+        {
+          "type": "blog",
+          "id": "handle",
+          "label": "Pick the Blog that you want to customize",
+          "info": "Any non-customized blog will have the default layout"
+        },
+        {
+          "type": "image_picker",
+          "id": "banner_img",
+          "label": "Banner background image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_banner_img",
+          "label": "Banner background image in Mobile"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
