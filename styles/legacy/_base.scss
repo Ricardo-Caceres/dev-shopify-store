@@ -1,0 +1,10 @@
+@include mq-min($bp-md) {
+	.desktop--hidden {
+		display: none !important;
+	}
+}
+@include mq-max($bp-md) {
+	.mobile--hidden {
+		display: none !important;
+	}
+}

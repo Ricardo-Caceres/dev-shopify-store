@@ -21,7 +21,7 @@
 
 	.login__seperator {
 		width: 1px;
-		background-color: $color-secondary-light;
+		background-color: $color-neutral2;
 	}
 
 	.errors {
@@ -68,7 +68,7 @@ main.register,
 main.reset_password {
 	display: block;
 	padding: 0;
-	margin-top: $navbar-height;
+	margin-top: $header_height_mobile;
 }
 
 .login__tabs {
@@ -85,10 +85,10 @@ main.reset_password {
 		}
 
 		&:not(.active) {
-			background-color: $color-secondary-light;
+			background-color: $color-neutral2;
 
 			.login__tabs-button-header {
-				color: $color-text-secondary;
+				color: $color-neutral4;
 			}
 		}
 	}

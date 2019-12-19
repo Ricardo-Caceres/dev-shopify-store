@@ -119,7 +119,7 @@ section.account__main {
 .account__navigation {
 	background-color: $color-white;
 	text-align: center;
-	border-bottom: solid 1px $color-secondary-light;
+	border-bottom: solid 1px $color-neutral2;
 }
 .account__nav-menu {
 	display: inline-block;
@@ -128,9 +128,9 @@ section.account__main {
 		display: inline-block;
 		//position: relative;
 		border: none;
-		font-family: $font-secondary;
+		font-family: $font-heading;
 		font-size: 1.8rem;
-		font-weight: $font-weight-bold;
+		font-weight: 700;
 		letter-spacing: 0.2px;
 		text-transform: uppercase;
 		line-height: normal;
@@ -177,7 +177,7 @@ section.account__main {
 			font-size: 1.6rem;
 		}
 		span {
-			font-weight: $font-weight-normal;
+			font-weight: 400;
 		}
     }
 
@@ -186,7 +186,7 @@ section.account__main {
 	li {
 		display: flex;
 		padding: 7px 0;
-		border-bottom: solid 1px $color-secondary-light;
+		border-bottom: solid 1px $color-neutral2;
 	}
 	.list--favorites-link {
 		flex: 1 1 70%;
@@ -241,7 +241,7 @@ section.account__main {
 	}
 }
 .account__section {
-	border-top: solid 1px $color-secondary-light;
+	border-top: solid 1px $color-neutral2;
 }
 .account__section-header {
 	display: flex;
@@ -257,11 +257,11 @@ section.account__main {
 	display: flex;
 	flex-direction: column;
 	padding: $half-gutter;
-	border-top: solid 1px $color-secondary-light;
+	border-top: solid 1px $color-neutral2;
 	.latest-order {
 		padding: $gutter 0;
 		&:not(:last-child) {
-			border-bottom: solid 1px $color-secondary-light;
+			border-bottom: solid 1px $color-neutral2;
 		}
 	}
 	& > .wrapper {
@@ -346,7 +346,7 @@ section.account__main {
 	font-size: 1.6rem;
 	box-sizing: border-box;
 	height: 100%;
-	border: solid 1px $color-secondary-light;
+	border: solid 1px $color-neutral2;
 	@include mq-max($bp-md) {
 		margin: $half-gutter/2 $half-gutter;
 	}
@@ -374,7 +374,7 @@ section.account__main {
 		}
 	}
 	.subtitle {
-        font-family: $font-secondary;
+        font-family: $font-heading;
         line-height: 1;
     }
     .address-details {
@@ -462,7 +462,7 @@ section.account__main {
 	padding-top: 50px;
 	box-sizing: border-box;
 	-webkit-overflow-scrolling: touch;
-	padding-bottom: $navbar-height-mobile + $banner-height-mobile;
+	padding-bottom: $header_height_mobile;
 
 	.account__flyout-header {
 		display: flex;
@@ -470,7 +470,7 @@ section.account__main {
 		align-items: center;
 		justify-content: space-between;
 		padding: $half-gutter;
-		border-top: solid 1px $color-secondary-light;
+		border-top: solid 1px $color-neutral2;
 		h3 {
 			position: absolute;
 			margin: 0;
@@ -523,7 +523,7 @@ section.account__main {
 				margin: 0;
 				border: none;
 				.flex-th {
-					font-family: $font-secondary;
+					font-family: $font-heading;
 					text-transform: uppercase;
 				}
 			}
@@ -531,12 +531,12 @@ section.account__main {
 		.flex-tr {
 			margin-top: $gutter;
 			flex: 1 0 auto;
-			border-color: $color-secondary-light;
+			border-color: $color-neutral2;
 		}
 		.account__order--wrapper {
 			transition: 0.5s ease-in-out;
 			&.active {
-				background-color: $color-secondary-lighter;
+				background-color: $color-neutral2;
 				transition: 0.5s ease-in-out;
             }
             .account__order .flex-td {
@@ -545,7 +545,7 @@ section.account__main {
 		}
 		.account__order-details--wrapper {
 			display: none;
-			border: solid 1px $color-secondary-light;
+			border: solid 1px $color-neutral2;
 			border-top: none;
 		}
 		.account__order-details {
@@ -558,7 +558,7 @@ section.account__main {
 				flex: 1;
 				margin: 0 $half-gutter;
 				.flex-tr {
-					border-color: $color-secondary-light;
+					border-color: $color-neutral2;
 					border-left: none;
 					border-right: none;
 					border-bottom: none;
@@ -577,14 +577,14 @@ section.account__main {
 			.account__save-for-later {
 				border: 0;
 				border-bottom: solid 1px;
-				font-family: $font-primary;
+				font-family: $font-body;
 				font-size: 12px;
 				border: none;
-				background-color: $color-secondary-lighter;
+				background-color: $color-neutral2;
 			}
 		}
 		span:not(.title) {
-			font-weight: $font-weight-semi-bold;
+			font-weight: 500;
 		}
 	}
 }
@@ -633,10 +633,10 @@ section.account__main {
 	}
 	.latest-order__content {
 		padding: $half-gutter;
-		background-color: $color-secondary-light;
+		background-color: $color-neutral2;
 		font-size: 1.2rem;
 		span {
-			font-weight: $font-weight-bold;
+			font-weight: 700;
 			text-transform: uppercase;
 		}
 		.latest-order__info,
@@ -650,7 +650,7 @@ section.account__main {
 			}
 			.price {
 				font-size: 1.8rem;
-				font-weight: $font-weight-semi-bold;
+				font-weight: 500;
 			}
 		}
 		.latest-order__info {
@@ -685,8 +685,8 @@ section.account__main {
 			background-color: $color-primary;
 			height: 50px;
 			margin-right: 1px;
-			font-family: $font-secondary;
-			font-weight: $font-weight-bold;
+			font-family: $font-heading;
+			font-weight: 700;
 			text-transform: uppercase;
 			line-height: 1;
 			color: $color-white;
@@ -731,7 +731,7 @@ section.account__main {
 			margin: 0;
 		}
 		.subtitle {
-			font-weight: $font-weight-bold;
+			font-weight: 700;
 		}
 		.wrapper {
 			.btn {
