@@ -52,13 +52,14 @@ body {
 
 main {
   flex-grow: 1;
-  padding-top: $header_height_mobile;
+  margin-top: $header_height_mobile;
+  position: relative;
 
   @include mq($from: tablet) {
-    padding-top: $header_height_tablet;
+    margin-top: $header_height_tablet;
   }
 
   @include mq($from: laptop) {
-    padding-top: $header_height_desktop;
+    margin-top: $header_height_desktop;
   }
 }
