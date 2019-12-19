@@ -72,8 +72,5 @@
 //=require partials/tooltip.js
 //=require partials/product__atc.js
 //=require partials/main-search-menu.js
-<<<<<<< HEAD
 //=require partials/recipes-ideas.js
-=======
->>>>>>> MEAT-126 MEAT-127 blog listing integrated
 //=require partials/scroll-to.js
