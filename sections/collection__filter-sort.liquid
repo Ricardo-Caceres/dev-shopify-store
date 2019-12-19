@@ -12,43 +12,43 @@
       sort_orders: [
         {%- if section.settings.recently_ordered_count_desc -%}
           {
-            index: '{{ prefix }}products_recently_ordered_count_desc',
+            index: {{ 'products_recently_ordered_count_desc' | prepend: prefix | json }},
             title: {{ 'collections.sort.recently_ordered_count_desc' | t | json }}
           },
         {%- endif -%}
         {%- if section.settings.price_asc -%}
           {
-            index: '{{ prefix }}products_price_asc',
+            index: {{ 'products_metaprice_asc' | prepend: prefix | json }},
             title: {{ 'collections.sort.price_asc' | t | json }}
           },
         {%- endif -%}
         {%- if section.settings.price_desc -%}
           {
-            index: '{{ prefix }}products_price_desc',
+            index: {{ 'products_metaprice_desc' | prepend: prefix | json }},
             title: {{ 'collections.sort.price_desc' | t | json }}
           },
         {%- endif -%}
         {%- if section.settings.published_at_desc -%}
           {
-            index: '{{ prefix }}published_at_desc',
+            index: {{ 'products_published_at_desc' | prepend: prefix | json }},
             title: {{ 'collections.sort.published_at_desc' | t | json }}
           },
         {%- endif -%}
         {%- if section.settings.published_at_asc -%}
           {
-            index: '{{ prefix }}products_published_at_asc',
+            index: {{ 'products_published_at_asc' | prepend: prefix | json }},
             title: {{ 'collections.sort.published_at_asc' | t | json }}
           },
         {%- endif -%}
         {%- if section.settings.title_asc -%}
           {
-            index: '{{ prefix }}products_title_asc',
+            index: {{ 'products_title_asc' | prepend: prefix | json }},
             title: {{ 'collections.sort.title_asc' | t | json }}
           },
         {%- endif -%}
         {%- if section.settings.title_desc -%}
           {
-            index: '{{ prefix }}products_title_desc',
+            index: {{ 'products_title_desc' | prepend: prefix | json }},
             title: {{ 'collections.sort.title_desc' | t | json }}
           },
         {%- endif -%}
@@ -63,7 +63,7 @@
               },
             {%- when 'meta' -%}
               {
-                facet: 'meta.{{ block.settings.namespace | escape }}.{{ block.settings.key | escape }}',
+                facet: {{ block.settings.key | prepend: '.' | prepend: block.settings.namespace | prepend: 'meta.' | json }},
                 title: {{ block.settings.title | json }}
               },
           {%- endcase -%}
