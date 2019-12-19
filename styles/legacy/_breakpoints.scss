@@ -1,0 +1,31 @@
+// ==============================
+//  VARIABLES
+// ==============================
+
+// Screen Width
+
+$gutter_int: 20px;
+$breakpoint_xl: 1920px;
+$breakpoint_lg: 1280px;
+$breakpoint_md: 996px;
+$breakpoint_sm: 640px;
+$breakpoint_xs: 425px;
+
+$sw-xl: ($breakpoint_xl - $gutter_int);
+$sw-lg: ($breakpoint_lg - $gutter_int);
+$sw-md: ($breakpoint_lg - $gutter_int);
+$sw-sm: ($breakpoint_lg - $gutter_int);
+
+// Break points
+$bp-xl: $breakpoint_xl;
+$bp-lg: $breakpoint_lg;
+$bp-md: $breakpoint_md;
+$bp-sm: $breakpoint_sm;
+$bp-xs: $breakpoint_xs;
+
+$gutter: $gutter_int;
+$half-gutter: $gutter / 2;
+
+// ==============================
+//  END VARIABLES
+// ==============================
