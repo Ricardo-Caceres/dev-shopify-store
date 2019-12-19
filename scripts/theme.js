@@ -19,15 +19,6 @@
 //=require components/cart-fulfillment-types.js
 //=require components/product-search-tile.js
 //=require components/atc-button.js
-
-// ------------------------------
-// MODULES
-// ------------------------------
-//=require components/store-item.js
-
-// ------------------------------
-// MODULES
-// ------------------------------
 //=require components/store-item.js
 
 // ------------------------------
@@ -48,6 +39,7 @@
 //=require modules/customer.js
 //=require modules/fulfillment-type.js
 //=require modules/shipping-schedule.js
+//=require modules/search-state.js
 //=require modules/inventory.js
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js

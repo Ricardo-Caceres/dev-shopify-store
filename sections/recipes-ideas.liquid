@@ -17,7 +17,7 @@
             {% assign related_recipes = related_recipes | plus: 1 %}
 
             <div class="recipes-ideas__slide">
-              <a class="recipes-ideas__slide-link" href="{{ recipe.url }}" title="{{ recipe.title | escape }}">
+              <a class="recipes-ideas__slide-link" href="{{ recipe.url }}" title="{{ recipe.title | escape }}">
                 <img src="{{ recipe | img_url: '320x537', crop: 'center' }}" class="recipes-ideas__slide-img" />
                 <div class="recipes-ideas__slide-title">
                   {{ recipe.title }}
