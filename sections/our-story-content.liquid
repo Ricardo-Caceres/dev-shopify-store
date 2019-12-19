@@ -1,0 +1,95 @@
+{% if section.blocks.size > 0 %}
+  {% comment %} Generate the menu {% endcomment %}
+  {% if section.settings.enable_top_view_menu %}
+    <div class="anchor-menu">
+      <ul class="anchor-menu__content">
+        {% for block in section.blocks %}
+          <li class="anchor-menu__item">
+            <a class="anchor-menu__link js-scroll-to" href="#block{{ block.id }}">
+              {{ block.settings.title | strip_html }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+
+  {% comment %} Generate the content {% endcomment %}
+  <div class="story__wrapper page-content">
+    {% for block in section.blocks %}
+      <section id="block{{ block.id }}" class="story-section">
+          {% include 'story-block' with block.settings %}
+          <div class="divider"></div>
+      </section>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Customizable Page Content",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_top_view_menu",
+      "label": "Add top view menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "blog",
+      "name": "Story Block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Menu Label",
+          "info": "Will display in the menu"
+        },
+        {
+            "type": "image_picker",
+            "id": "story-img",
+            "label": "Story image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile-story-img",
+          "label": "Story image in Mobile"
+        },
+        {
+          "type": "html",
+          "id": "story-content",
+          "label": "Story Block Content",
+          "default": "<h2>Lorem</h2><p>Sed eleifend fermentum tortor sit amet luctus. Curabitur odio tortor, mollis sit amet rutrum in, efficitur sed ligula.</p><p>Vivamus sed ex rhoncus, fermentum libero at, dignissim dolor ipsum.</p><h2>Ipsum</h2><p>Sed eleifend fermentum tortor sit amet luctus. Curabitur odio tortor, mollis sit amet rutrum in, efficitur sed ligula.</p>"
+        },
+        {
+          "type": "select",
+          "id": "text-side",
+          "label": "Text Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "url",
+          "id": "read-story-link",
+          "label": "Story link"
+        },
+        {
+          "type": "text",
+          "id": "read-story-link-text",
+          "label": "Story link text",
+          "default": "Lee mas"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -22,12 +22,12 @@
 </section>
 
 {% if section.settings.enable_top_view_menu %}
-  <div class="blog-menu">
-    <ul class="blog-menu__content">
+  <div class="anchor-menu">
+    <ul class="anchor-menu__content">
       {% for block in section.blocks %}
         {%- assign blog = blogs[block.settings.blog_handle] -%}
-        <li class="blog-menu__item">
-          <a class="blog-menu__link js-scroll-to" href="#block{{ block.id }}">
+        <li class="anchor-menu__item">
+          <a class="anchor-menu__link js-scroll-to" href="#block{{ block.id }}">
             {{- blog.title -}}
           </a>
         </li>
