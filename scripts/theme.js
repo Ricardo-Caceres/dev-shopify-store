@@ -7,12 +7,18 @@
 // ==============================
 
 // ------------------------------
+// MIXINS
+// ------------------------------
+//=require mixins/product-inventory.js
+
+// ------------------------------
 // COMPONENTS
 // ------------------------------
 //=require components/cart-line-item.js
 //=require components/product-quantity-spinner.js
 //=require components/cart-fulfillment-types.js
 //=require components/product-search-tile.js
+//=require components/atc-button.js
 
 // ------------------------------
 // MODULES
@@ -42,11 +48,13 @@
 //=require modules/customer.js
 //=require modules/fulfillment-type.js
 //=require modules/shipping-schedule.js
+//=require modules/inventory.js
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 //=require modules/vue__current-store.js
 //=require modules/vue-search-instances.js
 //=require modules/vue__store-finder.js
+//=require modules/vue-pdp-instances.js
 
 // ------------------------------
 // PARTIALS

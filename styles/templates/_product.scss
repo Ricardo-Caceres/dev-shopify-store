@@ -206,3 +206,12 @@
 .form--product {
   grid-area: form;
 }
+
+.product-atc {
+  opacity: 1;
+  transform: opacity $transition;
+
+  &#{&}--loading {
+    opacity: 0;
+  }
+}
