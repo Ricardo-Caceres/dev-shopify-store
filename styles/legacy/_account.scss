@@ -1,6 +1,10 @@
 section.account__header {
 	min-height: auto;
+	background-image: url(//cdn.shopify.com/s/files/1/2530/7762/files/pexels-photo-235994.png?v=1527014318);
+
 	.section__container {
+		@include wrapper;
+
 		width: 100%;
 		margin: 0;
 		padding-bottom: $gutter;
@@ -592,7 +596,7 @@ section.account__main {
 .account__main #addresses {
 	.account__address-tile {
 		width: 100%;
-		height: 390px;
+		min-height: 390px;
 	}
 	.btn-add-address {
 		display: block;

@@ -12,14 +12,12 @@
 {% if customer.orders.size > 0 %}
 	{% assign ordered_products = customer.orders | map: 'line_items' | map: 'product' %}
 	{% assign printed_product_list = '' | split: '' %}
-	<ol class="collection-list">
+	<ol class="collection__products">
 		{% for product in ordered_products %}
 			{% if product.id == blank %}{% continue %}{% endif %}
 			{% comment %} ^ Skip the products that don't exist anymore {% endcomment %}
 			{% unless printed_product_list contains product.id %}
-				<li class="product__item" value="{{ forloop.index }}">
-					{% include 'product_tile' with product %}
-				</li>
+				{% include 'product__tile' with product %}
 				{% assign printed_product_list = product.id | concat: printed_product_list %}
 			{% endunless %}
 		{% endfor %}

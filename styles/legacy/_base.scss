@@ -8,3 +8,22 @@
 		display: none !important;
 	}
 }
+
+// IE11 flex workaround
+.ie-section__wrapper {
+	display: flex;
+	flex-flow: column wrap;
+	align-items: center;
+	justify-content: center;
+	min-height: 300px;
+	width: 100%;
+
+	.shopify-section:first-child .section--video-full-screen & {
+		justify-content: flex-start;
+	}
+
+	.section--video &,
+	.section--video-full-screen & {
+		min-height: auto;
+	}
+}

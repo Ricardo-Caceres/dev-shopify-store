@@ -19,7 +19,7 @@
 				<div class="account__dashboard-header">
 					<a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
 					<div class="wrapper">
-						<i class="icon icon-account"></i>
+						{%- include 'icon' with 'account' -%}
 						<h2>{{ 'customer.account.header' | t: shop_name: "Wild Fork"}}</h2>
 					</div>
 					<a href="/account/logout">{{ 'customer.login.logout' | t }}</a>
@@ -216,8 +216,10 @@
 <div id="mobile_orders" class="account__flyout js-flyout-old {% if settings.store_locator %} banner-offset--mobile {% endif %}desktop--hidden" data-flyout-options='{"max":"996"}'>
 	<div class="account__flyout-header">
 		<div class="wrapper">
-			<i class="icon icon-chevron-left" data-flyout-close="mobile_orders"></i>
-			<i class="icon icon-account"></i>
+			<button type="button" data-flyout-close="mobile_orders">
+				{%- include 'icon' with 'left-arrow' -%}
+			</button>
+			{%- include 'icon' with 'account' -%}
 		</div>
 		<h3>{{ 'customer.account.orders.title' | t }}</h3>
 		<a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
@@ -253,8 +255,10 @@
 <div id="mobile_addresses" class="account__flyout js-flyout-old {% if settings.store_locator %} banner-offset--mobile {% endif %}desktop--hidden" data-flyout-options='{"max":"996"}'>
 	<div class="account__flyout-header">
 		<div class="wrapper">
-			<i class="icon icon-chevron-left" data-flyout-close="mobile_addresses"></i>
-			<i class="icon icon-account"></i>
+			<button type="button" data-flyout-close="mobile_addresses">
+				{%- include 'icon' with 'left-arrow' -%}
+			</button>
+			{%- include 'icon' with 'account' -%}
 		</div>
 		<h3>{{ 'customer.account.view_addresses' | t }}</h3>
 		<a href="">{{ 'customer.account.help' | t }}</a>
@@ -281,7 +285,9 @@
 		<div id="mobile_addresses_edit_{{ customer.default_address.id }}" class="account__flyout js-flyout-old{% if settings.store_locator %} banner-offset--mobile{% endif %}" data-flyout-options='{"max":"996"}'>
 			<div class="account__flyout-header">
 				<div class="wrapper">
-					<i class="icon icon-chevron-left" data-flyout-close="mobile_addresses_edit_{{ customer.default_address.id }}"></i>
+					<button type="button" data-flyout-close="mobile_addresses_edit_{{ customer.default_address.id }}">
+						{%- include 'icon' with 'left-arrow' -%}
+					</button>
 				</div>
 				<h3>{{ 'customer.account.edit_address' | t }}</h3>
 				<a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
@@ -311,7 +317,9 @@
 				<div id="mobile_addresses_edit_{{ address.id }}" class="account__flyout js-flyout-old{% if settings.store_locator %} banner-offset--mobile{% endif %}" data-flyout-options='{"max":"996"}'>
 					<div class="account__flyout-header">
 						<div class="wrapper">
-							<i class="icon icon-chevron-left" data-flyout-close="mobile_addresses_edit_{{ address.id }}"></i>
+							<button type="button" data-flyout-close="mobile_addresses_edit_{{ address.id }}">
+								{%- include 'icon' with 'left-arrow' -%}
+							</button>
 						</div>
 						<h3>{{ 'customer.account.edit_address' | t }}</h3>
 						<a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
@@ -330,7 +338,9 @@
 		<div id="mobile_addresses_new" class="account__flyout js-flyout-old{% if settings.store_locator %} banner-offset--mobile{% endif %}" data-flyout-options='{"max":"996"}'>
 			<div class="account__flyout-header">
 				<div class="wrapper">
-					<i class="icon icon-chevron-left" data-flyout-close="mobile_addresses_new"></i>
+					<button type="button" data-flyout-close="mobile_addresses_new">
+						{%- include 'icon' with 'left-arrow' -%}
+					</button>
 				</div>
 				<h3>{{ 'general.address.add_new_address' | t }}</h3>
 				<a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
@@ -347,8 +357,10 @@
 <div id="mobile_favorites" class="account__flyout js-flyout-old {% if settings.store_locator %} banner-offset--mobile {% endif %}desktop--hidden" data-flyout-options='{"max":"996"}'>
 	<div class="account__flyout-header">
 		<div class="wrapper">
-			<i class="icon icon-chevron-left" data-flyout-close="mobile_favorites"></i>
-			<i class="icon icon-account"></i>
+			<button type="button" data-flyout-close="mobile_favorites">
+				{%- include 'icon' with 'left-arrow' -%}
+			</button>
+			{%- include 'icon' with 'account' -%}
 		</div>
 		<h3>{{ 'customer.account.my_favorites' | t }}</h3>
 		<a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
