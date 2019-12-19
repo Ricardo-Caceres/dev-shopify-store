@@ -1,29 +1,20 @@
-{%- comment -%}
+<section class="account__section--login js-login-page{% if settings.store_locator %} banner-offset--mobile{% endif %}">
 
-Default customer login template.
+	{% section 'account-header' %}
 
-Documentation: https://help.shopify.com/en/themes/development/templates/customers-login
+	<div class="login__tabs desktop--hidden">
+		<button class="login__tabs-button active js-tab-button" data-for=".js-login-tab"><h2 class="login__tabs-button-header">{{ 'customer.login.title' | prepend: lang_var | t }}</h2></button>
+		<button class="login__tabs-button js-tab-button" data-for=".js-register-tab"><h2 class="login__tabs-button-header">{{ 'customer.register.title' | prepend: lang_var | t }}</h2></button>
+	</div>
+	<div class="container account__address">
+		<div class="account__form account__form--login js-tab js-login-tab">
+			{% include 'account-login' %}
+		</div>
+		<div class="account__form account__form--register js-tab js-register-tab">
+			{% include 'account-register' %}
+		</div>
 
-{%- endcomment -%}
+	</div>
 
-<article class="customer-login">
-  <h1 class="customer-login__title">{{ 'customer.login.title' | t }}</h1>
-
-  <div class="customer-login__login">
-    {% include 'form--customer_login' %}
-  </div>
-
-  <div class="customer-login__recover">
-    {% include 'form--recover_customer_password' %}
-  </div>
-
-  {% comment %}
-    If accounts are set as optional, the following will be shown as an option
-    during checkout, not on the default /login page.
-  {% endcomment %}
-  {% if shop.checkout.guest_login %}
-    <div class="customer-login__guest">
-      {% include 'form--guest_login' %}
-    </div>
-  {% endif %}
-</article>
+	<a href="/pages/my-membership" class="btn btn__primary--light account__cta-footer">{{ 'customer.login.benefits' | prepend: lang_var | t }}</a>
+</section>
