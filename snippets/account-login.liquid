@@ -1,6 +1,8 @@
+{% include '_locale' %}
+
 {% capture login_form %}
 	{% form 'customer_login' %}
-		<h2 class="mobile--hidden">{{ 'customer.login.title' | t }}</h2>
+		<h2 class="mobile--hidden">{{ 'customer.login.title' | prepend: lang_var | t }}</h2>
 
 		{% if template contains 'login' %}
 			{% include 'account-form-errors' %}
@@ -15,7 +17,7 @@
 				autocomplete="on"
 				autocapitalize="off"
 				{% if template contains 'login' %}autofocus{% endif %} />
-			<label for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
+			<label for="CustomerEmail">{{ 'customer.login.email' | prepend: lang_var | t }}</label>
 		</div>
 		{% if form.password_needed %}
 			<div class="input-group">
@@ -23,17 +25,17 @@
 					name="customer[password]"
 					id="CustomerPassword"
 					class="text-input{% if form.errors contains 'password' and template contains 'login' %} input-error{% endif %}" />
-				<label for="CustomerPassword">{{ 'customer.login.password' | t }}</label>
+				<label for="CustomerPassword">{{ 'customer.login.password' | prepend: lang_var | t }}</label>
 			</div>
 		{% endif %}
 
 		{% if form.password_needed %}
 			<div class="account__form--recovery-link">
-				<a href="#recover" class="js-recover-open">{{ 'customer.login.forgot_password' | t }}</a>
+				<a href="#recover" class="js-recover-open">{{ 'customer.login.forgot_password' | prepend: lang_var | t }}</a>
 			</div>
 		{% endif %}
 
-		<input type="submit" class="btn btn__primary btn--login" value="{{ 'customer.login.sign_in' | t }}" />
+		<input type="submit" class="btn btn__primary btn--login" value="{{ 'customer.login.sign_in' | prepend: lang_var | t }}" />
 	{% endform %}
 {% endcapture %}
 
@@ -43,12 +45,12 @@
 			{% assign show_recovery_form = true %}
 		{% endif %}
 
-		<h2>{{ 'customer.reset_password.title' | t }}</h2>
+		<h2>{{ 'customer.password_recovery.title' | prepend: lang_var | t }}</h2>
 
 		{% include 'account-form-errors' %}
 
 		{% if form.posted_successfully? %}
-			<p class="reset-password-success">{{ 'customer.reset_password.success' | t }}</p>
+			<p class="reset-password-success">{{ 'customer.password_recovery.success' | prepend: lang_var | t }}</p>
 		{% endif %}
 
 		<div class="input-group">
@@ -59,13 +61,13 @@
 				autocapitalize="off"
 				autocomplete="on"
 				class="text-input js-open-focus" />
-			<label for="RecoverEmail">{{ 'customer.reset_password.email' | t }}</label>
+			<label for="RecoverEmail">{{ 'customer.password_recovery.email' | prepend: lang_var | t }}</label>
 		</div>
 
 		<div class="login__form-recovery-buttons">
-			<input type="submit" class="btn btn__primary btn--login" value="{{ 'customer.reset_password.submit' | t }}" />
+			<input type="submit" class="btn btn__primary btn--login" value="{{ 'customer.password_recovery.submit' | prepend: lang_var | t }}" />
 			<button type="button" class="btn btn__feature btn--login js-recover-close" id="HideRecoverPasswordLink">
-				{{ 'customer.reset_password.cancel' | t }}
+				{{ 'customer.password_recovery.cancel' | prepend: lang_var | t }}
 			</button>
 		</div>
 	{% endform %}

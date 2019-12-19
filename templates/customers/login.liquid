@@ -1,20 +1,17 @@
+{% include '_locale' %}
+
 <section class="account__section--login js-login-page{% if settings.store_locator %} banner-offset--mobile{% endif %}">
-
-	{% section 'account-header' %}
-
 	<div class="login__tabs desktop--hidden">
-		<button class="login__tabs-button active js-tab-button" data-for=".js-login-tab"><h2 class="login__tabs-button-header">{{ 'customer.login.title' | t }}</h2></button>
-		<button class="login__tabs-button js-tab-button" data-for=".js-register-tab"><h2 class="login__tabs-button-header">{{ 'customer.register.title' | t }}</h2></button>
+		<button class="login__tabs-button active js-tab-button" data-for=".js-login-tab"><h2 class="login__tabs-button-header">{{ 'customer.login.title' | prepend: lang_var | t }}</h2></button>
+		<button class="login__tabs-button js-tab-button" data-for=".js-register-tab"><h2 class="login__tabs-button-header">{{ 'customer.register.title' | prepend: lang_var | t }}</h2></button>
 	</div>
 	<div class="container account__address">
 		<div class="account__form account__form--login js-tab js-login-tab">
 			{% include 'account-login' %}
 		</div>
+		<div class="login__seperator mobile--hidden"></div>
 		<div class="account__form account__form--register js-tab js-register-tab">
 			{% include 'account-register' %}
 		</div>
-
 	</div>
-
-	<a href="/pages/my-membership" class="btn btn__primary--light account__cta-footer">{{ 'customer.login.benefits' | t }}</a>
 </section>
