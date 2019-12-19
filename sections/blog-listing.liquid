@@ -40,7 +40,7 @@
 {% for block in section.blocks %}
   {% assign blog = blogs[block.settings.blog_handle] %}
   <section id="block{{ block.id }}" class="blog">
-    {% include 'block--blog__preview' with block.settings %}
+    {% include 'block--blog_preview' with block.settings %}
   </section>
 {% endfor %}
 
