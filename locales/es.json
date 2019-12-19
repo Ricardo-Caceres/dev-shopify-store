@@ -319,15 +319,24 @@
       "subtext": "Ingrese una nueva contraseña para {{ email }}",
       "password": "Contraseña",
       "password_confirm": "Confirmar contraseña",
-      "submit": "Restablecer contraseña"
+      "submit": "Restablecer contraseña",
+      "email": "Dirección de correo electrónico",
+      "cancel": "Cancelar",
+      "success": "e ha enviado un enlace de restablecimiento a su correo electrónico."
     },
     "register": {
       "title": "Crear cuenta",
+      "subtitle": "El registro hace que el pago sea rápido y fácil y guarda la información de su pedido en su cuenta.",
       "first_name": "Nombre",
       "last_name": "Apellido",
       "email": "Correo electrónico",
       "password": "Contraseña",
-      "submit": "Crear"
+      "password_confirm": "Confirmar contraseña",
+      "submit": "Crear",
+      "sign_up": "Regístrate",
+      "login": "¿Ya tienes una cuenta?",
+      "newsletter": "Suscríbase para recibir correos electrónicos promocionales ocasionales. No compartiremos su información personal.",
+      "benefits": "Ver todos los beneficios"
     }
   },
   "layout": {

@@ -306,15 +306,24 @@
       "subtext": "Enter a new password for {{ email }}",
       "password": "Password",
       "password_confirm": "Confirm Password",
-      "submit": "Reset Password"
+      "submit": "Reset Password",
+      "email": "Email Address",
+      "cancel": "Cancel",
+      "success": "A reset link has been sent to your email"
     },
     "register": {
       "title": "Create Account",
+      "subtitle": "Registering makes checkout fast and easy and saves your order information in your account.",
       "first_name": "First Name",
       "last_name": "Last Name",
       "email": "Email",
       "password": "Password",
-      "submit": "Create"
+      "password_confirm": "Confirm Password",
+      "submit": "Create",
+      "sign_up": "Sign up",
+      "login": "Already have an account?",
+      "newsletter": "Subscribe to receive occasional promotional emails. We will not share your personal information.",
+      "benefits": "See all benefits"
     }
   },
   "layout": {
