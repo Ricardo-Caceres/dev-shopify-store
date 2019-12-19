@@ -27,3 +27,28 @@
 		min-height: auto;
 	}
 }
+
+.breadcrumbs {
+	background-color: $color-white;
+	padding: 30px $gutter;
+	width: 100%;
+	box-sizing: border-box;
+	border-bottom: solid 1px $color-neutral2;
+
+	&.breadcrumbs--locator {
+		border-top: solid 1px $color-neutral2;
+		border-bottom: 0;
+
+		.breadcrumb {
+			margin: 0;
+		}
+	}
+
+	a {
+		text-transform: uppercase;
+		letter-spacing: 0.5px;
+		font-size: 1.2rem;
+		border: none;
+		font-weight: 500;
+	}
+}

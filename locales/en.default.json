@@ -105,6 +105,14 @@
       "edit": "Edit",
       "delete": "Delete",
       "add_new_address": "Add New Address"
+    },
+    "delivery": {
+      "headline": "",
+      "text_html": "",
+      "delivery_date_time": "Delivery Date\/Time",
+      "delivery_note": "",
+      "delivery_window": "Between {{ window_start }} - {{ window_end }}",
+      "track_shipment": "Track Shipment"
     }
   },
   "header": {
