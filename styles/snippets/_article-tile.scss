@@ -1,0 +1,30 @@
+.article-tile {
+  margin-bottom: 40px;
+  text-align: center;
+
+  @include mq($from: tablet) {
+    padding: 0 1.250rem;
+    width: 50%;
+  }
+
+  @include mq($from: tablet-w) {
+    width: 33.3333%;
+  }
+
+  &__img-link  {
+    display: inline-block;
+    margin-bottom: 1.250rem;
+  }
+
+  &__img {
+    display: block;
+  }
+
+  &__title {
+    margin: 0 0 1.250rem;
+
+    a {
+      text-decoration: none;
+    }
+  }
+}

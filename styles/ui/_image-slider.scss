@@ -37,6 +37,50 @@
     }
   }
 
+  &--alt-arrows {
+    .image-slider__arrows {
+      @include mq($until: tablet) {
+        display: none;
+      }
+
+      .slick-arrow {
+        background: none;
+        width: 5.625rem;
+        height: 5.625rem;
+        overflow: hidden;
+        z-index: 3;
+
+        &::after {
+          border-color: $color-neutral4;
+          border-bottom-left-radius: 0.625rem;
+          border-width: 0 0 2px 2px;
+          width: 3.750rem;
+          height: 3.750rem;
+        }
+
+        &.slick-prev {
+          @include mq($from: tablet) {
+            left: 0
+          }
+
+          @include mq($from: laptop) {
+            left: 0.938rem;
+          }
+        }
+
+        &.slick-next {
+          @include mq($from: tablet) {
+            right: 0;
+          }
+
+          @include mq($from: laptop) {
+            right: 0.938rem;
+          }
+        }
+      }
+    }
+  }
+
   .slick-dots {
     @include ul--discrete;
 

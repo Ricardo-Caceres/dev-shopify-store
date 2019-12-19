@@ -89,6 +89,9 @@
       },
       is_gallery() {
         return this.images.length > 1;
+      },
+      product_id() {
+        return parseInt(this.hit.id);
       }
     },
     mounted() {

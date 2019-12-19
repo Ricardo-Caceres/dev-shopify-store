@@ -50,6 +50,7 @@
 @import './snippets/header/_mega-menu.scss';
 @import './snippets/header/_mega-menu-header.scss';
 @import './snippets/header/_mega-menu-subitems.scss';
+@import './snippets/header/_notification-bar.scss';
 @import './snippets/_newsletter.scss';
 @import './snippets/_footer-blocks.scss';
 @import './snippets/_footer-social.scss';
@@ -79,6 +80,9 @@
 @import './snippets/_store.scss';
 @import './snippets/_store-view.scss';
 @import './snippets/_collection__pagination.scss';
+@import './snippets/_anchor-menu.scss';
+@import './snippets/_article-tile.scss';
+@import './snippets/_story.scss';
 
 // ------------------------------
 //  SECTIONS
@@ -89,6 +93,7 @@
 @import './snippets/_featured-collection.scss';
 @import './snippets/_product-details.scss';
 @import './snippets/_product-hero.scss';
+@import './snippets/_recipes-ideas.scss';
 
 // ------------------------------
 //  TEMPLATES

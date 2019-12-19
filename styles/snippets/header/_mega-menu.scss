@@ -87,6 +87,12 @@
     content: none;
   }
 
+  @include mq($from: tablet) {
+    &--has-children:last-child &__title::after {
+      content: '';
+    }
+  }
+
   &__title {
     margin: 0;
     position: relative;

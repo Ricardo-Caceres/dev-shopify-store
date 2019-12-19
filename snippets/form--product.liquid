@@ -11,7 +11,7 @@ Objects Referenced:
 {%- endcomment -%}
 
 {%- assign form_id = 'ProductForm' -%}
-{%- assign form_class = 'form form--product js-product-form' -%}
+{%- assign form_class = 'form form--product vue-product-form' -%}
 
 {% form 'product', product, id: form_id, class: form_class, data-product-id: product.id %}
   {% assign current_variant = product.selected_or_first_available_variant %}
@@ -39,32 +39,11 @@ Objects Referenced:
     <input type="hidden" name="id" value="{{ current_variant.id }}">
   {% endunless %}
 
-  {%- if current_variant.inventory_management -%}
-    {%- assign max_quantity = current_variant.inventory_quantity -%}
-  {%- else -%}
-    {%- assign max_quantity = 10 -%}
-  {%- endif -%}
-
-  <div class="form__field product__input-wrapper qty-spinner js-qty">
-    {% assign field_id = form_id | append: '-Quantity' %}
-    <button class="qty-spinner__action qty-spinner__action--minus" data-role="minus"></button>
-    <input type="number"
-      class="product__qty-input qty-spinner__input"
-      data-role="input"
-      name="quantity"
-      id="{{ field_id }}"
-      value="1"
-      min="1"
-      max="{{ max_quantity }}"
-      pattern="[0-9]*">
-    <button class="qty-spinner__action qty-spinner__action--plus" data-role="plus"></button>
-  </div>
+  <product-quantity-spinner :product_id="product_id"></product-quantity-spinner>
 
   {%- include 'product__line-item-properties' -%}
 
   <div class="form__actions">
-    <button type="submit" class="button button--secondary" id="{{ form_id}}-AddToCart" name="add" {%- unless current_variant.available %} disabled {%- endunless -%}>
-      {{- 'products.product.add_to_cart' | t -}}
-    </button>
+    <atc-button :product_id="product_id"></atc-button>
   </div>
 {% endform %}

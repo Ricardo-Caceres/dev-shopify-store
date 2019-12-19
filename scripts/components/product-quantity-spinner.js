@@ -1,24 +1,18 @@
 ((theme, Vue, $) => {
-  /**
-   * A vue component for a number spinner
-   * for a product's quantity
-   */
-  Vue.component('product-quantity-spinner', {
+  const quantity_mixin = {
+    mixins: [theme.inventory_mixin],
     data() {
       return {
-        min: 1
-      };
-    },
-    props: {
-      item: { type: Object, required: true }
+        min: 1,
+      }
     },
     computed: {
       max() {
-        return (this.item.properties && parseInt(this.item.properties._inventory)) || Number.MAX_SAFE_INTEGER;
+        return this.inventory
       },
       quantity: {
         get() {
-          return this.item.quantity;
+          return this.current_quantity;
         },
         set(value) {
           let requested_quantity = parseInt(value);
@@ -30,18 +24,14 @@
 
           let new_quantity = theme.utils.coerce(requested_quantity, this.min, this.max);
 
-          if (new_quantity === this.item.quantity) {
+          if (new_quantity === this.current_quantity) {
             this.$forceUpdate(); // Need to force update to propagate canceled changes to input elements
             return;
           }
 
-          this.item.quantity = new_quantity;
-          this.debouncedUpdate();
+          this.current_quantity = new_quantity;
         }
       }
-    },
-    created() {
-      this.debouncedUpdate = $.debounce(500, this.updateItem);
     },
     methods: {
       increment() {
@@ -49,7 +39,54 @@
       },
       decrement() {
         this.quantity -= 1;
+      }
+    }
+  };
+
+  /**
+   * A vue component for a number spinner
+   * for a line item's quantity
+   */
+  Vue.component('product-quantity-spinner', {
+    mixins: [quantity_mixin],
+    props: {
+      product_id: { type: Number, required: true }
+    },
+    data() {
+      return {
+        current_quantity: 1
+      }
+    },
+    template: "#vue-quantity-spinner"
+  });
+
+  /**
+   * A vue component for a number spinner
+   * for a line item's quantity
+   */
+  Vue.component('lineitem-quantity-spinner', {
+    mixins: [quantity_mixin],
+    props: {
+      item: { type: Object, required: true }
+    },
+    computed: {
+      current_quantity: {
+        get() {
+          return this.item.quantity;
+        },
+        set(value) {
+          this.item.quantity = value;
+          this.debouncedUpdate();
+        }
       },
+      product_id() {
+        return this.item.product_id;
+      }
+    },
+    created() {
+      this.debouncedUpdate = $.debounce(500, this.updateItem);
+    },
+    methods: {
       updateItem() {
         theme.cart.update({
           id: this.item.key, quantity: this.quantity

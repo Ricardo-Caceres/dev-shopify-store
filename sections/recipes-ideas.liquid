@@ -1,0 +1,97 @@
+{% assign recipes = blogs[section.settings.recipe_blog_name] %}
+{% assign related_recipes = 0 %}
+{% assign min_recipe_blocks = 4 %}
+
+<section id="recipes" class="recipes-ideas js-scroll-reveal js-recipes-ideas">
+  <div class="recipes-ideas__content image-slider image-slider--alt-arrows">
+    <h2 class="recipes-ideas__title">{{ 'recipes.title' | t }}</h2>
+
+    {% if recipes.articles.size > 0 %}
+      <div class="image-slider__arrows js-arrows"></div>
+      <div
+        class="recipes-ideas__slider js-slider"
+        data-autoplay-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+      >
+        {%- for recipe in recipes.articles -%}
+          {% if recipe.tags contains product.handle %}
+            {% assign related_recipes = related_recipes | plus: 1 %}
+
+            <div class="recipes-ideas__slide">
+              <a class="recipes-ideas__slide-link" href="{{ recipe.url }}" title="{{ recipe.title | escape }}">
+                <img src="{{ recipe | img_url: '320x537', crop: 'center' }}" class="recipes-ideas__slide-img" />
+                <div class="recipes-ideas__slide-title">
+                  {{ recipe.title }}
+                </div>
+              </a>
+            </div>
+          {% endif %}
+        {%- endfor -%}
+
+        {% comment %}
+          This next block fills in the PDP Recipes slider to at least 3 recipe suggestions if
+          there are less than 3 related recipes
+        {% endcomment %}
+        {% if related_recipes < min_recipe_blocks %}
+          {% for recipe in recipes.articles %}
+            {% if related_recipes == min_recipe_blocks %}
+              {% break %}
+            {% else %}
+              {% unless recipe.tags contains product.handle %}
+                <div class="recipes-ideas__slide">
+                  <a class="recipes-ideas__slide-link" href="{{ recipe.url }}" title="{{ recipe.title }}">
+                    <img src="{{ recipe | img_url: '320x537', crop: 'center' }}" class="recipes-ideas__slide-img" />
+                    <div class="recipes-ideas__slide-title">
+                      {{ recipe.title }}
+                    </div>
+                  </a>
+                </div>
+                {% assign related_recipes = related_recipes | plus: 1 %}
+              {% endunless %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+
+      </div>
+    {% endif %}
+
+    {% unless section.settings.more_recipes_url == blank %}
+      <div class="recipes-ideas__cta-wrapper">
+        <span class="recipes-ideas__title">{{ 'recipes.cta_header' | t }}</span>
+        <a href="{{ section.settings.more_recipes_url }}" class="button" title="{{ 'recipes.cta_text' | t }}">
+          {{ 'recipes.cta_text' | t }}
+        </a>
+      </div>
+    {% endunless %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Recipes ideas",
+  "settings": [
+    {
+      "type": "text",
+      "id": "recipe_blog_name",
+      "label": "Blog handle of Product Recipes",
+      "default": "Recipes"
+    },
+    {
+      "type": "url",
+      "id": "more_recipes_url",
+      "label": "More Recipes Link",
+      "info": "If left blank, button won't be displayed"
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "unit": "s",
+      "label": "Autoplay Speed",
+      "default": 0,
+      "info": "Time between slide transitions. Set to 0 to disable autoplay."
+    }
+  ]
+}
+{% endschema %}

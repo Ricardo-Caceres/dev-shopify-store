@@ -16,11 +16,16 @@
 
   @include transition($transition, opacity, transform, visibility);
 
+
   @include mq($from: tablet) {
     left: auto;
-    top: 6em;
+    top: 4.5em;
     max-width: none;
     transform: translateY(-10%);
+  }
+
+  @include mq($from: laptop) {
+    top: 6em;
   }
 
   &.is-shown {
