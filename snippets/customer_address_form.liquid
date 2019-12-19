@@ -1,0 +1,151 @@
+{%- assign address = address | default: customer.new_address -%}
+{%- capture form_id -%}{% include 'unique_number_generator' %}{%- endcapture -%}
+<div class="account__address">
+	<div class="account__address-wrapper">
+		<i class="icon icon-x modal-close js-close-modal mobile--hidden"></i>
+		<h2>{% if address.id %}{{ 'customer.address.edit_address' | t }}{% else %}{{ 'customer.address.add_new_address' | t }}{% endif %}</h2>
+		{%- form 'customer_address', address -%}
+			<div class="input-group" style="display:none">
+				<!-- TODO: Address labels -->
+				<input type="text"
+					name=""
+					id="address_label_{{ form_id }}"
+					class="text-input"
+					autocapitalize="words"
+					maxlength="50" />
+				<label for="address_label_{{ form_id}}">{{ 'customer.address.address_label' | t }}</label>
+			</div>
+			<div class="input-group--checkbox">
+				<input type="checkbox" name="address[default]" id="address_default_{{ form_id }}" class="js-set-default-checkbox" data-default="{% if address.id == customer.default_address.id %}checked{% else %}unchecked{% endif %}"{% if address.id == customer.default_address.id %} checked{% endif %} />
+				<label for="address_default_{{ form_id }}">{% if address.id == customer.default_address.id %}{{ 'customer.address.my_primary_address' | t }}{% else %}{{ 'customer.address.make_my_primary_address' | t }}{% endif %}</label>
+			</div>
+			<div class="input-group">
+				<input type="text"
+					name="address[first_name]"
+					id="address_first_name_{{ form_id }}"
+					value="{{ form.first_name }}"
+					class="text-input js-set-default"
+					autocapitalize="words"
+					maxlength="50"
+					required
+					data-default="{{ form.first_name }}" />
+				<label for="address_first_name_{{ form_id }}">{{ 'customer.address.first_name' | t }}</label>
+			</div>
+			<div class="input-group">
+				<input type="text"
+					name="address[last_name]"
+					id="address_last_name_{{ form_id }}"
+					value="{{ form.last_name }}"
+					class="text-input js-set-default"
+					autocapitalize="words"
+					maxlength="50"
+					required
+					data-default="{{ form.last_name }}" />
+				<label for="address_last_name_{{ form_id }}">{{ 'customer.address.last_name' | t }}</label>
+			</div>
+			<div class="input-group">
+				<input type="text"
+					name="address[company]"
+					id="address_company_{{ form_id }}"
+					value="{{ form.company }}"
+					class="text-input js-set-default"
+					autocapitalize="words"
+					maxlength="50"
+					data-default="{{ form.company }}" />
+				<label for="address_company_{{ form_id }}">{{ 'customer.address.company' | t }}</label>
+			</div>
+			<div class="input-group">
+				<input type="text"
+					name="address[address1]"
+					id="address_line1_{{ form_id }}"
+					value="{{ form.address1 }}"
+					class="text-input js-set-default"
+					autocapitalize="words"
+					maxlength="50"
+					required
+					data-default="{{ form.address1 }}" />
+				<label for="address_line1_{{ form_id }}">{{ 'customer.address.address_number' | t: number: 1 }}</label>
+			</div>
+			<div class="input-group">
+				<input type="text"
+					name="address[address2]"
+					id="address_line2_{{ form_id }}"
+					value="{{ form.address2 }}"
+					class="text-input js-set-default"
+					autocapitalize="words"
+					maxlength="50"
+					data-default="{{ form.address2 }}" />
+				<label for="address_line2_{{ form_id }}">{{ 'customer.address.address_number' | t: number: 2 }}</label>
+			</div>
+			<div class="input-group">
+				<input type="text"
+					name="address[city]"
+					id="address_city_{{ form_id }}"
+					value="{{ form.city }}"
+					class="text-input js-set-default"
+					autocapitalize="words"
+					maxlength="50"
+					required
+					data-default="{{ form.city }}" />
+				<label for="address_city_{{ form_id }}">{{ 'customer.address.city' | t }}</label>
+			</div>
+			<div class="input-group" id="address_province_container_{{ form_id }}">
+				<div class="select-wrapper">
+					<label for="address_province_{{ form_id }}">{{ 'customer.address.state' | t }}</label>
+					<select
+						readonly
+						name="address[province]"
+						id="address_province_{{ form_id }}"
+						data-default="Florida"
+						required>
+						<option value="Florida">Florida</option>
+					</select>
+				</div>
+			</div>
+			<div class="input-group">
+				<div class="select-wrapper">
+					<label for="address_country_{{ form_id }}">{{ 'customer.address.country' | t }}</label>
+					<select
+						readonly="true"
+						name="address[country]"
+						id="address_country_{{ form_id }}"
+						data-default="United States"
+						required>
+						<option value="United States" data-provinces="[["Florida","Florida"]]">United States</option>
+					</select>
+				</div>
+			</div>
+			<div class="input-group">
+				<input type="text"
+					name="address[zip]"
+					id="address_zip_{{ form_id }}"
+					value="{{ form.zip }}"
+					class="text-input js-set-default"
+					autocapitalize="characters"
+					maxlength="12"
+					required
+					data-default="{{ form.zip }}" />
+				<label for="address_zip_{{ form_id }}">{{ 'customer.address.zipcode' | t }}</label>
+			</div>
+			<div class="input-group">
+				<input type="tel"
+					name="address[phone]"
+					id="address_phone_{{ form_id }}"
+					value="{{ form.phone }}"
+					class="text-input js-set-default"
+					pattern="^\d{3}-\d{3}-\d{4}$"
+					title="Ten digit phone number"
+					minlength="12"
+					maxlength="12"
+					data-default="{{ form.phone }}" />
+				<label for="address_phone_{{ form_id }}">{{ 'customer.address.phone_number' | t }}</label>
+			</div>
+			<div class="wrapper">
+				<button type="button" class="btn btn__feature btn-address-cancel js-close-modal"{% if data != blank %}{{ data }}{% endif %}>{{ 'customer.address.cancel' | t }}</button>
+				<input type="submit" class="btn btn__primary" value="Save" />
+			</div>
+		{%- endform -%}
+	</div>
+</div>
+{%- assign address = blank -%}
+{%- assign form_id = blank -%}

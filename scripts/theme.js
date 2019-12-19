@@ -75,3 +75,9 @@
 //=require partials/notification-bar.js
 //=require partials/recipes-ideas.js
 //=require partials/login.js
+//=require partials/account.js
+
+// ------------------------------
+// LEGACY
+// ------------------------------
+//=require legacy/flyout.js

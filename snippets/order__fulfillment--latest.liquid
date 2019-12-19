@@ -1,0 +1,36 @@
+{%- assign window_start = order.attributes.availability_window_start -%}
+{%- assign window_end = order.attributes.availability_window_end -%}
+{%- assign estimated_delivery = order.attributes.estimated_delivery -%}
+
+<div class="latest-order__info">
+  {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
+    <div class="info-tile delivery-pickup">
+      <i class="icon icon-pin"></i>
+      <span>{{ 'customer.latest_order.pickup' | prepend: lang_var | t }}</span>
+    </div>
+  {%- else -%}
+    <div class="info-tile delivery-pickup">
+      <i class="icon icon-truck"></i>
+      <span>{{ 'customer.latest_order.delivery' | prepend: lang_var | t }}</span>
+    </div>
+  {%- endif -%}
+  {%- unless window_start == blank and window_end == blank and estimated_delivery == blank -%}
+    {%- if order.attributes.fulfillment_type == 'local' or order.attributes.fulfillment_type == 'in_store_pickup' -%}
+      <div class="info-tile date">{{ window_start | date: '%^b' }}<span>{{ window_start | date: '%d' }}</span></div>
+      <div class="info-tile time">
+        <span>{{ window_start | date: '%l %p' }}</span>
+        <span>{{ window_end | date: '%l %p' }}</span>
+      </div>
+    {%- else -%}
+      <div class="info-tile date">{{ estimated_delivery | date: '%^b' }}<span>{{ estimated_delivery | date: '%d' }}</span></div>
+    {%- endif -%}
+  {%- endunless -%}
+  {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
+    <a href="/pages/find-a-store" class="btn btn__primary get-direction">{{ 'customer.latest_order.get_directions' | prepend: lang_var | t }}</a>
+  {%- else -%}
+    {% assign fulfillments = order.line_items | map: 'fulfillment' %}
+    {% if fulfillments.size > 0 %}
+      <a href="{{ fulfillments[0].tracking_url }}" class="btn btn__primary" target="_blank">{{ 'customer.latest_order.track_my_order' | prepend: lang_var | t }}</a>
+    {% endif %}
+  {%- endif -%}
+</div>

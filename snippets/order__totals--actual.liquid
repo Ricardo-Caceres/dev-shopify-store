@@ -1,0 +1,17 @@
+{% assign order_subtotal_price = order.subtotal_price %}
+{% assign order_shipping_price = order.shipping_price %}
+{% assign order_tax_price = order.tax_price %}
+{% assign order_total_price = order.total_price %}
+{% assign captures = order.transactions | where: 'kind', 'capture' %}
+{% if captures.size > 0 %}
+  {% assign order_total_price = 0 %}
+  {% for transaction in captures %}
+    {% assign order_total_price = transaction.amount | plus: order_total_price %}
+  {% endfor %}
+  {% assign order_subtotal_price = 0 %}
+  {% for line_item in order.line_items %}
+    {% assign actual_price = line_item.id | prepend: 'actual_price_' %}
+    {% assign order_subtotal_price = order.attributes[actual_price] | times: 100 | plus: order_subtotal_price %}
+  {% endfor %}
+  {% assign order_tax_price = order_total_price | minus: order_subtotal_price | minus: order_shipping_price %}
+{% endif %}

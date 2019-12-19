@@ -1,0 +1,17 @@
+{% assign order_status = order_status | default: order %}
+
+{% if order_status.cancelled %}
+	{{ 'customer.account.orders.canceled' | prepend: lang_var | t }}
+{% elsif order_status.financial_status == 'refunded' %}
+	{{ 'customer.account.orders.refunded' | prepend: lang_var | t }}
+{% elsif order_status.fulfillment_status == 'fulfilled' %}
+	{{ 'customer.account.orders.delivered' | prepend: lang_var | t }}
+{% elsif order_status.attributes.order_state == blank %}
+	{% if order_status.fulfillment_status == 'unfulfilled' %}
+		{{ 'customer.account.orders.in_progress' | prepend: lang_var | t }}
+	{% else %}
+		{{ order_status.fulfillment_status_label }}
+	{% endif %}
+{% else %}
+	{{ order_status.attributes.order_state }}
+{% endif %}
