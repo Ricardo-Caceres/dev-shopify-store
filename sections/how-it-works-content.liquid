@@ -1,0 +1,329 @@
+{% if section.settings.enable_top_view_menu %}
+  <div class="anchor-menu">
+    <ul class="anchor-menu__content">
+      {% for block in section.blocks %}
+        <li class="anchor-menu__item">
+          <a class="anchor-menu__link js-scroll-to" href="#block{{ block.id }}">
+            {{ block.settings.title | strip_html }}
+          </a>
+        </li>
+        {% if block.type == "two-text-block" %}
+          <li class="anchor-menu__item">
+            <a class="anchor-menu__link js-scroll-to" href="#block{{ block.id }}-2">
+              {{ block.settings.title-2 | strip_html }}
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<div class="page-content">
+  {% comment %} Generate the content {% endcomment %}
+  {% for block in section.blocks %}
+    <section {% if block.type == "text-block" %}class="text-column" {% endif %}id="block{{ block.id }}">
+      {% if block.type == "image-and-text" %}
+        {% include 'story-block' with block.settings %}
+        <div class="divider"></div>
+      {% elsif block.type == "two-text-block" %}
+        {% include 'two-text-block' with block.settings %}
+      {% elsif block.type == "map-block" %}
+        {% include 'map-section-layout' with block.settings %}
+      {% elsif block.type == "basic-block" %}
+        {% include 'basic-block' with block.settings %}
+      {% endif %}
+    </section>
+  {% endfor %}
+</div>
+
+
+{% schema %}
+{
+  "name": "Customizable Page Content",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_top_view_menu",
+      "label": "Add top view menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image-and-text",
+      "name": "Story Block",
+      "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Menu Label",
+        "info": "Will display in the menu"
+      },
+      {
+          "type": "image_picker",
+          "id": "story-img",
+          "label": "Story image"
+      },
+      {
+        "type": "image_picker",
+        "id": "mobile-story-img",
+        "label": "Story image in Mobile"
+      },
+      {
+        "type": "html",
+        "id": "story-content",
+        "label": "Story Block Content",
+        "default": "<h2>Lorem</h2><p>Sed eleifend fermentum tortor sit amet luctus. Curabitur odio tortor, mollis sit amet rutrum in, efficitur sed ligula.</p><p>Vivamus sed ex rhoncus, fermentum libero at, dignissim dolor ipsum.</p><h2>Ipsum</h2><p>Sed eleifend fermentum tortor sit amet luctus. Curabitur odio tortor, mollis sit amet rutrum in, efficitur sed ligula.</p>"
+      },
+      {
+        "type": "select",
+        "id": "text-side",
+        "label": "Text Alignment",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ]
+      },
+      {
+        "type": "article",
+        "id": "read-story-link",
+        "label":"Add link to story article"
+      },
+      {
+        "type": "text",
+        "id": "read-story-link-text",
+        "label":"Text on button linking to story article"
+      }
+    ]
+    },
+    {
+      "type": "two-text-block",
+      "name": "Two text columns",
+      "settings": [
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Menu label"
+        },
+        {
+            "type": "text",
+            "id": "subtitle",
+            "label": "Subtitle"
+        },
+        {
+          "type": "html",
+          "id": "blog-text",
+          "label": "Blog Text"
+        },
+        {
+          "type": "text",
+          "id": "title-2",
+          "label": "Menu name for the second text column"
+        },
+        {
+          "type": "text",
+          "id": "subtitle-2",
+          "label": "Subtitle for the second text column"
+        },
+        {
+          "type": "html",
+          "id": "blog-text-2",
+          "label": "Text for the second text column"
+        }
+      ]
+    },
+    {
+      "type": "map-block",
+      "name": "Map Block Section",
+      "settings": [
+          {
+          "type": "text",
+          "id": "title",
+          "label": "Name",
+          "info": "Will display in the menu"
+        },
+        {
+          "type": "header",
+          "content": "General"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background Color",
+          "default": "#e0e0e0"
+        },
+        {
+          "type": "checkbox",
+          "id": "light",
+          "label": "Light text",
+          "info": "Check this box to adjust text color for darker backgrounds."
+        },
+        {
+          "type": "header",
+          "content": "Map"
+        },
+        {
+          "type": "image_picker",
+          "id": "map_image",
+          "label": "Map Image"
+        },
+        {
+          "type": "select",
+          "id": "map_side",
+          "label": "Map Alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Content"
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Bacon Ipsum"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Bacon Ipsum"
+        },
+        {
+          "type": "textarea",
+          "id": "paragraph",
+          "label": "Text",
+          "default": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork."
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Bacon Ipsum"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        },
+        {
+          "type": "select",
+          "id": "button_style",
+          "label": "Button Style",
+          "options": [
+            {
+              "value": "primary",
+              "label": "Primary Button"
+            },
+            {
+              "value": "primary--light",
+              "label": "Primary Button - Light"
+            },
+            {
+              "value": "feature",
+              "label": "Feature Button"
+            },
+            {
+              "value": "feature--light",
+              "label": "Feature Button - Light"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "basic-block",
+      "name": "Basic Section",
+      "settings": [
+        {
+          "type": "header",
+          "content": "General"
+          },
+          {
+          "type": "image_picker",
+          "id": "background_image",
+          "label": "Desktop: Background Image"
+        },
+        {
+          "type": "image_picker",
+          "id": "background_image_mb",
+          "label": "Mobile: Background Image"
+        },
+        {
+          "type": "select",
+          "id": "background_alignment",
+          "label": "Background alignment",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "center"
+        },
+        {
+          "type": "checkbox",
+          "id": "light",
+          "label": "Light text",
+          "info": "Check this box to adjust text color for darker backgrounds."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Heading"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "Heading Style",
+          "options": [
+            {
+              "value": "default",
+              "label": "Title"
+            },
+            {
+              "value": "hero",
+              "label": "Hero Title"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button Text",
+          "default": "Button Text"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button Link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
