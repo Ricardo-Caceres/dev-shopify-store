@@ -5,12 +5,12 @@
 <div class="latest-order__info">
   {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
     <div class="info-tile delivery-pickup">
-      <i class="icon icon-pin"></i>
+      {%- include 'icon' with 'pin' -%}
       <span>{{ 'customer.latest_order.pickup' | prepend: lang_var | t }}</span>
     </div>
   {%- else -%}
     <div class="info-tile delivery-pickup">
-      <i class="icon icon-truck"></i>
+      {%- include 'icon' with 'truck' -%}
       <span>{{ 'customer.latest_order.delivery' | prepend: lang_var | t }}</span>
     </div>
   {%- endif -%}

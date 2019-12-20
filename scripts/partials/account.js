@@ -76,7 +76,7 @@ function changeActiveTab($tab, $tabMarker) {
 		let $accountTabs = $('.js-tabs');
 		let $tabMarker = $('.js-tab-marker');
 		if ($accountTabs.length == 1) {
-			setActiveTab($accountTabs, $tabMarker);
+			$(setActiveTab.bind(this, $accountTabs, $tabMarker));
 		}
 		$('.js-tab', $accountTabs).click(function(e) {
 			e.preventDefault();
@@ -162,6 +162,12 @@ function changeActiveTab($tab, $tabMarker) {
 
 		$('.js-accepts-marketing').on('change', event => {
 			$(event.target).siblings('[name="customer[accepts_marketing]"]').val(event.target.checked ? 1 : 0);
+		});
+
+		$('.js-account-address-form').each((index, element) => {
+			const country = element.querySelector('[name="address[country]"');
+			const province = element.querySelector('[name="address[province]"');
+			new Shopify.CountryProvinceSelector(country.id, province.id, {});
 		});
 	})
 })(jQuery, window.theme = window.theme || {});

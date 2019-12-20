@@ -119,8 +119,16 @@
   position: relative;
   border: 1px solid $color-border;
 
-  input {
+  input,
+  .select-wrapper {
     padding: 1.25em 0.625em 0.25em;
+    width: 100%;
+    border: 0;
+  }
+
+  .select-wrapper select {
+    appearance: none;
+    background: transparent;
     width: 100%;
     border: 0;
   }

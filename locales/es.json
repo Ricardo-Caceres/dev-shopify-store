@@ -120,6 +120,22 @@
       "delivery_note": "",
       "delivery_window": "Between {{ window_start }} - {{ window_end }}",
       "track_shipment": "Track Shipment"
+    },
+    "pickup": {
+      "headline": "",
+      "text_html": "",
+      "pickup_date_time": "Pickup Date\/Time",
+      "pickup_note": ""
+    },
+    "favorite": {
+      "save": "Save to your favorites",
+      "saved": "Saved!",
+      "saving": "Saving...",
+      "remove": "Remove",
+      "removing": "Removing...",
+      "error": "Something went wrong!",
+      "save_for_later": "Save for later",
+      "no-favorites": "You have no items in your favorites!"
     }
   },
   "header": {
@@ -498,7 +514,8 @@
         "text": "The price of individual products may vary based on weight.  However, your credit card will only be charged for the actual weight of the product."
       },
       "price_estimate": "Price estimate"
-    }
+    },
+    "add_to_cart": "Add to basket"
   },
   "product-details": {
     "title": "Producto e Información Nutricional",

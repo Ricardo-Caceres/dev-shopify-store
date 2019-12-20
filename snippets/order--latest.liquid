@@ -35,7 +35,10 @@
     {% include 'order__fulfillment--latest' %}
   {%- endunless -%}
   <div class="wrapper desktop--hidden">
-    <button id="{{ order_details_id }}" class="btn btn__primary btn-order-details">{{ 'customer.latest_order.order_details' | prepend: lang_var | t }}</button>
+    <button id="{{ order_details_id }}" class="btn btn__primary btn-order-details">
+      {{ 'customer.latest_order.order_details' | prepend: lang_var | t }}
+      {%- include 'icon' with 'down-arrow' -%}
+    </button>
     {%- if order_fulfilled or order.fulfillment_status == "partial" -%}
       <button class="btn btn__primary btn-reorder js-reorder">{{ 'customer.latest_order.reorder' | prepend: lang_var | t }}</button>
     {%- endif -%}

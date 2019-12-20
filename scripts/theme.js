@@ -81,3 +81,4 @@
 // LEGACY
 // ------------------------------
 //=require legacy/flyout.js
+//=require legacy/orders.js

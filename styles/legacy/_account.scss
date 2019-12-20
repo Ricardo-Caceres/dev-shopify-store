@@ -7,6 +7,7 @@ section.account__header {
 
 		width: 100%;
 		margin: 0;
+		box-sizing: border-box;
 		padding-bottom: $gutter;
 		@include mq-max($bp-md) {
 			padding: 50px $half-gutter $half-gutter;
@@ -40,34 +41,30 @@ section.account__main {
 }
 .btn-order-details {
 	position: relative;
-	padding-right: 32px;
-	//height: 50px;
-	&::after {
-		@extend .icon;
-		content: $icon-chevron-down;
-		position: absolute;
-		top: 50%;
-		transform: translateY(-50%);
-		font-size: 1.8rem;
-		margin: 0 6px;
-		transition: 0.5s ease all;
-	}
-	&.active {
-		&::after {
-			transform: translateY(-50%) rotate(180deg);
-			transition: 0.5s ease all;
+
+	& > svg {
+		transition: transform $transition;
+		vertical-align: bottom;
+		height: 1.286em;
+
+		path {
+			stroke: currentColor;
 		}
+	}
+
+	&.active > svg {
+		transform: rotate(180deg);
 	}
 }
 .account__dashboard {
 	margin-top: 30px;
-	font-size: 1.2rem;
+	font-size: 0.75em;
 	p {
 		margin: 0;
 	}
 	@include mq-min($bp-md) {
 		margin: 30px $half-gutter 0;
-		font-size: 1.4rem;
+		font-size: 1.14rem;
 	}
 }
 .account__dashboard-header {
@@ -88,6 +85,7 @@ section.account__main {
 		padding: 0;
 		margin: 0;
 		color: $color-accent;
+
 		@include mq-max($bp-md) {
 			font-size: 1.4rem;
 		}
@@ -133,7 +131,7 @@ section.account__main {
 		//position: relative;
 		border: none;
 		font-family: $font-heading;
-		font-size: 1.8rem;
+		font-size: 1.125em;
 		font-weight: 700;
 		letter-spacing: 0.2px;
 		text-transform: uppercase;
@@ -153,7 +151,7 @@ section.account__main {
 		display: flex;
 		justify-content: center;
 		.btn--small {
-			font-size: 1.2rem;
+			font-size: 0.75rem;
 			&:not(:first-child):not(:last-child) {
 				margin: 0 $half-gutter;
 			}
@@ -177,9 +175,9 @@ section.account__main {
     }
 	h2 {
 		margin: 0;
-		font-size: 1.8rem;
+		font-size: 1.125rem;
 		@include mq-max($bp-md) {
-			font-size: 1.6rem;
+			font-size: 1rem;
 		}
 		span {
 			font-weight: 400;
@@ -200,7 +198,7 @@ section.account__main {
 	}
 	.list--favorites-button {
 		flex: 0 0 auto;
-		font-size: 1.2rem;
+		font-size: 0.75rem;
 		.product-tile__form-controls {
 			margin-top: 0px;
 			@include mq-max($bp-xs) {
@@ -232,13 +230,12 @@ section.account__main {
 .account__section {
 	background: $color-white;
 	padding: $gutter;
-	font-size: 1.4rem;
+	font-size: 1em;
 	@include mq-max($bp-md) {
 		padding: $half-gutter;
-		font-size: 1.2rem;
 	}
 	h3 {
-		font-size: 1.4rem;
+		font-size: 0.875rem;
 	}
 	p, h3 {
 		margin: 0;
@@ -308,9 +305,9 @@ section.account__main {
 		text-align: center;
 	}
 	form {
-		font-size: 1.6rem;
+		font-size: 1rem;
 		@include mq-max($bp-md) {
-			font-size: 1.4rem;
+			font-size: 0.875rem;
         }
         .btn {
             min-width: 144px;
@@ -324,6 +321,10 @@ section.account__main {
 		.address-settings {
 			margin-bottom: 60px;
 
+		}
+
+		.input-group {
+			margin: 1em 0;
 		}
 	}
 	.wrapper {
@@ -348,7 +349,7 @@ section.account__main {
 	align-items: center;
     padding-top: 46px;
 	padding-bottom: 36px;
-	font-size: 1.6rem;
+	font-size: 1rem;
 	box-sizing: border-box;
 	height: 100%;
 	border: solid 1px $color-neutral2;
@@ -363,17 +364,19 @@ section.account__main {
 		}
 	}
 	.title {
-		font-size: 2.4rem;
+		font-size: 1.5em;
+		font-weight: 700;
+
 		@include mq-max($bp-md) {
-			font-size: 1.6rem;
+			font-size: 1em;
 		}
 		&.accent {
-			font-size: 1.6rem;
+			font-size: 1em;
 			margin-top: 14px;
 			margin-bottom: 3px;
 			@include mq-max($bp-md) {
 				margin-top: $half-gutter;
-				font-size: 1.4rem;
+				font-size: 0.875em;
 				display: block;
 			}
 		}
@@ -492,20 +495,20 @@ section.account__main {
 	.btn-new-address {
 		min-width: auto;
 		width: 144px;
-		font-size: 1.2rem;
+		font-size: 0.75rem;
 		padding: 14px $half-gutter;
 	}
 }
 .account__main #orders {
 	.btn {
-		font-size: 1.4rem;
+		font-size: 0.875rem;
 	}
 	&.flex-table {
 		margin: $gutter 0;
 		border: none;
-		font-size: 1.6rem;
+		font-size: 1em;
 		@include mq-max($bp-lg) {
-			font-size: 1.4rem;
+			font-size: 0.875rem;
 		}
 		.flex-thead,
 		.flex-body,
@@ -527,6 +530,7 @@ section.account__main {
 			.flex-tr {
 				margin: 0;
 				border: none;
+				padding: 0 10px;
 				.flex-th {
 					font-family: $font-heading;
 					text-transform: uppercase;
@@ -601,7 +605,7 @@ section.account__main {
 	.btn-add-address {
 		display: block;
 		margin: 30px auto 0;
-		font-size: 1.4rem;
+		font-size: 0.875em;
 	}
 	&.flex-table {
 		margin: auto;
@@ -624,7 +628,7 @@ section.account__main {
 		.btn {
 			flex: 1 1 48%;
 			margin-top: $half-gutter;
-			font-size: 1.2rem;
+			font-size: 0.75rem;
 			&:nth-child(odd):not(:last-child) {
 				margin-right: $half-gutter/2;
 			}
@@ -639,7 +643,7 @@ section.account__main {
 	.latest-order__content {
 		padding: $half-gutter;
 		background-color: $color-neutral2;
-		font-size: 1.2rem;
+		font-size: 0.75rem;
 		span {
 			font-weight: 700;
 			text-transform: uppercase;
@@ -654,7 +658,7 @@ section.account__main {
 				font-size: inherit;
 			}
 			.price {
-				font-size: 1.8rem;
+				font-size: 1.125rem;
 				font-weight: 500;
 			}
 		}
@@ -678,7 +682,7 @@ section.account__main {
 			justify-content: center;
 			min-width: auto;
 			height: 50px;
-			font-size: 1.2rem;
+			font-size: 0.75rem;
 			flex: 1 0 auto;
 		}
 		.info-tile {
@@ -697,9 +701,9 @@ section.account__main {
 			color: $color-white;
 			&.delivery-pickup {
 				background-color: $color-accent;
-				font-size: 1.1rem;
-				.icon {
-					font-size: 3.0rem;
+				font-size: 0.688rem;
+				svg path {
+					fill: currentColor;
 				}
 				span {
 					margin-bottom: 5px;
@@ -707,12 +711,12 @@ section.account__main {
 			}
 			&.date {
 				span {
-					font-size: 2.1rem;
+					font-size: 1.313rem;
 				}
 			}
 			&.time {
 				span {
-					font-size: 1.4rem;
+					font-size: 0.875rem;
 					padding: 2px;
 					@include mq-min($bp-md) {
 							font-size: 16px;
@@ -732,7 +736,7 @@ section.account__main {
 		.subtitle,
 		.title {
 			text-align: left;
-			font-size: 1.2rem;
+			font-size: 0.75rem;
 			margin: 0;
 		}
 		.subtitle {
@@ -760,7 +764,7 @@ section.account__main {
 				margin-right: $half-gutter;
 			}
 			.title {
-				font-size: 1.6rem;
+				font-size: 1rem;
 				line-height: 1;
 			}
 		}
@@ -771,16 +775,16 @@ section.account__main {
 			height: 100%;
 			margin: 0;
 			.btn {
-				font-size: 1.2rem;
+				font-size: 0.75rem;
 				margin: 0;
 			}
 			.line-item-details {
 				flex: 1 1 auto;
-				font-size: 1.4rem;
+				font-size: 0.875rem;
 				margin-bottom: $half-gutter;
 			}
 			.price {
-				font-size: 1.8rem;
+				font-size: 1.125rem;
 			}
 			.wrapper {
 				align-items: center;
@@ -849,4 +853,7 @@ section.account__main {
 			margin: 0;
 		}
 	}
+}
+.account__flyout-close {
+	background: transparent;
 }

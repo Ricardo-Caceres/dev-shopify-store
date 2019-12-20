@@ -4,7 +4,7 @@
 	<div class="account__address-wrapper">
 		<i class="icon icon-x modal-close js-close-modal mobile--hidden"></i>
 		<h2>{% if address.id %}{{ 'customer.address.edit_address' | t }}{% else %}{{ 'customer.address.add_new_address' | t }}{% endif %}</h2>
-		{%- form 'customer_address', address -%}
+		{%- form 'customer_address', address, class: 'js-account-address-form' -%}
 			<div class="input-group" style="display:none">
 				<!-- TODO: Address labels -->
 				<input type="text"
@@ -28,7 +28,8 @@
 					autocapitalize="words"
 					maxlength="50"
 					required
-					data-default="{{ form.first_name }}" />
+					data-default="{{ form.first_name }}"
+					placeholder="{{ 'customer.address.first_name' | t }}" />
 				<label for="address_first_name_{{ form_id }}">{{ 'customer.address.first_name' | t }}</label>
 			</div>
 			<div class="input-group">
@@ -40,7 +41,8 @@
 					autocapitalize="words"
 					maxlength="50"
 					required
-					data-default="{{ form.last_name }}" />
+					data-default="{{ form.last_name }}"
+					placeholder="{{ 'customer.address.last_name' | t }}" />
 				<label for="address_last_name_{{ form_id }}">{{ 'customer.address.last_name' | t }}</label>
 			</div>
 			<div class="input-group">
@@ -51,7 +53,8 @@
 					class="text-input js-set-default"
 					autocapitalize="words"
 					maxlength="50"
-					data-default="{{ form.company }}" />
+					data-default="{{ form.company }}"
+					placeholder="{{ 'customer.address.company' | t }}" />
 				<label for="address_company_{{ form_id }}">{{ 'customer.address.company' | t }}</label>
 			</div>
 			<div class="input-group">
@@ -63,7 +66,8 @@
 					autocapitalize="words"
 					maxlength="50"
 					required
-					data-default="{{ form.address1 }}" />
+					data-default="{{ form.address1 }}"
+					placeholder="{{ 'customer.address.address_number' | t: number: 1 }}" />
 				<label for="address_line1_{{ form_id }}">{{ 'customer.address.address_number' | t: number: 1 }}</label>
 			</div>
 			<div class="input-group">
@@ -74,7 +78,8 @@
 					class="text-input js-set-default"
 					autocapitalize="words"
 					maxlength="50"
-					data-default="{{ form.address2 }}" />
+					data-default="{{ form.address2 }}"
+					placeholder="{{ 'customer.address.address_number' | t: number: 2 }}" />
 				<label for="address_line2_{{ form_id }}">{{ 'customer.address.address_number' | t: number: 2 }}</label>
 			</div>
 			<div class="input-group">
@@ -86,7 +91,8 @@
 					autocapitalize="words"
 					maxlength="50"
 					required
-					data-default="{{ form.city }}" />
+					data-default="{{ form.city }}"
+					placeholder="{{ 'customer.address.city' | t }}" />
 				<label for="address_city_{{ form_id }}">{{ 'customer.address.city' | t }}</label>
 			</div>
 			<div class="input-group" id="address_province_container_{{ form_id }}">
@@ -96,9 +102,8 @@
 						readonly
 						name="address[province]"
 						id="address_province_{{ form_id }}"
-						data-default="Florida"
+						data-default="{{ form.province }}"
 						required>
-						<option value="Florida">Florida</option>
 					</select>
 				</div>
 			</div>
@@ -109,9 +114,9 @@
 						readonly="true"
 						name="address[country]"
 						id="address_country_{{ form_id }}"
-						data-default="United States"
+						data-default="{{ form.country }}"
 						required>
-						<option value="United States" data-provinces="[["Florida","Florida"]]">United States</option>
+							{{- all_country_option_tags -}}
 					</select>
 				</div>
 			</div>
@@ -124,7 +129,8 @@
 					autocapitalize="characters"
 					maxlength="12"
 					required
-					data-default="{{ form.zip }}" />
+					data-default="{{ form.zip }}"
+					placeholder="{{ 'customer.address.zipcode' | t }}" />
 				<label for="address_zip_{{ form_id }}">{{ 'customer.address.zipcode' | t }}</label>
 			</div>
 			<div class="input-group">
@@ -137,7 +143,8 @@
 					title="Ten digit phone number"
 					minlength="12"
 					maxlength="12"
-					data-default="{{ form.phone }}" />
+					data-default="{{ form.phone }}"
+					placeholder="{{ 'customer.address.phone_number' | t }}" />
 				<label for="address_phone_{{ form_id }}">{{ 'customer.address.phone_number' | t }}</label>
 			</div>
 			<div class="wrapper">

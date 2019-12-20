@@ -25,7 +25,7 @@
       <input id="variant-{{ line_item.variant_id }}" type="hidden" name="id" value="{{ line_item.variant_id }}">
       <input type="hidden" name="quantity" value="{{ line_item.quantity }}">
       <div class="product-tile__atc js-product-atc-container">
-        <button type="submit" class="product-tile__atc-button btn btn__primary js-product-atc">{{ 'product.add_to_cart' | prepend: lang_var | t }}</button>
+        <button type="submit" class="product-tile__atc-button btn btn__primary js-product-atc">{{ 'products.add_to_cart' | prepend: lang_var | t }}</button>
       </div>
     </form>
     {% if customer %}

@@ -216,7 +216,7 @@
 <div id="mobile_orders" class="account__flyout js-flyout-old {% if settings.store_locator %} banner-offset--mobile {% endif %}desktop--hidden" data-flyout-options='{"max":"996"}'>
 	<div class="account__flyout-header">
 		<div class="wrapper">
-			<button type="button" data-flyout-close="mobile_orders">
+			<button class="account__flyout-close" type="button" data-flyout-close="mobile_orders">
 				{%- include 'icon' with 'left-arrow' -%}
 			</button>
 			{%- include 'icon' with 'account' -%}
@@ -255,7 +255,7 @@
 <div id="mobile_addresses" class="account__flyout js-flyout-old {% if settings.store_locator %} banner-offset--mobile {% endif %}desktop--hidden" data-flyout-options='{"max":"996"}'>
 	<div class="account__flyout-header">
 		<div class="wrapper">
-			<button type="button" data-flyout-close="mobile_addresses">
+			<button class="account__flyout-close" type="button" data-flyout-close="mobile_addresses">
 				{%- include 'icon' with 'left-arrow' -%}
 			</button>
 			{%- include 'icon' with 'account' -%}
@@ -285,7 +285,7 @@
 		<div id="mobile_addresses_edit_{{ customer.default_address.id }}" class="account__flyout js-flyout-old{% if settings.store_locator %} banner-offset--mobile{% endif %}" data-flyout-options='{"max":"996"}'>
 			<div class="account__flyout-header">
 				<div class="wrapper">
-					<button type="button" data-flyout-close="mobile_addresses_edit_{{ customer.default_address.id }}">
+					<button class="account__flyout-close" type="button" data-flyout-close="mobile_addresses_edit_{{ customer.default_address.id }}">
 						{%- include 'icon' with 'left-arrow' -%}
 					</button>
 				</div>
@@ -317,7 +317,7 @@
 				<div id="mobile_addresses_edit_{{ address.id }}" class="account__flyout js-flyout-old{% if settings.store_locator %} banner-offset--mobile{% endif %}" data-flyout-options='{"max":"996"}'>
 					<div class="account__flyout-header">
 						<div class="wrapper">
-							<button type="button" data-flyout-close="mobile_addresses_edit_{{ address.id }}">
+							<button class="account__flyout-close" type="button" data-flyout-close="mobile_addresses_edit_{{ address.id }}">
 								{%- include 'icon' with 'left-arrow' -%}
 							</button>
 						</div>
@@ -338,7 +338,7 @@
 		<div id="mobile_addresses_new" class="account__flyout js-flyout-old{% if settings.store_locator %} banner-offset--mobile{% endif %}" data-flyout-options='{"max":"996"}'>
 			<div class="account__flyout-header">
 				<div class="wrapper">
-					<button type="button" data-flyout-close="mobile_addresses_new">
+					<button class="account__flyout-close" type="button" data-flyout-close="mobile_addresses_new">
 						{%- include 'icon' with 'left-arrow' -%}
 					</button>
 				</div>
@@ -357,7 +357,7 @@
 <div id="mobile_favorites" class="account__flyout js-flyout-old {% if settings.store_locator %} banner-offset--mobile {% endif %}desktop--hidden" data-flyout-options='{"max":"996"}'>
 	<div class="account__flyout-header">
 		<div class="wrapper">
-			<button type="button" data-flyout-close="mobile_favorites">
+			<button class="account__flyout-close" type="button" data-flyout-close="mobile_favorites">
 				{%- include 'icon' with 'left-arrow' -%}
 			</button>
 			{%- include 'icon' with 'account' -%}

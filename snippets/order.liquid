@@ -12,7 +12,10 @@
     </div>
     <div class="flex-td fill align-right">
       <button type="button" class="btn btn__primary js-reorder">{{ 'customer.account.orders.reorder' | prepend: lang_var | t }}</button>
-      <button id="{{ order.name }}" class="btn btn__primary btn-order-details">{{ 'customer.order.order_details' | prepend: lang_var | t }}</button>
+      <button id="{{ order.name }}" class="btn btn__primary btn-order-details">
+        {{ 'customer.order.order_details' | prepend: lang_var | t }}
+        {%- include 'icon' with 'down-arrow' -%}
+      </button>
     </div>
   </div>
   <div class="account__order-details--wrapper" data-order-details="{{ order.name }}">
