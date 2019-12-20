@@ -1,0 +1,163 @@
+<script>
+  {%- case shop.permanent_domain -%}
+    {%- when 'dev-meatme-mx.myshopify.com' -%}
+      {%- assign prefix = settings.dev_algolia_prefix -%}
+    {%- else -%}
+      {%- assign prefix = settings.prod_algolia_prefix -%}
+  {%- endcase -%}
+
+  (function(theme) {
+    theme.collection_search_config = {
+      collection: {{ collection.handle | json }},
+      sort_orders: [
+        {%- if section.settings.recently_ordered_count_desc -%}
+          {
+            index: {{ 'products_recently_ordered_count_desc' | prepend: prefix | json }},
+            title: {{ 'collections.sort.recently_ordered_count_desc' | t | json }}
+          },
+        {%- endif -%}
+        {%- if section.settings.price_asc -%}
+          {
+            index: {{ 'products_metaprice_asc' | prepend: prefix | json }},
+            title: {{ 'collections.sort.price_asc' | t | json }}
+          },
+        {%- endif -%}
+        {%- if section.settings.price_desc -%}
+          {
+            index: {{ 'products_metaprice_desc' | prepend: prefix | json }},
+            title: {{ 'collections.sort.price_desc' | t | json }}
+          },
+        {%- endif -%}
+        {%- if section.settings.published_at_desc -%}
+          {
+            index: {{ 'products_published_at_desc' | prepend: prefix | json }},
+            title: {{ 'collections.sort.published_at_desc' | t | json }}
+          },
+        {%- endif -%}
+        {%- if section.settings.published_at_asc -%}
+          {
+            index: {{ 'products_published_at_asc' | prepend: prefix | json }},
+            title: {{ 'collections.sort.published_at_asc' | t | json }}
+          },
+        {%- endif -%}
+        {%- if section.settings.title_asc -%}
+          {
+            index: {{ 'products_title_asc' | prepend: prefix | json }},
+            title: {{ 'collections.sort.title_asc' | t | json }}
+          },
+        {%- endif -%}
+        {%- if section.settings.title_desc -%}
+          {
+            index: {{ 'products_title_desc' | prepend: prefix | json }},
+            title: {{ 'collections.sort.title_desc' | t | json }}
+          },
+        {%- endif -%}
+      ],
+      filters: [
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'type' -%}
+              {
+                facet: 'product_type',
+                title: {{ block.settings.title | json }}
+              },
+            {%- when 'meta' -%}
+              {
+                facet: {{ block.settings.key | prepend: '.' | prepend: block.settings.namespace | prepend: 'meta.' | json }},
+                title: {{ block.settings.title | json }}
+              },
+          {%- endcase -%}
+        {%- endfor -%}
+      ]
+    };
+  })(window.theme = window.theme || {});
+</script>
+
+{% schema %}
+  {
+    "name": "Filters",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Sorting"
+      },
+      {
+        "id": "recently_ordered_count_desc",
+        "type": "checkbox",
+        "label": "Most popular",
+        "default": true
+      },
+      {
+        "id": "price_asc",
+        "type": "checkbox",
+        "label": "Cheapest first",
+        "default": false
+      },
+      {
+        "id": "price_desc",
+        "type": "checkbox",
+        "label": "Cheapest last",
+        "default": true
+      },
+      {
+        "id": "published_at_desc",
+        "type": "checkbox",
+        "label": "Newest first",
+        "default": false
+      },
+      {
+        "id": "published_at_asc",
+        "type": "checkbox",
+        "label": "Oldest first",
+        "default": false
+      },
+      {
+        "id": "title_asc",
+        "type": "checkbox",
+        "label": "Title Ascending",
+        "default": true
+      },
+      {
+        "id": "title_desc",
+        "type": "checkbox",
+        "label": "Title Descending",
+        "default": true
+      }
+    ],
+    "blocks": [
+      {
+        "type": "meta",
+        "name": "Metafield",
+        "settings": [
+          {
+            "type": "text",
+            "label": "Filter Name",
+            "id": "title"
+          },
+          {
+            "type": "text",
+            "label": "Metafield Namespace",
+            "id": "namespace"
+          },
+          {
+            "type": "text",
+            "label": "Metafield Key",
+            "id": "key"
+          }
+        ]
+      },
+      {
+        "type": "type",
+        "name": "Type",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "label": "Filter Name",
+            "id": "title"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

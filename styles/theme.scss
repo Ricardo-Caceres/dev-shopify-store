@@ -80,6 +80,11 @@
 @import './snippets/_store.scss';
 @import './snippets/_store-view.scss';
 @import './snippets/_collection__pagination.scss';
+@import './snippets/_anchor-menu.scss';
+@import './snippets/_article-tile.scss';
+@import './snippets/_story.scss';
+@import './snippets/_two-text-column.scss';
+@import './snippets/_map-section.scss';
 
 // ------------------------------
 //  SECTIONS
@@ -99,6 +104,8 @@
 @import './templates/_blog.scss';
 @import './templates/_cart.scss';
 @import './templates/_collection.scss';
+@import './templates/_collection-toolbar.scss';
+@import './templates/_collection-filter-sort.scss';
 @import './templates/_customers_account.scss';
 @import './templates/_customers_activate_account.scss';
 @import './templates/_customers_addresses.scss';

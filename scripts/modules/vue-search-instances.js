@@ -1,5 +1,5 @@
 ((theme, Vue, $) => {
-  const DEFAULT_INDEX = 'shopify_products';
+  const DEFAULT_INDEX = theme.algolia_config.prefix + 'products';
 
   Vue.directive('$model', {
     bind: function (el, binding, vnode) {
@@ -7,8 +7,41 @@
     }
   });
 
+  // A directive to set the binding's value to false
+  // when the user clicks outside of the directive's element
+  Vue.directive('search-dropdown', {
+    bind(el, binding, vnode) {
+      el.dropdownBlur = event => {
+        if (!el.contains(event.target)) {
+          vnode.context[binding.expression] = false;
+        }
+      };
+      document.addEventListener('click', el.dropdownBlur);
+    },
+    unbind(el, binding, vnode) {
+      document.removeEventListener('click', el.dropdownBlur);
+    }
+  });
+
+  // Apply jQuery's slide down or up based on
+  // the value of the bound value
+  Vue.directive('search-dropdown-content', {
+    inserted(el) {
+      el.$el = $(el);
+    },
+    update(el, binding) {
+      if (binding.oldValue !== binding.value) {
+        if (binding.value) {
+          el.$el.slideDown(200);
+        } else {
+          el.$el.slideUp(200);
+        }
+      }
+    }
+  });
+
   function init() {
-    const searchClient = algoliasearch('BXPAJMX7R1', '4f9f2bc12d11216e691d44bb70c24c65');
+    const searchClient = algoliasearch(theme.algolia_config.id, theme.algolia_config.key);
 
     new Vue({
       el: '.vue-header-search',
@@ -67,7 +100,9 @@
           this.helper.search();
         }
       }
-    })
+    });
+
+    const search_state = new theme.SearchState(searchClient, DEFAULT_INDEX);
 
     /**
      * Create the vue instance for the collection page
@@ -76,44 +111,48 @@
     new Vue({
       el: '.vue-collection-results',
       data: {
-        page: parseInt(theme.utils.getURLParams().page) || 1,
+        handle: theme.collection_search_config.collection,
         infinite: false,
         hits: [],
         hits_count: -1,
-        handle: '',
-        nbPages: 0
+        nbPages: 0,
+        sort_orders: theme.collection_search_config.sort_orders,
+        sort_open: false,
+        menu_open: false,
+        algolia_facets: [],
+        search_state
       },
       computed: {
-        /**
-         * Compute the current URL parameters as
-         * an object
-         */
-        routingParams() {
-          let params = {};
-
-          if (!this.infinite && this.page > 1) {
-            params.page = this.page;
+        page: {
+          get() {
+            return search_state.page + 1;
+          },
+          set(value) {
+            search_state.page = value - 1;
           }
-
-          return params;
+        },
+        index: {
+          get() {
+            return search_state.index;
+          },
+          set(value) {
+            search_state.index = value;
+          }
+        },
+        facets() {
+          return this.search_state.facets;
+        },
+        selected_sort_title() {
+          let current_sort = this.sort_orders.find(sort => sort.index === this.index);
+          return current_sort ? current_sort.title : '';
         }
       },
-      mounted() {
-        this.handle = this.$el.dataset.collectionHandle;
+      created() {
+        // Setup trottled functions
+        this.trottledScrollCheck = $.throttle(250, this.checkScroll);
+        this.trottledURLParamUpdate = $.throttle(250, this.updateParams);
 
-        // Setup the helper
-        this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX, {
-          facets: ['collections']
-        });
-
-        // Setup the initial search parameters
-        this.helper.setQueryParameter('hitsPerPage', theme.settings.products_page_size);
-        this.helper.addFacetRefinement('collections', this.handle);
-        this.helper.setPage(this.page - 1);
-
-        // Create the result listner, update the hits,
-        // hits_count, and number of pages
-        this.helper.on('result', (event) => {
+        this.search_state.helper.on('result', (event) => {
           if (event.results.page === 0 || !this.infinite) {
             this.scrollIntoView();
             this.hits = event.results.hits;
@@ -125,12 +164,13 @@
           this.nbPages = event.results.nbPages;
         });
 
-        // Trigger the search
-        this.helper.search();
+        this.search_state.helper.on('change', this.trottledURLParamUpdate.bind(this));
 
-        // Setup trottled functions
-        this.trottledScrollCheck = $.throttle(250, this.checkScroll);
-        this.trottledURLParamUpdate = $.throttle(250, this.updateParams);
+        // Trigger the search
+        this.search_state.helper.search();
+      },
+      mounted() {
+        this.id = this._uid;
 
         this.$scroll_target = $('html, body');
       },
@@ -182,7 +222,7 @@
          * Update the URL parameters for the current search
          */
         updateParams() {
-          theme.utils.setURLParams(this.routingParams, {
+          theme.utils.setURLParams(this.routingParams(), {
             clear: true
           });
         },
@@ -197,22 +237,57 @@
               scrollTop: top - 200
             }, 400);
           }
+        },
+        toggleSortDropdown() {
+          this.sort_open = !this.sort_open;
+        },
+        toggleMenu() {
+          this.menu_open = !this.menu_open;
+        },
+        /**
+         * Compute the current URL parameters as
+         * an object
+         */
+        routingParams() {
+          let params = {};
+
+          if (this.index !== DEFAULT_INDEX) {
+            params.sort = this.index;
+          }
+
+          if (!this.infinite && this.page > 1) {
+            params.page = this.page;
+          }
+
+          let applied_facets = this.facets.reduce((accumulated_facets, current_facet) => {
+            let applied_refinements = current_facet.refinements.reduce((accumulated_refinements, current_refinement) => {
+              if (current_refinement.refined) {
+                accumulated_refinements.push(encodeURIComponent(current_refinement.refinement));
+              }
+              return accumulated_refinements;
+            }, []);
+
+            if (applied_refinements.length > 0) {
+              accumulated_facets.push(`${encodeURIComponent(current_facet.facet)}=${applied_refinements.join(',')}`)
+            }
+
+            return accumulated_facets;
+          }, []);
+
+          if (applied_facets.length > 0) {
+            params.facets = applied_facets.join(':');
+          }
+
+          return params;
         }
       },
       watch: {
-        page(value) {
-          this.helper.setPage(value - 1);
-          this.helper.search();
-        },
         infinite(value) {
           if (value) {
             document.addEventListener('scroll', this.trottledScrollCheck);
           } else {
             document.removeEventListener('scroll', this.trottledScrollCheck);
           }
-        },
-        routingParams() {
-          this.trottledURLParamUpdate();
         }
       }
     })
