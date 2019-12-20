@@ -33,30 +33,27 @@
   <h1 class="blog__heading blog__heading--no-banner">{{ blog.title }}</h1>
 {% endif %}
 
-<div class="blog__content js-recipe-search">
-  <div class="search-blog">
-  <form >
-    <i class="icon icon-search"></i>
-    <span><input type="text" class="search-blog__input js-recipe-search-input" name="query" placeholder="{{ 'search.search_all' | prepend: lang_var | t: inside: blog.title }}"/></span>
-    <i class="icon icon-filters"></i>
-  </form>
-</div>
-
-<article class="blog">
-  <div class="blog__articles vue-search-recipes">
-    {% for article in blog.articles %}
-      {% include 'article__tile' %}
-    {% else %}
-      <div class="blog__empty">
-        <p>{{ 'blogs.article.empty' | t }}</p>
-      </div>
-    {% endfor %}
-
-    <div class="load-more">
-      <button class="button js-recipe-load-more" @click="search()">{{ 'section.load_more' | prepend: lang_var | t }}</button>
+<div class="blog__content vue-blog-search">
+  <div class="blog__search">
+    <div class="blog__search-content">
+      {%- include 'icon' with 'search' -%}
+      <input type="text" class="blog__search-input" name="query" placeholder="{{ 'blogs.article.search_all' | t: inside: blog.title }}" v-model="query" />
     </div>
   </div>
-</article>
+
+  <article class="blog">
+    <div class="blog__articles">
+      <blog-article v-for="article in hits" :article="article"></blog-article>
+
+      <div class="blog__empty" v-if="this.totalArticles === 0">
+        <p>{{ 'blogs.article.empty' | t }}</p>
+      </div>
+    </div>
+
+    <div class="load-more" v-if="this.hits.length < this.totalArticles">
+      <button class="button js-recipe-load-more" @click="loadMore()">{{ 'general.pagination.load_more' | t }}</button>
+    </div>
+  </article>
 </div>
 
 {% schema %}

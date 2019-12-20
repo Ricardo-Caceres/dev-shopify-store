@@ -1,0 +1,17 @@
+<script id="vue-article" type="text/x-template">
+  <article class="article-tile">
+    <a :href="this.link" class="article-tile__img-link">
+      <img :src="this.img" class="article-tile__img" :alt="article.title">
+    </a>
+
+    <h3 class="article-tile__title">
+      <a :href="this.link">
+        ${article.title}
+      </a>
+    </h3>
+
+    <a :href="this.link" class="article-tile__cta button">
+      {{ 'blogs.article.read_more' | t }}
+    </a>
+  </article>
+</script>

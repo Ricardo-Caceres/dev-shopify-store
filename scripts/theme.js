@@ -21,6 +21,7 @@
 //=require components/atc-button.js
 //=require components/store-item.js
 //=require components/search-facet-dropdown.js
+//=require components/blog-article.js
 
 // ------------------------------
 // MODULES

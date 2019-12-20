@@ -26,7 +26,8 @@
       "current_page": "Página {{ current }} de {{ total }}",
       "page": "Página",
       "paginate": "Paginar",
-      "view_all": "Ver todo"
+      "view_all": "Ver todo",
+      "load_more": "Carga más"
     },
     "password_page": {
       "opening_soon": "Próxima apertura",
@@ -171,7 +172,8 @@
       "back_to_blog": "De regreso {{ title }}",
       "tags": "Etiquetas",
       "count": "Mostrando {{ count }} artículos.",
-      "empty": "No hay articulos."
+      "empty": "No hay articulos.",
+      "search_all": "Search All {{ inside }}"
     },
     "comments": {
       "title": "Deja un comentario",
@@ -607,7 +609,7 @@
     "miles": "Miles",
     "search_placeholder": "Enter a City or ZIP",
     "page": "Showing results",
-    "load_more": "Load More",
+    "load_more": "Carga más",
     "closed": "Closed",
     "label": "Stores",
     "listing": {
