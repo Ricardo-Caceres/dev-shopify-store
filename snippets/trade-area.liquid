@@ -35,6 +35,7 @@
 
           <form accept-charset="UTF-8" v-if="klaviyo_form_shown" class="trade-area__klaviyo-form" @submit.prevent="submit_klaviyo">
             <input type="hidden" name="g" value="{{ settings.out_of_trade_id }}">
+            <input type="hidden" name="a" value="{{ settings.klaviyo_company_id }}">
             <input type="hidden" name="$fields" value="$source">
             <input type="hidden" name="$source" value="Shopify form">
 
