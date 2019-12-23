@@ -63,14 +63,6 @@
     }
   });
 
-  $(document).on('mouseover mouseout', '.js-tile-slider', function(e) {
-    const $this = $(this);
-    if ($this.hasClass('slick-initialized')) {
-      let slide = (e.type === 'mouseover') ? 1 : 0;
-      $this.slick('slickGoTo', slide);
-    }
-  });
-
   $('.legacy-article .js-tile-slider').each(function(element) {
     const $this = $(this);
 
