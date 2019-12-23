@@ -28,3 +28,40 @@
     }
   }
 }
+
+.article-tile--search {
+  display: flex;
+  flex-direction: row-reverse;
+  text-decoration: none;
+  width: auto;
+  text-align: left;
+  padding: 0;
+  margin: 0;
+
+  $this: '.article-tile';
+
+  #{$this}__content {
+    flex-grow: 1;
+    margin-left: 0.625em;
+  }
+
+  #{$this}__title {
+    margin: 0;
+    margin-bottom: 1em;
+    font-size: 1em;
+
+    small {
+      font-size: 1em;
+      color: $color-primary;
+    }
+  }
+
+  #{$this}__snippet {
+    font-size: 0.75em;
+  }
+
+  #{$this}__img {
+    width: 7.25em;
+    flex-shrink: 0;
+  }
+}

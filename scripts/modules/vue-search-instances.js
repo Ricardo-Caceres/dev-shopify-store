@@ -43,7 +43,7 @@
 
   function init() {
     const searchClient = algoliasearch(theme.algolia_config.id, theme.algolia_config.key);
-    const searchState = {
+    const headerSearchState = {
       query: ''
     };
 
@@ -54,7 +54,7 @@
         product_index: DEFAULT_INDEX,
         article_index: DEFAULT_ARTICLE_INDEX,
         algolia_client: searchClient,
-        search_state: searchState
+        search_state: headerSearchState
       },
       computed: {
         query: {
