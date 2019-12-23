@@ -75,3 +75,5 @@
 //=require legacy/orders.js
 //=require legacy/account.js
 //=require legacy/login.js
+//=require legacy/serving-toggle.js
+//=require legacy/product-slider.js
