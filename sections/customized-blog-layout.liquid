@@ -1,3 +1,11 @@
+<script>
+  (function(theme) {
+    theme.blog_search_config = {
+      handle: '{{ blog.handle }}'
+    };
+  })(window.theme = window.theme || {});
+</script>
+
 {% assign customizedBlog = false %}
 
 {% comment %} Customized blog Styling {% endcomment %}

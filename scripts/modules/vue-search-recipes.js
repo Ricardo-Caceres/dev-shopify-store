@@ -1,5 +1,5 @@
 ((theme, Vue, $) => {
-  const DEFAULT_INDEX = 'shopify_articles';
+  const DEFAULT_INDEX = theme.algolia_config.prefix + 'articles';
 
   Vue.directive('$model', {
     bind: function (el, binding, vnode) {
@@ -8,7 +8,7 @@
   });
 
   function init() {
-    const searchClient = algoliasearch('BXPAJMX7R1', '4f9f2bc12d11216e691d44bb70c24c65');
+    const searchClient = algoliasearch(theme.algolia_config.id, theme.algolia_config.key);
 
     new Vue({
       el: '.vue-blog-search',
@@ -19,8 +19,11 @@
         totalArticles: 0
       },
       created() {
-        this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX);
+        this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX, {
+          facets: ['blog.handle'],
+        });
         this.helper.setQueryParameter('hitsPerPage', 3);
+        this.helper.addFacetRefinement('blog.handle', theme.blog_search_config.handle)
         this.helper.on('result', (event) => {
           this.totalArticles = event.results.nbHits;
           if(event.results.page === 0) {
@@ -38,7 +41,7 @@
         query() {
           this.helper.setQuery(this.query);
 
-          this.helper.search();
+          this.throttledSearch();
         }
       },
       methods: {
