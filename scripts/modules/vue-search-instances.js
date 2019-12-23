@@ -67,6 +67,24 @@
       methods: {
         search() {
           this.helper.search();
+        },
+        // When the user submits the search box, check
+        // if they've entered a keyword that's a candidate
+        // for a redirect, and redirect the user
+        submitSearch(event) {
+          if (!theme.search_redirects) {
+            return;
+          }
+
+          let query = this.query.trim().toLowerCase();
+
+          for (let redirect of theme.search_redirects) {
+            if (redirect.keywords.indexOf(query) > -1) {
+              window.location.href = redirect.url;
+              event.preventDefault();
+              return;
+            }
+          }
         }
       }
     });
