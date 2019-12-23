@@ -202,6 +202,36 @@
           "title_asc": true,
           "title_desc": true
         }
+      },
+      "notification-bar": {
+        "type": "notification-bar",
+        "settings": {
+          "notification_text": ""
+        }
+      },
+      "search-redirects": {
+        "type": "search-redirects",
+        "blocks": {
+          "1577136068622": {
+            "type": "redirect",
+            "settings": {
+              "keywords": "tiendas,store",
+              "page": "shopify:\/\/pages\/find-a-store"
+            }
+          },
+          "1577136091888": {
+            "type": "redirect",
+            "settings": {
+              "keywords": "recipes,recetas",
+              "page": "shopify:\/\/pages\/recetas"
+            }
+          }
+        },
+        "block_order": [
+          "1577136068622",
+          "1577136091888"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": []
