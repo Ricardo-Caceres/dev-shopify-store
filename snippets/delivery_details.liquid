@@ -30,7 +30,7 @@
 			{%- if delivery_date -%}
 				<p style="text-align:center;"><strong style="text-transform:uppercase;">{{ delivery_date }}</strong>
 					{% if cart.attributes.fulfillment_type == 'local' or checkout.attributes.fulfillment_type == 'local' %}
-						<br />between<br /><strong>{{ delivery_time_start }}</strong> and <strong>{{ delivery_time_end }}</strong>
+						<br />entre<br /><strong>{{ delivery_time_start }}</strong> y <strong>{{ delivery_time_end }}</strong>
 					{% endif %}
 				</p>
 			{%- endif -%}

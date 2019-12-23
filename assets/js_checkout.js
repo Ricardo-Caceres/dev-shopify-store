@@ -1557,7 +1557,7 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 					return [];
 				}
 
-				var DAYS_OF_THE_WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+				var DAYS_OF_THE_WEEK = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
 				var unformatted_hours = {};
 				var formatted_hours = [];
 				var parseTime = function parseTime(time) {
@@ -1702,8 +1702,8 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 
 		window.store = store;
 
-		var DAYS_OF_THE_WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-		var MONTHS_OF_THE_YEAR = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+		var DAYS_OF_THE_WEEK = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+		var MONTHS_OF_THE_YEAR = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 		$(function () {
 			// --------------------------------------------------
@@ -2158,12 +2158,12 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 					var fulfillmentInfo = estimateDelivery();
 
 					if (fulfillmentInfo.type && theme.checkout.order_status != 'Canceled') {
-						var content = '<h2 class="os-step__title">' + fulfillmentInfo.type + ' Information</h2>' + '<p>Your order is scheduled for ' + fulfillmentInfo.type + ' on <strong>' + fulfillmentInfo.date;
+						var content = '<h2 class="os-step__title">Información de ' + fulfillmentInfo.type + '</h2>' + '<p>Su orden está programada para ' + fulfillmentInfo.type + ' el <strong>' + fulfillmentInfo.date;
 
 						if (fulfillmentInfo.type == "local" && fulfillmentInfo.start_time && fulfillmentInfo.end_time) {
-							content += '</strong> between <strong>' + fulfillmentInfo.start_time + '</strong> and <strong>' + fulfillmentInfo.end_time;
+							content += '</strong> entre <strong>' + fulfillmentInfo.start_time + '</strong> y <strong>' + fulfillmentInfo.end_time;
 						} else if (fulfillmentInfo.type == "local") {
-							content += '</strong> after <strong>' + fulfillmentInfo.start_time;
+							content += '</strong> después de <strong>' + fulfillmentInfo.start_time;
 						}
 
 						content += '</strong>.</p>';
@@ -2184,7 +2184,7 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 						$('.os-step__title').each(function () {
 							var $this = $(this);
 							if ($this.text().handleize() == 'your-shipment-is-confirmed') {
-								$this.text('Your pickup is confirmed');
+								$this.text('Tu recogida está confirmada');
 							}
 						});
 					}

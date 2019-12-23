@@ -194,45 +194,45 @@
       "free": "GRATIS",
       "pickup": "Recoger"
     },
-    "title": "Basket",
-    "cart_empty": "Basket Empty",
-    "continue_shopping": "Continue Shopping",
-    "subtotal": "Subtotal",
-    "delivery": "Delivery",
-    "taxes": "Taxes",
-    "at_checkout": "AT CHECKOUT",
+    "title": "Carrito",
+    "cart_empty": "Carrito vacio",
+    "continue_shopping": "Seguir comprando",
+    "subtotal": "Total parcial",
+    "delivery": "Entrega",
+    "taxes": "Impuestos",
+    "at_checkout": "EN CAJA",
     "total": "TOTAL",
-    "checkout": "Checkout",
-    "return_to_cart": "Return to basket",
-    "choose": "Choose the fulfillment method to checkout",
-    "scroll_more": "Scroll for more items",
+    "checkout": "Revisa",
+    "return_to_cart": "Volver al carrito",
+    "choose": "Elija el método de cumplimiento para revisar",
+    "scroll_more": "Desplácese para más artículos",
     "item": {
-      "quantity": "Quantity",
-      "save": "Save for later"
+      "quantity": "Cantidad",
+      "save": "Guardar para más adelante"
     },
     "ship": {
-      "title": "Deliver to Me",
-      "price": "Free",
-      "free_delivery_html": "You're only <span class=\"accent\">{{ price }}<\/span> away."
+      "title": "Entregarme",
+      "price": "Gratis",
+      "free_delivery_html": "Estás a solo <span class=\"accent\">{{ price }}<\/span> del envío gratis."
     },
     "pick_up": {
-      "title": "Store Pick-Up",
-      "price": "Free"
+      "title": "Recoger en tienda",
+      "price": "Gratis"
     },
     "outside": {
-      "message_html": "We're sorry, but your zip code ({{ zipcode }}) is outside our delivery range.",
-      "change_location": "Change my zip code"
+      "message_html": "Lo sentimos, pero su código postal ({{ zipcode }}) está fuera de nuestro rango de entrega.",
+      "change_location": "Cambiar mi código postal"
     },
     "unavailable": {
       "title": {
-        "singular": "item has been updated",
-        "plural": "items have been updated"
+        "singular": "el artículo ha sido actualizado",
+        "plural": "los artículos han sido actualizados"
       },
-      "subtitle": "Please review the changes. Your subtotal has been updated.",
-      "adjusted": "Item quantity adjusted",
-      "removed": "Item removed",
-      "quantity": "Quantity",
-      "confirm": "Confirm"
+      "subtitle": "Por favor revise los cambios. Su subtotal ha sido actualizado.",
+      "adjusted": "Cantidad de artículo ajustada",
+      "removed": "Artículo eliminado",
+      "quantity": "Cantidad",
+      "confirm": "Confirmar"
     }
   },
   "collections": {
@@ -665,89 +665,83 @@
     }
   },
   "checkout": {
-    "unavailable": "There are no available windows for delivery.",
-    "price_notice": "Variable weight item price notice",
+    "unavailable": "No hay ventanas disponibles para la entrega.",
+    "price_notice": "Aviso de precio de artículo de peso variable",
     "label": {
-      "info": "Info",
-      "shipping": "Shipping",
-      "payment": "Payment",
-      "customer_info": "Customer information"
+      "info": "Informacion",
+      "shipping": "Envío",
+      "payment": "Pago",
+      "customer_info": "Información al cliente"
     },
     "pick_up": {
-      "pick_up": "Pick-up",
-      "heading": "In-store pick up",
-      "location_heading": "Pick-up location",
-      "change_link_txt": "Change pick-up store",
-      "hours_heading": "Store Hours",
-      "details_link_txt": "Store details",
-      "when_question": "When will you pick-up your order?",
-      "time_question": "At what time?",
-      "pickup_delay": "Your order must be picked up within 7 days.",
-      "why": "Why?",
-      "confirm": "Confirm Pick-up & Continue"
+      "pick_up": "Recoger",
+      "heading": "Recogida en tienda",
+      "location_heading": "Lugar de recogida",
+      "change_link_txt": "Cambiar tienda de recogida",
+      "hours_heading": "Horario de la tienda",
+      "details_link_txt": "Detalles de la tienda",
+      "when_question": "¿Cuándo recogerás tu pedido?",
+      "time_question": "¿A qué hora?",
+      "pickup_delay": "Su pedido debe ser recogido dentro de los 7 días.",
+      "why": "¿Por qué?",
+      "confirm": "Confirmar recogida y continuar"
     },
     "local": {
-      "heading": "Deliver to me",
-      "delivery": "Delivery",
-      "when_question": "When should we deliver your order?",
-      "time_question": "At what time?",
-      "instructions": "Instructions for your delivery driver (maximum 250 characters)",
-      "confirm": "Confirm Delivery & Continue",
-      "delivery_caption_html": "Items will be left on your doorstep even if no one is home! <a href=\"\/pages\/faq\">Learn more<\/a>."
-    },
-    "ground": {
-      "heading": "Delivery",
-      "next_day_html": "UPS next day delivery - <span class='delivry-price'>$9.95<\/span>",
-      "estimated_date": "Estimated UPS delivery date",
-      "confirm": "Confirm Delivery & Continue"
+      "heading": "Entregame",
+      "delivery": "Entrega",
+      "when_question": "¿Cuándo debemos entregar su pedido?",
+      "time_question": "¿A qué hora?",
+      "instructions": "Instrucciones para su conductor de entrega (máximo 250 caracteres)",
+      "confirm": "Confirmar entrega y continuar",
+      "delivery_caption_html": "¡Los artículos se dejarán en su puerta incluso si no hay nadie en casa! <a href=\"\/pages\/faq\">Más información<\/a>"
     },
     "pickup": {
-      "address_title": "Pickup address"
+      "address_title": "Direcciones de recogida"
     },
     "delivery_error_modal": {
-      "heading": "The delivery window selected is no longer available.",
-      "cta_text": "Please choose another delivery window.",
-      "btn_text": "Continue"
+      "heading": "La ventana de entrega seleccionada ya no está disponible.",
+      "cta_text": "Por favor, elija otra ventana de entrega.",
+      "btn_text": "Seguir"
     },
     "shipping_error_modal": {
-      "heading": "Thank you for your interest in wild fork",
-      "cta_text_html": "We will let you know when our products are available in your area.<br\/><br\/>Feel free to browse the site in the meantime (but you will be unable to purchase products).",
-      "btn_text": "Continue"
+      "heading": "Gracias por su interés en meatme",
+      "cta_text_html": "Le informaremos cuando nuestros productos estén disponibles en su área.<br\/><br\/>Mientras tanto, siéntase libre de navegar por el sitio (pero no podrá comprar productos).",
+      "btn_text": "Seguir"
     },
     "gift": {
-      "title": "Gift Option",
-      "label": "This order is a gift",
-      "placeholder": "Enter a personalized gift message"
+      "title": "Opción de regalo",
+      "label": "Este pedido es un regalo",
+      "placeholder": "Ingrese un mensaje de regalo personalizado"
     }
   },
   "product": {
-    "variant_selection": "Select",
-    "add_to_cart": "Add to basket",
-    "out_of_stock": "Back Soon",
-    "notify_me": "Notify Me",
-    "out_of_trade": "Change zip code to shop",
-    "remove": "Remove",
+    "variant_selection": "Seleccione",
+    "add_to_cart": "Añadir al carrito",
+    "out_of_stock": "Vuelva pronto",
+    "notify_me": "Notificarme",
+    "out_of_trade": "Cambiar código postal para comprar",
+    "remove": "Eliminar",
     "quantity_unit": {
       "zero": "",
-      "one": "{{ quantity }} piece",
-      "other": "{{ quantity }} pieces"
+      "one": "{{ quantity }} pieza",
+      "other": "{{ quantity }} piezas"
     },
     "weight-value": "{{ weightlbs }}",
-    "weight-unit": "lbs",
-    "price_per_lb": "{{ priceperlb }}\/lb",
+    "weight-unit": "libras",
+    "price_per_lb": "{{ priceperlb }}\/libra",
     "approx_weight": "approx {{ approx_weight }}",
     "approx_weight_abbr": "~ {{ approx_weight }}",
     "price_notice": {
-      "message": "Final price may vary based on weight.",
-      "link": "Why is this?"
+      "message": "El precio final puede variar según el peso.",
+      "link": "¿Por qué es esto?"
     },
     "slider": {
-      "view_video": "View Video"
+      "view_video": "Ver video"
     },
     "bundle": {
-      "heading": "What's in the box?",
-      "serves": "Serves {{ servings }}",
-      "pieces": "({{ pieces }} pieces)"
+      "heading": "¿Qué hay en la caja?",
+      "serves": "Sirve {{ servings }}",
+      "pieces": "({{ pieces }} piezas)"
     }
   },
   "shopify": {
