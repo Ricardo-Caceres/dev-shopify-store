@@ -58,7 +58,7 @@
         "other": "{{ count }} results for \"{{ terms }}\""
       },
       "results_for": "Search results for: \"{{ terms }}\"",
-      "results_found_html": "result(s) found for <strong>\"{{ terms }}\"</strong>",
+      "results_found_html": "result(s) found for <strong>\"{{ terms }}\"<\/strong>",
       "no_results": "No",
       "title": "Search our site",
       "placeholder": "Search",
@@ -172,7 +172,7 @@
       "cancel": "Cancel",
       "continue_shopping": "Continue shopping",
       "unlock": "Unlock Free Delivery",
-      "join_login": "Join / Log In"
+      "join_login": "Join \/ Log In"
     },
     "label": {
       "product": "Product",
