@@ -103,12 +103,7 @@
 
   @include mq($from: tablet) {
     margin: 0;
-    height: 100%;
     background: transparent;
-  }
-
-  @include mq($from: laptop) {
-    padding: 1.5em 0;
   }
 }
 

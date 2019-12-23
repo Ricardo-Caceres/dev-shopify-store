@@ -1,0 +1,11 @@
+<script id="vue-article-search-thumbnail" type="text/x-template">
+  <a class="product-tile product-tile--search" :href="`/blogs/${hit.blog.handle}/${hit.handle}`">
+    <div class="product-tile__content">
+      <h3 class="product-tile__title"><small v-text="hit.blog.title"></small>: ${ hit.title }</h3>
+      <p v-text="snippet"></p>
+    </div>
+    <div class="product-tile__image">
+      <img :src="thumbnail_image" :alt="hit.title"/>
+    </div>
+  </a>
+</script>

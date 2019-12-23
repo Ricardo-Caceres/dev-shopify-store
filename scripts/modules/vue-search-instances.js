@@ -1,5 +1,6 @@
 ((theme, Vue, $) => {
   const DEFAULT_INDEX = theme.algolia_config.prefix + 'products';
+  const DEFAULT_ARTICLE_INDEX = theme.algolia_config.prefix + 'articles';
 
   Vue.directive('$model', {
     bind: function (el, binding, vnode) {
@@ -42,31 +43,27 @@
 
   function init() {
     const searchClient = algoliasearch(theme.algolia_config.id, theme.algolia_config.key);
+    const searchState = {
+      query: ''
+    };
 
     new Vue({
       el: '.vue-header-search',
       data: {
-        query: '',
-        hits: []
+        hits: [],
+        product_index: DEFAULT_INDEX,
+        article_index: DEFAULT_ARTICLE_INDEX,
+        algolia_client: searchClient,
+        search_state: searchState
       },
-      created() {
-        this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX);
-        this.helper.setQueryParameter('hitsPerPage', 4);
-        this.helper.on('result', (event) => {
-          this.hits = event.results.hits;
-        });
-
-        this.throttledSearch = $.throttle(200, this.search);
-      },
-      watch: {
-        query() {
-          this.helper.setQuery(this.query);
-          this.throttledSearch();
-        }
-      },
-      methods: {
-        search() {
-          this.helper.search();
+      computed: {
+        query: {
+          get() {
+            return this.search_state.query;
+          },
+          set(value) {
+            this.search_state.query = value;
+          }
         }
       }
     });

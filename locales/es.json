@@ -123,8 +123,10 @@
     "search": {
       "search": "Buscar",
       "products": "Productos",
+      "articles": "Recetas y recursos",
       "see_all": "Ver todos",
       "product_see_all": "productos",
+      "articles_see_all": "recetas y recursos",
       "see_all_results": "Ver todos los resultados",
       "close": "Cerca",
       "no_results": "No hay resultados para"

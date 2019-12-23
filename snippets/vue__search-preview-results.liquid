@@ -1,0 +1,13 @@
+<script id="vue-search-preview-results" type="text/x-template">
+  <div class="header-search-results__container">
+    <div class="header-search-results__header">
+      <slot name="header"></slot>
+    </div>
+    <div class="header-search-results__hits">
+      <component :is="hit_type" v-for="hit in hits" :hit="hit" :key="hit.id"></component>
+      <div class="header-search-results__no-hits" v-if="hits.length === 0">
+        {{ 'header.search.no_results' | t }} <span v-text="query"></span>
+      </div>
+    </div>
+  </div>
+</script>
