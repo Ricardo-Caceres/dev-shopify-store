@@ -135,13 +135,13 @@
   &--flyout-hover {
     display: none;
 
-    @include mq($from: tablet) {
+    @include mq($from: tablet, $and: '(hover: hover)') {
       display: flex;
     }
   }
 
   &--flyout-click {
-    @include mq($from: tablet) {
+    @include mq($from: tablet, $and: '(hover: hover)') {
       display: none;
     }
   }
