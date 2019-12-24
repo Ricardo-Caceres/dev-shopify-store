@@ -1,56 +1,64 @@
 ((theme, $) => {
-  /**
-   * Class returning the slot times
-   */
-  class ShippingSchedule {
+  $(() => {
     /**
-     * Returns the delivery times if they're okay
-     *
-     * @param {string} [zip] - zipcode of the item
-     * @constructs ShippingSchedule
-     * @memberof ShippingSchedule
+     * A vue instance to maintain a list of
+     * devlivery and pickup windows for the
+     * user's current store and zip
      */
-    constructor() {
-      this.user_location = !!theme.checkout ?
-        theme.checkout.attributes._user_location :
-        theme.cart.content.attributes._user_location;
+    theme.shipping_schedule = new Vue({
+      data: {
+        pickup_windows: {},
+        delivery_windows: {},
+        customer: theme.customer
+      },
+      computed: {
+        store_id() {
+          return this.customer.cart_store_id;
+        },
+        user_location() {
+          return this.customer.zip;
+        }
+      },
+      created() {
+        this.updateShippingWindows();
+      },
+      methods: {
+        updateShippingWindows() {
+          if (!this.store_id || !this.user_location) {
+            this.pickup_windows = {};
+            this.delivery_windows = {};
+            return;
+          }
 
-      this.store_id = !!theme.checkout ?
-        theme.checkout.attributes.store_id :
-        theme.cart.content.attributes.store_id;
-    }
+          let pickup_params = {
+            'store_id': this.store_id
+          };
 
-    getPickupTimes() {
-      if (!this.store_id) {
-        //return $.when();
+          $.get('/apps/meat-me/in_store_pickup_availability_windows', pickup_params)
+            .then(resp => {
+              this.pickup_windows = resp;
+            });
+
+          let delivery_params = {
+            'store_id': this.store_id,
+            'customer_zipcode': this.user_location
+          };
+
+          $.get('/apps/meat-me/ship_from_store_availability_windows', delivery_params)
+            .then(resp => {
+              this.delivery_windows = resp;
+            });
+        }
+      },
+      watch: {
+        store_id() {
+          this.updateShippingWindows();
+        },
+        user_location() {
+          this.updateShippingWindows();
+        }
       }
+    })
+  });
 
-      let params = {
-        'store_id': this.store_id
-      };
-
-      return $.get('/search?view=shipping_windows', params)
-        .fail((e) => {
-          console.error('failure', e);
-        });
-    }
-
-    getDeliveryTimes() {
-      if (!this.store_id) {
-        //return $.when();
-      }
-
-      let params = {
-        'store_id': this.store_id,
-        'customer_zipcode': this.user_location
-      };
-
-      return $.get('/search?view=shipping_windows', params)
-        .fail((e) => {
-          console.error('failure', e);
-        });
-    }
-  }
-
-  theme.shipping_schedule = new ShippingSchedule();
 })(window.theme = window.theme || {}, jQuery);

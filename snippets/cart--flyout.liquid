@@ -5,10 +5,10 @@
         <button class="cart-flyout-header__close" type="button" @click="close">
           {%- include 'icon' with 'close' -%}
         </button>
-        <span class="cart-flyout-header__cart">
+        <a href="/cart" class="cart-flyout-header__cart" title="{{ 'cart.general.title' | t | escape }}">
           {%- include 'icon' with 'cart' -%}
           <span class="cart-flyout-header__count" v-text="cart.content.item_count"></span>
-        </span>
+        </a>
         <div class="cart-flyout-header__subtotal">
           {{ 'cart.general.subtotal' | t }}<span class="cart-flyout-header__subtotal-price" v-text="total_price">{{ cart.total_price | money }}</span>
         </div>

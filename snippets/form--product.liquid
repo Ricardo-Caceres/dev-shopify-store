@@ -15,7 +15,7 @@ Objects Referenced:
 
 {% form 'product', product, id: form_id, class: form_class, data-product-id: product.id %}
   {% assign current_variant = product.selected_or_first_available_variant %}
-  {% unless product.has_only_default_variant %}
+  {% if product.variants.size > 1 %}
     <div class="form__field">
       {% assign field_id = form_id | append: '-ProductSelect' %}
       <label for="{{ field_id }}">{{ 'products.product.variant_label' | t }}</label>
@@ -37,7 +37,7 @@ Objects Referenced:
     </div>
   {% else %}
     <input type="hidden" name="id" value="{{ current_variant.id }}">
-  {% endunless %}
+  {% endif %}
 
   <product-quantity-spinner :product_id="product_id"></product-quantity-spinner>
 

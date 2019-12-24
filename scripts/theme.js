@@ -22,6 +22,8 @@
 //=require components/store-item.js
 //=require components/search-preview-results.js
 //=require components/article-search-tile.js
+//=require components/search-facet-dropdown.js
+//=require components/blog-article.js
 
 // ------------------------------
 // MODULES
@@ -49,6 +51,7 @@
 //=require modules/vue-search-instances.js
 //=require modules/vue__store-finder.js
 //=require modules/vue-pdp-instances.js
+//=require modules/vue-search-recipes.js
 
 // ------------------------------
 // PARTIALS
@@ -68,3 +71,13 @@
 //=require partials/main-search-menu.js
 //=require partials/recipes-ideas.js
 //=require partials/scroll-to.js
+
+// ------------------------------
+// LEGACY
+// ------------------------------
+//=require legacy/flyout.js
+//=require legacy/orders.js
+//=require legacy/account.js
+//=require legacy/login.js
+//=require legacy/serving-toggle.js
+//=require legacy/product-slider.js
