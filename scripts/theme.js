@@ -20,6 +20,7 @@
 //=require components/product-search-tile.js
 //=require components/atc-button.js
 //=require components/store-item.js
+//=require components/search-facet-dropdown.js
 
 // ------------------------------
 // MODULES

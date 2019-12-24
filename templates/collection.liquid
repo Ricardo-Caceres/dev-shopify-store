@@ -23,7 +23,7 @@ Objects Referenced:
       <div class="collection__filter-menu" v-search-dropdown-content="menu_open" :class="{'is-open': menu_open}">
         <div class="collection__filter-menu-container">
           <div class="collection__filters">
-            <span class="collection__filters-title">Filter by:</span>
+            <span class="collection__filters-title">{{ 'collections.filters.title_tags' | t }}:</span>
             <search-facet-dropdown v-for="facet in facets" :facet="facet" :key="facet.facet"></search-facet-dropdown>
           </div>
           {%- include 'collection__sort' -%}
