@@ -493,6 +493,21 @@
       return Math.max(Math.min(value, max), min);
     }
 
+    // Check if element exists
+    exists(element) {
+      if (!element) {
+        return false;
+      } else if (element instanceof jQuery) {
+        return element.length != 0;
+      } else if (typeof element == 'string') {
+        if (element.charAt(0) != '.') {
+          element = '.' + element;
+        }
+        return $(element).length != 0;
+      }
+      return false;
+    }
+
 
   }
 

@@ -118,3 +118,16 @@
 @import './templates/_page.scss';
 @import './templates/_password.scss';
 @import './templates/_search.scss';
+
+// ------------------------------
+//  Legacy
+// ------------------------------
+@import './legacy/_utilities.scss';
+@import './legacy/_breakpoints.scss';
+@import './legacy/_base.scss';
+@import './legacy/_icons.scss';
+@import './legacy/_buttons.scss';
+@import './legacy/_account.scss';
+@import './legacy/_login.scss';
+@import './legacy/_js.scss';
+@import './legacy/_flex_table.scss';

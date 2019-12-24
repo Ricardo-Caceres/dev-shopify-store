@@ -107,6 +107,35 @@
     "footer": {
       "copyright": "©{{ year }} {{ shop }}",
       "social_platform": "{{ name }} on {{ platform }}"
+    },
+    "address": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "add_new_address": "Add New Address"
+    },
+    "delivery": {
+      "headline": "",
+      "text_html": "",
+      "delivery_date_time": "Delivery Date\/Time",
+      "delivery_note": "",
+      "delivery_window": "Between {{ window_start }} - {{ window_end }}",
+      "track_shipment": "Track Shipment"
+    },
+    "pickup": {
+      "headline": "",
+      "text_html": "",
+      "pickup_date_time": "Pickup Date\/Time",
+      "pickup_note": ""
+    },
+    "favorite": {
+      "save": "Save to your favorites",
+      "saved": "Saved!",
+      "saving": "Saving...",
+      "remove": "Remove",
+      "removing": "Removing...",
+      "error": "Something went wrong!",
+      "save_for_later": "Save for later",
+      "no-favorites": "You have no items in your favorites!"
     }
   },
   "header": {
@@ -241,10 +270,44 @@
   },
   "customer": {
     "account": {
-      "title": "Mi cuenta",
-      "details": "Detalles de la cuenta",
-      "view_addresses": "Ver direcciones",
-      "return": "Volver a los detalles de la cuenta"
+      "title": "Account",
+      "header": "My {{ shop_name }} Account",
+      "my_account": "My Account",
+      "view_addresses": "My Addresses",
+      "home_address": "Home Address",
+      "work_address": "Work Address",
+      "edit_address": "Edit Address",
+      "for": "For",
+      "primary_address": "My Primary Address",
+      "add_new_address": "Add New Address",
+      "information": "My Information",
+      "help": "Help",
+      "welcome": "Welcome",
+      "favorites": "Favorites",
+      "my_favorites": "My Favorites",
+      "favorites_list": "My Favorites List",
+      "show_all": "Show all",
+      "problems_questions": "Problems\/Questions?",
+      "orders": {
+        "title": "My Orders",
+        "empty": "No orders yet!",
+        "unavailable": "No information on your previous order is available",
+        "order_number": "Order Number",
+        "date": "Date",
+        "payment_status": "Payment Status",
+        "fulfillment_status": "Fulfillment Status",
+        "total": "Order Total",
+        "delivered": "Delivered",
+        "in_progress": "In Progress",
+        "canceled": "Canceled",
+        "previously_ordered": "Previously Ordered",
+        "latest_order": "My Latest Order",
+        "reorder": "Reorder",
+        "reorder_items": "Reorder These Items",
+        "orders_in_progress": "Orders In Progress",
+        "orders_completed": "Completed Orders",
+        "refunded": "Refunded"
+      }
     },
     "activate_account": {
       "title": "Activar cuenta",
@@ -284,7 +347,8 @@
       "forgot_password": "¿Olvidó su contraseña?",
       "sign_in": "Iniciar sesión",
       "guest_title": "Continuar como invitado",
-      "guest_continue": "Continuar"
+      "guest_continue": "Continuar",
+      "logout": "Logout"
     },
     "orders": {
       "order_number": "Pedido",
@@ -294,6 +358,26 @@
       "fulfillment_status": "Estado de cumplimiento",
       "total": "Total",
       "none": "Todavía no ha realizado ningún pedido"
+    },
+    "latest_order": {
+      "order": "Order: ",
+      "placed": "Placed: ",
+      "status": "Status: ",
+      "pick_up_location": "Pick Up Location",
+      "hours": "HOURS",
+      "date": "Monday - Friday",
+      "time": "8AM - 11PM",
+      "pickup": "Pickup",
+      "delivery": "Delivery",
+      "get_directions": "Get Directions",
+      "track_my_order": "Track My Order",
+      "order_details": "Order Details",
+      "reorder": "Reorder",
+      "pick_up_information": "Pick-up Information",
+      "shipping_information": "Shipping Information",
+      "home_address": "Home Address",
+      "quantity": "Qty: ",
+      "add_to_basket": "Add To Basket"
     },
     "order": {
       "title": "Pedido {{ name }}",
@@ -314,7 +398,25 @@
       "total": "Total",
       "fulfilled_at_html": "Cumplido {{ date }}",
       "subtotal": "Total parcial",
-      "track_shipment": "Seguimiento de envío"
+      "track_shipment": "Seguimiento de envío",
+      "order": "Order",
+      "order_details": "Order details",
+      "item_name": "Item Name",
+      "qty": "Qty",
+      "taxes": "Taxes",
+      "order_status": "Order status",
+      "status": "Status",
+      "order_summary": "Order Summary",
+      "order_placed": "Order Placed",
+      "in_this_order": "In This Order",
+      "pick_up_info": "Pick-up Information",
+      "shipping_info": "Shipping Information",
+      "product_image": "Product image",
+      "description": "Description",
+      "updated_total_price": "Updated total price",
+      "shopping_cart": "Shopping cart",
+      "cost_summary": "Cost summary",
+      "not_yet_available": "Not yet available"
     },
     "recover_password": {
       "title": "Restablece tu contraseña",
@@ -329,15 +431,41 @@
       "subtext": "Ingrese una nueva contraseña para {{ email }}",
       "password": "Contraseña",
       "password_confirm": "Confirmar contraseña",
-      "submit": "Restablecer contraseña"
+      "submit": "Restablecer contraseña",
+      "email": "Dirección de correo electrónico",
+      "cancel": "Cancelar",
+      "success": "e ha enviado un enlace de restablecimiento a su correo electrónico."
     },
     "register": {
       "title": "Crear cuenta",
+      "subtitle": "El registro hace que el pago sea rápido y fácil y guarda la información de su pedido en su cuenta.",
       "first_name": "Nombre",
       "last_name": "Apellido",
       "email": "Correo electrónico",
       "password": "Contraseña",
-      "submit": "Crear"
+      "password_confirm": "Confirmar contraseña",
+      "submit": "Crear",
+      "sign_up": "Regístrate",
+      "login": "¿Ya tienes una cuenta?",
+      "newsletter": "Suscríbase para recibir correos electrónicos promocionales ocasionales. No compartiremos su información personal.",
+      "benefits": "Ver todos los beneficios"
+    },
+    "address": {
+      "add_new_address": "Add New Address",
+      "edit_address": "Edit Address",
+      "cancel": "Cancel",
+      "address_label": "ADDRESS LABEL",
+      "my_primary_address": "My primary address",
+      "make_my_primary_address": "Make my primary address",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "company": "Company",
+      "address_number": "Address {{ number }}",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "zipcode": "Zipcode",
+      "phone_number": "Phone Number"
     }
   },
   "layout": {
@@ -396,7 +524,8 @@
         "text": "The price of individual products may vary based on weight.  However, your credit card will only be charged for the actual weight of the product."
       },
       "price_estimate": "Price estimate"
-    }
+    },
+    "add_to_cart": "Add to basket"
   },
   "product-details": {
     "title": "Producto e Información Nutricional",

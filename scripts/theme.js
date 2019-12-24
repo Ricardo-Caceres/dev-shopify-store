@@ -67,3 +67,11 @@
 //=require partials/main-search-menu.js
 //=require partials/recipes-ideas.js
 //=require partials/scroll-to.js
+
+// ------------------------------
+// LEGACY
+// ------------------------------
+//=require legacy/flyout.js
+//=require legacy/orders.js
+//=require legacy/account.js
+//=require legacy/login.js

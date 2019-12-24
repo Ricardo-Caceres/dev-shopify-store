@@ -1,0 +1,192 @@
+.account__section--login,
+.account__section--register,
+.account__section--reset-password {
+  padding: $gutter;
+  text-align: center;
+
+  @include mq-max($bp-md) {
+    padding: $gutter $half-gutter;
+  }
+
+  .container {
+    background-color: white;
+    display: flex;
+    padding: 50px;
+
+    @include mq-max($bp-md) {
+      display: block;
+      padding: 20px;
+    }
+  }
+
+  .login__seperator {
+    width: 1px;
+    background-color: $color-neutral2;
+  }
+
+  .errors {
+    color: $color-accent;
+  }
+
+  .account__address form .input-group {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    margin-bottom: 10px;
+  }
+
+  .btn--login {
+    font-size: 1.2rem;
+    min-width: 144px;
+    padding: 14px;
+  }
+
+  .account__address form .input-group input:focus ~ label, .account__address form .input-group .has-content ~ label {
+    font-size: 1.1rem;
+  }
+}
+
+.account__section--reset-password {
+  input[type=submit],
+  button[type=submit] {
+    margin-top: 50px;
+  }
+  .account__form {
+    margin: 30px 0;
+  }
+  .container {
+    justify-content: center;
+  }
+  .reset-password-success,
+  .reset-password-fail {
+    display: none;
+  }
+}
+
+main.login,
+main.register,
+main.reset_password {
+  display: block;
+  padding: 0;
+  margin-top: $header_height_mobile;
+}
+
+.login__tabs {
+  display: flex;
+
+  &-button {
+    flex-basis: 50%;
+    border: 0;
+    min-width: auto;
+
+    &-header {
+      margin: 0;
+      font-size: 1.4rem;
+    }
+
+    &:not(.active) {
+      background-color: $color-neutral2;
+
+      .login__tabs-button-header {
+        color: $color-neutral4;
+      }
+    }
+  }
+
+}
+
+.account__form {
+  flex-basis: 50%;
+  margin-top: 70px;
+  margin-bottom: 30px;
+
+  @include mq-max($bp-md) {
+    margin-top: 10px;
+  }
+}
+
+.account__form--login {
+  @include mq-max($bp-md) {
+    margin-top: 50px;
+  }
+}
+
+.account__form--recovery-container {
+  display: none;
+}
+
+.account__form--recovery-link {
+  margin-top: 12px;
+  margin-bottom: 50px;
+
+  & > a {
+    font-size: 1.2rem;
+  }
+}
+
+.account__form--show-recovery {
+  .account__form--recovery-container {
+    display: block;
+  }
+  .account__form--login-container {
+    display: none;
+  }
+}
+
+.login__form-recovery-buttons {
+  display: flex;
+  max-width: 350px;
+  margin: 24px auto;
+  justify-content: space-between;
+
+  &:before,
+  &:after {
+    content: '';
+    display: block;
+  }
+}
+
+.account__form {
+  &-subtitle {
+    max-width: 350px;
+    margin: 30px auto;
+    font-size: 14px;
+  }
+  &--newsletter {
+    max-width: 350px;
+    margin: 18px auto;
+    margin-bottom: 34px;
+
+    input[type=checkbox]:checked + label:before, input[type=checkbox]:not(:checked) + label:before {
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    input[type=checkbox]:checked + label:after, input[type=checkbox]:not(:checked) + label:after {
+      transform: translateY(43%);
+    }
+
+    input[type=checkbox]:checked + label, input[type=checkbox]:not(:checked) + label {
+      line-height: 15px;
+      text-align: left;
+      padding-left: 42px;
+    }
+
+    &-copy {
+      font-size: 1.1rem;
+      line-height: normal;
+    }
+  }
+}
+
+// Set the default open tab on mobile
+@include mq-max($bp-md) {
+  .login:not(.login--register_page) .account__form--register {
+    display: none;
+  }
+
+  .login.login--register_page .account__form--login {
+    display: none;
+  }
+}
+
