@@ -1,4 +1,8 @@
 ((theme, Vue) => {
+  /**
+   * A vue component for a article search
+   * result appearing in the header
+   */
   Vue.component('article-search-thumbnail', {
     props: {
       hit: { type: Object, required: true }

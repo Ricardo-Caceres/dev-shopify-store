@@ -1,4 +1,14 @@
 ((theme, Vue) => {
+  /**
+   * A component for a search on a specific index.
+   * This is useful in the header where a search is
+   * performed on multiple indices simultaneously.
+   * (For example searching products and articles
+   * at the same time).
+   * The query will be set in the search_state
+   * property and this component will search the
+   * provided index with the provided properties.
+   */
   Vue.component('search-preview-result', {
     props: {
       hit_type: { type: String, required: true },

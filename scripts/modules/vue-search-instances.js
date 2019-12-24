@@ -43,10 +43,14 @@
 
   function init() {
     const searchClient = algoliasearch(theme.algolia_config.id, theme.algolia_config.key);
+
+    // A basic object store to share
+    // the search query across components
     const headerSearchState = {
       query: ''
     };
 
+    // The main vue instance in the header
     new Vue({
       el: '.vue-header-search',
       data: {
