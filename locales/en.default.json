@@ -113,13 +113,15 @@
       "delivery_date_time": "Delivery Date\/Time",
       "delivery_note": "",
       "delivery_window": "Between {{ window_start }} - {{ window_end }}",
-      "track_shipment": "Track Shipment"
+      "track_shipment": "Track Shipment",
+      "delivered": "Delivered"
     },
     "pickup": {
       "headline": "",
       "text_html": "",
       "pickup_date_time": "Pickup Date\/Time",
-      "pickup_note": ""
+      "pickup_note": "",
+      "pickup": "Pick up"
     },
     "favorite": {
       "save": "Save to your favorites",
