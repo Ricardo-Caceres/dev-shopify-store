@@ -1,154 +1,173 @@
 //Styles specific to the FAQ blog content
-.faq-section {
-  .block_subtitle,
-  .block_detail {
-    display: block;
-    font-size: 14px;
-    font-weight: 300;
+
+.faq {
+  &__section {
+    @include wrapper;
+    margin-top: 20px;
 
     @include mq($from: tablet) {
-      display: none;
+      margin-top: 50px;
     }
   }
 
-  @include mq($until: tablet) {
-    .block_text {
-      margin-bottom: 8px;
-      .block_title {
-        font-size: 18px;
-        margin-bottom: 0px;
-      }
-    }
-
-    .block_detail {
-      text-align: left;
-    }
-  }
-
-  .faq-container {
+  &__container {
     width: 100%;
+
     @include mq($until: tablet) {
-        width: calc(100vw - 40px);
-        border-bottom: 1px solid $color-border;
+      width: calc(100vw - 40px);
+      border-bottom: 1px solid $color-border;
+    }
+  }
+
+  &__title {
+    font-size: 24px;
+    text-align: center;
+
+    @include mq($from: tablet) {
+      margin-bottom: 30px;
+    }
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+
+    @include mq($from: tablet) {
+      margin-bottom: 20px;
     }
 
-    .faq {
-
-      display: flex;
-      flex-direction: column;
+    .display-answer {
       @include mq($from: tablet) {
-        margin-bottom: 20px;
-      }
-
-      .display-answer {
-        @include mq($from: tablet) {
-          background-color: $color-neutral1;
-        }
-      }
-
-      &__question, &__answer {
-        border: 1px solid $color-neutral2;
-        width: 100%;
-        @include mq($until: tablet) {
-          border: none;
-          border-top: 1px solid $color-neutral4;
-          .chevrons {
-            display: none;
-          }
-        }
-      }
-
-      &__question {
-        min-height: 50px;
-        display: flex;
-        align-items: start;
-        justify-content: center;
-        position: relative;
-
-        @include mq($from: tablet) {
-          align-items: center;
-          min-height: 140px;
-        }
-        &.display-answer {
-          border-bottom: none;
-        }
-        h3 {
-          padding: 20px 0px;
-
-          font-size: 14px;
-          letter-spacing: normal;
-          line-height: 1.43;
-          width: 70%;
-          margin: 0 20px;
-
-          @include mq($from: tablet) {
-            width: 73%;
-            font-size: 16px;
-          }
-        }
-        .chevrons {
-          align-self: center;
-        }
-      }
-      &__answer {
-        display: none;
-        margin-top: -15px;
-
-        @include mq($from: tablet) {
-          padding-bottom: 40px;
-        }
-        &.display-answer {
-          display: block;
-          border-top: none;
-        }
-        .answer-text {
-          width: 74%;
-          margin: 0 auto;
-
-          span {
-            font-weight: 300 !important;
-          }
-        }
-        p, li {
-          margin-bottom: 20px;
-          text-align: left;
-          font-size: 16px;
-        }
-        ul {
-          padding-left: 20px;
-        }
-        li {
-          list-style-type: disc;
-          line-height: 1.5;
-        }
+        background-color: $color-neutral1;
       }
     }
+  }
 
-    .faq__question-bullet {
+  &__question,
+  &__answer {
+    border: 1px solid $color-border;
+    width: 100%;
+
+    @include mq($until: tablet) {
+      border: none;
+      border-top: 1px solid $color-border;
+    }
+  }
+
+  &__question {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+
+    @include mq($from: tablet) {
+      align-items: center;
+      min-height: 140px;
+    }
+
+    &.display-answer {
+      border-bottom-color: transparent;
+    }
+
+    h3 {
+      padding: 20px 0px;
+      font-size: 14px;
+      letter-spacing: normal;
+      line-height: 1.43;
+      width: 70%;
+      margin: 0 20px;
+
+      @include mq($from: tablet) {
+        width: 73%;
+        font-size: 16px;
+      }
+    }
+  }
+
+  &__question-bullet {
+    display: block;
+    position: relative;
+    background-color: $color-primary;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+
+    &::after {
+      content: attr(data-content);
+      font-weight: 700;
+      color: $color-white;
+    }
+  }
+
+  &__answer {
+    display: none;
+    margin-top: -15px;
+
+    @include mq($from: tablet) {
+      padding-bottom: 40px;
+    }
+
+    &.display-answer {
       display: block;
-      padding: 14px 0;
+      border-top: none;
+    }
 
-      .icon {
-        display: block;
-        position: relative;
-        color: $color-accent;
-        transform: rotateZ(180deg);
+    .answer-text {
+      width: 74%;
+      margin: 0 auto;
 
-        &::after {
-          content: attr(data-content);
-          font-size: 14px;
-          font-weight: 700;
-          color: $color-white;
-          position: absolute;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%) rotateZ(180deg);
-        }
-
-        &::before {
-          font-size: 40px;
-        }
+      span {
+        font-weight: 300;
       }
     }
+
+    p,
+    li {
+      margin-bottom: 20px;
+      text-align: left;
+      font-size: 16px;
+    }
+
+    ul {
+      padding-left: 20px;
+    }
+
+    li {
+      list-style-type: disc;
+      line-height: 1.5;
+    }
+  }
+
+  &__chevron {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(-90deg);
+    width: 20px;
+
+    .display-answer & {
+      transform: rotate(90deg);
+    }
+  }
+
+  &__more-questions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 100px;
+    margin-bottom: 40px;
+  }
+
+  &__more-questions-text {
+    margin-bottom: 40px;
+  }
+
+  &__more-questions-cta {
+    margin-bottom: 100px;
   }
 }
