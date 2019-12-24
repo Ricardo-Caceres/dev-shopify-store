@@ -1,0 +1,154 @@
+//Styles specific to the FAQ blog content
+.faq-section {
+  .block_subtitle,
+  .block_detail {
+    display: block;
+    font-size: 14px;
+    font-weight: 300;
+
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+
+  @include mq($until: tablet) {
+    .block_text {
+      margin-bottom: 8px;
+      .block_title {
+        font-size: 18px;
+        margin-bottom: 0px;
+      }
+    }
+
+    .block_detail {
+      text-align: left;
+    }
+  }
+
+  .faq-container {
+    width: 100%;
+    @include mq($until: tablet) {
+        width: calc(100vw - 40px);
+        border-bottom: 1px solid $color-border;
+    }
+
+    .faq {
+
+      display: flex;
+      flex-direction: column;
+      @include mq($from: tablet) {
+        margin-bottom: 20px;
+      }
+
+      .display-answer {
+        @include mq($from: tablet) {
+          background-color: $color-neutral1;
+        }
+      }
+
+      &__question, &__answer {
+        border: 1px solid $color-neutral2;
+        width: 100%;
+        @include mq($until: tablet) {
+          border: none;
+          border-top: 1px solid $color-neutral4;
+          .chevrons {
+            display: none;
+          }
+        }
+      }
+
+      &__question {
+        min-height: 50px;
+        display: flex;
+        align-items: start;
+        justify-content: center;
+        position: relative;
+
+        @include mq($from: tablet) {
+          align-items: center;
+          min-height: 140px;
+        }
+        &.display-answer {
+          border-bottom: none;
+        }
+        h3 {
+          padding: 20px 0px;
+
+          font-size: 14px;
+          letter-spacing: normal;
+          line-height: 1.43;
+          width: 70%;
+          margin: 0 20px;
+
+          @include mq($from: tablet) {
+            width: 73%;
+            font-size: 16px;
+          }
+        }
+        .chevrons {
+          align-self: center;
+        }
+      }
+      &__answer {
+        display: none;
+        margin-top: -15px;
+
+        @include mq($from: tablet) {
+          padding-bottom: 40px;
+        }
+        &.display-answer {
+          display: block;
+          border-top: none;
+        }
+        .answer-text {
+          width: 74%;
+          margin: 0 auto;
+
+          span {
+            font-weight: 300 !important;
+          }
+        }
+        p, li {
+          margin-bottom: 20px;
+          text-align: left;
+          font-size: 16px;
+        }
+        ul {
+          padding-left: 20px;
+        }
+        li {
+          list-style-type: disc;
+          line-height: 1.5;
+        }
+      }
+    }
+
+    .faq__question-bullet {
+      display: block;
+      padding: 14px 0;
+
+      .icon {
+        display: block;
+        position: relative;
+        color: $color-accent;
+        transform: rotateZ(180deg);
+
+        &::after {
+          content: attr(data-content);
+          font-size: 14px;
+          font-weight: 700;
+          color: $color-white;
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%) rotateZ(180deg);
+        }
+
+        &::before {
+          font-size: 40px;
+        }
+      }
+    }
+  }
+}

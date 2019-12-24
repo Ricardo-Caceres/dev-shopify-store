@@ -1,0 +1,78 @@
+{% if section.settings.enable_top_view_menu %}
+  <div class="anchor-menu">
+    <ul class="anchor-menu__content">
+      {% for block in section.blocks %}
+        <li class="anchor-menu__item">
+          <a class="anchor-menu__link js-scroll-to" href="#block{{ block.id }}">
+            {{- block.settings.title -}}
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}
+
+<div class="page-content">
+  {% comment %} Generate the content {% endcomment %}
+  {% for block in section.blocks %}
+    <section class="{% if block.type == 'text-block' %} text-column {% endif %}" id="block{{ block.id }}">
+      {% include 'faq-section-layout' with block.settings %}
+    </section>
+  {% endfor %}
+</div>
+
+
+{% schema %}
+{
+  "name": "Faq Content",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_top_view_menu",
+      "label": "Add top view menu"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq-block",
+      "name": "FAQ Block Section",
+      "settings": [
+        {
+          "type":"blog",
+          "id": "faq-blog",
+          "label": "Choose FAQ blog"
+        },
+        {
+          "type": "range",
+          "id": "number_of_articles",
+          "min": 1,
+          "max": 10,
+          "step": 1,
+          "label": "Number of articles displayed in the block (Max 10)",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Menu label"
+        },
+        {
+          "type": "text",
+          "id": "blog-text",
+          "label": "Blog Text"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Blog Call to Action"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "Blog Call to Action Link"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
