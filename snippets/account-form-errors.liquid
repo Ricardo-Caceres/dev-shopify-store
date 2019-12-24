@@ -1,33 +1,33 @@
 {% if form.errors %}
-	<div class="errors">
-		<ul>
-		{% for field in form.errors %}
-			{% if form.errors.messages[field] contains "Email is invalid." %}
-				<li>{{ 'customer.form_errors.invalid_email' | divrepend: lang_var | t }}</li>
-			{% elsif form.errors.messages[field] contains "already associated with an account" %}
-				<li>{{ 'customer.form_errors.existing_account_html' | prepend: lang_var | t }}</li>
-			{% elsif form.errors.messages[field] contains "No account" %}
-				<li>{{ 'customer.form_errors.account_not_found' | prepend: lang_var | t }}</li>
-			{% elsif form.errors.messages[field] contains "reset your password" %}
-				<li>{{ 'customer.form_errors.reset_password' | prepend: lang_var | t }}</li>
-			{% elsif form.errors.messages[field] contains "Password reset error" %}
-				<li>{{ 'customer.form_errors.password_error' | prepend: lang_var | t }}</li>
-			{% elsif form.errors.messages[field] contains "login credentials" %}
-				<li>{{ 'customer.form_errors.invalid_login_credentials' | prepend: lang_var | t }}</li>
-			{% elsif form.errors.messages[field] contains "be blank" %}
-				{% if field == "email" %}
-					<li>{{ 'customer.form_errors.blank_email' | prepend: lang_var | t }}</li>
-				{% elsif field == "password" %}
-					<li>{{ 'customer.form_errors.blank_password' | prepend: lang_var | t }}</li>
-				{% else %}
-					<li>{{ 'customer.form_errors.blank_field' | prepend: lang_var | t }}</li>
-				{% endif %}
-			{% elsif form.errors.messages[field] contains "is too short" and field == "password"%}
-				<li>{{ 'customer.form_errors.short_password' | prepend: lang_var | t }}</li>
-			{% else %}
-				<li>{{ form.errors | default_errors }}</li>
-			{% endif %}
-		{% endfor %}
-		</ul>
-	</div>
+  <div class="errors">
+    <ul>
+    {% for field in form.errors %}
+      {% if form.errors.messages[field] contains "Email is invalid." %}
+        <li>{{ 'customer.form_errors.invalid_email' | divrepend: lang_var | t }}</li>
+      {% elsif form.errors.messages[field] contains "already associated with an account" %}
+        <li>{{ 'customer.form_errors.existing_account_html' | prepend: lang_var | t }}</li>
+      {% elsif form.errors.messages[field] contains "No account" %}
+        <li>{{ 'customer.form_errors.account_not_found' | prepend: lang_var | t }}</li>
+      {% elsif form.errors.messages[field] contains "reset your password" %}
+        <li>{{ 'customer.form_errors.reset_password' | prepend: lang_var | t }}</li>
+      {% elsif form.errors.messages[field] contains "Password reset error" %}
+        <li>{{ 'customer.form_errors.password_error' | prepend: lang_var | t }}</li>
+      {% elsif form.errors.messages[field] contains "login credentials" %}
+        <li>{{ 'customer.form_errors.invalid_login_credentials' | prepend: lang_var | t }}</li>
+      {% elsif form.errors.messages[field] contains "be blank" %}
+        {% if field == "email" %}
+          <li>{{ 'customer.form_errors.blank_email' | prepend: lang_var | t }}</li>
+        {% elsif field == "password" %}
+          <li>{{ 'customer.form_errors.blank_password' | prepend: lang_var | t }}</li>
+        {% else %}
+          <li>{{ 'customer.form_errors.blank_field' | prepend: lang_var | t }}</li>
+        {% endif %}
+      {% elsif form.errors.messages[field] contains "is too short" and field == "password"%}
+        <li>{{ 'customer.form_errors.short_password' | prepend: lang_var | t }}</li>
+      {% else %}
+        <li>{{ form.errors | default_errors }}</li>
+      {% endif %}
+    {% endfor %}
+    </ul>
+  </div>
 {% endif %}

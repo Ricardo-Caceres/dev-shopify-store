@@ -1,75 +1,75 @@
 <div>
-	<div class="account__form--container">
-		{% form 'create_customer' %}
-			<h2 class="mobile--hidden">{{ 'customer.register.title' | t }}</h2>
-			<p class="account__form-subtitle">{{ 'customer.register.subtitle' | t }}</p>
+  <div class="account__form--container">
+    {% form 'create_customer' %}
+      <h2 class="mobile--hidden">{{ 'customer.register.title' | t }}</h2>
+      <p class="account__form-subtitle">{{ 'customer.register.subtitle' | t }}</p>
 
-			{% if template contains 'register' %}
-				{% include 'account-form-errors' %}
-			{% endif %}
+      {% if template contains 'register' %}
+        {% include 'account-form-errors' %}
+      {% endif %}
 
 
-			<div class="input-group">
-				<input type="text"
-					name="customer[first_name]"
-					id="first_name"
-					{% if template contains 'register' %}autofocus{% endif %}
-					class="text-input js-open-focus"
-					required />
-				<label for="first_name">{{ 'customer.register.first_name' | t }}</label>
-			</div>
-			<div class="input-group">
-				<input type="text"
-					name="customer[last_name]"
-					id="last_name"
-					class="text-input"
-					required />
-				<label for="last_name">{{ 'customer.register.last_name' | t }}</label>
-			</div>
-			<div class="input-group">
-				<input type="email"
-					name="customer[email]"
-					id="register_email"
-					class="text-input{% if form.errors contains 'email' and template contains 'register' %} input-error{% endif %}"
-					spellcheck="false"
-					autocomplete="off"
-					autocapitalize="off"
-					required />
-				<label for="register_email">{{ 'customer.register.email' | t }}</label>
-			</div>
-			<div class="input-group">
-				<input type="password"
-					name="customer[password]"
-					id="register_password"
-					class="text-input{% if form.errors contains 'password' and template contains 'register' %} input-error{% endif %}"
-					minlength="6"
-					maxlength="50"
-					required />
-				<label for="register_password">{{ 'customer.register.password' | t }}</label>
-			</div>
-			<div class="input-group">
-				<input type="password"
-					name="customer[password_confirmation]"
-					id="confirm_password"
-					class="text-input{% if form.errors contains 'password' and template contains 'register' %} input-error{% endif %}"
-					minlength="6"
-					maxlength="50"
-					required />
-				<label for="confirm_password">{{ 'customer.register.password_confirm' | t }}</label>
-			</div>
-			<input type="hidden" id="customer-language" name="customer[tags][]" value="lang_{{ lang_var }}">
+      <div class="input-group">
+        <input type="text"
+          name="customer[first_name]"
+          id="first_name"
+          {% if template contains 'register' %}autofocus{% endif %}
+          class="text-input js-open-focus"
+          required />
+        <label for="first_name">{{ 'customer.register.first_name' | t }}</label>
+      </div>
+      <div class="input-group">
+        <input type="text"
+          name="customer[last_name]"
+          id="last_name"
+          class="text-input"
+          required />
+        <label for="last_name">{{ 'customer.register.last_name' | t }}</label>
+      </div>
+      <div class="input-group">
+        <input type="email"
+          name="customer[email]"
+          id="register_email"
+          class="text-input{% if form.errors contains 'email' and template contains 'register' %} input-error{% endif %}"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          required />
+        <label for="register_email">{{ 'customer.register.email' | t }}</label>
+      </div>
+      <div class="input-group">
+        <input type="password"
+          name="customer[password]"
+          id="register_password"
+          class="text-input{% if form.errors contains 'password' and template contains 'register' %} input-error{% endif %}"
+          minlength="6"
+          maxlength="50"
+          required />
+        <label for="register_password">{{ 'customer.register.password' | t }}</label>
+      </div>
+      <div class="input-group">
+        <input type="password"
+          name="customer[password_confirmation]"
+          id="confirm_password"
+          class="text-input{% if form.errors contains 'password' and template contains 'register' %} input-error{% endif %}"
+          minlength="6"
+          maxlength="50"
+          required />
+        <label for="confirm_password">{{ 'customer.register.password_confirm' | t }}</label>
+      </div>
+      <input type="hidden" id="customer-language" name="customer[tags][]" value="lang_{{ lang_var }}">
 
-			<div class="account__form--newsletter">
-				{% assign accepts_marketing = true %}
-				<input type="hidden" name="customer[accepts_marketing]" value="{% if accepts_marketing %}1{% else %}0{% endif %}">
-				<input type="checkbox" id="newsletter" class="js-accepts-marketing" {% if accepts_marketing %}checked{% endif%}/>
-				<label class="account__form--newsletter-label" for="newsletter">
-					<span class="account__form--newsletter-copy">{{ 'customer.register.newsletter' | t }}</span>
-				</label>
-			</div>
+      <div class="account__form--newsletter">
+        {% assign accepts_marketing = true %}
+        <input type="hidden" name="customer[accepts_marketing]" value="{% if accepts_marketing %}1{% else %}0{% endif %}">
+        <input type="checkbox" id="newsletter" class="js-accepts-marketing" {% if accepts_marketing %}checked{% endif%}/>
+        <label class="account__form--newsletter-label" for="newsletter">
+          <span class="account__form--newsletter-copy">{{ 'customer.register.newsletter' | t }}</span>
+        </label>
+      </div>
 
-			<input type="submit" value="{{ 'customer.register.sign_up' | t }}" class="btn btn__primary btn--login" />
+      <input type="submit" value="{{ 'customer.register.sign_up' | t }}" class="btn btn__primary btn--login" />
 
-		{% endform %}
-	</div>
+    {% endform %}
+  </div>
 </div>

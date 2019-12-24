@@ -65,8 +65,6 @@
 //=require partials/product__atc.js
 //=require partials/main-search-menu.js
 //=require partials/recipes-ideas.js
-//=require partials/login.js
-//=require partials/account.js
 //=require partials/scroll-to.js
 
 // ------------------------------
@@ -74,3 +72,5 @@
 // ------------------------------
 //=require legacy/flyout.js
 //=require legacy/orders.js
+//=require legacy/account.js
+//=require legacy/login.js

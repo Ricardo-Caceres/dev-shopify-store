@@ -1,21 +1,21 @@
 {%- comment -%}
-	CUSTOMER ADDRESS
+  CUSTOMER ADDRESS
 
-	Displays the only customer's address, i.e. without the customer's first name and last name.
+  Displays the only customer's address, i.e. without the customer's first name and last name.
 
-	Variables:
-	1. customer_address (required)
-		The address to display.
+  Variables:
+  1. customer_address (required)
+    The address to display.
 {%- endcomment -%}
 
 {%- if address != blank -%}
-	{%- assign address_fields = address | format_address | split: '<br>' -%}
+  {%- assign address_fields = address | format_address | split: '<br>' -%}
 
-	{%- for address_field in address_fields -%}
-		{%- unless forloop.first -%}
-			{{- address_field | strip_html -}}<br />
-		{%- endunless -%}
-	{%- endfor -%}
+  {%- for address_field in address_fields -%}
+    {%- unless forloop.first -%}
+      {{- address_field | strip_html -}}<br />
+    {%- endunless -%}
+  {%- endfor -%}
 {%- endif -%}
 
 {% assign address = blank %}

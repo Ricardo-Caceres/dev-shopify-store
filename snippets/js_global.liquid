@@ -45,14 +45,14 @@
     }
   };
 
-	theme.layout = {
-		gutter: {{ settings.gutter | default: 30 }},
-		xs: {{ settings.breakpoint_xs | default: 425 }},
-		sm: {{ settings.breakpoint_sm | default: 640 }},
-		md: {{ settings.breakpoint_md | default: 996 }},
-		lg: {{ settings.breakpoint_lg | default: 1280 }},
-		xl: {{ settings.breakpoint_xl | default: 1920 }}
-	};
+  theme.layout = {
+    gutter: {{ settings.gutter | default: 30 }},
+    xs: {{ settings.breakpoint_xs | default: 425 }},
+    sm: {{ settings.breakpoint_sm | default: 640 }},
+    md: {{ settings.breakpoint_md | default: 996 }},
+    lg: {{ settings.breakpoint_lg | default: 1280 }},
+    xl: {{ settings.breakpoint_xl | default: 1920 }}
+  };
 
   // 4. Cart Object
   theme.cart = {{ cart | json }};
