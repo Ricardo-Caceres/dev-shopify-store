@@ -11,6 +11,14 @@
     font-weight: 400;
   }
 
+  &__results {
+    margin-bottom: 4em;
+
+    &[v-cloak] {
+      display: none;
+    }
+  }
+
   &__results-header {
     @include wrapper;
 
@@ -32,6 +40,11 @@
 
   &__hits {
     @include product-tile-grid;
+  }
+
+  &__hits--articles {
+    display: flex;
+    flex-wrap: wrap;
   }
 
   &__results-footer {

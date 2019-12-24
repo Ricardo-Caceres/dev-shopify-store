@@ -119,6 +119,32 @@
       }
     });
 
+    new Vue({
+      el: '.vue-article-search-results',
+      data: {
+        query: theme.utils.getURLParams().q,
+        hits: null,
+        hits_count: 0
+      },
+      created() {
+        this.helper = algoliasearchHelper(searchClient, 'dev_articles');
+        this.helper.setQueryParameter('hitsPerPage', 3);
+        this.helper.on('result', (event) => {
+          this.hits = this.hits || [];
+          this.hits = this.hits.concat(event.results.hits);
+          this.hits_count = event.results.nbHits;
+        });
+        this.helper.setQuery(this.query);
+        this.helper.search();
+      },
+      methods: {
+        loadMore() {
+          this.helper.nextPage();
+          this.helper.search();
+        }
+      }
+    });
+
     const search_state = new theme.SearchState(searchClient, DEFAULT_INDEX);
 
     /**

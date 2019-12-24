@@ -1,6 +1,7 @@
 .article-tile {
   margin-bottom: 40px;
   text-align: center;
+  width: 100%;
 
   @include mq($from: tablet) {
     padding: 0 1.250rem;

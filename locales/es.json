@@ -58,8 +58,8 @@
         "one": "{{ count }} resultado para \"{{ terms }}\"",
         "other": "{{ count }} resultados para \"{{ terms }}\""
       },
-      "results_for": "Search results for: \"{{ terms }}\"",
-      "results_found_html": "result(s) found for <strong>\"{{ terms }}\"</strong>",
+      "results_for": "Resultados de búsqueda para: \"{{ terms }}\"",
+      "results_found_html": "resultado(s) obtenido(s) para <strong>\"{{ terms }}\"</strong>",
       "no_results": "No",
       "title": "Busca en nuestro sitio",
       "placeholder": "Buscar",
@@ -69,8 +69,9 @@
         "one": "Resultado de búsqueda",
         "other": "Resultados de la búsqueda"
       },
-      "products": "Products",
-      "see_more": "See More"
+      "products": "Productos",
+      "articles": "Recetas y recursos",
+      "see_more": "Ver más"
     },
     "newsletter_form": {
       "title": "Disfruta de una bandeja de entrada más sabrosa",
