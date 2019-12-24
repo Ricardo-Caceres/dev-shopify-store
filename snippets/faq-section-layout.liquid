@@ -1,40 +1,34 @@
-{% assign blog_name = block.settings.title %}
-{% assign blog_text = block.settings.blog-text %}
-{% assign blog_cta_text = block.settings.cta_label %}
 {% assign blog_cta_link = block.settings.cta_link %}
 {% assign faq_blog = blogs[block.settings.faq-blog] %}
 {% assign article_limit = block.settings.number_of_articles %}
 
 <div class="faq__section">
-  <h2 class="faq__title">{{ blog_name }}</h2>
+  <h2 class="faq__title">{{ block.settings.title }}</h2>
 
   <div class="faq__container">
-  {% for article in faq_blog.articles %}
+  {% for article in blogs[block.settings.faq-blog].articles limit:block.settings.number_of_articles %}
     {% comment %} Only displays most recent articles up until set limit {% endcomment %}
-    {% if forloop.index <= article_limit %}
-      <div class="faq__item">
-        <div class="faq__question" data-faq-block="faq-{{ forloop.index }}-{{ block.id }}">
-          <span class="faq__question-bullet" data-content="{{ forloop.index }}"></span>
-          <h3>{{ article.title }}</h3>
-          <div class="faq__chevron">{%- include 'icon' with 'left-arrow' -%}</div>
-        </div>
-        <div class="faq__answer" id="faq-{{ forloop.index }}-{{ block.id }}" hidden>
-          <div class="answer-text">
-            <p>{{ article.content }}</p>
-          </div>
+
+    <div class="faq__item">
+      <div class="faq__question" data-faq-block="faq-{{ forloop.index }}-{{ block.id }}">
+        <span class="faq__question-bullet" data-content="{{ forloop.index }}"></span>
+        <h3>{{ article.title }}</h3>
+        <div class="faq__chevron">{%- include 'icon' with 'left-arrow' -%}</div>
+      </div>
+      <div class="faq__answer" id="faq-{{ forloop.index }}-{{ block.id }}" hidden>
+        <div class="answer-text">
+          <p>{{ article.content }}</p>
         </div>
       </div>
-    {% else %}
-      {% break %}
-    {% endif %}
+    </div>
   {% endfor %}
   </div>
 
-  {% if blog_cta_link != blank %}
+  {% if block.settings.cta_link != blank %}
     <div class="faq__more-questions">
-      <h2 class="faq__more-questions-text">{{ blog_text }}</h2>
-      <a href="{{ blog_cta_link }}" class="button faq__more-questions-cta">
-        {{ blog_cta_text }}
+      <h2 class="faq__more-questions-text">{{ block.settings.blog-text }}</h2>
+      <a href="{{ block.settings.cta_link }}" class="button faq__more-questions-cta">
+        {{ block.settings.cta_label }}
       </a>
     </div>
   {% endif %}

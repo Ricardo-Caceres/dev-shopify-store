@@ -16,7 +16,7 @@
   {% comment %} Generate the content {% endcomment %}
   {% for block in section.blocks %}
     <section class="{% if block.type == 'text-block' %} text-column {% endif %}" id="block{{ block.id }}">
-      {% include 'faq-section-layout' with block.settings %}
+      {% include 'faq-section-layout' %}
     </section>
   {% endfor %}
 </div>
