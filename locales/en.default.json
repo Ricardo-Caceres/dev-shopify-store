@@ -26,7 +26,8 @@
       "current_page": "Page {{ current }} of {{ total }}",
       "page": "Page",
       "paginate": "Paginate",
-      "view_all": "View All"
+      "view_all": "View All",
+      "load_more": "Load More",
     },
     "password_page": {
       "opening_soon": "Opening Soon",
@@ -164,7 +165,8 @@
       "back_to_blog": "Back to {{ title }}",
       "tags": "Tags",
       "count": "Showing {{ count }} articles.",
-      "empty": "There are no articles."
+      "empty": "There are no articles.",
+      "search_all": "Search All {{ inside }}"
     },
     "comments": {
       "title": "Leave a comment",

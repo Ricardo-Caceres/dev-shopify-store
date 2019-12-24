@@ -21,6 +21,7 @@
 //=require components/atc-button.js
 //=require components/store-item.js
 //=require components/search-facet-dropdown.js
+//=require components/blog-article.js
 
 // ------------------------------
 // MODULES
@@ -48,6 +49,7 @@
 //=require modules/vue-search-instances.js
 //=require modules/vue__store-finder.js
 //=require modules/vue-pdp-instances.js
+//=require modules/vue-search-recipes.js
 
 // ------------------------------
 // PARTIALS
