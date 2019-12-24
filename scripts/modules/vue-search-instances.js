@@ -88,16 +88,20 @@
       }
     });
 
-    new Vue({
-      el: '.vue-search-results',
+    /**
+     * A mixin to be used by instances on
+     * search pages. The instance must define
+     * index and hits_per_page in their data.
+     */
+    const search_page_mixin = {
       data: {
         query: theme.utils.getURLParams().q,
         hits: null,
         hits_count: 0
       },
       created() {
-        this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX);
-        this.helper.setQueryParameter('hitsPerPage', 9);
+        this.helper = algoliasearchHelper(searchClient, this.index);
+        this.helper.setQueryParameter('hitsPerPage', this.hits_per_page);
         this.helper.on('result', (event) => {
           this.hits = this.hits || [];
           this.hits = this.hits.concat(event.results.hits);
@@ -105,11 +109,6 @@
         });
         this.helper.setQuery(this.query);
         this.helper.search();
-      },
-      updated() {
-        this.$nextTick(function () {
-          theme.lazy_load_instance.update();
-        });
       },
       methods: {
         loadMore() {
@@ -117,31 +116,36 @@
           this.helper.search();
         }
       }
+    }
+
+    /**
+     * The vue instance for the product results on
+     * the search page
+     */
+    new Vue({
+      el: '.vue-search-results',
+      mixins: [search_page_mixin],
+      data: {
+        index: DEFAULT_INDEX,
+        hits_per_page: 9
+      },
+      updated() {
+        this.$nextTick(function () {
+          theme.lazy_load_instance.update();
+        });
+      }
     });
 
+    /**
+     * The vue instance for the article results on
+     * the search page
+     */
     new Vue({
       el: '.vue-article-search-results',
+      mixins: [search_page_mixin],
       data: {
-        query: theme.utils.getURLParams().q,
-        hits: null,
-        hits_count: 0
-      },
-      created() {
-        this.helper = algoliasearchHelper(searchClient, 'dev_articles');
-        this.helper.setQueryParameter('hitsPerPage', 3);
-        this.helper.on('result', (event) => {
-          this.hits = this.hits || [];
-          this.hits = this.hits.concat(event.results.hits);
-          this.hits_count = event.results.nbHits;
-        });
-        this.helper.setQuery(this.query);
-        this.helper.search();
-      },
-      methods: {
-        loadMore() {
-          this.helper.nextPage();
-          this.helper.search();
-        }
+        index: DEFAULT_ARTICLE_INDEX,
+        hits_per_page: 3
       }
     });
 

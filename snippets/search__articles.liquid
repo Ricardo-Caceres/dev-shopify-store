@@ -1,16 +1,16 @@
-<div class="search__results vue-article-search-results" v-cloak>
-  <div class="search__results-header" v-if="hits">
-    <h2 class="search__results-title">{{ 'general.search.articles' | t }}</h2>
-    <h3 class="search__results-subtitle">
+<div class="search-results vue-article-search-results" v-cloak>
+  <div class="search-results__header" v-if="hits">
+    <h2 class="search-results__title">{{ 'general.search.articles' | t }}</h2>
+    <h3 class="search-results__subtitle">
       <span v-if="hits_count === 0">{{ 'general.search.no_results' | t }}</span>
       <span v-else v-text="hits_count"></span>
       {{ 'general.search.results_found_html' | t: terms: search.terms }}
     </h3>
   </div>
-  <div class="search__hits search__hits--articles" v-if="hits">
+  <div class="search-results__hits search-results__hits--articles" v-if="hits">
     <blog-article v-for="hit in hits" :article="hit" :key="hit.id"></blog-article>
   </div>
-  <div class="search__results-footer" v-if="hits">
+  <div class="search-results__footer" v-if="hits">
     <button class="button" @click="loadMore" v-if="hits.length < hits_count">{{ 'general.search.see_more' | t }}</button>
   </div>
 </div>

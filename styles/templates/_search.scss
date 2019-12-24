@@ -10,48 +10,4 @@
     font-size: 1.125em;
     font-weight: 400;
   }
-
-  &__results {
-    margin-bottom: 4em;
-
-    &[v-cloak] {
-      display: none;
-    }
-  }
-
-  &__results-header {
-    @include wrapper;
-
-    text-align: center;
-    margin-bottom: 0.625em;
-  }
-
-  &__results-title {
-    margin: 0;
-    margin-bottom: 0.125em;
-  }
-
-  &__results-subtitle {
-    font-size: 1.125em;
-    font-weight: 400;
-    margin: 0;
-    margin-top: 0.125em;
-  }
-
-  &__hits {
-    @include product-tile-grid;
-  }
-
-  &__hits--articles {
-    display: flex;
-    flex-wrap: wrap;
-  }
-
-  &__results-footer {
-    @include wrapper;
-
-    text-align: center;
-    margin-top: 1em;
-    margin-bottom: 1em;
-  }
 }
