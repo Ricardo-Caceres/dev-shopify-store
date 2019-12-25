@@ -179,7 +179,7 @@
           "1577228536343"
         ],
         "settings": {
-          "enable_top_view_menu": false
+          "enable_top_view_menu": true
         }
       },
       "collection__filter-sort": {
