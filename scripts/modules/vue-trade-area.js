@@ -41,7 +41,7 @@
           let settings = {
             'async': true,
             'crossDomain': true,
-            'url': 'https://manage.kmail-lists.com/subscriptions/external/subscribe',
+            'url': '//manage.kmail-lists.com/ajax/subscriptions/subscribe',
             'method': 'POST',
             'headers': {
               'content-type': 'application/x-www-form-urlencoded',
