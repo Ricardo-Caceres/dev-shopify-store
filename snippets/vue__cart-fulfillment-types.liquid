@@ -47,7 +47,10 @@
     </div>
   </div>
   <div class="cart-fulfillment-types cart-fulfillment-types--unavailable" v-else>
-    <p class="cart-fulfillment-types__unavailable-message">We're sorry, but your zip code (<span v-text="zip"></span>) is outside our delivery range.</p>
-    <button type="button" class="cart-fulfillment-types__change-zip" @click="openModal">Change my zip code</button>
+    {%- capture zip -%}
+      <span v-text="zip"></span>
+    {%- endcapture -%}
+    <p class="cart-fulfillment-types__unavailable-message">{{ 'cart.fulfillment.unavailable_html' | t: zip: zip }}</p>
+    <button type="button" class="cart-fulfillment-types__change-zip" @click="openModal">{{ 'cart.fulfillment.change_zip' | t }}</button>
   </div>
 </script>
