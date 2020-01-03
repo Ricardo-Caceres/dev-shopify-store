@@ -5,23 +5,10 @@
 		{% assign line_items = checkout.line_items %}
 	{% endif %}
 	{% for item in line_items %}
-		{% assign min_weight = item.product.metafields.wildfox.min_weight %}
-		{% assign max_weight = item.product.metafields.wildfox.max_weight %}
-		{% assign weight_unit = item.product.metafields.wildfox.weight_unit | default: 'LB' %}
-		{% assign quantity_units_pieces = item.product.metafields.wildfox.quantity_units_pieces | default: false %}
-		{% assign net_weight = item.variant.metafields.wildfox.net_weight %}
-
-		{% if net_weight != blank %}
-			{%- assign product_weight = net_weight | append: ' ' | append: weight_unit -%}
-		{% else %}
-			{%- if min_weight != blank and max_weight != blank -%}
-				{%- assign product_weight = product_weight | append: min_weight | append: ' - ' | append: max_weight | append: ' ' | append: weight_unit -%}
-			{%- elsif min_weight == blank and max_weight == blank -%}
-				{%- assign product_weight = blank -%}
-			{%- else -%}
-				{%- assign product_weight = product_weight | append: min_weight | append: max_weight | append: ' ' | append: weight_unit -%}
-			{%- endif -%}
-		{% endif %}
+		{%- assign quantity_units_pieces = item.product.metafields.wildfox.quantity_units_pieces | default: false -%}
+		{%- assign net_weight = item.product.metafields.wildfox.net_weight -%}
+		{%- assign variable_weight = item.product.metafields.wildfox.variable_weight -%}
+		{%- assign display_price = item.product.metafields.wildfox.display_price -%}
 
 		<tr class="product" data-product-id="{{ product.id }}" data-variant-id="{{ variant.id }}" data-product-type="" data-customer-ready-visible="">
 			<td class="product__image">
@@ -36,11 +23,12 @@
 				<span class="product__description__name order-summary__emphasis">{{ item.product.title }}</span>
 				{% comment %} <span class="product__description__variant order-summary__small-text">{% if product.variants.size > 0 %}{{ variant.title }}{% endif %}</span> {% endcomment %}
 				<p class="product__description_details">
-					{%- if net_weight != blank and max_weight == blank -%}
-						{{ product_weight }}
-					{% else %}
-						{{ 'product.approx_weight' | t: approx_weight: product_weight }}
-					{%- endif -%}
+					{%- unless variable_weight -%}
+						{{ net_weight }}
+					{%- else -%}
+						{{ 'product.approx_weight' | t: approx_weight: net_weight }}
+					{%- endunless -%}
+					{{- item.product.metafields.wildfox.weight_unit | default: 'kg' -}}
 				</p>
 			</td>
 			<td class="product__quantity visually-hidden">
@@ -48,31 +36,21 @@
 			</td>
 			<td class="product__price">
 				<span class="order-summary__emphasis">
-					{% if item.properties._price != blank %}
-						{{- item.properties._price | money -}}
-						{%- assign cart_total = item.properties._price | times: item.quantity | plus: cart_total -%}
+					{% if display_price != blank %}
+						{{- display_price | money -}}
+						{%- assign cart_total = display_price | times: item.quantity | plus: cart_total -%}
 					{% else %}
 						{{- item.price | money -}}
 						{%- assign cart_total = item.price | times: item.quantity | plus: cart_total -%}
 					{% endif %}
 				</span>
 				<span class="product__price__details product__price__details--unit">
-					(
-						{%- if item.product.metafields.wildfox.max_weight == blank -%}
-							{%- include 'product_weight_amount' with item.product -%}
-							{%- assign price_per_unit = item.price | money_without_currency | divided_by: product_weight_amount -%}
-							{{- price_per_unit | times: 100 | money -}}
-						{%- else -%}
-							{{- item.product.metafields.wildfox.price_per_unit | times: 100 | money -}}
-						{%- endif -%}
-
-						{%- assign weight_unit = item.product.metafields.wildfox.weight_unit | default: 'LB' -%}
-						{{- '/' | append: weight_unit -}})
+					( {{- item.product.metafields.wildfox.price_per_unit | money -}} / {{- item.product.metafields.wildfox.weight_unit | default: 'kg' -}} )
 				</span>
 				<span class="product__price__details product__price__details--pieces">
-					{% if item.product.metafields.wildfox.quantity_units_pieces != blank %}
+					{% if quantity_units_pieces != blank %}
 						{% assign quantity_plurialization = quantity_units_pieces | split: '-' | last | plus: 0 %}
-						{{ 'product.quantity_unit' | t: count: quantity_plurialization, quantity: item.product.metafields.wildfox.quantity_units_pieces }}
+						{{ 'product.quantity_unit' | t: count: quantity_plurialization, quantity: quantity_units_pieces }}
 					{% endif %}
 				</span>
 			</td>
