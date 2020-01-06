@@ -749,18 +749,10 @@
       "review": {
         "title": "Revisar"
       }
-    },
-    "dates": {
-      "day_names": {
-        "thursday": "jueves",
-        "sunday": "domingo",
-        "monday": "lunes",
-        "tuesday": "martes",
-        "wednesday": "miércoles",
-        "friday": "viernes",
-        "saturday": "sábado"
-      }
     }
+  },
+  "date_formats": {
+    "delivery_date": "%a %d %b, %Y"
   },
   "recipes": {
     "title": "Recetas",

@@ -24,7 +24,7 @@
 	{% else %}
 		<h2><i class="icon icon-truck"></i> {{ 'checkout.local.heading' | t }}</h2>
 		<div class="delivery-info">
-			{%- assign delivery_date = checkout.attributes.availability_window_start | date: "%a %b %d, %Y" -%}
+			{%- assign delivery_date = checkout.attributes.availability_window_start | date: format: 'delivery_date' -%}
 			{%- assign delivery_time_start = checkout.attributes.availability_window_start | date: "%l%p" -%}
 			{%- assign delivery_time_end = checkout.attributes.availability_window_end | date: "%l%p" -%}
 			{%- if delivery_date -%}

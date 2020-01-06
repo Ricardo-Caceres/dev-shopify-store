@@ -1703,7 +1703,7 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 
 		window.store = store;
 
-		var DAYS_OF_THE_WEEK = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+		var DAYS_OF_THE_WEEK = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 		var MONTHS_OF_THE_YEAR = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 		$(function () {
@@ -2110,9 +2110,9 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 					var fulfillmentDateEnd = new Date(parseInt(theme.checkout.attributes.availability_window_end) * 1000);
 					fulfillmentInfo = {
 						type: theme.checkout.attributes.fulfillment_type === "in_store_pickup" ? "pick-up" : theme.checkout.attributes.fulfillment_type === "local" ? "local" : "",
-						date: DAYS_OF_THE_WEEK[fulfillmentDateStart.getDay()] + ' ' + MONTHS_OF_THE_YEAR[fulfillmentDateStart.getMonth()] + ' ' + fulfillmentDateStart.getDate() + ', ' + fulfillmentDateStart.getFullYear(),
-						start_time: fulfillmentDateStart.toLocaleString('en-US', { hour: 'numeric', hour12: true }),
-						end_time: fulfillmentDateEnd.toLocaleString('en-US', { hour: 'numeric', hour12: true })
+						date: DAYS_OF_THE_WEEK[fulfillmentDateStart.getDay()] + ' ' + fulfillmentDateStart.getDate() + ' ' + MONTHS_OF_THE_YEAR[fulfillmentDateStart.getMonth()] + ', ' + fulfillmentDateStart.getFullYear(),
+						start_time: fulfillmentDateStart.toLocaleString('es-MX', { hour: 'numeric', hour12: true }),
+						end_time: fulfillmentDateEnd.toLocaleString('es-MX', { hour: 'numeric', hour12: true })
 					};
 				}
 				return fulfillmentInfo;
@@ -2612,7 +2612,7 @@ if (theme && theme.template && theme.template.suffix === 'delivery') {
 					var $slide = this.factory.createTemplateElement('date');
 
 					// Populate the slide with the proper date
-					$slide.find(this.settings.selectors.day).html('' + date.toLocaleString('en-us', { weekday: 'long' })).end().find(this.settings.selectors.month).html('' + date.toLocaleString('en-us', { month: 'long' })).end().find(this.settings.selectors.date).html('' + date.getDate()).end().attr('data-date', formatted_date).addClass(this.settings.selectors.select_date).on('click', function (e) {
+					$slide.find(this.settings.selectors.day).html('' + date.toLocaleString('es-MX', { weekday: 'long' })).end().find(this.settings.selectors.month).html('' + date.toLocaleString('es-MX', { month: 'long' })).end().find(this.settings.selectors.date).html('' + date.getDate()).end().attr('data-date', formatted_date).addClass(this.settings.selectors.select_date).on('click', function (e) {
 						_this19.filterTimes(e);
 					});
 
