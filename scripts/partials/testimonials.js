@@ -1,6 +1,5 @@
 ((theme, $) => {
   function initTestimonals() {
-    console.log('hello');
     $('.testimonials').each(function() {
       const $this = $(this);
       const $slider = $this.find('.js-testimonials');
