@@ -2937,6 +2937,7 @@ function bindCartBodyScroll() {
 				$('.js-active-date').click();
 				return;
 			}
+			$submit.prop('disabled', true);
 			var $confirm = $('<button class="btn btn__primary">' + theme.locales.cart.unavailable.confirm + '</button>');
 			var heading_pluralization = cart_updates.length == 1 ? 'singular' : 'plural';
 			var items = cart_updates.map(unavailableItemTemplate).join('');
