@@ -69,6 +69,7 @@
    */
   Vue.component('product-search-tile', {
     mixins: [search_result_mixin],
+    delimiters: ['${', '}'],
     data() {
       return {
         placeholder: theme.assets.product_placeholder_image

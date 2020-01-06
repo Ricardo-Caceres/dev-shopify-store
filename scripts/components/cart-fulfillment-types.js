@@ -28,7 +28,7 @@
     data() {
       return {
         id: null, // A unique id to populate id attributes
-        customer_logged_in: !!theme.customer
+        customer_logged_in: !!theme.shopify_customer
       }
     },
     computed: {
@@ -58,7 +58,7 @@
        * @returns {Object} A delivery window
        */
       next_delivery_window() {
-        let delivery_windows = theme.shipping_schedule.delivery_windows;
+        let delivery_windows = this.shipping_schedule.delivery_windows;
 
         if (!delivery_windows || !delivery_windows.window) {
           return null;
@@ -71,7 +71,7 @@
        * @returns {Object} A delivery window
        */
       next_pickup_window() {
-        let pickup_windows = theme.shipping_schedule.pickup_windows;
+        let pickup_windows = this.shipping_schedule.pickup_windows;
 
         if (!pickup_windows || !pickup_windows.window) {
           return null;
@@ -90,9 +90,18 @@
        */
       formatted_pickup_window() {
         return formatWindow(this.next_pickup_window);
+      },
+      has_store() {
+        return !!this.shipping_schedule.store_id;
+      },
+      zip() {
+        return this.shipping_schedule.user_location;
       }
     },
-    created() {
+    methods: {
+      openModal() {
+        theme.trade_area_modal.openModal();
+      }
     },
     mounted() {
       this.id = this._uid;

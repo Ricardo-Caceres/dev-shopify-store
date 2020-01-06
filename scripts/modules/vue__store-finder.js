@@ -55,8 +55,8 @@
       mounted: function () {
         this.$nextTick(function () {
           this.distanceEl = $('.store-search__distance', this.$el);
-          this.mapWrapper = $('.js-map-wrapper', this.$el);
-          this.mapEl = this.$el.querySelector('.js-map');
+          this.mapWrapper = $('.vue-map-wrapper', this.$el);
+          this.mapEl = this.$el.querySelector('.vue-map');
 
           this.initMap();
         });

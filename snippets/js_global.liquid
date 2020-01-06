@@ -58,7 +58,7 @@
   theme.cart = {{ cart | json }};
 
   // 5. Customer
-  theme.customer =
+  theme.shopify_customer =
     {%- if customer -%}
       {
         email: {{ customer.email | json }},

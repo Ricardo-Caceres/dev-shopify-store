@@ -27,7 +27,7 @@
       "page": "Page",
       "paginate": "Paginate",
       "view_all": "View All",
-      "load_more": "Load More",
+      "load_more": "Load More"
     },
     "password_page": {
       "opening_soon": "Opening Soon",
@@ -215,6 +215,15 @@
       "price": "Price",
       "quantity": "Quantity",
       "total": "Total"
+    },
+    "fulfillment": {
+      "instructions": "Choose a fulfillment method to checkout",
+      "deliver_to_me": "Deliver to me",
+      "delivery_balance_html": "You're only {{ balance }} away from delivery",
+      "free": "FREE",
+      "pickup": "Pick-up",
+      "unavailable_html": "We're sorry, but your zip code ({{ zip }}) is outside our delivery range.",
+      "change_zip": "Change my zip code"
     }
   },
   "collections": {
