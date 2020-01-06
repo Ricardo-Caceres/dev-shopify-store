@@ -31,12 +31,14 @@
     data() {
       return {
         fulfillment_type: theme.currentFulfillmentType,
-        shipping_schedule: theme.shipping_schedule
+        shipping_schedule: theme.shipping_schedule,
+        customer: theme.customer
       };
     },
     computed: {
       checkout_enabled() {
-        return !!this.fulfillment_type.current_fulfillment;
+        return !!this.fulfillment_type.current_fulfillment
+          && this.customer.cart_store_id;
       }
     }
   }
@@ -48,7 +50,7 @@
 
     // Initialize the instance for the flyout
     new Vue({
-      el: '.vue-cart-fulfillment-type',
+      el: '.vue-cart-flyout',
       mixins: [cart_mixin, fulfillment_mixin]
     });
 

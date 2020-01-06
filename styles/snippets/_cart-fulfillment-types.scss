@@ -29,6 +29,23 @@
   }
 }
 
+.cart-fulfillment-types--unavailable {
+  margin: 2.5em 0;
+
+  $this: '.cart-fulfillment-types';
+
+  #{$this}__unavailable-message {
+    font-weight: 700;
+    margin-bottom: 1.25em;
+  }
+
+  #{$this}__change-zip {
+    background: transparent;
+    text-decoration: underline;
+    font-size: 0.688em;
+  }
+}
+
 $method_transition: 0.4s ease;
 
 .cart-fulfillment-type {

@@ -225,7 +225,9 @@
       "deliver_to_me": "Entregame",
       "delivery_balance_html": "Estás a solo {{ balance }} de la entrega",
       "free": "GRATIS",
-      "pickup": "Recoger"
+      "pickup": "Recoger",
+      "unavailable_html": "Lo sentimos, pero su código postal ({{ zip }}) está fuera de nuestro rango de entrega.",
+      "change_zip": "Cambiar mi código postal"
     }
   },
   "collections": {
