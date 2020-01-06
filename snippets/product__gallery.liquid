@@ -1,9 +1,11 @@
 <div class="product-gallery">
   <div class="product-gallery__inner image-slider js-product-gallery">
     {%- for image in product.images -%}
-      <div class="product-gallery__slide js-gallery-slide" data-zoom="{{ image | img_url: 'x2000', format: 'pjpg' }}">
-        <img src="{{ image | img_url: '980x1152', crop: center }}" alt="{{ image.alt | escape }}"/>
-      </div>
+      {% if image.alt != 'nutritional table' %}
+        <div class="product-gallery__slide js-gallery-slide" data-zoom="{{ image | img_url: 'x2000', format: 'pjpg' }}">
+          <img src="{{ image | img_url: '980x1152', crop: center }}" alt="{{ image.alt | escape }}"/>
+        </div>
+      {% endif %}
     {%- endfor -%}
   </div>
 </div>
