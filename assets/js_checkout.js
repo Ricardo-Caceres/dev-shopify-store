@@ -1557,7 +1557,8 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 					return [];
 				}
 
-				var DAYS_OF_THE_WEEK = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+				var DAYS_OF_THE_WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+				var DIAS_DE_LA_SEMANA = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
 				var unformatted_hours = {};
 				var formatted_hours = [];
 				var parseTime = function parseTime(time) {
@@ -1596,7 +1597,7 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 					var last_combo_day = void 0;
 
 					$.each(DAYS_OF_THE_WEEK, function (index, day) {
-						var formatted_day = day.slice(0, 3);
+						var formatted_day = DIAS_DE_LA_SEMANA[index].slice(0, 3);
 
 						if (days.indexOf(day) > -1 && index + 1 != DAYS_OF_THE_WEEK.length) {
 							if (days_combo > 0) {
@@ -1696,7 +1697,7 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 		store.id = theme.checkout ? theme.checkout.attributes.store_id : theme.cart.content.attributes.store_id;
 		// Legacy support < 1.2.0 - START
 		store.address = store.address || store;
-		store.hours_formatted = store.hours_formatted || store.hours;
+		store.hours_formatted = theme.geolocation.formatStoreHours(store.hours);
 		store.phone_formatted = store.phone_formatted || store.phone;
 		// Legacy support < 1.2.0 - END
 
