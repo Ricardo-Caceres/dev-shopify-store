@@ -748,6 +748,13 @@
     "checkout": {
       "review": {
         "title": "Revisar"
+      },
+      "contact": {
+        "address2_label": "Colonia",
+        "optional_address2_label": "Colonia"
+      },
+      "field_errors": {
+        "address_address2_blank": "Introduce una colonia"
       }
     }
   },
