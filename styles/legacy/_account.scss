@@ -29,7 +29,6 @@ section.account__main {
   font-size: inherit;
   padding-right: 32px;
   &::after {
-    @extend .icon;
     content: $icon-chevron-down;
     position: absolute;
     top: 50%;
