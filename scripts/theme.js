@@ -20,6 +20,8 @@
 //=require components/product-search-tile.js
 //=require components/atc-button.js
 //=require components/store-item.js
+//=require components/search-preview-results.js
+//=require components/article-search-tile.js
 //=require components/search-facet-dropdown.js
 //=require components/blog-article.js
 

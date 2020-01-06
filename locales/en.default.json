@@ -70,6 +70,7 @@
         "other": "Search results"
       },
       "products": "Products",
+      "articles": "Recipes & Resources",
       "see_more": "See More"
     },
     "newsletter_form": {
@@ -148,8 +149,10 @@
     "search": {
       "search": "Search",
       "products": "Products",
+      "articles": "Recipes & Resources",
       "see_all": "See all",
       "product_see_all": "products",
+      "articles_see_all": "recipes & resources",
       "see_all_results": "See all results",
       "close": "Close",
       "no_results": "No results for"

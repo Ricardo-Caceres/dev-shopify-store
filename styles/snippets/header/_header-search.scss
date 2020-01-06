@@ -27,42 +27,8 @@
 
     @include mq($from: tablet) {
       padding-top: 0.938em;
+      margin-top: -1.25em;
     }
-  }
-
-  &__hits {
-    display: grid;
-    padding: 0.625em;
-    border: 1px solid $color-border;
-    row-gap: 0.625em;
-    column-gap: 0.625em;
-
-    @include mq($from: tablet) {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    @include mq($from: laptop) {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
-
-  &__header {
-    padding: 0.625em;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    @include mq($from: tablet) {
-      background-color: $color-border;
-    }
-  }
-
-  &__no-hits {
-    padding: 3.6435em 0;
-    grid-column: 1 / -1;
-    text-align: center;
-    font-style: italic;
-    font-size: 0.875em;
   }
 
   &__title {
@@ -83,7 +49,6 @@
   }
 
   &__footer {
-    padding-top: 0.625em;
     text-align: center;
   }
 
