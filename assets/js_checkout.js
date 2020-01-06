@@ -1557,7 +1557,8 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 					return [];
 				}
 
-				var DAYS_OF_THE_WEEK = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+				var DAYS_OF_THE_WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+				var DIAS_DE_LA_SEMANA = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
 				var unformatted_hours = {};
 				var formatted_hours = [];
 				var parseTime = function parseTime(time) {
@@ -1596,7 +1597,7 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 					var last_combo_day = void 0;
 
 					$.each(DAYS_OF_THE_WEEK, function (index, day) {
-						var formatted_day = day.slice(0, 3);
+						var formatted_day = DIAS_DE_LA_SEMANA[index].slice(0, 3);
 
 						if (days.indexOf(day) > -1 && index + 1 != DAYS_OF_THE_WEEK.length) {
 							if (days_combo > 0) {
@@ -1696,13 +1697,13 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 		store.id = theme.checkout ? theme.checkout.attributes.store_id : theme.cart.content.attributes.store_id;
 		// Legacy support < 1.2.0 - START
 		store.address = store.address || store;
-		store.hours_formatted = store.hours_formatted || store.hours;
+		store.hours_formatted = theme.geolocation.formatStoreHours(store.hours);
 		store.phone_formatted = store.phone_formatted || store.phone;
 		// Legacy support < 1.2.0 - END
 
 		window.store = store;
 
-		var DAYS_OF_THE_WEEK = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo'];
+		var DAYS_OF_THE_WEEK = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 		var MONTHS_OF_THE_YEAR = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 
 		$(function () {
@@ -1942,77 +1943,50 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 				});
 			}
 
-			function validateContactForm() {
-				if (validatePhone()) {
-					validateZip();
-				}
-			}
+			function validateZip(zip) {
+				var $submit = $('.step__footer__continue-btn');
+				var $form = $submit.closest('form');
 
-			function validatePhone() {
-				var $phone = $('#checkout_shipping_address_phone');
-				var phoneNumber = $('#checkout_shipping_address_phone').val();
-				var isValidPhone = !phoneNumber.match(/[^0-9()\s\-\+]/g); //
-				var sanitizedPhoneNumber = phoneNumber.replace(/[^0-9]/g, '');
+				$submit.addClass('btn--loading');
 
-				if (!isValidPhone || sanitizedPhoneNumber.length < 10) {
-					var $field = $phone.closest('.field');
-					var $error = $('#error-for-phone');
-
-					$field.addClass('field--error');
-					$error.length == 0 ? $field.find('.field__input-wrapper').append('<p class="field__message field__message--error" id="error-for-phone">Enter a valid phone number (minimum 10 digits)</p>').show() : $error.show();
-					return false;
-				}
-				return true;
-			}
-
-			function validateZip() {
-				var zip = $('#checkout_shipping_address_zip').val();
-
-				if (zip) {
-					var $submit = $('.step__footer__continue-btn');
-					var $form = $submit.closest('form');
-
-					$submit.addClass('btn--loading');
-
-					theme.geolocation.locateServingStore(zip).fail(function () {
-						$submit.removeClass('btn--loading');
-						theme.modal.getModal('no-shipping').open();
-					}).done(function (store) {
-						var chain = $.when();
-						theme.geolocation.user_location = zip;
-						chain = chain.then(function () {
-							return theme.cart.updateAttributes({ _user_location: zip });
-						});
-
-						var delivery_type = store.delivery_type;
-
-						chain = chain.then(function () {
-							return theme.geolocation.setStore(store, false);
-						});
-
-						if (delivery_type !== theme.checkout.attributes.fulfillment_type || store.id != theme.cart.content.attributes.store_id) {
-							var new_address = {
-								email: encodeURIComponent($('#checkout_email_or_phone').val()),
-								marketing: encodeURIComponent($('#checkout_buyer_accepts_marketing').is('checked') ? 1 : 0),
-								first_name: encodeURIComponent($('#checkout_shipping_address_first_name').val()),
-								last_name: encodeURIComponent($('#checkout_shipping_address_last_name').val()),
-								address1: encodeURIComponent($('#checkout_shipping_address_address1').val()),
-								address2: encodeURIComponent($('#checkout_shipping_address_address2').val()),
-								city: encodeURIComponent($('#checkout_shipping_address_city').val()),
-								country: encodeURIComponent($('#checkout_shipping_address_country').val()),
-								state: encodeURIComponent($('#checkout_shipping_address_province').val()),
-								zip: encodeURIComponent($('#checkout_shipping_address_zip').val()),
-								phone: encodeURIComponent($('#checkout_shipping_address_phone').val())
-							};
-
-							return chain.then(function () {
-								window.location.href = '/checkout?submit=true\n\t\t\t\t\t\t\t\t\t\t&checkout[email_or_phone]=' + new_address.email + '\n\t\t\t\t\t\t\t\t\t\t&checkout[buyer_accepts_marketing]=' + new_address.marketing + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][first_name]=' + new_address.first_name + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][last_name]=' + new_address.last_name + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][address1]=' + new_address.address1 + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][address2]=' + new_address.address2 + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][city]=' + new_address.city + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][country]=' + new_address.country + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][province]=' + new_address.state + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][zip]=' + new_address.zip + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][phone]=' + new_address.phone;
-							});
-						} else {
-							$form.submit();
-						}
+				theme.geolocation.locateServingStore(zip).fail(function () {
+					$submit.removeClass('btn--loading');
+					theme.modal.getModal('no-shipping').open();
+				}).done(function (store) {
+					var chain = $.when();
+					theme.geolocation.user_location = zip;
+					chain = chain.then(function () {
+						return theme.cart.updateAttributes({ _user_location: zip });
 					});
-				}
+
+					var delivery_type = store.delivery_type;
+
+					chain = chain.then(function () {
+						return theme.geolocation.setStore(store, false);
+					});
+
+					if (delivery_type !== theme.checkout.attributes.fulfillment_type || store.id != theme.cart.content.attributes.store_id) {
+						var new_address = {
+							email: encodeURIComponent($('#checkout_email_or_phone').val()),
+							marketing: encodeURIComponent($('#checkout_buyer_accepts_marketing').is('checked') ? 1 : 0),
+							first_name: encodeURIComponent($('#checkout_shipping_address_first_name').val()),
+							last_name: encodeURIComponent($('#checkout_shipping_address_last_name').val()),
+							address1: encodeURIComponent($('#checkout_shipping_address_address1').val()),
+							address2: encodeURIComponent($('#checkout_shipping_address_address2').val()),
+							city: encodeURIComponent($('#checkout_shipping_address_city').val()),
+							country: encodeURIComponent($('#checkout_shipping_address_country').val()),
+							state: encodeURIComponent($('#checkout_shipping_address_province').val()),
+							zip: encodeURIComponent($('#checkout_shipping_address_zip').val()),
+							phone: encodeURIComponent($('#checkout_shipping_address_phone').val())
+						};
+
+						return chain.then(function () {
+							window.location.href = '/checkout?submit=true\n\t\t\t\t\t\t\t\t\t\t&checkout[email_or_phone]=' + new_address.email + '\n\t\t\t\t\t\t\t\t\t\t&checkout[buyer_accepts_marketing]=' + new_address.marketing + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][first_name]=' + new_address.first_name + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][last_name]=' + new_address.last_name + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][address1]=' + new_address.address1 + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][address2]=' + new_address.address2 + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][city]=' + new_address.city + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][country]=' + new_address.country + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][province]=' + new_address.state + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][zip]=' + new_address.zip + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][phone]=' + new_address.phone;
+						});
+					} else {
+						$form.submit();
+					}
+				});
 			}
 
 			function updateItems() {
@@ -2136,9 +2110,9 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 					var fulfillmentDateEnd = new Date(parseInt(theme.checkout.attributes.availability_window_end) * 1000);
 					fulfillmentInfo = {
 						type: theme.checkout.attributes.fulfillment_type === "in_store_pickup" ? "pick-up" : theme.checkout.attributes.fulfillment_type === "local" ? "local" : "",
-						date: DAYS_OF_THE_WEEK[fulfillmentDateStart.getDay()] + ' ' + MONTHS_OF_THE_YEAR[fulfillmentDateStart.getMonth()] + ' ' + fulfillmentDateStart.getDate() + ', ' + fulfillmentDateStart.getFullYear(),
-						start_time: fulfillmentDateStart.toLocaleString('en-US', { hour: 'numeric', hour12: true }),
-						end_time: fulfillmentDateEnd.toLocaleString('en-US', { hour: 'numeric', hour12: true })
+						date: DAYS_OF_THE_WEEK[fulfillmentDateStart.getDay()] + ' ' + fulfillmentDateStart.getDate() + ' ' + MONTHS_OF_THE_YEAR[fulfillmentDateStart.getMonth()] + ', ' + fulfillmentDateStart.getFullYear(),
+						start_time: fulfillmentDateStart.toLocaleString('es-MX', { hour: 'numeric', hour12: true }),
+						end_time: fulfillmentDateEnd.toLocaleString('es-MX', { hour: 'numeric', hour12: true })
 					};
 				}
 				return fulfillmentInfo;
@@ -2151,8 +2125,11 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 
 				if (currentStep() == 'contact_info' && theme.checkout.attributes.fulfillment_type != 'in_store_pickup') {
 					$('.step__footer__continue-btn').off('click.validate_zip').on('click.validate_zip', function (e) {
-						e.preventDefault();
-						validateContactForm();
+						var zip = $('#checkout_shipping_address_zip').val();
+						if (zip) {
+							e.preventDefault();
+							validateZip();
+						}
 					});
 				} else if (currentStep() == 'thank_you') {
 					var fulfillmentInfo = estimateDelivery();
@@ -2635,7 +2612,7 @@ if (theme && theme.template && theme.template.suffix === 'delivery') {
 					var $slide = this.factory.createTemplateElement('date');
 
 					// Populate the slide with the proper date
-					$slide.find(this.settings.selectors.day).html('' + date.toLocaleString('en-us', { weekday: 'long' })).end().find(this.settings.selectors.month).html('' + date.toLocaleString('en-us', { month: 'long' })).end().find(this.settings.selectors.date).html('' + date.getDate()).end().attr('data-date', formatted_date).addClass(this.settings.selectors.select_date).on('click', function (e) {
+					$slide.find(this.settings.selectors.day).html('' + date.toLocaleString('es-MX', { weekday: 'long' })).end().find(this.settings.selectors.month).html('' + date.toLocaleString('es-MX', { month: 'long' })).end().find(this.settings.selectors.date).html('' + date.getDate()).end().attr('data-date', formatted_date).addClass(this.settings.selectors.select_date).on('click', function (e) {
 						_this19.filterTimes(e);
 					});
 
@@ -2960,6 +2937,7 @@ function bindCartBodyScroll() {
 				$('.js-active-date').click();
 				return;
 			}
+			$submit.prop('disabled', true);
 			var $confirm = $('<button class="btn btn__primary">' + theme.locales.cart.unavailable.confirm + '</button>');
 			var heading_pluralization = cart_updates.length == 1 ? 'singular' : 'plural';
 			var items = cart_updates.map(unavailableItemTemplate).join('');
