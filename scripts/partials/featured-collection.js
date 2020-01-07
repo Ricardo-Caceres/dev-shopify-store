@@ -1,5 +1,5 @@
 ((theme, $) => {
-  $(() => {
+  function initFeaturedCollection() {
     $('.js-featured-collection').each(function() {
       const $this = $(this);
       const $slider = $this.find('.js-slider');
@@ -42,5 +42,9 @@
         ]
       });
     });
-  });
+  }
+
+  window.addEventListener('shopify:section:load', initFeaturedCollection);
+  document.addEventListener('DOMContentLoaded', initFeaturedCollection);
+
 })(window.theme = window.theme || {}, jQuery);

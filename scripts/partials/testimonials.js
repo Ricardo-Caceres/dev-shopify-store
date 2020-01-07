@@ -1,5 +1,5 @@
 ((theme, $) => {
-  $(() => {
+  function initTestimonals() {
     $('.testimonials').each(function() {
       const $this = $(this);
       const $slider = $this.find('.js-testimonials');
@@ -25,5 +25,9 @@
         ]
       });
     });
-  });
+  }
+
+  window.addEventListener('shopify:section:load', initTestimonals);
+  document.addEventListener('DOMContentLoaded', initTestimonals);
+
 })(window.theme = window.theme || {}, jQuery);
