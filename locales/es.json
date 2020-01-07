@@ -81,7 +81,7 @@
       "submit": "Suscríbete"
     },
     "social_media_sharing": {
-      "header": "Delicioso en todas sus redes"
+      "header": "Síguenos en nuestras redes"
     },
     "footer_store": {
       "title": "Tu tienda más cercana:",
@@ -610,7 +610,7 @@
       "package_dimensions": "Dimensiones del Empaque",
       "country_origin": "País de Origen"
     },
-    "view_all_facts": "Ver la Guía de Cortes y Calificaciones"
+    "view_all_facts": "Ver toda la información"
   },
   "gift_cards": {
     "issued": {
