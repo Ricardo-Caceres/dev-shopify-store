@@ -112,7 +112,9 @@ $this: '.product-tile';
     position: absolute;
     bottom: 0;
     width: 100%;
-    text-align: center;
+    bottom: 7px;
+    display: flex;
+    justify-content: center;
 
     @include mq($from: tablet, $and: '(hover: hover)') {
       display: none;

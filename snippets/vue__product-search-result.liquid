@@ -50,13 +50,9 @@
           <div class="tooltip-content">
             <span class="tooltip-title">{{ 'products.product.price_notice.title' | t }}</span>
             <p class="tooltip-body">{{ 'products.product.price_notice.text' | t }}</p>
-
-            <span class="price-estimate">{{ 'products.product.price_estimate' | t }}:&nbsp;
-              <span v-text="display_price"></span> = (
-                <span v-text="price_per_unit"></span>/kg&nbsp;X&nbsp;
-                <span v-text="metafields.net_weight"></span>&nbsp;kg
-              )
-            </span>
+            <div class="tooltip-footer">
+              {{ 'products.product.price_estimate' | t }}: ${ display_price } = (${ price_per_unit }/kg X ${ metafields.net_weight }kg)
+            </div>
           </div>
         </div>
       </div>

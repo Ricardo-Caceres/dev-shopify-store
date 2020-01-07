@@ -26,7 +26,8 @@
       "current_page": "Page {{ current }} of {{ total }}",
       "page": "Page",
       "paginate": "Paginate",
-      "view_all": "View All"
+      "view_all": "View All",
+      "load_more": "Load More"
     },
     "password_page": {
       "opening_soon": "Opening Soon",
@@ -69,6 +70,7 @@
         "other": "Search results"
       },
       "products": "Products",
+      "articles": "Recipes & Resources",
       "see_more": "See More"
     },
     "newsletter_form": {
@@ -100,6 +102,37 @@
     },
     "footer": {
       "copyright": "© {{ year }}"
+    },
+    "address": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "add_new_address": "Add New Address"
+    },
+    "delivery": {
+      "headline": "",
+      "text_html": "",
+      "delivery_date_time": "Delivery Date\/Time",
+      "delivery_note": "",
+      "delivery_window": "Between {{ window_start }} - {{ window_end }}",
+      "track_shipment": "Track Shipment",
+      "delivered": "Delivered"
+    },
+    "pickup": {
+      "headline": "",
+      "text_html": "",
+      "pickup_date_time": "Pickup Date\/Time",
+      "pickup_note": "",
+      "pickup": "Pick up"
+    },
+    "favorite": {
+      "save": "Save to your favorites",
+      "saved": "Saved!",
+      "saving": "Saving...",
+      "remove": "Remove",
+      "removing": "Removing...",
+      "error": "Something went wrong!",
+      "save_for_later": "Save for later",
+      "no-favorites": "You have no items in your favorites!"
     }
   },
   "header": {
@@ -116,8 +149,10 @@
     "search": {
       "search": "Search",
       "products": "Products",
+      "articles": "Recipes & Resources",
       "see_all": "See all",
       "product_see_all": "products",
+      "articles_see_all": "recipes & resources",
       "see_all_results": "See all results",
       "close": "Close",
       "no_results": "No results for"
@@ -135,7 +170,8 @@
       "back_to_blog": "Back to {{ title }}",
       "tags": "Tags",
       "count": "Showing {{ count }} articles.",
-      "empty": "There are no articles."
+      "empty": "There are no articles.",
+      "search_all": "Search All {{ inside }}"
     },
     "comments": {
       "title": "Leave a comment",
@@ -179,6 +215,15 @@
       "price": "Price",
       "quantity": "Quantity",
       "total": "Total"
+    },
+    "fulfillment": {
+      "instructions": "Choose a fulfillment method to checkout",
+      "deliver_to_me": "Deliver to me",
+      "delivery_balance_html": "You're only {{ balance }} away from delivery",
+      "free": "FREE",
+      "pickup": "Pick-up",
+      "unavailable_html": "We're sorry, but your zip code ({{ zip }}) is outside our delivery range.",
+      "change_zip": "Change my zip code"
     }
   },
   "collections": {
@@ -227,10 +272,44 @@
   },
   "customer": {
     "account": {
-      "title": "My Account",
-      "details": "Account Details",
-      "view_addresses": "View Addresses",
-      "return": "Return to Account Details"
+      "title": "Account",
+      "header": "My {{ shop_name }} Account",
+      "my_account": "My Account",
+      "view_addresses": "My Addresses",
+      "home_address": "Home Address",
+      "work_address": "Work Address",
+      "edit_address": "Edit Address",
+      "for": "For",
+      "primary_address": "My Primary Address",
+      "add_new_address": "Add New Address",
+      "information": "My Information",
+      "help": "Help",
+      "welcome": "Welcome",
+      "favorites": "Favorites",
+      "my_favorites": "My Favorites",
+      "favorites_list": "My Favorites List",
+      "show_all": "Show all",
+      "problems_questions": "Problems\/Questions?",
+      "orders": {
+        "title": "My Orders",
+        "empty": "No orders yet!",
+        "unavailable": "No information on your previous order is available",
+        "order_number": "Order Number",
+        "date": "Date",
+        "payment_status": "Payment Status",
+        "fulfillment_status": "Fulfillment Status",
+        "total": "Order Total",
+        "delivered": "Delivered",
+        "in_progress": "In Progress",
+        "canceled": "Canceled",
+        "previously_ordered": "Previously Ordered",
+        "latest_order": "My Latest Order",
+        "reorder": "Reorder",
+        "reorder_items": "Reorder These Items",
+        "orders_in_progress": "Orders In Progress",
+        "orders_completed": "Completed Orders",
+        "refunded": "Refunded"
+      }
     },
     "activate_account": {
       "title": "Activate Account",
@@ -270,7 +349,8 @@
       "forgot_password": "Forgot your password?",
       "sign_in": "Sign In",
       "guest_title": "Continue as a guest",
-      "guest_continue": "Continue"
+      "guest_continue": "Continue",
+      "logout": "Logout"
     },
     "orders": {
       "title": "Order History",
@@ -301,7 +381,45 @@
       "total": "Total",
       "fulfilled_at_html": "Fulfilled {{ date }}",
       "subtotal": "Subtotal",
-      "track_shipment": "Track shipment"
+      "track_shipment": "Track shipment",
+      "order": "Order",
+      "order_details": "Order details",
+      "item_name": "Item Name",
+      "qty": "Qty",
+      "taxes": "Taxes",
+      "order_status": "Order status",
+      "status": "Status",
+      "order_summary": "Order Summary",
+      "order_placed": "Order Placed",
+      "in_this_order": "In This Order",
+      "pick_up_info": "Pick-up Information",
+      "shipping_info": "Shipping Information",
+      "product_image": "Product image",
+      "description": "Description",
+      "updated_total_price": "Updated total price",
+      "shopping_cart": "Shopping cart",
+      "cost_summary": "Cost summary",
+      "not_yet_available": "Not yet available"
+    },
+    "latest_order": {
+      "order": "Order: ",
+      "placed": "Placed: ",
+      "status": "Status: ",
+      "pick_up_location": "Pick Up Location",
+      "hours": "HOURS",
+      "date": "Monday - Friday",
+      "time": "8AM - 11PM",
+      "pickup": "Pickup",
+      "delivery": "Delivery",
+      "get_directions": "Get Directions",
+      "track_my_order": "Track My Order",
+      "order_details": "Order Details",
+      "reorder": "Reorder",
+      "pick_up_information": "Pick-up Information",
+      "shipping_information": "Shipping Information",
+      "home_address": "Home Address",
+      "quantity": "Qty: ",
+      "add_to_basket": "Add To Basket"
     },
     "recover_password": {
       "title": "Reset your password",
@@ -316,15 +434,41 @@
       "subtext": "Enter a new password for {{ email }}",
       "password": "Password",
       "password_confirm": "Confirm Password",
-      "submit": "Reset Password"
+      "submit": "Reset Password",
+      "email": "Email Address",
+      "cancel": "Cancel",
+      "success": "A reset link has been sent to your email"
     },
     "register": {
       "title": "Create Account",
+      "subtitle": "Registering makes checkout fast and easy and saves your order information in your account.",
       "first_name": "First Name",
       "last_name": "Last Name",
       "email": "Email",
       "password": "Password",
-      "submit": "Create"
+      "password_confirm": "Confirm Password",
+      "submit": "Create",
+      "sign_up": "Sign up",
+      "login": "Already have an account?",
+      "newsletter": "Subscribe to receive occasional promotional emails. We will not share your personal information.",
+      "benefits": "See all benefits"
+    },
+    "address": {
+      "add_new_address": "Add New Address",
+      "edit_address": "Edit Address",
+      "cancel": "Cancel",
+      "address_label": "ADDRESS LABEL",
+      "my_primary_address": "My primary address",
+      "make_my_primary_address": "Make my primary address",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "company": "Company",
+      "address_number": "Address {{ number }}",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "zipcode": "Zipcode",
+      "phone_number": "Phone Number"
     }
   },
   "layout": {
@@ -375,7 +519,8 @@
       "starting_at": "Starting at",
       "variant_label": "Variant",
       "price_estimate": "Price estimate"
-    }
+    },
+    "add_to_cart": "Add to basket"
   },
   "product-details": {
     "title": "Producto e Información Nutricional",

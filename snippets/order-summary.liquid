@@ -1,92 +1,92 @@
 <div id="order-summary" class="order-summary order-summary--is-collapsed" data-order-summary="">
 {% comment %} <div id="order-summary" class="order-summary order-summary--is-expanded order-summary--transition" data-order-summary=""> {% endcomment %}
 
-	<div class="unavailable-items__container js-unavailable-container">
-		<header class="unavailable-items__header-wrapper">
-			<h2 class="unavailable-items__heading"></h2>
-			<p class="unavailable-items__subheading"></p>
-		</header>
-		<div class="unavailable-items__items js-unavailable-items">
-		</div>
-	</div>
+  <div class="unavailable-items__container js-unavailable-container">
+    <header class="unavailable-items__header-wrapper">
+      <h2 class="unavailable-items__heading"></h2>
+      <p class="unavailable-items__subheading"></p>
+    </header>
+    <div class="unavailable-items__items js-unavailable-items">
+    </div>
+  </div>
 
-	<h2 class="visually-hidden">{{ 'customer.order.order_summary' | t }}</h2>
+  <h2 class="visually-hidden">{{ 'customer.order.order_summary' | prepend: lang_var | t }}</h2>
 
-	<div class="order-summary__sections">
-		<div class="order-summary__section order-summary__section--product-list">
-			<div class="scroll-more-container">
-				<span class="scroll-more-widget"><i class="icon icon-chevron-down"></i>Scroll for more items</span>
-			</div>
-			<div class="order-summary__section__content js-cart-scroll-container">
-				<table class="product-table">
-					<caption class="visually-hidden">{{ 'customer.order.shopping_cart' | t }}</caption>
-					<thead>
-						<tr>
-							<th scope="col"><span class="visually-hidden">{{ 'customer.order.product_image' | t }}</span></th>
-							<th scope="col"><span class="visually-hidden">{{ 'customer.order.description' | t }}</span></th>
-							<th scope="col"><span class="visually-hidden">{{ 'customer.order.quantity' | t }}</span></th>
-							<th scope="col"><span class="visually-hidden">{{ 'customer.order.price' | t }}</span></th>
-						</tr>
-					</thead>
-					{% assign cart_total = 0 %}
-					{% include 'checkout-items' %}
-				</table>
-			</div>
-		</div>
+  <div class="order-summary__sections">
+    <div class="order-summary__section order-summary__section--product-list">
+      <div class="scroll-more-container">
+        <span class="scroll-more-widget"><i class="icon icon-chevron-down"></i>Scroll for more items</span>
+      </div>
+      <div class="order-summary__section__content js-cart-scroll-container">
+        <table class="product-table">
+          <caption class="visually-hidden">{{ 'customer.order.shopping_cart' | prepend: lang_var | t }}</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">{{ 'customer.order.product_image' | prepend: lang_var | t }}</span></th>
+              <th scope="col"><span class="visually-hidden">{{ 'customer.order.description' | prepend: lang_var | t }}</span></th>
+              <th scope="col"><span class="visually-hidden">{{ 'customer.order.quantity' | prepend: lang_var | t }}</span></th>
+              <th scope="col"><span class="visually-hidden">{{ 'customer.order.price' | prepend: lang_var | t }}</span></th>
+            </tr>
+          </thead>
+          {% assign cart_total = 0 %}
+          {% include 'checkout-items' %}
+        </table>
+      </div>
+    </div>
 
-		<div class="order-summary__section order-summary__section--total-lines" data-order-summary-section="payment-lines">
-			<table class="total-line-table">
-				<caption class="visually-hidden">{{ 'customer.order.cost_summary' | t }}</caption>
-				<thead>
-					<tr>
-						<th scope="col"><span class="visually-hidden">{{ 'customer.order.description' | t }}</span></th>
-						<th scope="col"><span class="visually-hidden">{{ 'customer.order.price' | t }}</span></th>
-					</tr>
-				</thead>
-				<tbody class="total-line-table__tbody">
-					<tr class="total-line total-line--subtotal">
-						<th class="total-line__name" scope="row">{{ 'customer.order.subtotal' | t }}</th>
-						<td class="total-line__price">
-							<span class="order-summary__emphasis" data-checkout-subtotal-price-target="">
-								{{ cart_total | money }}
-							</span>
-						</td>
-					</tr>
-					<tr class="total-line total-line--shipping">
-						<th class="total-line__name" scope="row">{{ 'customer.order.shipping' | t }}</th>
-						<td class="total-line__price">
-							<span class="order-summary__emphasis" data-checkout-total-shipping-target="0">
-								<span aria-hidden="true">—</span><span class="visually-hidden">{{ 'customer.order.not_yet_available' | t }}</span>
-							</span>
-						</td>
-					</tr>
-				</tbody>
-				<tfoot class="total-line-table__footer">
-					<tr class="total-line">
-						<th class="total-line__name payment-due-label" scope="row">
-							<span class="payment-due-label__total">{{ 'customer.order.total' | t }}</span>
-						</th>
-						<td class="total-line__price payment-due">
-							<span class="payment-due__currency">{{ shop.currency }}</span>
-							<span class="payment-due__price" data-checkout-payment-due-target="{{ cart_total }}">
-								{{ cart_total | money }}
-							</span>
-						</td>
-					</tr>
-					<tr>
-						<td colspan="4">
-							<p class="price-notice">{{ 'checkout.price_notice' | t }}</p>
-						</td>
-					</tr>
-				</tfoot>
-			</table>
-			<div class="visually-hidden" aria-live="polite" aria-atomic="true" role="status">
-				{{ 'customer.order.updated_total_price' | t }}:
-				<span data-checkout-payment-due-target="{{ cart_total }}">
-					{{ cart_total | money }}
-				</span>
-			</div>
-		</div>
-	</div>
+    <div class="order-summary__section order-summary__section--total-lines" data-order-summary-section="payment-lines">
+      <table class="total-line-table">
+        <caption class="visually-hidden">{{ 'customer.order.cost_summary' | prepend: lang_var | t }}</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">{{ 'customer.order.description' | prepend: lang_var | t }}</span></th>
+            <th scope="col"><span class="visually-hidden">{{ 'customer.order.price' | prepend: lang_var | t }}</span></th>
+          </tr>
+        </thead>
+        <tbody class="total-line-table__tbody">
+          <tr class="total-line total-line--subtotal">
+            <th class="total-line__name" scope="row">{{ 'customer.order.subtotal' | prepend: lang_var | t }}</th>
+            <td class="total-line__price">
+              <span class="order-summary__emphasis" data-checkout-subtotal-price-target="">
+                {{ cart_total | money }}
+              </span>
+            </td>
+          </tr>
+          <tr class="total-line total-line--shipping">
+            <th class="total-line__name" scope="row">{{ 'customer.order.shipping' | prepend: lang_var | t }}</th>
+            <td class="total-line__price">
+              <span class="order-summary__emphasis" data-checkout-total-shipping-target="0">
+                <span aria-hidden="true">—</span><span class="visually-hidden">{{ 'customer.order.not_yet_available' | prepend: lang_var | t }}</span>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+        <tfoot class="total-line-table__footer">
+          <tr class="total-line">
+            <th class="total-line__name payment-due-label" scope="row">
+              <span class="payment-due-label__total">{{ 'customer.order.total' | prepend: lang_var | t }}</span>
+            </th>
+            <td class="total-line__price payment-due">
+              <span class="payment-due__currency">{{ shop.currency }}</span>
+              <span class="payment-due__price" data-checkout-payment-due-target="{{ cart_total }}">
+                {{ cart_total | money }}
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td colspan="4">
+              <p class="price-notice">{{ 'checkout.price_notice' | prepend: lang_var | t }}</p>
+            </td>
+          </tr>
+        </tfoot>
+      </table>
+      <div class="visually-hidden" aria-live="polite" aria-atomic="true" role="status">
+        {{ 'customer.order.updated_total_price' | prepend: lang_var | t }}:
+        <span data-checkout-payment-due-target="{{ cart_total }}">
+          {{ cart_total | money }}
+        </span>
+      </div>
+    </div>
+  </div>
 
 </div>

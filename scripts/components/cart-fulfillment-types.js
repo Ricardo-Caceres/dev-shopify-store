@@ -1,5 +1,5 @@
 ((theme, Vue, $) => {
-  const DAYS_OF_THE_WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const DAYS_OF_THE_WEEK = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
   function formatWindow(window) {
     if (!window) {
@@ -9,7 +9,7 @@
     let now = new Date();
     let window_date = new Date(window.start_time * 1000);
     if (now.toDateString() === window_date.toDateString()) {
-      return 'Today';
+      return 'Hoy';
     }
 
     return `${DAYS_OF_THE_WEEK[window_date.getDay()]}`;
@@ -28,9 +28,7 @@
     data() {
       return {
         id: null, // A unique id to populate id attributes
-        customer_logged_in: !!theme.customer,
-        next_delivery_window: null,
-        next_pickup_window: null
+        customer_logged_in: !!theme.shopify_customer
       }
     },
     computed: {
@@ -56,6 +54,32 @@
         return this.cart.content.display_subtotal >= theme.settings.delivery_threshold;
       },
       /**
+       * The next delivery window
+       * @returns {Object} A delivery window
+       */
+      next_delivery_window() {
+        let delivery_windows = this.shipping_schedule.delivery_windows;
+
+        if (!delivery_windows || !delivery_windows.window) {
+          return null;
+        }
+
+        return delivery_windows.windows[0];
+      },
+      /**
+       * The next pickup window
+       * @returns {Object} A delivery window
+       */
+      next_pickup_window() {
+        let pickup_windows = this.shipping_schedule.pickup_windows;
+
+        if (!pickup_windows || !pickup_windows.window) {
+          return null;
+        }
+
+        return pickup_windows.window[0];
+      },
+      /**
        * @returns {String} The next delivery window, either today or a day of the week
        */
       formatted_delivery_window() {
@@ -66,18 +90,18 @@
        */
       formatted_pickup_window() {
         return formatWindow(this.next_pickup_window);
+      },
+      has_store() {
+        return !!this.shipping_schedule.store_id;
+      },
+      zip() {
+        return this.shipping_schedule.user_location;
       }
     },
-    created() {
-      // Lookup the next available windows
-      this.shipping_schedule.getPickupTimes().then(resp => {
-        let all_windows = JSON.parse(resp);
-        this.next_pickup_window = all_windows.windows[0];
-      });
-      this.shipping_schedule.getDeliveryTimes().then(resp => {
-        let all_windows = JSON.parse(resp);
-        this.next_delivery_window = all_windows.windows[0];
-      });
+    methods: {
+      openModal() {
+        theme.trade_area_modal.openModal();
+      }
     },
     mounted() {
       this.id = this._uid;

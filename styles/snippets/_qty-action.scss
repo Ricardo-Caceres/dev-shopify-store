@@ -1,5 +1,7 @@
 .qty-spinner {
-  display: flex
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .qty-spinner__action {
@@ -41,6 +43,7 @@ input[type="number"].qty-spinner__input {
   text-align: center;
   border: 0;
   width: 2em;
+  appearance: textfield;
 
   &::-webkit-inner-spin-button,
   &::-webkit-outer-spin-button {

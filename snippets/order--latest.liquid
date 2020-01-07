@@ -1,0 +1,64 @@
+{% include 'order__totals--actual' %}
+{%- assign order_fulfilled = false -%}
+{%- if order.cancelled or order.attributes.order_state == 'Delivered' -%}
+  {%- assign order_fulfilled = true -%}
+{%- endif -%}
+{%- capture order_details_id -%}{% include 'unique_number_generator' %}{%- endcapture -%}
+<div class="latest-order js-order">
+  <div class="latest-order__content">
+    <div class="latest-order__info">
+      <p>
+        <span>{{ 'customer.latest_order.order' | prepend: lang_var | t }}#{{ order.order_number }}</span>
+        <br>{{ 'customer.latest_order.placed' | prepend: lang_var | t }}{{ order.created_at | date: "%b. %e, %Y" }}
+        <br>{{ 'customer.latest_order.status' | prepend: lang_var | t }}{% include 'order__status' %}
+      </p>
+      <p class="price">{{ order_total_price | money }}</p>
+    </div>
+    {%- unless order_fulfilled -%}
+      {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
+        <div class="latest-order__info--pickup">
+          <p>
+            <span>{{ 'customer.latest_order.pick_up_location' | prepend: lang_var | t }}</span>
+            <br><span data-store-id="{{ order.attributes.store_id }}" class="js-store-address"></span>
+          </p>
+          <p>
+            <span>{{ 'customer.latest_order.hours' | prepend: lang_var | t }}</span>
+            <!-- TODO: Store hours -->
+            <br>{{ 'customer.latest_order.date' | prepend: lang_var | t }}
+            <br>{{ 'customer.latest_order.time' | prepend: lang_var | t }}
+          </p>
+        </div>
+      {%- endif -%}
+    {%- endunless -%}
+  </div>
+  {%- unless order_fulfilled -%}
+    {% include 'order__fulfillment--latest' %}
+  {%- endunless -%}
+  <div class="wrapper desktop--hidden">
+    <button id="{{ order_details_id }}" class="btn btn__primary btn-order-details">
+      {{ 'customer.latest_order.order_details' | prepend: lang_var | t }}
+      {%- include 'icon' with 'down-arrow' -%}
+    </button>
+    {%- if order_fulfilled or order.fulfillment_status == "partial" -%}
+      <button class="btn btn__primary btn-reorder js-reorder">{{ 'customer.latest_order.reorder' | prepend: lang_var | t }}</button>
+    {%- endif -%}
+  </div>
+  <div class="latest-order__details" data-order-details="{{ order_details_id }}">
+    <div class="latest-order__shipping-info">
+      {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
+        <span class="title">{{ 'customer.latest_order.pick_up_information' | prepend: lang_var | t }}</span>
+      {%- else -%}
+        <span class="title">{{ 'customer.latest_order.shipping_information' | prepend: lang_var | t }}</span>
+      {%- endif -%}
+      <div class="wrapper">
+        <!-- TODO: Address label -->
+        <span class="subtitle">{{ 'customer.latest_order.home_address' | prepend: lang_var | t }}</span>
+        <span class="subtitle">{{ order.shipping_address.phone }}</span>
+      </div>
+      {{ order.shipping_address | format_address }}
+    </div>
+    {%- for line_item in order.line_items -%}
+      {% include 'line_item--latest_order' %}
+    {%- endfor -%}
+  </div>
+</div>

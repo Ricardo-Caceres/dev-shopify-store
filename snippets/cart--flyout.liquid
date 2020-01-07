@@ -1,14 +1,14 @@
-<div class="cart-flyout__wrapper js-cart-flyout vue-cart-fulfillment-type" :class="{ 'is-shown': cart_flyout.open }">
+<div class="cart-flyout__wrapper js-cart-flyout vue-cart-flyout" :class="{ 'is-shown': cart_flyout.open }">
   <aside class="cart-flyout js-flyout-panel" v-flyout-focus="cart_flyout">
     <form class="cart-flyout__inner" action="/cart" method="post" @submit.prevent>
       <div class="cart-flyout-header">
         <button class="cart-flyout-header__close" type="button" @click="close">
           {%- include 'icon' with 'close' -%}
         </button>
-        <span class="cart-flyout-header__cart">
+        <a href="/cart" class="cart-flyout-header__cart" title="{{ 'cart.general.title' | t | escape }}">
           {%- include 'icon' with 'cart' -%}
           <span class="cart-flyout-header__count" v-text="cart.content.item_count"></span>
-        </span>
+        </a>
         <div class="cart-flyout-header__subtotal">
           {{ 'cart.general.subtotal' | t }}<span class="cart-flyout-header__subtotal-price" v-text="total_price">{{ cart.total_price | money }}</span>
         </div>

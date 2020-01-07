@@ -1,5 +1,6 @@
 ((theme, Vue, $) => {
   const DEFAULT_INDEX = theme.algolia_config.prefix + 'products';
+  const DEFAULT_ARTICLE_INDEX = theme.algolia_config.prefix + 'articles';
 
   Vue.directive('$model', {
     bind: function (el, binding, vnode) {
@@ -43,44 +44,68 @@
   function init() {
     const searchClient = algoliasearch(theme.algolia_config.id, theme.algolia_config.key);
 
+    // A basic object store to share
+    // the search query across components
+    const headerSearchState = {
+      query: ''
+    };
+
+    // The main vue instance in the header
     new Vue({
       el: '.vue-header-search',
       data: {
-        query: '',
-        hits: []
+        hits: [],
+        product_index: DEFAULT_INDEX,
+        article_index: DEFAULT_ARTICLE_INDEX,
+        algolia_client: searchClient,
+        search_state: headerSearchState
       },
-      created() {
-        this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX);
-        this.helper.setQueryParameter('hitsPerPage', 4);
-        this.helper.on('result', (event) => {
-          this.hits = event.results.hits;
-        });
-
-        this.throttledSearch = $.throttle(200, this.search);
-      },
-      watch: {
-        query() {
-          this.helper.setQuery(this.query);
-          this.throttledSearch();
+      computed: {
+        query: {
+          get() {
+            return this.search_state.query;
+          },
+          set(value) {
+            this.search_state.query = value;
+          }
         }
       },
       methods: {
-        search() {
-          this.helper.search();
+        // When the user submits the search box, check
+        // if they've entered a keyword that's a candidate
+        // for a redirect, and redirect the user
+        submitSearch(event) {
+          if (!theme.search_redirects) {
+            return;
+          }
+
+          let query = this.query.trim().toLowerCase();
+
+          for (let redirect of theme.search_redirects) {
+            if (redirect.keywords.indexOf(query) > -1) {
+              window.location.href = redirect.url;
+              event.preventDefault();
+              return;
+            }
+          }
         }
       }
     });
 
-    new Vue({
-      el: '.vue-search-results',
+    /**
+     * A mixin to be used by instances on
+     * search pages. The instance must define
+     * index and hits_per_page in their data.
+     */
+    const search_page_mixin = {
       data: {
         query: theme.utils.getURLParams().q,
         hits: null,
         hits_count: 0
       },
       created() {
-        this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX);
-        this.helper.setQueryParameter('hitsPerPage', 9);
+        this.helper = algoliasearchHelper(searchClient, this.index);
+        this.helper.setQueryParameter('hitsPerPage', this.hits_per_page);
         this.helper.on('result', (event) => {
           this.hits = this.hits || [];
           this.hits = this.hits.concat(event.results.hits);
@@ -89,16 +114,42 @@
         this.helper.setQuery(this.query);
         this.helper.search();
       },
-      updated() {
-        this.$nextTick(function () {
-          theme.lazy_load_instance.update();
-        });
-      },
       methods: {
         loadMore() {
           this.helper.nextPage();
           this.helper.search();
         }
+      }
+    }
+
+    /**
+     * The vue instance for the product results on
+     * the search page
+     */
+    new Vue({
+      el: '.vue-search-results',
+      mixins: [search_page_mixin],
+      data: {
+        index: DEFAULT_INDEX,
+        hits_per_page: 9
+      },
+      updated() {
+        this.$nextTick(function () {
+          theme.lazy_load_instance.update();
+        });
+      }
+    });
+
+    /**
+     * The vue instance for the article results on
+     * the search page
+     */
+    new Vue({
+      el: '.vue-article-search-results',
+      mixins: [search_page_mixin],
+      data: {
+        index: DEFAULT_ARTICLE_INDEX,
+        hits_per_page: 3
       }
     });
 

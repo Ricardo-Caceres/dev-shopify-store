@@ -1,0 +1,59 @@
+{% include 'order__totals--actual' %}
+<div class="account__order--wrapper js-order" data-order="{{ order.name }}">
+  <div class="account__order flex-tr">
+    <div class="flex-td one-sixth">#{{ order.order_number }}</div>
+    <div class="flex-td one-sixth">{{ order.created_at | date: '%b %e, %Y' }}</div>
+    <div class="flex-td one-eighth">{{ order_total_price | money }}</div>
+    <div class="flex-td one-eighth">
+      {% include 'order__status' %}
+    </div>
+    <div class="flex-td one-sixth">
+      {% include 'order__fulfillment' %}
+    </div>
+    <div class="flex-td fill align-right">
+      <button type="button" class="btn btn__primary js-reorder">{{ 'customer.account.orders.reorder' | prepend: lang_var | t }}</button>
+      <button id="{{ order.name }}" class="btn btn__primary btn-order-details">
+        {{ 'customer.order.order_details' | prepend: lang_var | t }}
+        {%- include 'icon' with 'down-arrow' -%}
+      </button>
+    </div>
+  </div>
+  <div class="account__order-details--wrapper" data-order-details="{{ order.name }}">
+    <div class="account__order-details flex-tr">
+      <div class="flex-td one-sixth">
+        <p>
+          {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
+            <span class="title">{{ 'customer.order.pick_up_info' | prepend: lang_var | t }}</span>
+          {%- elsif order.attributes.fulfillment_type == 'local' -%}
+            <span class="title">{{ 'customer.order.shipping_info' | prepend: lang_var | t }}</span>
+          {%- endif -%}
+          {{ order.shipping_address | format_address }}
+          {{ order.shipping_address.phone }}
+        </p>
+      </div>
+      <div class="flex-td one-sixth">
+        <p>
+          <span class="title">{{ 'general.delivery.delivery_note' | prepend: lang_var | t }}</span>
+          <br>{{ order.note }}
+        </p>
+      </div>
+      <div class="flex-td one-sixth">
+        <p>
+          <span class="title">{{ 'customer.order.order_summary' | prepend: lang_var | t }}</span>
+          <br>{{ 'customer.order.subtotal' | prepend: lang_var | t }}: {{ order_subtotal_price | money }}
+          <br>{{ 'customer.order.shipping' | prepend: lang_var | t }}: {{ order_shipping_price | money }}
+          <br>{{ 'customer.order.taxes' | prepend: lang_var | t }}: {{ order_tax_price | money }}
+          <br><br><span>{{ 'customer.order.total' | prepend: lang_var | t }}: {{ order_total_price | money }}</span>
+        </p>
+      </div>
+      <div class="flex-td one-half align-right">
+        <a href="{{ settings.contact_url }}" class="btn btn__feature">{{ 'customer.account.problems_questions' | prepend: lang_var | t }}</a>
+      </div>
+    </div>
+    <div class="account__order-items flex-table">
+      {%- for line_item in order.line_items -%}
+        {% include 'line_item--order' %}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>

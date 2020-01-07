@@ -55,6 +55,14 @@
       line-height: 1.39;
       margin-bottom: 2.813rem;
     }
+
+    &--no-banner {
+      margin-top: 2.813rem;
+
+      @include mq($from: tablet) {
+        margin-top: 4.375rem;
+      }
+    }
   }
 
   &__content {
@@ -72,6 +80,37 @@
 
     @include mq($from: tablet) {
       margin-top: 2.5rem;
+    }
+  }
+
+  &__search {
+    margin: 2.5em auto 0;
+    max-width: 25em;
+    padding: 0 1.25em;
+
+    &-content {
+      position: relative;
+    }
+
+    svg {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+
+      path {
+        fill: $color-black;
+      }
+
+      circle {
+        stroke: $color-black;
+      }
+    }
+
+    &-input {
+      border: none;
+      border-bottom: 1px solid $color-black;
+      padding: 0.313em 0.625em 0.313em 2.188em;
+      width: 100%;
     }
   }
 }

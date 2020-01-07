@@ -1,12 +1,15 @@
-{%- comment -%}
-
-Default customer registration template.
-
-Documentation: https://help.shopify.com/en/themes/development/templates/customers-register
-
-{%- endcomment -%}
-
-<article class="customer-register">
-  <h1 class="customer-register__title">{{ 'customer.register.title' | t }}</h1>
-  {% include 'form--create_customer' %}
-</article>
+<section class="account__section--register js-login-page login--register_page{% if settings.store_locator %} banner-offset--mobile{% endif %}">
+  <div class="login__tabs desktop--hidden">
+    <button class="login__tabs-button js-tab-button" data-for=".js-login-tab"><h2 class="login__tabs-button-header">{{ 'customer.login.title' | t }}</h2></button>
+    <button class="login__tabs-button active js-tab-button" data-for=".js-register-tab"><h2 class="login__tabs-button-header">{{ 'customer.register.title' | t }}</h2></button>
+  </div>
+  <div class="container account__address">
+    <div class="account__form account__form--login js-tab js-login-tab">
+      {% include 'account-login' %}
+    </div>
+    <div class="login__seperator mobile--hidden"></div>
+    <div class="account__form account__form--register js-tab js-register-tab">
+      {% include 'account-register' %}
+    </div>
+  </div>
+</section>
