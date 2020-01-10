@@ -125,6 +125,30 @@
           "guarantee_url": "shopify:\/\/pages\/donde-estamos"
         }
       },
+      "blog-listing": {
+        "type": "blog-listing",
+        "blocks": {
+          "1576782288241": {
+            "type": "blog",
+            "settings": {
+              "blog_handle": "recetas",
+              "number_of_articles": 3,
+              "heading": "blog 1 name",
+              "cta_text": ""
+            }
+          }
+        },
+        "block_order": [
+          "1576782288241"
+        ],
+        "settings": {
+          "enable_top_view_menu": false,
+          "background_image": "shopify:\/\/shop_images\/test123.png",
+          "background_image_mb": "shopify:\/\/shop_images\/banner-navidad2019_3_103206aa-bdf8-45d2-8e2c-5fb10d1f1ee5.png",
+          "heading": "Recetas",
+          "subtitle": "Blog listing subtitle"
+        }
+      },
       "1575390281013": {
         "type": "hero",
         "settings": {
