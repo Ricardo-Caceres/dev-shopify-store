@@ -144,9 +144,70 @@
         "settings": {
           "enable_top_view_menu": false,
           "background_image": "shopify:\/\/shop_images\/test123.png",
-          "background_image_mb": "shopify:\/\/shop_images\/banner-navidad2019_3_103206aa-bdf8-45d2-8e2c-5fb10d1f1ee5.png",
+          "background_image_mb": "",
           "heading": "Recetas",
           "subtitle": "Blog listing subtitle"
+        }
+      },
+      "our-story-header": {
+        "type": "our-story-header",
+        "blocks": {
+          "1576772642895": {
+            "type": "heading",
+            "settings": {
+              "heading": "Heading",
+              "style": "hero"
+            }
+          }
+        },
+        "block_order": [
+          "1576772642895"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/test123.png",
+          "background_image_mb": "shopify:\/\/shop_images\/banner-navidad2019_3_103206aa-bdf8-45d2-8e2c-5fb10d1f1ee5.png",
+          "background_alignment": "center",
+          "background_color": "#fff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
+      },
+      "our-story-content": {
+        "type": "our-story-content",
+        "blocks": {
+          "1576772822901": {
+            "type": "blog",
+            "settings": {
+              "title": "Story title",
+              "story-img": "shopify:\/\/shop_images\/test123.png",
+              "mobile-story-img": "shopify:\/\/shop_images\/banner-navidad2019_3_103206aa-bdf8-45d2-8e2c-5fb10d1f1ee5.png",
+              "story-content": "<h2>Lorem<\/h2><p>Sed eleifend fermentum tortor sit amet luctus. Curabitur odio tortor, mollis sit amet rutrum in, efficitur sed ligula.<\/p><p>Vivamus sed ex rhoncus, fermentum libero at, dignissim dolor ipsum.<\/p><h2>Ipsum<\/h2><p>Sed eleifend fermentum tortor sit amet luctus. Curabitur odio tortor, mollis sit amet rutrum in, efficitur sed ligula.<\/p>",
+              "text-side": "left",
+              "read-story-link": "shopify:\/\/blogs\/recetas\/caldo-tlalpeno",
+              "read-story-link-text": "Lee mas"
+            }
+          },
+          "1576780606025": {
+            "type": "blog",
+            "settings": {
+              "title": "Story title 2",
+              "story-img": "shopify:\/\/shop_images\/05_Pollo_relleno_al_horno_encuadre.jpg",
+              "mobile-story-img": "",
+              "story-content": "<h2>Lorem<\/h2><p>Sed eleifend fermentum tortor sit amet luctus. Curabitur odio tortor, mollis sit amet rutrum in, efficitur sed ligula.<\/p><p>Vivamus sed ex rhoncus, fermentum libero at, dignissim dolor ipsum.<\/p><h2>Ipsum<\/h2><p>Sed eleifend fermentum tortor sit amet luctus. Curabitur odio tortor, mollis sit amet rutrum in, efficitur sed ligula.<\/p>",
+              "text-side": "right",
+              "read-story-link": "shopify:\/\/blogs\/recetas\/caldo-tlalpeno",
+              "read-story-link-text": "Lee mas"
+            }
+          }
+        },
+        "block_order": [
+          "1576772822901",
+          "1576780606025"
+        ],
+        "settings": {
+          "enable_top_view_menu": true
         }
       },
       "1575390281013": {
