@@ -88,12 +88,22 @@
               "url": "shopify:\/\/pages\/find-a-store",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/directions.svg?1607"
             }
+          },
+          "1578590428155": {
+            "type": "link",
+            "settings": {
+              "title": "Recetas",
+              "subtitle": "<p>Recipes and more!<\/p>",
+              "url": "shopify:\/\/blogs\/recetas",
+              "icon": ""
+            }
           }
         },
         "block_order": [
           "1570206738601",
           "1577988320961",
-          "1570206902941"
+          "1570206902941",
+          "1578590428155"
         ],
         "settings": {}
       },
@@ -104,7 +114,7 @@
           "facebook-link": "https:\/\/www.facebook.com\/meatmemexico\/",
           "instagram-link": "https:\/\/www.instagram.com\/meatme.mx\/",
           "youtube-link": "https:\/\/www.youtube.com\/channel\/UCltcUGw-6HqWzQX-rwlm1zQ",
-          "store-link": "",
+          "store-link": "https:\/\/meatme-mx.myshopify.com\/pages\/find-a-store",
           "menu": "footer",
           "copyright-logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-red.svg?798"
         }
@@ -418,6 +428,35 @@
         "settings": {
           "enable_top_view_menu": false
         }
+      },
+      "search-redirects": {
+        "type": "search-redirects",
+        "settings": {}
+      },
+      "recipes-ideas": {
+        "type": "recipes-ideas",
+        "settings": {
+          "recipe_blog_name": "recetas",
+          "more_recipes_url": "shopify:\/\/blogs\/noticias",
+          "autoplay_speed": 0
+        }
+      },
+      "customized-blog-layout": {
+        "type": "customized-blog-layout",
+        "blocks": {
+          "1578675249121": {
+            "type": "image-and-text-below",
+            "settings": {
+              "handle": "recetas",
+              "banner_img": "shopify:\/\/shop_images\/fondo-tienda.png",
+              "mobile_banner_img": "shopify:\/\/shop_images\/hero-dic.jpg"
+            }
+          }
+        },
+        "block_order": [
+          "1578675249121"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": [
