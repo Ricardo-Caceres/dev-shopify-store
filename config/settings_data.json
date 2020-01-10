@@ -94,7 +94,7 @@
             "settings": {
               "title": "Recetas",
               "subtitle": "<p>Recipes and more!<\/p>",
-              "url": "shopify:\/\/blogs\/recetas",
+              "url": "shopify:\/\/pages\/recetas",
               "icon": ""
             }
           }
