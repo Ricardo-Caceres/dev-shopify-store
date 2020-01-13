@@ -56,12 +56,23 @@
     }
 
     @include mq($from: tablet) {
+      padding: 1.25em 1em 1.25em 0.75em;
+
+      &--featured {
+        padding: 1.25em 0.75em 1.25em 1em;
+        border: 0;
+        border-right: 1px solid $color-border;
+        min-width: 12.5em;
+        flex-shrink: 0;
+      }
+    }
+
+    @include mq($from: laptop) {
       padding: 3.125em 4% 1.25em 2.9%;
 
       &--featured {
         padding: 3.125em 2.9% 1.25em 4%;
-        border: 0;
-        border-right: 1px solid $color-border;
+        min-width: 0;
         width: 27%;
       }
     }
@@ -71,11 +82,15 @@
     @include ul--discrete;
 
     @include mq($from: tablet) {
-      column-count: 3;
+      column-count: 2;
 
       .mega-menu__menu--featured & {
         column-count: auto;
       }
+    }
+
+    @include mq($from: laptop) {
+      column-count: 3;
     }
   }
 }
