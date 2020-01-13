@@ -529,10 +529,10 @@
       },
       "approximative": "Aproximadamente",
       "price_notice": {
-        "title": "* Price Estimate",
-        "text": "The price of individual products may vary based on weight.  However, your credit card will only be charged for the actual weight of the product."
+        "title": "* Precio estimado",
+        "text": "El precio de este producto es variable de acuerdo al precio. Nosotros haremos un cargo preautorizado a tu tarjeta con el precio máximo de tu compra pero solo te cobraremos el precio exacto."
       },
-      "price_estimate": "Price estimate"
+      "price_estimate": "Precio estimado"
     },
     "add_to_cart": "Add to basket"
   },
