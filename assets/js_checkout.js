@@ -2128,7 +2128,7 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 						var zip = $('#checkout_shipping_address_zip').val();
 						if (zip) {
 							e.preventDefault();
-							validateZip();
+							validateZip(zip);
 						}
 					});
 				} else if (currentStep() == 'thank_you') {
