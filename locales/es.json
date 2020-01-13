@@ -231,6 +231,17 @@
       "pickup": "Recoger",
       "unavailable_html": "Lo sentimos, pero su código postal ({{ zip }}) está fuera de nuestro rango de entrega.",
       "change_zip": "Cambiar mi código postal"
+    },
+    "unavailable": {
+      "title": {
+        "singular": "artículo ha sido actualizado",
+        "plural": "artículos han sido actualizados"
+      },
+      "subtitle": "Por favor revise los cambios. Su subtotal ha sido actualizado.",
+      "adjusted": "Cantidad ajustada",
+      "removed": "Artículo eliminado",
+      "quantity": "Cantidad",
+      "confirm": "Confirmar"
     }
   },
   "collections": {
