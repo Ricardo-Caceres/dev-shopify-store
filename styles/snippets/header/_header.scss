@@ -69,13 +69,14 @@
 
 .site-header__trade {
   grid-area: trade;
+  position: relative;
   font-size: 0.875em;
   display: flex;
   font-family: $font-body;
   align-items: center;
   justify-content: center;
   margin: 0 -1.071em;
-  padding: 0.214em;
+  padding: 0.0714em 0.214em;
   background: $color-background-dark;
   color: $color-white;
   font-weight: 500;
@@ -102,30 +103,9 @@
 
   @include mq($from: tablet) {
     margin: 0;
-    padding: 0.5em;
-    background: $color-white;
-    color: $color-text;
-    font-weight: normal;
-
-    &-label {
-      margin-left: 0.286em;
-      margin-right: 2em;
-    }
-
-    &-icon > svg > path {
-      stroke: $color-primary;
-    }
-
-    &-icon--down > svg {
-      max-width: 100%;
-    }
-
-    &-icon--location {
-      display: block;
-    }
-    &-icon--truck {
-      display: none;
-    }
+    padding: 1.5em 0;
+    height: 100%;
+    background: transparent;
   }
 }
 
@@ -136,6 +116,43 @@
   display: flex;
   align-items: center;
 
+  &--search {
+    grid-area: search;
+  }
+
+  &--account {
+    grid-area: account;
+    display: none;
+
+    @include mq($from: tablet) {
+      display: flex;
+    }
+  }
+
+  &--flyout-hover {
+    display: none;
+
+    @include mq($from: tablet) {
+      display: flex;
+    }
+  }
+
+  &--flyout-click {
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+
+  &--hamburger {
+    grid-area: hamburger;
+    background: transparent;
+    padding: 0;
+
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+
   &__copy {
     padding-right: 0.428em;
     display: none;
@@ -145,39 +162,73 @@
     display: block;
   }
 
+  &__cart {
+    grid-area: cart;
+
+    .header-menu-item__copy {
+      display: block;
+    }
+  }
+
+  &--search-menu {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    position: relative;
+    background-color: $color-primary;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    @include transition($transition, opacity, visibility);
+
+    @include mq($from: tablet) {
+      grid-column: 2 / span 2;
+      height: 100%;
+      padding: 1.5em 0;
+    }
+  }
+
+  &__search-form {
+    flex-grow: 1;
+    padding: 0 0.5em;
+    align-self: stretch;
+
+    [name="q"] {
+      width: 100%;
+      padding: 7px;
+      border: 0;
+      height: 100%;
+    }
+  }
+
+  &__search-close {
+    padding: 0;
+    border: 0;
+    background: transparent;
+
+    & > svg {
+      display: block;
+      width: 1.714em;
+      height: 1.714em;
+
+      & > g {
+        stroke: $color-white;
+      }
+    }
+  }
+
+  $this: &;
+  .is-search-open > & {
+    &#{$this}--search-menu {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+  }
+
   @include mq($from: tablet) {
     &__copy {
       display: block;
     }
-  }
-}
-
-.header-menu-item--search {
-  grid-area: search;
-}
-
-.header-menu-item--account {
-  grid-area: account;
-  display: none;
-
-  @include mq($from: tablet) {
-    display: flex;
-  }
-}
-.header-menu-item--cart {
-  grid-area: cart;
-
-  .header-menu-item__copy {
-    display: block;
-  }
-}
-
-.header-menu-item--hamburger {
-  grid-area: hamburger;
-  background: transparent;
-  padding: 0;
-
-  @include mq($from: tablet) {
-    display: none;
   }
 }

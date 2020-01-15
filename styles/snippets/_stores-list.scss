@@ -1,0 +1,42 @@
+.stores-list {
+  &__wrapper {
+    @include mq($from: laptop) {
+      border-right: 1px solid $color-neutral2;
+      width: 28.750em;
+    }
+  }
+
+  &__content {
+    padding: 1.250em;
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.250em;
+  }
+
+  &__title {
+    font-size: 0.875em;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  &__result-count {
+    font-size: 0.750em;
+    flex-shrink: 0;
+    padding-left: 0.833rem;
+  }
+
+  &__none {
+    margin: 3.125em 0 1.875em;
+  }
+
+  &__pagination {
+    border-top: 1px solid $color-neutral2;
+    padding: 1.250em;
+    margin-top: auto;
+    text-align: center;
+  }
+}

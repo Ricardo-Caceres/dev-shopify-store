@@ -10,16 +10,36 @@ Objects Referenced:
 {%- endcomment -%}
 
 {% include 'cart__classes' %}
-<article class="{{ cart_classes }}">
-  <h1 class="cart__title">{{ 'cart.general.title' | t }}</h1>
-  {% if cart.item_count > 0 %}
-    {% include 'cart__form' %}
-  {% else %}
-    <div class="cart__empty">
-    <p>{{ 'cart.general.empty' | t }}</p>
-    <p>
-      <a href="/">{{ 'cart.general.continue_shopping' | t }}</a>
-    </p>
+<article class="{{ cart_classes }} vue-cart-page">
+  <div class="cart__title-wrapper">
+    <h1 class="cart__title">{{ 'cart.general.title' | t }}</h1>
   </div>
-  {% endif %}
+  <form class="cart__content" v-if="cart.content.item_count > 0" action="/cart" method="post" @submit.prevent>
+    <div class="cart-items">
+      <cart-line-item v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-footer__subtotal">
+        <span>{{ 'cart.general.subtotal' | t }}</span><span v-text="total_price">{{ cart.total_price | money }}</span>
+      </div>
+      {%- if customer == blank -%}
+        <div class="cart-footer__unlock">
+          <span>{{ 'cart.general.unlock' | t }}</span>
+          <a href="/account/login" class="cart-footer__join">
+            {%- include 'icon' with 'lock' -%}
+            <span class="cart-footer__login">{{ 'cart.general.join_login' | t }}</span>
+          </a>
+        </div>
+      {%- endif -%}
+      <cart-fulfillment-types :cart="cart" :fulfillment_type="fulfillment_type" :shipping_schedule="shipping_schedule"></cart-fulfillment-types>
+      <div class="cart-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
+        <a href="/checkout" class="cart-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
+      </div>
+      <a href="/collections/all" class="cart-footer__continue">{{ 'cart.general.continue_shopping' | t }}</a>
+    </div>
+  </form>
+  <div class="cart-empty" v-if="cart.content.item_count == 0">
+    <p>{{ 'cart.general.empty' | t }}</p>
+    <a href="/collections/all" class="cart-empty__continue">{{ 'cart.general.continue_shopping' | t }}</a>
+  </div>
 </article>

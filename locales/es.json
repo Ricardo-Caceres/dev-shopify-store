@@ -1,8 +1,5 @@
 {
   "general": {
-    "social_media_sharing": {
-      "header": "Delicioso en todas sus redes"
-    },
     "accessibility": {
       "skip_to_content": "Saltar al contenido",
       "close_modal": "Cerrar (esc)",
@@ -57,6 +54,9 @@
         "one": "{{ count }} resultado para \"{{ terms }}\"",
         "other": "{{ count }} resultados para \"{{ terms }}\""
       },
+      "results_for": "Search results for: \"{{ terms }}\"",
+      "results_found_html": "result(s) found for <strong>\"{{ terms }}\"</strong>",
+      "no_results": "No",
       "title": "Busca en nuestro sitio",
       "placeholder": "Buscar",
       "submit": "Enviar",
@@ -64,7 +64,9 @@
       "heading": {
         "one": "Resultado de búsqueda",
         "other": "Resultados de la búsqueda"
-      }
+      },
+      "products": "Products",
+      "see_more": "See More"
     },
     "newsletter_form": {
       "title": "Disfruta de una bandeja de entrada más sabrosa",
@@ -72,6 +74,15 @@
       "email_placeholder": "Ingresa tu Email",
       "confirmation": "Thanks for subscribing!",
       "submit": "Inscríbete"
+    },
+    "social_media_sharing": {
+      "header": "Delicioso en todas sus redes"
+    },
+    "footer_store": {
+      "title": "Tu tienda más cercana:",
+      "link_text": "Mostrar en Mapa",
+      "no_store_title": "No store",
+      "no_store_text": "You are outside of the areas we serve. Feel free to browse the site (but you will be unable to purchase products)."
     },
     "filters": {
       "show_more": "Mostrar más",
@@ -97,9 +108,24 @@
   },
   "header": {
     "login": "Inicio",
-    "search": "Buscar",
     "account": "Cuenta",
-    "shop_all": "Comprar todo"
+    "shop_all": "Comprar todo",
+    "trade_area": {
+      "loading": "Loading",
+      "change": "Change ZIP Code",
+      "we_deliver": "We deliver to",
+      "we_dont_deliver": "We don't deliver to",
+      "serving_area": "We only serve the Florida area right now, but you are welcome to look around."
+    },
+    "search": {
+      "search": "Search",
+      "products": "Products",
+      "see_all": "See all",
+      "product_see_all": "products",
+      "see_all_results": "See all results",
+      "close": "Close",
+      "no_results": "No results for"
+    }
   },
   "blogs": {
     "article": {
@@ -148,13 +174,22 @@
       "cookies_required": "Habilitar cookies para usar el carrito de compras",
       "edit": "Editar",
       "cancel": "Cancelar",
-      "continue_shopping": "Seguir comprando"
+      "continue_shopping": "Seguir comprando",
+      "unlock": "Unlock Free Delivery",
+      "join_login": "Join / Log In"
     },
     "label": {
       "product": "Producto",
       "price": "Precio",
       "quantity": "Cantidad",
       "total": "Total"
+    },
+    "fulfillment": {
+      "instructions": "Elija un método de cumplimiento para pagar.",
+      "deliver_to_me": "Entregame",
+      "delivery_balance_html": "Estás a solo {{ balance }} de la entrega",
+      "free": "GRATIS",
+      "pickup": "Recoger"
     }
   },
   "collections": {
@@ -344,8 +379,28 @@
       "price_notice": {
         "title": "* Price Estimate",
         "text": "The price of individual products may vary based on weight.  However, your credit card will only be charged for the actual weight of the product."
-      }
+      },
+      "price_estimate": "Price estimate"
     }
+  },
+  "product-details": {
+    "title": "Producto e Información Nutricional",
+    "nutrifacts": {
+      "fact": "fact",
+      "value": "value",
+      "calories": "Calories (per #g serving)",
+      "quantity": "Quantity\/Pieces",
+      "ingredients": "Ingredients",
+      "aging": "Aging",
+      "thickness": "Thickness",
+      "allergens": "Allergens",
+      "diet": "Diet",
+      "religion": "Religious Consideration",
+      "country_of_origin": "Country of Origin",
+      "package_type": "Package Type",
+      "package_dimensions": "Package Dimensions"
+    },
+    "view_all_facts": "Ver la Guía de Cortes y Calificaciones"
   },
   "gift_cards": {
     "issued": {
@@ -360,6 +415,63 @@
       "remaining_html": "{{ balance }} izquierda",
       "add_to_apple_wallet": "Agregar a Apple Wallet",
       "qr_image_alt": "Código QR - escanear para canjear la tarjeta de regalo"
+    }
+  },
+  "trade_area": {
+    "welcome": {
+      "title": "Welcome to Meat Me",
+      "message": "We offer delivery and in-store pick-up to the Florida area with Free Shipping! Please enter your ZIP so we can serve you better.",
+      "zip": "Enter delivery ZIP code",
+      "primary_action": "Continue",
+      "unavailable_html": "We don't deliver to you. <strong>Change zip code<\/strong>"
+    },
+    "inside": {
+      "title_html": "We deliver to {{ zip }}",
+      "message": "We hope you're hungry, because an amazing meal is just a few clicks away!",
+      "primary_action": "Start shopping"
+    },
+    "outside": {
+      "title_html": "We don't deliver to {{ zip }}",
+      "message": "We only serve the Florida area right now but you are welcome to look around or come visit us in one of our stores.",
+      "primary_action": "Continue without shopping",
+      "secondary_action": "Notify me when you serve my zip code",
+      "signup": {
+        "success": "Thanks, we will email you when we serve your zip code.",
+        "fail_html": "We were unable to add your email to the mailing list. For more information, please <a href=\"\/pages\/contact-us\">contact us<\/a>."
+      }
+    },
+    "email": "Email",
+    "submit": "Submit",
+    "zipcode": "Zipcode",
+    "change_zip": "Change ZIP code"
+  },
+  "find_a_store": {
+    "distance": "Distance",
+    "go": "Go",
+    "no_limit": "No Limit",
+    "open": "Show Map",
+    "close": "Hide Map",
+    "nearby": "Locations Near:",
+    "stores_nearby": "Store Locations Near",
+    "you": "You",
+    "results": "Results",
+    "miles": "Miles",
+    "search_placeholder": "Enter a City or ZIP",
+    "page": "Showing results",
+    "load_more": "Load More",
+    "closed": "Closed",
+    "label": "Stores",
+    "listing": {
+      "title": "Store locations near: ",
+      "result": {
+        "one": "result",
+        "other": "results"
+      },
+      "360_button_text": "Store view",
+      "directions_button_text": "Get Directions",
+      "store_details_text": "Store details",
+      "no_stores": "No stores found.",
+      "pagination": "Showing results"
     }
   }
 }

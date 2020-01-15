@@ -114,3 +114,38 @@
     }
   }
 }
+
+.input-group {
+  position: relative;
+  border: 1px solid $color-border;
+
+  input {
+    padding: 1.25em 0.625em 0.25em;
+    width: 100%;
+    border: 0;
+  }
+
+  label {
+    position: absolute;
+    top: 0;
+    left: 0.625em;
+    color: $color-text;
+    transition: transform 0.2s ease-in-out;
+    padding: 0.363em 0;
+    transform-origin: top left;
+    transform: scale(0.6875);
+  }
+
+  input::placeholder {
+    visibility: hidden;
+  }
+
+  input:placeholder-shown ~ label {
+    transform: translateY(0.388em);
+  }
+
+  input:not(:placeholder-shown) ~ label,
+  input:focus ~ label {
+    transform: scale(0.6875);
+  }
+}

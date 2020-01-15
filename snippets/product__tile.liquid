@@ -57,8 +57,11 @@ Objects Referenced:
     {%- include 'product__weight' -%}
     {%- include 'product__price' -%}
 
-    {%- form 'product', product -%}
+    {%- form 'product', product, class: 'product-tile__form js-product-form' -%}
       <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+
+      {%- include 'product__line-item-properties' -%}
+
       <button type="submit" class="button button--secondary" name="add" {%- unless product.available %} disabled {%- endunless -%}>
         {{- 'products.product.add_to_cart' | t -}}
       </button>

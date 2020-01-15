@@ -6,7 +6,7 @@
       {%- if product.metafields.wildfox.variable_weight == 'true' -%}
         <span class="product-weight__label">{{ "products.product.approximative" | t }} </span>
       {%- endif -%}
-      <span class="product-weight__value">{{ weight }}</span> <span class="product-weight__unit">kg</span>
+      <span class="product-weight__value">{{ weight }}</span>&nbsp;<span class="product-weight__unit">kg</span>
     </span>
     <span class="product-weight__price-per-unit">
       {{ product.metafields.wildfox.price_per_unit | money }}/kg

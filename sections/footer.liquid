@@ -40,8 +40,25 @@
       </div>
     </div>
 
-    <div class="footer-blocks__block footer-blocks__block--store-locator">
-      <h2>Store locator will be here</h2>
+    <div class="footer-blocks__block footer-blocks__block--store-locator footer-store vue-footer-store">
+      <div class="footer-store__icon">
+        {% include 'icon' with 'bubble' %}
+      </div>
+
+      <div class="footer-store__store-found" v-if="loaded">
+        <h2 class="footer-store__title">{{ "general.footer_store.title" | t }}</h2>
+        {% raw %}
+          <div class="footer-store__store-name">{{ storeName }}</div>
+          <div class="footer-store__store-address">{{ storeAddress }}</div>
+        {% endraw %}
+
+        <a href="{{ section.settings.store-link }}" class="footer-store__store-link">{{ "general.footer_store.link_text" | t }}</a>
+      </div>
+
+      <div class="footer-store__no-store" v-if="error">
+        <h2 class="footer-store__title">{{ "general.footer_store.no_store_title" | t }}</h2>
+        <div class="footer-store__store-address">{{ "general.footer_store.no_store_text" | t }}</div>
+      </div>
     </div>
   </div>
 
@@ -98,6 +115,15 @@
       "type": "text",
       "id": "youtube-link",
       "label": "Youtube Link"
+    },
+    {
+      "type": "header",
+      "content": "Current Store"
+    },
+    {
+      "type": "url",
+      "id": "store-link",
+      "label": "Store Link"
     },
     {
       "type": "header",

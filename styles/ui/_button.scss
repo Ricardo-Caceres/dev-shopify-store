@@ -4,6 +4,7 @@ input[type="submit"],
 input[type="reset"] {
   appearance: none;
   border: none;
+  font-family: $font-body;
 }
 
 .button {
@@ -18,7 +19,7 @@ input[type="reset"] {
   line-height: 1;
   padding: 1em 1.333em;
   text-decoration: none;
-  transition: color $transition, background-color $transition;
+  transition: color $transition, background-color $transition, border-color $transition;
 
   &:hover,
   &:focus {
@@ -29,6 +30,17 @@ input[type="reset"] {
   &:disabled {
     cursor: not-allowed;
     pointer-events: none;
+  }
+
+  &--inverted {
+    background-color: $color-primary;
+    border-color: $color-white;
+
+    &:hover,
+    &:focus {
+      background-color: $color-white;
+      color: $color-primary;
+    }
   }
 
   &--secondary {
@@ -47,6 +59,19 @@ input[type="reset"] {
     }
   }
 
+
+  &--secondary-inverted {
+    background-color: $color-white;
+    color: $color-primary;
+
+    &:hover,
+    &:focus {
+      background-color: $color-primary;
+      border-color: $color-white;
+      color: $color-white;
+    }
+  }
+
   &--tertiary {
     background: $color-secondary;
     border-color: $color-secondary;
@@ -58,4 +83,26 @@ input[type="reset"] {
       color: $color-secondary;
     }
   }
+
+  &--tertiary-inverted {
+    background-color: $color-secondary;
+    border-color: $color-white;
+
+    &:hover,
+    &:focus {
+      color: $color-secondary;
+    }
+  }
+}
+
+%cart-flyout-cta {
+  display: block;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.938em;
+  border-radius: 1.7em;
+  padding: 0.867em 2.667em;
+  color: $color-white;
+  background-color: $color-background-dark;
+  font-weight: 500;
 }

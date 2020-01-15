@@ -11,8 +11,6 @@ Objects Referenced:
 
 {% assign product_subtitle = product.metafields.wildfox.product_sub %}
 
-
-
 {% include 'product__classes' with base_class: 'product' %}
 <article class="{{ product_classes }}">
   <div class="product__content">
@@ -40,10 +38,8 @@ Objects Referenced:
     </div>
   </div>
 
-  {% if product.description != blank %}
-    <div class="product__description">
-      {{ product.description }}
-    </div>
-  {% endif %}
+  {% section 'product--details' %}
+
+  {% section 'product--hero' %}
 </article>
 {% include 'product__schema' %}
