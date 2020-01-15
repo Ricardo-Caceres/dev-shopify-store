@@ -23,7 +23,7 @@ Objects Referenced:
   {% include 'meta__seo' %}
   {% include 'meta__social' %}
   <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,700&display=swap" rel="stylesheet">
-  <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?v=3&key=AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc&language=es&region=MX"></script>
+  <script type="text/javascript" src="http://maps.googleapis.com/maps/api/js?v=3&key=AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc&language=es&region=MX"></script>
   <link rel="stylesheet" href="{{ 'scss_theme.scss.css' | asset_url }}">
   <script src="{{ 'js_vendors.js' | asset_url }}" defer></script>
   <script src="{{ 'js_theme.js' | asset_url }}" defer></script>
@@ -42,6 +42,17 @@ Objects Referenced:
         a.appendChild(r);
     })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
 </script>
+  
+<script type='text/javascript'>
+  window.smartlook||(function(d) {
+    var o=smartlook=function(){ o.api.push(arguments)},h=d.getElementsByTagName('head')[0];
+    var c=d.createElement('script');o.api=new Array();c.async=true;c.type='text/javascript';
+    c.charset='utf-8';c.src='https://rec.smartlook.com/recorder.js';h.appendChild(c);
+    })(document);
+    smartlook('init', 'dc3022f8329e3e5a68fa175f3fcb4de6db53346e');
+</script>
+  
+  
   {{ content_for_header }}
 </head>
 <body class="template-{{ template.name }}">
