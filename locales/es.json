@@ -231,6 +231,17 @@
       "pickup": "Recoger",
       "unavailable_html": "Lo sentimos, pero su código postal ({{ zip }}) está fuera de nuestro rango de entrega.",
       "change_zip": "Cambiar mi código postal"
+    },
+    "unavailable": {
+      "title": {
+        "singular": "artículo ha sido actualizado",
+        "plural": "artículos han sido actualizados"
+      },
+      "subtitle": "Por favor revise los cambios. Su subtotal ha sido actualizado.",
+      "adjusted": "Cantidad ajustada",
+      "removed": "Artículo eliminado",
+      "quantity": "Cantidad",
+      "confirm": "Confirmar"
     }
   },
   "collections": {
@@ -687,6 +698,7 @@
   },
   "checkout": {
     "unavailable": "No hay ventanas disponibles para la entrega.",
+    "return_to_cart": "Volver al carrito",
     "price_notice": "Por favor, ten en cuenta que los productos que vendemos son de peso variable por lo que haremos un cargo temporal a tu tarjeta por esta cantidad. Una vez que nosotros seleccionemos los productos que serán enviados, el cargo a tu tarjeta será solo por el peso exacto de los productos de tu orden.",
     "label": {
       "info": "Informacion",
