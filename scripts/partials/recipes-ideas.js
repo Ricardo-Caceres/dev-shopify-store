@@ -1,5 +1,5 @@
 ((theme, $) => {
-  $(() => {
+  function initRecipesIDeas() {
     $('.js-recipes-ideas').each(function() {
       const $this = $(this);
       const $slider = $this.find('.js-slider');
@@ -34,5 +34,9 @@
         ]
       });
     });
-  });
+  }
+
+  window.addEventListener('shopify:section:load', initRecipesIDeas);
+  document.addEventListener('DOMContentLoaded', initRecipesIDeas);
+
 })(window.theme = window.theme || {}, jQuery);

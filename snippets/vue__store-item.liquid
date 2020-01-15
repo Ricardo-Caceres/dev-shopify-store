@@ -15,10 +15,6 @@
 
       <div class="store__actions">
         <div class="store__buttons js-content-buttons">
-          <a href="#" class="store__button store__button--view-store js-open-modal" @click.prevent="openModal(index)">
-            {% include 'icon' with '360' %}
-            {{ 'find_a_store.listing.360_button_text' | t }}
-          </a>
           <a :href="directionLink" class="store__button store__button--directions" target="_blank" title="Get Directions">
             {% include 'icon' with 'direction' %}
             <span>{{ 'find_a_store.listing.directions_button_text' | t }}</span>

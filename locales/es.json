@@ -158,7 +158,7 @@
       "products": "Productos",
       "articles": "Recetas y recursos",
       "see_all": "Ver todos",
-      "product_see_all": "productos",
+      "product_see_all": "los productos",
       "articles_see_all": "recetas y recursos",
       "see_all_results": "Ver todos los resultados",
       "close": "Cerrar",
@@ -595,13 +595,14 @@
       },
       "approximative": "Aproximadamente",
       "price_notice": {
-        "title": "* Price Estimate",
-        "text": "The price of individual products may vary based on weight.  However, your credit card will only be charged for the actual weight of the product."
+        "title": "* Precio estimado",
+        "text": "El precio de este producto es variable de acuerdo al precio. Nosotros haremos un cargo preautorizado a tu tarjeta con el precio máximo de tu compra pero solo te cobraremos el precio exacto."
       },
       "price_estimate": "Precio Estimado",
       "back_soon": "Pronto de regreso",
       "change_zip": "Cambiar CP para comprar"
-    }
+    },
+    "add_to_cart": "Add to basket"
   },
   "product-details": {
     "title": "Producto e Información Nutricional",
