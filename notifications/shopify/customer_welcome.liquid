@@ -1,5 +1,5 @@
-{% capture email_title %}Welcome to {{ shop.name }}! {% endcapture %}
-{% capture email_body %}Hi {{ customer.first_name }}, thank you for creating an account at Wild Fork Foods! Click the link below to log in to your account and start shopping!{% endcapture %}
+{% capture email_title %}Confirmación de la cuenta de cliente{% endcapture %}
+{% capture email_body %}Hola {{ customer.first_name }}, Gracias por crear tu cuenta en <a href="{{ shop.url }}">{{ shop.name }}</a>. Da clic en el siguiente link para ingresar a tu cuenta y comenzar a comprar.{% endcapture %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -116,6 +116,10 @@ table tr td:last-of-type {
   text-transform: none;
   padding-bottom: 15px;
   font-size:21px;
+}
+
+.message-table__heading {
+  font-weight: 700;
 }
 
 .message-table__message td {
@@ -717,13 +721,14 @@ text-align: left;
   <tbody>
     <tr>
       <td>
-                          {% if shop.email_logo_url  %}
-                            <a href="{{ shop.url }}"><img class="logo-table__logo" src="{{ shop.email_logo_url }}" alt="{{ shop.name }}"></a>
-                         {%- else %}
-                             <h1 class="shop-name__text">
-                             <a href="{{ shop.url }}">{{ shop.name }}</a>
-                            </h1>
-                         {%- endif %}</td>
+        {% if shop.email_logo_url  %}
+          <a href="{{ shop.url }}"><img class="logo-table__logo" src="{{ shop.email_logo_url }}" alt="{{ shop.name }}"></a>
+        {%- else %}
+          <h1 class="shop-name__text">
+            <a href="{{ shop.url }}">{{ shop.name }}</a>
+          </h1>
+        {%- endif %}
+      </td>
     </tr>
   </tbody>
 </table>
@@ -746,7 +751,8 @@ text-align: left;
     </tr>
     <tr class="message-table__message">
       <td>
-      <p>{{ email_body }}</p>
+        <p class="message-table__heading">Bienvenido a {{ shop.name }}!</p>
+        <p>{{ email_body }}</p>
       </td>
     </tr>
   </tbody>
@@ -765,10 +771,8 @@ text-align: left;
   <tbody>
     <tr align="center">
       <td class="view-order-table__row" colspan="2">
-
-    <p><a href="{{ shop.url }}/account/login" class="view-order__btn ">Reestablecer tu contraseña</a></p>
-    <p><a class="view-order__visit" href="{{ shop.url }}" >O visita nuestro sitio</a></p>
-    </td>
+        <p><a href="{{ shop.url }}/account/login" class="view-order__btn ">Ingresa a tu cuenta</a></p>
+        <p><a class="view-order__visit" href="{{ shop.url }}" >O visita nuestro sitio</a></p>
       </td>
     </tr>
   </tbody>
@@ -779,25 +783,30 @@ text-align: left;
 =========================
 -->
 <table align="center" bgcolor="#e0e0e0" border="0" cellpadding="0" cellspacing="0" class="footer-table">
-<tbody>
-<tr>
-<td align="center"  class="footer-table__message">
-  <p>
-    Si tienes preguntas o comentarios acerca de tu pedido, por favor contáctanos vía telefónica al (800) 999-0683 o mándanos un correo a <a href="mailto:soporte@meatme.mx">soporte@meatme.mx</a>.
-  </p>
-</td>
-</tr>
-<tr>
-<td align="center">
-<span  class="footer-table__legal-left" >Términos de servicio</span><span  class="footer-table__legal-center">Política de privacidad</span><span  class="footer-table__legal-right" >Política de devoluciones<s/pan>
-</td>
-</tr>
-<tr>
-<td align="center"  class="footer-table__logo"><a href="{{ shop.url }}"><img src="https://cdn.shopify.com/s/files/1/0126/8504/9920/files/logo-red.svg?798"></a>
-<p class="footer-table__copyright" >{{ 'now' | date: '%Y' }} meatme®</p>
-</td>
-</tr>
-</tbody>
+  <tbody>
+    <tr>
+      <td align="center"  class="footer-table__message">
+        <p>
+          Si tienes preguntas o comentarios acerca de tu pedido, por favor contáctanos vía telefónica al <a href="tel:8009990683">(800) 999-0683</a> o mándanos un correo a <a href="mailto:soporte@meatme.mx">soporte@meatme.mx</a>.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://wildforkfoods.com/pages/terms-of-use" class="footer-table__legal-left">Términos de servicio</a>
+        <a href="https://wildforkfoods.com/pages/privacy-policy-1" class="footer-table__legal-center">Política de Privacidad&copy;</a>
+        <a href="https://wildforkfoods.com/pages/faq" class="footer-table__legal-right">Política de devoluciones</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center"  class="footer-table__logo">
+        <a href="{{ shop.url }}">
+          <img src="https://cdn.shopify.com/s/files/1/0126/8504/9920/files/logo-red.svg?798">
+        </a>
+        <p class="footer-table__copyright" >{{ 'now' | date: '%Y' }} meatme&reg;</p>
+      </td>
+    </tr>
+  </tbody>
 </table>
 </body>
 </html>

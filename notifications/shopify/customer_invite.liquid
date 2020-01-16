@@ -1,5 +1,5 @@
-{% capture email_title %}Activate your Wild Fork account!{% endcapture %}
-{% capture email_body %}Hi {{ customer.first_name }}, you've created a new customer account at <a href="{{ shop.url }}">{{ shop.name }}</a>.  Click the link below to activate your account and start shopping! {% endcapture %}
+{% capture email_title %}Activación de la cuenta de cliente{% endcapture %}
+{% capture email_body %}Hola {{ customer.first_name }}. Has creado una cuenta de cliente en <a href="{{ shop.url }}">{{ shop.name }}</a>. Da clic en el siguiente link para activar tu cuenta y comenzar a comprar.{% endcapture %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -7,7 +7,7 @@
   <title>{{ email_title }}</title>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width">
- <link rel="stylesheet" type="text/css" href="/assets/notifications/styles.css">
+  <link rel="stylesheet" type="text/css" href="/assets/notifications/styles.css">
 <style type="text/css">
 
 html {
@@ -85,8 +85,8 @@ table {
   height:100%;
   margin:auto;
   width:100%;
-min-width: 320px;
-max-width:600px;
+  min-width: 320px;
+  max-width:600px;
 }
 
 table a {
@@ -118,14 +118,18 @@ table tr td:last-of-type {
   font-size:21px;
 }
 
+.message-table__heading {
+  font-weight: 700;
+}
+
 .message-table__message td {
   padding-bottom: 15px;
 }
 
 .message-table__message p {
   text-align: left;
-font-size:16px;
- padding: 0 !important;
+  font-size:16px;
+  padding: 0 !important;
 }
 
 .message-table__tracking-row {
@@ -134,7 +138,7 @@ font-size:16px;
 }
 
 .message-table__tracking-row  a{
-   font-size:16px;
+  font-size:16px;
   color: #d22630;
 }
 
@@ -154,7 +158,7 @@ font-size:16px;
 }
 
 .delivery-table__estimate-row {
-padding: 0 10px 25px 10px;
+  padding: 0 10px 25px 10px;
 }
 
 .delivery-table__order-row {
@@ -167,7 +171,6 @@ padding: 0 10px 25px 10px;
 }
 
 .delivery-estimate,  .time-estimate {
-
   border-bottom: 1px solid #d22630;
   text-align: center;
 }
@@ -194,7 +197,7 @@ padding: 0 10px 25px 10px;
   letter-spacing: normal;
   text-transform: uppercase;
   text-align: left;
-padding:0 !important;
+  padding:0 !important;
 }
 
 .order-info-content {
@@ -207,8 +210,8 @@ padding:0 !important;
   margin: 0;
   text-align: left;
   font-weight: 300;
-     margin: 0 !important;
-      padding: 0 !important
+  margin: 0 !important;
+  padding: 0 !important
 }
 
 .order-info__order-number {
@@ -244,8 +247,8 @@ view-order-table__row a {
 }
 
 .view-order__visit {
-   font-size: 14px;
-   color: black;
+  font-size: 14px;
+  color: black;
 }
 
 .view-order__btn {
@@ -257,13 +260,12 @@ view-order-table__row a {
   text-align: center;
   padding: 18px;
   font-weight: 700;
-       text-transform: uppercase;
-   font-size:16px;
+  text-transform: uppercase;
+  font-size:16px;
   color: #d22630;
-border: 1px solid black;
-text-decoration: none;
-padding: 21px 41px;
-
+  border: 1px solid black;
+  text-decoration: none;
+  padding: 21px 41px;
 }
 
 .order-summary-table tr:first-child td {
@@ -291,13 +293,18 @@ padding: 21px 41px;
   margin-right: 7px;
 }
 
-.time-block__day-of-week, .time-block__month, .time-block__day, .time-block__from, .time-block__to-label, .time-block__to,
-  .delivery-block__day-of-week,
-  .delivery-block__month,
-  .delivery-block__day,
-  .delivery-block__from,
-  .delivery-block__to-label,
-  .delivery-block__to {
+.time-block__day-of-week,
+.time-block__month,
+.time-block__day,
+.time-block__from,
+.time-block__to-label,
+.time-block__to,
+.delivery-block__day-of-week,
+.delivery-block__month,
+.delivery-block__day,
+.delivery-block__from,
+.delivery-block__to-label,
+.delivery-block__to {
   font-family: "Oswald", sans-serif;
   text-transform: uppercase;
   font-style: normal;
@@ -337,7 +344,7 @@ padding: 21px 41px;
 }
 
 .order-summary-table__row {
- // height: 90px;
+  //height: 90px;
   border-bottom: 1px solid #e0e0e0;
 }
 
@@ -353,8 +360,8 @@ padding: 21px 41px;
 }
 
 .order-row__img-container img {
-     width: 110px;
-    height: 98px;
+  width: 110px;
+  height: 98px;
 }
 
 .order-row__info {
@@ -382,7 +389,7 @@ padding: 21px 41px;
 }
 
 .order-row__info__title a {
-       text-decoration: none;
+  text-decoration: none;
 }
 
 .order-row__info__details {
@@ -393,16 +400,16 @@ padding: 21px 41px;
   line-height: 1;
   letter-spacing: 0.3px;
   text-align: left;
- margin-bottom: 12px;
-margin-top 6px;
-padding-bottom:0;
+  margin-bottom: 12px;
+  margin-top 6px;
+  padding-bottom:0;
 }
 
 .order-row__info__qty {
   font-weight: 300;
   text-align: left;
   margin-bottom: 0;
-font-size:14px;
+  font-size:14px;
 }
 
 .order-row__prices {
@@ -455,9 +462,9 @@ font-size:14px;
   font-style: normal;
   font-stretch: normal;
   line-height: normal;
-         letter-spacing: normal;
-        padding-bottom: 20px;
-         font-size: 16px;
+  letter-spacing: normal;
+  padding-bottom: 20px;
+  font-size: 16px;
 }
 
 .order-delivery__price {
@@ -467,7 +474,7 @@ font-size:14px;
 }
 
 .order-total * {
-    font-size: 16px;
+  font-size: 16px;
   font-weight: 300;
   font-style: normal;
   font-stretch: normal;
@@ -478,7 +485,7 @@ font-size:14px;
 
 .order-total__price {
   font-weight: 500;
-   font-size: 21px;
+  font-size: 21px;
   padding-bottom: 33px;
   padding-top: 33px;
 }
@@ -498,7 +505,7 @@ font-size:14px;
   text-align: left;
   padding-bottom: 25px;
   background-color: #ffffff;
- padding-left: 10px;
+  padding-left: 10px;
 
 
 }
@@ -507,7 +514,7 @@ font-size:14px;
   width: 250px;
   text-align: left;
   padding-bottom: 30px;
-font-size:14px;
+  font-size:14px;
 }
 
 .customer-info__ship-method {
@@ -529,25 +536,23 @@ font-size:14px;
   font-weight: 300;
   text-align: left;
   margin: 0 !important;
-font-size:14px;
-padding: 0 !important;
+  font-size:14px;
+  padding: 0 !important;
 }
 
  /* Overrides the css from notifications style */
 .customer-info__item-content {
- padding: 0 !important;
- margin: 0 !important;
-text-align: left;
-
+  padding: 0 !important;
+  margin: 0 !important;
+  text-align: left;
 }
 
 .subscription-table__row p{
- font-size:14px;
+  font-size:14px;
 }
 
 .footer-table__message {
   padding-top: 30px;
-
 }
 
 .footer-table__message p {
@@ -670,7 +675,7 @@ text-align: left;
 }
 
 .btn__primary:hover,
-  .btn__primary--light:hover {
+.btn__primary--light:hover {
   background: #22201d;
   border-color: #22201d;
 }
@@ -717,19 +722,17 @@ text-align: left;
   <tbody>
     <tr>
       <td>
-                          {% if shop.email_logo_url  %}
-                            <a href="{{ shop.url }}"><img class="logo-table__logo" src="{{ shop.email_logo_url }}" width="170" alt="{{ shop.name }}"></a>
-                         {%- else %}
-                             <h1 class="shop-name__text">
-                             <a href="{{ shop.url }}">{{ shop.name }}</a>
-                            </h1>
-                         {%- endif %}</td>
+        {% if shop.email_logo_url  %}
+          <a href="{{ shop.url }}"><img class="logo-table__logo" src="{{ shop.email_logo_url }}" width="170" alt="{{ shop.name }}"></a>
+        {%- else %}
+          <h1 class="shop-name__text">
+             <a href="{{ shop.url }}">{{ shop.name }}</a>
+          </h1>
+        {%- endif %}
+      </td>
     </tr>
   </tbody>
 </table>
-
-
-
 <!---
 =========================
   END OF: Logo Table
@@ -749,11 +752,12 @@ text-align: left;
     </tr>
     <tr class="message-table__message">
       <td>
+        <p class="message-table__heading">Activa tu cuenta en {{ shop.name }}</p>
         {% if custom_message != blank %}
-              <p>{{ custom_message }}</p>
-            {% else %}
-              <p>{{ email_body }}</p>
-            {% endif %}
+          <p>{{ custom_message }}</p>
+        {% else %}
+          <p>{{ email_body }}</p>
+        {% endif %}
       </td>
     </tr>
   </tbody>
@@ -774,9 +778,12 @@ text-align: left;
   <tbody>
     <tr align="center">
       <td class="view-order-table__row" colspan="2">
-<p><a href="{{ customer.account_activation_url }}" class="view-order__btn ">Activate Your Account</a></p>
-<p><a class="view-order__visit" href="{{ shop.url }}" >O visita nuestro sitio</a></p>
-</td>
+        <p>
+          <a href="{{ customer.account_activation_url }}" class="view-order__btn ">Activa tu cuenta</a>
+        </p>
+        <p>
+          <a class="view-order__visit" href="{{ shop.url }}" >O visita nuestro sitio</a>
+        </p>
       </td>
     </tr>
   </tbody>
@@ -790,31 +797,36 @@ text-align: left;
   <tbody>
     <tr align="center">
       <td class="subscription-table__row" >
-                              <p> If you did not create an account at Wild Fork Foods, you can safely delete this email.</p>
+        <p>Si no fuiste tú quien creo una cuenta en {{ shop.name }}, puedes borrar este correo.</p>
       </td>
     </tr>
   </tbody>
 </table>
 <table align="center" bgcolor="#e0e0e0" border="0" cellpadding="0" cellspacing="0" class="footer-table">
-<tbody>
-<tr>
-<td align="center"  class="footer-table__message">
-  <p>
-    Si tienes preguntas o comentarios acerca de tu pedido, por favor contáctanos vía telefónica al (800) 999-0683 o mándanos un correo a <a href="mailto:soporte@meatme.mx">soporte@meatme.mx</a>.
-  </p>
-</td>
-</tr>
-<tr>
-<td align="center">
-<span  class="footer-table__legal-left">Términos de servicio</span><span  class="footer-table__legal-center">Política de privacidad</span><span  class="footer-table__legal-right" >Política de devoluciones<s/pan>
-</td>
-</tr>
-<tr>
-<td align="center"  class="footer-table__logo"><a href="{{ shop.url }}"><img src="https://cdn.shopify.com/s/files/1/0126/8504/9920/files/logo-red.svg?798"></a>
-<p class="footer-table__copyright" >{{ 'now' | date: '%Y' }} meatme®</p>
-</td>
-</tr>
-</tbody>
+  <tbody>
+    <tr>
+      <td align="center"  class="footer-table__message">
+        <p>
+          Si tienes preguntas o comentarios acerca de tu pedido, por favor contáctanos vía telefónica al <a href="tel:8009990683">(800) 999-0683</a> o mándanos un correo a <a href="mailto:soporte@meatme.mx">soporte@meatme.mx</a>.
+        </p>
+      </td>
+    </tr>
+    <tr>
+      <td align="center">
+        <a href="https://wildforkfoods.com/pages/terms-of-use" class="footer-table__legal-left">Términos de servicio</a>
+        <a href="https://wildforkfoods.com/pages/privacy-policy-1" class="footer-table__legal-center">Política de Privacidad&copy;</a>
+        <a href="https://wildforkfoods.com/pages/faq" class="footer-table__legal-right">Política de devoluciones</a>
+      </td>
+    </tr>
+    <tr>
+      <td align="center"  class="footer-table__logo">
+        <a href="{{ shop.url }}">
+          <img src="https://cdn.shopify.com/s/files/1/0126/8504/9920/files/logo-red.svg?798">
+        </a>
+        <p class="footer-table__copyright" >{{ 'now' | date: '%Y' }} meatme&reg;</p>
+      </td>
+    </tr>
+  </tbody>
 </table>
 </body>
 </html>

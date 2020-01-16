@@ -1,4 +1,4 @@
-{% assign email_title = 'Your order has shipped!' %}
+{% assign email_title = 'El envío del pedido {{ order.name }} está en camino' %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -137,6 +137,10 @@
         padding-bottom: 15px;
         font-size: 21px;
         color: #000000;
+      }
+
+      .message-table__heading {
+        font-weight: 700;
       }
 
       @media screen and (max-width: 416px) {
@@ -830,16 +834,22 @@
         {% if requires_shipping %}
           <tr class="message-table__message">
             <td>
-              <p>Hi {{ customer.first_name }}, your order is now on it’s way to you.{% if fulfillment.tracking_numbers %} You can check the status of your order with the tracking number below.{% endif %}</p>
+              <p class="message-table__heading">¡Tu pedido está en camino!</p>
+              <p>Hola {{ customer.first_name }}. Tu orden está camino hacia ti. Puedes revisar el estatus de tu orden con el siguiente número de rastreo.{% if fulfillment.tracking_numbers %} You can check the status of your order with the tracking number below.{% endif %}</p>
               {% if fulfillment.tracking_numbers %}
-                <p>Your tracking number: <a href="{{ fulfillment.tracking_urls }}" style="color:black;text-decoration:underline;">{{ fulfillment.tracking_numbers }}</a></p>
+                <p>Tu número de rastreo: <a href="{{ fulfillment.tracking_url }}" style="color:black;text-decoration:underline;">{{ fulfillment.tracking_numbers }}</a></p>
               {% endif %}
+            </td>
+          </tr>
+          <tr align="left">
+            <td align="left">
+              <p>Nota: ¿Necesitas cambiar o actualizar tu dirección de entrega? Por favor contactanos lo antes posible al teléfono <a href="tel:8009990683">(800) 999-0683 o mándanos un correo a <a href="soporte@meatme.mx">soporte@meatme.mx</a>.</p>
             </td>
           </tr>
           {% if fulfillment.tracking_numbers %}
             <tr align="center">
               <td class="view-order-table__row" colspan="2">
-                <p><a href="{{ fulfillment.tracking_number  }}" class="view-order__btn ">Track Your Order</a></p>
+                <p><a href="{{ fulfillment.tracking_number  }}" class="view-order__btn ">Rastrea tu orden</a></p>
               </td>
             </tr>
           {% endif %}
@@ -863,7 +873,7 @@
               {% if attributes.fulfillment_type == 'in_store_pickup' %}
                 YOUR ORDER WILL BE READY FOR PICK UP ON
               {% else %}
-                YOUR ESTIMATED DELIVERY DATE IS
+                Tu fecha de entrega estimada es
               {% endif %}
             </p>
           </td>
@@ -899,19 +909,19 @@
           {% endif %}
         </tr>
         <tr align="left">
-          <td class="order-info__order-number delivery-table__order-row" valign="top"><span class="order-info-header">Order Number</span> <span class="order-info-content">{{ order.name }}</span></td>
-          <td class="order-info__order-date delivery-table__order-row" valign="top"><span class="order-info-header">Order Date</span> <span class="order-info-content">{{ order.created_at | date: "%D"}}</span></td>
+          <td class="order-info__order-number delivery-table__order-row" valign="top"><span class="order-info-header">Número de orden</span> <span class="order-info-content">{{ order.name }}</span></td>
+          <td class="order-info__order-date delivery-table__order-row" valign="top"><span class="order-info-header">Fecha de la orden</span> <span class="order-info-content">{{ order.created_at | date: "%D"}}</span></td>
         </tr>
         <tr align="left">
           <td class="order-info__deliver-to" valign="top">
-            <p class="order-info-header">Deliver To</p>
+            <p class="order-info-header">Entregar a</p>
             <p class="order-info-content">{{ shipping_address.first_name }} {{ shipping_address.last_name }}</p>
             <p class="order-info-content">{{ shipping_address.street }}</p>
             <p class="order-info-content">{{ shipping_address.city }} {{ shipping_address.province_code }} {{ shipping_address.zip }} </p>
             <p class="order-info-content">{{ shipping_address.country }}</p>
           </td>
           <td class="order-info__ship-method" valign="top">
-            <p class="order-info-header">Shipping Method</p>
+            <p class="order-info-header">Método de envío</p>
             <p class="order-info-content">{{ shipping_method.title }}</p>
           </td>
         </tr>
@@ -933,7 +943,7 @@
         <tr align="center">
           <td class="view-order-table__row" colspan="2">
             <p>
-              <a href="{{ order_status_url }}" class="view-order__btn ">View Order</a>
+              <a href="{{ order_status_url }}" class="view-order__btn ">Ve tu orden</a>
             </p>
             <p>
               <a class="view-order__visit" href="{{ shop.url }}" >O visita nuestro sitio</a>
@@ -954,7 +964,7 @@
   {% assign cart_total = 0 %}
   {% if fulfillment.item_count > 0 %}
     <table align="center" bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="order-summary-table" style="mso-table-lspace:0;mso-table-rspace:0;">
-      <caption class="order-summary-table__title h3">Shipped Items</caption>
+      <caption class="order-summary-table__title h3">Productos enviados</caption>
       <tbody>
         {% for line in line_items %}
           {% if line.fulfillment %}
@@ -1001,7 +1011,7 @@
                 <p class="order-row__info__details">
                   {{ item_weight | append: weight_unit }}
                 </p>
-                <p class="order-row__info__qty">QTY: {{ line.quantity }}</p>
+                <p class="order-row__info__qty">Cantidad: {{ line.quantity }}</p>
               </td>
               <td align="right" class="order-row__prices">
                 <div class="order-row__prices__price">
@@ -1090,7 +1100,7 @@
                 <p class="order-row__info__details">
                   {{ item_weight | append: weight_unit }}
                 </p>
-                <p class="order-row__info__qty">QTY: {{ line.quantity }}</p>
+                <p class="order-row__info__qty">Cantidad: {{ line.quantity }}</p>
               </td>
               <td align="right" class="order-row__prices">
                 <div class="order-row__prices__price">
@@ -1162,7 +1172,7 @@
       </tr>
       {% if requires_shipping %}
         <tr class="order-delivery">
-          <td align="left" class="order-delivery__title">Delivery</td>
+          <td align="left" class="order-delivery__title">Envío</td>
           <td align="right" class="order-delivery__price">
             {% if shipping_price > 0 %}
               {{ shipping_price | money }}
@@ -1188,12 +1198,12 @@
     =========================
     -->
     <table align="center" bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="customer-info-table">
-      <caption class="customer-info-table__header h3">Customer Information</caption>
+      <caption class="customer-info-table__header h3">Tu información</caption>
       <tbody>
         <tr>
           {% if attributes.fulfillment_type != 'in_store_pickup' %}
             <td class="customer-info__customer">
-              <p class="customer-info-header">Shipping Address</p>
+              <p class="customer-info-header">Dirección de entrega</p>
               <p class="customer-info-content">{{ shipping_address.first_name }} {{ shipping_address.last_name  }}</p>
               <p class="customer-info-content"> {{ shipping_address.street }}</p>
               <p class="customer-info-content">{{ sshipping_address.city }} {{ shipping_address.country_code }} {{ shipping_address.zip }}</p>
@@ -1201,7 +1211,7 @@
             </td>
           {% endif %}
           <td class="customer-info__bill-address">
-            <p class="customer-info-header">Billing Address</p>
+            <p class="customer-info-header">Dirección de facturación</p>
             <p class="customer-info-content">{{ billing_address.name }}</p>
             <p class="customer-info-content">{{ billing_address.street }}</p>
             <p class="customer-info-content">{{ billing_address.city }} {{ billing_address.province_code }} {{ billing_address.zip_code }}</p>
@@ -1210,11 +1220,11 @@
         </tr>
         <tr>
           <td class="customer-info__ship-method">
-            <p class="customer-info-header">Shipping Method</p>
+            <p class="customer-info-header">Forma de envío</p>
             <p class="customer-info-content">{{ shipping_method.title }}</p>
           </td>
           <td class="customer-info__payment">
-            <p class="customer-info-header">Payment Method</p>
+            <p class="customer-info-header">Forma de pago</p>
             {% if transactions.size > 0 %}
               {% for transaction in transactions %}
                 {% if transaction.status == "success" or transaction.status == "pending" %}
@@ -1224,7 +1234,7 @@
                       {% if transaction.payment_details.credit_card_company %}
                         {% capture credit_card_url %}notifications/{{ transaction.payment_details.credit_card_company | downcase | replace: " ", "_" }}.png{% endcapture %}
                         <img src="{{ credit_card_url | shopify_asset_url }}" class="customer-info__item-credit" height="24">
-                        <span class="customer-info-content">Ending in {{ transaction.payment_details.credit_card_last_four_digits }}</span>
+                        <span class="customer-info-content">Termina en {{ transaction.payment_details.credit_card_last_four_digits }}</span>
                       {% else %}
                         {{ transaction.gateway | replace: "_", " " | capitalize }}
                       {% endif %}
@@ -1237,7 +1247,7 @@
         </tr>
         <tr>
           <td class="customer-info__payment" colspan="2">
-            <p class="customer-info__item-content">Your card has been temporarily authorized for {{ authorized_total | money }}; however, your credit card will only be charged for the actual price of the product(s) purchased.</p>
+            <p class="customer-info__item-content">Como nuestros precios son variables por peso tu tarjeta ha autorizado temporalmente la cantidad de {{ authorized_total | money }}; sin embargo, solo te cargaremos el precio exacto de los productos que compraste.</p>
           </td>
         </tr>
       </tbody>
@@ -1248,14 +1258,14 @@
         <tr>
           <td align="center" class="footer-table__message">
             <p>
-              Si tienes preguntas o comentarios acerca de tu pedido, por favor contáctanos vía telefónica al (800) 999-0683 o mándanos un correo a <a href="mailto:soporte@meatme.mx">soporte@meatme.mx</a>.
+              Si tienes preguntas o comentarios acerca de tu pedido, por favor contáctanos vía telefónica al <a href="tel:8009990683">(800) 999-0683</a> o mándanos un correo a <a href="mailto:soporte@meatme.mx">soporte@meatme.mx</a>.
             </p>
           </td>
         </tr>
         <tr>
           <td align="center" class="footer-table__logo">
             <a href="https://wildforkfoods.com/pages/terms-of-use" class="footer-table__legal-left">Términos de servicio</a>
-            <a href="https://wildforkfoods.com/pages/privacy-policy-1" class="footer-table__legal-center">Política de privacidad</a>
+            <a href="https://wildforkfoods.com/pages/privacy-policy-1" class="footer-table__legal-center">Política de privacidad&copy;</a>
             <a href="https://wildforkfoods.com/pages/faq" class="footer-table__legal-right">Política de devoluciones</a>
           </td>
         </tr>
@@ -1264,7 +1274,7 @@
             <a href="https://wildforkfoods.com">
               <img width="40" src="https://cdn.shopify.com/s/files/1/0126/8504/9920/files/logo-red.svg?798" />
             </a>
-            <p class="footer-table__copyright">© {{ 'now' | date: '%Y' }} meatme®</p>
+            <p class="footer-table__copyright">© {{ 'now' | date: '%Y' }} meatme&reg;</p>
           </td>
         </tr>
       </tbody>

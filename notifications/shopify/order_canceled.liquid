@@ -1,22 +1,5 @@
-{% capture email_title %}Your order has been canceled{% endcapture %}
-{% capture email_body %}
-  Hola {{ shipping_address.first_name }}, order {{ name }} was canceled
-  {% case cancel_reason %}
-    {% when 'customer' %}
-      at your request
-    {% when 'inventory' %}
-      because we did not have enough stock to fulfill your order
-    {% when 'fraud' %}
-      because we suspect it is fraudulent
-    {% when 'other' %}
-      due to unforeseen circumstances
-  {% endcase %}
-  {% if financial_status == 'voided' %}
-    and your payment has been voided.
-  {% elsif financial_status == 'refunded' %}
-    and your payment has been refunded.
-  {% endif %} If you have any further questions or concerns, you can contact us by phone at (800) 999-0683 or by email at <a href="mailto:talk@wildforkfoods.com">talk@wildforkfoods.com</a>.
-{% endcapture %}
+{% capture email_title %}El pedido {{ order.name }} ha sido cancelado{% endcapture %}
+{% capture email_body %}Hola {{ shipping_address.first_name }}. La solicitud de cancelación de tu pedido {{ order.name }} ha sido procesada y tu pago ha sido anulado. Por favor consulta tu orden. Si tienes dudas puedes contactarnos por teléfono al <a href="5530880300">553 088-0300</a> o por correo electrónico a <a href="mailto:soporte@meatme.mx">soporte@meatme.mx</a>.{% endcapture %}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -152,6 +135,10 @@
       padding-bottom: 15px;
       font-size: 21px;
       color: #000000;
+    }
+
+    .message-table__heading {
+      font-weight: 700;
     }
 
     @media screen and (max-width: 416px) {
@@ -921,11 +908,11 @@
   <table align="center" bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="view-order-table" style="mso-table-lspace:0;mso-table-rspace:0;">
     <tbody>
       <tr align="center">
-        <td class="view-order__title" colspan="2">Looking For Something Different?</td>
+        <td class="view-order__title" colspan="2">¿Buscas algo más?</td>
       </tr>
       <tr align="center">
         <td class="view-order-table__row" colspan="2">
-          <a href="{{ shop.url }}/collections" class="view-order__btn ">Shop Products</a>
+          <a href="{{ shop.url }}/collections" class="view-order__btn ">Checa estos productos</a>
           <p><a class="view-order__visit" href="{{ shop.url }}" >O visita nuestro sitio</a></p>
         </td>
       </tr>
@@ -1068,13 +1055,15 @@
       <tr>
         <td align="center"  class="footer-table__message">
           <p>
-            Si tienes preguntas o comentarios acerca de tu pedido, por favor contáctanos vía telefónica al (800) 999-0683 o mándanos un correo a <a href="mailto:soporte@meatme.mx">soporte@meatme.mx</a>.
+            Si tienes preguntas o comentarios acerca de tu pedido, por favor contáctanos vía telefónica al <a href="tel:8009990683">(800) 999-0683</a> o mándanos un correo a <a href="mailto:soporte@meatme.mx">soporte@meatme.mx</a>.
           </p>
         </td>
       </tr>
       <tr>
         <td align="center">
-          <span  class="footer-table__legal-left" >Términos de servicio</span><span  class="footer-table__legal-center" >Política de privacidad</span><span  class="footer-table__legal-right" >Política de devoluciones<s/pan>
+          <a href="https://wildforkfoods.com/pages/terms-of-use" class="footer-table__legal-left">Términos de servicio</a>
+          <a href="https://wildforkfoods.com/pages/privacy-policy-1" class="footer-table__legal-center">Política de Privacidad&copy;</a>
+          <a href="https://wildforkfoods.com/pages/faq" class="footer-table__legal-right">Política de devoluciones</a>
         </td>
       </tr>
       <tr>
@@ -1082,7 +1071,7 @@
           <a href="{{ shop.url }}">
             <img src="https://cdn.shopify.com/s/files/1/0126/8504/9920/files/logo-red.svg?798">
           </a>
-          <p class="footer-table__copyright">{{ 'now' | date: '%Y' }} meatme®</p>
+          <p class="footer-table__copyright">{{ 'now' | date: '%Y' }} meatme&reg;</p>
         </td>
       </tr>
     </tbody>
