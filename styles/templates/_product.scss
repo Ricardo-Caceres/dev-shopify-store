@@ -201,8 +201,26 @@
   &__description {
     grid-area: description;
   }
+
+  .product__info .form__actions {
+    margin-top: 1.875em;
+
+    @include mq($from: laptop) {
+      margin-top: 0;
+      margin-left: 7.2%;
+    }
+  }
 }
 
 .form--product {
   grid-area: form;
+}
+
+.product-atc {
+  opacity: 1;
+  transform: opacity $transition;
+
+  &#{&}--loading {
+    opacity: 0;
+  }
 }

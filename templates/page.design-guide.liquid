@@ -168,7 +168,7 @@
   <section>
     <h1><a id="iconography">8. Iconography</a></h1>
 
-    <table>
+    <table class="iconography-table">
       <thead>
         <tr>
           <th>Name</th>
@@ -176,32 +176,18 @@
         </tr>
       </thead>
 
-      <style>
-        .icon--social path {
-          fill: black;
-        }
-
-        .icon--bubble path {
-          stroke: black;
-        }
-      </style>
       <tbody>
-        <tr>
-          <td>social</td>
-          <td>
-            <span class="icon--social">
-              {% include 'icon' with 'social' %}
-            </span>
-          </td>
-        </tr>
-        <tr>
-          <td>bubble</td>
-          <td>
-            <span class="icon--bubble">
-              {% include 'icon' with 'bubble' %}
-            </span>
-          </td>
+        {%- assign icons = 'social,bubble,account,cart,search,hamburger,location,location--pin,down-arrow,truck,angus-beef,fish,pork,sauce,sausage,tenderloin-beef,chicken,close,letter,facebook,instagram,youtube,help,lock,pin,direction,360,phone,geolocation,left-arrow,filter' | split: ',' -%}
+        {%- for icon in icons -%}
+          <tr>
+            <td>{{ icon }}</td>
+            <td>
+              <span class="icon icon--{{ icon }}">
+                {%- include 'icon' with icon -%}
+              </span>
+            </td>
           </tr>
+        {%- endfor -%}
       </tbody>
     </table>
   </section>

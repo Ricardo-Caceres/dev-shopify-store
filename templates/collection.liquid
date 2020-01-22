@@ -13,17 +13,26 @@ Objects Referenced:
 <article class="collection">
   {%- include 'collection__header' -%}
 
-  {% paginate collection.products by settings.products_page_size %}
-    {% include 'collection__toolbar' %}
-    <div class="collection__products">
-      {% for product in collection.products %}
-        {% include 'product__tile' %}
-      {% else %}
-        <div class="collection__empty">
-          <p>{{ 'collections.general.no_matches' | t }}</p>
+  {%- section 'collection__filter-sort' -%}
+
+  <div class="collection__search vue-collection-results" v-cloak>
+    <form class="collection-toolbar">
+      <div class="collection-toolbar__header">
+        <button class="collection-toolbar__toggle" type="button" @click="toggleMenu">{% include 'icon' with 'filter' %}</button>
+      </div>
+      <div class="collection__filter-menu" v-search-dropdown-content="menu_open" :class="{'is-open': menu_open}">
+        <div class="collection__filter-menu-container">
+          <div class="collection__filters">
+            <span class="collection__filters-title">{{ 'collections.filters.title_tags' | t }}:</span>
+            <search-facet-dropdown v-for="facet in facets" :facet="facet" :key="facet.facet"></search-facet-dropdown>
+          </div>
+          {%- include 'collection__sort' -%}
         </div>
-      {% endfor %}
+      </div>
+    </form>
+    <div class="collection__products" v-if="hits">
+      <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
     </div>
-    {% include 'paginate' %}
-  {% endpaginate %}
+    {%- include 'collection__pagination' -%}
+  </div>
 </article>

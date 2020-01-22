@@ -1,0 +1,143 @@
+.story-section {
+  .divider {
+    border-bottom: $color-border solid 1px;
+
+    @include mq($until: tablet-w) {
+      display: none;
+    }
+  }
+
+  .text-on-right {
+    flex-direction: row-reverse;
+    //TODO: Following two lines are inserted for default mobile styles to be in. NO MOCKUP for mobile yet.
+    @include mq($until: tablet-w) {
+      flex-direction: column-reverse;
+    }
+  }
+}
+
+.story {
+  margin-bottom: 40px;
+
+  @include mq($until: tablet-w) {
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  @include mq($from: tablet-w) {
+    padding-top: 40px;
+  }
+
+  &__wrapper {
+    @include mq($from: tablet-w) {
+      margin-top: 2.5rem;
+    }
+  }
+
+  .story-title {
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .story-title--desktop {
+    display: none;
+
+    @include mq($from: tablet-w) {
+      display: block;
+      font-size: 30px;
+      margin-bottom: 35px;
+    }
+  }
+
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column-reverse;
+    max-width: 900px;
+
+    @include mq($from: tablet-w) {
+      flex-direction: row;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .story-text {
+      flex: 0 0 30%;
+      min-height: 300px;
+      min-width: 320px;
+      overflow: auto;
+
+      @include mq($until: tablet-w) {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-left: 20px;
+        padding-right: 20px;
+        box-sizing: border-box;
+
+        .btn {
+          margin-top: 20px;
+        }
+
+        h2 {
+          font-size: 14px;
+          padding-right: 0;
+          margin-bottom: 5px;
+        }
+      }
+
+      .story-title--mobile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin-top: 30px;
+
+        .block_text {
+          width: 100%;
+          font-size: 18px;
+          margin-bottom: 27px;
+        }
+
+        @include mq($from: tablet-w) {
+          display: none;
+        }
+      }
+
+      h1,
+      h2,
+      h3 {
+        padding-left: 0;
+      }
+
+      p {
+        text-align: left;
+        font-weight: 300;
+        line-height: 1.5;
+        width: 100%;
+      }
+    }
+
+    .story-link {
+      border-bottom: none;
+    }
+
+    .story-image {
+      height: 464px;
+      width: auto;
+
+      @include mq($until: tablet-w) {
+        width: 100%;
+        height: auto;
+
+        &.mobile {
+          display: block;
+        }
+
+        &.default {
+          display: none;
+        }
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 <script id="js-cart-fulfillment-types" type="text/x-template">
-  <div class="cart-fulfillment-types">
+  <div class="cart-fulfillment-types" v-if="has_store">
     <p class="cart-fulfillment-types__instructions">{{ 'cart.fulfillment.instructions' | t }}</p>
     <div class="cart-fulfillment-types__list">
       <div class="cart-fulfillment-type cart-fulfillment-type--delivery" v-bind:class="{ 'is-delivery-available': delivery_available }">
@@ -24,7 +24,7 @@
           <div class="cart-fulfillment-type__price">
             (<span v-if="!customer_logged_in">{{ settings.delivery_charge | plus: 0 | money }}/<span class="cart-fulfillment-type__lock">{%- include 'icon' with 'lock' -%}</span></span>{{ 'cart.fulfillment.free' | t }})
           </div>
-          <div class="cart-fulfillment-type__window">Delivered <span v-text="formatted_pickup_window"></span></div>
+          <div class="cart-fulfillment-type__window" v-if="next_pickup_window">{{ 'general.delivery.delivered' | t }} <span v-text="formatted_pickup_window"></span></div>
         </label>
         <span class="cart-fulfillment-type__progress" v-bind:style="{ transform: `scaleX(${threshold_progress})` }"></span>
       </div>
@@ -41,9 +41,16 @@
           </div>
           <h2 class="cart-fulfillment-type__header">{{ 'cart.fulfillment.pickup' | t }}</h2>
           <div class="cart-fulfillment-type__price">({{ 'cart.fulfillment.free' | t }})</div>
-          <div class="cart-fulfillment-type__window">Pick up <span v-text="formatted_delivery_window"></span></div>
+          <div class="cart-fulfillment-type__window" v-if="next_delivery_window">{{ 'general.pickup.pickup' | t }} <span v-text="formatted_delivery_window"></span></div>
         </label>
       </div>
     </div>
+  </div>
+  <div class="cart-fulfillment-types cart-fulfillment-types--unavailable" v-else>
+    {%- capture zip -%}
+      <span v-text="zip"></span>
+    {%- endcapture -%}
+    <p class="cart-fulfillment-types__unavailable-message">{{ 'cart.fulfillment.unavailable_html' | t: zip: zip }}</p>
+    <button type="button" class="cart-fulfillment-types__change-zip" @click="openModal">{{ 'cart.fulfillment.change_zip' | t }}</button>
   </div>
 </script>

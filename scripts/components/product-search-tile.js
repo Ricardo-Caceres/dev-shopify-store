@@ -69,6 +69,7 @@
    */
   Vue.component('product-search-tile', {
     mixins: [search_result_mixin],
+    delimiters: ['${', '}'],
     data() {
       return {
         placeholder: theme.assets.product_placeholder_image
@@ -89,6 +90,9 @@
       },
       is_gallery() {
         return this.images.length > 1;
+      },
+      product_id() {
+        return parseInt(this.hit.id);
       }
     },
     mounted() {

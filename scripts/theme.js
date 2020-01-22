@@ -7,22 +7,23 @@
 // ==============================
 
 // ------------------------------
+// MIXINS
+// ------------------------------
+//=require mixins/product-inventory.js
+
+// ------------------------------
 // COMPONENTS
 // ------------------------------
 //=require components/cart-line-item.js
 //=require components/product-quantity-spinner.js
 //=require components/cart-fulfillment-types.js
 //=require components/product-search-tile.js
-
-// ------------------------------
-// MODULES
-// ------------------------------
+//=require components/atc-button.js
 //=require components/store-item.js
-
-// ------------------------------
-// MODULES
-// ------------------------------
-//=require components/store-item.js
+//=require components/search-preview-results.js
+//=require components/article-search-tile.js
+//=require components/search-facet-dropdown.js
+//=require components/blog-article.js
 
 // ------------------------------
 // MODULES
@@ -42,11 +43,15 @@
 //=require modules/customer.js
 //=require modules/fulfillment-type.js
 //=require modules/shipping-schedule.js
+//=require modules/search-state.js
+//=require modules/inventory.js
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 //=require modules/vue__current-store.js
 //=require modules/vue-search-instances.js
 //=require modules/vue__store-finder.js
+//=require modules/vue-pdp-instances.js
+//=require modules/vue-search-recipes.js
 
 // ------------------------------
 // PARTIALS
@@ -64,3 +69,16 @@
 //=require partials/tooltip.js
 //=require partials/product__atc.js
 //=require partials/main-search-menu.js
+//=require partials/recipes-ideas.js
+//=require partials/scroll-to.js
+//=require partials/faq.js
+
+// ------------------------------
+// LEGACY
+// ------------------------------
+//=require legacy/flyout.js
+//=require legacy/orders.js
+//=require legacy/account.js
+//=require legacy/login.js
+//=require legacy/serving-toggle.js
+//=require legacy/product-slider.js

@@ -1,5 +1,5 @@
 ((theme, $) => {
-  $(() => {
+  function initFeaturedCollection() {
     $('.js-featured-collection').each(function() {
       const $this = $(this);
       const $slider = $this.find('.js-slider');
@@ -14,7 +14,7 @@
         autoplaySpeed: $slider.data('autoplay-speed'),
         arrows: true,
         appendArrows: $arrows,
-        centerPadding: '100px',
+        centerPadding: '95px',
         responsive: [
           {
             breakpoint: 480,
@@ -42,5 +42,9 @@
         ]
       });
     });
-  });
+  }
+
+  window.addEventListener('shopify:section:load', initFeaturedCollection);
+  document.addEventListener('DOMContentLoaded', initFeaturedCollection);
+
 })(window.theme = window.theme || {}, jQuery);

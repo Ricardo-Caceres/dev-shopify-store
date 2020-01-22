@@ -9,9 +9,7 @@
       slide.addEventListener('mouseenter', () => {
         $slide.zoom({
           on: 'click',
-          touch: false,
           url: slide.dataset.zoom,
-          magnify: 2,
           onZoomIn: () => {
             slide.classList.add('is-zoomed');
           },

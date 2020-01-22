@@ -1,0 +1,24 @@
+.collection-toolbar {
+  margin-bottom: 1em;
+  margin-top: 1em;
+
+  @include mq($from: tablet) {
+    display: flex;
+    border: 1px solid $color-border;
+    border-width: 1px 0;
+  }
+
+  &__header {
+    @include wrapper;
+    text-align: right;
+
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+
+  &__toggle {
+    padding: 0;
+    background: transparent;
+  }
+}

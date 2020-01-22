@@ -13,19 +13,20 @@
   background: $color-primary;
   display: grid;
   grid-gap: 1.5em;
-  row-gap: 0.75em;
+  row-gap: 0.625em;
   grid-template-columns: auto 1fr repeat(3, auto);
   grid-template-areas:
     "logo . search cart hamburger"
     "trade trade trade trade trade"
   ;
-  padding-top: 0.75em;
+  padding-top: 0.625em;
   padding-bottom: 0;
   height: $header_height_mobile;
   box-sizing: border-box;
 
   @include mq($from: tablet) {
     grid-gap: 0.875em;
+    row-gap: 0.75em;
     height: $header_height_tablet;
     grid-template-areas:
       "logo . search trade account cart"
@@ -76,7 +77,7 @@
   align-items: center;
   justify-content: center;
   margin: 0 -1.071em;
-  padding: 0.0714em 0.214em;
+  padding: 0 0.214em;
   background: $color-background-dark;
   color: $color-white;
   font-weight: 500;
@@ -103,8 +104,6 @@
 
   @include mq($from: tablet) {
     margin: 0;
-    padding: 1.5em 0;
-    height: 100%;
     background: transparent;
   }
 }
@@ -132,13 +131,13 @@
   &--flyout-hover {
     display: none;
 
-    @include mq($from: tablet) {
+    @include mq($from: tablet, $and: '(hover: hover)') {
       display: flex;
     }
   }
 
   &--flyout-click {
-    @include mq($from: tablet) {
+    @include mq($from: tablet, $and: '(hover: hover)') {
       display: none;
     }
   }
@@ -184,6 +183,9 @@
     @include mq($from: tablet) {
       grid-column: 2 / span 2;
       height: 100%;
+    }
+
+    @include mq($from: laptop) {
       padding: 1.5em 0;
     }
   }
@@ -195,9 +197,10 @@
 
     [name="q"] {
       width: 100%;
-      padding: 7px;
+      padding: 6px;
       border: 0;
       height: 100%;
+      font-size: 1rem;
     }
   }
 

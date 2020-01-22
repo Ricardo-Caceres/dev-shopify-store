@@ -105,22 +105,22 @@
 
 .form__actions {
   margin-top: 1em;
-
-  .product__info & {
-    margin-top: 1.875em;
-
-    @include mq($from: laptop) {
-      margin-top: 0;
-    }
-  }
 }
 
 .input-group {
   position: relative;
   border: 1px solid $color-border;
 
-  input {
+  input,
+  .select-wrapper {
     padding: 1.25em 0.625em 0.25em;
+    width: 100%;
+    border: 0;
+  }
+
+  .select-wrapper select {
+    appearance: none;
+    background: transparent;
     width: 100%;
     border: 0;
   }

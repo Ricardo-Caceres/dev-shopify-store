@@ -1,37 +1,5 @@
-.collection__toolbar {
-  @include wrapper;
-}
-
-.collection__toolbar {
-  margin-bottom: 1em;
-  margin-top: 1em;
-}
-
-.collection__toolbar {
-  @include mq($from: tablet) {
-    display: flex;
-  }
-}
-
-.collection__tags {
-  margin: 1em 0;
-
-  @include mq($from: tablet) {
-    margin: 0 1em;
-  }
-
-  ul {
-    @include ul--discrete;
-  }
-}
-
-.collection__product-count,
-.collection__sort {
-  flex-shrink: 0;
-}
-
-.collection__sort {
-  margin-left: auto;
+.collection__search[v-cloak] {
+  display: none;
 }
 
 .collection__products {
@@ -74,8 +42,34 @@
   }
 }
 
-.collection .pagination {
+.collection__filter-menu {
+  display: none;
+  border: 1px solid $color-border;
+  border-width: 1px 0;
+
+  &-container {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
   @include wrapper;
 
-  margin-top: 1em;
+  @include mq($from: tablet) {
+    display: block !important; // Override jQuery slideUp
+    width: 100%;
+    border: 0;
+    padding-top: 0.25em;
+    padding-bottom: 0.25em;
+  }
+}
+
+.collection__filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
+  &-title {
+    font-size: 0.875em;
+    padding-right: 0.714em;
+  }
 }

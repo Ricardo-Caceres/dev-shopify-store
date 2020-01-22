@@ -50,6 +50,8 @@
 @import './snippets/header/_mega-menu.scss';
 @import './snippets/header/_mega-menu-header.scss';
 @import './snippets/header/_mega-menu-subitems.scss';
+@import './snippets/header/_notification-bar.scss';
+@import './snippets/header/_search-preview-results.scss';
 @import './snippets/_newsletter.scss';
 @import './snippets/_footer-blocks.scss';
 @import './snippets/_footer-social.scss';
@@ -78,6 +80,14 @@
 @import './snippets/_stores-list.scss';
 @import './snippets/_store.scss';
 @import './snippets/_store-view.scss';
+@import './snippets/_collection__pagination.scss';
+@import './snippets/_anchor-menu.scss';
+@import './snippets/_article-tile.scss';
+@import './snippets/_story.scss';
+@import './snippets/_two-text-column.scss';
+@import './snippets/_map-section.scss';
+@import './snippets/_search-results.scss';
+@import './snippets/_faq.scss';
 
 // ------------------------------
 //  SECTIONS
@@ -88,6 +98,7 @@
 @import './snippets/_featured-collection.scss';
 @import './snippets/_product-details.scss';
 @import './snippets/_product-hero.scss';
+@import './snippets/_recipes-ideas.scss';
 
 // ------------------------------
 //  TEMPLATES
@@ -96,6 +107,8 @@
 @import './templates/_blog.scss';
 @import './templates/_cart.scss';
 @import './templates/_collection.scss';
+@import './templates/_collection-toolbar.scss';
+@import './templates/_collection-filter-sort.scss';
 @import './templates/_customers_account.scss';
 @import './templates/_customers_activate_account.scss';
 @import './templates/_customers_addresses.scss';
@@ -108,3 +121,17 @@
 @import './templates/_page.scss';
 @import './templates/_password.scss';
 @import './templates/_search.scss';
+@import './templates/_design-styles.scss';
+
+// ------------------------------
+//  Legacy
+// ------------------------------
+@import './legacy/_utilities.scss';
+@import './legacy/_breakpoints.scss';
+@import './legacy/_base.scss';
+@import './legacy/_icons.scss';
+@import './legacy/_buttons.scss';
+@import './legacy/_account.scss';
+@import './legacy/_login.scss';
+@import './legacy/_js.scss';
+@import './legacy/_flex_table.scss';

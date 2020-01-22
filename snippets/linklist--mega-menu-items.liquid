@@ -2,7 +2,7 @@
   {%- assign title_parts = menu.title | split: '::' -%}
   {%- assign menu_title = title_parts | first -%}
   {%- assign icon = title_parts[1] -%}
-  <li class="mega-item js-menu-container">
+  <li class="mega-item {%- if menu.levels > 0 %} mega-item--has-children {%- endif %} js-menu-container">
     <h3 class="mega-item__title">
       {%- unless icon == blank -%}
         {%- include 'icon' with icon -%}

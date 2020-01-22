@@ -21,9 +21,13 @@
       "link": "Seguir comprando"
     },
     "pagination": {
-      "previous": "Pagina anterior",
-      "next": "Siguiente página",
-      "current_page": "Página {{ current }} de {{ total }}"
+      "previous": "Anterior",
+      "next": "Próximo",
+      "current_page": "Página {{ current }} de {{ total }}",
+      "page": "Página",
+      "paginate": "Paginar",
+      "view_all": "Ver todo",
+      "load_more": "Carga más"
     },
     "password_page": {
       "opening_soon": "Próxima apertura",
@@ -54,8 +58,8 @@
         "one": "{{ count }} resultado para \"{{ terms }}\"",
         "other": "{{ count }} resultados para \"{{ terms }}\""
       },
-      "results_for": "Search results for: \"{{ terms }}\"",
-      "results_found_html": "result(s) found for <strong>\"{{ terms }}\"</strong>",
+      "results_for": "Resultados de búsqueda para: \"{{ terms }}\"",
+      "results_found_html": "resultado(s) obtenido(s) para <strong>\"{{ terms }}\"</strong>",
       "no_results": "No",
       "title": "Busca en nuestro sitio",
       "placeholder": "Buscar",
@@ -65,8 +69,9 @@
         "one": "Resultado de búsqueda",
         "other": "Resultados de la búsqueda"
       },
-      "products": "Products",
-      "see_more": "See More"
+      "products": "Productos",
+      "articles": "Recetas y recursos",
+      "see_more": "Ver más"
     },
     "newsletter_form": {
       "title": "Disfruta de una bandeja de entrada más sabrosa",
@@ -104,6 +109,37 @@
     "footer": {
       "copyright": "©{{ year }} {{ shop }}",
       "social_platform": "{{ name }} on {{ platform }}"
+    },
+    "address": {
+      "edit": "Edit",
+      "delete": "Delete",
+      "add_new_address": "Add New Address"
+    },
+    "delivery": {
+      "headline": "",
+      "text_html": "",
+      "delivery_date_time": "Delivery Date\/Time",
+      "delivery_note": "",
+      "delivery_window": "Between {{ window_start }} - {{ window_end }}",
+      "track_shipment": "Track Shipment",
+      "delivered": "Entregada"
+    },
+    "pickup": {
+      "headline": "",
+      "text_html": "",
+      "pickup_date_time": "Pickup Date\/Time",
+      "pickup_note": "",
+      "pickup": "Recoge"
+    },
+    "favorite": {
+      "save": "Save to your favorites",
+      "saved": "Saved!",
+      "saving": "Saving...",
+      "remove": "Remove",
+      "removing": "Removing...",
+      "error": "Something went wrong!",
+      "save_for_later": "Save for later",
+      "no-favorites": "You have no items in your favorites!"
     }
   },
   "header": {
@@ -111,20 +147,22 @@
     "account": "Cuenta",
     "shop_all": "Comprar todo",
     "trade_area": {
-      "loading": "Loading",
-      "change": "Change ZIP Code",
-      "we_deliver": "We deliver to",
-      "we_dont_deliver": "We don't deliver to",
-      "serving_area": "We only serve the Florida area right now, but you are welcome to look around."
+      "loading": "Cargando",
+      "change": "Cambiar código postal",
+      "we_deliver": "Enviamos a",
+      "we_dont_deliver": "No enviamos a",
+      "serving_area": "En este momento solo servimos en el área de la Ciudad de México, pero puedes mirar alrededor."
     },
     "search": {
-      "search": "Search",
-      "products": "Products",
-      "see_all": "See all",
-      "product_see_all": "products",
-      "see_all_results": "See all results",
-      "close": "Close",
-      "no_results": "No results for"
+      "search": "Buscar",
+      "products": "Productos",
+      "articles": "Recetas y recursos",
+      "see_all": "Ver todos",
+      "product_see_all": "los productos",
+      "articles_see_all": "recetas y recursos",
+      "see_all_results": "Ver todos los resultados",
+      "close": "Cerca",
+      "no_results": "No hay resultados para"
     }
   },
   "blogs": {
@@ -139,7 +177,8 @@
       "back_to_blog": "De regreso {{ title }}",
       "tags": "Etiquetas",
       "count": "Mostrando {{ count }} artículos.",
-      "empty": "No hay articulos."
+      "empty": "No hay articulos.",
+      "search_all": "Search All {{ inside }}"
     },
     "comments": {
       "title": "Deja un comentario",
@@ -189,7 +228,9 @@
       "deliver_to_me": "Entregame",
       "delivery_balance_html": "Estás a solo {{ balance }} de la entrega",
       "free": "GRATIS",
-      "pickup": "Recoger"
+      "pickup": "Recoger",
+      "unavailable_html": "Lo sentimos, pero su código postal ({{ zip }}) está fuera de nuestro rango de entrega.",
+      "change_zip": "Cambiar mi código postal"
     }
   },
   "collections": {
@@ -206,6 +247,16 @@
     "sorting": {
       "title": "Ordenar por",
       "submit": "Ordenar"
+    },
+    "sort": {
+      "sort": "Ordenar por:",
+      "recently_ordered_count_desc": "Más popular",
+      "price_asc": "Precio (bajo - alto)",
+      "price_desc": "Precio (alto - bajo)",
+      "published_at_desc": "El más reciente primero",
+      "published_at_asc": "Los más viejos primero",
+      "title_asc": "Título (A - Z)",
+      "title_desc": "Título (Z - A)"
     },
     "filters": {
       "title_tags": "Filtrar por",
@@ -228,10 +279,44 @@
   },
   "customer": {
     "account": {
-      "title": "Mi cuenta",
-      "details": "Detalles de la cuenta",
-      "view_addresses": "Ver direcciones",
-      "return": "Volver a los detalles de la cuenta"
+      "title": "Account",
+      "header": "My {{ shop_name }} Account",
+      "my_account": "My Account",
+      "view_addresses": "My Addresses",
+      "home_address": "Home Address",
+      "work_address": "Work Address",
+      "edit_address": "Edit Address",
+      "for": "For",
+      "primary_address": "My Primary Address",
+      "add_new_address": "Add New Address",
+      "information": "My Information",
+      "help": "Help",
+      "welcome": "Welcome",
+      "favorites": "Favorites",
+      "my_favorites": "My Favorites",
+      "favorites_list": "My Favorites List",
+      "show_all": "Show all",
+      "problems_questions": "Problems\/Questions?",
+      "orders": {
+        "title": "My Orders",
+        "empty": "No orders yet!",
+        "unavailable": "No information on your previous order is available",
+        "order_number": "Order Number",
+        "date": "Date",
+        "payment_status": "Payment Status",
+        "fulfillment_status": "Fulfillment Status",
+        "total": "Order Total",
+        "delivered": "Delivered",
+        "in_progress": "In Progress",
+        "canceled": "Canceled",
+        "previously_ordered": "Previously Ordered",
+        "latest_order": "My Latest Order",
+        "reorder": "Reorder",
+        "reorder_items": "Reorder These Items",
+        "orders_in_progress": "Orders In Progress",
+        "orders_completed": "Completed Orders",
+        "refunded": "Refunded"
+      }
     },
     "activate_account": {
       "title": "Activar cuenta",
@@ -271,7 +356,8 @@
       "forgot_password": "¿Olvidó su contraseña?",
       "sign_in": "Iniciar sesión",
       "guest_title": "Continuar como invitado",
-      "guest_continue": "Continuar"
+      "guest_continue": "Continuar",
+      "logout": "Logout"
     },
     "orders": {
       "order_number": "Pedido",
@@ -281,6 +367,26 @@
       "fulfillment_status": "Estado de cumplimiento",
       "total": "Total",
       "none": "Todavía no ha realizado ningún pedido"
+    },
+    "latest_order": {
+      "order": "Order: ",
+      "placed": "Placed: ",
+      "status": "Status: ",
+      "pick_up_location": "Pick Up Location",
+      "hours": "HOURS",
+      "date": "Monday - Friday",
+      "time": "8AM - 11PM",
+      "pickup": "Pickup",
+      "delivery": "Delivery",
+      "get_directions": "Get Directions",
+      "track_my_order": "Track My Order",
+      "order_details": "Order Details",
+      "reorder": "Reorder",
+      "pick_up_information": "Pick-up Information",
+      "shipping_information": "Shipping Information",
+      "home_address": "Home Address",
+      "quantity": "Qty: ",
+      "add_to_basket": "Add To Basket"
     },
     "order": {
       "title": "Pedido {{ name }}",
@@ -301,7 +407,25 @@
       "total": "Total",
       "fulfilled_at_html": "Cumplido {{ date }}",
       "subtotal": "Total parcial",
-      "track_shipment": "Seguimiento de envío"
+      "track_shipment": "Seguimiento de envío",
+      "order": "Order",
+      "order_details": "Order details",
+      "item_name": "Item Name",
+      "qty": "Qty",
+      "taxes": "Taxes",
+      "order_status": "Order status",
+      "status": "Status",
+      "order_summary": "Order Summary",
+      "order_placed": "Order Placed",
+      "in_this_order": "In This Order",
+      "pick_up_info": "Pick-up Information",
+      "shipping_info": "Shipping Information",
+      "product_image": "Product image",
+      "description": "Description",
+      "updated_total_price": "Updated total price",
+      "shopping_cart": "Shopping cart",
+      "cost_summary": "Cost summary",
+      "not_yet_available": "Not yet available"
     },
     "recover_password": {
       "title": "Restablece tu contraseña",
@@ -316,15 +440,41 @@
       "subtext": "Ingrese una nueva contraseña para {{ email }}",
       "password": "Contraseña",
       "password_confirm": "Confirmar contraseña",
-      "submit": "Restablecer contraseña"
+      "submit": "Restablecer contraseña",
+      "email": "Dirección de correo electrónico",
+      "cancel": "Cancelar",
+      "success": "e ha enviado un enlace de restablecimiento a su correo electrónico."
     },
     "register": {
       "title": "Crear cuenta",
+      "subtitle": "El registro hace que el pago sea rápido y fácil y guarda la información de su pedido en su cuenta.",
       "first_name": "Nombre",
       "last_name": "Apellido",
       "email": "Correo electrónico",
       "password": "Contraseña",
-      "submit": "Crear"
+      "password_confirm": "Confirmar contraseña",
+      "submit": "Crear",
+      "sign_up": "Regístrate",
+      "login": "¿Ya tienes una cuenta?",
+      "newsletter": "Suscríbase para recibir correos electrónicos promocionales ocasionales. No compartiremos su información personal.",
+      "benefits": "Ver todos los beneficios"
+    },
+    "address": {
+      "add_new_address": "Add New Address",
+      "edit_address": "Edit Address",
+      "cancel": "Cancel",
+      "address_label": "ADDRESS LABEL",
+      "my_primary_address": "My primary address",
+      "make_my_primary_address": "Make my primary address",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "company": "Company",
+      "address_number": "Address {{ number }}",
+      "city": "City",
+      "state": "State",
+      "country": "Country",
+      "zipcode": "Zipcode",
+      "phone_number": "Phone Number"
     }
   },
   "layout": {
@@ -363,6 +513,8 @@
       "sale_price": "Precio de venta",
       "quantity": "Cantidad",
       "add_to_cart": "Añadir al carrito",
+      "back_soon": "Vuelva pronto",
+      "change_zip": "Cambiar ZIP para comprar",
       "back_to_collection": "Volver a {{title}}",
       "type": "Tipo",
       "vendor": "vendedor",
@@ -377,11 +529,12 @@
       },
       "approximative": "Aproximadamente",
       "price_notice": {
-        "title": "* Price Estimate",
-        "text": "The price of individual products may vary based on weight.  However, your credit card will only be charged for the actual weight of the product."
+        "title": "* Precio estimado",
+        "text": "El precio de este producto es variable de acuerdo al precio. Nosotros haremos un cargo preautorizado a tu tarjeta con el precio máximo de tu compra pero solo te cobraremos el precio exacto."
       },
-      "price_estimate": "Price estimate"
-    }
+      "price_estimate": "Precio estimado"
+    },
+    "add_to_cart": "Add to basket"
   },
   "product-details": {
     "title": "Producto e Información Nutricional",
@@ -402,6 +555,11 @@
     },
     "view_all_facts": "Ver la Guía de Cortes y Calificaciones"
   },
+  "recipes": {
+    "title": "Ideas de Recetas",
+    "cta_header": "Inspiración en la punta de los dedos",
+    "cta_text": "Más Recetas"
+  },
   "gift_cards": {
     "issued": {
       "subtext": "Su tarjeta de regalo",
@@ -419,31 +577,31 @@
   },
   "trade_area": {
     "welcome": {
-      "title": "Welcome to Meat Me",
-      "message": "We offer delivery and in-store pick-up to the Florida area with Free Shipping! Please enter your ZIP so we can serve you better.",
-      "zip": "Enter delivery ZIP code",
-      "primary_action": "Continue",
-      "unavailable_html": "We don't deliver to you. <strong>Change zip code<\/strong>"
+      "title": "Bienvenido a Meat Me",
+      "message": "¡Ofrecemos entrega y recogida en la tienda al área de la Ciudad de México con envío gratis! Ingrese su código postal para que podamos servirle mejor.",
+      "zip": "Ingrese el código postal de entrega",
+      "primary_action": "Continuar",
+      "unavailable_html": "No te lo entregamos. <strong>Cambiar código postal<\/strong>"
     },
     "inside": {
-      "title_html": "We deliver to {{ zip }}",
-      "message": "We hope you're hungry, because an amazing meal is just a few clicks away!",
-      "primary_action": "Start shopping"
+      "title_html": "Enviamos a {{ zip }}",
+      "message": "Esperamos que tenga hambre, ¡porque una comida increíble está a solo unos clics de distancia!",
+      "primary_action": "Empieza a comprar"
     },
     "outside": {
-      "title_html": "We don't deliver to {{ zip }}",
-      "message": "We only serve the Florida area right now but you are welcome to look around or come visit us in one of our stores.",
-      "primary_action": "Continue without shopping",
-      "secondary_action": "Notify me when you serve my zip code",
+      "title_html": "No enviamos a {{ zip }}",
+      "message": "En este momento solo servimos en el área de la Ciudad de México, pero puedes visitarnos o visitarnos en una de nuestras tiendas.",
+      "primary_action": "Continuar sin comprar",
+      "secondary_action": "Notificarme cuando entregue mi código postal",
       "signup": {
-        "success": "Thanks, we will email you when we serve your zip code.",
-        "fail_html": "We were unable to add your email to the mailing list. For more information, please <a href=\"\/pages\/contact-us\">contact us<\/a>."
+        "success": "Gracias, le enviaremos un correo electrónico cuando le enviemos su código postal.",
+        "fail_html": "No pudimos agregar su correo electrónico a la lista de correo. Para más información, <a href=\"\/pages\/contact-us\">contáctenos<\/a>."
       }
     },
     "email": "Email",
-    "submit": "Submit",
-    "zipcode": "Zipcode",
-    "change_zip": "Change ZIP code"
+    "submit": "Enviar",
+    "zipcode": "Código postal",
+    "change_zip": "Cambiar código postal"
   },
   "find_a_store": {
     "distance": "Distance",
@@ -458,7 +616,7 @@
     "miles": "Miles",
     "search_placeholder": "Enter a City or ZIP",
     "page": "Showing results",
-    "load_more": "Load More",
+    "load_more": "Carga más",
     "closed": "Closed",
     "label": "Stores",
     "listing": {

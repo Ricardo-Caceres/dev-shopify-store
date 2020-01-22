@@ -401,6 +401,10 @@
         query_string = '?' + query_array.join('&');
       }
 
+      if (!query_string) {
+        query_string = window.location.href.split('?')[0];
+      }
+
       if (options.push_state) {
         window.history.pushState({}, null, query_string);
       } else {
@@ -487,6 +491,21 @@
      */
     coerce(value, min, max) {
       return Math.max(Math.min(value, max), min);
+    }
+
+    // Check if element exists
+    exists(element) {
+      if (!element) {
+        return false;
+      } else if (element instanceof jQuery) {
+        return element.length != 0;
+      } else if (typeof element == 'string') {
+        if (element.charAt(0) != '.') {
+          element = '.' + element;
+        }
+        return $(element).length != 0;
+      }
+      return false;
     }
 
 

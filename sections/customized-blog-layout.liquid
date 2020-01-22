@@ -1,0 +1,95 @@
+<script>
+  (function(theme) {
+    theme.blog_search_config = {
+      handle: '{{ blog.handle }}'
+    };
+  })(window.theme = window.theme || {});
+</script>
+
+{% assign customizedBlog = false %}
+
+{% comment %} Customized blog Styling {% endcomment %}
+{% for block in section.blocks %}
+  {% if block.settings.handle == blog.handle %}
+    {% assign customizedBlog = true %}
+
+    <section class="blog__banner">
+      {% if block.settings.banner_img %}
+      {% comment %}
+        Checks if mobile background is present so that if it is not, the desktop background is used for both.
+      {% endcomment %}
+        <div class="section__background{% if block.settings.mobile_banner_img %} section__background--desktop{% endif %}">
+          <img src="{{ block.settings.banner_img | img_url: '1920x' }}" alt="{{ blog.title }}" class="section__background-image">
+        </div>
+      {% endif %}
+
+      {% if block.settings.mobile_banner_img %}
+        <div class="section__background section__background--mobile">
+          <img src="{{ block.settings.mobile_banner_img | img_url: '960x' }}" alt="{{ blog.title }}" class="section__background-image">
+        </div>
+      {% endif %}
+
+      <div class="blog__banner-content">
+        <h1 class="blog__banner-title section__title section__title--hero">{{ blog.title }}</h1>
+      </div>
+    </section>
+  {% endif %}
+{% endfor %}
+
+{% comment %} Default Blog Layout {% endcomment %}
+{% if customizedBlog == false %}
+  <h1 class="blog__heading blog__heading--no-banner">{{ blog.title }}</h1>
+{% endif %}
+
+<div class="blog__content vue-blog-search">
+  <div class="blog__search">
+    <div class="blog__search-content">
+      {%- include 'icon' with 'search' -%}
+      <input type="text" class="blog__search-input" name="query" placeholder="{{ 'blogs.article.search_all' | t: inside: blog.title }}" v-model="query" />
+    </div>
+  </div>
+
+  <article class="blog">
+    <div class="blog__articles">
+      <blog-article v-for="article in hits" :article="article"></blog-article>
+
+      <div class="blog__empty" v-if="this.totalArticles === 0">
+        <p>{{ 'blogs.article.empty' | t }}</p>
+      </div>
+    </div>
+
+    <div class="load-more" v-if="this.hits.length < this.totalArticles">
+      <button class="button js-recipe-load-more" @click="loadMore()">{{ 'general.pagination.load_more' | t }}</button>
+    </div>
+  </article>
+</div>
+
+{% schema %}
+{
+  "name": "Customize specific blogs",
+  "blocks": [
+    {
+      "type": "image-and-text-below",
+      "name": "Article img & text below",
+      "settings": [
+        {
+          "type": "blog",
+          "id": "handle",
+          "label": "Pick the Blog that you want to customize",
+          "info": "Any non-customized blog will have the default layout"
+        },
+        {
+          "type": "image_picker",
+          "id": "banner_img",
+          "label": "Banner background image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_banner_img",
+          "label": "Banner background image in Mobile"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

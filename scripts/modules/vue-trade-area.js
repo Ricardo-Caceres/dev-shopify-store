@@ -4,7 +4,7 @@
    * A Vue instance for the trade area
    */
   function init() {
-    const trade_area_modal = new Vue({
+    theme.trade_area_modal = new Vue({
       el: '.vue-trade-area-modal',
       data: {
         customer: theme.customer,
@@ -31,7 +31,7 @@
           this.klaviyo_form_shown = !this.klaviyo_form_shown;
         },
         openModal() {
-          trade_area_modal.state = 'welcome';
+          this.state = 'welcome';
           this.modal_open = true;
         },
         closeModal() {
@@ -41,7 +41,7 @@
           let settings = {
             'async': true,
             'crossDomain': true,
-            'url': 'https://manage.kmail-lists.com/subscriptions/external/subscribe',
+            'url': '//manage.kmail-lists.com/ajax/subscriptions/subscribe',
             'method': 'POST',
             'headers': {
               'content-type': 'application/x-www-form-urlencoded',
@@ -85,7 +85,7 @@
       },
       methods: {
         openTradeModal() {
-          trade_area_modal.openModal();
+          theme.trade_area_modal.openModal();
           this.popup_shown = false;
         },
         togglePopup() {

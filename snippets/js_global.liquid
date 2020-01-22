@@ -31,7 +31,8 @@
   // 2. Template
   theme.template = {
     name: {{ template.name | json }},
-    suffix: {{ template.suffix | json }}
+    suffix: {{ template.suffix | json }},
+    directory: {{ template.directory | json }}
   };
 
   // 3. Locales
@@ -44,11 +45,20 @@
     }
   };
 
+  theme.layout = {
+    gutter: {{ settings.gutter | default: 30 }},
+    xs: {{ settings.breakpoint_xs | default: 425 }},
+    sm: {{ settings.breakpoint_sm | default: 640 }},
+    md: {{ settings.breakpoint_md | default: 996 }},
+    lg: {{ settings.breakpoint_lg | default: 1280 }},
+    xl: {{ settings.breakpoint_xl | default: 1920 }}
+  };
+
   // 4. Cart Object
   theme.cart = {{ cart | json }};
 
   // 5. Customer
-  theme.customer =
+  theme.shopify_customer =
     {%- if customer -%}
       {
         email: {{ customer.email | json }},
@@ -81,7 +91,21 @@
   }
 
   theme.settings = {
-    delivery_threshold: {{ settings.delivery_threshold | plus: 0 | json }}
+    delivery_threshold: {{ settings.delivery_threshold | plus: 0 | json }},
+    products_page_size: {{ settings.products_page_size | plus: 0 | json }}
+  };
+
+  theme.algolia_config = {
+    {%- case shop.permanent_domain -%}
+      {%- when 'dev-meatme-mx.myshopify.com' -%}
+        prefix: {{ settings.dev_algolia_prefix | json }},
+        id: {{ settings.dev_algolia_id | json }},
+        key: {{ settings.dev_algolia_key | json }}
+      {%- else -%}
+        prefix: {{ settings.prod_algolia_prefix | json }},
+        id: {{ settings.prod_algolia_id | json }},
+        key: {{ settings.prod_algolia_key | json }}
+    {%- endcase -%}
   };
 
   window.theme = theme;
