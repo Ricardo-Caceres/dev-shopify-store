@@ -620,54 +620,61 @@
     }
   },
   "checkout": {
-    "unavailable": "No hay ventanas disponibles para la entrega.",
-    "return_to_cart": "Volver al carrito",
-    "price_notice": "Por favor, ten en cuenta que varios de los productos que vendemos son de precio variable y haremos un cargo pre autorizado a tu tarjeta por una cantidad mayor a la del total de tu carrito. Una vez que seleccionemos tus productos para enviártelos, tu tarjeta tendrá un cargo final por el costo del peso exacto de los productos de tu orden.",
+    "unavailable": "There are no available windows for delivery.",
+    "price_notice": "Please note that many of the products we sell are variable in weight and your card will be temporarily authorized for an amount that is higher than your cart total above.  Once we select the product(s) that will be shipped, your credit card will only be charged for the correct weight of the items picked.",
     "label": {
-      "info": "Informacion",
-      "shipping": "Envío",
-      "payment": "Pago",
-      "customer_info": "Información al cliente"
+      "info": "Info",
+      "shipping": "Shipping",
+      "payment": "Payment",
+      "customer_info": "Customer information"
     },
     "pick_up": {
-      "pick_up": "Recoger",
-      "heading": "Recogida en tienda",
-      "location_heading": "Lugar de recogida",
-      "change_link_txt": "Cambiar tienda de recogida",
-      "hours_heading": "Horario de la tienda",
-      "details_link_txt": "Detalles de la tienda",
-      "when_question": "¿Cuándo recogerás tu pedido?",
-      "time_question": "¿A qué hora?",
-      "pickup_delay": "Su pedido debe ser recogido dentro de los 7 días.",
-      "why": "¿Por qué?",
-      "confirm": "Confirmar recogida y continuar"
+      "pick_up": "Pickup",
+      "heading": "In-store pickup",
+      "login": "Join \/ Log in",
+      "join": "to my wild fork (no fees, it's free) and get free delivery ",
+      "location_heading": "Pickup location",
+      "change_link_txt": "Change pickup store",
+      "hours_heading": "Store Hours",
+      "details_link_txt": "Store details",
+      "when_question": "When will you pick up your order?",
+      "time_question": "At what time?",
+      "pickup_delay": "Your order will be ready and waiting for you in our freezer, but must be picked up within 7 days.",
+      "why": "Why?",
+      "confirm": "Confirm Pickup & Continue"
     },
     "local": {
-      "heading": "Entrega",
-      "delivery": "Entrega",
-      "when_question": "¿Cuándo debemos entregar su pedido?",
-      "time_question": "¿A qué hora?",
-      "instructions": "Instrucciones para su conductor de entrega (máximo 250 caracteres)",
-      "confirm": "Confirmar entrega y continuar",
-      "delivery_caption_html": "Recuerda que si nadie recibe el pedido en tu domicilio, tu orden será cancelada."
+      "heading": "Deliver to me",
+      "delivery": "Delivery",
+      "when_question": "When should we deliver your order?",
+      "time_question": "At what time?",
+      "instructions": "Instructions for your delivery driver (maximum 250 characters)",
+      "confirm": "Confirm Delivery & Continue",
+      "delivery_caption_html": ""
+    },
+    "ground": {
+      "heading": "Delivery",
+      "next_day_html": "Next day delivery - <span class='delivry-price'>$9.95<\/span>",
+      "estimated_date": "Estimated delivery date",
+      "confirm": "Confirm Delivery & Continue"
     },
     "pickup": {
-      "address_title": "Direcciones de recogida"
+      "address_title": "Pickup address"
     },
     "delivery_error_modal": {
-      "heading": "La ventana de entrega seleccionada ya no está disponible.",
-      "cta_text": "Por favor, elija otra ventana de entrega.",
-      "btn_text": "Seguir"
+      "heading": "The delivery window selected is no longer available.",
+      "cta_text": "Please choose another delivery window.",
+      "btn_text": "Continue"
     },
     "shipping_error_modal": {
-      "heading": "Gracias por su interés en meatme",
-      "cta_text_html": "Le informaremos cuando nuestros productos estén disponibles en su área.<br\/><br\/>Mientras tanto, siéntase libre de navegar por el sitio (pero no podrá comprar productos).",
-      "btn_text": "Seguir"
+      "heading": "Thank you for your interest in Wild Fork",
+      "cta_text_html": "We will let you know when our products are available in your area.<br\/><br\/>Feel free to browse the site in the meantime (but you will be unable to purchase products).",
+      "btn_text": "Continue"
     },
     "gift": {
-      "title": "Opción de regalo",
-      "label": "Este pedido es un regalo",
-      "placeholder": "Ingrese un mensaje de regalo personalizado"
+      "title": "Gift Option",
+      "label": "This order is a gift",
+      "placeholder": "Enter a personalized gift message"
     }
   }
 }
