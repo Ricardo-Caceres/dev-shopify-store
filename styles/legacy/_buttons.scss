@@ -109,7 +109,7 @@
 .btn__primary,
 .btn__primary--light {
   background: $color-primary;
-  color: $color-text-light;
+  color: $color-white;
   -webkit-transition: all 0.2s ease;
   transition: all 0.2s ease 0s;
   &:hover {
@@ -117,7 +117,7 @@
     border-color: darken($color-primary, 10%);
   }
   &.loading::after {
-    color: $color-text-light;
+    color: $color-white;
   }
 }
 .btn__primary--light {
