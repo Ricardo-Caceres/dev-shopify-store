@@ -26,6 +26,13 @@
 
   .errors {
     color: $color-accent;
+
+    &--success {
+      > .errors {
+        color: $color-success;
+        font-weight: bold;
+      }
+    }
   }
 
   .account__address form .input-group {
@@ -189,4 +196,3 @@ main.reset_password {
     display: none;
   }
 }
-
