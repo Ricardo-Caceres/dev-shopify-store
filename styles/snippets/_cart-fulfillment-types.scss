@@ -135,6 +135,13 @@ $method_transition: 0.4s ease;
     }
   }
 
+  &__location {
+    color: $color-text-delivery-method-gray;
+    font-size: 0.688em;
+    font-weight: 300;
+    margin: 0.214em 0;
+  }
+
   &__window {
     color: $color-text-delivery-method-gray;
     font-size: 0.688em;
@@ -147,7 +154,8 @@ $method_transition: 0.4s ease;
     color: $color-white;
 
     #{$this}__price,
-    #{$this}__window {
+    #{$this}__window,
+    #{$this}__location {
       color: currentColor;
     }
   }
