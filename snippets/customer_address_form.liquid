@@ -47,18 +47,6 @@
       </div>
       <div class="input-group">
         <input type="text"
-          name="address[company]"
-          id="address_company_{{ form_id }}"
-          value="{{ form.company }}"
-          class="text-input js-set-default"
-          autocapitalize="words"
-          maxlength="50"
-          data-default="{{ form.company }}"
-          placeholder="{{ 'customer.address.company' | t }}" />
-        <label for="address_company_{{ form_id }}">{{ 'customer.address.company' | t }}</label>
-      </div>
-      <div class="input-group">
-        <input type="text"
           name="address[address1]"
           id="address_line1_{{ form_id }}"
           value="{{ form.address1 }}"
@@ -67,8 +55,8 @@
           maxlength="50"
           required
           data-default="{{ form.address1 }}"
-          placeholder="{{ 'customer.address.address_number' | t: number: 1 }}" />
-        <label for="address_line1_{{ form_id }}">{{ 'customer.address.address_number' | t: number: 1 }}</label>
+          placeholder="{{ 'customer.address.address' | t }}" />
+        <label for="address_line1_{{ form_id }}">{{ 'customer.address.address' | t }}</label>
       </div>
       <div class="input-group">
         <input type="text"
@@ -79,8 +67,8 @@
           autocapitalize="words"
           maxlength="50"
           data-default="{{ form.address2 }}"
-          placeholder="{{ 'customer.address.address_number' | t: number: 2 }}" />
-        <label for="address_line2_{{ form_id }}">{{ 'customer.address.address_number' | t: number: 2 }}</label>
+          placeholder="{{ 'customer.address.address2' | t }}" />
+        <label for="address_line2_{{ form_id }}">{{ 'customer.address.address2' | t }}</label>
       </div>
       <div class="input-group">
         <input type="text"
@@ -149,7 +137,7 @@
       </div>
       <div class="wrapper">
         <button type="button" class="btn btn__feature btn-address-cancel js-close-modal"{% if data != blank %}{{ data }}{% endif %}>{{ 'customer.address.cancel' | t }}</button>
-        <input type="submit" class="btn btn__primary" value="Save" />
+        <input type="submit" class="btn btn__primary" value="{{ 'customer.address.save' | t }}" />
       </div>
     {%- endform -%}
   </div>

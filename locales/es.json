@@ -463,20 +463,23 @@
     },
     "address": {
       "add_new_address": "Add New Address",
-      "edit_address": "Edit Address",
-      "cancel": "Cancel",
+      "edit_address": "Editar dirección",
+      "cancel": "Cancelar",
       "address_label": "ADDRESS LABEL",
       "my_primary_address": "My primary address",
-      "make_my_primary_address": "Make my primary address",
-      "first_name": "First Name",
-      "last_name": "Last Name",
+      "make_my_primary_address": "Hacerla mi dirección principal",
+      "first_name": "Nombre",
+      "last_name": "Apellido",
       "company": "Company",
+      "address": "Calle y número",
+      "address2": "Colonia",
       "address_number": "Address {{ number }}",
-      "city": "City",
-      "state": "State",
-      "country": "Country",
-      "zipcode": "Zipcode",
-      "phone_number": "Phone Number"
+      "city": "Ciudad",
+      "state": "Estado",
+      "country": "País",
+      "zipcode": "Código postal",
+      "phone_number": "Número telefónico",
+      "save": "Guardar"
     }
   },
   "layout": {

@@ -465,12 +465,15 @@
       "first_name": "First Name",
       "last_name": "Last Name",
       "company": "Company",
+      "address": "Address",
+      "address2": "Address 2",
       "address_number": "Address {{ number }}",
       "city": "City",
       "state": "State",
       "country": "Country",
       "zipcode": "Zipcode",
-      "phone_number": "Phone Number"
+      "phone_number": "Phone Number",
+      "save": "save"
     }
   },
   "layout": {
