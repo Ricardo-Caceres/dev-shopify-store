@@ -111,8 +111,8 @@
       "social_platform": "{{ name }} on {{ platform }}"
     },
     "address": {
-      "edit": "Edit",
-      "delete": "Delete",
+      "edit": "Editar",
+      "delete": "Borrar",
       "add_new_address": "Add New Address"
     },
     "delivery": {
@@ -282,25 +282,25 @@
   "customer": {
     "account": {
       "title": "Account",
-      "header": "My {{ shop_name }} Account",
+      "header": "mymeatme®",
       "my_account": "My Account",
-      "view_addresses": "My Addresses",
-      "home_address": "Home Address",
-      "work_address": "Work Address",
+      "view_addresses": "Mis direcciones",
+      "home_address": "Casa",
+      "work_address": "Trabajo",
       "edit_address": "Edit Address",
-      "for": "For",
-      "primary_address": "My Primary Address",
-      "add_new_address": "Add New Address",
+      "for": "Para",
+      "primary_address": "Mi dirección principal",
+      "add_new_address": "Agregar nueva dirección",
       "information": "My Information",
-      "help": "Help",
-      "welcome": "Welcome",
-      "favorites": "Favorites",
+      "help": "Ayuda",
+      "welcome": "Hola",
+      "favorites": "Mis favoritos",
       "my_favorites": "My Favorites",
       "favorites_list": "My Favorites List",
       "show_all": "Show all",
       "problems_questions": "Problems\/Questions?",
       "orders": {
-        "title": "My Orders",
+        "title": "Mis pedidos",
         "empty": "No orders yet!",
         "unavailable": "No information on your previous order is available",
         "order_number": "Order Number",
@@ -311,8 +311,8 @@
         "delivered": "Delivered",
         "in_progress": "In Progress",
         "canceled": "Canceled",
-        "previously_ordered": "Previously Ordered",
-        "latest_order": "My Latest Order",
+        "previously_ordered": "Pedidos anteriores",
+        "latest_order": "Mi último pedido",
         "reorder": "Reorder",
         "reorder_items": "Reorder These Items",
         "orders_in_progress": "Orders In Progress",
@@ -359,7 +359,7 @@
       "sign_in": "Iniciar sesión",
       "guest_title": "Continuar como invitado",
       "guest_continue": "Continuar",
-      "logout": "Logout"
+      "logout": "Cerrar sesión"
     },
     "orders": {
       "order_number": "Pedido",
@@ -371,9 +371,9 @@
       "none": "Todavía no ha realizado ningún pedido"
     },
     "latest_order": {
-      "order": "Order: ",
-      "placed": "Placed: ",
-      "status": "Status: ",
+      "order": "Pedido: ",
+      "placed": "Fecha: ",
+      "status": "Estatus: ",
       "pick_up_location": "Pick Up Location",
       "hours": "HOURS",
       "date": "Monday - Friday",
