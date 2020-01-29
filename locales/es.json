@@ -462,11 +462,11 @@
       "benefits": "Ver todos los beneficios"
     },
     "address": {
-      "add_new_address": "Add New Address",
+      "add_new_address": "Agregar nueva dirección",
       "edit_address": "Editar dirección",
       "cancel": "Cancelar",
       "address_label": "ADDRESS LABEL",
-      "my_primary_address": "My primary address",
+      "my_primary_address": "Mi dirección principal",
       "make_my_primary_address": "Hacerla mi dirección principal",
       "first_name": "Nombre",
       "last_name": "Apellido",
