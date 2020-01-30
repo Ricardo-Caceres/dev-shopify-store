@@ -55,6 +55,17 @@
       border-bottom: 1px solid $color-border;
     }
 
+    &--categories {
+      @include mq($from: tablet) {
+        overflow: auto;
+        max-height: calc(100vh - #{$header_height_tablet} - 0.625rem);
+      }
+
+      @include mq($from: laptop) {
+        max-height: calc(100vh - #{$header_height_desktop} - 0.625rem);
+      }
+    }
+
     @include mq($from: tablet) {
       padding: 1.25em 1em 1.25em 0.75em;
 

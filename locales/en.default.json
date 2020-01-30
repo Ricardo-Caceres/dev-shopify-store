@@ -219,6 +219,8 @@
     "fulfillment": {
       "instructions": "Choose a fulfillment method to checkout",
       "deliver_to_me": "Deliver to me",
+      "deliver_to_home": "at home",
+      "deliver_to_store": "in shop",
       "delivery_balance_html": "You're only {{ balance }} away from delivery",
       "free": "FREE",
       "pickup": "Pick-up",
@@ -463,12 +465,15 @@
       "first_name": "First Name",
       "last_name": "Last Name",
       "company": "Company",
+      "address": "Address",
+      "address2": "Address 2",
       "address_number": "Address {{ number }}",
       "city": "City",
       "state": "State",
       "country": "Country",
       "zipcode": "Zipcode",
-      "phone_number": "Phone Number"
+      "phone_number": "Phone Number",
+      "save": "save"
     }
   },
   "layout": {

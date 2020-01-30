@@ -13,7 +13,7 @@
 
   &__content {
     background-color: $color-white;
-    padding: 20px;
+    padding: 1.250rem;
     list-style: none;
     margin: 0 auto;
     width: calc(100% - 1.875rem);
@@ -24,19 +24,23 @@
     @include mq($from: tablet) {
       transform: none;
       width: auto;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding-bottom: 0;
     }
   }
 
   &__item {
     @include mq($from: tablet) {
       display: inline-block;
+      margin: 0 0.625rem 1.25rem;
     }
 
     & + & {
-      margin-top: 5px;
+      margin-top: 0.313rem;
 
       @include mq($from: tablet) {
-        margin-left: 1.250em;
         margin-top: 0;
       }
     }
