@@ -65,7 +65,7 @@
             "type": "menu",
             "settings": {
               "title": "Productos",
-              "subtitle": "<p>&iexcl;Compre la deliciosa comida de Wild Fork!<\/p>",
+              "subtitle": "<p>&iexcl;Prueba nuestra deliciosa variedad!<\/p>",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/basket-for-button.svg?1607",
               "featured": "mega-menu-featured",
               "main": "mega-menu-main"
@@ -75,25 +75,25 @@
             "type": "link",
             "settings": {
               "title": "Cómo funciona",
-              "subtitle": "",
+              "subtitle": "<p>Entrega en tienda o al domicilio<\/p>\n<p><\/p>",
               "url": "shopify:\/\/pages\/como-funciona",
-              "icon": ""
+              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Screen_Shot_2020-01-28_at_11.36.26_AM.png"
             }
           },
           "1578437959477": {
             "type": "link",
             "settings": {
               "title": "Nosotros",
-              "subtitle": "",
+              "subtitle": "<p>Vive la experiencia meat me<\/p>",
               "url": "shopify:\/\/pages\/nosotros",
-              "icon": ""
+              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Screen_Shot_2020-01-28_at_11.36.34_AM.png"
             }
           },
           "1570206902941": {
             "type": "link",
             "settings": {
               "title": "Tiendas",
-              "subtitle": "<p>Visita nuestras tiendas<\/p>",
+              "subtitle": "<p>Encuentra tu tienda&nbsp;m&iexcl;s cercana<\/p>",
               "url": "shopify:\/\/pages\/find-a-store",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/directions.svg?1607"
             }
@@ -110,11 +110,10 @@
       "footer": {
         "type": "footer",
         "settings": {
-          "klaviyo_newsletter_id": "",
           "facebook-link": "https:\/\/www.facebook.com\/meatmemexico\/",
           "instagram-link": "https:\/\/www.instagram.com\/meatme.mx\/",
           "youtube-link": "https:\/\/www.youtube.com\/channel\/UCltcUGw-6HqWzQX-rwlm1zQ",
-          "store-link": "",
+          "store-link": "shopify:\/\/pages\/find-a-store",
           "menu": "footer",
           "copyright-logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-red.svg?798"
         }
@@ -122,7 +121,7 @@
       "product-guarantee": {
         "type": "product-guarantee",
         "settings": {
-          "guarantee_url": "shopify:\/\/pages\/donde-estamos"
+          "guarantee_url": "shopify:\/\/pages\/aviso-de-privacidad"
         }
       },
       "1575391948725": {
@@ -131,7 +130,7 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Opciones nuevas de cerdo para este inicio de año",
+              "title": "Lo nuevo de cerdo para este inicio de año",
               "image": "shopify:\/\/shop_images\/80051-295_-_Filete_Cerdo_Steak_crudo_opt.png",
               "link": "shopify:\/\/collections\/lanzamientos-cerdo",
               "button_text": "Ver todos",
@@ -151,7 +150,7 @@
           "1575392056519": {
             "type": "card",
             "settings": {
-              "title": "Res fácil y nutritivo a excelente precio",
+              "title": "Opciones nutritivas de res para el día a día",
               "image": "shopify:\/\/shop_images\/80012-Bistec_Top_Sirloin_Inspected_3_crudo-opt.jpg",
               "link": "shopify:\/\/collections\/res-dia-a-dia",
               "button_text": "Ver todos",
@@ -162,7 +161,7 @@
             "type": "card",
             "settings": {
               "title": "Prueba las deliciosas sugerencias del chef",
-              "image": "shopify:\/\/shop_images\/80503-Piernas_de_pavo_enteras_crudo-opt.jpg",
+              "image": "shopify:\/\/shop_images\/80315-219_-_Arrachera_de_Pollo_Adobada_crudo-opt.jpg",
               "link": "shopify:\/\/collections\/sugerencias-del-chef",
               "button_text": "Ver todos",
               "button_style": ""
@@ -292,13 +291,13 @@
           "1576854590623": {
             "type": "type",
             "settings": {
-              "title": "Type"
+              "title": "Tipo"
             }
           },
           "1576854525693": {
             "type": "meta",
             "settings": {
-              "title": "USDA Grade",
+              "title": "Grado USDA",
               "namespace": "wildfox",
               "key": "usda_grade"
             }
@@ -314,7 +313,7 @@
           "1576854577132": {
             "type": "meta",
             "settings": {
-              "title": "Weight",
+              "title": "Peso",
               "namespace": "wildfox",
               "key": "net_weight"
             }
@@ -328,7 +327,7 @@
         ],
         "settings": {
           "recently_ordered_count_desc": true,
-          "price_asc": false,
+          "price_asc": true,
           "price_desc": true,
           "published_at_desc": false,
           "published_at_asc": false,
@@ -482,15 +481,15 @@
           "1578499074317-0": {
             "type": "heading",
             "settings": {
-              "heading": "Comienza el año de forma <br>saludable y nutritiva",
+              "heading": "Arma el mejor equipo para el gran juego",
               "style": "hero"
             }
           },
           "1578499074317-2": {
             "type": "button",
             "settings": {
-              "button_text": "Conoce nuestra selección",
-              "button_link": "shopify:\/\/collections\/saludable-a-precio-bajo",
+              "button_text": "Todo para el fin",
+              "button_link": "shopify:\/\/collections\/arma-el-mejor-equipo",
               "button_style": ""
             }
           }
@@ -500,7 +499,7 @@
           "1578499074317-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner_homecom.png",
+          "background_image": "shopify:\/\/shop_images\/home-asadod-e-tira.jpg",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -508,6 +507,42 @@
           "popout": false,
           "parallax": false,
           "light": true
+        }
+      },
+      "search-redirects": {
+        "type": "search-redirects",
+        "settings": {}
+      },
+      "blog-listing": {
+        "type": "blog-listing",
+        "blocks": {
+          "1579128174721": {
+            "type": "blog",
+            "settings": {
+              "blog_handle": "recetas",
+              "number_of_articles": 6,
+              "heading": "",
+              "cta_text": ""
+            }
+          }
+        },
+        "block_order": [
+          "1579128174721"
+        ],
+        "settings": {
+          "enable_top_view_menu": true,
+          "background_image": "shopify:\/\/shop_images\/banner-res-asado.jpg",
+          "background_image_mb": "",
+          "heading": "Recetas",
+          "subtitle": "para cada ocasión"
+        }
+      },
+      "recipes-ideas": {
+        "type": "recipes-ideas",
+        "settings": {
+          "recipe_blog_name": "",
+          "more_recipes_url": "",
+          "autoplay_speed": 0
         }
       }
     },
