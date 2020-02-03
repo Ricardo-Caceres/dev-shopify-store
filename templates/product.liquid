@@ -33,6 +33,16 @@ Objects Referenced:
           <div class="product__seperator"></div>
 
           {% section 'product-guarantee' %}
+
+          {%- if customer -%}
+            <div>
+              <button>
+                {%- include 'icon' with 'heart' -%}
+                <template v-if="on_wishlist">Remove from Favorites</template>
+                <template v-else>Save to Favorites</template>
+              </button>
+            </div>
+          {%- endif -%}
         </div>
       </div>
     </div>
