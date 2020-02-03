@@ -452,7 +452,7 @@
       "submit": "Create",
       "sign_up": "Sign up",
       "login": "Already have an account?",
-      "newsletter": "Subscribe to receive occasional promotional emails. We will not share your personal information.",
+      "newsletter_html": "Subscribe to receive occasional promotional emails. We will not share your personal information.",
       "benefits": "See all benefits"
     },
     "address": {
