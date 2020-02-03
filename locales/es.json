@@ -139,7 +139,7 @@
       "removing": "Removing...",
       "error": "Something went wrong!",
       "save_for_later": "Save for later",
-      "no-favorites": "You have no items in your favorites!"
+      "no-favorites": "No hay productos favoritos!"
     }
   },
   "header": {
@@ -295,13 +295,13 @@
       "help": "Ayuda",
       "welcome": "Hola",
       "favorites": "Mis favoritos",
-      "my_favorites": "My Favorites",
-      "favorites_list": "My Favorites List",
+      "my_favorites": "Mis favoritos",
+      "favorites_list": "Lista de mis favoritos ",
       "show_all": "Show all",
       "problems_questions": "Problems\/Questions?",
       "orders": {
         "title": "Mis pedidos",
-        "empty": "No orders yet!",
+        "empty": "Todavía no hay ordenes!",
         "unavailable": "No information on your previous order is available",
         "order_number": "Order Number",
         "date": "Date",
