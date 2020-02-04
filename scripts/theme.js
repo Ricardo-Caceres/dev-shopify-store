@@ -24,6 +24,7 @@
 //=require components/article-search-tile.js
 //=require components/search-facet-dropdown.js
 //=require components/blog-article.js
+//=require components/toggle-favorite.js
 
 // ------------------------------
 // MODULES

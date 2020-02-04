@@ -1,0 +1,7 @@
+<script id="vue-toggle-favorite" type="text/x-template">
+  <button @click="toggle">
+    {%- include 'icon' with 'heart' -%}
+    <template v-if="on_wishlist">Remove from Favorites</template>
+    <template v-else>Save to Favorites</template>
+  </button>
+</script>

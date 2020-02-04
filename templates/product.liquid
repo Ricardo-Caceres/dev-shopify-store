@@ -35,12 +35,8 @@ Objects Referenced:
           {% section 'product-guarantee' %}
 
           {%- if customer -%}
-            <div>
-              <button>
-                {%- include 'icon' with 'heart' -%}
-                <template v-if="on_wishlist">Remove from Favorites</template>
-                <template v-else>Save to Favorites</template>
-              </button>
+            <div class="vue-pdp-favorites" data-product-handle="{{ product.handle }}">
+              <toggle-favorite :product_handle="product_handle"></toggle-favorite>
             </div>
           {%- endif -%}
         </div>
