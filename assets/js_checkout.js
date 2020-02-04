@@ -2414,9 +2414,7 @@ if (theme && theme.template && theme.template.suffix === 'delivery') {
 					    basic_attributes = {
 						store_id: theme.shipping_schedule.store_id,
 						local_reservation_id: '', // Always clear local reservation id
-						note: $('#DeliveryNote').val() || "",
-						is_gift: $('#gift-option-active').prop('checked'),
-						gift_note: $('#gift-option-active').prop('checked') ? $('#gift-option-note').val() : null
+						note: $('#DeliveryNote').val() || ""
 					};
 
 					var chosen_slide = void 0;

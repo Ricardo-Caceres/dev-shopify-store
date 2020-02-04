@@ -755,11 +755,6 @@
       "heading": "Gracias por su interés en meatme",
       "cta_text_html": "Le informaremos cuando nuestros productos estén disponibles en su área.<br\/><br\/>Mientras tanto, siéntase libre de navegar por el sitio (pero no podrá comprar productos).",
       "btn_text": "Seguir"
-    },
-    "gift": {
-      "title": "Opción de regalo",
-      "label": "Este pedido es un regalo",
-      "placeholder": "Ingrese un mensaje de regalo personalizado"
     }
   },
   "product": {

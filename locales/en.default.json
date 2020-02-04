@@ -675,11 +675,6 @@
       "heading": "Thank you for your interest in Wild Fork",
       "cta_text_html": "We will let you know when our products are available in your area.<br\/><br\/>Feel free to browse the site in the meantime (but you will be unable to purchase products).",
       "btn_text": "Continue"
-    },
-    "gift": {
-      "title": "Gift Option",
-      "label": "This order is a gift",
-      "placeholder": "Enter a personalized gift message"
     }
   }
 }
