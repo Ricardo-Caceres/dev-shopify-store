@@ -355,7 +355,7 @@
       "submit": "Crear",
       "sign_up": "Regístrate",
       "login": "¿Ya tienes una cuenta?",
-      "newsletter_html": "Suscríbete para recibir en tu email nuestras últimas noticias, promociones, recetas y más. Tu información personal está segura, consulta nuestro aviso de privacidad <a href='https://meatme-mx.myshopify.com/pages/aviso-de-privacidad'>aquí</a>.",
+      "newsletter_html": "Suscríbete para recibir en tu email nuestras últimas noticias, promociones, recetas y más. Tu información personal está segura, consulta nuestro aviso de privacidad <a href='https:\/\/meatme-mx.myshopify.com\/pages\/aviso-de-privacidad'>aquí<\/a>.",
       "benefits": "Ver todos los beneficios"
     },
     "address": {
@@ -431,7 +431,7 @@
       "billing_address": "Dirección de facturación",
       "payment_status": "Estado del pago",
       "shipping_address": "Dirección de envío",
-      "fulfillment_status":" Estado de cumplimiento",
+      "fulfillment_status": " Estado de cumplimiento",
       "discount": "Descuento",
       "shipping": "envío",
       "tax": "impuesto",
