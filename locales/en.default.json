@@ -59,7 +59,7 @@
         "other": "{{ count }} results for \"{{ terms }}\""
       },
       "results_for": "Search results for: \"{{ terms }}\"",
-      "results_found_html": "result(s) found for <strong>\"{{ terms }}\"</strong>",
+      "results_found_html": "result(s) found for <strong>\"{{ terms }}\"<\/strong>",
       "no_results": "No",
       "title": "Search our site",
       "placeholder": "Search",
@@ -208,7 +208,7 @@
       "cancel": "Cancel",
       "continue_shopping": "Continue shopping",
       "unlock": "Unlock Free Delivery",
-      "join_login": "Join / Log In"
+      "join_login": "Join \/ Log In"
     },
     "label": {
       "product": "Product",
@@ -625,6 +625,59 @@
       "store_details_text": "Store details",
       "no_stores": "No stores found.",
       "pagination": "Showing results"
+    }
+  },
+  "checkout": {
+    "unavailable": "There are no available windows for delivery.",
+    "price_notice": "Please note that many of the products we sell are variable in weight and your card will be temporarily authorized for an amount that is higher than your cart total above.  Once we select the product(s) that will be shipped, your credit card will only be charged for the correct weight of the items picked.",
+    "label": {
+      "info": "Info",
+      "shipping": "Shipping",
+      "payment": "Payment",
+      "customer_info": "Customer information"
+    },
+    "pick_up": {
+      "pick_up": "Pickup",
+      "heading": "In-store pickup",
+      "login": "Join \/ Log in",
+      "join": "to my wild fork (no fees, it's free) and get free delivery ",
+      "location_heading": "Pickup location",
+      "change_link_txt": "Change pickup store",
+      "hours_heading": "Store Hours",
+      "details_link_txt": "Store details",
+      "when_question": "When will you pick up your order?",
+      "time_question": "At what time?",
+      "pickup_delay": "Your order will be ready and waiting for you in our freezer, but must be picked up within 7 days.",
+      "why": "Why?",
+      "confirm": "Confirm Pickup & Continue"
+    },
+    "local": {
+      "heading": "Deliver to me",
+      "delivery": "Delivery",
+      "when_question": "When should we deliver your order?",
+      "time_question": "At what time?",
+      "instructions": "Instructions for your delivery driver (maximum 250 characters)",
+      "confirm": "Confirm Delivery & Continue",
+      "delivery_caption_html": ""
+    },
+    "ground": {
+      "heading": "Delivery",
+      "next_day_html": "Next day delivery - <span class='delivry-price'>$9.95<\/span>",
+      "estimated_date": "Estimated delivery date",
+      "confirm": "Confirm Delivery & Continue"
+    },
+    "pickup": {
+      "address_title": "Pickup address"
+    },
+    "delivery_error_modal": {
+      "heading": "The delivery window selected is no longer available.",
+      "cta_text": "Please choose another delivery window.",
+      "btn_text": "Continue"
+    },
+    "shipping_error_modal": {
+      "heading": "Thank you for your interest in Wild Fork",
+      "cta_text_html": "We will let you know when our products are available in your area.<br\/><br\/>Feel free to browse the site in the meantime (but you will be unable to purchase products).",
+      "btn_text": "Continue"
     }
   }
 }
