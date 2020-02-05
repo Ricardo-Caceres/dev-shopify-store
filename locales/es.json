@@ -449,7 +449,7 @@
     },
     "register": {
       "title": "Crear cuenta",
-      "subtitle": "El registro hace que el pago sea rápido y fácil y guarda la información de su pedido en su cuenta.",
+      "subtitle": "Regístrate para guardar tus direcciones, consultar tus pedidos y pagar fácilmente.",
       "first_name": "Nombre",
       "last_name": "Apellido",
       "email": "Correo electrónico",
@@ -458,7 +458,7 @@
       "submit": "Crear",
       "sign_up": "Regístrate",
       "login": "¿Ya tienes una cuenta?",
-      "newsletter": "Suscríbase para recibir correos electrónicos promocionales ocasionales. No compartiremos su información personal.",
+      "newsletter_html": "Suscríbete para recibir en tu email nuestras últimas noticias, promociones, recetas y más. Tu información personal está segura, consulta nuestro aviso de privacidad <a href='https://meatme-mx.myshopify.com/pages/aviso-de-privacidad'>aquí</a>.",
       "benefits": "Ver todos los beneficios"
     },
     "address": {
