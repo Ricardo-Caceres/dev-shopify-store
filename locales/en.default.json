@@ -219,6 +219,8 @@
     "fulfillment": {
       "instructions": "Choose a fulfillment method to checkout",
       "deliver_to_me": "Deliver to me",
+      "deliver_to_home": "at home",
+      "deliver_to_store": "in shop",
       "delivery_balance_html": "You're only {{ balance }} away from delivery",
       "free": "FREE",
       "pickup": "Pick-up",
@@ -301,6 +303,9 @@
         "total": "Order Total",
         "delivered": "Delivered",
         "in_progress": "In Progress",
+        "in-progress": "In Progress",
+        "out-for-delivery": "Out for delivery",
+        "ready-for-pickup": "Ready for pickup",
         "canceled": "Canceled",
         "previously_ordered": "Previously Ordered",
         "latest_order": "My Latest Order",
@@ -450,7 +455,7 @@
       "submit": "Create",
       "sign_up": "Sign up",
       "login": "Already have an account?",
-      "newsletter": "Subscribe to receive occasional promotional emails. We will not share your personal information.",
+      "newsletter_html": "Subscribe to receive occasional promotional emails. We will not share your personal information.",
       "benefits": "See all benefits"
     },
     "address": {
@@ -463,12 +468,15 @@
       "first_name": "First Name",
       "last_name": "Last Name",
       "company": "Company",
+      "address": "Address",
+      "address2": "Address 2",
       "address_number": "Address {{ number }}",
       "city": "City",
       "state": "State",
       "country": "Country",
       "zipcode": "Zipcode",
-      "phone_number": "Phone Number"
+      "phone_number": "Phone Number",
+      "save": "save"
     }
   },
   "layout": {

@@ -111,8 +111,8 @@
       "social_platform": "{{ name }} on {{ platform }}"
     },
     "address": {
-      "edit": "Edit",
-      "delete": "Delete",
+      "edit": "Editar",
+      "delete": "Borrar",
       "add_new_address": "Add New Address"
     },
     "delivery": {
@@ -139,7 +139,7 @@
       "removing": "Removing...",
       "error": "Something went wrong!",
       "save_for_later": "Save for later",
-      "no-favorites": "You have no items in your favorites!"
+      "no-favorites": "No hay productos favoritos!"
     }
   },
   "header": {
@@ -224,8 +224,10 @@
       "total": "Total"
     },
     "fulfillment": {
-      "instructions": "Elija un método de cumplimiento para pagar.",
-      "deliver_to_me": "Entregame",
+      "instructions": "Elige una forma de entrega para pasar al pago.",
+      "deliver_to_me": "Entrega",
+      "deliver_to_home": "a domicilio",
+      "deliver_to_store": "en tienda",
       "delivery_balance_html": "Estás a solo {{ balance }} de la entrega",
       "free": "GRATIS",
       "pickup": "Recoger",
@@ -280,41 +282,44 @@
   "customer": {
     "account": {
       "title": "Account",
-      "header": "My {{ shop_name }} Account",
+      "header": "mymeatme®",
       "my_account": "My Account",
-      "view_addresses": "My Addresses",
-      "home_address": "Home Address",
-      "work_address": "Work Address",
+      "view_addresses": "Mis direcciones",
+      "home_address": "Casa",
+      "work_address": "Trabajo",
       "edit_address": "Edit Address",
-      "for": "For",
-      "primary_address": "My Primary Address",
-      "add_new_address": "Add New Address",
+      "for": "Para",
+      "primary_address": "Mi dirección principal",
+      "add_new_address": "Agregar nueva dirección",
       "information": "My Information",
-      "help": "Help",
-      "welcome": "Welcome",
-      "favorites": "Favorites",
-      "my_favorites": "My Favorites",
-      "favorites_list": "My Favorites List",
+      "help": "Ayuda",
+      "welcome": "Hola",
+      "favorites": "Mis favoritos",
+      "my_favorites": "Mis favoritos",
+      "favorites_list": "Lista de mis favoritos ",
       "show_all": "Show all",
-      "problems_questions": "Problems\/Questions?",
+      "problems_questions": "Problemas y dudas",
       "orders": {
-        "title": "My Orders",
-        "empty": "No orders yet!",
+        "title": "Mis pedidos",
+        "empty": "Todavía no hay ordenes!",
         "unavailable": "No information on your previous order is available",
         "order_number": "Order Number",
         "date": "Date",
         "payment_status": "Payment Status",
         "fulfillment_status": "Fulfillment Status",
         "total": "Order Total",
-        "delivered": "Delivered",
-        "in_progress": "In Progress",
+        "delivered": "Entregado",
+        "in_progress": "En curso",
+        "in-progress": "En curso",
+        "out-for-delivery": "Fuera para entrega",
+        "ready-for-pickup": "Lista para recoger",
         "canceled": "Canceled",
-        "previously_ordered": "Previously Ordered",
-        "latest_order": "My Latest Order",
-        "reorder": "Reorder",
+        "previously_ordered": "Pedidos anteriores",
+        "latest_order": "Mi último pedido",
+        "reorder": "Volver a pedir",
         "reorder_items": "Reorder These Items",
-        "orders_in_progress": "Orders In Progress",
-        "orders_completed": "Completed Orders",
+        "orders_in_progress": "Pedidos en curso",
+        "orders_completed": "Pedidos completados",
         "refunded": "Refunded"
       }
     },
@@ -357,7 +362,7 @@
       "sign_in": "Iniciar sesión",
       "guest_title": "Continuar como invitado",
       "guest_continue": "Continuar",
-      "logout": "Logout"
+      "logout": "Cerrar sesión"
     },
     "orders": {
       "order_number": "Pedido",
@@ -369,9 +374,9 @@
       "none": "Todavía no ha realizado ningún pedido"
     },
     "latest_order": {
-      "order": "Order: ",
-      "placed": "Placed: ",
-      "status": "Status: ",
+      "order": "Pedido: ",
+      "placed": "Fecha: ",
+      "status": "Estatus: ",
       "pick_up_location": "Pick Up Location",
       "hours": "HOURS",
       "date": "Monday - Friday",
@@ -379,14 +384,14 @@
       "pickup": "Pickup",
       "delivery": "Delivery",
       "get_directions": "Get Directions",
-      "track_my_order": "Track My Order",
+      "track_my_order": "Rastrear mi pedido",
       "order_details": "Order Details",
-      "reorder": "Reorder",
+      "reorder": "Volver a pedir",
       "pick_up_information": "Pick-up Information",
       "shipping_information": "Shipping Information",
       "home_address": "Home Address",
       "quantity": "Qty: ",
-      "add_to_basket": "Add To Basket"
+      "add_to_basket": "Añadir al carrito"
     },
     "order": {
       "title": "Pedido {{ name }}",
@@ -409,17 +414,17 @@
       "subtotal": "Total parcial",
       "track_shipment": "Seguimiento de envío",
       "order": "Order",
-      "order_details": "Order details",
+      "order_details": "Detalles del pedido",
       "item_name": "Item Name",
       "qty": "Qty",
       "taxes": "Taxes",
       "order_status": "Order status",
       "status": "Status",
-      "order_summary": "Order Summary",
+      "order_summary": "Resumen del pedido",
       "order_placed": "Order Placed",
       "in_this_order": "In This Order",
       "pick_up_info": "Pick-up Information",
-      "shipping_info": "Shipping Information",
+      "shipping_info": "Información de envío",
       "product_image": "Product image",
       "description": "Description",
       "updated_total_price": "Updated total price",
@@ -447,7 +452,7 @@
     },
     "register": {
       "title": "Crear cuenta",
-      "subtitle": "El registro hace que el pago sea rápido y fácil y guarda la información de su pedido en su cuenta.",
+      "subtitle": "Regístrate para guardar tus direcciones, consultar tus pedidos y pagar fácilmente.",
       "first_name": "Nombre",
       "last_name": "Apellido",
       "email": "Correo electrónico",
@@ -456,25 +461,28 @@
       "submit": "Crear",
       "sign_up": "Regístrate",
       "login": "¿Ya tienes una cuenta?",
-      "newsletter": "Suscríbase para recibir correos electrónicos promocionales ocasionales. No compartiremos su información personal.",
+      "newsletter_html": "Suscríbete para recibir en tu email nuestras últimas noticias, promociones, recetas y más. Tu información personal está segura, consulta nuestro aviso de privacidad <a href='https://meatme-mx.myshopify.com/pages/aviso-de-privacidad'>aquí</a>.",
       "benefits": "Ver todos los beneficios"
     },
     "address": {
-      "add_new_address": "Add New Address",
-      "edit_address": "Edit Address",
-      "cancel": "Cancel",
+      "add_new_address": "Agregar nueva dirección",
+      "edit_address": "Editar dirección",
+      "cancel": "Cancelar",
       "address_label": "ADDRESS LABEL",
-      "my_primary_address": "My primary address",
-      "make_my_primary_address": "Make my primary address",
-      "first_name": "First Name",
-      "last_name": "Last Name",
+      "my_primary_address": "Mi dirección principal",
+      "make_my_primary_address": "Hacerla mi dirección principal",
+      "first_name": "Nombre",
+      "last_name": "Apellido",
       "company": "Company",
+      "address": "Calle y número",
+      "address2": "Colonia",
       "address_number": "Address {{ number }}",
-      "city": "City",
-      "state": "State",
-      "country": "Country",
-      "zipcode": "Zipcode",
-      "phone_number": "Phone Number"
+      "city": "Ciudad",
+      "state": "Estado",
+      "country": "País",
+      "zipcode": "Código postal",
+      "phone_number": "Número telefónico",
+      "save": "Guardar"
     }
   },
   "layout": {
@@ -534,7 +542,7 @@
       },
       "price_estimate": "Precio estimado"
     },
-    "add_to_cart": "Add to basket"
+    "add_to_cart": "Añadir al carrito"
   },
   "product-details": {
     "title": "Producto e Información Nutricional",
