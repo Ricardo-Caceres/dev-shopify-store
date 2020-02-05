@@ -19,3 +19,5 @@
 //=require vendors/tippy.min.js
 //=require vendors/algoliasearchLite.min.js
 //=require vendors/algoliasearch.helper.min.js
+//=require vendors/shopify_common.min.js
+//=require vendors/customer_area.min.js
