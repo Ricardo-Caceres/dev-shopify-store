@@ -118,7 +118,7 @@
     "delivery": {
       "headline": "",
       "text_html": "",
-      "delivery_date_time": "Delivery Date\/Time",
+      "delivery_date_time": "Fecha y hora de entrega",
       "delivery_note": "",
       "delivery_window": "Between {{ window_start }} - {{ window_end }}",
       "track_shipment": "Track Shipment",
@@ -138,7 +138,7 @@
       "remove": "Remove",
       "removing": "Removing...",
       "error": "Something went wrong!",
-      "save_for_later": "Save for later",
+      "save_for_later": "Guardar para más tarde",
       "no-favorites": "No hay productos favoritos!"
     }
   },

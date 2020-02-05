@@ -21,13 +21,7 @@
 {% if fulfillments.size > 0 %}
   <p class="order__fulfillments">
     {% for fulfillment in fulfillments %}
-      {% assign fulfillmentKey = '' %}
-
-      {% if fulfillment.tracking_number == blank %}
-        {% assign fulfillmentKey = fulfillment.line_items | json | stringify %}
-      {% else %}
-        {% assign fulfillmentKey = fulfillment.tracking_number %}
-      {% endif %}
+      {% assign fulfillmentKey = fulfillment.tracking_number | default: fulfillment.line_items | map: 'key' | json %}
 
       {% if fulfillmentsKeys contains fulfillmentKey %}
         {% continue %}
