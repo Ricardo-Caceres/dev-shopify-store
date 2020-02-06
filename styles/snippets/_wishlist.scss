@@ -1,0 +1,13 @@
+.favorite-toggle {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.5em;
+
+  &.is-saved svg path {
+    fill: $color-black;
+  }
+
+  [v-cloak] {
+    display: none;
+  }
+}

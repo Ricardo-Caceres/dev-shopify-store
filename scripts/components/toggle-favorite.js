@@ -1,4 +1,8 @@
 ((theme, Vue, $) => {
+  /**
+   * A compontent to show a button to
+   * toggle whether a product is on the wishlist
+   */
   Vue.component('toggle-favorite', {
     delimiters: ['${', '}'],
     props: {
@@ -7,14 +11,18 @@
         required: true
       },
     },
-    data() {
-      return {
-        on_wishlist: false
+    computed: {
+      on_wishlist() {
+        return theme.wishlist.wishlist.indexOf(this.product_handle) >= 0;
       }
     },
     methods: {
       toggle() {
-        console.log('Button pressed');
+        if (!this.on_wishlist) {
+          theme.wishlist.addProduct(this.product_handle);
+        } else {
+          theme.wishlist.removeProduct(this.product_handle);
+        }
       }
     },
     template: '#vue-toggle-favorite'

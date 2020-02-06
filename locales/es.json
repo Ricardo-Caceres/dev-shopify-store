@@ -539,7 +539,9 @@
       },
       "price_estimate": "Precio estimado"
     },
-    "add_to_cart": "Add to basket"
+    "add_to_cart": "Add to basket",
+    "save_favorite": "Guardar en favoritos",
+    "remove_favorite": "Quitar de favoritos"
   },
   "product-details": {
     "title": "Producto e Información Nutricional",

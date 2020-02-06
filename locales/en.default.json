@@ -525,7 +525,9 @@
       "variant_label": "Variant",
       "price_estimate": "Price estimate"
     },
-    "add_to_cart": "Add to basket"
+    "add_to_cart": "Add to basket",
+    "save_favorite": "Save to Favorites",
+    "remove_favorite": "Remove from Favorites"
   },
   "product-details": {
     "title": "Producto e Información Nutricional",
