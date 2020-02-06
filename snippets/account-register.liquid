@@ -64,7 +64,7 @@
         <input type="hidden" name="customer[accepts_marketing]" value="{% if accepts_marketing %}1{% else %}0{% endif %}">
         <input type="checkbox" id="newsletter" class="js-accepts-marketing" {% if accepts_marketing %}checked{% endif%}/>
         <label class="account__form--newsletter-label" for="newsletter">
-          <span class="account__form--newsletter-copy">{{ 'customer.register.newsletter' | t }}</span>
+          <span class="account__form--newsletter-copy">{{ 'customer.register.newsletter_html' | t }}</span>
         </label>
       </div>
 
