@@ -28,7 +28,7 @@
     "comments_page_size": 12,
     "addresses_page_size": 12,
     "orders_page_size": 12,
-    "out_of_trade_id": "J3YZWQ",
+    "out_of_trade_id": "KjwUH9",
     "delivery_threshold": "5000",
     "delivery_charge": "995",
     "dev_algolia_prefix": "dev_",
