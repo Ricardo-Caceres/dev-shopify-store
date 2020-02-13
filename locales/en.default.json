@@ -630,6 +630,8 @@
   "checkout": {
     "unavailable": "There are no available windows for delivery.",
     "price_notice": "Please note that many of the products we sell are variable in weight and your card will be temporarily authorized for an amount that is higher than your cart total above.  Once we select the product(s) that will be shipped, your credit card will only be charged for the correct weight of the items picked.",
+    "show_order_summmary": "Show order summary",
+    "hide_order_summary": "Hide order summary",
     "label": {
       "info": "Info",
       "shipping": "Shipping",
