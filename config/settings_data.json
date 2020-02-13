@@ -4,7 +4,7 @@
     "logo": "",
     "favicon": "shopify:\/\/shop_images\/icon.png",
     "klaviyo_company_id": "JbYAVp",
-    "klaviyo_newsletter_id": "NmQUjr",
+    "klaviyo_newsletter_id": "LXDULg",
     "share_image": "",
     "share_facebook": true,
     "share_twitter": true,
@@ -94,7 +94,7 @@
             "settings": {
               "title": "Tiendas",
               "subtitle": "<p>Encuentra tu tienda&nbsp;m&iexcl;s cercana<\/p>",
-              "url": "shopify:\/\/pages\/find-a-store",
+              "url": "shopify:\/\/pages\/encuentra-tu-tienda",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/directions.svg?1607"
             }
           }
@@ -113,7 +113,7 @@
           "facebook-link": "https:\/\/www.facebook.com\/meatmemexico\/",
           "instagram-link": "https:\/\/www.instagram.com\/meatme.mx\/",
           "youtube-link": "https:\/\/www.youtube.com\/channel\/UCltcUGw-6HqWzQX-rwlm1zQ",
-          "store-link": "shopify:\/\/pages\/find-a-store",
+          "store-link": "shopify:\/\/pages\/encuentra-tu-tienda",
           "menu": "footer",
           "copyright-logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-red.svg?798"
         }
