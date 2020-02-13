@@ -33,6 +33,12 @@ Objects Referenced:
           <div class="product__seperator"></div>
 
           {% section 'product-guarantee' %}
+
+          {%- if customer -%}
+            <div class="vue-pdp-favorites" data-product-handle="{{ product.handle }}">
+              <toggle-favorite :product_handle="product_handle"></toggle-favorite>
+            </div>
+          {%- endif -%}
         </div>
       </div>
     </div>

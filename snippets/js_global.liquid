@@ -75,7 +75,8 @@
         name: {{ customer.name | json }},
         orders_count: {{ customer.orders_count | json }},
         tags: {{ customer.tags | json }},
-        total_spent: {{ customer.total_spent | json }}
+        total_spent: {{ customer.total_spent | json }},
+        favorites: {{ customer.metafields.wishlist.favorites | json }}
       }
     {%- else -%}
       null
