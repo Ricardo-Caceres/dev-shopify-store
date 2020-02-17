@@ -9,7 +9,7 @@
     let now = new Date();
     let window_date = new Date(window.start_time * 1000);
     if (now.toDateString() === window_date.toDateString()) {
-      return 'Hoy';
+      return 'hoy';
     }
 
     return `${DAYS_OF_THE_WEEK[window_date.getDay()]}`;
