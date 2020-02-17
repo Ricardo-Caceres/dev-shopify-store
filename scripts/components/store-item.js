@@ -63,7 +63,8 @@
         return ampmOutput.join('');
       },
       shortDay(string) {
-        return string.slice(0,3);
+        const day = window.theme.locales.find_a_store.days[string.toLocaleLowerCase()];
+        return day.slice(0,3);
       },
       toggleDetails(index) {
         const element = document.querySelector(`.store[data-index='${index}']`);

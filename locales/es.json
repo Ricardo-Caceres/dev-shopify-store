@@ -715,6 +715,15 @@
       "store_details_text": "Detalles de la Tienda",
       "no_stores": "No se encontraron tiendas",
       "pagination": "Mostrando resultados"
+    },
+    "days": {
+      "monday": "Lunes",
+      "tuesday": "Martes",
+      "wednesday": "Miércoles",
+      "thursday": "Jueves",
+      "friday": "Viernes",
+      "saturday": "Sábado",
+      "sunday": "Domingo"
     }
   },
   "checkout": {

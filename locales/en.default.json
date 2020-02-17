@@ -628,6 +628,15 @@
       "store_details_text": "Store details",
       "no_stores": "No stores found.",
       "pagination": "Showing results"
+    },
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
     }
   },
   "checkout": {
