@@ -152,7 +152,8 @@
       "articles": "Recipes & Resources",
       "see_all": "See all",
       "product_see_all": "products",
-      "articles_see_all": "recipes & resources",
+      "articles_see_all_short": "See all",
+      "articles_see_all_full": "recipes & resources",
       "see_all_results": "See all results",
       "close": "Close",
       "no_results": "No results for"
