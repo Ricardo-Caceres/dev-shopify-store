@@ -460,7 +460,8 @@
       "updated_total_price": "Updated total price",
       "shopping_cart": "Shopping cart",
       "cost_summary": "Cost summary",
-      "not_yet_available": "Not yet available"
+      "not_yet_available": "Not yet available",
+      "scroll_more": "Desplácese para más artículos"
     },
     "latest_order": {
       "order": "Pedido: ",
@@ -714,12 +715,23 @@
       "store_details_text": "Detalles de la Tienda",
       "no_stores": "No se encontraron tiendas",
       "pagination": "Mostrando resultados"
+    },
+    "days": {
+      "monday": "Lunes",
+      "tuesday": "Martes",
+      "wednesday": "Miércoles",
+      "thursday": "Jueves",
+      "friday": "Viernes",
+      "saturday": "Sábado",
+      "sunday": "Domingo"
     }
   },
   "checkout": {
     "unavailable": "No hay ventanas disponibles para la entrega.",
     "return_to_cart": "Volver al carrito",
     "price_notice": "Por favor, ten en cuenta que varios de los productos que vendemos son de precio variable y haremos un cargo pre autorizado a tu tarjeta por una cantidad mayor a la del total de tu carrito. Una vez que seleccionemos tus productos para enviártelos, tu tarjeta tendrá un cargo final por el costo del peso exacto de los productos de tu orden.",
+    "show_order_summary": "Mostrar resumen de pedido",
+    "hide_order_summary": "Ocultar resumen de pedido",
     "label": {
       "info": "Informacion",
       "shipping": "Envío",

@@ -404,7 +404,8 @@
       "updated_total_price": "Updated total price",
       "shopping_cart": "Shopping cart",
       "cost_summary": "Cost summary",
-      "not_yet_available": "Not yet available"
+      "not_yet_available": "Not yet available",
+      "scroll_more": "Scroll for more items"
     },
     "latest_order": {
       "order": "Order: ",
@@ -627,11 +628,22 @@
       "store_details_text": "Store details",
       "no_stores": "No stores found.",
       "pagination": "Showing results"
+    },
+    "days": {
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday",
+      "friday": "Friday",
+      "saturday": "Saturday",
+      "sunday": "Sunday"
     }
   },
   "checkout": {
     "unavailable": "There are no available windows for delivery.",
     "price_notice": "Please note that many of the products we sell are variable in weight and your card will be temporarily authorized for an amount that is higher than your cart total above.  Once we select the product(s) that will be shipped, your credit card will only be charged for the correct weight of the items picked.",
+    "show_order_summmary": "Show order summary",
+    "hide_order_summary": "Hide order summary",
     "label": {
       "info": "Info",
       "shipping": "Shipping",
