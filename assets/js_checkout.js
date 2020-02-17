@@ -2795,7 +2795,7 @@ function initScrollMore() {
 	$prod_list.find('.order-summary__section__content').addClass('js-cart-scroll-container');
 
 	if (!$('.scroll-more-container').length) {
-		var scrollMore = '<div class="scroll-more-container">' + '<span class="scroll-more-widget"><i class="icon icon-chevron-down"></i>Scroll for more items</span>' + '</div>';
+		var scrollMore = '<div class="scroll-more-container">' + '<span class="scroll-more-widget"><i class="icon icon-chevron-down"></i>' + theme.locales.customer.order.scroll_more + '</span>' + '</div>';
 		$(scrollMore).insertBefore($prod_list.find('.js-cart-scroll-container'));
 	}
 
