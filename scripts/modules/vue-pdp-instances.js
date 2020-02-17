@@ -1,7 +1,8 @@
 ((theme, Vue, $) => {
   const PDP_FORM_SELECTOR = '.vue-product-form';
+  const PDP_FAVORITES_SELECTOR = '.vue-pdp-favorites';
 
-  function init() {
+  function initForm() {
     const el = document.querySelector(PDP_FORM_SELECTOR);
 
     if (!el) {
@@ -23,6 +24,26 @@
         theme.productAtc(this.$el);
       }
     });
+  }
+
+  function initFavorites() {
+    const el = document.querySelector(PDP_FAVORITES_SELECTOR);
+
+    if (!el) {
+      return;
+    }
+
+    new Vue({
+      el: PDP_FAVORITES_SELECTOR,
+      data: {
+        product_handle: el.dataset.productHandle
+      }
+    });
+  }
+
+  function init() {
+    initForm();
+    initFavorites();
   }
 
   $(init);

@@ -620,7 +620,9 @@
       "back_soon": "Vuelvo pronto",
       "change_zip": "Cambiar CP para comprar"
     },
-    "add_to_cart": "Añadir al carrito"
+    "add_to_cart": "Añadir al carrito",
+    "save_favorite": "Guardar en favoritos",
+    "remove_favorite": "Quitar de favoritos"
   },
   "product-details": {
     "title": "Información del producto",
