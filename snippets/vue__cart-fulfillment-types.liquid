@@ -7,7 +7,7 @@
           type="radio"
           name="attributes[fulfillment_type]"
           v-model="fulfillment_type.current_fulfillment"
-          value="delivery"
+          value="local"
           class="cart-fulfillment-type__radio"
           v-bind:disabled="!delivery_available"/>
         <label v-bind:for="'fullfillment_' + id" class="cart-fulfillment-type__label">
