@@ -404,7 +404,8 @@
       "updated_total_price": "Updated total price",
       "shopping_cart": "Shopping cart",
       "cost_summary": "Cost summary",
-      "not_yet_available": "Not yet available"
+      "not_yet_available": "Not yet available",
+      "scroll_more": "Scroll for more items"
     },
     "latest_order": {
       "order": "Order: ",
