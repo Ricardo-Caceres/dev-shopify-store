@@ -629,7 +629,7 @@
     "nutrifacts": {
       "fact": "fact",
       "value": "value",
-      "calories": "Calorías (per #g serving)",
+      "calories": "Calorías por cada 100g",
       "quantity": "Cantidad\/Piezas",
       "ingredients": "Ingredientes",
       "aging": "Añejamiento",
@@ -637,10 +637,9 @@
       "allergens": "Alergenos",
       "diet": "Dieta",
       "religion": "Consideraciones Religiosas",
-      "country_of_origin": "Country of Origin",
       "package_type": "Tipo de Empaque",
       "package_dimensions": "Dimensiones del Empaque",
-      "country_origin": "País de Origen"
+      "country_of_origin": "Lugar de origen"
     },
     "view_all_facts": "Ver información nutricional"
   },
