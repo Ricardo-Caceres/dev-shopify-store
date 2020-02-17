@@ -139,7 +139,7 @@
       "removing": "Removing...",
       "error": "Something went wrong!",
       "save_for_later": "Guardar para más tarde",
-      "no-favorites": "No hay productos favoritos!"
+      "no-favorites": "Aún no tienes favoritos"
     }
   },
   "header": {
@@ -400,7 +400,7 @@
       "problems_questions": "Problemas y dudas",
       "orders": {
         "title": "Mis pedidos",
-        "empty": "Todavía no hay ordenes!",
+        "empty": "Aún no has hecho un pedido",
         "unavailable": "No information on your previous order is available",
         "order_number": "Order Number",
         "date": "Date",
@@ -422,7 +422,8 @@
         "refunded": "Refunded"
       },
       "details": "Detalles de la cuenta",
-      "return": "Regresar a detalles de la cuenta"
+      "return": "Regresar a detalles de la cuenta",
+      "addresses_empty": "Aún no tienes direcciones agregadas"
     },
     "order": {
       "title": "Pedido {{ name }}",

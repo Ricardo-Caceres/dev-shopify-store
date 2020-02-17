@@ -315,7 +315,8 @@
         "orders_in_progress": "Orders In Progress",
         "orders_completed": "Completed Orders",
         "refunded": "Refunded"
-      }
+      },
+      "addresses_empty": "No addresses yet!"
     },
     "activate_account": {
       "title": "Activate Account",

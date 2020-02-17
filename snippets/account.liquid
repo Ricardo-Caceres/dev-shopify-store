@@ -204,7 +204,7 @@
         {%- endfor -%}
       </div>
     {%- else -%}
-      <div class="no-items-found">No addresses yet!</div>
+      <div class="no-items-found">{{ 'customer.account.addresses_empty' | t }}</div>
     {%- endif -%}
     <div id="customer_address_new" class="modal-content js-address-modal">
       {% include 'customer_address_form' %}
