@@ -546,7 +546,7 @@
       "allergens": "Allergens",
       "diet": "Diet",
       "religion": "Religious Consideration",
-      "country_origin": "Country of Origin",
+      "country_of_origin": "Country of Origin",
       "package_type": "Package Type",
       "package_dimensions": "Package Dimensions"
     },
