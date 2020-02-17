@@ -4,6 +4,8 @@
   &__content {
     @include mq($from: tablet-w) {
       position: relative;
+      max-width: 120rem;
+      margin: 0 auto;
     }
   }
 
