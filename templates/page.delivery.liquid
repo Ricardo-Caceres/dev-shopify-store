@@ -1,0 +1,40 @@
+{% layout 'checkout' %}
+
+{% assign fulfillment_type = cart.attributes.fulfillment_type | default: checkout.attributes.fulfillment_type %}
+
+<div class="step" data-step="delivery">
+	{% case fulfillment_type %}
+		{% when 'in_store_pickup' %}
+			{% include 'delivery_pick-up', lang_var: lang_var %}
+		{% when 'ground' %}
+			{% include 'delivery_ground', lang_var: lang_var %}
+		{% when 'local' %}
+			{% include 'delivery_local', lang_var: lang_var %}
+	{% endcase %}
+	<div class="loader"></div>
+	<div class="no-available-window" style="display:none">{{ 'checkout.unavailable' | t }}</div>
+	<div class="other">
+		<a href="/cart"><i class="icon icon-basket"></i><span>{{ 'checkout.return_to_cart' | t }}</span></a>
+	</div>
+
+	<script id="js-date-template" type="text/template">
+		<div class="slide__date date-block">
+			<span class="date-block__day js-day"></span>
+			<span class="date-block__month js-month"></span>
+			<span class="date-block__date js-date"></span>
+		</div>
+	</script>
+	<script id="js-time-template" type="text/template">
+		<div class="slide__time time-block">
+			<span class="time-block__time js-time"></span>
+		</div>
+	</script>
+	<script id="js-timeframe-template" type="text/template">
+		<div class="slide__timeslot timeslot-block">
+			<span class="timeslot-block__start js-time-start"></span>
+			<span class="timeslot-block__end js-time-end"></span>
+		</div>
+	</script>
+</div>
+
+{% assign fulfillment_type = blank %}

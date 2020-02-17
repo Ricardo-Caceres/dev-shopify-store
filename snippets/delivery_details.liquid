@@ -1,0 +1,39 @@
+<div class="delivery-type">
+	{% if cart.attributes.fulfillment_type == 'in_store_pickup' or checkout.attributes.fulfillment_type == 'in_store_pickup' %}
+		<h2><i class="icon icon-pin"></i> {{ 'checkout.pick_up.heading' | t }}</h2>
+		<div class="store-information loading">
+			<div class="store-location">
+				<div>
+					<span class="store-information__title">{{ 'checkout.pick_up.location_heading' | t }}</span><br/>
+					<address class="store-address">
+						<span class="js-store-address1"></span><br>
+						<span class="js-store-address2"></span><br>
+						<span class="js-store-city"></span>, <span class="js-store-province"></span>, <span class="js-store-zip"></span><br>
+						<span class="js-store-number"></span>
+					</address>
+				</div>
+			</div>
+			<div class="store-schedule">
+				<div>
+					<span class="store-information__title">{{ 'checkout.pick_up.hours_heading' | t }}</span><br/>
+					<div class="store-hours js-store-hours"></div>
+					<a href="/pages/find-a-store">{{ 'checkout.pick_up.details_link_txt' | t }}</a>
+				</div>
+			</div>
+		</div>
+	{% else %}
+		<h2><i class="icon icon-truck"></i> {{ 'checkout.local.heading' | t }}</h2>
+		<div class="delivery-info">
+			{%- assign delivery_date = checkout.attributes.availability_window_start | date: format: 'delivery_date' -%}
+			{%- assign delivery_time_start = checkout.attributes.availability_window_start | date: "%l%p" -%}
+			{%- assign delivery_time_end = checkout.attributes.availability_window_end | date: "%l%p" -%}
+			{%- if delivery_date -%}
+				<p style="text-align:center;"><strong style="text-transform:uppercase;">{{ delivery_date }}</strong>
+					{% if cart.attributes.fulfillment_type == 'local' or checkout.attributes.fulfillment_type == 'local' %}
+						<br />entre<br /><strong>{{ delivery_time_start }}</strong> y <strong>{{ delivery_time_end }}</strong>
+					{% endif %}
+				</p>
+			{%- endif -%}
+		</div>
+	{% endif %}
+</div>

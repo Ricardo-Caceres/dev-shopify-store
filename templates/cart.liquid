@@ -33,7 +33,7 @@ Objects Referenced:
       {%- endif -%}
       <cart-fulfillment-types :cart="cart" :fulfillment_type="fulfillment_type" :shipping_schedule="shipping_schedule"></cart-fulfillment-types>
       <div class="cart-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
-        <a href="/checkout" class="cart-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
+        <a href="/pages/checkout" class="cart-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
       </div>
       <a href="/collections/all" class="cart-footer__continue">{{ 'cart.general.continue_shopping' | t }}</a>
     </div>

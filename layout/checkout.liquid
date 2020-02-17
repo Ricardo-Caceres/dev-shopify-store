@@ -1,0 +1,185 @@
+{%- capture checkout_items -%}
+	{%- include 'checkout-items' -%}
+{%- endcapture -%}
+
+<!-- Doctype HTML5 -->
+<!doctype html>
+<html lang="{{ shop.locale }}" dir="{{ direction }}" class="{{ checkout_html_classes }} {% if template.suffix == 'delivery' %}js page--no-banner page--logo-main page--show page--show cors svg opacity csspointerevents placeholder displaytable display-table cssanimations boxshadow flexbox flexboxlegacy no-flexboxtweener anyflexbox floating-labels{% endif %}">
+	<head>
+		<!-- Meta tags -->
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0, height=device-height, minimum-scale=1.0, user-scalable=0">
+
+		<!-- Store info -->
+		{% if template == 'page.delivery' %}<base href="{{ shop.secure_url }}">{% endif %}
+		<title>{{ page_title }} | {{ shop.name | escape }}</title>
+
+		<!-- Favicons -->
+		{% if settings.favicon %}
+			<link rel="icon" type="image/png" sizes="16x16" href="{{ settings.favicon | img_url: '16x16' }}">
+			<link rel="icon" type="image/png" sizes="32x32" href="{{ settings.favicon | img_url: '32x32' }}">
+			<link rel="icon" type="image/png" sizes="96x96" href="{{ settings.favicon | img_url: '96x96' }}">
+			<link rel="apple-touch-icon" href="{{ settings.favicon | img_url: '200x200' }}">
+		{% endif %}
+
+		{{ content_for_header }}
+		{{ checkout_scripts }}
+
+		<!-- Stylesheets -->
+		{% if checkout_stylesheets != blank %}
+			{{ checkout_stylesheets }}
+		{% else %}
+			{{ 'css_shopify_checkout.css' | asset_url | stylesheet_tag }}
+		{% endif %}
+		{{ 'css_vendor.css' | asset_url | stylesheet_tag }}
+		{{ 'css_checkout.css' | asset_url | stylesheet_tag }}
+
+		<!-- Scripts -->
+		{% include 'js_global' %}
+		<script src="{{ 'js_vendor.js' | asset_url }}" defer></script>
+		<script src="{{ 'js_checkout.js' | asset_url }}" defer></script>
+
+		{% if template == 'page.delivery' or checkout.attributes.fulfillment_type == 'in_store_pickup' %}
+			<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc&callback=initMap&language={{ lang_var }}" defer></script>
+		{% endif %}
+
+	</head>
+
+	<body>
+		<div class="banner" data-header>
+			<div class="wrap">
+				<a class="logo logo--left" href="{{ shop.url }}">
+					<span class="logo__text visually-hidden">{{ shop.name }}</span>
+					{% comment %}@TODO theme setting for logo {% endcomment %}
+					<img alt="{{ shop.name }}" class="logo__image logo__image--small" src="https://cdn.shopify.com/s/files/1/0126/8504/9920/files/meatme-mercado-de-carnes-logo.png?v=1545842902?v=1518629138">
+				</a>
+			</div>
+		</div>
+		{% if template.suffix == 'delivery' %}
+			<button class="order-summary-toggle order-summary-toggle--show" data-drawer-toggle="[data-order-summary]">
+				<div class="wrap">
+					<div class="order-summary-toggle__inner">
+						<div class="order-summary-toggle__text order-summary-toggle__text--show">
+							<span>{{ 'checkout.show_order_summary' | t }}</span>
+							<svg width="11" height="6" xmlns="http://www.w3.org/2000/svg" class="order-summary-toggle__dropdown" fill="#000"><path d="M.504 1.813l4.358 3.845.496.438.496-.438 4.642-4.096L9.504.438 4.862 4.534h.992L1.496.69.504 1.812z"></path></svg>
+						</div>
+						<div class="order-summary-toggle__text order-summary-toggle__text--hide">
+							<span>{{ 'checkout.hide_order_summary' | t }}</span>
+							<svg width="11" height="7" xmlns="http://www.w3.org/2000/svg" class="order-summary-toggle__dropdown" fill="#000"><path d="M6.138.876L5.642.438l-.496.438L.504 4.972l.992 1.124L6.138 2l-.496.436 3.862 3.408.992-1.122L6.138.876z"></path></svg>
+						</div>
+						<div class="order-summary-toggle__total-recap total-recap" data-order-summary-section="toggle-total-recap">
+							<span class="total-recap__final-price" data-checkout-payment-due-target="{{ cart_total | round }}">{{ cart_total | round | money }}</span>
+						</div>
+					</div>
+				</div>
+			</button>
+		{% else %}
+			{{ order_summary_toggle }}
+		{% endif %}
+
+		<div class="content" data-content>
+			<div class="wrap">
+				<div class="main" role="main">
+					<div class="main__header">
+						{% include 'checkout-header' %}
+					</div>
+
+					<div class="main__content">
+						<div {% if template == 'page.delivery' %}class="step" data-step="delivery"{% endif %}>
+							<div class="delivery">
+								{% include 'delivery_details' %}
+							</div>
+						</div>
+
+						{% unless template == 'page.delivery' or checkout.attributes.fulfillment_type == 'in_store_pickup' %}
+							<div class="margin-wrapper">
+								{{ alternative_payment_methods }}
+							</div>
+						{% endunless %}
+
+						{{ content_for_layout }}
+						{% if checkout.attributes.fulfillment_type == 'in_store_pickup' %}
+							<script>
+								(function(mapElement, pickupStore) {
+									if (!mapElement) {
+										return;
+									}
+									var mapMarkerData = JSON.parse(mapElement.dataset.googleMapsMarker);
+									if (!Array.isArray(mapMarkerData)) {
+										return;
+									}
+									mapMarkerData = mapMarkerData.map(function (data) {
+										if (data.type === 'shipping') {
+											data.title = {{ 'checkout.pickup.address_title' | t | json }} || data.title;
+											data.label = pickupStore.name || data.label;
+											data.position.lat = pickupStore.location.latitude || data.lat;
+											data.position.lng = pickupStore.location.longitude || data.lng;
+										}
+										return data;
+									});
+									mapElement.dataset.googleMapsMarker = JSON.stringify(mapMarkerData);
+								})(
+									document.querySelectorAll('[data-google-maps]')[0],
+									JSON.parse({{ checkout.attributes.store | replace: '&quot;', '"' | json }})
+								);
+							</script>
+						{% endif %}
+
+						{% unless template == 'page.delivery' %}
+							<div class="modal-content modal-expiry-window" data-modal-options='{ "closeOnEscape": false, "closeOnOverlayClick": false }' data-modal-index="expiry-window">
+								<h2>{{ 'checkout.delivery_error_modal.heading' | t }}</h2>
+								<p>{{ 'checkout.delivery_error_modal.cta_text' | t }}</p>
+								<a href="/pages/checkout" class="btn btn__primary btn--icon">
+									{{ 'checkout.delivery_error_modal.btn_text' | t }}
+								</a>
+							</div>
+
+							<div class="modal-content modal-expiry-window" data-modal-index="no-shipping">
+								<h2>{{ 'checkout.shipping_error_modal.heading' | t }}</h2>
+								<p>{{ 'checkout.shipping_error_modal.cta_text_html' | t }}</p>
+								<a href="/" class="btn btn__primary btn--icon">
+									{{ 'checkout.shipping_error_modal.btn_text' | t }}
+								</a>
+							</div>
+						{% endunless %}
+					</div>
+					<div class="main__footer" role="contentinfo" aria-label="Footer">
+						<p class="copyright-text">
+							&copy; {{ 'now' | date: '%Y' }} - {{ shop.name }}
+						</p>
+					</div>
+				</div>
+				<div class="sidebar" role="complementary">
+					<div class="sidebar__header">
+						<a class="logo logo--left" href="{{ shop.url }}">
+							<span class="logo__text visually-hidden">{{ shop.name }}</span>
+							{% comment %}@TODO theme setting for logo {% endcomment %}
+							<img alt="{{ shop.name }}" class="logo__image logo__image--small" src="https://cdn.shopify.com/s/files/1/0126/8504/9920/files/meatme-mercado-de-carnes-logo.png?v=1545842902?v=1518629138">
+						</a>
+						<h1 class="visually-hidden">
+							Customer information
+						</h1>
+					</div>
+					<div class="sidebar__content">
+						{% if checkout != blank %}
+							{% comment %} Liquid-generated item list that is moved into place with JS {% endcomment %}
+							<table id="checkout-items" style="display:none">
+								{{ checkout_items }}
+							</table>
+
+							{% comment %} Order summary that gets replaced with table above {% endcomment %}
+							<div class="js-order-summary" style="display: none;">
+								{{ content_for_order_summary }}
+							</div>
+						{% else %}
+							{% include 'order-summary' %}
+						{% endif %}
+					</div>
+				</div>
+			</div>
+		</div>
+
+		{{ tracking_code }}
+	</body>
+</html>

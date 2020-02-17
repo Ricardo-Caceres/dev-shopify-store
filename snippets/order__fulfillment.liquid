@@ -15,15 +15,21 @@
     <br>{{ 'general.delivery.delivery_window' | prepend: lang_var | t: window_start: window_start_time, window_end: window_end_time }}
   {% endif %}
 </p>
+
 {% assign fulfillments = order.line_items | map: 'fulfillment' %}
-{% assign tracking_numbers = '' | split: '' %}
+{% assign fulfillmentsKeys = '' | split: '' %}
 {% if fulfillments.size > 0 %}
   <p class="order__fulfillments">
     {% for fulfillment in fulfillments %}
-      {% if tracking_numbers contains fulfillment.tracking_number %}
+      {% assign fulfillmentKey = fulfillment.tracking_number %}
+      {% if fulfillmentKey == blank %}
+        {% assign fulfillmentKey = fulfillment.line_items | map: 'key' | json %}
+      {% endif %}
+
+      {% if fulfillmentsKeys contains fulfillmentKey %}
         {% continue %}
       {% endif %}
-      {% assign tracking_numbers = fulfillment.tracking_number | concat: tracking_numbers %}
+      {% assign fulfillmentsKeys = fulfillmentKey | concat: fulfillmentsKeys %}
       {% unless fulfillment.tracking_company == 'Other' %}
         {% include 'fulfillment' %}
       {% endunless %}
