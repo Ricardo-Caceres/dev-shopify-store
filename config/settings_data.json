@@ -131,8 +131,8 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Deliciosos pescados y mariscos para una velada romántica",
-              "image": "shopify:\/\/shop_images\/card-1.png",
+              "title": "Opciones deliciosas de cerdo para tu vida diaria",
+              "image": "shopify:\/\/shop_images\/80051-295_-_Filete_Cerdo_Steak_crudo_opt.png",
               "link": "shopify:\/\/collections\/pescados-y-mariscos",
               "button_text": "Ver todos",
               "button_style": ""
@@ -141,8 +141,8 @@
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "La mejor variedad de aves para darle sabor a tu noche especial",
-              "image": "shopify:\/\/shop_images\/card-2_2.png",
+              "title": "Pollo de primera calidad, una infinidad de platillos",
+              "image": "shopify:\/\/shop_images\/80315-219_-_Arrachera_de_Pollo_Adobada_crudo-opt.jpg",
               "link": "shopify:\/\/collections\/aves",
               "button_text": "Ver todos",
               "button_style": ""
@@ -185,7 +185,7 @@
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
@@ -198,9 +198,9 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Las sugerencias del Chef",
-          "featured_collection": "sugerencias-del-chef",
-          "button_link": "shopify:\/\/collections\/saludable-a-precio-bajo",
+          "title": "Más vendidos",
+          "featured_collection": "all",
+          "button_link": "https:\/\/meatme-mx.myshopify.com\/collections\/all?sort=shopify_products_recently_ordered_count_desc",
           "button_text": "Ver todos los productos",
           "button_style": "",
           "product_limit": 12,
@@ -252,7 +252,7 @@
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
@@ -460,15 +460,15 @@
           "1578499074317-0": {
             "type": "heading",
             "settings": {
-              "heading": "<span style=\"color:#000000;\">Lo nuestro fue amor a primera vista<\/span>",
+              "heading": "Sugerencias del chef",
               "style": "hero"
             }
           },
           "1578499074317-2": {
             "type": "button",
             "settings": {
-              "button_text": "Prepara lo mejor esta fecha",
-              "button_link": "shopify:\/\/collections\/te-amo-meatme®",
+              "button_text": "Conócelas",
+              "button_link": "shopify:\/\/collections\/sugerencias-del-chef",
               "button_style": ""
             }
           }
@@ -478,11 +478,11 @@
           "1578499074317-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/fondo-14feb-ecom_6.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner_18feb.jpg",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
