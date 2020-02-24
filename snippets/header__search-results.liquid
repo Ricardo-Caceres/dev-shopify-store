@@ -23,8 +23,8 @@
     >
       <template v-slot:header>
         <h2 class="header-search-results__title">{{ 'header.search.articles' | t }}</h2>
-        <a class="header-search-results__link" :href="'/search?view=articles&q=' + query">{{ 'header.search.see_all' | t }}
-          <span class="header-search-results__link-full"> {{ 'header.search.articles_see_all' | t }}</span>
+        <a class="header-search-results__link" :href="'/search?view=articles&q=' + query">{{ 'header.search.articles_see_all_short' | t }}
+          <span class="header-search-results__link-full"> {{ 'header.search.articles_see_all_full' | t }}</span>
         </a>
       </template>
     </search-preview-result>

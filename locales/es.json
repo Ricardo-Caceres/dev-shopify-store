@@ -113,7 +113,7 @@
     "address": {
       "edit": "Editar",
       "delete": "Borrar",
-      "add_new_address": "Add New Address"
+      "add_new_address": "Agregar nueva dirección"
     },
     "delivery": {
       "headline": "",
@@ -139,7 +139,7 @@
       "removing": "Removing...",
       "error": "Something went wrong!",
       "save_for_later": "Guardar para más tarde",
-      "no-favorites": "No hay productos favoritos!"
+      "no-favorites": "Aún no tienes favoritos"
     }
   },
   "header": {
@@ -159,7 +159,8 @@
       "articles": "Recetas y recursos",
       "see_all": "Ver todos",
       "product_see_all": "los productos",
-      "articles_see_all": "recetas y recursos",
+      "articles_see_all_short": "Ver todas",
+      "articles_see_all_full": "las recetas",
       "see_all_results": "Ver todos los resultados",
       "close": "Cerrar",
       "no_results": "SIn resultados para"
@@ -399,7 +400,7 @@
       "problems_questions": "Problemas y dudas",
       "orders": {
         "title": "Mis pedidos",
-        "empty": "Todavía no hay ordenes!",
+        "empty": "Aún no has hecho un pedido",
         "unavailable": "No information on your previous order is available",
         "order_number": "Order Number",
         "date": "Date",
@@ -421,7 +422,8 @@
         "refunded": "Refunded"
       },
       "details": "Detalles de la cuenta",
-      "return": "Regresar a detalles de la cuenta"
+      "return": "Regresar a detalles de la cuenta",
+      "addresses_empty": "Aún no tienes direcciones agregadas"
     },
     "order": {
       "title": "Pedido {{ name }}",
