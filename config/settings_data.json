@@ -184,7 +184,7 @@
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
@@ -251,7 +251,7 @@
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
@@ -481,7 +481,7 @@
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
