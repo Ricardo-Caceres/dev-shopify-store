@@ -171,8 +171,8 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 
 					// Assign defaults if no options are passed.
 				};options.cents = options.cents || false;
-				options.locale = options.locale || (theme.shop ? theme.shop.locale : null) || 'en-CA';
-				currency_options.currency = options.currency || (theme.shop ? theme.shop.currency : null) || 'CAD';
+				options.locale = options.locale || (theme.shop ? theme.shop.locale : null) || 'es-MX';
+				currency_options.currency = options.currency || (theme.shop ? theme.shop.currency : null) || 'MXN';
 
 				// Convert to dollars if the amount passed is in cents
 				if (options.cents) {
