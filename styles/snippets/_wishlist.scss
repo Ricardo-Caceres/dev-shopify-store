@@ -2,6 +2,7 @@
   display: inline-flex;
   align-items: center;
   margin-top: 0.5em;
+  cursor: pointer;
   text-decoration: underline;
 
   &.is-saved svg path {

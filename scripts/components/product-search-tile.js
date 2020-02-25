@@ -72,7 +72,8 @@
     delimiters: ['${', '}'],
     data() {
       return {
-        placeholder: theme.assets.product_placeholder_image
+        placeholder: theme.assets.product_placeholder_image,
+        handle: this.hit.handle
       };
     },
     computed: {
