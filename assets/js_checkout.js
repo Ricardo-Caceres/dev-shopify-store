@@ -2135,7 +2135,7 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 					var fulfillmentInfo = estimateDelivery();
 
 					if (fulfillmentInfo.type && theme.checkout.order_status != 'Canceled') {
-						var content = '<h2 class="os-step__title">Información de tu pedido</h2>' + '<p>Su pedido está programada para el <strong>' + fulfillmentInfo.date;
+						var content = '<h2 class="os-step__title">Información de tu pedido</h2>' + '<p>Su pedido está programado para el <strong>' + fulfillmentInfo.date;
 
 						if (fulfillmentInfo.type == "local" && fulfillmentInfo.start_time && fulfillmentInfo.end_time) {
 							content += '</strong> entre <strong>' + fulfillmentInfo.start_time + '</strong> y <strong>' + fulfillmentInfo.end_time;
