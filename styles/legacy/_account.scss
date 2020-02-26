@@ -184,41 +184,6 @@ section.account__main {
     }
 
 }
-.account__list {
-  li {
-    display: flex;
-    padding: 7px 0;
-    border-bottom: solid 1px $color-neutral2;
-  }
-  .list--favorites-link {
-    flex: 1 1 70%;
-    font-size: 1.4rem;
-    margin-right: 10px;
-  }
-  .list--favorites-button {
-    flex: 0 0 auto;
-    font-size: 0.75rem;
-    .product-tile__form-controls {
-      margin-top: 0px;
-      @include mq-max($bp-xs) {
-        flex-direction: column-reverse;
-        div {
-          &:first-child {
-            margin: 2.5px 0 0;
-          }
-          &:last-child {
-            margin: 0 0 2.5px;
-          }
-        }
-      }
-    }
-    .btn {
-      min-width: 100px;
-      padding: $half-gutter/2 $half-gutter;
-      height: 100%;
-    }
-  }
-}
 .account__link--show-more,
 .account__link--show-less {
   text-align: center;
@@ -239,6 +204,11 @@ section.account__main {
   p, h3 {
     margin: 0;
     padding: 0;
+  }
+
+  &--favourites {
+    padding-left: 0;
+    padding-right: 0;
   }
 }
 .account__section {
@@ -824,35 +794,10 @@ section.account__main {
 .favorite-product--show {
   display: block;
 }
-.favorites-list {
-  display: flex;
-  justify-content: flex-start;
-  flex-flow: row wrap;
-  align-content: space-around;
-  align-items: space-between;
-  list-style-type: none;
-}
-.account__list {
-  .quantity {
-    display: none;
-  }
-  form {
-    display: inline;
-    .qty-and-submit {
-      display: inline;
-      .btn {
-        padding: 5px 10px;
-        min-width: auto;
-      }
-    }
-  }
-  .product-options-wrapper {
-    display: inline-block;
-    .product-options {
-      margin: 0;
-    }
-  }
-}
 .account__flyout-close {
   background: transparent;
+}
+.account__favourites-pagination {
+  text-align: center;
+  margin-top: 30px;
 }
