@@ -42,7 +42,7 @@ $this: '.product-tile';
     right: 1.25rem;
     top: 1.25rem;
     max-width: 25%;
-    z-index: 2;
+    z-index: 1;
   }
 
   #{$this}__gallery {

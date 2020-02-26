@@ -11,7 +11,7 @@ $center-padding: 28.6%;
     right: 1.25rem;
     top: 1.25rem;
     max-width: 25%;
-    z-index: 2;
+    z-index: 1;
   }
 
   &__inner:not(.slick-initialized) .product-gallery__slide:not(:first-child) {

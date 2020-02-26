@@ -50,9 +50,11 @@
 
         if(badge) {
           badge = badge.split('badge_collection:');
-          const imageName = badge[1].toLowerCase().replace(/[^\w\u00C0-\u024f]+/g, "-").replace(/^-+|-+$/g, "");
-
-          return theme.badges[imageName];
+          let badgeObj = {
+            name: badge[1].toLocaleLowerCase(),
+            url: theme.badges[badge[1].handleize()]
+          }
+          return badgeObj;
         }
         return undefined;
       }
