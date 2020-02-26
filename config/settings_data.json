@@ -459,15 +459,15 @@
           "1578499074317-0": {
             "type": "heading",
             "settings": {
-              "heading": "Sugerencias del chef",
+              "heading": "Amarás nuestro sabor a mar.",
               "style": "hero"
             }
           },
           "1578499074317-2": {
             "type": "button",
             "settings": {
-              "button_text": "Conócelas",
-              "button_link": "shopify:\/\/collections\/sugerencias-del-chef",
+              "button_text": "Pesca lo mejor de la  temporada aquí",
+              "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
               "button_style": ""
             }
           }
@@ -477,14 +477,14 @@
           "1578499074317-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner_18feb.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner-cuaresma2020_1_3.jpg",
           "background_image_mb": "",
-          "background_alignment": "center",
+          "background_alignment": "left",
           "background_color": "#fff",
           "fade_in": false,
           "popout": false,
           "parallax": false,
-          "light": true
+          "light": false
         }
       },
       "search-redirects": {
