@@ -1,0 +1,77 @@
+<p style="text-align: center;"><span style="font-family:arial,helvetica,sans-serif;">ORDER {{ order_number }}</span></p>
+
+9 18
+9 18
+<!-- END -->
+
+<p><span style="font-family: arial, helvetica, sans-serif;">Hi {{ customer_first_name }},&nbsp;this email is to confirm that order {{ order_number }} has been delivered. Thank you for shopping with Wild Fork Foods!</span></p>
+
+<p>If you have any questions or concerns about your order, please contact us via our <a href="https://wildforkfoods.com/pages/contact-us">Customer Service Chat</a>, by phone at <a href="tel:18333009453">(833) 300-9453</a> or by email at <a href="mailto:talk@wildforkfoods.com">talk@wildforkfoods.com</a>.</p>
+
+9 18
+9 18
+<!-- END -->
+
+<h4 style="text-align: center;"><span style="font-family:arial,helvetica,sans-serif;">YOUR ORDER WAS DELIVERED ON</span></h4>
+
+
+9 18
+9 18
+<!-- END -->
+
+<p class="delivery-block" style="background-color:#3d3935;width:110px;margin:auto;padding:0 10px;">
+  <span style="font-weight:300">{% current_weekday %}</span><br />
+  <span style="font-weight:700;text-transform: uppercase;">{% current_month_name %}</span><br />
+  <span style="font-weight:700; font-size: 21px;">{% current_day %}</span>
+</p>
+
+
+9 18
+9 18
+<!-- END -->
+
+button block
+
+<!-- END -->
+
+<p style="text-align: center;"><span style="font-family:arial,helvetica,sans-serif;"><a href="https://wildforkfoods.com"><span style="color:#000000;">or Visit Our Site</span></a></span></p>
+
+1   18
+10  18
+
+0 0
+1 0
+
+<!-- END -->
+
+table block
+
+
+<!-- END -->
+
+Google wallet
+
+{% if google_wallet_pass_url != blank %}
+<p style="text-align: center;"><a href="https://pay.google.com/gp/v/save/{{ google_wallet_pass_url }}"><img src="https://cdn.shopify.com/s/files/1/2530/8116/files/SavetoGooglePay-English-Dark.png?18740" width="400" /> </a></p>
+
+<p style="text-align: center;">{% endif %}{% if apple_wallet_pass_url != blank %}</p>
+
+<p style="text-align: center;"><a href="{{ apple_wallet_pass_url }}"><img src="https://cdn.shopify.com/s/files/1/2530/8116/files/Add_to_Apple_Wallet_rgb_US-UK.png?24319" width="150" /> </a></p>
+{% endif %}
+
+9 18
+9 18
+<!-- END -->
+
+
+
+
+
+<p style="text-align: center;"><span style="font-family:arial,helvetica,sans-serif;"><a href="https://wildforkfoods.com"><span style="color:#000000;">or Visit Our Site</span></a></span></p>
+
+
+
+
+partially refunded
+
+<p><span style="font-family: arial, helvetica, sans-serif;">Hi {{ customer_first_name }}, the following items from order {{ order_number }} were refunded at your request. Please allow 5-7 business days for the refund to appear on your credit card statement.</span></p>

@@ -44,6 +44,17 @@
         let pieces = parseInt(unit_pieces);
         let pieces_plurality = pieces === 1 ? 'one' : 'other';
         return `${unit_pieces} ${theme.locales.product.pieces[pieces_plurality]}`;
+      },
+      badge() {
+        let badge = this.hit.tags.find(tag => tag.includes('badge_collection'));
+
+        if(badge) {
+          badge = badge.split('badge_collection:');
+          const imageName = badge[1].toLowerCase().replace(/[^\w\u00C0-\u024f]+/g, "-").replace(/^-+|-+$/g, "");
+
+          return theme.badges[imageName];
+        }
+        return undefined;
       }
     }
   }
