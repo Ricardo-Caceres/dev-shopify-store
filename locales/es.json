@@ -120,7 +120,7 @@
       "text_html": "",
       "delivery_date_time": "Fecha y hora de entrega",
       "delivery_note": "",
-      "delivery_window": "Between {{ window_start }} - {{ window_end }}",
+      "delivery_window": "Entre {{ window_start }} - {{ window_end }}",
       "track_shipment": "Track Shipment",
       "delivered": "Entregada"
     },
@@ -448,7 +448,7 @@
       "order": "Orden",
       "order_details": "Detalles del pedido",
       "item_name": "Item Name",
-      "qty": "Qty",
+      "qty": "Cant",
       "taxes": "Impuestos",
       "order_status": "Order status",
       "status": "Estado de la orden",
@@ -817,7 +817,9 @@
     }
   },
   "date_formats": {
-    "delivery_date": "%a %d %b, %Y"
+    "delivery_date": "%a %d %b, %Y",
+    "ordered_at_date": "%b %d, %Y",
+    "order_delivery_date": "%A, %B %-d"
   },
   "recipes": {
     "title": "Recetas",
