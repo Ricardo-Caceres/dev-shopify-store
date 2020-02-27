@@ -17,7 +17,8 @@
       }
     },
     methods: {
-      toggle() {
+      toggle(e) {
+        e.preventDefault();
         if (!this.on_wishlist) {
           theme.wishlist.addProduct(this.product_handle);
         } else {

@@ -1,4 +1,5 @@
 <div class="product-gallery">
+  {% include 'product__badge' %}
   <div class="product-gallery__inner image-slider js-product-gallery">
     {%- for image in product.images -%}
       {% if image.alt == 'nutritional table' %} {% continue %}{% endif %}

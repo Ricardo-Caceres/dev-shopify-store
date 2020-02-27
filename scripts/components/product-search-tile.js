@@ -44,6 +44,19 @@
         let pieces = parseInt(unit_pieces);
         let pieces_plurality = pieces === 1 ? 'one' : 'other';
         return `${unit_pieces} ${theme.locales.product.pieces[pieces_plurality]}`;
+      },
+      badge() {
+        let badge = this.hit.tags.find(tag => tag.includes('badge_collection'));
+
+        if(badge) {
+          badge = badge.split('badge_collection:');
+          let badgeObj = {
+            name: badge[1].toLocaleLowerCase(),
+            url: theme.badges[badge[1].handleize()]
+          }
+          return badgeObj;
+        }
+        return undefined;
       }
     }
   }
@@ -72,7 +85,8 @@
     delimiters: ['${', '}'],
     data() {
       return {
-        placeholder: theme.assets.product_placeholder_image
+        placeholder: theme.assets.product_placeholder_image,
+        handle: this.hit.handle
       };
     },
     computed: {
