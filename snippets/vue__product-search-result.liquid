@@ -69,6 +69,9 @@
 
         <atc-button :product_id="product_id"></atc-button>
       </form>
+      {%- if customer -%}
+        <toggle-favorite :product_handle="handle"></toggle-favorite>
+      {%- endif -%}
     </div>
   </article>
 </script>
