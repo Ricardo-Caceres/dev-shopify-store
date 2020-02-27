@@ -71,6 +71,7 @@
 //=require partials/tooltip.js
 //=require partials/product__atc.js
 //=require partials/main-search-menu.js
+//=require partials/mobile-search-menu.js
 //=require partials/recipes-ideas.js
 //=require partials/scroll-to.js
 //=require partials/faq.js

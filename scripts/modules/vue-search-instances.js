@@ -49,47 +49,51 @@
     const headerSearchState = {
       query: ''
     };
+    const headerSearch = document.querySelectorAll('.vue-header-search');
 
-    // The main vue instance in the header
-    new Vue({
-      el: '.vue-header-search',
-      data: {
-        hits: [],
-        product_index: DEFAULT_INDEX,
-        article_index: DEFAULT_ARTICLE_INDEX,
-        algolia_client: searchClient,
-        search_state: headerSearchState
-      },
-      computed: {
-        query: {
-          get() {
-            return this.search_state.query;
-          },
-          set(value) {
-            this.search_state.query = value;
+    console.log(headerSearch);
+
+    headerSearch.forEach(search => {
+      new Vue({
+        el: search,
+        data: {
+          hits: [],
+          product_index: DEFAULT_INDEX,
+          article_index: DEFAULT_ARTICLE_INDEX,
+          algolia_client: searchClient,
+          search_state: headerSearchState
+        },
+        computed: {
+          query: {
+            get() {
+              return this.search_state.query;
+            },
+            set(value) {
+              this.search_state.query = value;
+            }
           }
-        }
-      },
-      methods: {
-        // When the user submits the search box, check
-        // if they've entered a keyword that's a candidate
-        // for a redirect, and redirect the user
-        submitSearch(event) {
-          if (!theme.search_redirects) {
-            return;
-          }
-
-          let query = this.query.trim().toLowerCase();
-
-          for (let redirect of theme.search_redirects) {
-            if (redirect.keywords.indexOf(query) > -1) {
-              window.location.href = redirect.url;
-              event.preventDefault();
+        },
+        methods: {
+          // When the user submits the search box, check
+          // if they've entered a keyword that's a candidate
+          // for a redirect, and redirect the user
+          submitSearch(event) {
+            if (!theme.search_redirects) {
               return;
+            }
+
+            let query = this.query.trim().toLowerCase();
+
+            for (let redirect of theme.search_redirects) {
+              if (redirect.keywords.indexOf(query) > -1) {
+                window.location.href = redirect.url;
+                event.preventDefault();
+                return;
+              }
             }
           }
         }
-      }
+      });
     });
 
     /**
