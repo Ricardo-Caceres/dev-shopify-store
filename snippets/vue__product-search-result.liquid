@@ -1,6 +1,7 @@
 <script id="vue-product-search-tile" type="text/x-template">
   <article class="product-tile product-tile--collection" :class="{ 'is-gallery-candidate': is_gallery }">
     <a class="product-tile__link product-tile__gallery-wrapper" :href="'/products/' + hit.handle" :title="hit.title">
+      <img :src="badge.url" :alt="badge.name" class="product-tile__badge" v-if="badge != undefined">
       <ul class="product-tile__gallery">
         <li class="product-tile__gallery-image" v-for="image in images">
           <img :src="placeholder"
