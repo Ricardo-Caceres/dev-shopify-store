@@ -176,7 +176,7 @@
     background-color: $color-primary;
     opacity: 0;
     visibility: hidden;
-    // pointer-events: none;
+    pointer-events: none;
 
     @include transition($transition, opacity, visibility);
 
@@ -253,7 +253,7 @@
     &#{$this}--search-menu {
       opacity: 1;
       visibility: visible;
-      // pointer-events: auto;
+      pointer-events: auto;
     }
   }
 
@@ -265,7 +265,7 @@
 }
 
 .mobile-search-open {
-  .js-mobile-search-open {
+  .header-nav__search-open {
     @include transition($transition, opacity, visibility, width);
 
     width: 0;
@@ -277,5 +277,11 @@
     top: 3rem;
     max-height: calc(100% - 3rem);
     z-index: 0;
+  }
+
+  .header-menu-item--search-mobile-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
   }
 }

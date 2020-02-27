@@ -11,7 +11,6 @@
       const closers = container.querySelectorAll('.js-mobile-search-close');
 
       open.addEventListener('click', event => {
-        // event.preventDefault();
         this.open();
       });
       closers.forEach(close => close.addEventListener('click', this.close.bind(this)));

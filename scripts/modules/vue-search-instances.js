@@ -51,8 +51,6 @@
     };
     const headerSearch = document.querySelectorAll('.vue-header-search');
 
-    console.log(headerSearch);
-
     headerSearch.forEach(search => {
       new Vue({
         el: search,
