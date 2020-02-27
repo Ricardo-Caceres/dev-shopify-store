@@ -264,10 +264,12 @@
   }
 }
 
+.header-nav__menu {
+  @include transition($transition, opacity, visibility, width);
+}
+
 .mobile-search-open {
   .header-nav__search-open {
-    @include transition($transition, opacity, visibility, width);
-
     width: 0;
     opacity: 0;
     visibility: hidden;
