@@ -29,6 +29,10 @@
       </div>
     </form>
     {% if customer %}
+      <div class="vue-pdp-favorites" data-product-handle="{{ line_item.product.handle }}">
+        <toggle-favorite :product_handle="product_handle"></toggle-favorite>
+      </div>
+      {% comment %}
       <button class="account__save-for-later js-save-for-later js-wishlist-toggle js-wishlist-message" data-handle="{{ line_item.product.handle }}">
         {% if favorites contains line_item.product.handle %}
           {{ 'general.favorite.saved' | prepend: lang_var | t }}
@@ -36,6 +40,7 @@
           {{ 'general.favorite.save_for_later' | prepend: lang_var | t }}
         {% endif %}
       </button>
+      {% endcomment %}
     {% endif %}
   </div>
 </div>

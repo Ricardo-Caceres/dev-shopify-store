@@ -590,6 +590,14 @@ section.account__main {
         border: none;
         background-color: $color-neutral2;
       }
+
+      .favorite-toggle {
+        background: rgba($color-white, 0);
+
+        svg {
+          display: none;
+        }
+      }
     }
     span:not(.title) {
       font-weight: 500;

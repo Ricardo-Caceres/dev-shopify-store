@@ -27,17 +27,19 @@
   }
 
   function initFavorites() {
-    const el = document.querySelector(PDP_FAVORITES_SELECTOR);
+    const productSelector = document.querySelectorAll(PDP_FAVORITES_SELECTOR);
 
-    if (!el) {
+    if (!productSelector) {
       return;
     }
 
-    new Vue({
-      el: PDP_FAVORITES_SELECTOR,
-      data: {
-        product_handle: el.dataset.productHandle
-      }
+    productSelector.forEach(productSelector => {
+      new Vue({
+        el: PDP_FAVORITES_SELECTOR,
+        data: {
+          product_handle: productSelector.dataset.productHandle
+        }
+      });
     });
   }
 
