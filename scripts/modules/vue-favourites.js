@@ -2,16 +2,18 @@
   const DEFAULT_INDEX = theme.algolia_config.prefix + 'products';
 
   function init() {
-    if(!document.querySelector('.vue-favourites')) {
+    const favouritesEl = document.querySelectorAll('.vue-favourites');
+
+    if(!favouritesEl.length) {
       return;
     }
+
     const searchClient = algoliasearch(theme.algolia_config.id, theme.algolia_config.key);
-    const favouritesEl = document.querySelectorAll('.vue-favourites');
-      /**
+
+    /**
      * Create the vue instance for the collection page
      * tiles and pagination
      */
-
     for(let favourite of favouritesEl){
       new Vue({
         el: favourite,
