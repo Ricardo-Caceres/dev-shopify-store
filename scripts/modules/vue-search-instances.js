@@ -49,13 +49,11 @@
     const headerSearchState = {
       query: ''
     };
+    const headerSearch = document.querySelectorAll('.vue-header-search');
 
-    const headerSearch = document.querySelector('.vue-header-search');
-
-    if(headerSearch) {
-      // The main vue instance in the header
+    headerSearch.forEach(search => {
       new Vue({
-        el: headerSearch,
+        el: search,
         data: {
           hits: [],
           product_index: DEFAULT_INDEX,
@@ -94,7 +92,7 @@
           }
         }
       });
-    }
+    });
 
     /**
      * A mixin to be used by instances on

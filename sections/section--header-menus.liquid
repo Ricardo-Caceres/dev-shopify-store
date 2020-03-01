@@ -1,6 +1,16 @@
 <nav class="header-nav">
-  <div class="header-nav__menu">
-    <button class="header-nav__menu-item">{%- include 'icon' with 'search' -%}</button>
+  <div class="header-nav__menu js-mobile-container">
+    <button class="header-nav__menu-item header-nav__search-open js-mobile-search-open">{%- include 'icon' with 'search' -%}</button>
+
+    <div class="header-menu-item header-menu-item--search-menu header-menu-item--search-mobile-menu vue-header-search">
+      <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
+      <form class="header-menu-item__search-form" action="/search" method="get" @submit="submitSearch">
+        <input type="text" name="q" placeholder="{{ 'header.search.search' | t }}" v-model="query"/>
+      </form>
+      <button class="header-menu-item__search-close js-mobile-search-close">{%- include 'icon' with 'close' -%}</button>
+      {%- include 'header__search-results' -%}
+    </div>
+
     <a class="header-nav__menu-item" href="/account" title="{{ 'header.account' | t }}">{%- include 'icon' with 'account' -%}</a>
     <button class="header-nav__menu-item js-menu-action" data-menu-action="close">{%- include 'icon' with 'close' -%}</button>
   </div>
