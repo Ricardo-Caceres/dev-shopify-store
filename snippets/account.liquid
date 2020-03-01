@@ -1,6 +1,13 @@
 {% assign favorites = customer.metafields.wishlist.favorites | split: "," %}
 {%- assign favorites_counter = 0 -%}
 
+{%- for product_handle in favorites -%}
+    {%- assign product = all_products[product_handle] -%}
+    {%- unless product == blank -%}
+      {%- assign favorites_counter = favorites_counter | plus: 1 -%}
+    {%- endunless -%}
+  {%- endfor -%}
+
 <style>
   section.account__header {
     {%- if settings.account_dashboard_background_color != blank -%}
@@ -78,14 +85,14 @@
   {%- if favorites != blank -%}
     {%- assign display_limit = 4 -%}
     <div id="favorites_mobile">
-      <ul class="account__list list--favorites js-favorites-list js-favorites-list-mobile">
-        {%- for product_handle in favorites -%}
-          {%- assign product = all_products[product_handle] -%}
-          {%- unless product == blank -%}
-            {%- assign favorites_counter = favorites_counter | plus: 1 -%}
-          {%- endunless -%}
-        {%- endfor -%}
-      </ul>
+      <div class="account__list list--favorites js-favorites-list js-favorites-list-mobile collection__products vue-favourites">
+        <div class="collection__products">
+          <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
+        </div>
+        <div class="account__favourites-pagination">
+          <button class="button" @click="loadMore" v-if="showLoadMore">{{ 'general.pagination.load_more' | t }}</button>
+        </div>
+      </div>
       {%- if favorites.size > display_limit -%}
         <div class="js-show-all account__link--show-more">
           <a>{{ 'customer.show_all' | t }} (<span class="favorites-counter">{{ favorites_counter }}</span>)</a>
@@ -138,10 +145,13 @@
   </div>
   <div id="favorites" class="account__main-content js-tab-content">
     {% if favorites != blank %}
-      <ol class="favorites-list js-favorites-list js-favorites-list-desktop">
-      </ol>
-      <div class="pagination pagination-bottom">
-
+      <div class="js-favorites-list js-favorites-list-desktop vue-favourites">
+        <div class="collection__products">
+          <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
+        </div>
+        <div class="account__favourites-pagination">
+          <button class="button" @click="loadMore" v-if="showLoadMore">{{ 'general.pagination.load_more' | t }}</button>
+        </div>
       </div>
     {% else %}
       <div class="no-items-found">{{ 'general.favorite.no-favorites' | t }}</div>
@@ -365,17 +375,13 @@
     <h3>{{ 'customer.account.my_favorites' | t }}</h3>
     <a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
   </div>
-  <div class="account__flyout-content">
+  <div class="account__flyout-content vue-favourites">
     {% if favorites != blank %}
-      <ol class="favorites-list js-favorites-list js-favorites-list-flyout">
-        {% for product_handle in favorites %}
-          {% assign product = all_products[product_handle] %}
-          {% unless product == blank %}
-          {% endunless %}
-        {% endfor %}
-      </ol>
-      <div class="pagination pagination-bottom">
-
+      <div class="collection__products">
+        <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
+      </div>
+      <div class="account__favourites-pagination">
+        <button class="button" @click="loadMore" v-if="showLoadMore">{{ 'general.pagination.load_more' | t }}</button>
       </div>
     {% else %}
       <div class="no-items-found">{{ 'general.favorite.no-favorites' | t }}</div>

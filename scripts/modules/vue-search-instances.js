@@ -50,47 +50,51 @@
       query: ''
     };
 
-    // The main vue instance in the header
-    new Vue({
-      el: '.vue-header-search',
-      data: {
-        hits: [],
-        product_index: DEFAULT_INDEX,
-        article_index: DEFAULT_ARTICLE_INDEX,
-        algolia_client: searchClient,
-        search_state: headerSearchState
-      },
-      computed: {
-        query: {
-          get() {
-            return this.search_state.query;
-          },
-          set(value) {
-            this.search_state.query = value;
-          }
-        }
-      },
-      methods: {
-        // When the user submits the search box, check
-        // if they've entered a keyword that's a candidate
-        // for a redirect, and redirect the user
-        submitSearch(event) {
-          if (!theme.search_redirects) {
-            return;
-          }
+    const headerSearch = document.querySelector('.vue-header-search');
 
-          let query = this.query.trim().toLowerCase();
-
-          for (let redirect of theme.search_redirects) {
-            if (redirect.keywords.indexOf(query) > -1) {
-              window.location.href = redirect.url;
-              event.preventDefault();
+    if(headerSearch) {
+      // The main vue instance in the header
+      new Vue({
+        el: headerSearch,
+        data: {
+          hits: [],
+          product_index: DEFAULT_INDEX,
+          article_index: DEFAULT_ARTICLE_INDEX,
+          algolia_client: searchClient,
+          search_state: headerSearchState
+        },
+        computed: {
+          query: {
+            get() {
+              return this.search_state.query;
+            },
+            set(value) {
+              this.search_state.query = value;
+            }
+          }
+        },
+        methods: {
+          // When the user submits the search box, check
+          // if they've entered a keyword that's a candidate
+          // for a redirect, and redirect the user
+          submitSearch(event) {
+            if (!theme.search_redirects) {
               return;
+            }
+
+            let query = this.query.trim().toLowerCase();
+
+            for (let redirect of theme.search_redirects) {
+              if (redirect.keywords.indexOf(query) > -1) {
+                window.location.href = redirect.url;
+                event.preventDefault();
+                return;
+              }
             }
           }
         }
-      }
-    });
+      });
+    }
 
     /**
      * A mixin to be used by instances on
@@ -122,226 +126,238 @@
       }
     }
 
-    /**
-     * The vue instance for the product results on
-     * the search page
-     */
-    new Vue({
-      el: '.vue-search-results',
-      mixins: [search_page_mixin],
-      data: {
-        index: DEFAULT_INDEX,
-        hits_per_page: 9
-      },
-      updated() {
-        this.$nextTick(function () {
-          theme.lazy_load_instance.update();
-        });
-      }
-    });
+    const searchResults = document.querySelector('.vue-search-results');
 
-    /**
-     * The vue instance for the article results on
-     * the search page
-     */
-    new Vue({
-      el: '.vue-article-search-results',
-      mixins: [search_page_mixin],
-      data: {
-        index: DEFAULT_ARTICLE_INDEX,
-        hits_per_page: 3
-      }
-    });
-
-    const search_state = new theme.SearchState(searchClient, DEFAULT_INDEX);
-
-    /**
-     * Create the vue instance for the collection page
-     * tiles and pagination
-     */
-    new Vue({
-      el: '.vue-collection-results',
-      data: {
-        handle: theme.collection_search_config.collection,
-        infinite: false,
-        hits: [],
-        hits_count: -1,
-        nbPages: 0,
-        sort_orders: theme.collection_search_config.sort_orders,
-        sort_open: false,
-        menu_open: false,
-        algolia_facets: [],
-        search_state
-      },
-      computed: {
-        page: {
-          get() {
-            return search_state.page + 1;
-          },
-          set(value) {
-            search_state.page = value - 1;
-          }
+    if(searchResults) {
+      /**
+       * The vue instance for the product results on
+       * the search page
+       */
+      new Vue({
+        el: searchResults,
+        mixins: [search_page_mixin],
+        data: {
+          index: DEFAULT_INDEX,
+          hits_per_page: 9
         },
-        index: {
-          get() {
-            return search_state.index;
-          },
-          set(value) {
-            search_state.index = value;
-          }
-        },
-        facets() {
-          return this.search_state.facets;
-        },
-        selected_sort_title() {
-          let current_sort = this.sort_orders.find(sort => sort.index === this.index);
-          return current_sort ? current_sort.title : '';
-        }
-      },
-      created() {
-        // Setup trottled functions
-        this.trottledScrollCheck = $.throttle(250, this.checkScroll);
-        this.trottledURLParamUpdate = $.throttle(250, this.updateParams);
-
-        this.search_state.helper.on('result', (event) => {
-          if (event.results.page === 0 || !this.infinite) {
-            this.scrollIntoView();
-            this.hits = event.results.hits;
-          } else {
-            this.hits = this.hits.concat(event.results.hits);
-          }
-
-          this.hits_count = event.results.nbHits;
-          this.nbPages = event.results.nbPages;
-        });
-
-        this.search_state.helper.on('change', this.trottledURLParamUpdate.bind(this));
-
-        // Trigger the search
-        this.search_state.helper.search();
-      },
-      mounted() {
-        this.id = this._uid;
-
-        this.$scroll_target = $('html, body');
-      },
-      updated() {
-        // Update the lazy load instance to
-        // lazy load the product tile images
-        this.$nextTick(function () {
-          theme.lazy_load_instance.update();
-        });
-      },
-      methods: {
-        next() {
-          this.goToPage(this.page + 1);
-        },
-        previous() {
-          this.goToPage(this.page - 1);
-        },
-        /**
-         * Set a new page to trigger a search
-         * @param {Number} page - New page
-         */
-        goToPage(page) {
-          this.page = theme.utils.coerce(page, 1, this.nbPages);
-        },
-        viewAll() {
-          this.togglePagination(true);
-        },
-        paginate() {
-          this.togglePagination(false);
-        },
-        /**
-         * Set pagination mode and page to trigger a search
-         * @param {Boolean} infinite - Whether infinite mode should be enabled
-         */
-        togglePagination(infinite) {
-          this.infinite = infinite;
-          this.page = 1;
-        },
-        /**
-         * Check if the user's scrolled past the threshold
-         * and load the next page
-         */
-        checkScroll() {
-          if ((window.pageYOffset + window.innerHeight) > (this.$el.offsetTop + this.$el.offsetHeight - 800)) {
-            this.next();
-          }
-        },
-        /**
-         * Update the URL parameters for the current search
-         */
-        updateParams() {
-          theme.utils.setURLParams(this.routingParams(), {
-            clear: true
+        updated() {
+          this.$nextTick(function () {
+            theme.lazy_load_instance.update();
           });
-        },
-        /**
-         * Scroll the main container into view
-         */
-        scrollIntoView() {
-          let top = this.$el.offsetTop;
+        }
+      });
+    }
 
-          if ((window.pageYOffset - top) > window.innerHeight) {
-            this.$scroll_target.animate({
-              scrollTop: top - 200
-            }, 400);
+    const articleSearchResults = document.querySelector('.vue-article-search-results');
+
+    if(articleSearchResults) {
+      /**
+       * The vue instance for the article results on
+       * the search page
+       */
+      new Vue({
+        el: articleSearchResults,
+        mixins: [search_page_mixin],
+        data: {
+          index: DEFAULT_ARTICLE_INDEX,
+          hits_per_page: 3
+        }
+      });
+    }
+
+    const collectionResults = document.querySelector('.vue-collection-results');
+
+    if(collectionResults) {
+      const search_state = new theme.SearchState(searchClient, DEFAULT_INDEX);
+
+      /**
+       * Create the vue instance for the collection page
+       * tiles and pagination
+       */
+      new Vue({
+        el: collectionResults,
+        data: {
+          handle: theme.collection_search_config.collection,
+          infinite: false,
+          hits: [],
+          hits_count: -1,
+          nbPages: 0,
+          sort_orders: theme.collection_search_config.sort_orders,
+          sort_open: false,
+          menu_open: false,
+          algolia_facets: [],
+          search_state
+        },
+        computed: {
+          page: {
+            get() {
+              return search_state.page + 1;
+            },
+            set(value) {
+              search_state.page = value - 1;
+            }
+          },
+          index: {
+            get() {
+              return search_state.index;
+            },
+            set(value) {
+              search_state.index = value;
+            }
+          },
+          facets() {
+            return this.search_state.facets;
+          },
+          selected_sort_title() {
+            let current_sort = this.sort_orders.find(sort => sort.index === this.index);
+            return current_sort ? current_sort.title : '';
           }
         },
-        toggleSortDropdown() {
-          this.sort_open = !this.sort_open;
-        },
-        toggleMenu() {
-          this.menu_open = !this.menu_open;
-        },
-        /**
-         * Compute the current URL parameters as
-         * an object
-         */
-        routingParams() {
-          let params = {};
+        created() {
+          // Setup trottled functions
+          this.trottledScrollCheck = $.throttle(250, this.checkScroll);
+          this.trottledURLParamUpdate = $.throttle(250, this.updateParams);
 
-          if (this.index !== DEFAULT_INDEX) {
-            params.sort = this.index;
-          }
-
-          if (!this.infinite && this.page > 1) {
-            params.page = this.page;
-          }
-
-          let applied_facets = this.facets.reduce((accumulated_facets, current_facet) => {
-            let applied_refinements = current_facet.refinements.reduce((accumulated_refinements, current_refinement) => {
-              if (current_refinement.refined) {
-                accumulated_refinements.push(encodeURIComponent(current_refinement.refinement));
-              }
-              return accumulated_refinements;
-            }, []);
-
-            if (applied_refinements.length > 0) {
-              accumulated_facets.push(`${encodeURIComponent(current_facet.facet)}=${applied_refinements.join(',')}`)
+          this.search_state.helper.on('result', (event) => {
+            if (event.results.page === 0 || !this.infinite) {
+              this.scrollIntoView();
+              this.hits = event.results.hits;
+            } else {
+              this.hits = this.hits.concat(event.results.hits);
             }
 
-            return accumulated_facets;
-          }, []);
+            this.hits_count = event.results.nbHits;
+            this.nbPages = event.results.nbPages;
+          });
 
-          if (applied_facets.length > 0) {
-            params.facets = applied_facets.join(':');
-          }
+          this.search_state.helper.on('change', this.trottledURLParamUpdate.bind(this));
 
-          return params;
-        }
-      },
-      watch: {
-        infinite(value) {
-          if (value) {
-            document.addEventListener('scroll', this.trottledScrollCheck);
-          } else {
-            document.removeEventListener('scroll', this.trottledScrollCheck);
+          // Trigger the search
+          this.search_state.helper.search();
+        },
+        mounted() {
+          this.id = this._uid;
+
+          this.$scroll_target = $('html, body');
+        },
+        updated() {
+          // Update the lazy load instance to
+          // lazy load the product tile images
+          this.$nextTick(function () {
+            theme.lazy_load_instance.update();
+          });
+        },
+        methods: {
+          next() {
+            this.goToPage(this.page + 1);
+          },
+          previous() {
+            this.goToPage(this.page - 1);
+          },
+          /**
+           * Set a new page to trigger a search
+           * @param {Number} page - New page
+           */
+          goToPage(page) {
+            this.page = theme.utils.coerce(page, 1, this.nbPages);
+          },
+          viewAll() {
+            this.togglePagination(true);
+          },
+          paginate() {
+            this.togglePagination(false);
+          },
+          /**
+           * Set pagination mode and page to trigger a search
+           * @param {Boolean} infinite - Whether infinite mode should be enabled
+           */
+          togglePagination(infinite) {
+            this.infinite = infinite;
+            this.page = 1;
+          },
+          /**
+           * Check if the user's scrolled past the threshold
+           * and load the next page
+           */
+          checkScroll() {
+            if ((window.pageYOffset + window.innerHeight) > (this.$el.offsetTop + this.$el.offsetHeight - 800)) {
+              this.next();
+            }
+          },
+          /**
+           * Update the URL parameters for the current search
+           */
+          updateParams() {
+            theme.utils.setURLParams(this.routingParams(), {
+              clear: true
+            });
+          },
+          /**
+           * Scroll the main container into view
+           */
+          scrollIntoView() {
+            let top = this.$el.offsetTop;
+
+            if ((window.pageYOffset - top) > window.innerHeight) {
+              this.$scroll_target.animate({
+                scrollTop: top - 200
+              }, 400);
+            }
+          },
+          toggleSortDropdown() {
+            this.sort_open = !this.sort_open;
+          },
+          toggleMenu() {
+            this.menu_open = !this.menu_open;
+          },
+          /**
+           * Compute the current URL parameters as
+           * an object
+           */
+          routingParams() {
+            let params = {};
+
+            if (this.index !== DEFAULT_INDEX) {
+              params.sort = this.index;
+            }
+
+            if (!this.infinite && this.page > 1) {
+              params.page = this.page;
+            }
+
+            let applied_facets = this.facets.reduce((accumulated_facets, current_facet) => {
+              let applied_refinements = current_facet.refinements.reduce((accumulated_refinements, current_refinement) => {
+                if (current_refinement.refined) {
+                  accumulated_refinements.push(encodeURIComponent(current_refinement.refinement));
+                }
+                return accumulated_refinements;
+              }, []);
+
+              if (applied_refinements.length > 0) {
+                accumulated_facets.push(`${encodeURIComponent(current_facet.facet)}=${applied_refinements.join(',')}`)
+              }
+
+              return accumulated_facets;
+            }, []);
+
+            if (applied_facets.length > 0) {
+              params.facets = applied_facets.join(':');
+            }
+
+            return params;
+          }
+        },
+        watch: {
+          infinite(value) {
+            if (value) {
+              document.addEventListener('scroll', this.trottledScrollCheck);
+            } else {
+              document.removeEventListener('scroll', this.trottledScrollCheck);
+            }
           }
         }
-      }
-    })
+      })
+    }
   }
 
   $(init);
