@@ -328,5 +328,15 @@
         "label": "Algolia Key"
       }
     ]
+  },
+  {
+    "name": "Account settings",
+    "settings": [
+      {
+        "type": "url",
+        "id": "contact_url",
+        "label": "Help Link"
+      }
+    ]
   }
 ]

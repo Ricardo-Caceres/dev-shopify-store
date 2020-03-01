@@ -37,6 +37,7 @@
     "prod_algolia_prefix": "shopify_",
     "prod_algolia_id": "BXPAJMX7R1",
     "prod_algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",
+    "contact_url": "shopify:\/\/pages\/faq",
     "checkout_header_image": "",
     "checkout_logo_image": "shopify:\/\/shop_images\/mm_logorojo.png",
     "checkout_logo_position": "center",

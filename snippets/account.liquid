@@ -204,7 +204,7 @@
         {%- endfor -%}
       </div>
     {%- else -%}
-      <div class="no-items-found">No addresses yet!</div>
+      <div class="no-items-found">{{ 'customer.account.addresses_empty' | t }}</div>
     {%- endif -%}
     <div id="customer_address_new" class="modal-content js-address-modal">
       {% include 'customer_address_form' %}
@@ -261,7 +261,7 @@
       {%- include 'icon' with 'account' -%}
     </div>
     <h3>{{ 'customer.account.view_addresses' | t }}</h3>
-    <a href="">{{ 'customer.account.help' | t }}</a>
+    <a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
   </div>
   <div class="account__flyout-content">
   <!-- Always show default address first -->
