@@ -8,10 +8,16 @@
   });
 
   function init() {
+    const vueBlogSearch = document.querySelector('.vue-blog-search');
+
+    if (!vueBlogSearch) {
+      return;
+    }
+
     const searchClient = algoliasearch(theme.algolia_config.id, theme.algolia_config.key);
 
     new Vue({
-      el: '.vue-blog-search',
+      el: vueBlogSearch,
       delimiters: ['${', '}'],
       data: {
         query: '',

@@ -6,6 +6,14 @@ $center-padding: 28.6%;
   width: 100%;
   margin: 0 auto;
 
+  &__badge {
+    position: absolute;
+    right: 1.25rem;
+    top: 1.25rem;
+    max-width: 25%;
+    z-index: 1;
+  }
+
   &__inner:not(.slick-initialized) .product-gallery__slide:not(:first-child) {
     display: none;
   }
