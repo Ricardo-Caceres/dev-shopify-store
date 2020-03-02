@@ -10,11 +10,17 @@ Objects Referenced:
 {%- endcomment -%}
 
 {% assign product_subtitle = product.metafields.wildfox.product_sub %}
+{% assign product_bundle_ids = product.metafields.wildfox.bundle_product_ids %}
 
 {% include 'product__classes' with base_class: 'product' %}
 <article class="{{ product_classes }}">
   <div class="product__content">
     {%- include 'product__gallery' -%}
+
+    {% comment %} messing around {% endcomment %}
+    {% for bundled in product_bundle_ids %}
+      <br>{{ bundled.product_id }}
+    {% endfor %}
 
     <div class="product__info-wrapper">
       <div class="product__info">
