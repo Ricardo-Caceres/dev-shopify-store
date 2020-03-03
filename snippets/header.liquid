@@ -7,7 +7,8 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-<header class="site-header">
+<header class="site-header js-sticky">
+  {%- section 'announcement-bar' -%}
   <div class="site-header__wrapper js-main-menu js-menu-container js-main-search">
     <{% if template.name == 'index' %}h1{% else %}div{% endif %} class="site-logo">
       {%- section 'header__logo' -%}

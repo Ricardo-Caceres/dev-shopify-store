@@ -17,11 +17,6 @@ Objects Referenced:
   <div class="product__content">
     {%- include 'product__gallery' -%}
 
-    {% comment %} messing around {% endcomment %}
-    {% for bundled in product_bundle_ids %}
-      <br>{{ bundled.product_id }}
-    {% endfor %}
-
     <div class="product__info-wrapper">
       <div class="product__info">
         <div class="product__info-content">

@@ -58,6 +58,7 @@
 // ------------------------------
 // PARTIALS
 // ------------------------------
+//=require partials/announcement-bar.js
 //=require partials/featured-collection.js
 //=require partials/product__gallery.js
 //=require partials/testimonials.js
