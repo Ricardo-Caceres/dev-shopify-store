@@ -145,6 +145,7 @@
   "header": {
     "login": "Inicio",
     "account": "Cuenta",
+    "welcome": "Bienvenido",
     "shop_all": "Ver Todo",
     "trade_area": {
       "loading": "Cargando",

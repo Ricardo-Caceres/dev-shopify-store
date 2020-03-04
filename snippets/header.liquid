@@ -28,14 +28,31 @@ Objects Referenced:
       {%- include 'header__search-results' -%}
     </div>
     {%- include 'header__trade-area' -%}
-    <a class="header-menu-item header-menu-item--account" href="/account">
       {%- unless customer == blank -%}
-        <span class="header-menu-item__copy">{{ 'header.account' | t }}</span>
+        <div class="header-menu-item__logged-in header-menu-item header-menu-item--account">
+          <button class="header-menu__account-menu--button">
+            <span class="header-menu-item__copy header-menu-item__copy--name"><span class="header-menu-item__copy--welcome">{{ 'header.welcome' | t }}</span>{{ customer.name }}</span>
+            <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
+          </button>
+          <div class="header-menu__account-menu">
+            <ul class="header-menu__account-menu--list">
+              {%- for link in linklists.account-menu.links -%}
+                <li class="header-menu__account-menu--list-item">
+                  <a href="{{ link.url }}">{{ link.title }}</a>
+                </li>
+              {%- endfor -%}
+              <li class="header-menu__account-menu--list-item header-menu__account-menu--logout">
+                <a href="/account/logout">{{ 'layout.customer.log_out' | t }}</a>
+              </li>
+            </ul>
+          </div>
+        </div>
       {%- else -%}
-        <span class="header-menu-item__copy">{{ 'header.login' | t }}</span>
+        <a class="header-menu-item header-menu-item--account" href="/account">
+          <span class="header-menu-item__copy">{{ 'header.login' | t }}</span>
+          <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
+        </a>
       {%- endunless -%}
-      <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
-    </a>
     <div class="header-menu-item__cart vue-cart-subtotal-app">
       {%- capture cart_subtotal -%}
         {%- include 'cart__display-subtotal' -%}

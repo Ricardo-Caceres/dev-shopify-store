@@ -169,6 +169,10 @@
     }
   }
 
+  &__logged-in {
+    position: relative;
+  }
+
   &--search-menu {
     grid-row: 1;
     grid-column: 1 / -1;
@@ -260,7 +264,69 @@
   @include mq($from: tablet) {
     &__copy {
       display: block;
+
+      &--name {
+        font-size: 0.75rem;
+        text-align: left;
+        margin-top: -0.125rem;
+      }
+
+      &--welcome {
+        display: block;
+        font-size: 0.625rem;
+      }
     }
+  }
+}
+
+.header-menu__account-menu {
+  position: absolute;
+  top: calc(100% + 4rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20rem;
+  background: $color-primary;
+  display: none;
+
+  @include mq($from: laptop) {
+    top: calc(100% + 1.5rem);
+    width: 18rem;
+  }
+
+  &--open {
+    display: block;
+  }
+
+  &--list {
+    padding: 1rem;
+    margin: 0;
+
+    &-item {
+      list-style-type: none;
+      padding: 0.25rem;
+
+      a {
+        color: $color-white;
+        text-decoration: none;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  &--button {
+    background: none;
+    display: flex;
+
+    span {
+      color: $color-white;
+    }
+  }
+
+  &--logout {
+    margin-top: 1rem;
   }
 }
 

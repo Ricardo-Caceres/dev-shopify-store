@@ -76,6 +76,7 @@
 //=require partials/recipes-ideas.js
 //=require partials/scroll-to.js
 //=require partials/faq.js
+//=require partials/header-account-menu.js
 
 // ------------------------------
 // LEGACY

@@ -70,7 +70,7 @@
     }
 
     @include mq($from: laptop) {
-      padding-left: 1.5em;
+      padding-left: 1.25em;
       margin: 0;
     }
   }
@@ -93,19 +93,20 @@
       border: 0;
       align-items: center;
       padding: 0;
-      margin: 0 1em;
+      margin: 0 0.75em;
       padding-bottom: 1.143em;
       width: auto;
     }
 
     @include mq($from: laptop) {
       padding: 0;
+      margin: 0 0.33em;
     }
   }
 
   &__content {
     background: transparent;
-    padding: 0.714em;
+    padding: 0.25em;
     width: 100%;
   }
 
