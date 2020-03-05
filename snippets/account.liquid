@@ -44,18 +44,90 @@
       </section>
 
       <!-- Addresses Tab -->
-      <section id="addresses" class="account__main-content" :class="{'active': currentTab == 'addresses'}">
-        <h2>addresses</h2>
+      <section id="addresses" class="account__main-content flex-table" :class="{'active': currentTab == 'addresses'}">
+        <h2>Addresses</h2>
+        {%- if customer.addresses.size > 0 -%}
+          <div class="flex-tr">
+            {%- if customer.default_address != blank -%}
+              <div class="flex-td">
+                <div class="account__address-tile">
+                  <div class="wrapper">
+                    <span class="title">{{ 'customer.account.home_address' | t }}</span>
+                    <span class="subtitle">
+                      {{ 'customer.account.for' | t }} {{ customer.default_address.first_name }} {{ customer.default_address.last_name }}
+                    </span>
+                  </div>
+                  <span class="accent title">{{ 'customer.account.primary_address' | t }}</span>
+                  <p>
+                    {% include 'customer_address_format' with address: customer.default_address, phone_number: true %}
+                    <span class="phone-number">{{ customer.default_address.phone }}</span>
+                  </p>
+                  <div class="wrapper btn-container">
+                    <a href="/account" class="btn btn__feature btn-delete-address" onclick="Shopify.CustomerAddress.destroy({{ customer.default_address.id }});return false">{{ 'general.address.delete' | t }}</a>
+                    <button class="btn btn__primary btn-edit-address js-open-modal" data-modal-target="#{{ customer.default_address.id }}">{{ 'general.address.edit' | t }}</button>
+                  </div>
+                </div>
+                <div id="{{ customer.default_address.id }}" class="modal-content js-address-modal">
+                  {% include 'customer_address_form' with address: customer.default_address %}
+                </div>
+              </div>
+            {%- endif -%}
+            {%- for address in customer.addresses -%}
+              {%- unless address == customer.default_address -%}
+                <div class="flex-td">
+                  <div class="account__address-tile">
+                    <div class="wrapper">
+                      <span class="title">{{ 'customer.account.work_address' | t }}</span>
+                      <span class="subtitle">
+                        {{ 'customer.account.for' | t }} {{ address.first_name }} {{ address.last_name }}
+                      </span>
+                    </div>
+                    <p class="address-details">
+                      {% include 'customer_address_format' with address: address, phone_number: true %}
+                      {{ address.phone }}
+                    </p>
+                    <div class="wrapper btn-container">
+                      <a href="/account" class="btn btn__feature btn-delete-address" onclick="Shopify.CustomerAddress.destroy({{ address.id }});return false">{{ 'general.address.delete' | t }}</a>
+                      <button class="btn btn__primary btn-edit-address js-open-modal" data-modal-target="#{{ address.id }}">{{ 'general.address.edit' | t }}</button>
+                    </div>
+                  </div>
+                </div>
+                <div id="{{ address.id }}" class="modal-content js-address-modal">
+                  {% include 'customer_address_form' with address: address %}
+                </div>
+              {%- endunless -%}
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <div class="no-items-found">{{ 'customer.account.addresses_empty' | t }}</div>
+        {%- endif -%}
+        <div id="customer_address_new" class="modal-content js-address-modal">
+          {% include 'customer_address_form' %}
+        </div>
+        <button class="btn btn__primary btn-add-address js-open-modal" data-modal-target="#customer_address_new">{{ 'customer.account.add_new_address' | t }}</button>
       </section>
 
       <!-- History Tab (Previously ordered products) -->
       <section id="history" class="account__main-content" :class="{'active': currentTab == 'history'}">
         <h2>Previous orders</h2>
+        {% include 'orders_previous' %}
       </section>
 
       <!-- Favorite Tab -->
       <section id="favorites" class="account__main-content" :class="{'active': currentTab == 'favorites'}">
         <h2>Favourites</h2>
+        {% if favorites != blank %}
+          <div class="js-favorites-list js-favorites-list-desktop vue-favourites">
+            <div class="collection__products">
+              <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
+            </div>
+            <div class="account__favourites-pagination">
+              <button class="button" @click="loadMore" v-if="showLoadMore">{{ 'general.pagination.load_more' | t }}</button>
+            </div>
+          </div>
+        {% else %}
+          <div class="no-items-found">{{ 'general.favorite.no-favorites' | t }}</div>
+        {% endif %}
       </section>
 
       <!-- Membership Tab -->
