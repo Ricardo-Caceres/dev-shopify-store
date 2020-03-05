@@ -801,3 +801,43 @@ section.account__main {
   text-align: center;
   margin-top: 30px;
 }
+
+
+// New membership code
+.account {
+  display: flex;
+  margin-top: 7.375rem;
+  justify-content: center;
+  background: $color-white;
+  flex-direction: column;
+
+  @include mq($from: tablet-w) {
+    flex-direction: row;
+    margin-top: 4.625rem;
+    overflow: hidden;
+  }
+
+  &__main {
+    width: 100%;
+    margin-left: auto;
+
+    @include mq($from: tablet-w) {
+      margin-left: 18.75rem;
+      width: calc(100% - 20rem);
+      padding: 0 0.625rem;
+    }
+
+    @include mq($from: laptop) {
+      margin-left: 22.125rem;
+      width: calc(100% - 23.375rem);
+    }
+  }
+
+  &__main-content {
+    display: none;
+
+    &.active {
+      display: block;
+    }
+  }
+}
