@@ -46,6 +46,7 @@
 //=require modules/shipping-schedule.js
 //=require modules/search-state.js
 //=require modules/inventory.js
+//=require modules/account-nav.js
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 //=require modules/vue__current-store.js
@@ -55,6 +56,7 @@
 //=require modules/vue-pdp-instances.js
 //=require modules/vue-search-recipes.js
 //=require modules/vue-favourites.js
+//=require modules/vue__account-sidebar.js
 
 // ------------------------------
 // PARTIALS
@@ -76,6 +78,7 @@
 //=require partials/recipes-ideas.js
 //=require partials/scroll-to.js
 //=require partials/faq.js
+//=require partials/generate-qr.js
 
 // ------------------------------
 // LEGACY
