@@ -833,7 +833,8 @@ section.account__main {
     }
   }
 
-  &__main-content {
+  &__main-content,
+  &__main-content.flex-table {
     display: none;
 
     &.active {
