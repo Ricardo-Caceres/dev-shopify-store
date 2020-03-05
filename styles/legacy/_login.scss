@@ -3,36 +3,28 @@
 .account__section--reset-password {
   padding: $gutter;
   text-align: center;
+  background: $color-neutral5;
 
   @include mq-max($bp-md) {
     padding: $gutter $half-gutter;
   }
 
   .container {
-    background-color: white;
     display: flex;
     padding: 50px;
+    justify-content: space-between;
+    max-width: 1080px;
+    margin: 0 auto;
+    flex-wrap: wrap;
 
     @include mq-max($bp-md) {
       display: block;
-      padding: 20px;
+      padding: 0px;
     }
-  }
-
-  .login__seperator {
-    width: 1px;
-    background-color: $color-neutral2;
   }
 
   .errors {
     color: $color-accent;
-
-    &--success {
-      > .errors {
-        color: $color-success;
-        font-weight: bold;
-      }
-    }
   }
 
   .account__address form .input-group {
@@ -75,27 +67,30 @@ main.register,
 main.reset_password {
   display: block;
   padding: 0;
-  margin-top: $header_height_mobile;
+  margin-top: 115px;
 }
 
 .login__tabs {
   display: flex;
 
   &-button {
+    background-color: $color-white;
     flex-basis: 50%;
     border: 0;
     min-width: auto;
+    line-height: 32px;
+    padding: 10px 20px;
 
     &-header {
       margin: 0;
-      font-size: 1.4rem;
+      font-size: 0.875rem;
     }
 
     &:not(.active) {
-      background-color: $color-neutral2;
+      background-color: $color-neutral5;
 
       .login__tabs-button-header {
-        color: $color-neutral4;
+        color: $color-white;
       }
     }
   }
@@ -103,18 +98,19 @@ main.reset_password {
 }
 
 .account__form {
-  flex-basis: 50%;
-  margin-top: 70px;
-  margin-bottom: 30px;
+  width: calc(50% - 10px);
+  padding: 70px 0 55px;
+  background: $color-white;
 
   @include mq-max($bp-md) {
-    margin-top: 10px;
+    width: auto;
+    padding: 70px 20px 30px;
   }
 }
 
 .account__form--login {
   @include mq-max($bp-md) {
-    margin-top: 50px;
+    margin-top: 0px;
   }
 }
 
@@ -123,7 +119,7 @@ main.reset_password {
 }
 
 .account__form--recovery-link {
-  margin-top: 12px;
+  margin-top: 13px;
   margin-bottom: 50px;
 
   & > a {
@@ -188,11 +184,40 @@ main.reset_password {
 
 // Set the default open tab on mobile
 @include mq-max($bp-md) {
-  .login:not(.login--register_page) .account__form--register {
+  .js-login-page:not(.login--register_page) .account__form--register {
     display: none;
   }
 
-  .login.login--register_page .account__form--login {
+  .js-login-page.login--register_page .account__form--login {
     display: none;
   }
+}
+
+// Account Login Header
+.account__section--header {
+  color: $color-white;
+  margin-top: 50px;
+
+  @include mq-max($bp-md) {
+    margin: 0 0 50px;
+  }
+}
+
+.account__icon {
+  background: $color-white;
+  border-radius: 100%;
+}
+
+.account__title {
+  margin: 5px 0 10px;
+}
+
+.account__subtitle {
+  max-width: 485px;
+  margin: 0 auto;
+}
+
+// Account Login Footer
+.account__cta-footer {
+  margin: 25px 0 70px;
 }
