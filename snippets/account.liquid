@@ -1,3 +1,13 @@
+{% assign favorites = customer.metafields.wishlist.favorites | split: "," %}
+{%- assign favorites_counter = 0 -%}
+
+{%- for product_handle in favorites -%}
+  {%- assign product = all_products[product_handle] -%}
+  {%- unless product == blank -%}
+    {%- assign favorites_counter = favorites_counter | plus: 1 -%}
+  {%- endunless -%}
+{%- endfor -%}
+
 <style>
   section.account__header {
     {%- if settings.account_dashboard_background_color != blank -%}
@@ -17,8 +27,11 @@
   <div class="account__main">
     <div class="account__main-container">
       <!-- Order Tab -->
-      <section id="orders" class="account__main-content flex-table" :class="{'active': currentTab == 'orders'}">
-        <h1>Orders section</h1>
+      <section id="orders" class="account__main-content flex-table js-tab-content" :class="{'active': currentTab == 'orders'}">
+        <i class="account__main-icon">
+          {%- include 'icon' with 'cart' -%}
+        </i>
+        <h2>{{ 'customer.account.orders.title' | t }}</h2>
         {%- if customer.orders_count > 0 -%}
           <div class="flex-thead">
             <div class="flex-tr">
@@ -45,7 +58,10 @@
 
       <!-- Addresses Tab -->
       <section id="addresses" class="account__main-content flex-table" :class="{'active': currentTab == 'addresses'}">
-        <h2>Addresses</h2>
+        <i class="account__main-icon">
+          {%- include 'icon' with 'location--pin' -%}
+        </i>
+        <h2>{{ 'customer.account.view_addresses' | t }}</h2>
         {%- if customer.addresses.size > 0 -%}
           <div class="flex-tr">
             {%- if customer.default_address != blank -%}
@@ -109,16 +125,25 @@
 
       <!-- History Tab (Previously ordered products) -->
       <section id="history" class="account__main-content" :class="{'active': currentTab == 'history'}">
-        <h2>Previous orders</h2>
+        <i class="account__main-icon">
+          {%- include 'icon' with 'bubble' -%}
+        </i>
+        <h2>{{ 'customer.account.orders.previously_ordered' | t }}</h2>
         {% include 'orders_previous' %}
       </section>
 
       <!-- Favorite Tab -->
       <section id="favorites" class="account__main-content" :class="{'active': currentTab == 'favorites'}">
-        <h2>Favourites</h2>
+        <i class="account__main-icon">
+          {%- include 'icon' with 'heart' -%}
+        </i>
+        <h2>{{ 'customer.account.my_favorites' | t }}</h2>
         {% if favorites != blank %}
           <div class="js-favorites-list js-favorites-list-desktop vue-favourites">
             <div class="collection__products">
+              {% for favorite in favorites %}
+                {{ favorite }}
+              {% endfor %}
               <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
             </div>
             <div class="account__favourites-pagination">
@@ -132,12 +157,18 @@
 
       <!-- Membership Tab -->
       <section id="membership" class="account__main-content" :class="{'active': currentTab == 'membership'}">
-        <h2>Membership</h2>
+        <i class="account__main-icon">
+          {%- include 'icon' with 'account' -%}
+        </i>
+        <h2>{{ 'customer.account.my_membership' | t }}</h2>
       </section>
 
       <!-- Communication Preferences Tab -->
       <section id="communication" class="account__main-content" :class="{'active': currentTab == 'communication'}">
-        <h2>Communication</h2>
+        <i class="account__main-icon">
+          {%- include 'icon' with 'bubble' -%}
+        </i>
+        <h2>{{ 'customer.account.communication_preferences' | t }}</h2>
       </section>
     </div>
   </div>
