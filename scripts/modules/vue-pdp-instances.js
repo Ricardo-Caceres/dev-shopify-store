@@ -27,15 +27,11 @@
   }
 
   function initFavorites() {
-    const productSelector = document.querySelectorAll(PDP_FAVORITES_SELECTOR);
+    const productSelectors = document.querySelectorAll(PDP_FAVORITES_SELECTOR);
 
-    if (!productSelector) {
-      return;
-    }
-
-    productSelector.forEach(productSelector => {
+    productSelectors.forEach(productSelector => {
       new Vue({
-        el: PDP_FAVORITES_SELECTOR,
+        el: productSelector,
         data: {
           product_handle: productSelector.dataset.productHandle
         }
