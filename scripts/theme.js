@@ -89,3 +89,4 @@
 //=require legacy/login.js
 //=require legacy/serving-toggle.js
 //=require legacy/product-slider.js
+//=require legacy/communication-preferences.js

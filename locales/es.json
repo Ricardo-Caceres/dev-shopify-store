@@ -399,7 +399,25 @@
       "my_membership": "Mi membresia",
       "favorites_list": "Lista de mis favoritos ",
       "communication_preferences": "Preferencia de comunicacion",
-      "show_all": "Show all",
+      "communication_preferences_form": {
+        "email_input": "Email",
+        "phone_input": "Número de teléfono móvil",
+        "email_subscription": {
+          "title": "Suscríbase a la comunicación por correo electrónico",
+          "option1": "Información de pedidos, facturación y envío",
+          "option2": "¡Promociones, anuncios de nuevos productos, recetas y más!"
+        },
+        "sms_subscription": {
+          "title": "Suscríbase a las notificaciones por SMS",
+          "option1": "Envíame mensajes de texto a este número"
+        },
+        "buttons": {
+          "save": "Salvar",
+          "cancel": "Cancelar"
+        },
+        "success": "Gracias, sus preferencias de comunicación se actualizaron con éxito."
+      },
+      "show_all": "Mostrar todo",
       "problems_questions": "Problemas y dudas",
       "orders": {
         "title": "Mis pedidos",

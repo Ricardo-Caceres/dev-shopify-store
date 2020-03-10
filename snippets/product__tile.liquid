@@ -24,11 +24,11 @@ Objects Referenced:
       {%- for image in thumbnail_images -%}
         <li class="product-tile__gallery-image">
 
-          <img src="{{ product.featured_image | img_url: '500x500' }}"
+          <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
             class="product-tile__image product-tile__image--lazyload js-lazy-load"
             data-src="{{ image | img_url: '500x500', crop: 'center' }}"
             alt="{{ product.title | escape }} - {{ image.alt | escape }}"/>
-          <img src="{{ product.featured_image | img_url: '500x500' }}"
+          <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
             class="product-tile__image product-tile__image--placeholder"
             alt="{{ product.title | escape }} - {{ image.alt | escape }}"/>
         </li>
