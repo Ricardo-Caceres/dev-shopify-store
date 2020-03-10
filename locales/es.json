@@ -120,7 +120,7 @@
       "text_html": "",
       "delivery_date_time": "Fecha y hora de entrega",
       "delivery_note": "",
-      "delivery_window": "Between {{ window_start }} - {{ window_end }}",
+      "delivery_window": "Entre {{ window_start }} - {{ window_end }}",
       "track_shipment": "Track Shipment",
       "delivered": "Entregada"
     },
