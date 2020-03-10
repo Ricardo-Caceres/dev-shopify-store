@@ -17,23 +17,24 @@
   <div class="account__main">
     <div class="account__main-container">
       <!-- Order Tab -->
-      <section id="orders" class="account__main-content" :class="{'active': currentTab == 'orders'}">
-        <h1>Orders section</h1>
+      <section id="orders" class="account__main-content" :class="{'active flex-table': currentTab == 'orders'}">
+        {% include 'account-orders' %}
       </section>
 
       <!-- Addresses Tab -->
-      <section id="addresses" class="account__main-content" :class="{'active': currentTab == 'addresses'}">
-        <h2>addresses</h2>
+      <section id="addresses" class="account__main-content" :class="{'active flex-table': currentTab == 'addresses'}">
+        {% include 'account-addresses' %}
       </section>
 
       <!-- History Tab (Previously ordered products) -->
-      <section id="history" class="account__main-content" :class="{'active': currentTab == 'history'}">
-        <h2>Previous orders</h2>
+      <section id="history" class="account__main-content" :class="{'active flex-table': currentTab == 'history'}">
+        {% include 'orders_previous'  %}
       </section>
 
       <!-- Favorite Tab -->
       <section id="favorites" class="account__main-content" :class="{'active': currentTab == 'favorites'}">
         <h2>Favourites</h2>
+        <favourites/>
       </section>
 
       <!-- Membership Tab -->

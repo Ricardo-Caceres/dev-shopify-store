@@ -15,13 +15,6 @@
         navHeight: 0,
         currentTabTitle: ''
       },
-      computed: {
-        test: function() {
-          const currentEl = document.querySelector(`.account__sidebar--link[data-section="${this.currentTab}"]`);
-
-          return 'lol';
-        },
-      },
       mounted: function () {
         this.$nextTick(function () {
           const params = theme.utils.getURLParams() || {};

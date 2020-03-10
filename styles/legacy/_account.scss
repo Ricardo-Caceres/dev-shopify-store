@@ -786,7 +786,7 @@ section.account__main {
 }
 .no-items-found {
   text-align: center;
-  margin: 0 auto;
+  margin: 0 auto 30px;
 }
 .favorite-product--hide {
   display: none;
@@ -800,6 +800,7 @@ section.account__main {
 .account__favourites-pagination {
   text-align: center;
   margin-top: 30px;
+  margin-bottom: 30px;
 }
 
 
@@ -820,6 +821,7 @@ section.account__main {
   &__main {
     width: 100%;
     margin-left: auto;
+    min-height: 60vh;
 
     @include mq($from: tablet-w) {
       margin-left: 18.75rem;

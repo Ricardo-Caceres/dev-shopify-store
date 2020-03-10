@@ -24,6 +24,7 @@
 //=require components/article-search-tile.js
 //=require components/search-facet-dropdown.js
 //=require components/blog-article.js
+//=require components/favourites.js
 //=require components/toggle-favorite.js
 
 // ------------------------------
@@ -55,7 +56,6 @@
 //=require modules/vue__store-finder.js
 //=require modules/vue-pdp-instances.js
 //=require modules/vue-search-recipes.js
-//=require modules/vue-favourites.js
 //=require modules/vue__account-sidebar.js
 
 // ------------------------------
