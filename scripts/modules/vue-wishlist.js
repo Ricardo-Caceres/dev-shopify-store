@@ -22,7 +22,7 @@
          * @param {String} product_handle - Product to add
          */
         addProduct(product_handle) {
-          if (this.wishlist.indexOf(product_handle) >= 0) {
+          if (this.wishlist.indexOf(product_handle) >= 0 || !product_handle) {
             return;
           }
 

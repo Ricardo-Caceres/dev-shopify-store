@@ -1,7 +1,12 @@
 ((theme, $) => {
   function init() {
+    const vueStoreFinder = document.querySelector('.vue-store-finder');
+
+    if(!vueStoreFinder) {
+      return;
+    }
     new Vue({
-      el: '.vue-store-finder',
+      el: vueStoreFinder,
       delimiters: ['${', '}'],
       data: {
         address: theme.customer.zip,

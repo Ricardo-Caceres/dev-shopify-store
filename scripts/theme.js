@@ -49,11 +49,12 @@
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 //=require modules/vue__current-store.js
+//=require modules/vue-wishlist.js
 //=require modules/vue-search-instances.js
 //=require modules/vue__store-finder.js
-//=require modules/vue-wishlist.js
 //=require modules/vue-pdp-instances.js
 //=require modules/vue-search-recipes.js
+//=require modules/vue-favourites.js
 
 // ------------------------------
 // PARTIALS
@@ -71,6 +72,7 @@
 //=require partials/tooltip.js
 //=require partials/product__atc.js
 //=require partials/main-search-menu.js
+//=require partials/mobile-search-menu.js
 //=require partials/recipes-ideas.js
 //=require partials/scroll-to.js
 //=require partials/faq.js
