@@ -400,7 +400,31 @@
       "my_membership": "My Membership",
       "favorites_list": "Lista de mis favoritos ",
       "communication_preferences": "Communication Preferences",
-      "announcement_bar": "Welcome {{ first_name }} - Membership qualifies you for a special delivery rate",
+      "communication_preferences_form": {
+        "email_input": "Email",
+        "phone_input": "Mobile Phone Number",
+        "email_subscription": {
+          "title": "Subscribe to Email Communication",
+          "option1": "Order, Billing and Shiping information",
+          "option2": "Promotions, new product announcements, recipes, and more!"
+        },
+        "sms_subscription": {
+          "title": "Subscribe to SMS notifications",
+          "option1": "Send me text messages to this number"
+        },
+        "buttons": {
+          "save": "Save",
+          "cancel": "Cancel"
+        },
+        "success": "Thank you, your communication preferences were succesfully updated."
+      },
+      "communication_preferences_modal": {
+        "title": "Do you want to save the changes you made?",
+        "body": "Selecting \"Don't Save\" will discard your changes.",
+        "button_save": "Save",
+        "button_cancel": "Don't save"
+      },
+      "announcement_bar": "Welcome {{ first_name }} - Membership qualifies you for FREE Delivery",
       "show_all": "Show all",
       "problems_questions": "Problemas y dudas",
       "orders": {

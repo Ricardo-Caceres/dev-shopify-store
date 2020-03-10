@@ -1,0 +1,13 @@
+<h2 class="account-header">
+  {% if icon_class != blank %}
+    <i class="account-header__icon icon icon-{{ icon_class }}"></i>
+  {% endif %}
+
+  {% if content != blank %}
+    <span class="account-header__title">{{ content }}</span>
+  {% endif %}
+
+  {% if small_text != blank %}
+    <div class="account-header__body">{{ small_text }}</div>
+  {% endif %}
+</h2>

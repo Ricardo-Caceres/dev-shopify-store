@@ -1,0 +1,89 @@
+{% assign header_title = 'customer.account.communication_preferences' | t %}
+{% assign email_input = 'customer.account.communication_preferences_form.email_input' | t %}
+{% assign phone_input = 'customer.account.communication_preferences_form.phone_input' | t %}
+{% assign email_subscription_title = 'customer.account.communication_preferences_form.email_subscription.title' | t %}
+{% assign email_subscription_option1 = 'customer.account.communication_preferences_form.email_subscription.option1' | t %}
+{% assign email_subscription_option2 = 'customer.account.communication_preferences_form.email_subscription.option2' | t %}
+{% assign sms_subscription_title = 'customer.account.communication_preferences_form.sms_subscription.title' | t %}
+{% assign sms_subscription_option1 = 'customer.account.communication_preferences_form.sms_subscription.option1' | t %}
+{% assign button_save = 'customer.account.communication_preferences_form.buttons.save' | t %}
+{% assign button_cancel = 'customer.account.communication_preferences_form.buttons.cancel' | t %}
+{% assign form_success = 'customer.account.communication_preferences_form.success' | t %}
+{% comment %} Modal {% endcomment %}
+{% assign modal_title = 'customer.account.communication_preferences_modal.title' | t %}
+{% assign modal_body = 'customer.account.communication_preferences_modal.body' | t %}
+{% assign modal_button_save = 'customer.account.communication_preferences_modal.button_save' | t %}
+{% assign modal_button_cancel = 'customer.account.communication_preferences_modal.button_cancel' | t %}
+
+<script id="vue-communication-preferences" type="text/x-template">
+  <div class="communication-preferences">
+    <form class="communication-preferences__form js-communications-preferences-form" action="">
+      <div class="communication-preferences__settings-container communication-preferences__form--success js-form-success">
+        <h2>{{ form_success }}</h2>
+      </div>
+
+      {% comment %} Email Input {% endcomment %}
+      <div class="communication-preferences__input-group input-group">
+        <input type="email"
+          name="email"
+          id="communication-preferences-email"
+          class="text-input{% if form.errors contains 'email' %} input-error{% endif %} js-input"
+          spellcheck="true"
+          autocomplete="on"
+          autocapitalize="off"
+          value="{% if customer.email %}{{ customer.email }}{% endif %}"
+          data-initial-value="{% if customer.email %}{{ customer.email }}{% endif %}"
+          disabled />
+        <label for="communication-preferences-email text__medium">{{ email_input }}</label>
+      </div>
+
+      {% comment %} Email Communication Settings {% endcomment %}
+      <div class="communication-preferences__settings-container">
+        <h2 class="communication-preferences__settings-title">{{ email_subscription_title }}</h2>
+        <div class="communication-preferences__input-group--checkbox input-group--checkbox">
+          <input
+            type="checkbox"
+            name="email-option1"
+            id="email-option1"
+            class="communication-preferences__input js-set-default-checkbox"
+            data-default="checked"
+            checked
+            data-initial-value="true"
+            disabled="disabled" />
+          <label class="communication-preferences__label" id="label-email-option1" for="email-option1">{{ email_subscription_option1 }}</label>
+        </div>
+        <div class="communication-preferences__input-group--checkbox input-group--checkbox">
+          <input
+            type="checkbox"
+            name="email-option2"
+            id="email-option2"
+            class="communication-preferences__input js-set-default-checkbox"
+            data-default="checked"
+            checked
+            data-initial-value="true" />
+          <label class="communication-preferences__label" id="label-email-option2" for="email-option2">{{ email_subscription_option2 }}</label>
+        </div>
+      </div>
+
+      <div class="communication-preferences__btns">
+        <button type="submit" class="btn btn__primary js-save-communication-preferences">{{ button_save }}</button>
+        <button type="button" class="btn btn__feature js-cancel-communication-preferences">{{ button_cancel }}</button>
+      </div>
+    </form>
+
+    <div class="communication-preferences__modal js-modal-communication-preferences" data-modal-index="communication-preferences" data-modal-options='{ "closeOnEscape": false, "closeOnOverlayClick": false }'>
+      <button type="button" class="modal-close js-close-modal">
+        {% include 'icon' with 'close' %}
+      </button>
+
+      <div class="communication-preferences__modal-content">
+        <h3 class="communication-preferences__modal-title">{{ modal_title }}</h3>
+        <p class="communication-preferences__modal-body">{{ modal_body }}</p>
+        <div class="communication-preferences__btns">
+          <button type="submit" class="btn btn__primary js-save-communication-preferences">{{ modal_button_save }}</button>
+          <button type="button" class="btn btn__feature js-dontsave-communication-preferences">{{ modal_button_cancel }}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</script>
