@@ -64,6 +64,14 @@
       }
     }
 
+    &--twitter {
+      &:hover {
+        @include mq($from: laptop) {
+          background-color: $color-twitter;
+        }
+      }
+    }
+
     svg {
       height: 1.438em;
 
