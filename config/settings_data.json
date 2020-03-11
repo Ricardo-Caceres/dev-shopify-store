@@ -131,19 +131,19 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Deliciosos pescados y mariscos para una velada romántica",
-              "image": "shopify:\/\/shop_images\/card-1.png",
-              "link": "shopify:\/\/collections\/pescados-y-mariscos",
-              "button_text": "Ver todos",
+              "title": "La mejor guarnición para tus platillos en familia",
+              "image": "shopify:\/\/shop_images\/80350-256_-_Mezcla_California_La_Huerta_crudo_alta.jpg",
+              "link": "shopify:\/\/collections\/verduras",
+              "button_text": "Ver todas",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "La mejor variedad de aves para darle sabor a tu noche especial",
-              "image": "shopify:\/\/shop_images\/card-2_2.png",
-              "link": "shopify:\/\/collections\/aves",
+              "title": "Sazonadores tu rubs para ponerle mas sabor al asado",
+              "image": "shopify:\/\/shop_images\/80180-70_-_Rub_Sazonador_Sal_Parrillera_crudo_opt.jpg",
+              "link": "shopify:\/\/collections\/salsas-y-condimentos",
               "button_text": "Ver todos",
               "button_style": ""
             }
@@ -185,7 +185,7 @@
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
@@ -198,9 +198,9 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Las sugerencias del Chef",
-          "featured_collection": "sugerencias-del-chef",
-          "button_link": "shopify:\/\/collections\/saludable-a-precio-bajo",
+          "title": "La compañía perfecta para tu parrillada",
+          "featured_collection": "bebidas",
+          "button_link": "shopify:\/\/collections\/bebidas",
           "button_text": "Ver todos los productos",
           "button_style": "",
           "product_limit": 12,
@@ -230,7 +230,7 @@
           "1576078789079-0": {
             "type": "heading",
             "settings": {
-              "heading": "Parrilladas Inolvidables",
+              "heading": "Todos los cortes que necesitas",
               "style": "hero"
             }
           },
@@ -252,7 +252,7 @@
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
@@ -308,8 +308,8 @@
           "recently_ordered_count_desc": true,
           "price_asc": true,
           "price_desc": true,
-          "published_at_desc": true,
-          "published_at_asc": true,
+          "published_at_desc": false,
+          "published_at_asc": false,
           "title_asc": true,
           "title_desc": true
         }
@@ -460,15 +460,15 @@
           "1578499074317-0": {
             "type": "heading",
             "settings": {
-              "heading": "<span style=\"color:#000000;\">Lo nuestro fue amor a primera vista<\/span>",
+              "heading": "Amarás nuestro sabor a mar.",
               "style": "hero"
             }
           },
           "1578499074317-2": {
             "type": "button",
             "settings": {
-              "button_text": "Prepara lo mejor esta fecha",
-              "button_link": "shopify:\/\/collections\/te-amo-meatme®",
+              "button_text": "Pesca lo mejor de la  temporada aquí",
+              "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
               "button_style": ""
             }
           }
@@ -478,14 +478,14 @@
           "1578499074317-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/fondo-14feb-ecom_6.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner-cuaresma2020_1_3.jpg",
           "background_image_mb": "",
-          "background_alignment": "center",
+          "background_alignment": "left",
           "background_color": "#fff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
-          "light": true
+          "light": false
         }
       },
       "search-redirects": {
