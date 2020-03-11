@@ -279,6 +279,20 @@
   }
 }
 
+.header-menu__account-caret {
+  margin-top: 0.25rem;
+  
+  svg {
+    width: 1rem;
+    height: 1rem;
+    transition: $transition;
+  }
+
+  &--open svg {
+    transform: rotate(180deg);
+  }
+}
+
 .header-menu__account-menu {
   position: absolute;
   top: calc(100% + 4rem);

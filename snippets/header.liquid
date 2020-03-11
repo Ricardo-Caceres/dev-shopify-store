@@ -33,6 +33,7 @@ Objects Referenced:
           <button class="header-menu__account-menu--button">
             <span class="header-menu-item__copy header-menu-item__copy--name"><span class="header-menu-item__copy--welcome">{{ 'header.welcome' | t }}</span>{{ customer.name }}</span>
             <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
+            <span class="header-menu__account-caret">{%- include 'icon' with 'down-arrow' -%}</span>
           </button>
           <div class="header-menu__account-menu">
             <ul class="header-menu__account-menu--list">
@@ -49,7 +50,7 @@ Objects Referenced:
         </div>
       {%- else -%}
         <a class="header-menu-item header-menu-item--account" href="/account">
-          <span class="header-menu-item__copy">{{ 'header.login' | t }}</span>
+          <span class="header-menu-item__copy header-menu-item__copy--name"><span class="header-menu-item__copy--welcome">{{ 'header.welcome' | t }}</span>{{ 'header.join' | t }}</span>
           <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
         </a>
       {%- endunless -%}
