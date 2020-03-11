@@ -9,37 +9,36 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-<form action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8" method="POST" class="form form--contact">
+<form id="ContactForm" action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8" method="POST" class="form form--contact">
   <input type=hidden name="orgid" value="00D1U000000qjH9">
   <input type=hidden name="retURL" value="http://www.meatme.mx/contacto">
 
   <div class="form__field">
-    <label for="name">Tu nombre</label>
+    <label for="name">{{ 'contact.form.name' | t }}</label>
     <input  id="name" maxlength="80" name="name" size="20" type="text" /><br>
   </div>
 
   <div class="form__field">
-    <label for="email">Tu email</label>
+    <label for="email">{{ 'contact.form.email' | t }}</label>
     <input  id="email" maxlength="80" name="email" size="20" type="text" /><br>
   </div>
 
   <div class="form__field">
-    <label for="phone">Tu teléfono</label>
+    <label for="phone">{{ 'contact.form.phone' | t }}</label>
     <input  id="phone" maxlength="40" name="phone" size="20" type="text" /><br>
   </div>
 
   <div class="form__field">
-    <label for="subject">Asunto</label>
+    <label for="subject">{{ 'contact.form.subject' | t }}</label>
     <input  id="subject" maxlength="80" name="subject" size="20" type="text" /><br>
   </div>
 
   <div class="form__field">
-    <label for="description">Mensaje</label>
+    <label for="description">{{ 'contact.form.message' | t }}</label>
     <textarea name="description"></textarea><br>
   </div>
 
   <div class="form__actions">
     <button type="submit">{{ 'contact.form.submit' | t }}</button>
   </div>
-
 </form>
