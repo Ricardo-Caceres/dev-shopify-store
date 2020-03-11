@@ -2111,8 +2111,8 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 					fulfillmentInfo = {
 						type: theme.checkout.attributes.fulfillment_type === "in_store_pickup" ? "pick-up" : theme.checkout.attributes.fulfillment_type === "local" ? "local" : "",
 						date: DAYS_OF_THE_WEEK[fulfillmentDateStart.getDay()] + ' ' + fulfillmentDateStart.getDate() + ' ' + MONTHS_OF_THE_YEAR[fulfillmentDateStart.getMonth()] + ', ' + fulfillmentDateStart.getFullYear(),
-						start_time: fulfillmentDateStart.toLocaleString('es-MX', { hour: 'numeric', hour12: true }),
-						end_time: fulfillmentDateEnd.toLocaleString('es-MX', { hour: 'numeric', hour12: true })
+						start_time: fulfillmentDateStart.toLocaleString('es-MX', { hour: 'numeric', hour12: true, timeZone: 'America/Mexico_City' }),
+						end_time: fulfillmentDateEnd.toLocaleString('es-MX', { hour: 'numeric', hour12: true, timeZone: 'America/Mexico_City' })
 					};
 				}
 				return fulfillmentInfo;
