@@ -31,11 +31,15 @@
   }
 
   &-content {
-    .account__membership-section {
-      padding: 4.375rem 1rem;
+    .account__membership {
+      &-section {
+        &:nth-child(even) {
+          background-color: $color-neutral2;
+        }
+      }
 
-      &:nth-child(even) {
-        background-color: $color-neutral2;
+      &-container {
+        padding: 4.375rem 1rem;
       }
     }
   }

@@ -1,44 +1,48 @@
-{% if section.settings.icon != blank %}
-	<p class="account__main-icon icon icon-{{ section.settings.icon }}"></p>
-{% endif %}
+{% if section.settings.show_section == true %}
+  <div class="account__membership-container">
+    {% if section.settings.icon != blank %}
+    	<p class="account__main-icon icon icon-{{ section.settings.icon }}"></p>
+    {% endif %}
 
-{% if section.settings.section_title != blank %}
-	<h2 class="account__main-title">{{ section.settings.section_title }}</h2>
-{% endif %}
+    {% if section.settings.section_title != blank %}
+    	<h2 class="account__main-title">{{ section.settings.section_title }}</h2>
+    {% endif %}
 
-<div class="account__main-body">{{ section.settings.section_subtitle }}</div>
+    <div class="account__main-body">{{ section.settings.section_subtitle }}</div>
 
-<div class="grid-layout">
-{% for block in section.blocks %}
+    <div class="grid-layout">
+    {% for block in section.blocks %}
 
-	{% assign heading = block.settings.heading %}
-	{% assign text = block.settings.text %}
-	{% assign icon_size = block.settings.icon_size %}
-	{% assign icon_size_mobile = block.settings.icon_size_mobile %}
-	{% assign icon = block.settings.icon %}
+    	{% assign heading = block.settings.heading %}
+    	{% assign text = block.settings.text %}
+    	{% assign icon_size = block.settings.icon_size %}
+    	{% assign icon_size_mobile = block.settings.icon_size_mobile %}
+    	{% assign icon = block.settings.icon %}
 
 
-	<div id="block_{{ block.id }}" class="grid-layout__block">
-		{% if icon %}
-			<i class="grid-layout__block--icon icon icon-{{ icon }}"></i>
-		{% endif %}
-		{% if heading != blank %}
-			<h2 class="grid-layout__block--title">{{ heading }}</h2>
-		{% endif %}
-		{% if text != blank %}
-			<div class="grid-layout__block--body">{{ text }}</div>
-		{% endif %}
-	</div>
+    	<div id="block_{{ block.id }}" class="grid-layout__block">
+    		{% if icon %}
+    			<i class="grid-layout__block--icon icon icon-{{ icon }}"></i>
+    		{% endif %}
+    		{% if heading != blank %}
+    			<h2 class="grid-layout__block--title">{{ heading }}</h2>
+    		{% endif %}
+    		{% if text != blank %}
+    			<div class="grid-layout__block--body">{{ text }}</div>
+    		{% endif %}
+    	</div>
 
-{% endfor %}
-</div>
+    {% endfor %}
+    </div>
 
-{% if button_text != blank and button_link %}
-	<div class="grid-layout__cta-container">
-		<a href="{% if open_chat_box %}#live-chat{% else %}{{ button_link }}{% endif %}" class="grid-layout__cta btn btn__{{ button_style }}{% unless button_inline %} btn--single{% endunless %}">
-			{{ button_text }}
-		</a>
-	</div>
+    {% if button_text != blank and button_link %}
+    	<div class="grid-layout__cta-container">
+    		<a href="{% if open_chat_box %}#live-chat{% else %}{{ button_link }}{% endif %}" class="grid-layout__cta btn btn__{{ button_style }}{% unless button_inline %} btn--single{% endunless %}">
+    			{{ button_text }}
+    		</a>
+    	</div>
+    {% endif %}
+  </div>
 {% endif %}
 
 {% schema %}
@@ -336,10 +340,10 @@
 				]
 			},
 			{
-				"type": "color",
-				"id": "background_color",
-				"label": "Background Color",
-				"default": "#fff"
+				"type": "checkbox",
+				"id": "show_section",
+				"label": "Show Section",
+        "default": false
 			},
 			{
 				"type": "header",
