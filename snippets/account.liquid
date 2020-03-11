@@ -1,9 +1,6 @@
 {% assign favorites = customer.metafields.wishlist.favorites | split: "," %}
 {%- assign favorites_counter = 0 -%}
 
-
-
-
 {% assign header_title = 'customer.account.communication_preferences' | prepend: lang_var | t %}
 {% assign email_input = 'customer.account.communication_preferences_form.email_input' | prepend: lang_var | t %}
 {% assign phone_input = 'customer.account.communication_preferences_form.phone_input' | prepend: lang_var | t %}
@@ -20,9 +17,6 @@
 {% assign modal_body = 'customer.account.communication_preferences_modal.body' | prepend: lang_var | t %}
 {% assign modal_button_save = 'customer.account.communication_preferences_modal.button_save' | prepend: lang_var | t %}
 {% assign modal_button_cancel = 'customer.account.communication_preferences_modal.button_cancel' | prepend: lang_var | t %}
-
-
-
 
 {%- for product_handle in favorites -%}
   {%- assign product = all_products[product_handle] -%}

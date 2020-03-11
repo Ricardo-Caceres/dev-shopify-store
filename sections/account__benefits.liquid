@@ -21,9 +21,9 @@
 
 
     	<div id="block_{{ block.id }}" class="grid-layout__block">
-    		{% if icon %}
-    			<i class="grid-layout__block--icon icon icon-{{ icon }}"></i>
-    		{% endif %}
+        {% unless icon == 'none' %}
+    			{% include 'icon' with icon %}
+    		{% endunless %}
     		{% if heading != blank %}
     			<h2 class="grid-layout__block--title">{{ heading }}</h2>
     		{% endif %}
@@ -60,285 +60,37 @@
 				"id": "section_subtitle",
 				"label": "Section subtitle"
 			},
-			{
-				"type": "select",
-				"id": "icon",
-				"label": "Icon",
-				"options": [
-					{
-						"label": "Account",
-						"value": "account"
-					},
-					{
-						"label": "Angus Beef",
-						"value": "angus-beef"
-					},
-					{
-						"label": "Arrow Left",
-						"value": "arrow-left"
-					},
-					{
-						"label": "Arrow Right",
-						"value": "arrow-right"
-					},
-					{
-						"label": "Award",
-						"value": "award"
-					},
-					{
-						"label": "Barbecue",
-						"value": "barbecue"
-					},
-					{
-						"label": "Basket",
-						"value": "basket"
-					},
-					{
-						"label": "Book",
-						"value": "book"
-					},
-					{
-						"label": "Cake",
-						"value": "cake"
-					},
-					{
-						"label": "Calories",
-						"value": "calories"
-					},
-					{
-						"label": "Cart",
-						"value": "cart"
-					},
-					{
-						"label": "Chef",
-						"value": "chef"
-					},
-					{
-						"label": "Chevron Down",
-						"value": "chevron-down"
-					},
-					{
-						"label": "Chevron Left",
-						"value": "chevron-left"
-					},
-					{
-						"label": "Chevron Right",
-						"value": "chevron-right"
-					},
-					{
-						"label": "Chevron Up",
-						"value": "chevron-up"
-					},
-					{
-						"label": "Chicken",
-						"value": "chicken"
-					},
-					{
-						"label": "Clock",
-						"value": "clock"
-					},
-					{
-						"label": "Comment",
-						"value": "comment"
-					},
-					{
-						"label": "Dish",
-						"value": "dish"
-					},
-					{
-						"label": "Emu",
-						"value": "emu"
-					},
-					{
-						"label": "Envelope",
-						"value": "envelope"
-					},
-					{
-						"label": "Facebook",
-						"value": "facebook"
-					},
-					{
-						"label": "Filters",
-						"value": "filters"
-					},
-					{
-						"label": "Fish",
-						"value": "fish"
-					},
-					{
-						"label": "Flame Outline",
-						"value": "flame-outline"
-					},
-					{
-						"label": "Flame",
-						"value": "flame"
-					},
-					{
-						"label": "Grass",
-						"value": "grass"
-					},
-					{
-						"label": "Hamburger",
-						"value": "hamburger"
-					},
-					{
-						"label": "Heart Outline",
-						"value": "heart-outline"
-					},
-					{
-						"label": "Heart",
-						"value": "heart"
-					},
-					{
-						"label": "Help",
-						"value": "help"
-					},
-					{
-						"label": "History",
-						"value": "history"
-					},
-					{
-						"label": "Instagram",
-						"value": "instagram"
-					},
-					{
-						"label": "Knife",
-						"value": "knife"
-					},
-					{
-						"label": "Leaf",
-						"value": "leaf"
-					},
-					{
-						"label": "Lock",
-						"value": "lock"
-					},
-					{
-						"label": "Location",
-						"value": "location"
-					},
-					{
-						"label": "Mic",
-						"value": "mic"
-					},
-					{
-						"label": "Membership",
-						"value": "membership"
-					},
-					{
-						"label": "Network",
-						"value": "network"
-					},
-					{
-						"label": "Next",
-						"value": "next"
-					},
-					{
-						"label": "Pin",
-						"value": "pin"
-					},
-					{
-						"label": "Pinterest",
-						"value": "pinterest"
-					},
-					{
-						"label": "Pork",
-						"value": "pork"
-					},
-					{
-						"label": "Pots",
-						"value": "pots"
-					},
-					{
-						"label": "Previously Ordered",
-						"value": "previously-ordered"
-					},
-					{
-						"label": "Quote Outline",
-						"value": "quote-outline"
-					},
-					{
-						"label": "Quote",
-						"value": "quote"
-					},
-					{
-						"label": "Sauce",
-						"value": "sauce"
-					},
-					{
-						"label": "Sausage",
-						"value": "sausage"
-					},
-					{
-						"label": "Search",
-						"value": "search"
-					},
-					{
-						"label": "Share",
-						"value": "share"
-					},
-					{
-						"label": "Smoke",
-						"value": "smoke"
-					},
-					{
-						"label": "Star",
-						"value": "star"
-					},
-					{
-						"label": "Steak",
-						"value": "steak"
-					},
-					{
-						"label": "Stove",
-						"value": "stove"
-					},
-					{
-						"label": "Table",
-						"value": "table"
-					},
-					{
-						"label": "Target",
-						"value": "target"
-					},
-					{
-						"label": "Thumbs Up",
-						"value": "thumbs-up"
-					},
-					{
-						"label": "Truck",
-						"value": "truck"
-					},
-					{
-						"label": "Twitter",
-						"value": "twitter"
-					},
-					{
-						"label": "Usda Prime",
-						"value": "usda-prime"
-					},
-					{
-						"label": "Utensil",
-						"value": "utensil"
-					},
-					{
-						"label": "Utensils",
-						"value": "utensils"
-					},
-					{
-						"label": "Video",
-						"value": "video"
-					},
-					{
-						"label": "X",
-						"value": "x"
-					},
-					{
-						"label": "Youtube",
-						"value": "youtube"
-					}
-				]
-			},
+      {
+        "type": "select",
+        "id": "icon",
+        "label": "Icon",
+        "options": [
+          {
+            "label": "Choose Icon",
+            "value": "none"
+          },
+          {
+            "label": "Star",
+            "value": "star"
+          },
+          {
+            "label": "History",
+            "value": "history"
+          },
+          {
+            "label": "Lock",
+            "value": "lock"
+          },
+          {
+            "label": "Previously Ordered",
+            "value": "prev-order"
+          },
+          {
+            "label": "Check",
+            "value": "check"
+          }
+        ]
+      },
 			{
 				"type": "checkbox",
 				"id": "show_section",
@@ -440,279 +192,35 @@
 						"label": "Icon Size Mobile",
 						"default": 36
 					},
-					{
+          {
 						"type": "select",
 						"id": "icon",
 						"label": "Icon",
 						"options": [
-							{
-								"label": "Account",
-								"value": "account"
-							},
-							{
-								"label": "Angus Beef",
-								"value": "angus-beef"
-							},
-							{
-								"label": "Arrow Left",
-								"value": "arrow-left"
-							},
-							{
-								"label": "Arrow Right",
-								"value": "arrow-right"
-							},
-							{
-								"label": "Award",
-								"value": "award"
-							},
-							{
-								"label": "Barbecue",
-								"value": "barbecue"
-							},
-							{
-								"label": "Basket",
-								"value": "basket"
-							},
-							{
-								"label": "Book",
-								"value": "book"
-							},
-							{
-								"label": "Cake",
-								"value": "cake"
-							},
-							{
-								"label": "Calories",
-								"value": "calories"
-							},
-							{
-								"label": "Cart",
-								"value": "cart"
-							},
-							{
-								"label": "Chef",
-								"value": "chef"
-							},
-							{
-								"label": "Chevron Down",
-								"value": "chevron-down"
-							},
-							{
-								"label": "Chevron Left",
-								"value": "chevron-left"
-							},
-							{
-								"label": "Chevron Right",
-								"value": "chevron-right"
-							},
-							{
-								"label": "Chevron Up",
-								"value": "chevron-up"
-							},
-							{
-								"label": "Chicken",
-								"value": "chicken"
-							},
-							{
-								"label": "Clock",
-								"value": "clock"
-							},
-							{
-								"label": "Comment",
-								"value": "comment"
-							},
-							{
-								"label": "Dish",
-								"value": "dish"
-							},
-							{
-								"label": "Emu",
-								"value": "emu"
-							},
-							{
-								"label": "Envelope",
-								"value": "envelope"
-							},
-							{
-								"label": "Facebook",
-								"value": "facebook"
-							},
-							{
-								"label": "Filters",
-								"value": "filters"
-							},
-							{
-								"label": "Fish",
-								"value": "fish"
-							},
-							{
-								"label": "Flame Outline",
-								"value": "flame-outline"
-							},
-							{
-								"label": "Flame",
-								"value": "flame"
-							},
-							{
-								"label": "Grass",
-								"value": "grass"
-							},
-							{
-								"label": "Hamburger",
-								"value": "hamburger"
-							},
-							{
-								"label": "Heart Outline",
-								"value": "heart-outline"
-							},
-							{
-								"label": "Heart",
-								"value": "heart"
-							},
-							{
-								"label": "Help",
-								"value": "help"
-							},
-							{
-								"label": "History",
-								"value": "history"
-							},
-							{
-								"label": "Instagram",
-								"value": "instagram"
-							},
-							{
-								"label": "Knife",
-								"value": "knife"
-							},
-							{
-								"label": "Leaf",
-								"value": "leaf"
-							},
-							{
-								"label": "Lock",
-								"value": "lock"
-							},
-							{
-								"label": "Location",
-								"value": "location"
-							},
-							{
-								"label": "Mic",
-								"value": "mic"
-							},
-							{
-								"label": "Network",
-								"value": "network"
-							},
-							{
-								"label": "Next",
-								"value": "next"
-							},
-							{
-								"label": "Pin",
-								"value": "pin"
-							},
-							{
-								"label": "Pinterest",
-								"value": "pinterest"
-							},
-							{
-								"label": "Pork",
-								"value": "pork"
-							},
-							{
-								"label": "Pots",
-								"value": "pots"
-							},
-							{
-								"label": "Previously Ordered",
-								"value": "previously-ordered"
-							},
-							{
-								"label": "Quote Outline",
-								"value": "quote-outline"
-							},
-							{
-								"label": "Quote",
-								"value": "quote"
-							},
-							{
-								"label": "Sauce",
-								"value": "sauce"
-							},
-							{
-								"label": "Sausage",
-								"value": "sausage"
-							},
-							{
-								"label": "Search",
-								"value": "search"
-							},
-							{
-								"label": "Share",
-								"value": "share"
-							},
-							{
-								"label": "Smoke",
-								"value": "smoke"
-							},
-							{
-								"label": "Star",
-								"value": "star"
-							},
-							{
-								"label": "Steak",
-								"value": "steak"
-							},
-							{
-								"label": "Stove",
-								"value": "stove"
-							},
-							{
-								"label": "Table",
-								"value": "table"
-							},
-							{
-								"label": "Target",
-								"value": "target"
-							},
-							{
-								"label": "Thumbs Up",
-								"value": "thumbs-up"
-							},
-							{
-								"label": "Truck",
-								"value": "truck"
-							},
-							{
-								"label": "Twitter",
-								"value": "twitter"
-							},
-							{
-								"label": "Usda Prime",
-								"value": "usda-prime"
-							},
-							{
-								"label": "Utensil",
-								"value": "utensil"
-							},
-							{
-								"label": "Utensils",
-								"value": "utensils"
-							},
-							{
-								"label": "Video",
-								"value": "video"
-							},
-							{
-								"label": "X",
-								"value": "x"
-							},
-							{
-								"label": "Youtube",
-								"value": "youtube"
-							}
+              {
+                "label": "Choose Icon",
+                "value": "none"
+              },
+              {
+                "label": "Star",
+                "value": "star"
+              },
+              {
+                "label": "History",
+                "value": "history"
+              },
+    					{
+    						"label": "Lock",
+    						"value": "lock"
+    					},
+              {
+                "label": "Previously Ordered",
+                "value": "prev-order"
+              },
+              {
+                "label": "Check",
+                "value": "check"
+              }
 						]
 					}
 				]

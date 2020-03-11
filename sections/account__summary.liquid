@@ -33,7 +33,7 @@
     						{% if description != blank %}
     							{{ description }}
     						{% else %}
-    							<i class="icon icon-checkmark"></i>
+    							{% include 'icon' with 'check' %}
     						{% endif %}
     					</span>
     				</li>
