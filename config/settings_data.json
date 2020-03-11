@@ -131,19 +131,19 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Opciones deliciosas de cerdo para tu vida diaria",
-              "image": "shopify:\/\/shop_images\/80051-295_-_Filete_Cerdo_Steak_crudo_opt.png",
-              "link": "shopify:\/\/collections\/pescados-y-mariscos",
-              "button_text": "Ver todos",
+              "title": "La mejor guarnición para tus platillos en familia",
+              "image": "shopify:\/\/shop_images\/80350-256_-_Mezcla_California_La_Huerta_crudo_alta.jpg",
+              "link": "shopify:\/\/collections\/verduras",
+              "button_text": "Ver todas",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Pollo de primera calidad, una infinidad de platillos",
-              "image": "shopify:\/\/shop_images\/80315-219_-_Arrachera_de_Pollo_Adobada_crudo-opt.jpg",
-              "link": "shopify:\/\/collections\/aves",
+              "title": "Sazonadores tu rubs para ponerle mas sabor al asado",
+              "image": "shopify:\/\/shop_images\/80180-70_-_Rub_Sazonador_Sal_Parrillera_crudo_opt.jpg",
+              "link": "shopify:\/\/collections\/salsas-y-condimentos",
               "button_text": "Ver todos",
               "button_style": ""
             }
@@ -198,9 +198,9 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Más vendidos",
-          "featured_collection": "all",
-          "button_link": "https:\/\/meatme-mx.myshopify.com\/collections\/all?sort=shopify_products_recently_ordered_count_desc",
+          "title": "La compañía perfecta para tu parrillada",
+          "featured_collection": "bebidas",
+          "button_link": "shopify:\/\/collections\/bebidas",
           "button_text": "Ver todos los productos",
           "button_style": "",
           "product_limit": 12,
@@ -230,7 +230,7 @@
           "1576078789079-0": {
             "type": "heading",
             "settings": {
-              "heading": "Parrilladas Inolvidables",
+              "heading": "Todos los cortes que necesitas",
               "style": "hero"
             }
           },
@@ -308,8 +308,8 @@
           "recently_ordered_count_desc": true,
           "price_asc": true,
           "price_desc": true,
-          "published_at_desc": true,
-          "published_at_asc": true,
+          "published_at_desc": false,
+          "published_at_asc": false,
           "title_asc": true,
           "title_desc": true
         }
