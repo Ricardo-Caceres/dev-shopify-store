@@ -2,7 +2,7 @@
 <div class="account__order--wrapper js-order" data-order="{{ order.name }}">
   <div class="account__order flex-tr">
     <div class="flex-td one-sixth">#{{ order.order_number }}</div>
-    <div class="flex-td one-sixth">{{ order.created_at | date: '%b %e, %Y' }}</div>
+    <div class="flex-td one-sixth account__order--date">{{ order.created_at | date: format: 'ordered_at_date' }}</div>
     <div class="flex-td one-eighth">{{ order_total_price | money }}</div>
     <div class="flex-td one-eighth">
       {% include 'order__status' %}
