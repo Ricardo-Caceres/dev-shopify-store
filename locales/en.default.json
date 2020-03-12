@@ -294,6 +294,7 @@
       "my_membership": "My Membership",
       "favorites_list": "My Favorites List",
       "communication_preferences": "Communication Preferences",
+      "announcement_bar": "Welcome {{ first_name }} - Membership qualifies you for a special delivery rate",
       "show_all": "Show all",
       "problems_questions": "Problems\/Questions?",
       "orders": {

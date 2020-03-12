@@ -28,6 +28,9 @@
         favouritesCount() {
           return this.favourites.length;
         },
+        showListing() {
+          return this.favouritesCount > 0 ? true : false;
+        },
         showLoadMore() {
           return this.hits.length != this.favouritesCount ? true : false;
         }
@@ -48,7 +51,6 @@
       },
       updated() {
         this.$nextTick(function () {
-          console.log('lol');
           theme.lazy_load_instance.update();
         });
       },

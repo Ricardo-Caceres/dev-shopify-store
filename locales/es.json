@@ -399,6 +399,7 @@
       "my_membership": "My Membership",
       "favorites_list": "Lista de mis favoritos ",
       "communication_preferences": "Communication Preferences",
+      "announcement_bar": "Welcome {{ first_name }} - Membership qualifies you for a special delivery rate",
       "show_all": "Show all",
       "problems_questions": "Problemas y dudas",
       "orders": {

@@ -9,52 +9,26 @@
     Default: customer.orders object
 {%- endcomment -%}
 
-{% if template.name == 'account' %}
-  {% assign header_title = 'customer.account.orders.previously_ordered' | prepend: lang_var | t %}
-  {% include 'account-main-header' with icon_class: 'previously-ordered', content: header_title %}
-{% endif %}
-
-{% unless customer %}
-
-  <div class="previously-ordered-collection__logout">
-    <p>{{ 'general.collection.login_require' | prepend: lang_var | t }}</p>
-    <a href="/account/login" class="btn btn__feature">{{ 'customer.login.title' | prepend: lang_var | t }}</a>
-  </div>
-
-{% else %}
-
-  {% if customer.orders.size > 0 %}
-    {% assign ordered_products = customer.orders | map: 'line_items' | map: 'product' %}
-    {% assign printed_product_list = '' | split: '' %}
-
-    <ol class="collection-list">
-      {% for product in ordered_products %}
-        {% if product.id == blank %}{% continue %}{% endif %}
-        {% comment %} ^ Skip the products that don't exist anymore {% endcomment %}
-        {% unless printed_product_list contains product.id %}
-          {% assign previously_ordered = true %}
-          <li class="product__item js-previously-ordered-item" value="{{ forloop.index }}">
-            {% include 'product_tile' with product, previously_ordered: previously_ordered %}
-          </li>
-          {% assign printed_product_list = product.id | concat: printed_product_list %}
-        {% endunless %}
-      {% endfor %}
-    </ol>
-
-    {% if printed_product_list.size <= 0 %}
-      <div class="no-items-found">{{ 'customer.account.orders.unavailable' | prepend: lang_var | t }}.</div>
-    {% endif %}
-
-    {% include 'load-more' with js_class: 'js-load-orders' %}
-
-  {% else %}
-    <div class="no-items-found">{{ 'customer.account.orders.empty' | prepend: lang_var | t }}</div>
+{% if customer.orders.size > 0 %}
+  {% assign ordered_products = customer.orders | map: 'line_items' | map: 'product' %}
+  {% assign printed_product_list = '' | split: '' %}
+  <ol class="collection__products">
+    {% for product in ordered_products %}
+      {% if product.id == blank %}{% continue %}{% endif %}
+      {% comment %} ^ Skip the products that don't exist anymore {% endcomment %}
+      {% unless printed_product_list contains product.id %}
+        {% include 'product__tile' with product %}
+        {% assign printed_product_list = product.id | concat: printed_product_list %}
+      {% endunless %}
+    {% endfor %}
+  </ol>
+  {% if printed_product_list.size <= 0 %}
+    <div class="no-items-found">{{ 'customer.account.orders.unavailable' | t }}.</div>
   {% endif %}
-
-{% endunless %}
+{% else %}
+  <div class="no-items-found">{{ 'customer.account.orders.empty' | t }}</div>
+{% endif %}
 
 {% comment %} Reset variables to avoid duplicates {% endcomment %}
 {% assign ordered_products = blank %}
 {% assign printed_product_list = blank %}
-
-{% include 'review-modal' %}

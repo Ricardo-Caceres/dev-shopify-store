@@ -1,6 +1,6 @@
 <script id="vue-favourites" type="text/x-template">
   <div class="vue-favourites">
-    <div class="vue-favourites__products" v-if="favouritesCount > 0">
+    <div class="vue-favourites__products" v-if="showListing">
       <div class="collection__products">
         <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
       </div>
@@ -9,6 +9,6 @@
       </div>
     </div>
 
-    <div class="no-items-found" v-if="favouritesCount = 0">{{ 'general.favorite.no-favorites' | t }}</div>
+    <div class="no-items-found" v-if="!showListing">{{ 'general.favorite.no-favorites' | t }}</div>
   </div>
 </script>

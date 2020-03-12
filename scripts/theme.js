@@ -47,7 +47,6 @@
 //=require modules/shipping-schedule.js
 //=require modules/search-state.js
 //=require modules/inventory.js
-//=require modules/account-nav.js
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 //=require modules/vue__current-store.js
@@ -80,6 +79,7 @@
 //=require partials/scroll-to.js
 //=require partials/faq.js
 //=require partials/generate-qr.js
+//=require partials/order.js
 
 // ------------------------------
 // LEGACY

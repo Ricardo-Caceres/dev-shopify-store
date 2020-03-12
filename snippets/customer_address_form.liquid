@@ -2,7 +2,9 @@
 {%- capture form_id -%}{% include 'unique_number_generator' %}{%- endcapture -%}
 <div class="account__address">
   <div class="account__address-wrapper">
-    <i class="icon icon-x modal-close js-close-modal mobile--hidden"></i>
+    <i class="icon modal-close js-close-modal mobile--hidden">
+      {% include 'icon' with 'close' %}
+    </i>
     <h2>{% if address.id %}{{ 'customer.address.edit_address' | t }}{% else %}{{ 'customer.address.add_new_address' | t }}{% endif %}</h2>
     {%- form 'customer_address', address, class: 'js-account-address-form' -%}
       <div class="input-group" style="display:none">

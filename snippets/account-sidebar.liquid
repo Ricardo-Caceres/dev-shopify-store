@@ -30,39 +30,39 @@
 
     <ul class="account__sidebar--list js-sidebar-menu-container js-tabs" ref="sidebarMenu">
       <li class="account__sidebar--list-item">
-        <span class="account__sidebar--link text__large" data-section="orders" :class="{'active': currentTab == 'orders'}" @click="switchTab">
+        <a href="#" class="account__sidebar--link text__large" data-section="orders" :class="{'active': currentTab == 'orders'}" @click.prevent="switchTab">
           {{ 'customer.account.orders.title' | t }}
-        </span>
+        </a>
       </li>
 
       <li class="account__sidebar--list-item">
-        <span class="account__sidebar--link text__large" data-section="addresses" :class="{'active': currentTab == 'addresses'}" @click="switchTab">
+        <a class="account__sidebar--link text__large" data-section="addresses" :class="{'active': currentTab == 'addresses'}" @click.prevent="switchTab">
           {{ 'customer.account.view_addresses' | t }}
-        </span>
+        </a>
       </li>
 
       <li class="account__sidebar--list-item">
-        <span class="account__sidebar--link text__large" data-section="history" :class="{'active': currentTab == 'history'}" @click="switchTab">
+        <a class="account__sidebar--link text__large" data-section="history" :class="{'active': currentTab == 'history'}" @click.prevent="switchTab">
           {{ 'customer.account.orders.previously_ordered' | t }}
-        </span>
+        </a>
       </li>
 
       <li class="account__sidebar--list-item">
-        <span class="account__sidebar--link text__large" data-section="favorites" :class="{'active': currentTab == 'favorites'}" @click="switchTab">
+        <a class="account__sidebar--link text__large" data-section="favorites" :class="{'active': currentTab == 'favorites'}" @click.prevent="switchTab">
           {{ 'customer.account.my_favorites' | t }}
-        </span>
+        </a>
       </li>
 
       <li class="account__sidebar--list-item">
-        <span class="account__sidebar--link text__large" data-section="membership" :class="{'active': currentTab == 'membership'}" @click="switchTab">
+        <a class="account__sidebar--link text__large" data-section="membership" :class="{'active': currentTab == 'membership'}" @click.prevent="switchTab">
           {{ 'customer.account.my_membership' | t }}
-        </span>
+        </a>
       </li>
 
       <li class="account__sidebar--list-item">
-        <span class="account__sidebar--link text__large" data-section="communication" :class="{'active': currentTab == 'communication'}" @click="switchTab">
+        <a class="account__sidebar--link text__large" data-section="communication" :class="{'active': currentTab == 'communication'}" @click.prevent="switchTab">
           {{ 'customer.account.communication_preferences' | t }}
-        </span>
+        </a>
       </li>
 
     </ul>

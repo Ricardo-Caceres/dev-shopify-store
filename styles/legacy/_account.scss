@@ -818,6 +818,77 @@ section.account__main {
     overflow: hidden;
   }
 
+  &__banner {
+    position: fixed;
+    display: none;
+    width: 100%;
+    right: 0;
+    padding: 10px 50px;
+    letter-spacing: 0.11px;
+    color: $color-white;
+    font-weight: 700;
+    background: $color-primary;
+    transition: $transition;
+    text-align: center;
+    z-index: 1;
+    transition-property: transform, opacity, top;
+
+    @include mq($from: tablet-w) {
+      display: block;
+      width: calc(100% - 300px);
+      top: $header_height_tablet;
+    }
+
+    @include mq($from: laptop) {
+      width: calc(100% - 354px);
+      top: $header_height_desktop;
+    }
+
+    &.is-hidden {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+
+    &--close {
+      position: absolute;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+
+      &:hover {
+        &::before,
+        &::after {
+          transform: translate(-50%, -50%) rotate(0);
+        }
+      }
+
+      &::before,
+      &::after {
+        content: '';
+        width: 16px;
+        height: 1px;
+        background: $color-white;
+        transition: $transition;
+        transition-property: transform;
+        top: 50%;
+        left: 50%;
+        display: block;
+        position: absolute;
+      }
+
+      &::before {
+        transform: translate(-50%, -50%) rotate(45deg);
+      }
+
+      &::after {
+        transform: translate(-50%, -50%) rotate(-45deg);
+      }
+    }
+  }
+
   &__main {
     width: 100%;
     margin-left: auto;
