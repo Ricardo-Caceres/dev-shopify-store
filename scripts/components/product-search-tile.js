@@ -105,8 +105,18 @@
       is_gallery() {
         return this.images.length > 1;
       },
-      product_id() {
-        return parseInt(this.hit.id);
+      product_bundle() {
+        if (this.metafields.bundle_product_ids) {
+          return JSON.parse(this.metafields.bundle_product_ids);
+        } else {
+          return [{
+            product_id: parseInt(this.hit.id),
+            qty: 1
+          }];
+        }
+      },
+      bundle_product_ids_property() {
+        return JSON.stringify(this.product_bundle);
       }
     },
     mounted() {

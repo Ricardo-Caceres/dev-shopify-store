@@ -50,7 +50,7 @@
   Vue.component('product-quantity-spinner', {
     mixins: [quantity_mixin],
     props: {
-      product_id: { type: Number, required: true }
+      product_bundle: { type: Array, required: true }
     },
     data() {
       return {
@@ -79,8 +79,8 @@
           this.debouncedUpdate();
         }
       },
-      product_id() {
-        return this.item.product_id;
+      product_bundle() {
+        return JSON.parse(this.item.properties._bundle_product_ids);
       }
     },
     created() {
