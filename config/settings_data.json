@@ -523,6 +523,196 @@
           "more_recipes_url": "shopify:\/\/pages\/recetas",
           "autoplay_speed": 0
         }
+      },
+      "account__benefits": {
+        "type": "account__benefits",
+        "blocks": {
+          "1583949117469": {
+            "type": "grid-layout",
+            "settings": {
+              "heading": "ENVÍO GRATIS",
+              "text": "<p>Los miembros que compran en l&iacute;nea obtienen env&iacute;o gratuito en todos sus pedidos, solo necesita iniciar sesi&oacute;n antes de pagar.<\/p>",
+              "icon_size": 36,
+              "icon_size_mobile": 36,
+              "icon": "star"
+            }
+          },
+          "1583949169324": {
+            "type": "grid-layout",
+            "settings": {
+              "heading": "ACCESO A EVENTOS ESPECIALES",
+              "text": "<p>Est&eacute;s donde est&eacute;s, los miembros de Mis Meat Me tendr&aacute;n acceso gratuito a los eventos.<\/p>",
+              "icon_size": 36,
+              "icon_size_mobile": 36,
+              "icon": "history"
+            }
+          },
+          "1583949197016": {
+            "type": "grid-layout",
+            "settings": {
+              "heading": "FÁCIL REORDENADOR",
+              "text": "<p>Su p&aacute;gina personal de Mis Meat Me hace que sea muy f&aacute;cil reordenar sus cortes favoritos<\/p>",
+              "icon_size": 36,
+              "icon_size_mobile": 36,
+              "icon": "prev-order"
+            }
+          },
+          "1583949227111": {
+            "type": "grid-layout",
+            "settings": {
+              "heading": "CONTENIDO EXCLUSIVO Y MÁS",
+              "text": "<p>&iexcl;S&eacute; el primero en conocer nuestros nuevos productos, nuevas tiendas, recetas y mucho m&aacute;s!<\/p>",
+              "icon_size": 36,
+              "icon_size_mobile": 36,
+              "icon": "check"
+            }
+          }
+        },
+        "block_order": [
+          "1583949117469",
+          "1583949169324",
+          "1583949197016",
+          "1583949227111"
+        ],
+        "settings": {
+          "section_title": "Mis Meat Me Beneficios",
+          "section_subtitle": "<p>Ahora puede obtener m&aacute;s beneficios con nuestro Programa de lealtad Mis Meat Me. Sin cuotas de membres&iacute;a, &iexcl;es gratis! &iexcl;<a href=\"\/account\" title=\"\/account\">&Uacute;nete a nosotros<\/a>!<\/p>",
+          "icon": "account",
+          "show_section": true,
+          "button_text": "Button Text",
+          "button_link": "",
+          "button_style": "primary",
+          "button_inline": true,
+          "open-chat-box": false
+        }
+      },
+      "account__coming-soon": {
+        "type": "account__coming-soon",
+        "blocks": {
+          "1583949426787": {
+            "type": "grid-layout",
+            "settings": {
+              "heading": "REGALOS Y MUESTRAS",
+              "text": "<p>Te sorprenderemos con regalos y muestras exclusivas<\/p>",
+              "icon_size": 36,
+              "icon_size_mobile": 36,
+              "icon": "prev-order"
+            }
+          },
+          "1583949457468": {
+            "type": "grid-layout",
+            "settings": {
+              "heading": "CLASES CULINARIAS",
+              "text": "<p>Nuestros chefs personales compartir&aacute;n la experiencia culinaria perfecta.<\/p>",
+              "icon_size": 36,
+              "icon_size_mobile": 36,
+              "icon": "star"
+            }
+          },
+          "1583949496295": {
+            "type": "grid-layout",
+            "settings": {
+              "heading": "COLECCIONES SOLO PARA MIEMBROS",
+              "text": "<p>Edici&oacute;n limitada sorpresa<\/p>",
+              "icon_size": 36,
+              "icon_size_mobile": 36,
+              "icon": "lock"
+            }
+          }
+        },
+        "block_order": [
+          "1583949426787",
+          "1583949457468",
+          "1583949496295"
+        ],
+        "settings": {
+          "section_title": "PRÓXIMAMENTE",
+          "section_subtitle": "",
+          "icon": "none",
+          "show_section": true,
+          "button_text": "Button Text",
+          "button_link": "",
+          "button_style": "primary",
+          "button_inline": true,
+          "open-chat-box": false
+        }
+      },
+      "account__summary": {
+        "type": "account__summary",
+        "blocks": {
+          "1583949588547": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "SIN TARIFAS DE MEMBRESÍA",
+              "description": ""
+            }
+          },
+          "1583949594314": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "ENVÍO GRATIS",
+              "description": ""
+            }
+          },
+          "1583949610206": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "ACCESO A EVENTOS ESPECIALES",
+              "description": ""
+            }
+          },
+          "1583949619257": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "FÁCIL REORDENADOR",
+              "description": ""
+            }
+          },
+          "1583949626584": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "CONTENIDO EXCLUSIVO",
+              "description": ""
+            }
+          },
+          "1583949634425": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "REGALOS Y MUESTRAS",
+              "description": "próximamente"
+            }
+          },
+          "1583949666002": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "CLASES CULINARIAS",
+              "description": "próximamente"
+            }
+          },
+          "1583949677215": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "COLECCIONES SOLO PARA MIEMBROS",
+              "description": "próximamente"
+            }
+          }
+        },
+        "block_order": [
+          "1583949588547",
+          "1583949594314",
+          "1583949610206",
+          "1583949619257",
+          "1583949626584",
+          "1583949634425",
+          "1583949666002",
+          "1583949677215"
+        ],
+        "settings": {
+          "section_title": "RESUMEN DEL PROGRAMA",
+          "section_content": "",
+          "section_caption": "BENEFICIO",
+          "show_section": true
+        }
       }
     },
     "content_for_index": [
