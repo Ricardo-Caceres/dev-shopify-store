@@ -2,7 +2,7 @@
   "current": {
     "theme_color": "#ff0000",
     "logo": "",
-    "favicon": "shopify:\/\/shop_images\/icon.png",
+    "favicon": "",
     "klaviyo_company_id": "JbYAVp",
     "klaviyo_newsletter_id": "LXDULg",
     "share_image": "",
@@ -39,7 +39,7 @@
     "prod_algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",
     "contact_url": "shopify:\/\/pages\/faq",
     "checkout_header_image": "",
-    "checkout_logo_image": "shopify:\/\/shop_images\/mm_logorojo.png",
+    "checkout_logo_image": "",
     "checkout_logo_position": "center",
     "checkout_logo_size": "medium",
     "checkout_body_background_image": "",
@@ -132,7 +132,7 @@
             "type": "card",
             "settings": {
               "title": "Deliciosos pescados y mariscos para una velada romántica",
-              "image": "shopify:\/\/shop_images\/card-1.png",
+              "image": "",
               "link": "shopify:\/\/collections\/pescados-y-mariscos",
               "button_text": "Ver todos",
               "button_style": ""
@@ -142,7 +142,7 @@
             "type": "card",
             "settings": {
               "title": "La mejor variedad de aves para darle sabor a tu noche especial",
-              "image": "shopify:\/\/shop_images\/card-2_2.png",
+              "image": "",
               "link": "shopify:\/\/collections\/aves",
               "button_text": "Ver todos",
               "button_style": ""
@@ -181,7 +181,7 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner-tienda.jpg",
+          "background_image": "",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -199,7 +199,7 @@
           "background_size_custom": 300,
           "light": false,
           "title": "Las sugerencias del Chef",
-          "featured_collection": "sugerencias-del-chef",
+          "featured_collection": "",
           "button_link": "shopify:\/\/collections\/saludable-a-precio-bajo",
           "button_text": "Ver todos los productos",
           "button_style": "",
@@ -248,7 +248,7 @@
           "1576078789079-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/home-asadod-e-tira.jpg",
+          "background_image": "",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -317,7 +317,7 @@
       "how-it-works-header": {
         "type": "how-it-works-header",
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner_comofunciona.jpg",
+          "background_image": "",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -358,7 +358,7 @@
               "title": "Ubica tu tienda",
               "background_color": "#f0f0f0",
               "light": false,
-              "map_image": "shopify:\/\/shop_images\/tienda_1.jpg",
+              "map_image": "",
               "map_side": "left",
               "heading": "Ubica tu tienda",
               "subtitle": "",
@@ -371,7 +371,7 @@
           "1576857313458": {
             "type": "basic-block",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/banner-comienza-a-comprar.jpg",
+              "background_image": "",
               "background_image_mb": "",
               "background_alignment": "center",
               "light": true,
@@ -395,7 +395,7 @@
       "our-story-header": {
         "type": "our-story-header",
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner-meatmeway.jpg",
+          "background_image": "",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -412,7 +412,7 @@
             "type": "blog",
             "settings": {
               "title": "La experiencia meatme®",
-              "story-img": "shopify:\/\/shop_images\/icono-nosotros_2.png",
+              "story-img": "",
               "mobile-story-img": "",
               "story-content": "<p> Nuestros productos se congelan instantáneamente en su punto máximo de frescura y los mantenemos a temperaturas óptimas durante toda la cadena de suministro, garantizando su frescura y sabor.<\/p>\n\n<h2>CUIDADO DESDE EL ORIGEN<\/h2>\n<p>Todos nuestros productos son seleccionados cuidadosamente por nuestros expertos.<\/p>",
               "text-side": "right",
@@ -424,7 +424,7 @@
             "type": "blog",
             "settings": {
               "title": "Variedad y congelación",
-              "story-img": "shopify:\/\/shop_images\/icono-nosotros_3.png",
+              "story-img": "",
               "mobile-story-img": "",
               "story-content": "<h2>MÁS DE 400 PRODUCTOS<\/h2><p>\nNuestra gran variedad de cortes en carne, pollo, pescado, mariscos, fruta y vegetales te brindan la mejor opción para cada ocasión.<\/p>\n<h2>TÉCNICA DE CONGELACIÓN MEATME<\/h2>\n<p> Nuestra tecnología especializada de congelación preserva todos los nutrientes, sabor y textura de forma excepcional.<\/p>",
               "text-side": "left",
@@ -436,7 +436,7 @@
             "type": "blog",
             "settings": {
               "title": "Nuestra calidad",
-              "story-img": "shopify:\/\/shop_images\/icono-nosotros_4.png",
+              "story-img": "",
               "mobile-story-img": "",
               "story-content": "<h2>MANEJO IMPECABLE<\/h2>\n<p> Desde el origen hasta la tienda, mantenemos la cadena de congelación de nuestros productos para que disfrutes de una experiencia única de compra, siempre con la misma calidad.<\/p>\n\n<h2>ESPECIALISTAS EN CARNE<\/h2><p> Somos un equipo entrenado por chefs y especialistas en carne, siempre listos para recomendarte el producto y receta ideal para ti.<\/p>\n\n<h2>BUEN PROVECHO<\/h2>\n<p>Lleva a tu mesa productos deliciosos, nutritivos y fáciles de preparar a un precio bajo.<\/p>",
               "text-side": "right",
@@ -478,7 +478,7 @@
           "1578499074317-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/fondo-14feb-ecom_6.jpg",
+          "background_image": "",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -510,7 +510,7 @@
         ],
         "settings": {
           "enable_top_view_menu": true,
-          "background_image": "shopify:\/\/shop_images\/banner-res-asado.jpg",
+          "background_image": "",
           "background_image_mb": "",
           "heading": "Recetas",
           "subtitle": "para cada ocasión"
