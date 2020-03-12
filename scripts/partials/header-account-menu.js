@@ -5,9 +5,9 @@
   const accountCaret = header.querySelector('.header-menu__account-caret');
 
   accountButton.addEventListener('click', () => {
-		accountMenu.classList.toggle('header-menu__account-menu--open');
+    accountMenu.classList.toggle('header-menu__account-menu--open');
     accountCaret.classList.toggle('header-menu__account-caret--open');
-	});
+  });
 
   document.addEventListener('click', function (event) {
     if (!event.target.closest('.header-menu__account-menu--open') && !event.target.closest('.header-menu__account-menu--button')) {
