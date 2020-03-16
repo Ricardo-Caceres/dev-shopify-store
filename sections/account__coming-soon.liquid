@@ -1,11 +1,11 @@
 {% if section.settings.show_section == true %}
   <div class="account__membership-container">
     {% if section.settings.icon != blank %}
-    	<p class="account__main-icon icon icon-{{ section.settings.icon }}"></p>
+      <p class="account__main-icon icon icon-{{ section.settings.icon }}"></p>
     {% endif %}
 
     {% if section.settings.section_title != blank %}
-    	<h2 class="account__main-title">{{ section.settings.section_title }}</h2>
+      <h2 class="account__main-title">{{ section.settings.section_title }}</h2>
     {% endif %}
 
     <div class="account__main-body">{{ section.settings.section_subtitle }}</div>
@@ -13,190 +13,190 @@
     <div class="grid-layout">
     {% for block in section.blocks %}
 
-    	{% assign heading = block.settings.heading %}
-    	{% assign text = block.settings.text %}
-    	{% assign icon_size = block.settings.icon_size %}
-    	{% assign icon_size_mobile = block.settings.icon_size_mobile %}
-    	{% assign icon = block.settings.icon %}
+      {% assign heading = block.settings.heading %}
+      {% assign text = block.settings.text %}
+      {% assign icon_size = block.settings.icon_size %}
+      {% assign icon_size_mobile = block.settings.icon_size_mobile %}
+      {% assign icon = block.settings.icon %}
 
 
-    	<div id="block_{{ block.id }}" class="grid-layout__block">
-    		{% unless icon == 'none' %}
-    			{% include 'icon' with icon %}
-    		{% endunless %}
-    		{% if heading != blank %}
-    			<h2 class="grid-layout__block--title">{{ heading }}</h2>
-    		{% endif %}
-    		{% if text != blank %}
-    			<div class="grid-layout__block--body">{{ text }}</div>
-    		{% endif %}
-    	</div>
+      <div id="block_{{ block.id }}" class="grid-layout__block">
+        {% unless icon == 'none' %}
+          {% include 'icon' with icon %}
+        {% endunless %}
+        {% if heading != blank %}
+          <h2 class="grid-layout__block--title">{{ heading }}</h2>
+        {% endif %}
+        {% if text != blank %}
+          <div class="grid-layout__block--body">{{ text }}</div>
+        {% endif %}
+      </div>
 
     {% endfor %}
     </div>
 
     {% if button_text != blank and button_link %}
-    	<div class="grid-layout__cta-container">
-    		<a href="{% if open_chat_box %}#live-chat{% else %}{{ button_link }}{% endif %}" class="grid-layout__cta btn btn__{{ button_style }}{% unless button_inline %} btn--single{% endunless %}">
-    			{{ button_text }}
-    		</a>
-    	</div>
+      <div class="grid-layout__cta-container">
+        <a href="{% if open_chat_box %}#live-chat{% else %}{{ button_link }}{% endif %}" class="grid-layout__cta btn btn__{{ button_style }}{% unless button_inline %} btn--single{% endunless %}">
+          {{ button_text }}
+        </a>
+      </div>
     {% endif %}
   </div>
 {% endif %}
 
 {% schema %}
-	{
-		"name": "Membership Grid Lower",
+  {
+    "name": "Membership Grid Lower",
     "class": "account__membership-benefits account__membership-section",
-		"settings": [
-			{
-				"type": "text",
-				"id": "section_title",
-				"label": "Section Title"
-			},
-			{
-				"type": "richtext",
-				"id": "section_subtitle",
-				"label": "Section subtitle"
-			},
-			{
-				"type": "select",
-				"id": "icon",
-				"label": "Icon",
-				"options": [
-					{
-						"label": "Choose Icon",
-						"value": "none"
-					},
-					{
-						"label": "Star",
-						"value": "star"
-					},
-					{
-						"label": "History",
-						"value": "history"
-					},
-					{
-						"label": "Lock",
-						"value": "lock"
-					},
-					{
-						"label": "Previously Ordered",
-						"value": "prev-order"
-					},
-					{
-						"label": "Check",
-						"value": "check"
-					}
-				]
-			},
+    "settings": [
       {
-				"type": "checkbox",
-				"id": "show_section",
-				"label": "Show Section",
+        "type": "text",
+        "id": "section_title",
+        "label": "Section Title"
+      },
+      {
+        "type": "richtext",
+        "id": "section_subtitle",
+        "label": "Section subtitle"
+      },
+      {
+        "type": "select",
+        "id": "icon",
+        "label": "Icon",
+        "options": [
+          {
+            "label": "Choose Icon",
+            "value": "none"
+          },
+          {
+            "label": "Star",
+            "value": "star"
+          },
+          {
+            "label": "History",
+            "value": "history"
+          },
+          {
+            "label": "Lock",
+            "value": "lock"
+          },
+          {
+            "label": "Previously Ordered",
+            "value": "prev-order"
+          },
+          {
+            "label": "Check",
+            "value": "check"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "show_section",
+        "label": "Show Section",
         "default": false
-			},
-			{
-				"type": "header",
-				"content": "Button Settings"
-			},
-			{
-				"type": "text",
-				"id": "button_text",
-				"label": "Button Text",
-				"default": "Button Text"
-			},
-			{
-				"type": "url",
-				"id": "button_link",
-				"label": "Button Link"
-			},
-			{
-				"type": "select",
-				"id": "button_style",
-				"label": "Button Style",
-				"options": [
-					{
-						"value": "primary",
-						"label": "Primary Button"
-					},
-					{
-						"value": "primary--light",
-						"label": "Primary Button - Light"
-					},
-					{
-						"value": "feature",
-						"label": "Feature Button"
-					},
-					{
-						"value": "feature--light",
-						"label": "Feature Button - Light"
-					}
-				]
-			},
-			{
-				"type": "checkbox",
-				"id": "button_inline",
-				"label": "Inline",
-				"default": true
-			},
-			{
-				"type": "checkbox",
-				"id": "open-chat-box",
-				"label": "Enable to make button pop open chat box",
-				"default": false
-			}
-		],
-		"blocks": [
-			{
-				"type": "grid-layout",
-				"name": "Grid Layout",
-				"settings": [
-					{
-						"type": "header",
-						"content": "Content"
-					},
-					{
-						"type": "text",
-						"id": "heading",
-						"label": "Heading",
-						"default": "Heading Example"
-					},
-					{
-						"type": "richtext",
-						"id": "text",
-						"label": "Body"
-					},
-					{
-						"type": "header",
-						"content": "General"
-					},
-					{
-						"type": "range",
-						"id": "icon_size",
-						"min": 30,
-						"max": 72,
-						"step": 6,
-						"unit": "px",
-						"label": "Icon Size",
-						"default": 36
-					},
-					{
-						"type": "range",
-						"id": "icon_size_mobile",
-						"min": 30,
-						"max": 72,
-						"step": 6,
-						"unit": "px",
-						"label": "Icon Size Mobile",
-						"default": 36
-					},
-					{
-						"type": "select",
-						"id": "icon",
-						"label": "Icon",
-						"options": [
+      },
+      {
+        "type": "header",
+        "content": "Button Settings"
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button Text",
+        "default": "Button Text"
+      },
+      {
+        "type": "url",
+        "id": "button_link",
+        "label": "Button Link"
+      },
+      {
+        "type": "select",
+        "id": "button_style",
+        "label": "Button Style",
+        "options": [
+          {
+            "value": "primary",
+            "label": "Primary Button"
+          },
+          {
+            "value": "primary--light",
+            "label": "Primary Button - Light"
+          },
+          {
+            "value": "feature",
+            "label": "Feature Button"
+          },
+          {
+            "value": "feature--light",
+            "label": "Feature Button - Light"
+          }
+        ]
+      },
+      {
+        "type": "checkbox",
+        "id": "button_inline",
+        "label": "Inline",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "open-chat-box",
+        "label": "Enable to make button pop open chat box",
+        "default": false
+      }
+    ],
+    "blocks": [
+      {
+        "type": "grid-layout",
+        "name": "Grid Layout",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Content"
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading",
+            "default": "Heading Example"
+          },
+          {
+            "type": "richtext",
+            "id": "text",
+            "label": "Body"
+          },
+          {
+            "type": "header",
+            "content": "General"
+          },
+          {
+            "type": "range",
+            "id": "icon_size",
+            "min": 30,
+            "max": 72,
+            "step": 6,
+            "unit": "px",
+            "label": "Icon Size",
+            "default": 36
+          },
+          {
+            "type": "range",
+            "id": "icon_size_mobile",
+            "min": 30,
+            "max": 72,
+            "step": 6,
+            "unit": "px",
+            "label": "Icon Size Mobile",
+            "default": 36
+          },
+          {
+            "type": "select",
+            "id": "icon",
+            "label": "Icon",
+            "options": [
               {
                 "label": "Choose Icon",
                 "value": "none"
@@ -209,10 +209,10 @@
                 "label": "History",
                 "value": "history"
               },
-    					{
-    						"label": "Lock",
-    						"value": "lock"
-    					},
+              {
+                "label": "Lock",
+                "value": "lock"
+              },
               {
                 "label": "Previously Ordered",
                 "value": "prev-order"
@@ -221,10 +221,10 @@
                 "label": "Check",
                 "value": "check"
               }
-						]
-					}
-				]
-			}
-		]
-	}
+            ]
+          }
+        ]
+      }
+    ]
+  }
 {% endschema %}

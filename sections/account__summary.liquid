@@ -45,54 +45,54 @@
 {% endif %}
 
 {% schema %}
-	{
-		"name": "Membership Summary",
+  {
+  "name": "Membership Summary",
     "class": "account__membership-section",
-		"settings": [
-			{
-				"type": "text",
-				"id": "section_title",
-				"label": "Section Title"
-			},
-			{
-				"type": "richtext",
-				"id": "section_content",
-				"label": "Section content"
-			},
-			{
-				"type": "text",
-				"id": "section_caption",
-				"label": "Section Caption (First List Item)"
-			},
+  "settings": [
+  {
+  "type": "text",
+  "id": "section_title",
+  "label": "Section Title"
+  },
+  {
+  "type": "richtext",
+  "id": "section_content",
+  "label": "Section content"
+  },
+  {
+  "type": "text",
+  "id": "section_caption",
+  "label": "Section Caption (First List Item)"
+  },
       {
-				"type": "checkbox",
-				"id": "show_section",
-				"label": "Show Section",
+  "type": "checkbox",
+  "id": "show_section",
+  "label": "Show Section",
         "default": false
-			}
-		],
-		"blocks": [
-			{
-				"type": "summary-list",
-				"name": "Summary List",
-				"settings": [
-					{
-						"type": "header",
-						"content": "Content"
-					},
-					{
-						"type": "text",
-						"id": "heading",
-						"label": "Heading"
-					},
-					{
-						"type": "text",
-						"id": "description",
-						"label": "Description",
-						"info": "If left blank, a checkmark will show."
-					}
-				]
-			}
-		]
-	}
+  }
+  ],
+  "blocks": [
+  {
+  "type": "summary-list",
+  "name": "Summary List",
+  "settings": [
+  {
+  "type": "header",
+  "content": "Content"
+  },
+  {
+  "type": "text",
+  "id": "heading",
+  "label": "Heading"
+  },
+  {
+  "type": "text",
+  "id": "description",
+  "label": "Description",
+  "info": "If left blank, a checkmark will show."
+  }
+  ]
+  }
+  ]
+  }
 {% endschema %}

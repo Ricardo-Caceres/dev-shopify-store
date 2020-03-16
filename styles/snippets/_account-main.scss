@@ -113,45 +113,45 @@
       padding: 0;
       list-style-type: none;
 
-  		&--item {
-  			display: flex;
-  			padding: 0.625rem 0;
-  			line-height: 1.5;
-  			letter-spacing: 0.44px;
-  			text-transform: uppercase;
+      &--item {
+        display: flex;
+        padding: 0.625rem 0;
+        line-height: 1.5;
+        letter-spacing: 0.44px;
+        text-transform: uppercase;
         align-items: center;
 
-  			&-caption {
-  				font-weight: 700;
-  			}
+        &-caption {
+          font-weight: 700;
+        }
 
-  			&:not(:last-child) {
-  				border-bottom: 1px solid $color-black;
-  			}
+        &:not(:last-child) {
+          border-bottom: 1px solid $color-black;
+        }
 
-  			span {
-  				width: 40%;
-  			}
+        span {
+          width: 40%;
+        }
 
-  			span:first-child {
-  				width: 60%;
-  			}
-  		}
+        span:first-child {
+          width: 60%;
+        }
+      }
 
-  		&--description {
+      &--description {
         font-size: 0.875rem;
-  			display: inline-block;
-  			margin: 0;
-  			letter-spacing: normal;
-  			text-transform: initial;
-  			text-align: left;
+        display: inline-block;
+        margin: 0;
+        letter-spacing: normal;
+        text-transform: initial;
+        text-align: left;
 
-  			svg {
-  				height: 1.25rem;
+        svg {
+          height: 1.25rem;
           width: 1.25rem;
-  			}
-  		}
-  	}
+        }
+      }
+    }
   }
 }
 
