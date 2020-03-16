@@ -77,6 +77,7 @@
 //=require partials/scroll-to.js
 //=require partials/faq.js
 //=require partials/header-account-menu.js
+//=require partials/accordion.js
 
 // ------------------------------
 // LEGACY

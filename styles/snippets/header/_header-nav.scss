@@ -1,4 +1,6 @@
 .header-nav {
+  max-width: 100vw;
+  
   @include mq($from: tablet) {
     &,
     &__wrapper,

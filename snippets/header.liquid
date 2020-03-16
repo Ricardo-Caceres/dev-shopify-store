@@ -7,7 +7,7 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-<header class="site-header">
+<header class="site-header js-header">
   <div class="site-header__wrapper js-main-menu js-menu-container js-main-search">
     <{% if template.name == 'index' %}h1{% else %}div{% endif %} class="site-logo">
       {%- section 'header__logo' -%}
@@ -29,8 +29,8 @@ Objects Referenced:
     </div>
     {%- include 'header__trade-area' -%}
       {%- unless customer == blank -%}
-        <div class="header-menu-item__logged-in header-menu-item header-menu-item--account">
-          <button class="header-menu__account-menu--button">
+        <div class="header-menu-item header-menu-item--desktop header-menu-item--account header-menu-item--logged-in js-account-menu">
+          <button class="js-account-menu__button header-menu__account-menu--button">
             <span class="header-menu-item__copy header-menu-item__copy--name"><span class="header-menu-item__copy--welcome">{{ 'header.welcome' | t }}</span>{{ customer.name }}</span>
             <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
             <span class="header-menu__account-caret">{%- include 'icon' with 'down-arrow' -%}</span>
@@ -49,7 +49,7 @@ Objects Referenced:
           </div>
         </div>
       {%- else -%}
-        <a class="header-menu-item header-menu-item--account" href="/account">
+        <a class="header-menu-item header-menu-item--desktop header-menu-item--account" href="/account">
           <span class="header-menu-item__copy header-menu-item__copy--name"><span class="header-menu-item__copy--welcome">{{ 'header.welcome' | t }}</span>{{ 'header.join' | t }}</span>
           <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
         </a>

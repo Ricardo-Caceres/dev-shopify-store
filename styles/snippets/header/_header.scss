@@ -4,6 +4,7 @@
   left: 0;
   right: 0;
   z-index: 2;
+  max-width: 100vw;
 }
 
 .site-header__wrapper {
@@ -121,10 +122,54 @@
 
   &--account {
     grid-area: account;
-    display: none;
+
+    &.header-menu-item--desktop {
+      @include mq($until: tablet) {
+        display: none;
+      }
+    }
+
+    &.header-menu-item--mobile {
+      @include mq($from: tablet) {
+        display: none;
+      }
+
+      &.is-active .header-menu__account-caret {
+        svg {
+          transform: rotate(-180deg);
+        }
+      }
+
+      .header-menu-item__copy--name {
+        color: $color-black;
+      }
+
+      .header-menu-item__icon {
+        circle {
+          stroke: $color-black;
+        }
+        path{
+          fill: $color-black;
+        }
+      }
+
+      .header-menu__account-caret {
+        path {
+          stroke: $color-black;
+        }
+      }
+
+      .header-menu__account-menu {
+        height: 0;
+        overflow: hidden;
+        top: 3rem;
+        transition: $transition;
+      }
+    }
 
     @include mq($from: tablet) {
       display: flex;
+      position: relative;
     }
   }
 
@@ -149,6 +194,16 @@
 
     @include mq($from: tablet) {
       display: none;
+    }
+  }
+
+  &--open {
+    .header-menu__account-menu {
+      display: block;
+    }
+
+    .header-menu__account-caret svg {
+      transform: rotate(180deg);
     }
   }
 
@@ -281,15 +336,11 @@
 
 .header-menu__account-caret {
   margin-top: 0.25rem;
-  
+
   svg {
     width: 1rem;
     height: 1rem;
     transition: $transition;
-  }
-
-  &--open svg {
-    transform: rotate(180deg);
   }
 }
 
@@ -298,30 +349,39 @@
   top: calc(100% + 4rem);
   left: 50%;
   transform: translateX(-50%);
-  width: 20rem;
-  background: $color-primary;
-  display: none;
+  width: 100%;
+
+  @include mq($from: tablet) {
+    display: none;
+    width: 20rem;
+    background: $color-primary;
+  }
 
   @include mq($from: laptop) {
     top: calc(100% + 1.5rem);
     width: 18rem;
   }
 
-  &--open {
-    display: block;
-  }
-
   &--list {
     padding: 1rem;
     margin: 0;
+
+    @include mq($until: tablet) {
+      border-top: 1px solid $color-border;
+      border-bottom: 1px solid $color-border;
+      background: $color-white;
+    }
 
     &-item {
       list-style-type: none;
       padding: 0.25rem;
 
       a {
-        color: $color-white;
         text-decoration: none;
+
+        @include mq($from: tablet) {
+          color: $color-white;
+        }
 
         &:hover {
           text-decoration: underline;
