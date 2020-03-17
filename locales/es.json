@@ -330,7 +330,8 @@
       "sign_in": "Iniciar sesión",
       "guest_title": "Continuar como invitado",
       "guest_continue": "Continuar",
-      "logout": "Cerrar sesión"
+      "logout": "Cerrar sesión",
+      "benefits": "See all benefits"
     },
     "password_recovery": {
       "title": "Recover your password",

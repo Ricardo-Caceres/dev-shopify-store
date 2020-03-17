@@ -365,7 +365,8 @@
       "sign_in": "Sign In",
       "guest_title": "Continue as a guest",
       "guest_continue": "Continue",
-      "logout": "Logout"
+      "logout": "Logout",
+      "benefits": "See all benefits"
     },
     "orders": {
       "title": "Order History",
