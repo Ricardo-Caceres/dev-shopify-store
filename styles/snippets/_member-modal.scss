@@ -1,0 +1,115 @@
+.member-modal {
+  box-sizing: border-box;
+  display: none;
+  background: $color-white;
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  padding: 3.125rem 3.438rem;
+  z-index: 1000;
+
+  &__title {
+    font-size: 1.125rem;
+    text-align: center;
+    margin-bottom: 4.375rem;
+  }
+
+  &__card {
+    background-color: #3d3935;
+    border-radius: 0.625rem;
+    position: relative;
+    width: 100%;
+    max-width: 17.5rem;
+    margin: 0 auto 3.438rem;
+  }
+
+  &__card-img {
+    border-radius: 0.625rem;
+    box-shadow: 0px 0px 10px 5px rgba(0, 0, 0, 0.5);
+    display: block;
+    opacity: 0.5;
+    width: 100%;
+  }
+
+  &__card-content {
+    box-sizing: border-box;
+    color: $color-white;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.875rem 1.563rem 0.938rem;
+  }
+
+  &__card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  &__card-logo {
+    width: 3.125rem;
+  }
+
+  &__card-name {
+    font-family: $font-heading;
+    font-size: 0.750rem;
+    font-weight: bold;
+    letter-spacing: 0.34px;
+    text-transform: uppercase;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5);
+  }
+
+  &__card-label {
+    font-size: 0.750rem;
+    font-family: $font-heading;
+    letter-spacing: 0.34px;
+    text-transform: uppercase;
+  }
+
+  &__card-data {
+    font-size: 0.875rem;
+  }
+
+  &__qr-code {
+    width: 10rem;
+  }
+
+  &__info {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-gap: 1.875rem;
+  }
+
+  &__paylink {
+    border-bottom: 0;
+    display: inline-block;
+    text-decoration: none;
+
+    img {
+      display: block;
+      width: 100%;
+    }
+
+    &--google {
+      width: 100%;
+    }
+
+    &--apple {
+      margin-right: 1.250rem;
+    }
+  }
+
+  .modal-close {
+    @include mq($until: tablet) {
+      transform: none;
+      top: 0.625rem;
+      right: 0.625rem;
+    }
+  }
+}

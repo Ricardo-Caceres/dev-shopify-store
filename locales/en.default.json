@@ -276,6 +276,7 @@
   "customer": {
     "account": {
       "title": "Account",
+      "account_id": "Account ID",
       "header": "My {{ shop_name }} Account",
       "my_account": "My Account",
       "view_addresses": "My Addresses",
@@ -290,7 +291,10 @@
       "welcome": "Welcome",
       "favorites": "Favorites",
       "my_favorites": "My Favorites",
+      "my_membership": "My Membership",
       "favorites_list": "My Favorites List",
+      "communication_preferences": "Communication Preferences",
+      "announcement_bar": "Welcome {{ first_name }} - Membership qualifies you for a special delivery rate",
       "show_all": "Show all",
       "problems_questions": "Problems\/Questions?",
       "orders": {
@@ -316,7 +320,11 @@
         "orders_completed": "Completed Orders",
         "refunded": "Refunded"
       },
-      "addresses_empty": "No addresses yet!"
+      "addresses_empty": "No addresses yet!",
+      "member-modal": {
+        "title": "My membership",
+        "account_id": "Account ID"
+      }
     },
     "activate_account": {
       "title": "Activate Account",

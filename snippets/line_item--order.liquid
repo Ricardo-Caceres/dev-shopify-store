@@ -28,14 +28,5 @@
         <button type="submit" class="product-tile__atc-button btn btn__primary js-product-atc">{{ 'products.add_to_cart' | prepend: lang_var | t }}</button>
       </div>
     </form>
-    {% if customer %}
-      <button class="account__save-for-later js-save-for-later js-wishlist-toggle js-wishlist-message" data-handle="{{ line_item.product.handle }}">
-        {% if favorites contains line_item.product.handle %}
-          {{ 'general.favorite.saved' | prepend: lang_var | t }}
-        {% else %}
-          {{ 'general.favorite.save_for_later' | prepend: lang_var | t }}
-        {% endif %}
-      </button>
-    {% endif %}
   </div>
 </div>

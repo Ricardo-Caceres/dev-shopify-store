@@ -1,0 +1,116 @@
+<div class="account__sidebar">
+  {% if customer %}
+    <div class="account__sidebar--header">
+
+      <h2 class="account__sidebar--title title__large">
+        {{ 'customer.account.my_account' | t }}
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"class="account__sidebar--title-icon js-open-modal" data-modal-target="#member-modal">
+          <path stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="32" stroke="#fff" fill="#fff" d="M44.273 356.092h935.455v133.636h-935.455z"></path>
+          <path fill="none" stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="32" stroke="#fff" d="M133.364 623.365h133.636v133.636h-133.636z"></path>
+          <path fill="none" stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="32" stroke="#fff" d="M111.091 155.637h801.818c49.202 0 89.091 39.889 89.091 89.091v0 534.545c0 49.202-39.889 89.091-89.091 89.091v0h-801.818c-49.202 0-89.091-39.889-89.091-89.091v0-534.545c0-49.202 39.889-89.091 89.091-89.091v0z"></path>
+        </svg>
+      </h2>
+      <p class="account__sidebar--customer-name js-open-customer-info" ref="sidebarHeaderTrigger" @click="openHeader">{{ 'customer.account.welcome' | t }} {{ customer.name }}</p>
+      <div class="account__sidebar--customer-info js-customer-info-container" ref="sidebarHeader">
+        <h3 class="account__sidebar--id text__medium uppercase">{{ 'customer.account.account_id' | t }}</h3>
+        <p class="account__sidebar--email text__small">{{ customer.email }}</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="account__sidebar--dropdown-trigger js-open-sidebar-menu" ref="sidebarMenuTrigger" @click="openNav">
+      <li class="account__sidebar--list-item">
+        <span class="account__sidebar--link text__large" v-text="currentTabTitle">
+          {{ 'customer.account.orders.title' | t }}
+        </span>
+      </li>
+      {% include 'icon' with 'down-arrow' %}
+    </div>
+
+    <ul class="account__sidebar--list js-sidebar-menu-container js-tabs" ref="sidebarMenu">
+      <li class="account__sidebar--list-item">
+        <a href="#" class="account__sidebar--link text__large" data-section="orders" :class="{'active': currentTab == 'orders'}" @click.prevent="switchTab">
+          {{ 'customer.account.orders.title' | t }}
+        </a>
+      </li>
+
+      <li class="account__sidebar--list-item">
+        <a class="account__sidebar--link text__large" data-section="addresses" :class="{'active': currentTab == 'addresses'}" @click.prevent="switchTab">
+          {{ 'customer.account.view_addresses' | t }}
+        </a>
+      </li>
+
+      <li class="account__sidebar--list-item">
+        <a class="account__sidebar--link text__large" data-section="history" :class="{'active': currentTab == 'history'}" @click.prevent="switchTab">
+          {{ 'customer.account.orders.previously_ordered' | t }}
+        </a>
+      </li>
+
+      <li class="account__sidebar--list-item">
+        <a class="account__sidebar--link text__large" data-section="favorites" :class="{'active': currentTab == 'favorites'}" @click.prevent="switchTab">
+          {{ 'customer.account.my_favorites' | t }}
+        </a>
+      </li>
+
+      <li class="account__sidebar--list-item">
+        <a class="account__sidebar--link text__large" data-section="membership" :class="{'active': currentTab == 'membership'}" @click.prevent="switchTab">
+          {{ 'customer.account.my_membership' | t }}
+        </a>
+      </li>
+
+      <li class="account__sidebar--list-item">
+        <a class="account__sidebar--link text__large" data-section="communication" :class="{'active': currentTab == 'communication'}" @click.prevent="switchTab">
+          {{ 'customer.account.communication_preferences' | t }}
+        </a>
+      </li>
+
+    </ul>
+  {% else %}
+
+    {% section 'membership-sidebar' %}
+
+  {% endif %}
+</div>
+
+<div class="member-modal" id="member-modal">
+  <button type="button" class="modal-close js-close-modal">
+    {% include 'icon' with 'close' %}
+  </button>
+  <h3 class="member-modal__title">{{ 'customer.account.member-modal.title' | t }}</h3>
+
+  <div class="member-modal__card">
+    <img src="{{ 'card.jpg' | asset_url }}" alt="" class="member-modal__card-img">
+
+    <div class="member-modal__card-content">
+      <div class="member-modal__card-top">
+        <img src="{{ 'card__logo.png' | asset_url }}" alt="" class="member-modal__card-logo">
+        <div class="member-modal__card-name"> {{ customer.name }}</div>
+      </div>
+
+      <div class="member-modal__card-bottom">
+        <div class="member-modal__card-label">{{ 'customer.account.member-modal.account_id' | t }}</div>
+        <div class="member-modal__card-data">{{ customer.email }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="member-modal__info">
+    {% if customer.metafields.wildfox.qr_mapping_id %}
+      <div class="member-modal__qr-code" data-qr-code="{{ customer.metafields.wildfox.qr_mapping_id }}"></div>
+    {% endif %}
+    <div class="member-modal__pay">
+      {% if customer.metafields.wildfox.google_wallet_pass %}
+        <a href="https://pay.google.com/gp/v/save/{{ customer.metafields.wildfox.google_wallet_pass }}" class="member-modal__paylink member-modal__paylink--google" target="_blank">
+          <img src="{{ 'google-pay.png' | asset_url }}">
+        </a>
+      {% endif %}
+
+      {% if customer.metafields.wildfox.apple_wallet_pass %}
+        <a href="{{ customer.metafields.wildfox.apple_wallet_pass }}" class="member-modal__paylink member-modal__paylink--apple">
+          <img src="{{ 'apple-wallet.svg' | asset_url }}" alt="Apple Wallet">
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
