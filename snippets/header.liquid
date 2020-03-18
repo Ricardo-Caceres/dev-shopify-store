@@ -7,7 +7,7 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-<header class="site-header js-sticky">
+<header class="site-header js-header js-sticky">
   {%- section 'announcement-bar' -%}
   <div class="site-header__wrapper js-main-menu js-menu-container js-main-search">
     <{% if template.name == 'index' %}h1{% else %}div{% endif %} class="site-logo">
@@ -37,16 +37,7 @@ Objects Referenced:
             <span class="header-menu__account-caret">{%- include 'icon' with 'down-arrow' -%}</span>
           </button>
           <div class="header-menu__account-menu">
-            <ul class="header-menu__account-menu--list">
-              {%- for link in linklists.account-menu.links -%}
-                <li class="header-menu__account-menu--list-item">
-                  <a href="{{ link.url }}">{{ link.title }}</a>
-                </li>
-              {%- endfor -%}
-              <li class="header-menu__account-menu--list-item header-menu__account-menu--logout">
-                <a href="/account/logout">{{ 'layout.customer.log_out' | t }}</a>
-              </li>
-            </ul>
+            {% include 'header-account-menu' %}
           </div>
         </div>
       {%- else -%}
