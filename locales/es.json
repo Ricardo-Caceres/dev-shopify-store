@@ -330,7 +330,8 @@
       "sign_in": "Iniciar sesión",
       "guest_title": "Continuar como invitado",
       "guest_continue": "Continuar",
-      "logout": "Cerrar sesión"
+      "logout": "Cerrar sesión",
+      "benefits": "See all benefits"
     },
     "password_recovery": {
       "title": "Recover your password",
@@ -417,6 +418,7 @@
         },
         "success": "Gracias, sus preferencias de comunicación se actualizaron con éxito."
       },
+      "announcement_bar": "Welcome {{ first_name }} - Membership qualifies you for a special delivery rate",
       "show_all": "Mostrar todo",
       "problems_questions": "Problemas y dudas",
       "orders": {

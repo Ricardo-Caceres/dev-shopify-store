@@ -1,5 +1,15 @@
 .footer {
   background-color: $color-neutral3;
+
+  .template-account & {
+    @include mq($from: tablet-w) {
+      padding-left: $membershipSideSizeTablet;
+    }
+
+    @include mq($from: laptop) {
+      padding-left: $membershipSideSize;
+    }
+  }
 }
 
 .footer__content {

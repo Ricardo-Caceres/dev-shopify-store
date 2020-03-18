@@ -7,15 +7,15 @@
   overflow: hidden;
 
   @include mq($from: tablet-w) {
-    width: 16.25rem;
+    width: $membershipSideSizeTablet;
     position: fixed;
     top: 0;
     left: 0;
-    padding: 19.625rem 1.25rem 4.375rem;
+    padding: 7.750rem 1.25rem 4.375rem;
   }
 
   @include mq($from: laptop) {
-    width: 19.625rem;
+    width: $membershipSideSize;
   }
 
   &--title {

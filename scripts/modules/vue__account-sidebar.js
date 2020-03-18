@@ -13,14 +13,9 @@
         currentTab: '',
         headerHeight: 0,
         navHeight: 0,
-        currentTabTitle: ''
-      },
-      computed: {
-        test: function() {
-          const currentEl = document.querySelector(`.account__sidebar--link[data-section="${this.currentTab}"]`);
-
-          return 'lol';
-        },
+        currentTabTitle: '',
+        banner: undefined,
+        bannerClose: undefined,
       },
       mounted: function () {
         this.$nextTick(function () {
@@ -29,7 +24,9 @@
           this.navHeight = this.$refs.sidebarMenu.scrollHeight;
           this.headerHeight = this.$refs.sidebarHeader.scrollHeight;
           this.changeNavTitle();
+          this.initAnnouncementBar();
           theme.modal.constructor();
+          initOrders();
         });
       },
       methods: {
@@ -58,7 +55,23 @@
         },
         changeNavTitle() {
           this.currentTabTitle = document.querySelector(`.account__sidebar--link[data-section="${this.currentTab}"]`).innerHTML;
-        }
+        },
+        initAnnouncementBar() {
+          this.banner = this.$refs.annoucementBar;
+          this.bannerClose = this.$refs.announcementBarClose;
+
+          if (!this.banner) {
+            return;
+          }
+
+          if (sessionStorage.getItem('account_announcement') !== 'closed') {
+            this.banner.classList.remove('is-hidden');
+          }
+        },
+        closeAnnouncementBar() {
+          this.banner.classList.add('is-hidden');
+          sessionStorage.setItem('account_announcement', 'closed');
+        },
       }
     });
   }
