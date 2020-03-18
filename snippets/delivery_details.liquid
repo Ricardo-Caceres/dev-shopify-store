@@ -1,3 +1,6 @@
+{% unless customer %}
+	<div class="delivery-type__free-delivery">{{ 'checkout.pick_up.join_html' | t }}</div>
+{% endunless %}
 <div class="delivery-type">
 	{% if cart.attributes.fulfillment_type == 'in_store_pickup' or checkout.attributes.fulfillment_type == 'in_store_pickup' %}
 		<h2><i class="icon icon-pin"></i> {{ 'checkout.pick_up.heading' | t }}</h2>

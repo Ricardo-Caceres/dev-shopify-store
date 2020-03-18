@@ -227,6 +227,12 @@
       "pickup": "Pick-up",
       "unavailable_html": "We're sorry, but your zip code ({{ zip }}) is outside our delivery range.",
       "change_zip": "Change my zip code"
+    },
+    "ship": {
+      "title": "Deliver to Me",
+      "price": "",
+      "free_delivery_html": "You're only <span class=\"accent\">{{ price }}<\/span> away.",
+      "price_unregistered": "$9.95"
     }
   },
   "collections": {
@@ -690,6 +696,7 @@
       "heading": "In-store pickup",
       "login": "Join \/ Log in",
       "join": "to my wild fork (no fees, it's free) and get free delivery ",
+      "join_html": "<a href='/account/login'>Join / Log in</a> to my meat me and get free delivery ",
       "location_heading": "Pickup location",
       "change_link_txt": "Change pickup store",
       "hours_heading": "Store Hours",
