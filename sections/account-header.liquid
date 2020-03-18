@@ -1,0 +1,49 @@
+{% assign account_header_title = section.settings.account_header_title %}
+{% assign account_header_body = section.settings.account_header_body %}
+{% assign icon = section.settings.icon %}
+
+<div class="account__section--header">
+  {% if icon != blank %}
+    <img class="account__icon" src="{{ icon | file_url }}" />
+  {% endif %}
+
+  {% if account_header_title != blank %}
+    <h1 class="account__title">{{ account_header_title }}</h1>
+  {% endif %}
+
+  {% if account_header_body != blank %}
+    <div class="account__subtitle">{{ account_header_body }}</div>
+  {% endif %}
+</div>
+
+
+{% schema %}
+{
+  "name": "Account Header",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Graphics"
+    },
+    {
+      "type": "text",
+      "id": "icon",
+      "label": "Add Icon from file system using the filename"
+    },
+    {
+      "type": "header",
+      "content": "Text Content"
+    },
+    {
+      "type": "text",
+      "id": "account_header_title",
+      "label": "Add Title"
+    },
+    {
+      "type": "richtext",
+      "id": "account_header_body",
+      "label": "Add Body"
+    }
+  ]
+}
+{% endschema %}

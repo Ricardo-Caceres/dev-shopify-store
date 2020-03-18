@@ -332,7 +332,8 @@
       "sign_in": "Iniciar sesión",
       "guest_title": "Continuar como invitado",
       "guest_continue": "Continuar",
-      "logout": "Cerrar sesión"
+      "logout": "Cerrar sesión",
+      "benefits": "See all benefits"
     },
     "password_recovery": {
       "title": "Recover your password",
@@ -383,6 +384,7 @@
     },
     "account": {
       "title": "Mi cuenta",
+      "account_id": "Account ID",
       "header": "mymeatme®",
       "my_account": "Mi cuenta",
       "view_addresses": "Mis direcciones",
@@ -397,7 +399,10 @@
       "welcome": "Hola",
       "favorites": "Mis favoritos",
       "my_favorites": "Mis favoritos",
+      "my_membership": "My Membership",
       "favorites_list": "Lista de mis favoritos ",
+      "communication_preferences": "Communication Preferences",
+      "announcement_bar": "Welcome {{ first_name }} - Membership qualifies you for a special delivery rate",
       "show_all": "Show all",
       "problems_questions": "Problemas y dudas",
       "orders": {
@@ -425,7 +430,11 @@
       },
       "details": "Detalles de la cuenta",
       "return": "Regresar a detalles de la cuenta",
-      "addresses_empty": "Aún no tienes direcciones agregadas"
+      "addresses_empty": "Aún no tienes direcciones agregadas",
+      "member-modal": {
+        "title": "My membership",
+        "account_id": "Account ID"
+      }
     },
     "order": {
       "title": "Pedido {{ name }}",
