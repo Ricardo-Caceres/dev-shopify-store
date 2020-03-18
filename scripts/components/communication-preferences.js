@@ -11,6 +11,7 @@
 
     let stateHasChanged = false;
     let linkTarget = '';
+    let clickedTab = '';
 
     const valueChanged = () => {
       stateHasChanged = true;
@@ -74,15 +75,19 @@
     };
 
     const verify = (event) => {
+      event.preventDefault();
       event.stopPropagation();
-      if (event.target.tagName != 'A' || !stateHasChanged) {
+      if (event.currentTarget.tagName != 'A' || !stateHasChanged) {
         return;
       }
 
-      linkTarget = event.target;
+      linkTarget = event.currentTarget;
 
-      event.preventDefault();
-      event.stopPropagation();
+      if ($(linkTarget).hasClass('account__sidebar--link')) {
+        clickedTab = theme.account_menu.section;
+        theme.account_menu.section = 'communication';
+      }
+
       const deferred = $.Deferred();
 
       openModal(deferred, event);
@@ -93,16 +98,9 @@
     const allowRedirectCallback = () => {
       const href = $(linkTarget).attr('href');
 
-      if ($(linkTarget).hasClass('js-tab')) {
-
-        const params = theme.utils.getURLParams() || {};
-        const tab = params.tab;
-        const tab_id = href.replace(/^#/g, '');
-
-        // Send to corresponding tab, close modal and reset change state.
+      if ($(linkTarget).hasClass('account__sidebar--link')) {
+        theme.account_menu.section = clickedTab;
         stateHasChanged = false;
-        theme.utils.setURLParams({tab: tab_id}, {push_state: true});
-        $(linkTarget).trigger('click');
         theme.modal.hideModal();
         resetInitialValue();
       } else {
@@ -147,7 +145,7 @@
       resetInitialValue();
     });
 
-    $(document.body).on('click', 'a', () => { verify(event) })
+    $(document.body).on('click', 'a', (event) => { verify(event) })
     inputs.forEach(input => input.addEventListener('change', valueChanged));
     loadPreferences();
   }
