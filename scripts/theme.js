@@ -26,6 +26,7 @@
 //=require components/blog-article.js
 //=require components/favourites.js
 //=require components/toggle-favorite.js
+//=require components/communication-preferences.js
 
 // ------------------------------
 // MODULES
@@ -47,6 +48,7 @@
 //=require modules/shipping-schedule.js
 //=require modules/search-state.js
 //=require modules/inventory.js
+//=require modules/account-menu.js
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 //=require modules/vue__current-store.js

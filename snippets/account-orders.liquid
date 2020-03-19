@@ -1,5 +1,5 @@
 {% assign header_title = 'customer.account.orders.title' | t %}
-{% include 'account-main-header' with icon_class: 'asterisk', content: header_title %}
+{% include 'account-main-header', content: header_title %}
 
 <section class="mobile--hidden flex-table">
   {%- if customer.orders_count > 0 -%}

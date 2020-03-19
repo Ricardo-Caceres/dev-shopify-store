@@ -33,7 +33,8 @@
 
       <!-- Favorite Tab -->
       <section id="favorites" class="account__main-content" :class="{'active': currentTab == 'favorites'}">
-        <h2>Favourites</h2>
+        {% assign header_title = 'customer.account.my_favorites' | t %}
+        {% include 'account-main-header', content: header_title %}
         <favourites/>
       </section>
 
@@ -44,7 +45,7 @@
 
       <!-- Communication Preferences Tab -->
       <section id="communication" class="account__main-content" :class="{'active': currentTab == 'communication'}">
-        <h2>Communication</h2>
+        {% include 'account-communication-preferences' %}
       </section>
     </div>
   </div>

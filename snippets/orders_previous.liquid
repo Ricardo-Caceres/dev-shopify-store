@@ -9,6 +9,9 @@
     Default: customer.orders object
 {%- endcomment -%}
 
+{% assign header_title = 'customer.account.orders.previously_ordered' | t %}
+{% include 'account-main-header', content: header_title %}
+
 {% if customer.orders.size > 0 %}
   {% assign ordered_products = customer.orders | map: 'line_items' | map: 'product' %}
   {% assign printed_product_list = '' | split: '' %}
