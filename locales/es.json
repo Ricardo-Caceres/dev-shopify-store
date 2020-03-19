@@ -254,7 +254,8 @@
     "ship": {
       "title": "Entregarme",
       "price": "Gratis",
-      "free_delivery_html": "Estás a solo <span class=\"accent\">{{ price }}<\/span> del envío gratis."
+      "free_delivery_html": "Estás a solo <span class=\"accent\">{{ price }}<\/span> del envío gratis.",
+      "price_unregistered": "$9.95"
     },
     "pick_up": {
       "title": "Recoger en tienda",
@@ -775,6 +776,7 @@
     "pick_up": {
       "pick_up": "Recoger",
       "heading": "Recogida en tienda",
+      "join_html": "<a href='/account/login'>Únete / Inicia sesión</a> en mi carne y obtén envío gratis ",
       "location_heading": "Lugar de recogida",
       "change_link_txt": "Cambiar tienda de recogida",
       "hours_heading": "Horario de la tienda",
