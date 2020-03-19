@@ -776,7 +776,7 @@
     "pick_up": {
       "pick_up": "Recoger",
       "heading": "Recogida en tienda",
-      "join_html": "<a href='/account/login'>Join / Log in</a> to my meat me and get free delivery ",
+      "join_html": "<a href='/account/login'>Únete / Inicia sesión</a> en mi carne y obtén envío gratis ",
       "location_heading": "Lugar de recogida",
       "change_link_txt": "Cambiar tienda de recogida",
       "hours_heading": "Horario de la tienda",
