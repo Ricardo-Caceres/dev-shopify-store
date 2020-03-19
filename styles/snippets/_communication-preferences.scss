@@ -75,6 +75,7 @@
     position: relative;
 
     @include mq($until: tablet-w) {
+      display: block;
       font-size: 12px;
       letter-spacing: 0.3px;
       line-height: 16px;
