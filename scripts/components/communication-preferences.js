@@ -75,11 +75,12 @@
     };
 
     const verify = (event) => {
-      event.preventDefault();
-      event.stopPropagation();
       if (event.currentTarget.tagName != 'A' || !stateHasChanged) {
         return;
       }
+
+      event.preventDefault();
+      event.stopPropagation();
 
       linkTarget = event.currentTarget;
 
