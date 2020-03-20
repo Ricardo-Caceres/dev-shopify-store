@@ -82,6 +82,8 @@
 //=require partials/faq.js
 //=require partials/generate-qr.js
 //=require partials/order.js
+//=require partials/header-account-menu.js
+//=require partials/accordion.js
 
 // ------------------------------
 // LEGACY
