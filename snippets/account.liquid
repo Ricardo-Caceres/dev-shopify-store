@@ -168,23 +168,23 @@
         <div class="account__membership-id">
           <div class="account__membership-id--grid">
             <div id="block_qrcode" class="account__membership-id--grid-item">
-          		<div class="block_qrcode__container">
-          			<div style="float:left;" data-qr-code="{{ customer.email | escape }}"></div>
-          		</div>
-          	</div>
-          	<div id="block_wallet" class="account__membership-id--grid-item">
-          		{% if customer.metafields.wildfox.google_wallet_pass %}
-          			<a href="https://pay.google.com/gp/v/save/{{ customer.metafields.wildfox.google_wallet_pass }}" class="member-modal__paylink member-modal__paylink--google" target="_blank">
-          				<img src="{{ 'google-pay.png' | asset_url }}">
-          			</a>
-          		{% endif %}
+              <div class="block_qrcode__container">
+                <div style="float:left;" data-qr-code="{{ customer.email | escape }}"></div>
+              </div>
+            </div>
+            <div id="block_wallet" class="account__membership-id--grid-item">
+              {% if customer.metafields.wildfox.google_wallet_pass %}
+                <a href="https://pay.google.com/gp/v/save/{{ customer.metafields.wildfox.google_wallet_pass }}" class="member-modal__paylink member-modal__paylink--google" target="_blank">
+                  <img src="{{ 'google-pay.png' | asset_url }}">
+                </a>
+              {% endif %}
 
-          		{% if customer.metafields.wildfox.apple_wallet_pass %}
-          			<a href="{{ customer.metafields.wildfox.apple_wallet_pass }}" class="member-modal__paylink member-modal__paylink--apple">
-          				<img src="{{ 'apple-wallet.svg' | asset_url }}" alt="Apple Wallet">
-          			</a>
-          		{% endif %}
-          	</div>
+              {% if customer.metafields.wildfox.apple_wallet_pass %}
+                <a href="{{ customer.metafields.wildfox.apple_wallet_pass }}" class="member-modal__paylink member-modal__paylink--apple">
+                  <img src="{{ 'apple-wallet.svg' | asset_url }}" alt="Apple Wallet">
+                </a>
+              {% endif %}
+            </div>
           </div>
         </div>
         {% section 'account__benefits' %}
