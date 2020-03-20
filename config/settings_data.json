@@ -713,6 +713,19 @@
           "section_caption": "BENEFICIO",
           "show_section": true
         }
+      },
+      "membership-sidebar": {
+        "type": "membership-sidebar",
+        "settings": {
+          "section_image": "",
+          "section_title": "Únete a nosotras hoy",
+          "section_subtitle": "¡Disfruta de los beneficios exclusivos de nuestro programa de fidelización sin costo de membresía!",
+          "button_text": "Únete ahora",
+          "button_link": "\/account\/register",
+          "button_style": "primary",
+          "button_inline": true,
+          "open-chat-box": false
+        }
       }
     },
     "content_for_index": [
