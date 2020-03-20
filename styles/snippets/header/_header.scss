@@ -145,6 +145,8 @@
       }
 
       .header-menu-item__icon {
+        min-width: 1.5rem;
+
         circle {
           stroke: $color-black;
         }
@@ -209,7 +211,10 @@
 
   &__copy {
     padding-right: 0.428em;
-    display: none;
+
+    &:not(.header-menu-item__copy--name) {
+      display: none;
+    }
   }
 
   &__icon svg {
@@ -316,20 +321,20 @@
     }
   }
 
-  @include mq($from: tablet) {
-    &__copy {
+  &__copy {
+    &:not(.mobile-search-open) & & {
       display: block;
+    }
 
-      &--name {
-        font-size: 0.75rem;
-        text-align: left;
-        margin-top: -0.125rem;
-      }
+    &--name {
+      font-size: 0.75rem;
+      text-align: left;
+      margin-top: -0.125rem;
+    }
 
-      &--welcome {
-        display: block;
-        font-size: 0.625rem;
-      }
+    &--welcome {
+      display: block;
+      font-size: 0.625rem;
     }
   }
 }
@@ -394,7 +399,7 @@
     background: none;
     display: flex;
 
-    span {
+    span:not(.header-menu-item__copy--welcome) {
       color: $color-white;
     }
   }
@@ -425,5 +430,9 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+  }
+
+  .header-menu-item__copy--name {
+    display: none;
   }
 }
