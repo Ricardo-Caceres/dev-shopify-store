@@ -200,89 +200,89 @@
         <h2 class="account__main-title">{{ 'customer.account.communication_preferences' | t }}</h2>
         <div class="communication-preferences">
 
-        	<form class="communication-preferences__form js-communications-preferences-form" action="">
+          <form class="communication-preferences__form js-communications-preferences-form" action="">
 
-        		<div class="communication-preferences__settings-container communication-preferences__form--success js-form-success">
-        			<h2>{{ form_success }}</h2>
-        		</div>
+            <div class="communication-preferences__settings-container communication-preferences__form--success js-form-success">
+              <h2>{{ form_success }}</h2>
+            </div>
 
-        		{% comment %} Email Input {% endcomment %}
-        		<div class="communication-preferences__input-group input-group">
-        			<input type="email"
-        				name="email"
-        				id="communication-preferences-email"
-        				class="text-input{% if form.errors contains 'email' %} input-error{% endif %} js-input"
-        				spellcheck="true"
-        				autocomplete="on"
-        				autocapitalize="off"
-        				value="{% if customer.email %}{{ customer.email }}{% endif %}"
-        				data-initial-value="{% if customer.email %}{{ customer.email }}{% endif %}"
-        				disabled />
-        			<label for="communication-preferences-email text__medium">{{ email_input }}</label>
-        		</div>
+            {% comment %} Email Input {% endcomment %}
+            <div class="communication-preferences__input-group input-group">
+              <input type="email"
+                name="email"
+                id="communication-preferences-email"
+                class="text-input{% if form.errors contains 'email' %} input-error{% endif %} js-input"
+                spellcheck="true"
+                autocomplete="on"
+                autocapitalize="off"
+                value="{% if customer.email %}{{ customer.email }}{% endif %}"
+                data-initial-value="{% if customer.email %}{{ customer.email }}{% endif %}"
+                disabled />
+              <label for="communication-preferences-email text__medium">{{ email_input }}</label>
+            </div>
 
-        		{% comment %} Email Communication Settings {% endcomment %}
-        		<div class="communication-preferences__settings-container">
-        			<h2 class="communication-preferences__settings-title">{{ email_subscription_title }}</h2>
-        			<div class="communication-preferences__input-group--checkbox input-group--checkbox">
-        				<input
-        					type="checkbox"
-        					name="email-option1"
-        					id="email-option1"
-        					class="js-set-default-checkbox"
-        					data-default="checked"
-        					checked
-        					data-initial-value="true"
-        					disabled="disabled" />
-        				<label class="communication-preferences__label" id="label-email-option1" for="email-option1">{{ email_subscription_option1 }}</label>
-        			</div>
-        			<div class="communication-preferences__input-group--checkbox input-group--checkbox">
-        				<input
-        					type="checkbox"
-        					name="email-option2"
-        					id="email-option2"
-        					class="js-set-default-checkbox"
-        					data-default="checked"
-        					checked
-        					data-initial-value="true" />
-        				<label class="communication-preferences__label" id="label-email-option2" for="email-option2">{{ email_subscription_option2 }}</label>
-        			</div>
-        		</div>
+            {% comment %} Email Communication Settings {% endcomment %}
+            <div class="communication-preferences__settings-container">
+              <h2 class="communication-preferences__settings-title">{{ email_subscription_title }}</h2>
+              <div class="communication-preferences__input-group--checkbox input-group--checkbox">
+                <input
+                  type="checkbox"
+                  name="email-option1"
+                  id="email-option1"
+                  class="js-set-default-checkbox"
+                  data-default="checked"
+                  checked
+                  data-initial-value="true"
+                  disabled="disabled" />
+                <label class="communication-preferences__label" id="label-email-option1" for="email-option1">{{ email_subscription_option1 }}</label>
+              </div>
+              <div class="communication-preferences__input-group--checkbox input-group--checkbox">
+                <input
+                  type="checkbox"
+                  name="email-option2"
+                  id="email-option2"
+                  class="js-set-default-checkbox"
+                  data-default="checked"
+                  checked
+                  data-initial-value="true" />
+                <label class="communication-preferences__label" id="label-email-option2" for="email-option2">{{ email_subscription_option2 }}</label>
+              </div>
+            </div>
 
-        		{% comment %} SMS Notifications Settings {% endcomment %}
-        		{% comment %} <div class="communication-preferences__settings-container">
-        			<h2 class="communication-preferences__settings-title">{{ sms_subscription_title }}</h2>
-        			<div class="communication-preferences__input-group input-group">
-        				<input type="tel"
-        					name="phone"
-        					id="communication-preferences-phone"
-        					value="{% if customer.phone %}{{ customer.phone }}{% endif %}"
-        					data-initial-value="{% if customer.phone %}{{ customer.phone }}{% endif %}"
-        					class="text-input{% if form.errors contains 'phone' %} input-error{% endif %} js-input"
-        					spellcheck="false"
-        					autocomplete="off"
-        					autocapitalize="off"
-        					pattern='^\(?([0-9]{3})\)?[-.●]?([0-9]{3})[-.●]?([0-9]{4})$' />
-        				<label for="communication-preferences-phone">{{ phone_input }}</label>
-        			</div>
-        			<div class="communication-preferences__input-group--checkbox input-group--checkbox">
-        				<input
-        					type="checkbox"
-        					name="sms-option1"
-        					id="sms-option1"
-        					class="js-set-default-checkbox"
-        					data-default="checked"
-        					checked
-        					data-initial-value="true" />
-        				<label class="communication-preferences__label" id="label-sms-option1" for="sms-option1">{{ sms_subscription_option1 }}</label>
-        			</div>
-        		</div> {% endcomment %}
+            {% comment %} SMS Notifications Settings {% endcomment %}
+            {% comment %} <div class="communication-preferences__settings-container">
+              <h2 class="communication-preferences__settings-title">{{ sms_subscription_title }}</h2>
+              <div class="communication-preferences__input-group input-group">
+                <input type="tel"
+                  name="phone"
+                  id="communication-preferences-phone"
+                  value="{% if customer.phone %}{{ customer.phone }}{% endif %}"
+                  data-initial-value="{% if customer.phone %}{{ customer.phone }}{% endif %}"
+                  class="text-input{% if form.errors contains 'phone' %} input-error{% endif %} js-input"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  pattern='^\(?([0-9]{3})\)?[-.●]?([0-9]{3})[-.●]?([0-9]{4})$' />
+                <label for="communication-preferences-phone">{{ phone_input }}</label>
+              </div>
+              <div class="communication-preferences__input-group--checkbox input-group--checkbox">
+                <input
+                  type="checkbox"
+                  name="sms-option1"
+                  id="sms-option1"
+                  class="js-set-default-checkbox"
+                  data-default="checked"
+                  checked
+                  data-initial-value="true" />
+                <label class="communication-preferences__label" id="label-sms-option1" for="sms-option1">{{ sms_subscription_option1 }}</label>
+              </div>
+            </div> {% endcomment %}
 
-        		<div class="communication-preferences__btns">
-        			<button type="submit" class="btn btn__primary">{{ button_save }}</button>
-        			<button type="button" class="btn btn__feature js-cancel-communication-preferences">{{ button_cancel }}</button>
-        		</div>
-        	</form>
+            <div class="communication-preferences__btns">
+              <button type="submit" class="btn btn__primary">{{ button_save }}</button>
+              <button type="button" class="btn btn__feature js-cancel-communication-preferences">{{ button_cancel }}</button>
+            </div>
+          </form>
 
         </div>
 
