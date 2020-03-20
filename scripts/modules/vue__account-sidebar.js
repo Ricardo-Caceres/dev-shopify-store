@@ -10,17 +10,22 @@
       el: vueSidebar,
       delimiters: ['${', '}'],
       data: {
-        currentTab: '',
+        accountMenuOb: theme.account_menu,
         headerHeight: 0,
         navHeight: 0,
         currentTabTitle: '',
         banner: undefined,
         bannerClose: undefined,
       },
+      computed: {
+        currentTab: function () {
+          return theme.account_menu.section;
+        },
+      },
       mounted: function () {
         this.$nextTick(function () {
           const params = theme.utils.getURLParams() || {};
-          this.currentTab = params.tab ? params.tab : 'orders';
+          this.accountMenuOb.section = params.tab ? params.tab : 'orders';
           this.navHeight = this.$refs.sidebarMenu.scrollHeight;
           this.headerHeight = this.$refs.sidebarHeader.scrollHeight;
           this.changeNavTitle();
@@ -32,7 +37,7 @@
       methods: {
         switchTab(e) {
           this.navTitle = e.target.content;
-          this.currentTab = e.target.dataset.section;
+          this.accountMenuOb.section = e.target.dataset.section;
           theme.utils.setURLParams({tab: this.currentTab}, {push_state: true});
           this.changeNavTitle();
         },

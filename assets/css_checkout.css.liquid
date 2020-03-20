@@ -1496,11 +1496,32 @@ a:hover, .cart-item__remove span:hover,
     .store-change {
       margin-top: 12px; } }
 
+@media screen and (max-width: 996px) {
+  .delivery {
+    position: relative;
+    z-index: 10;
+  }
+}
+
 .delivery-type {
   background-color: #e0e0e0;
   padding: 45px 20px 30px;
   text-align: center;
-  margin: 20px 0; }
+  margin: 0 0 20px; }
+  .delivery-type__free-delivery {
+    margin-top: 20px;
+    text-align: center;
+    background: #d22630;
+    text-transform: uppercase;
+    font-family: "Oswald", sans-serif;
+    font-size: 1.4rem;
+    padding: 5px 10px;
+    letter-spacing: 0.1px;
+    color: #ffffff;
+    font-weight: 700; }
+    .delivery-type__free-delivery a:hover, .delivery-type__free-delivery .cart-item__remove span:hover, .cart-item__remove .delivery-type__free-delivery span:hover,
+    .delivery-type__free-delivery .cart-continue button:hover, .cart-continue .delivery-type__free-delivery button:hover {
+      color: #3d3935; }
   .delivery-type .icon {
     color: #d22630;
     font-size: 1.5em;
