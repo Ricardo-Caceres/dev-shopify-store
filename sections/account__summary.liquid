@@ -1,0 +1,98 @@
+{% if section.settings.show_section == true %}
+  <div class="account__membership-container">
+    {% if section.settings.icon != blank %}
+      <p class="account__main-icon icon icon-{{ section.settings.icon }}"></p>
+    {% endif %}
+
+    {% if section.settings.section_title != blank %}
+      <h2 class="account__main-title">{{ section.settings.section_title }}</h2>
+    {% endif %}
+
+    <div class="account__main-body">{{ section.settings.section_subtitle }}</div>
+
+    <div class="account__membership-summary">
+      <div class="account__membership-summary__container">
+        {% include 'account-main-header' with content: section_title, small_text: section_content %}
+
+        <ul class="account__membership-summary__list">
+          {% if section.settings.section_caption != blank %}
+            <li class="account__membership-summary__list--item account__membership-summary__list--item-caption">
+              {{ section.settings.section_caption }}
+            </li>
+          {% endif %}
+          {% for block in section.blocks %}
+
+            {% assign heading = block.settings.heading %}
+            {% assign description = block.settings.description %}
+
+            <li class="account__membership-summary__list--item">
+              {% if heading != blank %}
+                <span class="account__membership-summary__list--title">{{ heading }}</span>
+              {% endif %}
+              <span class="account__membership-summary__list--description">
+                {% if description != blank %}
+                  {{ description }}
+                {% else %}
+                  {% include 'icon' with 'check' %}
+                {% endif %}
+              </span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Membership Summary",
+    "class": "account__membership-section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "section_title",
+        "label": "Section Title"
+      },
+      {
+        "type": "richtext",
+        "id": "section_content",
+        "label": "Section content"
+      },
+      {
+        "type": "text",
+        "id": "section_caption",
+        "label": "Section Caption (First List Item)"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_section",
+        "label": "Show Section",
+        "default": false
+      }
+    ],
+    "blocks": [
+      {
+        "type": "summary-list",
+        "name": "Summary List",
+        "settings": [
+          {
+            "type": "header",
+            "content": "Content"
+          },
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading"
+          },
+          {
+            "type": "text",
+            "id": "description",
+            "label": "Description",
+            "info": "If left blank, a checkmark will show."
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

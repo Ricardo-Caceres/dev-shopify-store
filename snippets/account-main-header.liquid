@@ -1,13 +1,14 @@
-<h2 class="account-header">
-  {% if icon_class != blank %}
-    <i class="account-header__icon icon icon-{{ icon_class }}"></i>
-  {% endif %}
+{% assign icon_class = section.settings.icon %}
+{% assign content = section.settings.section_title %}
+{% assign small_text = section.settings.section_subtitle %}
 
-  {% if content != blank %}
-    <span class="account-header__title">{{ content }}</span>
-  {% endif %}
 
-  {% if small_text != blank %}
-    <div class="account-header__body">{{ small_text }}</div>
-  {% endif %}
-</h2>
+{% if icon_class != blank %}
+	<i class="account__main-icon icon icon-{{ icon_class }}"></i>
+{% endif %}
+
+{% if content != blank %}
+	<h2 class="account__main-title">{{ content }}</h2>
+{% endif %}
+
+<div class="account__main-body">{{ small_text }}</div>
