@@ -138,6 +138,8 @@
   "header": {
     "login": "Login",
     "account": "Account",
+    "welcome": "Welcome",
+    "join": "Join/Log in",
     "shop_all": "Shop All",
     "trade_area": {
       "loading": "Loading",

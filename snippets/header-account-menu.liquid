@@ -1,0 +1,10 @@
+<ul class="header-menu__account-menu--list">
+  {%- for link in linklists.account-menu.links -%}
+    <li class="header-menu__account-menu--list-item">
+      <a href="{{ link.url }}">{{ link.title }}</a>
+    </li>
+  {%- endfor -%}
+  <li class="header-menu__account-menu--list-item header-menu__account-menu--logout">
+    <a href="/account/logout">{{ 'layout.customer.log_out' | t }}</a>
+  </li>
+</ul>
