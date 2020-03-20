@@ -24,6 +24,7 @@
 //=require components/article-search-tile.js
 //=require components/search-facet-dropdown.js
 //=require components/blog-article.js
+//=require components/favourites.js
 //=require components/toggle-favorite.js
 //=require components/communication-preferences.js
 
@@ -56,12 +57,12 @@
 //=require modules/vue__store-finder.js
 //=require modules/vue-pdp-instances.js
 //=require modules/vue-search-recipes.js
-//=require modules/vue-favourites.js
 //=require modules/vue__account-sidebar.js
 
 // ------------------------------
 // PARTIALS
 // ------------------------------
+//=require partials/announcement-bar.js
 //=require partials/featured-collection.js
 //=require partials/product__gallery.js
 //=require partials/testimonials.js
@@ -93,4 +94,3 @@
 //=require legacy/login.js
 //=require legacy/serving-toggle.js
 //=require legacy/product-slider.js
-//=require legacy/communication-preferences.js
