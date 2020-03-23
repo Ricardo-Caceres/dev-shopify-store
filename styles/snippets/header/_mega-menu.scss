@@ -58,7 +58,11 @@
     &--my-shop {
       padding-top: 1.25em;
       padding-bottom: 1.25em;
-      background: darken($color-neutral3, 10%);
+      background: darken($color-neutral3, 20%);
+
+      @include mq($from: tablet) {
+        padding-bottom: 1.25em;
+      }
 
       @include mq($from: laptop) {
         padding-top: 3.125em;
@@ -75,6 +79,14 @@
       .btn--my-shop {
         margin-left: 2.875rem;
         font-size: 0.875rem;
+
+        @include mq($until: tablet) {
+          margin-top: 1.25rem;
+        }
+      }
+
+      .subitems__link--my-shop {
+        color: $color-white;
       }
     }
 
@@ -219,12 +231,23 @@
       }
     }
 
+    .icon--narrow-path {
+      position: absolute;
+      top: 50%;
+      left: 1rem;
+      transform: translateY(-50%);
+
+      path {
+       stroke-width: 0.25px;
+      }
+    }
+
     &--show-svg > svg {
       display: block;
       top: 50%;
       transform: translateY(-50%);
       right: unset;
-      left: 0;
+      left: 0.5rem;
 
       g,
       path {

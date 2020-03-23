@@ -2,15 +2,23 @@
   <div class="mega-menu__menu-container">
     <h3 class="mega-item__title">
       <a href="/account" class="mega-item__cta mega-item__cta--show-svg">
-        {%- include 'icon' with 'lock' -%}
-        Mi tienda
+        {% if customer %}
+          <div class="icon--narrow-path">
+            {%- include 'icon' with 'account' -%}
+          </div>
+        {% else %}
+          {%- include 'icon' with 'lock' -%}
+        {% endif %}
+        {{ 'header.my_shop' | t }}
       </a>
     </h3>
 
     {% if customer %}
-      {%- include 'linklist--mega-menu-items' with linklists['mega-menu-my-shop'] -%}
+      <ul class="linklist__my-shop">
+        {%- include 'linklist--mega-menu-my-shop' with linklists['mega-menu-my-shop'] -%}
+      </ul>
     {% else %}
-      <a href="/account" class="btn btn__primary btn--my-shop">Inicio</a>
+      <a href="/account" class="btn btn__primary btn--my-shop">{{ 'header.login' | t }}</a>
     {% endif %}
   </div>
 </div>

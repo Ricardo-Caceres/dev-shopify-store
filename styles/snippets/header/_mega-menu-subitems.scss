@@ -62,3 +62,26 @@
     }
   }
 }
+
+
+.linklist__my-shop {
+  @include ul--discrete;
+  padding-left: 2.875em;
+  padding-top: 0.5em;
+
+  @include mq($from: tablet) {
+    padding-top: 0;
+  }
+
+  .mega-subitems__item {
+    text-align: left;
+
+    @include mq($until: tablet) {
+      padding: 0.75em 0;
+
+      &:after {
+        content: none;
+      }
+    }
+  }
+}
