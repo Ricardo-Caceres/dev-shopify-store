@@ -55,6 +55,29 @@
       border-bottom: 1px solid $color-border;
     }
 
+    &--my-shop {
+      padding-top: 1.25em;
+      padding-bottom: 1.25em;
+      background: darken($color-neutral3, 10%);
+
+      @include mq($from: laptop) {
+        padding-top: 3.125em;
+      }
+
+      .mega-item__cta {
+        color: $color-white;
+      }
+
+      .mega-item__title::after {
+        background: $color-white;
+      }
+
+      .btn--my-shop {
+        margin-left: 2.875rem;
+        font-size: 0.875rem;
+      }
+    }
+
     &--categories {
       @include mq($from: tablet) {
         overflow: auto;
@@ -70,7 +93,8 @@
       padding: 1.25em 1em 1.25em 0.75em;
 
       &--featured {
-        padding: 1.25em 0.75em 1.25em 1em;
+        padding: 0;
+        padding-bottom: 1.25em;
         border: 0;
         border-right: 1px solid $color-border;
         min-width: 12.5em;
@@ -82,7 +106,8 @@
       padding: 3.125em 4% 1.25em 2.9%;
 
       &--featured {
-        padding: 3.125em 2.9% 1.25em 4%;
+        padding: 0;
+        padding-bottom: 1.25em;
         min-width: 0;
         width: 27%;
       }
@@ -93,6 +118,7 @@
     @include ul--discrete;
 
     @include mq($from: tablet) {
+      padding: 0 0.75em 0 1em;
       column-count: 2;
 
       .mega-menu__menu--featured & {
@@ -101,6 +127,7 @@
     }
 
     @include mq($from: laptop) {
+      padding: 0 2.9vw 0 4vw;
       column-count: 3;
     }
   }
@@ -189,6 +216,19 @@
 
       @include mq($from: tablet) {
         display: none;
+      }
+    }
+
+    &--show-svg > svg {
+      display: block;
+      top: 50%;
+      transform: translateY(-50%);
+      right: unset;
+      left: 0;
+
+      g,
+      path {
+        stroke: $color-white;
       }
     }
   }

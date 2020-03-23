@@ -1,0 +1,16 @@
+<div class="mega-menu__menu--my-shop">
+  <div class="mega-menu__menu-container">
+    <h3 class="mega-item__title">
+      <a href="/account" class="mega-item__cta mega-item__cta--show-svg">
+        {%- include 'icon' with 'lock' -%}
+        Mi tienda
+      </a>
+    </h3>
+
+    {% if customer %}
+      {%- include 'linklist--mega-menu-items' with linklists['mega-menu-my-shop'] -%}
+    {% else %}
+      <a href="/account" class="btn btn__primary btn--my-shop">Inicio</a>
+    {% endif %}
+  </div>
+</div>
