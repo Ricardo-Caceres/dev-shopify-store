@@ -166,7 +166,9 @@
       "see_all_results": "Ver todos los resultados",
       "close": "Cerrar",
       "no_results": "Sin resultados para"
-    }
+    },
+    "my_shop": "Mi tienda",
+    "login": "Iniciar sesión"
   },
   "blogs": {
     "article": {
