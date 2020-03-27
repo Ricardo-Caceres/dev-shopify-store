@@ -5,7 +5,7 @@
 
 ## Related Issues
 
-* [MEAT-XX] Ticket name
+* Closes MEAT-XX Ticket name
 
 ## Preview and Test
 
