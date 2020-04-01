@@ -114,6 +114,7 @@
           "facebook-link": "https:\/\/www.facebook.com\/meatmemexico\/",
           "instagram-link": "https:\/\/www.instagram.com\/meatme.mx\/",
           "youtube-link": "https:\/\/www.youtube.com\/channel\/UCltcUGw-6HqWzQX-rwlm1zQ",
+          "twitter-link": "https:\/\/twitter.com\/meatmemx",
           "store-link": "shopify:\/\/pages\/encuentra-tu-tienda",
           "menu": "footer",
           "copyright-logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-red.svg?798"
@@ -131,20 +132,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Deliciosos pescados y mariscos para una velada romántica",
-              "image": "shopify:\/\/shop_images\/card-1.png",
-              "link": "shopify:\/\/collections\/pescados-y-mariscos",
-              "button_text": "Ver todos",
+              "title": "La compañía perfecta para tu parrillada",
+              "image": "shopify:\/\/shop_images\/80541-Heineken_0.0_250ml-empaque.jpg",
+              "link": "shopify:\/\/collections\/bebidas",
+              "button_text": "Ver todas",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "La mejor variedad de aves para darle sabor a tu noche especial",
-              "image": "shopify:\/\/shop_images\/card-2_2.png",
-              "link": "shopify:\/\/collections\/aves",
-              "button_text": "Ver todos",
+              "title": "Toda la variedad de salsas para todas tus comidas",
+              "image": "shopify:\/\/shop_images\/80191-82_-_Salsa_Macha_crudo-opt.jpg",
+              "link": "shopify:\/\/collections\/salsas-y-condimentos",
+              "button_text": "Ver todas",
               "button_style": ""
             }
           }
@@ -154,7 +155,7 @@
           "1575392030637"
         ],
         "settings": {
-          "fade_in": true
+          "fade_in": false
         }
       },
       "1575394881504": {
@@ -185,7 +186,7 @@
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
@@ -198,9 +199,9 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Las sugerencias del Chef",
-          "featured_collection": "sugerencias-del-chef",
-          "button_link": "shopify:\/\/collections\/saludable-a-precio-bajo",
+          "title": "Todo para una comida completa",
+          "featured_collection": "frutas-y-verduras",
+          "button_link": "shopify:\/\/collections\/frutas-y-verduras",
           "button_text": "Ver todos los productos",
           "button_style": "",
           "product_limit": 12,
@@ -230,15 +231,15 @@
           "1576078789079-0": {
             "type": "heading",
             "settings": {
-              "heading": "Parrilladas Inolvidables",
+              "heading": "El sabor del mar para esta temporada",
               "style": "hero"
             }
           },
           "1576078789079-2": {
             "type": "button",
             "settings": {
-              "button_text": "Conócelos",
-              "button_link": "https:\/\/meatme-mx.myshopify.com\/search?q=steak",
+              "button_text": "Conoce la variedad",
+              "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
               "button_style": ""
             }
           }
@@ -248,11 +249,11 @@
           "1576078789079-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/home-asadod-e-tira.jpg",
+          "background_image": "shopify:\/\/shop_images\/wild_salmon_lemon_relish_0009.jpg",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
@@ -270,7 +271,7 @@
           "1576854590623": {
             "type": "type",
             "settings": {
-              "title": "Tipo"
+              "title": "Categoría"
             }
           },
           "1576854525693": {
@@ -296,20 +297,29 @@
               "namespace": "wildfox",
               "key": "net_weight"
             }
+          },
+          "1584640969125": {
+            "type": "meta",
+            "settings": {
+              "title": "Grado USDA",
+              "namespace": "wildfox",
+              "key": "usda_grade"
+            }
           }
         },
         "block_order": [
           "1576854590623",
           "1576854525693",
           "1576854563620",
-          "1576854577132"
+          "1576854577132",
+          "1584640969125"
         ],
         "settings": {
           "recently_ordered_count_desc": true,
           "price_asc": true,
           "price_desc": true,
-          "published_at_desc": true,
-          "published_at_asc": true,
+          "published_at_desc": false,
+          "published_at_asc": false,
           "title_asc": true,
           "title_desc": true
         }
@@ -460,15 +470,15 @@
           "1578499074317-0": {
             "type": "heading",
             "settings": {
-              "heading": "<span style=\"color:#000000;\">Lo nuestro fue amor a primera vista<\/span>",
+              "heading": "Arma el platillo que se te ocurra",
               "style": "hero"
             }
           },
           "1578499074317-2": {
             "type": "button",
             "settings": {
-              "button_text": "Prepara lo mejor esta fecha",
-              "button_link": "shopify:\/\/collections\/te-amo-meatme®",
+              "button_text": "¿Qué quieres comer hoy?",
+              "button_link": "shopify:\/\/collections\/dia-a-dia",
               "button_style": ""
             }
           }
@@ -478,11 +488,11 @@
           "1578499074317-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/fondo-14feb-ecom_6.jpg",
+          "background_image": "shopify:\/\/shop_images\/WFF_Chicken_Breast_BLSL_ABF_2.5lbs_IQF_Cooked_009.jpg",
           "background_image_mb": "",
-          "background_alignment": "center",
+          "background_alignment": "left",
           "background_color": "#fff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
