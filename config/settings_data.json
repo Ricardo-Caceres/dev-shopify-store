@@ -533,6 +533,90 @@
           "more_recipes_url": "shopify:\/\/pages\/recetas",
           "autoplay_speed": 0
         }
+      },
+      "faq-header": {
+        "type": "faq-header",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/snapper_nuoc_chom_0011.jpg",
+          "background_image_mb": "",
+          "background_alignment": "center",
+          "light": true,
+          "title": "Preguntas frecuentes",
+          "style": "default",
+          "button_text": "",
+          "button_link": ""
+        }
+      },
+      "block--faq_content": {
+        "type": "block--faq_content",
+        "blocks": {
+          "1585780281386": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "faq-entrega",
+              "number_of_articles": 5,
+              "title": "Entrega",
+              "blog-text": "",
+              "cta_label": "",
+              "cta_link": ""
+            }
+          },
+          "1585781366373": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "problema-con-mi-pedido",
+              "number_of_articles": 5,
+              "title": "Problema con mi pedido",
+              "blog-text": "",
+              "cta_label": "",
+              "cta_link": ""
+            }
+          },
+          "1585781372692": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "tiendas",
+              "number_of_articles": 5,
+              "title": "Tiendas",
+              "blog-text": "",
+              "cta_label": "",
+              "cta_link": ""
+            }
+          },
+          "1585781378674": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "otros",
+              "number_of_articles": 5,
+              "title": "Otros",
+              "blog-text": "",
+              "cta_label": "",
+              "cta_link": ""
+            }
+          }
+        },
+        "block_order": [
+          "1585780281386",
+          "1585781366373",
+          "1585781372692",
+          "1585781378674"
+        ],
+        "settings": {
+          "enable_top_view_menu": true
+        }
+      },
+      "basic": {
+        "type": "basic",
+        "settings": {
+          "background_image": "",
+          "background_image_mb": "",
+          "background_alignment": "center",
+          "background_color": "#fff",
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": false
+        }
       }
     },
     "content_for_index": [
