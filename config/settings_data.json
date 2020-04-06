@@ -726,6 +726,14 @@
           "button_inline": true,
           "open-chat-box": false
         }
+      },
+      "account-header": {
+        "type": "account-header",
+        "settings": {
+          "icon": "",
+          "account_header_title": "Welcome to my meat me",
+          "account_header_body": "<p>Enjoy our member's special delivery rate, unique offers, and access to exclusive events by joining our Loyalty Program, no fees, it's FREE!<\/p>"
+        }
       }
     },
     "content_for_index": [
