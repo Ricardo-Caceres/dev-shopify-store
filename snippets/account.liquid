@@ -38,7 +38,7 @@
           <div class="account__membership-id--grid">
             <div id="block_qrcode" class="account__membership-id--grid-item">
               <div class="block_qrcode__container">
-                <div style="float:left;" data-qr-code="{{ customer.email | escape }}"></div>
+                <div style="float:left;" data-qr-code="{{ customer.metafields.wildfox.qr_mapping_id }}"></div>
               </div>
             </div>
             <div id="block_wallet" class="account__membership-id--grid-item">
