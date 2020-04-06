@@ -20,11 +20,11 @@
     <hr>
 
     <div class="account__sidebar--dropdown-trigger js-open-sidebar-menu" ref="sidebarMenuTrigger" @click="openNav">
-      <li class="account__sidebar--list-item">
+      <div class="account__sidebar--list-item">
         <span class="account__sidebar--link text__large" v-text="currentTabTitle">
           {{ 'customer.account.orders.title' | t }}
         </span>
-      </li>
+      </div>
       {% include 'icon' with 'down-arrow' %}
     </div>
 
