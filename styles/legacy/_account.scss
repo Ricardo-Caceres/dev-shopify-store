@@ -45,6 +45,7 @@ section.account__main {
     transition: transform $transition;
     vertical-align: bottom;
     height: 1.286em;
+    width: 1rem;
 
     path {
       stroke: currentColor;
@@ -559,6 +560,21 @@ section.account__main {
         font-size: 12px;
         border: none;
         background-color: $color-neutral2;
+      }
+    }
+    .account__order--fulfillment {
+      @media only screen and (min-width: 997px) and (max-width: 1211px) {
+        flex: 1;
+      }
+    }
+    .account__order--buttons {
+      @media only screen and (min-width: 997px) and (max-width: 1211px) {
+        text-align: right;
+
+        button {
+          display: inline-block;
+          margin: 0.25rem 0;
+        }
       }
     }
   }
