@@ -78,7 +78,8 @@
       "text": "Ingresa tu correo para recibir, noticias de nuevos productos, recetas y ¡mucho más!",
       "email_placeholder": "Ingresa tu Email",
       "confirmation": "Gracias por suscribirte",
-      "submit": "Suscríbete"
+      "submit": "Suscríbete",
+      "success": "Ya estás registrado en mymeatme®. ¡Gracias!"
     },
     "social_media_sharing": {
       "header": "Síguenos en nuestras redes"
