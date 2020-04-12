@@ -901,6 +901,16 @@ section.account__main {
       margin-left: 22.125rem;
       width: calc(100% - 23.375rem);
     }
+
+    .pagination {
+      margin: 1rem 0;
+      text-align: right;
+
+      .page {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+      }
+    }
   }
 
   &__main-content {

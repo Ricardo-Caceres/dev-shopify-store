@@ -12,12 +12,12 @@
       </div>
     </div>
     <div class="flex-tbody">
-      {% paginate customer.orders by 10 %}
+      {% paginate customer.orders by 1 %}
         {%- for order in customer.orders -%}
           {% include 'order' %}
         {%- endfor -%}
         {% if paginate.pages > 1 %}
-          {%- include 'pagination' -%}
+          {%- include 'paginate' -%}
         {% endif %}
       {% endpaginate %}
     </div>
