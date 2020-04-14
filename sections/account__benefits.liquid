@@ -40,7 +40,7 @@
     </div>
 
     {% if section.settings.button_text != blank and section.settings.button_link != blank %}
-      <div class="grid-layout__cta-container">
+      <div class="account__main-body grid-layout__cta-container">
         <a href="{% if open_chat_box %}#live-chat{% else %}{{ section.settings.button_link }}{% endif %}" class="grid-layout__cta btn btn__{{ section.settings.button_style }}{% unless button_inline %} btn--single{% endunless %}">
           {{ section.settings.button_text }}
         </a>
