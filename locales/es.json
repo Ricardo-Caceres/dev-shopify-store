@@ -122,7 +122,7 @@
       "delivery_note": "",
       "delivery_window": "Entre {{ window_start }} - {{ window_end }}",
       "track_shipment": "Track Shipment",
-      "delivered": "Entregada"
+      "delivered": "Entrega"
     },
     "pickup": {
       "headline": "",
