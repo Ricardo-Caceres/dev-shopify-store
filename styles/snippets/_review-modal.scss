@@ -1,0 +1,24 @@
+.review-modal {
+  overflow-y: scroll;
+  min-width: calc(100% - 1.25rem);
+  min-height: 50%;
+  max-height: 500px;
+  max-width: 600px;
+  width: 100%;
+
+  &__header {
+    background-color: $color-neutral1;
+    text-align: center;
+    padding: 2.5rem 1.25rem;
+  }
+
+  &__title {
+    font-size: 1.5em;
+    font-weight: 700;
+    font-family: $font-heading;
+  }
+
+  &__main {
+    padding: 0 1.25em;
+  }
+}

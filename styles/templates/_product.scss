@@ -151,6 +151,16 @@
     }
   }
 
+  &__review {
+    display: flex;
+    justify-content: center;
+    margin: 1.875em auto;
+
+    @include mq($from: laptop) {
+      margin: 3.750em auto;
+    }
+  }
+
   &__seperator {
     display: block;
     height: 1px;

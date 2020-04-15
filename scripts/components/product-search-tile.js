@@ -57,8 +57,30 @@
           return badgeObj;
         }
         return undefined;
+      },
+      review() {
+        return this.hit.meta.yotpo.bottomline;
       }
-    }
+    },
+    mounted() {
+      theme.yotpoApi = theme.yotpoApi || new Yotpo.API(yotpo);
+
+      const data = {
+        id: this.hit.id,
+        title: this.hit.title,
+        price: this.display_price,
+      }
+
+      const modalConfigs = {
+        async: true,
+        mainElement: '.js-modal-product-review',
+        closeModalTrigger: '.js-close-modal',
+        openModalTriggers: '.js-trigger-collection-review-modal',
+        productTitles: '.js-product-titles'
+      }
+
+      new theme.Reviews(data, 'js-trigger-collection-review-modal', modalConfigs, this.$el);
+    },
   }
 
   /**
