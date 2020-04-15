@@ -80,7 +80,8 @@
       "text": "Enter your email to get free shipping, promotions, new product announcements, recipes, and more!",
       "email_placeholder": "Email address",
       "confirmation": "Thanks for subscribing!",
-      "submit": "Subscribe"
+      "submit": "Subscribe",
+      "success": "You are already registered in mymeatme®. Thank you!"
     },
     "social_media_sharing": {
       "header": "Delicioso en todas sus redes"
