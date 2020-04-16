@@ -90,21 +90,19 @@
           </div>`;
 
         const content = `
-          <div class="review-modal js-modal-review-content">
-            <div class="review-modal__header">
-              <p class="review-modal__title">${productName} - Reviews</p>
-              <span class="yotpo modal__star-count yotpo-stars">
-                ${ starElements.map(el => `${el}`).join('') }
-              </span>
-              <span class="text-m">(${total_review})</span>
-            </div>
-            <div class="review-modal__main">
-              ${yotpoMainWidget}
-            <div>
-          </div>`;
+          <div class="review-modal__header">
+            <p class="review-modal__title">${productName} - Reviews</p>
+            <span class="yotpo modal__star-count yotpo-stars">
+              ${ starElements.map(el => `${el}`).join('') }
+            </span>
+            <span class="text-m">(${total_review})</span>
+          </div>
+          <div class="review-modal__main">
+            ${yotpoMainWidget}
+          <div>`;
 
         if(modalContent) {
-          const modalContentInner = modalContent.querySelector('.js-product-tile-review-content')
+          const modalContentInner = modalContent.querySelector('.js-review-modal-content')
           modalContentInner.innerHTML = content;
           theme.yotpoApi.refreshWidgets();
         }

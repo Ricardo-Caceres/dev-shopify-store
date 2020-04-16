@@ -59,12 +59,12 @@
       </div>
       <div class="yotpo product-tile__review js-trigger-collection-review-modal js-product-tile-rating" v-html="review"></div>
 
-      <div class="product-tile__review-content js-product-tile-review modal-content is-closed" :data-modal-index="`product-tile__review-box-${hit.id}`">
+      <div class="review-modal js-product-tile-review modal-content is-closed" :data-modal-index="`product-tile__review-box-${hit.id}`">
         <button type="button" class="modal-close js-close-modal store-view__close">
           {%- include 'icon' with 'close' -%}
         </button>
 
-        <div class="product-tile__review-content-inner js-product-tile-review-content"></div>
+        <div class="review-modal__content js-review-modal-content"></div>
       </div>
 
       <form class="product-tile__form" method="post" action="/cart/add" accept-charset="UTF-8" enctype="multipart/form-data" v-product-atc>
