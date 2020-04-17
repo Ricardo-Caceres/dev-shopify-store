@@ -604,6 +604,12 @@ section.account__main {
   }
 }
 .latest-order {
+  margin-top: 1rem;
+
+  &:first-child {
+    margin-top: 0;
+  }
+
   .wrapper {
     display: flex;
     flex-wrap: wrap;
@@ -665,7 +671,7 @@ section.account__main {
       min-width: auto;
       height: 50px;
       font-size: 0.75rem;
-      flex: 1 0 auto;
+      flex: auto;
     }
     .info-tile {
       display: flex;
@@ -738,7 +744,6 @@ section.account__main {
       display: flex;
       align-items: flex-start;
       padding: 15px 0;
-      height: 115px;
       &:last-child {
         padding-bottom: 0;
       }
@@ -773,6 +778,11 @@ section.account__main {
         justify-content: space-between;
         & > * {
           flex: 0 0 auto;
+        }
+
+        form {
+          position: relative;
+          flex: auto;
         }
       }
       .title {
