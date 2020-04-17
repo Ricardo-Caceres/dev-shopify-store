@@ -17,7 +17,7 @@
           {% include 'order' %}
         {%- endfor -%}
         {% if paginate.pages > 1 %}
-          {%- include 'pagination' -%}
+          {%- include 'paginate' -%}
         {% endif %}
       {% endpaginate %}
     </div>
