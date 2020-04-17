@@ -1,0 +1,120 @@
+((theme, $, Yotpo) => {
+  class Reviews {
+    constructor(data, triggerClass, modal, productTile) {
+        theme.yotpoApi = theme.yotpoApi || new Yotpo.API(yotpo);
+        this.data = data;
+        this.triggerClass = triggerClass;
+        this.yotpoAPIKey = 'JFUcOzpzWT57kptH4XGwiYWt112oGxZcMfV8kbP6';
+        this.productTile = productTile;
+        this.productTiles = '';
+        this.getProductTile = '';
+        this.productRatings = '';
+        this.trigger = '';
+        this.modal = modal;
+
+        this.run();
+    }
+
+    // ------------------------------
+    //  Methods
+    // ------------------------------
+
+    run() {
+      this.buildModalReviews();
+    }
+
+    get(id) {
+      const yotpoURL = `https://api.yotpo.com/v1/widget/${this.yotpoAPIKey}/products/${id ? id : this.data.id}/reviews.json`;
+      return fetch(yotpoURL)
+        .then(response => response.json())
+        .catch(err => console.log(err));
+    }
+
+    buildModalReviews() {
+      if (!this.modal) {
+        return;
+      }
+
+      if (this.modal.async) {
+        this.trigger =  this.productTile.querySelector(this.modal.openModalTriggers);
+
+        theme.modal.addTrigger($(this.trigger));
+
+        if (!this.trigger) {
+          return;
+        }
+
+        this.trigger.addEventListener('click', e => {
+          this.buildModalReviewsContent(e);
+        });
+
+      } else {
+        const triggers = [...document.querySelectorAll(this.modal.openModalTriggers)];
+        triggers.forEach(trigger => {
+          trigger.addEventListener('click', e => this.buildModalReviewsContent(e));
+        });
+      }
+    }
+
+    buildModalReviewsContent(e) {
+      const productId = this.data.id;
+      const productName = this.data.title;
+      const productPrice = this.data.price;
+      const starElements = [];
+
+      this.get(productId).then(({ response: {
+        bottomline: {
+          average_score,
+          total_review
+        }
+      }}) => {
+        if (total_review > 0) {
+          for (let index = 0; index < average_score; index++) {
+            starElements.push('<span class="yotpo-icon yotpo-icon-star rating-star"></span>');
+          }
+        } else {
+          for (let index = 0; index < 5; index++) {
+            starElements.push('<span class="yotpo-icon yotpo-icon-empty-star yotpo-icon-star rating-star"></span>');
+          }
+        }
+
+        const modalContent = this.productTile.querySelector('.js-product-tile-review');
+
+        const yotpoMainWidget = `
+          <div class="yotpo yotpo-main-widget"
+            data-product-id="${productId}"
+            data-price="${productPrice}"
+            data-currency="${theme.shop.currency}"
+            data-name="${productName}"
+            >
+          </div>`;
+
+        const content = `
+          <div class="review-modal__header">
+            <p class="review-modal__title">${productName} - Reviews</p>
+            <span class="yotpo modal__star-count yotpo-stars">
+              ${ starElements.map(el => `${el}`).join('') }
+            </span>
+            <span class="text-m">(${total_review})</span>
+          </div>
+          <div class="review-modal__main">
+            ${yotpoMainWidget}
+          <div>`;
+
+        if(modalContent) {
+          const modalContentInner = modalContent.querySelector('.js-review-modal-content')
+          modalContentInner.innerHTML = content;
+          theme.yotpoApi.refreshWidgets();
+        }
+        theme.modal.showModal(`product-tile__review-box-${productId}`);
+      })
+    }
+  }
+
+  // ------------------------------
+  //  Initiallization
+  // ------------------------------
+
+  theme.Reviews = Reviews;
+
+})(window.theme = window.theme || {}, jQuery, window.Yotpo);
