@@ -45,6 +45,7 @@ section.account__main {
     transition: transform $transition;
     vertical-align: bottom;
     height: 1.286em;
+    width: 1rem;
 
     path {
       stroke: currentColor;
@@ -561,6 +562,21 @@ section.account__main {
         background-color: $color-neutral2;
       }
     }
+    .account__order--fulfillment {
+      @media only screen and (min-width: 997px) and (max-width: 1211px) {
+        flex: 1;
+      }
+    }
+    .account__order--buttons {
+      @media only screen and (min-width: 997px) and (max-width: 1211px) {
+        text-align: right;
+
+        button {
+          display: inline-block;
+          margin: 0.25rem 0;
+        }
+      }
+    }
   }
 }
 .account__main #addresses {
@@ -588,6 +604,12 @@ section.account__main {
   }
 }
 .latest-order {
+  margin-top: 1rem;
+
+  &:first-child {
+    margin-top: 0;
+  }
+
   .wrapper {
     display: flex;
     flex-wrap: wrap;
@@ -649,7 +671,7 @@ section.account__main {
       min-width: auto;
       height: 50px;
       font-size: 0.75rem;
-      flex: 1 0 auto;
+      flex: auto;
     }
     .info-tile {
       display: flex;
@@ -722,7 +744,6 @@ section.account__main {
       display: flex;
       align-items: flex-start;
       padding: 15px 0;
-      height: 115px;
       &:last-child {
         padding-bottom: 0;
       }
@@ -757,6 +778,11 @@ section.account__main {
         justify-content: space-between;
         & > * {
           flex: 0 0 auto;
+        }
+
+        form {
+          position: relative;
+          flex: auto;
         }
       }
       .title {
