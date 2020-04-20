@@ -827,7 +827,7 @@ section.account__main {
     background: $color-primary;
     transition: $transition;
     text-align: center;
-    z-index: 1;
+    z-index: 2;
     transition-property: transform, opacity, top;
 
     @include mq($from: tablet-w) {
