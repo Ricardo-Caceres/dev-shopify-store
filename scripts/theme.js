@@ -49,6 +49,7 @@
 //=require modules/search-state.js
 //=require modules/inventory.js
 //=require modules/account-menu.js
+//=require modules/reviews.js
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 //=require modules/vue__current-store.js

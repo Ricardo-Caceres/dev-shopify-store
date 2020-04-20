@@ -28,5 +28,10 @@
         <button type="submit" class="product-tile__atc-button btn btn__primary js-product-atc">{{ 'products.add_to_cart' | prepend: lang_var | t }}</button>
       </div>
     </form>
+    {% if customer %}
+      <div class="vue-pdp-favorites" data-product-handle="{{ line_item.product.handle }}">
+        <toggle-favorite :product_handle="product_handle"></toggle-favorite>
+      </div>
+    {% endif %}
   </div>
 </div>

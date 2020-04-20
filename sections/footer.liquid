@@ -37,6 +37,12 @@
             {% include 'icon' with 'youtube' %}
           </a>
         {% endunless %}
+
+        {% unless section.settings.twitter-link == blank %}
+          <a href="{{ section.settings.twitter-link }}" class="footer-social__link footer-social__link--twitter" target="_blank">
+            {% include 'icon' with 'twitter' %}
+          </a>
+        {% endunless %}
       </div>
     </div>
 
@@ -106,6 +112,11 @@
       "type": "text",
       "id": "youtube-link",
       "label": "Youtube Link"
+    },
+    {
+      "type": "text",
+      "id": "twitter-link",
+      "label": "Twitter Link"
     },
     {
       "type": "header",

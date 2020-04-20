@@ -57,6 +57,15 @@
           </div>
         </div>
       </div>
+      <div class="yotpo product-tile__review js-trigger-collection-review-modal js-product-tile-rating" v-html="review"></div>
+
+      <div class="review-modal js-product-tile-review modal-content is-closed" :data-modal-index="`product-tile__review-box-${hit.id}`">
+        <button type="button" class="modal-close js-close-modal store-view__close">
+          {%- include 'icon' with 'close' -%}
+        </button>
+
+        <div class="review-modal__content js-review-modal-content"></div>
+      </div>
 
       <form class="product-tile__form" method="post" action="/cart/add" accept-charset="UTF-8" enctype="multipart/form-data" v-product-atc>
         <input type="hidden" name="id" :value="hit.objectID">
@@ -67,8 +76,9 @@
         <input type="hidden" name="properties[_price_per_unit]" :value="metafields.price_per_unit || ''">
         <input type="hidden" name="properties[_display_price]" :value="metafields.display_price || ''">
         <input type="hidden" name="properties[_quantity_units_pieces]" :value="metafields.quantity_units_pieces || ''">
+        <input type="hidden" name="properties[_bundle_product_ids]" :value="bundle_product_ids_property || ''">
 
-        <atc-button :product_id="product_id"></atc-button>
+        <atc-button :product_bundle="product_bundle"></atc-button>
       </form>
       {%- if customer -%}
         <toggle-favorite :product_handle="handle"></toggle-favorite>

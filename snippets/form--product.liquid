@@ -13,7 +13,9 @@ Objects Referenced:
 {%- assign form_id = 'ProductForm' -%}
 {%- assign form_class = 'form form--product vue-product-form' -%}
 
-{% form 'product', product, id: form_id, class: form_class, data-product-id: product.id %}
+{%- include 'product__bundle-ids' -%}
+
+{% form 'product', product, id: form_id, class: form_class, data-product-bundle: bundle_product_ids %}
   {% assign current_variant = product.selected_or_first_available_variant %}
   {% if product.variants.size > 1 %}
     <div class="form__field">
@@ -39,11 +41,11 @@ Objects Referenced:
     <input type="hidden" name="id" value="{{ current_variant.id }}">
   {% endif %}
 
-  <product-quantity-spinner :product_id="product_id"></product-quantity-spinner>
+  <product-quantity-spinner :product_bundle="product_bundle"></product-quantity-spinner>
 
   {%- include 'product__line-item-properties' -%}
 
   <div class="form__actions">
-    <atc-button :product_id="product_id"></atc-button>
+    <atc-button :product_bundle="product_bundle"></atc-button>
   </div>
 {% endform %}

@@ -9,55 +9,36 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{%- assign form_id = 'ContactForm' -%}
-{%- assign form_class = 'form form--contact' -%}
-
-{% form 'contact', id: form_id, class: form_class %}
-  {% include 'form__status', form_id: form_id %}
+<form id="ContactForm" action="https://webto.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8" method="POST" class="form form--contact contact-form">
+  <input type=hidden name="orgid" value="00D1U000000qjH9">
+  <input type=hidden name="retURL" value="http://www.meatme.mx/contacto">
 
   <div class="form__field">
-    {% assign field_id = form_id | append: '-name' %}
-    <label for="{{ field_id }}">{{ 'contact.form.name' | t }}</label>
-    <input type="text"
-      name="contact[name]"
-      id="{{ field_id }}"
-      value="{{ form.name | default: customer.name }}">
+    <label for="name">{{ 'contact.form.name' | t }}</label>
+    <input  id="name" maxlength="80" name="name" size="20" type="text" /><br>
   </div>
 
   <div class="form__field">
-    {% assign field_id = form_id | append: '-email' %}
-    <label for="{{ field_id }}">{{ 'contact.form.email' | t }}</label>
-    <input
-      type="email"
-      id="{{ field_id }}"
-      name="contact[email]"
-      autocorrect="off"
-      autocapitalize="off"
-      value="{{ form.email | default: customer.email }}"
-      aria-required="true">
+    <label for="email">{{ 'contact.form.email' | t }}</label>
+    <input  id="email" maxlength="80" name="email" size="20" type="text" /><br>
   </div>
 
   <div class="form__field">
-    {% assign field_id = form_id | append: '-phone' %}
-    <label for="{{ field_id }}">{{ 'contact.form.phone' | t }}</label>
-    <input type="tel"
-      name="contact[phone]"
-      id="{{ field_id }}"
-      pattern="[0-9\-]*"
-      value="{{ form.phone | default: customer.phone }}">
+    <label for="phone">{{ 'contact.form.phone' | t }}</label>
+    <input  id="phone" maxlength="40" name="phone" size="20" type="text" /><br>
   </div>
 
   <div class="form__field">
-    {% assign field_id = form_id | append: '-body' %}
-    <label for="{{ field_id }}">{{ 'contact.form.message' | t }}</label>
-    <textarea name="contact[body]"
-      id="{{ field_id }}"
-      rows="10">
-        {{- form.body -}}
-      </textarea>
+    <label for="subject">{{ 'contact.form.subject' | t }}</label>
+    <input  id="subject" maxlength="80" name="subject" size="20" type="text" /><br>
+  </div>
+
+  <div class="form__field">
+    <label for="description">{{ 'contact.form.message' | t }}</label>
+    <textarea name="description"></textarea><br>
   </div>
 
   <div class="form__actions">
-    <button type="submit">{{ 'contact.form.submit' | t }}</button>
+    <button class="button" type="submit">{{ 'contact.form.submit' | t }}</button>
   </div>
-{% endform %}
+</form>
