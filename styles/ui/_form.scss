@@ -137,7 +137,7 @@
   }
 
   input::placeholder {
-    visibility: hidden;
+    opacity: 0;
   }
 
   input:placeholder-shown ~ label {

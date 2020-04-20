@@ -1,392 +1,70 @@
-{% assign favorites = customer.metafields.wishlist.favorites | split: "," %}
-{%- assign favorites_counter = 0 -%}
+<div class="vue-account">
+  {% include 'account-sidebar' %}
 
-{%- for product_handle in favorites -%}
-    {%- assign product = all_products[product_handle] -%}
-    {%- unless product == blank -%}
-      {%- assign favorites_counter = favorites_counter | plus: 1 -%}
-    {%- endunless -%}
-  {%- endfor -%}
+  <div class="account__banner text__medium uppercase is-hidden" ref="annoucementBar">{{ 'customer.account.announcement_bar' | prepend: lang_var | t: first_name: customer.first_name }}<span class="account__banner--close" @click="closeAnnouncementBar" ref="announcementBarClose"></span></div>
 
-<style>
-  section.account__header {
-    {%- if settings.account_dashboard_background_color != blank -%}
-      background-color: {{ settings.account_dashboard_background_color }};
-    {%- endif -%}
-    {%- if settings.account_dashboard_background_image -%}
-      background-image: url({{ settings.account_dashboard_background_image | img_url: 'master' }});
-    {%- endif -%}
-  }
-</style>
+  <div class="account__main">
+    <div class="account__main-container">
+      <!-- Order Tab -->
+      <section id="orders" class="account__main-content" :class="{'active flex-table': currentTab == 'orders'}">
+        {% include 'account-orders' %}
+      </section>
 
-<section class="section account__header">
-  <div class="ie-section__wrapper">
-    <div class="section__container">
-      <div class="account__dashboard">
-        <div class="account__dashboard-header">
-          <a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
-          <div class="wrapper">
-            {%- include 'icon' with 'account' -%}
-            <h2>{{ 'customer.account.header' | t }}</h2>
-          </div>
-          <a href="/account/logout">{{ 'customer.login.logout' | t }}</a>
-        </div>
-        <div class="account__dashboard-content">
-          <div class="account__customer-info">
-            <h2><span>{{ 'customer.account.welcome' | t }},</span> {{ customer.name }}</h2>
-            <p>{{ customer.email }}</p>
-            <p>
-              {%- assign customer_address_arr = customer.default_address | format_address | split: '<br>' -%}
-              {%- for address_field in customer_address_arr -%}
-                {%- unless forloop.first or forloop.last -%}
-                  <br />{{- address_field -}}
-                {%- endunless -%}
-              {%- endfor -%}
-              <br />{{- customer.default_address.phone -}}
-            </p>
-          </div>
-          <div class="account__nav-menu--mobile desktop--hidden">
-            <button class="btn btn__primary btn--small" type="button" data-flyout-open="mobile_orders">{{ 'customer.account.orders.title' | t }}</button>
-            <button class="btn btn__primary btn--small" type="button" data-flyout-open="mobile_addresses">{{ 'customer.account.view_addresses'  | t }}</button>
-            <button class="btn btn__primary btn--small" type="button" data-flyout-open="mobile_favorites">{{ 'customer.account.favorites' | t }}</button>
-          </div>
-          {%- if customer.orders_count > 0 -%}
-            <div class="account__latest-order mobile--hidden">
-              <div class="account__section-header">
-                <h3>{{ 'customer.account.orders.latest_order' | t }}</h3>
-              </div>
-              {% include 'order--latest' with order: customer.last_order %}
-            </div>
-          {%- endif -%}
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+      <!-- Addresses Tab -->
+      <section id="addresses" class="account__main-content" :class="{'active flex-table': currentTab == 'addresses'}">
+        {% include 'account-addresses' %}
+      </section>
 
-<section class="account__section desktop--hidden">
-  <div class="account__section-header">
-    <i class="icon icon-basket"></i>
-    <h3>{{ 'customer.account.orders.latest_order' | t }}</h3>
-  </div>
-  {%- if customer.orders_count > 0 -%}
-    {% include 'order--latest' with order: customer.last_order %}
-  {%- else -%}
-    <div class="no-items-found">{{ 'customer.account.orders.empty' | t }}</div>
-  {%- endif -%}
-</section>
+      <!-- History Tab (Previously ordered products) -->
+      <section id="history" class="account__main-content" :class="{'active flex-table': currentTab == 'history'}">
+        {% include 'orders_previous' %}
+      </section>
 
-<section class="account__section desktop--hidden">
-  <div class="account__section-header">
-    <i class="icon icon-heart-outline"></i>
-    <h3>{{ 'customer.account.favorites_list' | t }}</h3>
-  </div>
+      <!-- Favorite Tab -->
+      <section id="favorites" class="account__main-content" :class="{'active': currentTab == 'favorites'}">
+        {% assign header_title = 'customer.account.my_favorites' | t %}
+        {% include 'account-main-header', content: header_title %}
+        <favourites/>
+      </section>
 
-  {%- if favorites != blank -%}
-    {%- assign display_limit = 4 -%}
-    <div id="favorites_mobile">
-      <div class="account__list list--favorites js-favorites-list js-favorites-list-mobile collection__products vue-favourites">
-        <div class="collection__products">
-          <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
-        </div>
-        <div class="account__favourites-pagination">
-          <button class="button" @click="loadMore" v-if="showLoadMore">{{ 'general.pagination.load_more' | t }}</button>
-        </div>
-      </div>
-      {%- if favorites.size > display_limit -%}
-        <div class="js-show-all account__link--show-more">
-          <a>{{ 'customer.show_all' | t }} (<span class="favorites-counter">{{ favorites_counter }}</span>)</a>
-        </div>
-      {%- endif -%}
-    </div>
-  {%- else -%}
-    <div class="no-items-found">{{ 'general.favorite.no-favorites' | t }}</div>
-  {%- endif -%}
-</section>
-
-<div class="breadcrumbs mobile--hidden">
-  {% include 'breadcrumbs' %}
-</div>
-
-<section class="account__navigation">
-  <div class="account__nav-menu js-tabs mobile--hidden">
-    <a href="#orders" class="account__nav-tab js-tab">{{ 'customer.account.orders.title' | t }}</a>
-    <a href="#favorites" class="account__nav-tab js-tab js-tab--favorites" data-nav-menu="desktop_favorites">{{ 'customer.account.favorites' | t }} (<span class="favorites-counter">{{ favorites_counter }}</span>)</a>
-    <a href="#history" class="account__nav-tab js-tab">{{ 'customer.account.orders.previously_ordered' | t }}</a>
-    <a href="#addresses" class="account__nav-tab js-tab">{{ 'customer.account.view_addresses' | t }}</a>
-    <div class="account__nav-marker js-tab-marker"></div>
-  </div>
-</section>
-
-<section class="account__main mobile--hidden">
-  <div id="orders" class="account__main-content flex-table js-tab-content">
-    {%- if customer.orders_count > 0 -%}
-      <div class="flex-thead">
-        <div class="flex-tr">
-          <div class="flex-th one-sixth">{{ 'customer.order.order' | t }}</div>
-          <div class="flex-th one-sixth">{{ 'customer.order.order_placed' | t }}</div>
-          <div class="flex-th one-eighth">{{ 'customer.order.total' | t }}</div>
-          <div class="flex-th one-eighth">{{ 'customer.order.status' | t }}</div>
-        </div>
-      </div>
-      <div class="flex-tbody">
-        {% paginate customer.orders by 10 %}
-          {%- for order in customer.orders -%}
-            {% include 'order' %}
-          {%- endfor -%}
-          {% if paginate.pages > 1 %}
-            {%- include 'pagination' -%}
-          {% endif %}
-        {% endpaginate %}
-      </div>
-    {%- else -%}
-      <div class="no-items-found">{{ 'customer.account.orders.empty' | t }}</div>
-    {%- endif -%}
-  </div>
-  <div id="favorites" class="account__main-content js-tab-content">
-    {% if favorites != blank %}
-      <div class="js-favorites-list js-favorites-list-desktop vue-favourites">
-        <div class="collection__products">
-          <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
-        </div>
-        <div class="account__favourites-pagination">
-          <button class="button" @click="loadMore" v-if="showLoadMore">{{ 'general.pagination.load_more' | t }}</button>
-        </div>
-      </div>
-    {% else %}
-      <div class="no-items-found">{{ 'general.favorite.no-favorites' | t }}</div>
-    {% endif %}
-  </div>
-  <div id="history" class="account__main-content js-tab-content">
-    {% include 'orders_previous'  %}
-  </div>
-  <div id="addresses" class="account__main-content flex-table js-tab-content">
-    {%- if customer.addresses.size > 0 -%}
-      <div class="flex-tr">
-        {%- if customer.default_address != blank -%}
-          <div class="flex-td">
-            <div class="account__address-tile">
-              <div class="wrapper">
-                <span class="title">{{ 'customer.account.home_address' | t }}</span>
-                <span class="subtitle">
-                  {{ 'customer.account.for' | t }} {{ customer.default_address.first_name }} {{ customer.default_address.last_name }}
-                </span>
-              </div>
-              <span class="accent title">{{ 'customer.account.primary_address' | t }}</span>
-              <p>
-                {% include 'customer_address_format' with address: customer.default_address, phone_number: true %}
-                <span class="phone-number">{{ customer.default_address.phone }}</span>
-              </p>
-              <div class="wrapper btn-container">
-                <a href="/account" class="btn btn__feature btn-delete-address" onclick="Shopify.CustomerAddress.destroy({{ customer.default_address.id }});return false">{{ 'general.address.delete' | t }}</a>
-                <button class="btn btn__primary btn-edit-address js-open-modal" data-modal-target="#{{ customer.default_address.id }}">{{ 'general.address.edit' | t }}</button>
-              </div>
-            </div>
-            <div id="{{ customer.default_address.id }}" class="modal-content js-address-modal">
-              {% include 'customer_address_form' with address: customer.default_address %}
-            </div>
-          </div>
-        {%- endif -%}
-        {%- for address in customer.addresses -%}
-          {%- unless address == customer.default_address -%}
-            <div class="flex-td">
-              <div class="account__address-tile">
-                <div class="wrapper">
-                  <span class="title">{{ 'customer.account.work_address' | t }}</span>
-                  <span class="subtitle">
-                    {{ 'customer.account.for' | t }} {{ address.first_name }} {{ address.last_name }}
-                  </span>
-                </div>
-                <p class="address-details">
-                  {% include 'customer_address_format' with address: address, phone_number: true %}
-                  {{ address.phone }}
-                </p>
-                <div class="wrapper btn-container">
-                  <a href="/account" class="btn btn__feature btn-delete-address" onclick="Shopify.CustomerAddress.destroy({{ address.id }});return false">{{ 'general.address.delete' | t }}</a>
-                  <button class="btn btn__primary btn-edit-address js-open-modal" data-modal-target="#{{ address.id }}">{{ 'general.address.edit' | t }}</button>
-                </div>
-              </div>
-            </div>
-            <div id="{{ address.id }}" class="modal-content js-address-modal">
-              {% include 'customer_address_form' with address: address %}
-            </div>
-          {%- endunless -%}
-        {%- endfor -%}
-      </div>
-    {%- else -%}
-      <div class="no-items-found">{{ 'customer.account.addresses_empty' | t }}</div>
-    {%- endif -%}
-    <div id="customer_address_new" class="modal-content js-address-modal">
-      {% include 'customer_address_form' %}
-    </div>
-    <button class="btn btn__primary btn-add-address js-open-modal" data-modal-target="#customer_address_new">{{ 'customer.account.add_new_address' | t }}</button>
-  </div>
-</section>
-
-<div id="mobile_orders" class="account__flyout js-flyout-old {% if settings.store_locator %} banner-offset--mobile {% endif %}desktop--hidden" data-flyout-options='{"max":"996"}'>
-  <div class="account__flyout-header">
-    <div class="wrapper">
-      <button class="account__flyout-close" type="button" data-flyout-close="mobile_orders">
-        {%- include 'icon' with 'left-arrow' -%}
-      </button>
-      {%- include 'icon' with 'account' -%}
-    </div>
-    <h3>{{ 'customer.account.orders.title' | t }}</h3>
-    <a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
-  </div>
-  <div class="account__flyout-content">
-    {%- if customer.orders_count > 0 -%}
-      <div class="account__orders">
-        <div class="wrapper">
-          <span class="title">{{ 'customer.account.orders.orders_in_progress' | t }}</span>
-        </div>
-        {%- for order in customer.orders -%}
-          {%- unless order.attributes.order_state == 'Delivered' -%}
-            {% include 'order--latest' %}
-          {%- endunless -%}
-        {%- endfor -%}
-      </div>
-      <div class="account__orders">
-        <div class="wrapper">
-          <span class="title">{{ 'customer.account.orders.orders_completed' | t }}</span>
-        </div>
-        {%- for order in customer.orders -%}
-          {%- if order.attributes.order_state == 'Delivered' -%}
-            {% include 'order--latest'%}
-          {%- endif -%}
-        {%- endfor -%}
-      </div>
-    {%- else -%}
-      <div class="no-items-found">{{ 'customer.account.orders.empty' | t }}</div>
-    {%- endif -%}
-  </div>
-</div>
-
-<div id="mobile_addresses" class="account__flyout js-flyout-old {% if settings.store_locator %} banner-offset--mobile {% endif %}desktop--hidden" data-flyout-options='{"max":"996"}'>
-  <div class="account__flyout-header">
-    <div class="wrapper">
-      <button class="account__flyout-close" type="button" data-flyout-close="mobile_addresses">
-        {%- include 'icon' with 'left-arrow' -%}
-      </button>
-      {%- include 'icon' with 'account' -%}
-    </div>
-    <h3>{{ 'customer.account.view_addresses' | t }}</h3>
-    <a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
-  </div>
-  <div class="account__flyout-content">
-  <!-- Always show default address first -->
-    {%- if customer.default_address != blank -%}
-      <div class="account__address-tile">
-        <div class="wrapper">
-          <span class="title">{{ 'customer.account.home_address' | t }}</span>
-          <span class="subtitle">
-            {{ 'customer.account.for' | t }} {{ customer.default_address.first_name }} {{ customer.default_address.last_name }}
-          </span>
-        </div>
-        <span class="accent title">{{ 'customer.account.primary_address' | t }}</span>
-        <p class="account__address-details">
-          {% include 'customer_address_format' with address: customer.default_address, phone_number: true %}
-          <span class="phone-number">{{ customer.default_address.phone }}</span>
+      <!-- Membership Tab -->
+      <section id="membership" class="account__main-content" :class="{'active': currentTab == 'membership'}">
+        <p class="account__main-icon">
+          {%- include 'icon' with 'account' -%}
         </p>
-        <a href="/account" class="btn btn__feature btn-delete-address" onclick="Shopify.CustomerAddress.destroy({{ customer.default_address.id }});return false">{{ 'general.address.delete' | t }}</a>
-        <button class="btn btn__primary btn-edit-address" data-flyout-open="mobile_addresses_edit_{{ customer.default_address.id }}">{{ 'general.address.edit' | t }}</button>
-      </div>
-    {%- endif -%}
-    <div id="mobile_addresses_edit_{{ customer.default_address.id }}" class="account__flyout js-flyout-old{% if settings.store_locator %} banner-offset--mobile{% endif %}" data-flyout-options='{"max":"996"}'>
-      <div class="account__flyout-header">
-        <div class="wrapper">
-          <button class="account__flyout-close" type="button" data-flyout-close="mobile_addresses_edit_{{ customer.default_address.id }}">
-            {%- include 'icon' with 'left-arrow' -%}
-          </button>
-        </div>
-        <h3>{{ 'customer.account.edit_address' | t }}</h3>
-        <a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
-      </div>
-      <div class="account__flyout-content">
-        {%- capture flyout_close -%}data-flyout-close="mobile_addresses_edit_{{ customer.default_address.id }}"{%- endcapture -%}
-        {% include 'customer_address_form' with address: customer.default_address, data: flyout_close %}
-        {%- assign flyout_close = blank -%}
-      </div>
-    </div>
-    {%- for address in customer.addresses -%}
-      {%- unless address == customer.default_address -%}
-        <div class="account__address-tile">
-          <div class="wrapper">
-            <span class="title">{{ 'customer.account.work_address' | t }}</span>
-            <span class="subtitle">
-              {{ 'customer.account.for' | t }} {{ address.first_name }} {{ address.last_name }}
-            </span>
-          </div>
-          <p class="account__address-details">
-            {% include 'customer_address_format' with address: address %}
-            {{ address.phone }}
-          </p>
-          <a href="/account" class="btn btn__feature btn-delete-address" onclick="Shopify.CustomerAddress.destroy({{ address.id }});return false">{{ 'general.address.delete' | t }}</a>
-          <button class="btn btn__primary btn-edit-address" data-flyout-open="mobile_addresses_edit_{{ address.id }}">{{ 'general.address.edit' | t }}</button>
-        </div>
-        <div id="mobile_addresses_edit_{{ address.id }}" class="account__flyout js-flyout-old{% if settings.store_locator %} banner-offset--mobile{% endif %}" data-flyout-options='{"max":"996"}'>
-          <div class="account__flyout-header">
-            <div class="wrapper">
-              <button class="account__flyout-close" type="button" data-flyout-close="mobile_addresses_edit_{{ address.id }}">
-                {%- include 'icon' with 'left-arrow' -%}
-              </button>
+        <h2 class="account__main-title">{{ 'customer.account.my_membership' | t }}</h2>
+        <div class="account__main-body"></div>
+        <div class="account__membership-id">
+          <div class="account__membership-id--grid">
+            <div id="block_qrcode" class="account__membership-id--grid-item">
+              <div class="block_qrcode__container">
+                <div style="float:left;" data-qr-code="{{ customer.metafields.wildfox.qr_mapping_id }}"></div>
+              </div>
             </div>
-            <h3>{{ 'customer.account.edit_address' | t }}</h3>
-            <a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
-          </div>
-          <div class="account__flyout-content">
-            {%- capture flyout_close -%}data-flyout-close="mobile_addresses_edit_{{ address.id }}"{%- endcapture -%}
-            {% include 'customer_address_form' with address: address, data: flyout_close %}
-            {%- assign flyout_close = blank -%}
+            <div id="block_wallet" class="account__membership-id--grid-item">
+              {% if customer.metafields.wildfox.google_wallet_pass %}
+                <a href="https://pay.google.com/gp/v/save/{{ customer.metafields.wildfox.google_wallet_pass }}" class="member-modal__paylink member-modal__paylink--google" target="_blank">
+                  <img src="{{ 'google-pay.png' | asset_url }}">
+                </a>
+              {% endif %}
+
+              {% if customer.metafields.wildfox.apple_wallet_pass %}
+                <a href="{{ customer.metafields.wildfox.apple_wallet_pass }}" class="member-modal__paylink member-modal__paylink--apple">
+                  <img src="{{ 'apple-wallet.svg' | asset_url }}" alt="Apple Wallet">
+                </a>
+              {% endif %}
+            </div>
           </div>
         </div>
-      {%- endunless -%}
-    {%- endfor -%}
-    <div class="wrapper">
-      <button class="btn btn__feature btn-new-address" data-flyout-open="mobile_addresses_new">{{ 'general.address.add_new_address' | t }}</button>
-    </div>
-    <div id="mobile_addresses_new" class="account__flyout js-flyout-old{% if settings.store_locator %} banner-offset--mobile{% endif %}" data-flyout-options='{"max":"996"}'>
-      <div class="account__flyout-header">
-        <div class="wrapper">
-          <button class="account__flyout-close" type="button" data-flyout-close="mobile_addresses_new">
-            {%- include 'icon' with 'left-arrow' -%}
-          </button>
-        </div>
-        <h3>{{ 'general.address.add_new_address' | t }}</h3>
-        <a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
-      </div>
-      <div class="account__flyout-content">
-        {%- capture flyout_close -%}data-flyout-close="mobile_addresses_new"{%- endcapture -%}
-        {% include 'customer_address_form' with data: flyout_close %}
-        {%- assign flyout_close = blank -%}
-      </div>
+        {% section 'account__benefits' %}
+        {% section 'account__coming-soon' %}
+        {% section 'account__summary' %}
+      </section>
+
+      <!-- Communication Preferences Tab -->
+      <section id="communication" class="account__main-content" :class="{'active': currentTab == 'communication'}">
+        {% include 'account-communication-preferences' %}
+      </section>
     </div>
   </div>
 </div>
-
-<div id="mobile_favorites" class="account__flyout js-flyout-old {% if settings.store_locator %} banner-offset--mobile {% endif %}desktop--hidden" data-flyout-options='{"max":"996"}'>
-  <div class="account__flyout-header">
-    <div class="wrapper">
-      <button class="account__flyout-close" type="button" data-flyout-close="mobile_favorites">
-        {%- include 'icon' with 'left-arrow' -%}
-      </button>
-      {%- include 'icon' with 'account' -%}
-    </div>
-    <h3>{{ 'customer.account.my_favorites' | t }}</h3>
-    <a href="{{ settings.contact_url }}">{{ 'customer.account.help' | t }}</a>
-  </div>
-  <div class="account__flyout-content vue-favourites">
-    {% if favorites != blank %}
-      <div class="collection__products">
-        <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
-      </div>
-      <div class="account__favourites-pagination">
-        <button class="button" @click="loadMore" v-if="showLoadMore">{{ 'general.pagination.load_more' | t }}</button>
-      </div>
-    {% else %}
-      <div class="no-items-found">{{ 'general.favorite.no-favorites' | t }}</div>
-    {% endif %}
-  </div>
-</div>
-
-{%- assign favorites_counter = 0 -%}

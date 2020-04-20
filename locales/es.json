@@ -78,7 +78,8 @@
       "text": "Ingresa tu correo para recibir, noticias de nuevos productos, recetas y ¡mucho más!",
       "email_placeholder": "Ingresa tu Email",
       "confirmation": "Gracias por suscribirte",
-      "submit": "Suscríbete"
+      "submit": "Suscríbete",
+      "success": "Ya estás registrado en mymeatme®. ¡Gracias!"
     },
     "social_media_sharing": {
       "header": "Síguenos en nuestras redes"
@@ -145,6 +146,8 @@
   "header": {
     "login": "Inicio",
     "account": "Cuenta",
+    "welcome": "Bienvenido",
+    "join": "Unirse/Iniciar sesión",
     "shop_all": "Ver Todo",
     "trade_area": {
       "loading": "Cargando",
@@ -164,7 +167,9 @@
       "see_all_results": "Ver todos los resultados",
       "close": "Cerrar",
       "no_results": "Sin resultados para"
-    }
+    },
+    "my_shop": "Mi tienda",
+    "login": "Iniciar sesión"
   },
   "blogs": {
     "article": {
@@ -254,7 +259,8 @@
     "ship": {
       "title": "Entregarme",
       "price": "Gratis",
-      "free_delivery_html": "Estás a solo <span class=\"accent\">{{ price }}<\/span> del envío gratis."
+      "free_delivery_html": "Estás a solo <span class=\"accent\">{{ price }}<\/span> del envío gratis.",
+      "price_unregistered": "$9.95"
     },
     "pick_up": {
       "title": "Recoger en tienda",
@@ -331,7 +337,8 @@
       "sign_in": "Iniciar sesión",
       "guest_title": "Continuar como invitado",
       "guest_continue": "Continuar",
-      "logout": "Cerrar sesión"
+      "logout": "Cerrar sesión",
+      "benefits": "See all benefits"
     },
     "password_recovery": {
       "title": "Recover your password",
@@ -382,6 +389,7 @@
     },
     "account": {
       "title": "Mi cuenta",
+      "account_id": "Account ID",
       "header": "mymeatme®",
       "my_account": "Mi cuenta",
       "view_addresses": "Mis direcciones",
@@ -396,7 +404,34 @@
       "welcome": "Hola",
       "favorites": "Mis favoritos",
       "my_favorites": "Mis favoritos",
+      "my_membership": "Mi membresia",
       "favorites_list": "Lista de mis favoritos ",
+      "communication_preferences": "Communication Preferences",
+      "communication_preferences_form": {
+        "email_input": "Email",
+        "phone_input": "Mobile Phone Number",
+        "email_subscription": {
+          "title": "Subscribe to Email Communication",
+          "option1": "Order, Billing and Shiping information",
+          "option2": "Promotions, new product announcements, recipes, and more!"
+        },
+        "sms_subscription": {
+          "title": "Subscribe to SMS notifications",
+          "option1": "Send me text messages to this number"
+        },
+        "buttons": {
+          "save": "Save",
+          "cancel": "Cancel"
+        },
+        "success": "Thank you, your communication preferences were succesfully updated."
+      },
+      "communication_preferences_modal": {
+        "title": "Do you want to save the changes you made?",
+        "body": "Selecting \"Don't Save\" will discard your changes.",
+        "button_save": "Save",
+        "button_cancel": "Don't save"
+      },
+      "announcement_bar": "Welcome {{ first_name }} - Membership qualifies you for FREE Delivery",
       "show_all": "Show all",
       "problems_questions": "Problemas y dudas",
       "orders": {
@@ -424,7 +459,11 @@
       },
       "details": "Detalles de la cuenta",
       "return": "Regresar a detalles de la cuenta",
-      "addresses_empty": "Aún no tienes direcciones agregadas"
+      "addresses_empty": "Aún no tienes direcciones agregadas",
+      "member-modal": {
+        "title": "My membership",
+        "account_id": "Account ID"
+      }
     },
     "order": {
       "title": "Pedido {{ name }}",
@@ -743,6 +782,7 @@
     "pick_up": {
       "pick_up": "Recoger",
       "heading": "Recogida en tienda",
+      "join_html": "<a href='/account/login'>Únete / Inicia sesión</a> en mi carne y obtén envío gratis ",
       "location_heading": "Lugar de recogida",
       "change_link_txt": "Cambiar tienda de recogida",
       "hours_heading": "Horario de la tienda",

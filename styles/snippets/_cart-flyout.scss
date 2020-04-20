@@ -12,8 +12,8 @@
 
   @include mq($from: tablet) {
     width: 26em;
-    top: $header_height_tablet;
     z-index: -2; // Appear behind the mega menu
+    top: $header_height_tablet;
   }
 
   @include mq($from: laptop) {
@@ -37,22 +37,16 @@
 
       content: '';
       position: fixed;
-      top: 0;
-      right: 0;
-      bottom: 0;
-      left: 0;
+      width: 100%;
+      height: 100%;
       background-color: rgba(0, 0, 0, 0.3);
       opacity: 0;
       visibility: hidden;
 
       @include mq($from: tablet) {
-        top: $header_height_tablet;
         z-index: -2; // Appear behind the mega menu
       }
 
-      @include mq($from: laptop) {
-        top: $header_height_desktop;
-      }
     }
 
     &.is-shown::before {
@@ -202,4 +196,19 @@
 
 .is-cart-flyout-open {
   @include noscroll;
+}
+
+.js-stuck,
+.announcement-is-hidden {
+  .cart-flyout {
+    top: 0 !important;
+
+    @include mq($from: tablet) {
+      top: $header_height_tablet !important;
+    }
+
+    @include mq($from: laptop) {
+      top: $header_height_desktop !important;
+    }
+  }
 }

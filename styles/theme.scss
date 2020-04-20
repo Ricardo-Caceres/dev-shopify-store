@@ -23,6 +23,7 @@
 @import './vars/_utilities.scss';
 @import './vars/_header.scss';
 @import './vars/_product.scss';
+@import './vars/_membership.scss';
 
 // ------------------------------
 //  UI
@@ -45,6 +46,7 @@
 @import './snippets/_form__status.scss';
 @import './snippets/_form--search.scss';
 @import './snippets/_footer.scss';
+@import './snippets/header/_announcement-bar.scss';
 @import './snippets/header/_header.scss';
 @import './snippets/header/_header-nav.scss';
 @import './snippets/header/_mega-menu.scss';
@@ -52,6 +54,7 @@
 @import './snippets/header/_mega-menu-subitems.scss';
 @import './snippets/header/_notification-bar.scss';
 @import './snippets/header/_search-preview-results.scss';
+@import './snippets/_not-found.scss';
 @import './snippets/_newsletter.scss';
 @import './snippets/_footer-blocks.scss';
 @import './snippets/_footer-social.scss';
@@ -89,6 +92,11 @@
 @import './snippets/_search-results.scss';
 @import './snippets/_faq.scss';
 @import './snippets/_wishlist.scss';
+@import './snippets/_account-sidebar.scss';
+@import './snippets/_account-main.scss';
+@import './snippets/_account-header.scss';
+@import './snippets/_communication-preferences.scss';
+@import './snippets/_member-modal.scss';
 @import './snippets/_contact-form.scss';
 @import './snippets/_review-modal.scss';
 @import './snippets/_reviews.scss';
@@ -126,6 +134,7 @@
 @import './templates/_password.scss';
 @import './templates/_search.scss';
 @import './templates/_design-styles.scss';
+@import './templates/_membership.scss';
 
 // ------------------------------
 //  Legacy

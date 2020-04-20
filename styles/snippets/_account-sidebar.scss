@@ -1,0 +1,306 @@
+.account__sidebar {
+  background: $color-neutral5;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  color: $color-white;
+  overflow: hidden;
+
+  @include mq($from: tablet-w) {
+    width: $membershipSideSizeTablet;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 7.750rem 1.25rem 4.375rem;
+  }
+
+  @include mq($from: laptop) {
+    width: $membershipSideSize;
+  }
+
+  &--title {
+    padding: 0.750rem 0 0.938rem;
+    margin-bottom: 0;
+    background: $color-white;
+    color: $color-primary;
+    text-align: center;
+
+    @include mq($until: tablet-w) {
+      position: relative;
+    }
+
+    @include mq($from: tablet-w) {
+      display: flex;
+      justify-content: space-between;
+      padding: 0;
+      margin-bottom: 0.313rem;
+      background: transparent;
+      color: $color-white;
+      text-align: left;
+    }
+  }
+
+  &--title-icon {
+    width: 1.875rem;
+    height: 1.875rem;
+
+    @include mq($until: tablet-w) {
+      position: absolute;
+      top: 50%;
+      right: 1.250rem;
+      transform: translate(0, -50%);
+    }
+
+    path {
+      stroke: $color-black;
+
+      @include mq($from: tablet-w) {
+        stroke: $color-white;
+      }
+
+      &:not([fill="none"]) {
+        fill: $color-black;
+
+        @include mq($from: tablet-w) {
+          fill: $color-white;
+        }
+      }
+    }
+  }
+
+  &--customer-info {
+    margin: 0 0.938rem 0;
+    transition: $transition;
+    transition-property: opacity, margin;
+
+    @include mq($until: tablet-w) {
+      height: 0;
+      opacity: 0;
+      pointer-events: none;
+
+      &.active {
+        margin: 0 0.938rem 1.250rem;
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      & > * {
+        pointer-events: none;
+      }
+    }
+
+    @include mq($from: tablet-w) {
+      margin: 0;
+    }
+  }
+
+  &--customer-name {
+    text-align: left;
+    margin: 1.25rem 0.938rem 0.625rem;
+    position: relative;
+    cursor: pointer;
+
+    @include mq($from: tablet-w) {
+      cursor: auto;
+      margin: 0 0 0.625rem;
+      pointer-events: none;
+    }
+
+    &.active {
+      &::before,
+      &::after {
+        transform: translateY(-50%) rotate(0);
+      }
+    }
+
+    &::before,
+    &::after {
+      content: '';
+      width: 16px;
+      height: 2px;
+      background: $color-white;
+      transition: $transition;
+      transition-property: transform;
+      top: 50%;
+      right: 6px;
+      display: block;
+      position: absolute;
+
+      @include mq($from: tablet-w) {
+        display: none;
+      }
+    }
+
+    &::before {
+      transform: translateY(-50%) rotate(90deg);
+    }
+
+    &::after {
+      transform: translateY(-50%);
+    }
+  }
+
+  &--id {
+    font-size: 0.875em;
+    padding: 0;
+    margin: 0;
+    display: inline-block;
+
+    @include mq($from: tablet-w) {
+      margin: 0.938rem 0 0 0;
+    }
+  }
+
+  &--email {
+    text-align: left;
+    margin: 0 0 0 0.313rem;
+    display: inline-block;
+
+    @include mq($from: tablet-w) {
+      margin: 0 0 3.125rem 0 !important;
+      display: block;
+    }
+  }
+
+  &--icon {
+    font-size: 1.875rem;
+    order: 1;
+    transition: $transition;
+    transition-property: transform;
+  }
+
+  &--dropdown-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 0.938rem 0.438rem;
+    cursor: pointer;
+
+    @include mq($from: tablet-w) {
+      display: none;
+    }
+
+    svg {
+      height: 1.875rem;
+      transition: $transition;
+      transition-property: transform;
+    }
+
+    &.active {
+      svg {
+        transform: rotate(180deg);
+      }
+    }
+
+    & > * {
+      pointer-events: none;
+    }
+
+    .account__sidebar--link {
+      font-size: 1rem;
+      padding: 0;
+      color: $color-accent;
+      text-transform: uppercase;
+      width: 100%;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    .account__sidebar--list-item {
+      margin: 0;
+    }
+
+    & + .account__sidebar--list {
+
+      .account__sidebar--link {
+        width: 100%;
+      }
+    }
+  }
+
+  &--list {
+    padding-left: 0;
+
+    @include mq($until: tablet-w) {
+      margin: 0 0.938rem;
+      height: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: $transition;
+      transition-property: margin, opacity;
+    }
+
+    @include mq($from: tablet-w) {
+      margin: 1.25rem 0 0;
+    }
+
+    &.active {
+      margin: 0.313rem 0.938rem 0.938rem;
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  &--list-item {
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: flex-start;
+  }
+
+  &--link {
+    color: $color-white;
+    text-decoration: none;
+    border-bottom: 0;
+    font-size: 0.875rem;
+    line-height: 2.2;
+    position: relative;
+    padding-bottom: 0.75rem;
+    transition: $transition;
+    transition-property: color, transform;
+    display: inline-block;
+    cursor: pointer;
+    order: 2;
+
+    @include mq($from: tablet-w) {
+      font-size: 1.125rem;
+      line-height: normal;
+
+      &:hover {
+        color: $color-accent;
+        transform: translateX(3px);
+
+        &::before {
+          background: $color-accent;
+          transform: scaleX(1.5);
+        }
+      }
+    }
+
+    &.active {
+      @include mq($from: tablet-w) {
+        color: $color-accent;
+        transform: translateX(3px);
+
+        &::before {
+          background: $color-accent;
+          transform: scaleX(1.5);
+        }
+      }
+    }
+
+    &::before {
+      content: '';
+      height: 1px;
+      width: 40px;
+      background: $color-white;
+      transition: $transition;
+      transition-property: background, transform;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      transform-origin: left;
+    }
+  }
+}

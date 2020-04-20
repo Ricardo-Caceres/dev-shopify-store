@@ -19,12 +19,13 @@ body.noscroll {
 
 .modal-content {
   position: absolute;
-  top: 50%;
+  top: 0;
   left: 50%;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   background-color: $color-white;
   box-shadow: 0 2px 20px 10px #c6c6c6;
   z-index: 1003;
+  margin: 75px 0;
 
   &.is-closed {
     display: none;
@@ -47,6 +48,11 @@ body.noscroll {
   width: 2.25em;
   z-index: 10;
   cursor: pointer;
+
+  svg {
+    height: 2.25em;
+    width: 2.25em;
+  }
 }
 
 button.modal-close {

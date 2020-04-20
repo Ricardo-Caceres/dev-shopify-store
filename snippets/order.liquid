@@ -7,10 +7,10 @@
     <div class="flex-td one-eighth">
       {% include 'order__status' %}
     </div>
-    <div class="flex-td one-sixth">
+    <div class="flex-td one-sixth account__order--fulfillment">
       {% include 'order__fulfillment' %}
     </div>
-    <div class="flex-td fill align-right">
+    <div class="flex-td fill align-right account__order--buttons">
       <button type="button" class="btn btn__primary js-reorder">{{ 'customer.account.orders.reorder' | prepend: lang_var | t }}</button>
       <button id="{{ order.name }}" class="btn btn__primary btn-order-details">
         {{ 'customer.order.order_details' | prepend: lang_var | t }}
