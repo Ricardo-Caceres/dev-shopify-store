@@ -9,7 +9,7 @@
       return;
     }
 
-    const product_id = parseInt(el.dataset.productId);
+    const product_bundle = JSON.parse(el.dataset.productBundle);
 
     /**
      * Setup a vue instance for the main product form
@@ -18,7 +18,7 @@
     new Vue({
       el: PDP_FORM_SELECTOR,
       data: {
-        product_id: product_id
+        product_bundle: product_bundle
       },
       mounted() {
         theme.productAtc(this.$el);

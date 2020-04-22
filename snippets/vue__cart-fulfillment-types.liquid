@@ -22,9 +22,7 @@
             {{- 'cart.fulfillment.delivery_balance_html' | t: balance: balance -}}
           </div>
           <div class="cart-fulfillment-type__location">{{ 'cart.fulfillment.deliver_to_home' | t }}</div>
-          <div class="cart-fulfillment-type__price">
-            (<span v-if="!customer_logged_in">{{ settings.delivery_charge | plus: 0 | money }}</span><span v-else>{{ 'cart.fulfillment.free' | t }}</span>)
-          </div>
+          <div class="cart-fulfillment-type__price">({{ 'cart.fulfillment.free' | t }})</div>
           <div class="cart-fulfillment-type__window" v-if="next_pickup_window">{{ 'general.delivery.delivered' | t }} <span v-text="formatted_pickup_window"></span></div>
         </label>
         <span class="cart-fulfillment-type__progress" v-bind:style="{ transform: `scaleX(${threshold_progress})` }"></span>

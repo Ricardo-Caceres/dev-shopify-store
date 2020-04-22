@@ -6,7 +6,7 @@
   Vue.component('atc-button', {
     mixins: [theme.inventory_mixin],
     props: {
-      product_id: { type: Number, required: true }
+      product_bundle: { type: Array, required: true }
     },
     computed: {
       quantity() {

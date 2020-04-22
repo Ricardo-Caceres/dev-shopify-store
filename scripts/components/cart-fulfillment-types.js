@@ -28,7 +28,6 @@
     data() {
       return {
         id: null, // A unique id to populate id attributes
-        customer_logged_in: !!theme.shopify_customer
       }
     },
     computed: {
