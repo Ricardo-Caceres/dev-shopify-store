@@ -397,7 +397,7 @@
       "favorites": "Mis favoritos",
       "my_favorites": "Mis favoritos",
       "favorites_list": "Lista de mis favoritos ",
-      "show_all": "Show all",
+      "show_all": "Mostrar todo",
       "problems_questions": "Problemas y dudas",
       "orders": {
         "title": "Mis pedidos",
@@ -751,7 +751,9 @@
       "time_question": "¿A qué hora?",
       "pickup_delay": "Su pedido debe ser recogido dentro de los 7 días.",
       "why": "¿Por qué?",
-      "confirm": "Confirmar recogida y continuar"
+      "confirm": "Confirmar recogida y continuar",
+      "login": "Registrarse\/Ingresar",
+      "join": "a mymeatme® gratis"
     },
     "local": {
       "heading": "Entrega",
@@ -774,6 +776,13 @@
       "heading": "Gracias por su interés en meatme",
       "cta_text_html": "Le informaremos cuando nuestros productos estén disponibles en su área.<br\/><br\/>Mientras tanto, siéntase libre de navegar por el sitio (pero no podrá comprar productos).",
       "btn_text": "Seguir"
+    },
+    "show_order_summmary": "Mostrar resumen del pedido",
+    "ground": {
+      "heading": "Entrega",
+      "next_day_html": "Al día siguiente",
+      "estimated_date": "Tiempo estimado de entrega",
+      "confirm": "Confirmar entrega y continuar"
     }
   },
   "product": {
