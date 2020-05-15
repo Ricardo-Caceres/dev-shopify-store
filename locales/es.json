@@ -185,7 +185,7 @@
       "tags": "Etiquetas",
       "count": "Mostrando {{ count }} artículos.",
       "empty": "No hay articulos.",
-      "search_all": "Search All {{ inside }}"
+      "search_all": "Buscar {{ inside }}"
     },
     "comments": {
       "title": "Deja un comentario",
