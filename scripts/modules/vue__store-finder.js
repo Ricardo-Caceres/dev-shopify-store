@@ -28,7 +28,7 @@
           },
           {
             value: 300000,
-            label: "No limit"
+            label: "Sin límites"
           }
         ],
         distanceShown: false,
