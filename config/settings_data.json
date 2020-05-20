@@ -812,8 +812,8 @@
         "type": "account-header",
         "settings": {
           "icon": "",
-          "account_header_title": "Welcome to my meat me",
-          "account_header_body": "<p>Enjoy our member's special delivery rate, unique offers, and access to exclusive events by joining our Loyalty Program, no fees, it's FREE!<\/p>"
+          "account_header_title": "Bienvenido a mymeatme®",
+          "account_header_body": "<p>Disfruta de los beneficios exclusivos de nuestro programa de lealtad sin costo.<\/p>"
         }
       },
       "basic": {
