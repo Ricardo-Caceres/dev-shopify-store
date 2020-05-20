@@ -461,7 +461,7 @@
       "return": "Regresar a detalles de la cuenta",
       "addresses_empty": "Aún no tienes direcciones agregadas",
       "member-modal": {
-        "title": "My membership",
+        "title": "Mi membresía",
         "account_id": "ID de la cuenta"
       }
     },
