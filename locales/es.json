@@ -333,12 +333,12 @@
       "title": "Iniciar sesión",
       "email": "Correo electrónico",
       "password": "Contraseña",
-      "forgot_password": "¿Olvidó su contraseña?",
+      "forgot_password": "¿Olvidaste tu contraseña?",
       "sign_in": "Iniciar sesión",
       "guest_title": "Continuar como invitado",
       "guest_continue": "Continuar",
       "logout": "Cerrar sesión",
-      "benefits": "See all benefits"
+      "benefits": "Conoce los beneficios"
     },
     "password_recovery": {
       "title": "Recover your password",
