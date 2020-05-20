@@ -389,7 +389,7 @@
     },
     "account": {
       "title": "Mi cuenta",
-      "account_id": "Account ID",
+      "account_id": "ID de la cuenta",
       "header": "mymeatme®",
       "my_account": "Mi cuenta",
       "view_addresses": "Mis direcciones",
@@ -406,21 +406,21 @@
       "my_favorites": "Mis favoritos",
       "my_membership": "Mi membresia",
       "favorites_list": "Lista de mis favoritos ",
-      "communication_preferences": "Communication Preferences",
+      "communication_preferences": "Preferencias de comunicación",
       "communication_preferences_form": {
         "email_input": "Email",
         "phone_input": "Mobile Phone Number",
         "email_subscription": {
-          "title": "Subscribe to Email Communication",
-          "option1": "Order, Billing and Shiping information",
-          "option2": "Promotions, new product announcements, recipes, and more!"
+          "title": "Suscripciones a comunicación por email",
+          "option1": "Pedidos, facturación e información de envío",
+          "option2": "Promociones, nuevos productos, noticias, recetas y más. "
         },
         "sms_subscription": {
           "title": "Subscribe to SMS notifications",
           "option1": "Send me text messages to this number"
         },
         "buttons": {
-          "save": "Save",
+          "save": "Guardar",
           "cancel": "Cancel"
         },
         "success": "Thank you, your communication preferences were succesfully updated."
@@ -462,7 +462,7 @@
       "addresses_empty": "Aún no tienes direcciones agregadas",
       "member-modal": {
         "title": "My membership",
-        "account_id": "Account ID"
+        "account_id": "ID de la cuenta"
       }
     },
     "order": {
