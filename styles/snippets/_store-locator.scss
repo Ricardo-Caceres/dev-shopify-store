@@ -5,6 +5,7 @@
   @include mq($from: tablet) {
     display: grid;
     grid-template-columns: 55% 45%;
+    grid-template-rows: auto 46.875em;
     grid-template-areas:
       "search search"
       "results map";
@@ -42,7 +43,7 @@
     }
 
     @include mq($from: tablet) {
-      height: 46.875em;
+      height: auto
     }
   }
 

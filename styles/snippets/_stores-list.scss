@@ -1,19 +1,24 @@
 .stores-list {
-  &__wrapper {
-    @include mq($from: laptop) {
-      border-right: 1px solid $color-neutral2;
-      width: 28.750em;
-    }
+  @include mq($from: tablet) {
+    border-right: 1px solid $color-neutral2;
+  }
+
+  @include mq($from: laptop) {
+    width: 28.750em;
   }
 
   &__content {
-    padding: 1.250em;
+    @include mq($from: tablet) {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
   }
 
   &__header {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 1.250em;
+    padding: 1.250em;
   }
 
   &__title {
@@ -31,6 +36,14 @@
 
   &__none {
     margin: 3.125em 0 1.875em;
+  }
+
+  &__items {
+    padding: 0 1.250em 1.250em;
+
+    @include mq($from: tablet) {
+      overflow-y: auto;
+    }
   }
 
   &__pagination {
