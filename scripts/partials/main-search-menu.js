@@ -6,22 +6,22 @@
   class SearchMenu {
     constructor(container) {
       this.container = container;
-      this.input = container.querySelector('[name="q"]');
+      this.input = container.querySelector('.js-header-search');
       const open = container.querySelector('.js-search-open');
       const closers = container.querySelectorAll('.js-search-close');
 
       open.addEventListener('click', event => {
         event.preventDefault();
         this.open();
+        setTimeout(() => {
+          this.input.focus();
+        }, 250);
       });
       closers.forEach(close => close.addEventListener('click', this.close.bind(this)));
     }
 
     open() {
       this.container.classList.add('is-search-open');
-
-      // Wait for CSS animation to complete before focusing
-      setTimeout(() => { this.input.focus() }, 250);
     }
 
     close() {
