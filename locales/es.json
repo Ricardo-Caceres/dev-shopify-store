@@ -431,7 +431,7 @@
         "button_save": "Save",
         "button_cancel": "Don't save"
       },
-      "announcement_bar": "Welcome {{ first_name }} - Membership qualifies you for FREE Delivery",
+      "announcement_bar": "Te damos la bienvenida, {{ first_name }} - Tu membresía te califica para envío gratis.",
       "show_all": "Show all",
       "problems_questions": "Problemas y dudas",
       "orders": {
