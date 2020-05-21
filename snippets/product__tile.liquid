@@ -27,7 +27,7 @@ Objects Referenced:
             class="product-tile__image product-tile__image--lazyload js-lazy-load"
             data-src="{{ image }}"
             alt="{{ product.title | escape }} - {{ image.alt | escape }}"/>
-          <img src="{{ image }}"
+          <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
             class="product-tile__image product-tile__image--placeholder"
             alt="{{ product.title | escape }} - {{ image.alt | escape }}"/>
         </li>
