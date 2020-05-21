@@ -5,9 +5,21 @@
 .tooltip {
   display: inline-block;
   position: relative;
+
+  &__icon-text {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-style: italic;
+    font-weight: 300;
+    color: $color-neutral4;
+    margin: 0 0.188em;
+    vertical-align: 0.188rem;
+  }
 }
 
 .tooltip__icon {
+  cursor: pointer;
+
   svg {
     height: 0.833em;
     width: 0.833em;

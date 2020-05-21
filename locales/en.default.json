@@ -573,6 +573,7 @@
       "shipping_policy_html": "<a href=\"{{ link }}\">Shipping<\/a> calculated at checkout.",
       "starting_at": "Starting at",
       "variant_label": "Variant",
+      "tooltip": "Variable weight",
       "price_estimate": "Price estimate"
     },
     "add_to_cart": "Add to basket",
