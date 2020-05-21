@@ -66,6 +66,8 @@
 
       if (preventDisplay) {
         sessionStorage.setItem('announcement_bar', 'closed')
+      } else {
+        sessionStorage.removeItem('announcement_bar');
       }
     }
 
@@ -108,6 +110,10 @@
         this.closeMobile.addEventListener('click', () => this.hideAction(true));
       }
 
+      if (this.logout) {
+        this.logout.addEventListener('click', () => this.hideAction(false), this.showAction());
+      }
+
       if (sessionStorage.getItem('announcement_bar') === 'closed') {
         this.checkVisibility();
       } else {
@@ -117,5 +123,11 @@
   }
 
   theme.AnnouncementBar = new AnnouncementBar(document.querySelector('.announcement-bar'));
+
+  if (sessionStorage.getItem('announcement_bar') === 'closed') {
+    console.log('closed');
+  } else {
+    console.log('open');
+  }
 
 })(window.theme = window.theme || {});
