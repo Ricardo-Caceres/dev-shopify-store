@@ -130,4 +130,6 @@
     console.log('open');
   }
 
+  console.log('logged in? ' + __st.cid);
+
 })(window.theme = window.theme || {});
