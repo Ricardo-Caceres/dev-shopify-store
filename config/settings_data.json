@@ -540,8 +540,8 @@
           "1583949117469": {
             "type": "grid-layout",
             "settings": {
-              "heading": "ENVÍO GRATIS",
-              "text": "<p>Los miembros que compran en l&iacute;nea obtienen env&iacute;o gratuito en todos sus pedidos, solo necesita iniciar sesi&oacute;n antes de pagar.<\/p>",
+              "heading": "ENVÍOS GRATIS",
+              "text": "<p>Al afiliarte, el env&iacute;o de tus primeras 3 compras en l&iacute;nea es gratis.<\/p>",
               "icon_size": 36,
               "icon_size_mobile": 36,
               "icon": "star"
@@ -551,7 +551,7 @@
             "type": "grid-layout",
             "settings": {
               "heading": "ACCESO A EVENTOS ESPECIALES",
-              "text": "<p>Est&eacute;s donde est&eacute;s, los miembros de Mis Meat Me tendr&aacute;n acceso gratuito a los eventos.<\/p>",
+              "text": "<p>Como miembro de mymeatme&reg; tendr&aacute;s acceso gratuito a una serie de eventos.<\/p>",
               "icon_size": 36,
               "icon_size_mobile": 36,
               "icon": "history"
@@ -560,8 +560,8 @@
           "1583949197016": {
             "type": "grid-layout",
             "settings": {
-              "heading": "FÁCIL REORDENADOR",
-              "text": "<p>Su p&aacute;gina personal de Mis Meat Me hace que sea muy f&aacute;cil reordenar sus cortes favoritos<\/p>",
+              "heading": "HISTORIAL DE COMPRAS",
+              "text": "<p>Podr&aacute;s consultar que productos compraste en l&iacute;nea para que reordenar te sea m&aacute;s f&aacute;cil.<\/p>",
               "icon_size": 36,
               "icon_size_mobile": 36,
               "icon": "prev-order"
@@ -571,7 +571,7 @@
             "type": "grid-layout",
             "settings": {
               "heading": "CONTENIDO EXCLUSIVO Y MÁS",
-              "text": "<p>&iexcl;S&eacute; el primero en conocer nuestros nuevos productos, nuevas tiendas, recetas y mucho m&aacute;s!<\/p>",
+              "text": "<p>Ser&aacute;s de los primeros en conocer nuestros nuevos productos, nuevas tiendas, nuevas recetas y mucho m&aacute;s.<\/p>",
               "icon_size": 36,
               "icon_size_mobile": 36,
               "icon": "check"
@@ -585,8 +585,8 @@
           "1583949227111"
         ],
         "settings": {
-          "section_title": "Mis Meat Me Beneficios",
-          "section_subtitle": "<p>Ahora puede obtener m&aacute;s beneficios con nuestro Programa de lealtad Mis Meat Me. Sin cuotas de membres&iacute;a, &iexcl;es gratis! &iexcl;<a href=\"\/account\" title=\"\/account\">&Uacute;nete a nosotros<\/a>!<\/p>",
+          "section_title": "Beneficios de mymeatme®",
+          "section_subtitle": "<p>Ahora puedes obtener grandes beneficios con nuestro programa de lealtad mymeatme&reg;. &iexcl;Sin costo!&nbsp;&iexcl;<a href=\"\/account\" title=\"\/account\">Af&iacute;liate<\/a>!<\/p>",
           "icon": "account",
           "show_section": true,
           "button_text": "Button Text",
@@ -603,7 +603,7 @@
             "type": "grid-layout",
             "settings": {
               "heading": "REGALOS Y MUESTRAS",
-              "text": "<p>Te sorprenderemos con regalos y muestras exclusivas<\/p>",
+              "text": "<p>Te sorprenderemos con regalos y muestras exclusivas.<\/p>",
               "icon_size": 36,
               "icon_size_mobile": 36,
               "icon": "prev-order"
@@ -613,7 +613,7 @@
             "type": "grid-layout",
             "settings": {
               "heading": "CLASES CULINARIAS",
-              "text": "<p>Nuestros chefs personales compartir&aacute;n la experiencia culinaria perfecta.<\/p>",
+              "text": "<p>Nuestros Chefs compartir&aacute;n contigo experiencias culinarias perfectas.<\/p>",
               "icon_size": 36,
               "icon_size_mobile": 36,
               "icon": "star"
@@ -660,7 +660,7 @@
           "1583949594314": {
             "type": "summary-list",
             "settings": {
-              "heading": "ENVÍO GRATIS",
+              "heading": "3 envíos gratis",
               "description": ""
             }
           },
@@ -668,13 +668,6 @@
             "type": "summary-list",
             "settings": {
               "heading": "ACCESO A EVENTOS ESPECIALES",
-              "description": ""
-            }
-          },
-          "1583949619257": {
-            "type": "summary-list",
-            "settings": {
-              "heading": "FÁCIL REORDENADOR",
               "description": ""
             }
           },
@@ -711,7 +704,6 @@
           "1583949588547",
           "1583949594314",
           "1583949610206",
-          "1583949619257",
           "1583949626584",
           "1583949634425",
           "1583949666002",
@@ -799,8 +791,8 @@
         "type": "membership-sidebar",
         "settings": {
           "section_image": "",
-          "section_title": "Únete a nosotras hoy",
-          "section_subtitle": "¡Disfruta de los beneficios exclusivos de nuestro programa de fidelización sin costo de membresía!",
+          "section_title": "Afíliate hoy",
+          "section_subtitle": "Disfruta de los beneficios exclusivos de nuestro programa de lealtad sin costo.",
           "button_text": "Únete ahora",
           "button_link": "\/account\/register",
           "button_style": "primary",
@@ -812,8 +804,8 @@
         "type": "account-header",
         "settings": {
           "icon": "",
-          "account_header_title": "Welcome to my meat me",
-          "account_header_body": "<p>Enjoy our member's special delivery rate, unique offers, and access to exclusive events by joining our Loyalty Program, no fees, it's FREE!<\/p>"
+          "account_header_title": "Bienvenido a mymeatme®",
+          "account_header_body": "<p>Disfruta de los beneficios exclusivos de nuestro programa de lealtad sin costo.<\/p>"
         }
       },
       "basic": {
