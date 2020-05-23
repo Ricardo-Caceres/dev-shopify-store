@@ -24,6 +24,7 @@
       "previous": "Previous",
       "next": "Next",
       "current_page": "Page {{ current }} of {{ total }}",
+      "of": "of",
       "page": "Page",
       "paginate": "Paginate",
       "view_all": "View All",
