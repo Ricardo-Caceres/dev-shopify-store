@@ -28,7 +28,7 @@
         this.helper = algoliasearchHelper(searchClient, DEFAULT_INDEX, {
           facets: ['blog.handle'],
         });
-        this.helper.setQueryParameter('hitsPerPage', 3);
+        this.helper.setQueryParameter('hitsPerPage', 18);
         this.helper.addFacetRefinement('blog.handle', theme.blog_search_config.handle)
         this.helper.on('result', (event) => {
           this.totalArticles = event.results.nbHits;
@@ -55,6 +55,7 @@
           this.helper.search();
         },
         loadMore() {
+          this.helper.setQueryParameter('hitsPerPage', 6);
           this.helper.nextPage();
           this.helper.search();
         }
