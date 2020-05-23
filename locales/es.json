@@ -655,6 +655,7 @@
         "other": "piezas"
       },
       "approximative": "Aproximadamente",
+      "tooltip": "Peso variable",
       "price_notice": {
         "title": "* Precio estimado",
         "text": "El precio de este producto es variable de acuerdo al precio. Nosotros haremos un cargo preautorizado a tu tarjeta con el precio máximo de tu compra pero solo te cobraremos el precio exacto."
