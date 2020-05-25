@@ -65,7 +65,7 @@
       }
 
       if (preventDisplay) {
-        sessionStorage.setItem('announcement_bar', 'closed')
+        sessionStorage.setItem('announcement_bar', 'closed');
       } else {
         sessionStorage.removeItem('announcement_bar');
       }
@@ -88,17 +88,13 @@
     }
 
     hideElements(body, announcement, header) {
-      body.classList.add('announcement-is-hidden');
+      body.classList.add('user-hidden-announcement');
       body.classList.remove('announcement-is-active');
-      announcement.classList.add('announcement-is-hidden');
-      header.classList.add('announcement-is-hidden');
     }
 
     showElements(body, announcement, header) {
-      body.classList.remove('announcement-is-hidden');
+      body.classList.remove('user-hidden-announcement');
       body.classList.add('announcement-is-active');
-      announcement.classList.remove('announcement-is-hidden');
-      header.classList.remove('announcement-is-hidden');
     }
 
     handlers() {
@@ -110,10 +106,6 @@
         this.closeMobile.addEventListener('click', () => this.hideAction(true));
       }
 
-      if (this.logout) {
-        this.logout.addEventListener('click', () => this.hideAction(false), this.showAction());
-      }
-
       if (sessionStorage.getItem('announcement_bar') === 'closed') {
         this.checkVisibility();
       } else {
@@ -123,13 +115,5 @@
   }
 
   theme.AnnouncementBar = new AnnouncementBar(document.querySelector('.announcement-bar'));
-
-  if (sessionStorage.getItem('announcement_bar') === 'closed') {
-    console.log('closed');
-  } else {
-    console.log('open');
-  }
-
-  console.log('logged in? ' + __st.cid);
 
 })(window.theme = window.theme || {});
