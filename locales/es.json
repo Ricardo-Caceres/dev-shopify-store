@@ -424,7 +424,7 @@
           "save": "Guardar",
           "cancel": "Cancel"
         },
-        "success": "Thank you, your communication preferences were succesfully updated."
+        "success": "Gracias, sus preferencias de comunicación se actualizaron con éxito."
       },
       "communication_preferences_modal": {
         "title": "Do you want to save the changes you made?",
