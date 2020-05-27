@@ -3,6 +3,9 @@
 
   {% if product.metafields.wildfox.variable_weight == 'true' %}
     <div class="tooltip">
+      <span class="tooltip__icon-text">
+          {{ 'products.product.tooltip' | t }}
+        </span>
       <span class="tooltip__icon js-tooltip">
         {% include 'icon' with 'help' %}
       </span>

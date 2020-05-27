@@ -9,11 +9,11 @@ Objects Referenced:
 
 {%- assign thumbnail_images = '' | split: '' -%}
 {%- unless product.featured_image == blank -%}
-  {%- assign thumbnail_images = product.featured_image | concat: thumbnail_images -%}
+  {%- assign thumbnail_images = product.featured_image | img_url: '500x500', crop: 'center' | concat: thumbnail_images -%}
 {%- endunless -%}
 {%- unless product.metafields.wildfox.alternate_img_url == blank -%}
   {%- assign img_file_name = product.metafields.wildfox.alternate_img_url | split: '/' | last | split: '?' | first -%}
-  {%- assign thumbnail_images = images[img_file_name] | concat: thumbnail_images -%}
+  {%- assign thumbnail_images = img_file_name | file_img_url: '500x500', crop: 'center' | replace_first: 'files', 'temp' | replace: 'files', 'products' | replace: 'temp', 'files' | concat: thumbnail_images -%}
 {%- endunless -%}
 {%- assign thumbnail_images = thumbnail_images | reverse -%}
 
@@ -25,7 +25,7 @@ Objects Referenced:
         <li class="product-tile__gallery-image">
           <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
             class="product-tile__image product-tile__image--lazyload js-lazy-load"
-            data-src="{{ image | img_url: '500x500', crop: 'center' }}"
+            data-src="{{ image }}"
             alt="{{ product.title | escape }} - {{ image.alt | escape }}"/>
           <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
             class="product-tile__image product-tile__image--placeholder"

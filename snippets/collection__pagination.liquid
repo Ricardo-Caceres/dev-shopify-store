@@ -17,7 +17,7 @@
       </select>
     </span>
     <span class="collection-pagination__text">
-      of <span v-text="nbPages"></span>
+      {{ 'general.pagination.of' | t }} <span v-text="nbPages"></span>
     </span>
     <a class="collection-pagination__chevron collection-pagination__chevron--next"
       :href="`/collections/${handle}?page=${Math.min(page + 1, nbPages)}`"

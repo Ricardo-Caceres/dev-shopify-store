@@ -6,26 +6,40 @@
   class SearchMenu {
     constructor(container) {
       this.container = container;
-      this.input = container.querySelector('[name="q"]');
+      this.input = container.querySelector('.js-header-search');
+      this.mobileInput = container.querySelector('.js-mobile-search');
       const open = container.querySelector('.js-search-open');
+      const mobileOpen = container.querySelector('.js-mobile-search-open');
       const closers = container.querySelectorAll('.js-search-close');
 
       open.addEventListener('click', event => {
         event.preventDefault();
         this.open();
+        setTimeout(() => {
+          this.input.focus();
+        }, 250);
+      });
+      mobileOpen.addEventListener('click', event => {
+        event.preventDefault();
+        this.mobileOpen();
+        setTimeout(() => {
+          this.mobileInput.focus();
+        }, 250);
       });
       closers.forEach(close => close.addEventListener('click', this.close.bind(this)));
     }
 
     open() {
       this.container.classList.add('is-search-open');
+    }
 
-      // Wait for CSS animation to complete before focusing
-      setTimeout(() => { this.input.focus() }, 250);
+    mobileOpen() {
+      this.container.classList.add('mobile-search-open');
     }
 
     close() {
       this.container.classList.remove('is-search-open');
+      this.container.classList.remove('mobile-search-open');
     }
   }
 
