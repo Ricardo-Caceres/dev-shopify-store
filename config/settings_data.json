@@ -826,13 +826,13 @@
       "announcement-bar": {
         "type": "announcement-bar",
         "settings": {
-          "announcement_bar": true,
-          "announcement_text_logged_in_right": "<p>user right<\/p>",
-          "announcement_text_logged_in_left": "<p>user left<\/p>",
-          "announcement_text_logged_out_right": "<p>guest right<\/p>",
-          "announcement_text_logged_out_left": "<p>guest left<\/p>",
+          "announcement_bar": false,
+          "announcement_text_logged_in_right": "",
+          "announcement_text_logged_in_left": "",
+          "announcement_text_logged_out_right": "",
+          "announcement_text_logged_out_left": "",
           "announcement_text_color": "dark",
-          "announcement_bg_color": "#ffffff",
+          "announcement_bg_color": "",
           "hide_right_text": false,
           "hide_left_text": false
         }
