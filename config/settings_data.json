@@ -531,6 +531,8 @@
         "settings": {
           "recipe_blog_name": "recetas",
           "more_recipes_url": "shopify:\/\/pages\/recetas",
+          "slider_min": 6,
+          "slider_max": 9,
           "autoplay_speed": 0
         }
       },
