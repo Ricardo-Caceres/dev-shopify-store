@@ -822,6 +822,20 @@
           "parallax": false,
           "light": false
         }
+      },
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "announcement_bar": true,
+          "announcement_text_logged_in_right": "<p>user right<\/p>",
+          "announcement_text_logged_in_left": "<p>user left<\/p>",
+          "announcement_text_logged_out_right": "<p>guest right<\/p>",
+          "announcement_text_logged_out_left": "<p>guest left<\/p>",
+          "announcement_text_color": "dark",
+          "announcement_bg_color": "#ffffff",
+          "hide_right_text": false,
+          "hide_left_text": false
+        }
       }
     },
     "content_for_index": [
