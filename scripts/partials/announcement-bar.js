@@ -29,7 +29,6 @@
       this.flyoutMenu = this.header.querySelector('.js-flyout-panel');
       this.headerHeight = this.header.offsetHeight;
       this.flyoutMenu.style.top = this.headerHeight + 'px';
-      this.main.style.marginTop = this.headerHeight + 'px';
 
       this.run();
     }
