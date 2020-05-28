@@ -144,10 +144,10 @@
     }
   },
   "header": {
-    "login": "Inicio",
+    "login": "Iniciar sesión",
     "account": "Cuenta",
     "welcome": "Bienvenido",
-    "join": "Unirse/Iniciar sesión",
+    "join": "Unirse\/Iniciar sesión",
     "shop_all": "Ver Todo",
     "trade_area": {
       "loading": "Cargando",
@@ -168,8 +168,7 @@
       "close": "Cerrar",
       "no_results": "Sin resultados para"
     },
-    "my_shop": "Mi tienda",
-    "login": "Iniciar sesión"
+    "my_shop": "Mi tienda"
   },
   "blogs": {
     "article": {
@@ -782,7 +781,7 @@
     "pick_up": {
       "pick_up": "Recoger",
       "heading": "Recogida en tienda",
-      "join_html": "<a href='/account/login'>Únete / Inicia sesión</a> en mi carne y obtén envío gratis ",
+      "join_html": "<a href='\/account\/login'>Únete \/ Inicia sesión<\/a> en mi carne y obtén envío gratis ",
       "location_heading": "Lugar de recogida",
       "change_link_txt": "Cambiar tienda de recogida",
       "hours_heading": "Horario de la tienda",
