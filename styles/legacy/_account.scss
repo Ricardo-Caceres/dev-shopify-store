@@ -996,3 +996,32 @@ section.account__main {
     }
   }
 }
+
+.announcement-is-active {
+  .account__banner,
+  .cart-flyout {
+    top: #{$header_height_mobile + $announcement_bar};
+
+    @include mq($from: tablet) {
+      top: #{$header_height_tablet + $announcement_bar};
+    }
+
+    @include mq($from: laptop) {
+      top: #{$header_height_desktop + $announcement_bar};
+    }
+  }
+}
+.js-stuck + main {
+  .announcement-is-active,
+  .cart-flyout {
+    top: $header_height_mobile;
+
+    @include mq($from: tablet) {
+      top: $header_height_tablet;
+    }
+
+    @include mq($from: laptop) {
+      top: $header_height_desktop;
+    }
+  }
+}

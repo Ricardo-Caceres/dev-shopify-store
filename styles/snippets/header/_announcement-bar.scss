@@ -99,14 +99,16 @@
   }
 }
 
-.announcement-is-hidden {
+.user-logged-in.user-hidden-announcement {
   .announcement-bar {
     display: none;
+    height: 0;
   }
 }
 
 .js-stuck {
   .announcement-bar {
     display: none;
+    height: 0;
   }
 }

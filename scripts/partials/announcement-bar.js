@@ -27,9 +27,6 @@
       this.messageLeft = [...document.querySelectorAll('.js-message-left')];
       this.messageRight = [...document.querySelectorAll('.js-message-right')];
       this.flyoutMenu = this.header.querySelector('.js-flyout-panel');
-      this.headerHeight = this.header.offsetHeight;
-      this.flyoutMenu.style.top = this.headerHeight + 'px';
-      this.main.style.marginTop = this.headerHeight + 'px';
 
       this.run();
     }
@@ -65,7 +62,9 @@
       }
 
       if (preventDisplay) {
-        sessionStorage.setItem('announcement_bar', 'closed')
+        sessionStorage.setItem('announcement_bar', 'closed');
+      } else {
+        sessionStorage.removeItem('announcement_bar');
       }
     }
 
@@ -86,17 +85,13 @@
     }
 
     hideElements(body, announcement, header) {
-      body.classList.add('announcement-is-hidden');
+      body.classList.add('user-hidden-announcement');
       body.classList.remove('announcement-is-active');
-      announcement.classList.add('announcement-is-hidden');
-      header.classList.add('announcement-is-hidden');
     }
 
     showElements(body, announcement, header) {
-      body.classList.remove('announcement-is-hidden');
+      body.classList.remove('user-hidden-announcement');
       body.classList.add('announcement-is-active');
-      announcement.classList.remove('announcement-is-hidden');
-      header.classList.remove('announcement-is-hidden');
     }
 
     handlers() {

@@ -531,6 +531,8 @@
         "settings": {
           "recipe_blog_name": "recetas",
           "more_recipes_url": "shopify:\/\/pages\/recetas",
+          "slider_min": 6,
+          "slider_max": 9,
           "autoplay_speed": 0
         }
       },
@@ -819,6 +821,20 @@
           "popout": false,
           "parallax": false,
           "light": false
+        }
+      },
+      "announcement-bar": {
+        "type": "announcement-bar",
+        "settings": {
+          "announcement_bar": false,
+          "announcement_text_logged_in_right": "",
+          "announcement_text_logged_in_left": "",
+          "announcement_text_logged_out_right": "",
+          "announcement_text_logged_out_left": "",
+          "announcement_text_color": "dark",
+          "announcement_bg_color": "",
+          "hide_right_text": false,
+          "hide_left_text": false
         }
       }
     },
