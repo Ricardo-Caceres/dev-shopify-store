@@ -22,9 +22,9 @@
     "collection_tile_image_max": 800,
     "line_item_image_max": 400,
     "responsive_sizes": "360,540,720,900,1080,1440,2160,3240",
-    "products_page_size": 24,
-    "results_page_size": 12,
-    "articles_page_size": 12,
+    "products_page_size": 30,
+    "results_page_size": 30,
+    "articles_page_size": 21,
     "comments_page_size": 12,
     "addresses_page_size": 12,
     "orders_page_size": 12,
@@ -72,6 +72,24 @@
               "main": "mega-menu-main"
             }
           },
+          "1586287054423": {
+            "type": "link",
+            "settings": {
+              "title": "Recetas",
+              "subtitle": "",
+              "url": "shopify:\/\/blogs\/recetas",
+              "icon": ""
+            }
+          },
+          "1570206902941": {
+            "type": "link",
+            "settings": {
+              "title": "Tiendas",
+              "subtitle": "<p>Encuentra tu tienda&nbsp;m&iexcl;s cercana<\/p>",
+              "url": "shopify:\/\/pages\/encuentra-tu-tienda",
+              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/directions.svg?1607"
+            }
+          },
           "1577988320961": {
             "type": "link",
             "settings": {
@@ -89,22 +107,14 @@
               "url": "shopify:\/\/pages\/nosotros",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Screen_Shot_2020-01-28_at_11.36.34_AM.png"
             }
-          },
-          "1570206902941": {
-            "type": "link",
-            "settings": {
-              "title": "Tiendas",
-              "subtitle": "<p>Encuentra tu tienda&nbsp;m&iexcl;s cercana<\/p>",
-              "url": "shopify:\/\/pages\/encuentra-tu-tienda",
-              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/directions.svg?1607"
-            }
           }
         },
         "block_order": [
           "1570206738601",
+          "1586287054423",
+          "1570206902941",
           "1577988320961",
-          "1578437959477",
-          "1570206902941"
+          "1578437959477"
         ],
         "settings": {}
       },
@@ -132,20 +142,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "La compañía perfecta para tu parrillada",
-              "image": "shopify:\/\/shop_images\/80541-Heineken_0.0_250ml-empaque.jpg",
-              "link": "shopify:\/\/collections\/bebidas",
-              "button_text": "Ver todas",
+              "title": "Pollo para preparar todos los platillos que quieras",
+              "image": "shopify:\/\/shop_images\/80328-233_-_Muslo_Pollo_con_piel_y_hueso_ABF_crudo-opt.jpg",
+              "link": "https:\/\/meatme-mx.myshopify.com\/search?q=Pollo",
+              "button_text": "Ver todos",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Toda la variedad de salsas para todas tus comidas",
-              "image": "shopify:\/\/shop_images\/80191-82_-_Salsa_Macha_crudo-opt.jpg",
-              "link": "shopify:\/\/collections\/salsas-y-condimentos",
-              "button_text": "Ver todas",
+              "title": "Variedad de res para un asado o para el día a día",
+              "image": "shopify:\/\/shop_images\/80012-Bistec_Top_Sirloin_Inspected_2_crudo-opt.jpg",
+              "link": "shopify:\/\/collections\/res",
+              "button_text": "Ver todos",
               "button_style": ""
             }
           }
@@ -172,7 +182,7 @@
             "type": "button",
             "settings": {
               "button_text": "Búscala aquí",
-              "button_link": "shopify:\/\/pages\/find-a-store",
+              "button_link": "shopify:\/\/pages\/encuentra-tu-tienda",
               "button_style": ""
             }
           }
@@ -199,9 +209,9 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Todo para una comida completa",
-          "featured_collection": "frutas-y-verduras",
-          "button_link": "shopify:\/\/collections\/frutas-y-verduras",
+          "title": "El postre perfecto",
+          "featured_collection": "postres",
+          "button_link": "shopify:\/\/collections\/postres",
           "button_text": "Ver todos los productos",
           "button_style": "",
           "product_limit": 12,
@@ -231,15 +241,15 @@
           "1576078789079-0": {
             "type": "heading",
             "settings": {
-              "heading": "El sabor del mar para esta temporada",
+              "heading": "¿Ya conoces nuestras opciones de cerdo?",
               "style": "hero"
             }
           },
           "1576078789079-2": {
             "type": "button",
             "settings": {
-              "button_text": "Conoce la variedad",
-              "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
+              "button_text": "Conócelas",
+              "button_link": "shopify:\/\/collections\/cerdo",
               "button_style": ""
             }
           }
@@ -249,7 +259,7 @@
           "1576078789079-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/wild_salmon_lemon_relish_0009.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner-cerdo.jpg",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -488,7 +498,7 @@
           "1578499074317-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/WFF_Chicken_Breast_BLSL_ABF_2.5lbs_IQF_Cooked_009.jpg",
+          "background_image": "shopify:\/\/shop_images\/WFF_Inside_Skirt_Steak_ABF_Choice_lbs_VSP_Cooked_009.jpg",
           "background_image_mb": "",
           "background_alignment": "left",
           "background_color": "#fff",
@@ -519,7 +529,7 @@
           "1579128174721"
         ],
         "settings": {
-          "enable_top_view_menu": true,
+          "enable_top_view_menu": false,
           "background_image": "shopify:\/\/shop_images\/banner-res-asado.jpg",
           "background_image_mb": "",
           "heading": "Recetas",
@@ -836,6 +846,23 @@
           "hide_right_text": false,
           "hide_left_text": false
         }
+      },
+      "customized-blog-layout": {
+        "type": "customized-blog-layout",
+        "blocks": {
+          "1586794122037": {
+            "type": "image-and-text-below",
+            "settings": {
+              "handle": "recetas",
+              "banner_img": "shopify:\/\/shop_images\/snapper_nuoc_chom_0011.jpg",
+              "mobile_banner_img": ""
+            }
+          }
+        },
+        "block_order": [
+          "1586794122037"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": [

@@ -145,10 +145,10 @@
     }
   },
   "header": {
-    "login": "Inicio",
+    "login": "Iniciar sesión",
     "account": "Cuenta",
     "welcome": "Bienvenido",
-    "join": "Unirse/Iniciar sesión",
+    "join": "Unirse\/Iniciar sesión",
     "shop_all": "Ver Todo",
     "trade_area": {
       "loading": "Cargando",
@@ -169,8 +169,7 @@
       "close": "Cerrar",
       "no_results": "Sin resultados para"
     },
-    "my_shop": "Mi tienda",
-    "login": "Iniciar sesión"
+    "my_shop": "Mi tienda"
   },
   "blogs": {
     "article": {
@@ -433,7 +432,7 @@
         "button_cancel": "Don't save"
       },
       "announcement_bar": "Te damos la bienvenida, {{ first_name }} - Tu membresía te califica para envío gratis.",
-      "show_all": "Show all",
+      "show_all": "Mostrar todo",
       "problems_questions": "Problemas y dudas",
       "orders": {
         "title": "Mis pedidos",
@@ -793,7 +792,9 @@
       "time_question": "¿A qué hora?",
       "pickup_delay": "Su pedido debe ser recogido dentro de los 7 días.",
       "why": "¿Por qué?",
-      "confirm": "Confirmar recogida y continuar"
+      "confirm": "Confirmar recogida y continuar",
+      "login": "Registrarse\/Ingresar",
+      "join": "a mymeatme® gratis"
     },
     "local": {
       "heading": "Entrega",
@@ -816,6 +817,13 @@
       "heading": "Gracias por su interés en meatme",
       "cta_text_html": "Le informaremos cuando nuestros productos estén disponibles en su área.<br\/><br\/>Mientras tanto, siéntase libre de navegar por el sitio (pero no podrá comprar productos).",
       "btn_text": "Seguir"
+    },
+    "show_order_summmary": "Mostrar resumen del pedido",
+    "ground": {
+      "heading": "Entrega",
+      "next_day_html": "Al día siguiente",
+      "estimated_date": "Tiempo estimado de entrega",
+      "confirm": "Confirmar entrega y continuar"
     }
   },
   "product": {
