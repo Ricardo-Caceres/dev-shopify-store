@@ -1620,6 +1620,12 @@ a:hover, .cart-item__remove span:hover,
     @media screen and (min-width: 641px) {
       .delivery-windows .caption {
         margin-top: 17px; } }
+    @media screen and (max-width: 640px) {
+      .delivery-windows {
+        width: calc(100% - 50px);
+        margin: 0 auto;
+      }
+    }
 
 .delivery-confirmation {
   text-align: center; }
@@ -1992,8 +1998,10 @@ form[data-shipping-method-form="true"] .section:first-child .review-block__link 
   .delivery-nav.delivery-nav--next {
     right: -50px; }
   @media screen and (max-width: 996px) {
-    .delivery-nav {
-      display: none; } }
+    .delivery-nav.delivery-nav--prev {
+      left: -30px; }
+    .delivery-nav.delivery-nav--next {
+      right: -30px; } }
   .delivery-nav.slick-disabled {
     display: none !important; }
 
