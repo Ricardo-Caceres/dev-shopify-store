@@ -22,8 +22,8 @@
     "collection_tile_image_max": 800,
     "line_item_image_max": 400,
     "responsive_sizes": "360,540,720,900,1080,1440,2160,3240",
-    "products_page_size": 30,
-    "results_page_size": 30,
+    "products_page_size": 48,
+    "results_page_size": 48,
     "articles_page_size": 21,
     "comments_page_size": 12,
     "addresses_page_size": 12,
@@ -72,15 +72,6 @@
               "main": "mega-menu-main"
             }
           },
-          "1586287054423": {
-            "type": "link",
-            "settings": {
-              "title": "Recetas",
-              "subtitle": "",
-              "url": "shopify:\/\/blogs\/recetas",
-              "icon": ""
-            }
-          },
           "1570206902941": {
             "type": "link",
             "settings": {
@@ -111,7 +102,6 @@
         },
         "block_order": [
           "1570206738601",
-          "1586287054423",
           "1570206902941",
           "1577988320961",
           "1578437959477"
@@ -142,9 +132,9 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Pollo para preparar todos los platillos que quieras",
-              "image": "shopify:\/\/shop_images\/80328-233_-_Muslo_Pollo_con_piel_y_hueso_ABF_crudo-opt.jpg",
-              "link": "https:\/\/meatme-mx.myshopify.com\/search?q=Pollo",
+              "title": "Aves y Pollo",
+              "image": "shopify:\/\/shop_images\/80310-211_-_Muslo_Pollo_con_piel_y_hueso_crudo-opt.jpg",
+              "link": "shopify:\/\/collections\/aves",
               "button_text": "Ver todos",
               "button_style": ""
             }
@@ -152,9 +142,9 @@
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Variedad de res para un asado o para el día a día",
-              "image": "shopify:\/\/shop_images\/80012-Bistec_Top_Sirloin_Inspected_2_crudo-opt.jpg",
-              "link": "shopify:\/\/collections\/res",
+              "title": "Cerdo",
+              "image": "shopify:\/\/shop_images\/80510-Panceta_de_Cerdo_Pork_Belly_crudo-opt.jpg",
+              "link": "shopify:\/\/collections\/cerdo",
               "button_text": "Ver todos",
               "button_style": ""
             }
@@ -209,7 +199,7 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "El postre perfecto",
+          "title": "El delicioso postre que te hacía falta",
           "featured_collection": "postres",
           "button_link": "shopify:\/\/collections\/postres",
           "button_text": "Ver todos los productos",
@@ -241,15 +231,15 @@
           "1576078789079-0": {
             "type": "heading",
             "settings": {
-              "heading": "¿Ya conoces nuestras opciones de cerdo?",
+              "heading": "El sabor del mar fácil y nutritivo",
               "style": "hero"
             }
           },
           "1576078789079-2": {
             "type": "button",
             "settings": {
-              "button_text": "Conócelas",
-              "button_link": "shopify:\/\/collections\/cerdo",
+              "button_text": "Pescados y mariscos",
+              "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
               "button_style": ""
             }
           }
@@ -259,7 +249,7 @@
           "1576078789079-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner-cerdo.jpg",
+          "background_image": "shopify:\/\/shop_images\/wild_salmon_lemon_relish_0009.jpg",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -480,15 +470,15 @@
           "1578499074317-0": {
             "type": "heading",
             "settings": {
-              "heading": "Arma el platillo que se te ocurra",
+              "heading": "Para asar o para el día a día",
               "style": "hero"
             }
           },
           "1578499074317-2": {
             "type": "button",
             "settings": {
-              "button_text": "¿Qué quieres comer hoy?",
-              "button_link": "shopify:\/\/collections\/dia-a-dia",
+              "button_text": "Ver todo Res",
+              "button_link": "shopify:\/\/collections\/res",
               "button_style": ""
             }
           }
@@ -498,7 +488,7 @@
           "1578499074317-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/WFF_Inside_Skirt_Steak_ABF_Choice_lbs_VSP_Cooked_009.jpg",
+          "background_image": "shopify:\/\/shop_images\/meatme-res_1.jpg",
           "background_image_mb": "",
           "background_alignment": "left",
           "background_color": "#fff",
