@@ -470,6 +470,10 @@ section.account__main {
   }
 }
 .account__main #orders {
+  .title {
+    font-weight: 700;
+    text-transform: uppercase;
+  }
   .btn {
     font-size: 0.875rem;
   }
@@ -570,6 +574,11 @@ section.account__main {
         }
       }
     }
+
+    span:not(.title) {
+      font-weight: 500;
+    }
+
     .account__order--fulfillment {
       @media only screen and (min-width: 997px) and (max-width: 1211px) {
         flex: 1;
