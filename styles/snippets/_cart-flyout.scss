@@ -13,11 +13,6 @@
   @include mq($from: tablet) {
     width: 26em;
     z-index: -2; // Appear behind the mega menu
-    top: $header_height_tablet;
-  }
-
-  @include mq($from: laptop) {
-    top: $header_height_desktop;
   }
 
   .is-shown & {
@@ -209,6 +204,20 @@
 
     @include mq($from: laptop) {
       top: $header_height_desktop !important;
+    }
+  }
+}
+
+.announcement-is-active {
+  .cart-flyout {
+    top: #{$header_height_mobile + $announcement_bar};
+
+    @include mq($from: tablet) {
+      top: #{$header_height_tablet + $announcement_bar};
+    }
+
+    @include mq($from: laptop) {
+      top: #{$header_height_desktop + $announcement_bar};
     }
   }
 }

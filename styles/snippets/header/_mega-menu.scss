@@ -10,7 +10,6 @@
     @include wrapper(90rem);
     @include transition(0.4s ease, opacity, transform, visibility);
     position: fixed;
-    top: auto;
     right: auto;
     bottom: auto;
     left: 50%;
@@ -255,6 +254,20 @@
       path {
         stroke: $color-white;
       }
+    }
+  }
+}
+
+body:not(.announcement-is-active) {
+  .mega-menu {
+    @include mq($from: tablet) {
+      top: $header_height_tablet !important; //needed to override js style
+      max-height: calc(100% - #{$header_height_tablet}) !important; //needed to override js style
+    }
+
+    @include mq($from: laptop) {
+      top: $header_height_desktop !important; //needed to override js style
+      max-height: calc(100% - #{$header_height_desktop}) !important; //needed to override js style
     }
   }
 }

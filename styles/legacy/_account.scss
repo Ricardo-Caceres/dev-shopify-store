@@ -998,8 +998,7 @@ section.account__main {
 }
 
 .announcement-is-active {
-  .account__banner,
-  .cart-flyout {
+  .account__banner {
     top: #{$header_height_mobile + $announcement_bar};
 
     @include mq($from: tablet) {
@@ -1012,8 +1011,7 @@ section.account__main {
   }
 }
 .js-stuck + main {
-  .announcement-is-active,
-  .cart-flyout {
+  .announcement-is-active {
     top: $header_height_mobile;
 
     @include mq($from: tablet) {

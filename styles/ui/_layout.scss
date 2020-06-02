@@ -64,19 +64,12 @@ main {
   }
 
   .announcement-is-active & {
-    margin-top: #{$header_height_mobile + $announcement_bar};
-
-    @include mq($from: tablet) {
-      margin-top: #{$header_height_tablet + $announcement_bar};
-    }
-
-    @include mq($from: laptop) {
-      margin-top: #{$header_height_desktop + $announcement_bar};
-    }
+    padding-top: var(--announcement-bar);
   }
 
   .js-stuck + & {
     margin-top: $header_height_mobile;
+    padding-top: 0 !important; //needed to override js style
 
     .account__banner {
       top: $header_height_mobile;
