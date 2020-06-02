@@ -194,7 +194,8 @@
 }
 
 .js-stuck,
-.announcement-is-hidden {
+.announcement-is-hidden,
+.user-hidden-announcement {
   .cart-flyout {
     top: 0 !important;
 
@@ -204,20 +205,6 @@
 
     @include mq($from: laptop) {
       top: $header_height_desktop !important;
-    }
-  }
-}
-
-.announcement-is-active {
-  .cart-flyout {
-    top: #{$header_height_mobile + $announcement_bar};
-
-    @include mq($from: tablet) {
-      top: #{$header_height_tablet + $announcement_bar};
-    }
-
-    @include mq($from: laptop) {
-      top: #{$header_height_desktop + $announcement_bar};
     }
   }
 }

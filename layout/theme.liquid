@@ -77,7 +77,7 @@ window.settings_timer=setTimeout('_vwo_code.finish()',settings_tolerance);var a=
 
   {{ content_for_header }}
 </head>
-<body class="template-{{ template.name }}{% if customer %} user-logged-in{% endif %}">
+<body class="template-{{ template.name }}{%- if customer %} user-logged-in{%- else %} user-logged-out{%- endif -%}">
   <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
   {% include 'header' %}
   <main id="MainContent" role="main">
