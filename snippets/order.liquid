@@ -42,7 +42,9 @@
           <span class="title">{{ 'customer.order.order_summary' | prepend: lang_var | t }}</span>
           <br>{{ 'customer.order.subtotal' | prepend: lang_var | t }}: {{ order_subtotal_price | money }}
           <br>{{ 'customer.order.shipping' | prepend: lang_var | t }}: {{ order_shipping_price | money }}
-          <br>{{ 'customer.order.taxes' | prepend: lang_var | t }}: {{ order_tax_price | money }}
+          {% unless order_tax_price == 0 %}
+            <br>{{ 'customer.order.taxes' | prepend: lang_var | t }}: {{ order_tax_price | money }}
+          {% endunless %}
           <br><br><span>{{ 'customer.order.total' | prepend: lang_var | t }}: {{ order_total_price | money }}</span>
         </p>
       </div>

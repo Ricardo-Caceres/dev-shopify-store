@@ -129,7 +129,7 @@
     "pickup": {
       "headline": "",
       "text_html": "",
-      "pickup_date_time": "Pickup Date\/Time",
+      "pickup_date_time": "Fecha \/ hora de recogida",
       "pickup_note": "",
       "pickup": "Recoge"
     },
@@ -496,7 +496,7 @@
       "order_summary": "Resumen del pedido",
       "order_placed": "Orden Realizada",
       "in_this_order": "In This Order",
-      "pick_up_info": "Pick-up Information",
+      "pick_up_info": "Información de recogida",
       "shipping_info": "Información de envío",
       "product_image": "Product image",
       "description": "Description",
@@ -520,7 +520,7 @@
       "track_my_order": "Rastrear mi pedido",
       "order_details": "Order Details",
       "reorder": "Volver a pedir",
-      "pick_up_information": "Pick-up Information",
+      "pick_up_information": "Información de recogida",
       "shipping_information": "Shipping Information",
       "home_address": "Home Address",
       "quantity": "Qty: ",
