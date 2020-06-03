@@ -63,10 +63,6 @@ main {
     margin-top: $header_height_desktop;
   }
 
-  .announcement-is-active & {
-    padding-top: var(--announcement-bar);
-  }
-
   .js-stuck + & {
     margin-top: $header_height_mobile;
     padding-top: 0 !important; //needed to override js style

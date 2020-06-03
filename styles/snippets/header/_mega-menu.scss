@@ -259,7 +259,8 @@
 }
 
 body {
-  &.user-logged-in.user-hidden-announcement {
+  &.user-logged-in.user-hidden-announcement,
+  .js-stuck {
     .mega-menu {
       @include mq($from: tablet) {
         top: $header_height_tablet !important; //needed to override js style
