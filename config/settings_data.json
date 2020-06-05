@@ -199,9 +199,9 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "El delicioso postre que te hacía falta",
-          "featured_collection": "postres",
-          "button_link": "shopify:\/\/collections\/postres",
+          "title": "Del congelador a tu mesa",
+          "featured_collection": "platillos-listos-2",
+          "button_link": "shopify:\/\/collections\/platillos-listos-2",
           "button_text": "Ver todos los productos",
           "button_style": "",
           "product_limit": 12,
@@ -238,7 +238,7 @@
           "1576078789079-2": {
             "type": "button",
             "settings": {
-              "button_text": "Pescados y mariscos",
+              "button_text": "Pescados y Mariscos",
               "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
               "button_style": ""
             }
@@ -356,7 +356,7 @@
             "settings": {
               "title": "Escoge el tipo de entrega",
               "subtitle": "",
-              "blog-text": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/como_funciona_icon_1.png?v=1577987885\">\n\n<span style=\"line-height:1.5em;\">Puedes escoger entre nuestras dos opciones:<br><br>\n<b>Entrega a domicilio:<\/b> con nuestro envío sin costo puedes recibir tu pedido a domicilio en el horario que prefieras.<br><br>\n<b>Entrega en tienda:<\/b> si lo prefieres puedes recogerlo en la tienda de tu elección el día que decidas.<\/span>",
+              "blog-text": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/como_funciona_icon_1.png?v=1577987885\">\n\n<span style=\"line-height:1.5em;\">Puedes escoger entre nuestras dos opciones:<br><br>\n<b>Entrega a domicilio:<\/b> con nuestro envío sin costo puedes recibir tu pedido a domicilio en el horario que prefieras.<br><br>\n<b>Entrega en tienda:<\/b> si lo prefieres puedes recogerlo en la tienda más cercana a tu código postal.<\/span>",
               "title-2": "Realiza tu pago",
               "subtitle-2": "",
               "blog-text-2": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/como_funciona_icon_2.png?v=1577987885\">\n\n<span style=\"line-height:1.5em;\">Puedes pagar via PayPal, tarjeta de débito o crédito.<br><br>\nDebido a que nuestros precios varían por el peso de nuestros productos, el cargo preautorizado que aparecerá inicialmente en tu tarjeta es el costo máximo que pagarías. Una vez que recibas tu producto, haremos el ajuste correspondiente con el peso exacto del producto para cobrarte la cantidad correcta. <span><\/span><\/span>"
@@ -529,8 +529,8 @@
       "recipes-ideas": {
         "type": "recipes-ideas",
         "settings": {
-          "recipe_blog_name": "recetas",
-          "more_recipes_url": "shopify:\/\/pages\/recetas",
+          "recipe_blog_name": "",
+          "more_recipes_url": "",
           "autoplay_speed": 0
         }
       },
