@@ -22,11 +22,19 @@
       this.main = this.body.querySelector('#MainContent');
       this.announcement = element;
       this.header = document.querySelector('.site-header');
+      this.announcementBar = document.querySelector('.announcement-bar');
+      this.megaMenu = document.querySelector('.js-mega-menu');
       this.close = document.querySelector('.js-close-announcement-bar');
       this.closeMobile = document.querySelector('.js-close-announcement-bar-mobile');
       this.messageLeft = [...document.querySelectorAll('.js-message-left')];
       this.messageRight = [...document.querySelectorAll('.js-message-right')];
       this.flyoutMenu = this.header.querySelector('.js-flyout-panel');
+      this.announcementHeight = this.announcementBar.offsetHeight;
+      this.main.style.paddingTop = this.announcementHeight + 'px';
+      this.windowHeight = window.innerHeight;
+      this.headerHeight = this.header.offsetHeight;
+      this.megaMenu.style.top = this.headerHeight + 'px';
+      this.megaMenu.style.maxHeight = (this.windowHeight - this.headerHeight) + 'px';
 
       this.run();
     }
@@ -87,11 +95,21 @@
     hideElements(body, announcement, header) {
       body.classList.add('user-hidden-announcement');
       body.classList.remove('announcement-is-active');
+      this.announcementHeight = 0;
+      this.main.style.paddingTop = this.announcementHeight + 'px';
+      this.headerHeight = this.header.offsetHeight;
+      this.flyoutMenu.style.top = this.headerHeight + 'px';
+      this.megaMenu.style.top = this.headerHeight + 'px';
     }
 
     showElements(body, announcement, header) {
       body.classList.remove('user-hidden-announcement');
       body.classList.add('announcement-is-active');
+      this.announcementHeight = this.announcementBar.offsetHeight;
+      this.main.style.paddingTop = this.announcementHeight + 'px';
+      this.headerHeight = this.header.offsetHeight;
+      this.flyoutMenu.style.top = this.headerHeight + 'px';
+      this.megaMenu.style.top = this.headerHeight + 'px';
     }
 
     handlers() {
