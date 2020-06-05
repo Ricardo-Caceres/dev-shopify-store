@@ -78,8 +78,9 @@ $this: '.product-tile';
       height: 100%;
     }
 
-    &.lazyloaded {
-      opacity: 1;
+    &.lazyloaded,
+    &.loaded {
+      opacity: 1
 
       & + #{$this}__image--placeholder {
         visibility: hidden;
