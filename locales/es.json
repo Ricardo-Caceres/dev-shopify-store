@@ -783,7 +783,7 @@
     "pick_up": {
       "pick_up": "Recoger",
       "heading": "Recogida en tienda",
-      "join_html": "<a href='/account/login'>Únete / Inicia sesión</a> en mymeatme®",
+      "join_html": "<a href='\/account\/login'>Únete \/ Inicia sesión<\/a> en mymeatme®",
       "location_heading": "Lugar de recogida",
       "change_link_txt": "Cambiar tienda de recogida",
       "hours_heading": "Horario de la tienda",
