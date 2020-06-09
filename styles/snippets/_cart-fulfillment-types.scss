@@ -142,19 +142,12 @@ $method_transition: 0.4s ease;
     margin: 0.214em 0;
   }
 
-  &__window {
-    color: $color-text-delivery-method-gray;
-    font-size: 0.688em;
-    font-weight: 300;
-  }
-
   $this: &;
   &__radio:checked + &__label {
     background-color: $color-black;
     color: $color-white;
 
     #{$this}__price,
-    #{$this}__window,
     #{$this}__location {
       color: currentColor;
     }
@@ -194,8 +187,7 @@ $method_transition: 0.4s ease;
     cursor: not-allowed;
   }
 
-  #{$this}__price,
-  #{$this}__window {
+  #{$this}__price {
     display: none;
   }
 
@@ -214,8 +206,7 @@ $method_transition: 0.4s ease;
       display: none;
     }
 
-    #{$this}__price,
-    #{$this}__window {
+    #{$this}__price {
       display: block;
     }
 
@@ -223,8 +214,7 @@ $method_transition: 0.4s ease;
       background-color: $color-black;
       color: $color-white;
 
-      #{$this}__price,
-      #{$this}__window {
+      #{$this}__price {
         color: currentColor;
       }
     }
