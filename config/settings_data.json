@@ -132,9 +132,9 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Aves y Pollo",
-              "image": "shopify:\/\/shop_images\/80310-211_-_Muslo_Pollo_con_piel_y_hueso_crudo-opt.jpg",
-              "link": "shopify:\/\/collections\/aves",
+              "title": "Acompañamientos",
+              "image": "shopify:\/\/shop_images\/80562-Morcilla-de-Cerdo_crudo-opt.jpg",
+              "link": "shopify:\/\/collections\/acompanamientos",
               "button_text": "Ver todos",
               "button_style": ""
             }
@@ -142,9 +142,9 @@
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Cerdo",
-              "image": "shopify:\/\/shop_images\/80510-Panceta_de_Cerdo_Pork_Belly_crudo-opt.jpg",
-              "link": "shopify:\/\/collections\/cerdo",
+              "title": "Para el fuego",
+              "image": "shopify:\/\/shop_images\/80271-170_-_Briquetas_de_Carbon_Vegetal_crudo-opt.jpg",
+              "link": "shopify:\/\/collections\/para-el-fuego",
               "button_text": "Ver todos",
               "button_style": ""
             }
@@ -231,15 +231,15 @@
           "1576078789079-0": {
             "type": "heading",
             "settings": {
-              "heading": "El sabor del mar fácil y nutritivo",
+              "heading": "Hamburguesas del congelador al grill",
               "style": "hero"
             }
           },
           "1576078789079-2": {
             "type": "button",
             "settings": {
-              "button_text": "Pescados y Mariscos",
-              "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
+              "button_text": "Pruébalas todas",
+              "button_link": "shopify:\/\/collections\/hamburguesas",
               "button_style": ""
             }
           }
@@ -249,7 +249,7 @@
           "1576078789079-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/wild_salmon_lemon_relish_0009.jpg",
+          "background_image": "shopify:\/\/shop_images\/hamburguesas-meatme.jpg",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -359,7 +359,7 @@
               "blog-text": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/como_funciona_icon_1.png?v=1577987885\">\n\n<span style=\"line-height:1.5em;\">Puedes escoger entre nuestras dos opciones:<br><br>\n<b>Entrega a domicilio:<\/b> con nuestro envío sin costo puedes recibir tu pedido a domicilio en el horario que prefieras.<br><br>\n<b>Entrega en tienda:<\/b> si lo prefieres puedes recogerlo en la tienda más cercana a tu código postal.<\/span>",
               "title-2": "Realiza tu pago",
               "subtitle-2": "",
-              "blog-text-2": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/como_funciona_icon_2.png?v=1577987885\">\n\n<span style=\"line-height:1.5em;\">Puedes pagar via PayPal, tarjeta de débito o crédito.<br><br>\nDebido a que nuestros precios varían por el peso de nuestros productos, el cargo preautorizado que aparecerá inicialmente en tu tarjeta es el costo máximo que pagarías. Una vez que recibas tu producto, haremos el ajuste correspondiente con el peso exacto del producto para cobrarte la cantidad correcta. <span><\/span><\/span>"
+              "blog-text-2": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/como_funciona_icon_2.png?v=1577987885\">\n\n<span style=\"line-height:1.5em;\">Puedes pagar via PayPal, tarjeta de débito o crédito.<br><br>\nTen en cuenta que algunos de nuestros productos son de <strong>peso variable<\/strong>, esto significa que te haremos una reserva temporal en tu tarjeta. Una vez que los productos se envíen, el cargo a tu tarjeta se actualizará y cobraremos únicamente el valor del peso exacto de los productos de tu orden. Esto lo podrás revisar en tu estado de cuenta bancario.<span><\/span><\/span>"
             }
           },
           "1576857065123": {
@@ -470,15 +470,15 @@
           "1578499074317-0": {
             "type": "heading",
             "settings": {
-              "heading": "Para asar o para el día a día",
+              "heading": "Un delicioso asado para el Día del Padre",
               "style": "hero"
             }
           },
           "1578499074317-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver todo Res",
-              "button_link": "shopify:\/\/collections\/res",
+              "button_text": "Encuentra lo que necesitas aquí",
+              "button_link": "shopify:\/\/collections\/dia-del-padre",
               "button_style": ""
             }
           }
@@ -488,7 +488,7 @@
           "1578499074317-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/meatme-res_1.jpg",
+          "background_image": "shopify:\/\/shop_images\/WFF_Inside_Skirt_Steak_ABF_Choice_lbs_VSP_Cooked_009.jpg",
           "background_image_mb": "",
           "background_alignment": "left",
           "background_color": "#fff",
