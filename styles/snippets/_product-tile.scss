@@ -80,7 +80,7 @@ $this: '.product-tile';
 
     &.lazyloaded,
     &.loaded {
-      opacity: 1
+      opacity: 1;
 
       & + #{$this}__image--placeholder {
         visibility: hidden;
