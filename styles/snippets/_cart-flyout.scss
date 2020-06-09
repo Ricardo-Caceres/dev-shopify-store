@@ -11,13 +11,16 @@
   visibility: hidden;
 
   @include mq($from: tablet) {
-    width: 26em;
-    z-index: -2; // Appear behind the mega menu
     top: $header_height_tablet;
   }
 
   @include mq($from: laptop) {
     top: $header_height_desktop;
+  }
+
+  @include mq($from: tablet) {
+    width: 26em;
+    z-index: -2; // Appear behind the mega menu
   }
 
   .is-shown & {
@@ -199,7 +202,8 @@
 }
 
 .js-stuck,
-.announcement-is-hidden {
+.announcement-is-hidden,
+.user-hidden-announcement {
   .cart-flyout {
     top: 0 !important;
 

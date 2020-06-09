@@ -1,12 +1,11 @@
 {% if section.settings.show_section == true %}
   <div class="account__membership-container">
-    {% if section.settings.icon != blank %}
-      {% unless icon == 'none' %}
-        <div class="account__main-icon">
-          {% include 'icon' with section.settings.icon %}
-        </div>
-      {% endunless %}
-    {% endif %}
+    {% unless section.settings.icon == 'none' %}
+      <div class="account__main-icon">
+        {% include 'icon' with section.settings.icon %}
+      </div>
+    {% endunless %}
+
 
     {% if section.settings.section_title != blank %}
       <h2 class="account__main-title">{{ section.settings.section_title }}</h2>

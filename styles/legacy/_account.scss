@@ -470,6 +470,10 @@ section.account__main {
   }
 }
 .account__main #orders {
+  .title {
+    font-weight: 700;
+    text-transform: uppercase;
+  }
   .btn {
     font-size: 0.875rem;
   }
@@ -570,6 +574,11 @@ section.account__main {
         }
       }
     }
+
+    span:not(.title) {
+      font-weight: 500;
+    }
+
     .account__order--fulfillment {
       @media only screen and (min-width: 997px) and (max-width: 1211px) {
         flex: 1;
@@ -998,8 +1007,7 @@ section.account__main {
 }
 
 .announcement-is-active {
-  .account__banner,
-  .cart-flyout {
+  .account__banner {
     top: #{$header_height_mobile + $announcement_bar};
 
     @include mq($from: tablet) {
@@ -1012,8 +1020,7 @@ section.account__main {
   }
 }
 .js-stuck + main {
-  .announcement-is-active,
-  .cart-flyout {
+  .announcement-is-active {
     top: $header_height_mobile;
 
     @include mq($from: tablet) {

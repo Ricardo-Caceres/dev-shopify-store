@@ -60,6 +60,10 @@
   &__right {
     @include mq($from: tablet-w) {
       text-align: right;
+
+      @include mq($until: laptop) {
+        padding-right: 1rem;
+      }
     }
   }
 

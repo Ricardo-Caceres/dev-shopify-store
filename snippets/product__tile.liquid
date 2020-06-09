@@ -24,7 +24,7 @@ Objects Referenced:
       {%- for image in thumbnail_images -%}
         <li class="product-tile__gallery-image">
           <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
-            class="product-tile__image product-tile__image--lazyload js-lazy-load"
+            class="product-tile__image product-tile__image--lazyload lazyload"
             data-src="{{ image }}"
             alt="{{ product.title | escape }} - {{ image.alt | escape }}"/>
           <img src="{{ 'product-tile-placeholder.svg' | asset_url }}"
