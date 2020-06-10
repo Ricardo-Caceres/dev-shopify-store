@@ -1,6 +1,6 @@
 {%- assign badge_image_url = null -%}
 {%- assign badge_name = null -%}
-{%- assign permitted_badges = 'KOSHER,BLACK ANGUS,ORGANICO,LIBRE DE ANTIBIOTICOS,BERKSHIRE,USDA CHOICE,USDA PRIME,SONORA,WAGYU,PESCA SUSTENTABLE,LIBRE PASTOREO,GRASS FED,PESCA SALVAJE,INSPECTED,CERDO TRADICIONAL' | split: ',' -%}
+{%- assign permitted_badges = 'KOSHER,BLACK ANGUS,ORGANICO,LIBRE DE ANTIBIOTICOS,USDA CHOICE,USDA PRIME,SONORA,WAGYU,PESCA SUSTENTABLE,LIBRE PASTOREO,GRASS FED,PESCA SALVAJE' | split: ',' -%}
 {%- assign tag_prefix = 'badge_collection:' -%}
 {%- for badge in permitted_badges -%}
   {%- assign test_badge = badge | prepend: tag_prefix -%}
