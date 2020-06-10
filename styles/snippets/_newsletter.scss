@@ -47,10 +47,15 @@
     &#newsletter__form {
       border: 0.063em solid $color-border;
       border-radius: 1.563em;
+      overflow: hidden;
 
       div,
       form {
         padding: 0;
+      }
+
+      .ql-snow.ql-container.ql-disabled {
+        padding: 0.313em;
       }
 
       input {
