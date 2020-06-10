@@ -53,7 +53,8 @@ Objects Referenced:
                 {%- assign yotpo_bottomline_obsolete = true %}
               {%- endif %}
               {%- if yotpo_offload_content == 'yes' and yotpo_bottomline_obsolete != true -%}
-                {{ product.metafields.yotpo.bottomline }}
+                {% assign writeReviewText = 'products.product.write_review' | t %}
+                {{ product.metafields.yotpo.bottomline | replace: "Write a review", writeReviewText }}
               {%- endif %}
             </div>
           </div>

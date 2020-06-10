@@ -59,7 +59,12 @@
         return undefined;
       },
       review() {
-        return this.hit.meta.yotpo.bottomline;
+        let yotpoBottomLine = this.hit.meta.yotpo.bottomline;
+        let writeReview = theme.locales.product.write_review;
+
+        yotpoBottomLine = yotpoBottomLine.replace('Write a review', writeReview);
+
+        return yotpoBottomLine;
       }
     },
     mounted() {

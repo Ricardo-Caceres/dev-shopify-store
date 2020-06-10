@@ -159,6 +159,10 @@
     @include mq($from: laptop) {
       margin: 3.750em auto;
     }
+
+    .text-m {
+      color: $color-primary !important; //To override yotpo style
+    }
   }
 
   &__seperator {
