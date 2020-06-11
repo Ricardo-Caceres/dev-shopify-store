@@ -503,6 +503,7 @@
       "submit": "Create",
       "sign_up": "Sign up",
       "login": "Already have an account?",
+      "policy_html": "Acepto el <a href='https:\/\/meatme-mx.myshopify.com\/pages\/aviso-de-privacidad'>aviso de privacidad<\/a> y <a href='https:\/\/meatme-mx.myshopify.com\/pages\/terminos-y-condiciones'>los términos y condiciones<\/a>.",
       "newsletter_html": "Subscribe to receive occasional promotional emails. We will not share your personal information.",
       "benefits": "See all benefits"
     },
