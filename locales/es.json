@@ -122,7 +122,7 @@
       "text_html": "",
       "delivery_date_time": "Fecha y hora de entrega",
       "delivery_note": "",
-      "delivery_window": "Entre {{ window_start }} - {{ window_end }}",
+      "delivery_window": "{{ window_start }}-{{ window_end }}",
       "track_shipment": "Track Shipment",
       "delivered": "Entrega"
     },
@@ -483,7 +483,8 @@
       "price": "Precio",
       "quantity": "Cantidad",
       "total": "Total",
-      "fulfilled_at_html": "Cumplido {{ date }}",
+      "status_title": "Estatus",
+      "fulfilled_at_html": "Cumplido el {{ date }}",
       "subtotal": "Total parcial",
       "track_shipment": "Seguimiento de envío",
       "order": "Orden",
@@ -862,7 +863,7 @@
   "date_formats": {
     "delivery_date": "%a %d %b, %Y",
     "ordered_at_date": "%b %d, %Y",
-    "order_delivery_date": "%A, %B %-d"
+    "order_delivery_date": "%A, %d de %B"
   },
   "recipes": {
     "title": "Recetas",
