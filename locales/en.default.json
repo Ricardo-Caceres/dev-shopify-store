@@ -576,6 +576,7 @@
       "variant_label": "Variant",
       "tooltip": "Variable weight",
       "price_estimate": "Price estimate",
+      "review": "Review",
       "write_review": "Write a review"
     },
     "add_to_cart": "Add to basket",
