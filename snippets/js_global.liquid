@@ -141,7 +141,7 @@
     {%- endcase -%}
   };
 
-  {%- assign badges = 'kosher,black-angus,organico,libre-deantibioticos,berkshire,usda-choice,usda-prime,sonora,wagyu,pesca-sustentable,libre-pastoreo,grass-fed,pesca-salvaje,inspected,cerdo-tradicional' | split: ',' -%}
+  {%- assign badges = 'kosher,black-angus,organico,libre-deantibioticos,berkshire,usda-choice,usda-prime,sonora,wagyu,pesca-sustentable,libre-pastoreo,grass-fed,pesca-salvaje,inspected,cerdo-tradicional,libre-de-antibioticos' | split: ',' -%}
   theme.badges = {
     {%- for badge in badges -%}
       {{ badge | json }}: {{ badge | append: '.png' | asset_img_url: '80x' | json }}
