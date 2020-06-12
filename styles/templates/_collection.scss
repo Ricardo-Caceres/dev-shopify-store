@@ -4,6 +4,11 @@
 
 .collection__products {
   @include product-tile-grid;
+  margin-bottom: 3.125rem;
+
+  &--paginated {
+    margin-bottom: 1rem;
+  }
 }
 
 .collection-header {

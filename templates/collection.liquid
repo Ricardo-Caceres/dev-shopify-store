@@ -30,7 +30,7 @@ Objects Referenced:
         </div>
       </div>
     </form>
-    <div class="collection__products" v-if="hits">
+    <div class="collection__products" v-if="hits" :class="{ 'collection__products--paginated' : nbPages > 1 }">
       <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
     </div>
     {%- include 'collection__pagination' -%}
