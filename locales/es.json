@@ -864,6 +864,12 @@
       },
       "field_errors": {
         "address_address2_blank": "Introduce una colonia"
+      },
+      "payment_gateway": {
+        "credit_card_label": "Tarjeta de débito o crédito"
+      },
+      "thank_you": {
+        "confirmed_description": "Hemos aceptado tu pedido y estamos preparándolo."
       }
     }
   },

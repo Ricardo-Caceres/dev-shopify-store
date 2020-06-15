@@ -374,7 +374,7 @@
               "subtitle": "",
               "paragraph": "<span style=\"line-height:1.5em;\">Si lo prefieres también puedes comprar en nuestras tiendas alrededor de toda la ciudad. Encuentra la tienda más cercana a tu domicilio.<\/span>",
               "button_text": "Búscala aquí",
-              "button_link": "shopify:\/\/pages\/find-a-store",
+              "button_link": "shopify:\/\/pages\/encuentra-tu-tienda",
               "button_style": "primary--light"
             }
           },
