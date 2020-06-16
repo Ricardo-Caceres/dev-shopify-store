@@ -89,7 +89,7 @@
 .account__order--date {
   font-weight: 400;
 
-  &:first-letter {
+  &::first-letter {
     text-transform: capitalize;
   }
 }
