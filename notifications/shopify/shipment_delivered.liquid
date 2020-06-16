@@ -738,12 +738,12 @@
       }
 
       .footer-table__logo {
-        padding: 20px;
+        padding: 10px;
       }
 
       .footer-table__logo img {
-        width: 40px;
-        height: 40px;
+        width: 80px;
+        padding-bottom: 10px;
       }
 
       .footer-table__copyright {
@@ -1102,22 +1102,22 @@
         <tr>
           <td align="center" class="footer-table__message">
             <p>
-              Si tienes preguntas o comentarios acerca de tu pedido, por favor contáctanos vía telefónica al <a href="tel:8009990683">(800) 999-0683</a> o mándanos un correo a <a href="mailto:soporte@meatme.mx">soporte@meatme.mx</a>.
+              Si tienes preguntas o comentarios acerca de tu pedido, por favor contáctanos vía telefónica al (800) 999-0683 o mándanos un correo a <a href="mailto:soporte@meatme.mx">soporte@meatme.mx</a>.
             </p>
           </td>
         </tr>
         <tr>
           <td align="center" class="footer-table__logo">
-            <a href="{{ shop.url }}/pages/terms-of-use" class="footer-table__legal-left">Términos de servicio</a>
-            <a href="{{ shop.url }}/pages/privacy-policy-1" class="footer-table__legal-center">Política de privacidad&copy;</a>
+            <a href="https://meatme.mx/pages/terminos-de-uso" class="footer-table__legal-left" style="color: rgb(210, 38, 48);">Términos y condiciones</a>
+            <a href="https://meatme.mx/pages/aviso-de-privacidad" class="footer-table__legal-right" style="color: rgb(210, 38, 48);">Política de privacidad</a>
           </td>
         </tr>
         <tr>
           <td align="center" class="footer-table__logo">
             <a href="https://meatme.mx">
-              <img width="40" src="https://cdn.shopify.com/s/files/1/0126/8504/9920/files/logo-red.svg?798" />
+              <img width="80" src="https://cdn.shopify.com/s/files/1/0078/5730/7737/files/mm_logorojo.png?v=1577383563" />
             </a>
-            <p class="footer-table__copyright">© {{ 'now' | date: '%Y' }} meatme&reg;</p>
+            <p class="footer-table__copyright">{{ 'now' | date: '%Y' }} meatme&reg;</p>
           </td>
         </tr>
       </tbody>
