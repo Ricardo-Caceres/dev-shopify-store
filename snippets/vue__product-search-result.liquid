@@ -60,9 +60,10 @@
           </div>
         </div>
       </div>
-      <div class="yotpo product-tile__review js-trigger-collection-review-modal js-product-tile-rating" v-html="review"></div>
 
-      <div class="review-modal js-product-tile-review modal-content is-closed" :data-modal-index="`product-tile__review-box-${hit.id}`">
+      <div class="yotpo product-tile__review js-trigger-collection-review-modal js-product-tile-rating" v-html="review" v-if="review"></div>
+
+      <div class="review-modal js-product-tile-review modal-content is-closed" :data-modal-index="`product-tile__review-box-${hit.id}`" v-if="review">
         <button type="button" class="modal-close js-close-modal store-view__close">
           {%- include 'icon' with 'close' -%}
         </button>
