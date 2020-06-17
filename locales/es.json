@@ -862,7 +862,8 @@
       },
       "contact": {
         "address2_label": "Colonia",
-        "optional_address2_label": "Colonia"
+        "optional_address2_label": "Colonia",
+        "address1_label": "Dirección (calle, interior y exterior)"
       },
       "field_errors": {
         "address_address2_blank": "Introduce una colonia"
