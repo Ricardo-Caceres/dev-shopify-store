@@ -38,18 +38,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   {% include 'js_global' %}
   {%- include 'vue__global-components' -%}
 
-  <!-- Hotjar Tracking Code for https://meatme-mx.myshopify.com/ -->
-<script>
-    (function(h,o,t,j,a,r){
-        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
-        h._hjSettings={hjid:1632696,hjsv:6};
-        a=o.getElementsByTagName('head')[0];
-        r=o.createElement('script');r.async=1;
-        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
-        a.appendChild(r);
-    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
-</script>
-
   <!-- Start VWO Async Smartcode -->
 <script type='text/javascript'>
 window._vwo_code = window._vwo_code || (function(){
@@ -76,6 +64,15 @@ window.settings_timer=setTimeout('_vwo_code.finish()',settings_tolerance);var a=
 </script>
 
   {{ content_for_header }}
+
+
+{%- assign yotpo_offload_content = shop.metafields.yotpo.yotpo_offload_content %}
+{%- assign time_now = 'now' | date: '%s' %}
+{%- assign yotpo_live_time = shop.metafields.yotpo.yotpo_live | date: '%s' %}
+{%- assign diffSeconds = time_now | minus: yotpo_live_time %}
+{%- if yotpo_offload_content == 'yes' and diffSeconds < 86400 -%}
+{{ 'yotpo-full-css.css' | asset_url | stylesheet_tag }}
+{%- endif -%}
 </head>
 <body class="template-{{ template.name }}{%- if customer %} user-logged-in{%- endif -%}">
   <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>

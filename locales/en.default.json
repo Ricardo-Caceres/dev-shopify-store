@@ -143,7 +143,7 @@
     "login": "Login",
     "account": "Account",
     "welcome": "Welcome",
-    "join": "Join/Log in",
+    "join": "Join\/Log in",
     "shop_all": "Shop All",
     "trade_area": {
       "loading": "Loading",
@@ -705,7 +705,7 @@
       "heading": "In-store pickup",
       "login": "Join \/ Log in",
       "join": "to my wild fork (no fees, it's free) and get free delivery ",
-      "join_html": "<a href='/account/login'>Join / Log in</a> to my meat me and get free delivery ",
+      "join_html": "<a href='\/account\/login'>Join \/ Log in<\/a> to my meat me and get free delivery ",
       "location_heading": "Pickup location",
       "change_link_txt": "Change pickup store",
       "hours_heading": "Store Hours",
