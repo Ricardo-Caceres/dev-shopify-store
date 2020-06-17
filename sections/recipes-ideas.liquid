@@ -1,6 +1,7 @@
 {% assign recipes = blogs[section.settings.recipe_blog_name] %}
 {% assign related_recipes = 0 %}
-{% assign min_recipe_blocks = 4 %}
+{% assign min_recipe_blocks = section.settings.slider_min %}
+{% assign max_recipe_blocks = section.settings.slider_max %}
 
 <section id="recipes" class="recipes-ideas js-scroll-reveal js-recipes-ideas">
   <div class="recipes-ideas__content image-slider image-slider--alt-arrows">
@@ -24,33 +25,37 @@
                 </div>
               </a>
             </div>
+
+            {% if related_recipes >= max_recipe_blocks %}
+              {% break %}
+            {% endif %}
           {% endif %}
         {%- endfor -%}
 
         {% comment %}
-          This next block fills in the PDP Recipes slider to at least 3 recipe suggestions if
-          there are less than 3 related recipes
+          This next block fills in the PDP Recipes slider to the slider_min if
+          there are less than the slider_min
         {% endcomment %}
         {% if related_recipes < min_recipe_blocks %}
           {% for recipe in recipes.articles %}
-            {% if related_recipes == min_recipe_blocks %}
+            {% unless recipe.tags contains product.handle %}
+              {% assign related_recipes = related_recipes | plus: 1 %}
+
+              <div class="recipes-ideas__slide">
+                <a class="recipes-ideas__slide-link" href="{{ recipe.url }}" title="{{ recipe.title }}">
+                  <img src="{{ recipe | img_url: '320x537', crop: 'center' }}" class="recipes-ideas__slide-img" />
+                  <div class="recipes-ideas__slide-title">
+                    {{ recipe.title }}
+                  </div>
+                </a>
+              </div>
+            {% endunless %}
+
+            {% if related_recipes >= min_recipe_blocks %}
               {% break %}
-            {% else %}
-              {% unless recipe.tags contains product.handle %}
-                <div class="recipes-ideas__slide">
-                  <a class="recipes-ideas__slide-link" href="{{ recipe.url }}" title="{{ recipe.title }}">
-                    <img src="{{ recipe | img_url: '320x537', crop: 'center' }}" class="recipes-ideas__slide-img" />
-                    <div class="recipes-ideas__slide-title">
-                      {{ recipe.title }}
-                    </div>
-                  </a>
-                </div>
-                {% assign related_recipes = related_recipes | plus: 1 %}
-              {% endunless %}
             {% endif %}
           {% endfor %}
         {% endif %}
-
       </div>
     {% endif %}
 
@@ -79,6 +84,26 @@
       "id": "more_recipes_url",
       "label": "More Recipes Link",
       "info": "If left blank, button won't be displayed"
+    },
+    {
+      "type": "range",
+      "id": "slider_min",
+      "min": 3,
+      "max": 20,
+      "step": 1,
+      "label": "Minimum recipes shown",
+      "default": 6,
+      "info": "Minimum recipes to show, if there is not enough recipes tagged with the product's handle, additional recipes will be shown to reach this number"
+    },
+    {
+      "type": "range",
+      "id": "slider_max",
+      "min": 4,
+      "max": 21,
+      "step": 1,
+      "label": "Maximum recipes shown",
+      "default": 9,
+      "info": "Maximum recipes shown if product's handle is tagged in recipe."
     },
     {
       "type": "range",

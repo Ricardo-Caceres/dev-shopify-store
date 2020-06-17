@@ -1,0 +1,93 @@
+{%- if section.settings.announcement_bar -%}
+  <div class="announcement-bar announcement-bar--{{ section.settings.announcement_text_color }}" style="background-color:{{ section.settings.announcement_bg_color}}">
+    <div class="announcement-bar__container">
+      {% if customer %}
+        <span class="announcement-bar__left js-message-left logged-in{% if section.settings.hide_left_text %} announcement-bar__mobile--hidden{% endif %}"><i class="icon icon-info"></i>{{ section.settings.announcement_text_logged_in_left }}</span>
+        <span class="announcement-bar__right js-message-right is-hidden logged-in{% if section.settings.hide_right_text %} announcement-bar__mobile--hidden{% endif %}">{{ section.settings.announcement_text_logged_in_right }}<i class="icon icon-x js-close-announcement-bar mobile--hidden">{%- include 'icon' with 'close' -%}</i></span>
+        <i class="icon icon-x announcement-bar-close--mobile js-close-announcement-bar-mobile desktop--hidden">{%- include 'icon' with 'close' -%}</i>
+      {% else %}
+        <span class="announcement-bar__left js-message-left logged-out{% if section.settings.hide_left_text %} announcement-bar__mobile--hidden{% endif %}">{{ section.settings.announcement_text_logged_out_left }}</span>
+        <span class="announcement-bar__right js-message-right is-hidden logged-out{% if section.settings.hide_right_text %} announcement-bar__mobile--hidden{% endif %}">{{ section.settings.announcement_text_logged_out_right }}</span>
+      {% endif %}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Header Announcement Bar",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Announcement bar"
+      },
+      {
+        "type": "checkbox",
+        "id": "announcement_bar",
+        "label": "Enable announcement bar"
+      },
+      {
+        "type": "header",
+        "content": "Logged In"
+      },
+      {
+        "type": "richtext",
+        "id": "announcement_text_logged_in_right",
+        "label": "Announcement text - Logged In - Right"
+      },
+      {
+        "type": "richtext",
+        "id": "announcement_text_logged_in_left",
+        "label": "Announcement text - Logged In - Left"
+      },
+      {
+        "type": "header",
+        "content": "Logged Out"
+      },
+      {
+        "type": "richtext",
+        "id": "announcement_text_logged_out_right",
+        "label": "Announcement text - Logged Out - Right"
+      },
+      {
+        "type": "richtext",
+        "id": "announcement_text_logged_out_left",
+        "label": "Announcement text - Logged Out - Left"
+      },
+      {
+        "type": "select",
+        "id": "announcement_text_color",
+        "label": "Announcement text color",
+        "options": [
+          {
+            "value": "dark",
+            "label": "Dark"
+          },
+          {
+            "value": "light",
+            "label": "Light"
+          }
+        ]
+      },
+      {
+        "type": "color",
+        "id": "announcement_bg_color",
+        "label": "Announcement bar color"
+      },
+      {
+        "type": "header",
+        "content": "Announcement bar - Mobile settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "hide_right_text",
+        "label": "Hide the right text"
+      },
+      {
+        "type": "checkbox",
+        "id": "hide_left_text",
+        "label": "Hide the left text"
+      }
+    ]
+  }
+{% endschema %}

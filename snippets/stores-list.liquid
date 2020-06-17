@@ -1,4 +1,4 @@
-<div class="stores-list__wrapper store-locator__results" v-if="stores != null">
+<div class="stores-list store-locator__results" v-if="stores != null">
   <div class="stores-list__content">
     <div class="stores-list__header">
       <h2 class="stores-list__title">
@@ -16,7 +16,7 @@
 
     <div class="stores-list__none" v-if="isError">{{ 'find_a_store.listing.no_stores' | t }}</div>
 
-    <div class="stores-list" v-if="isLoaded">
+    <div class="stores-list__items" v-if="isLoaded">
       <store-item v-for="(store, index) in stores" :store="store" :index="index" :key="store.id"></store-item>
     </div>
   </div>

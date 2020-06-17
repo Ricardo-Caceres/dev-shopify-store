@@ -24,7 +24,9 @@
 //=require components/article-search-tile.js
 //=require components/search-facet-dropdown.js
 //=require components/blog-article.js
+//=require components/favourites.js
 //=require components/toggle-favorite.js
+//=require components/communication-preferences.js
 
 // ------------------------------
 // MODULES
@@ -46,6 +48,8 @@
 //=require modules/shipping-schedule.js
 //=require modules/search-state.js
 //=require modules/inventory.js
+//=require modules/account-menu.js
+//=require modules/reviews.js
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 //=require modules/vue__current-store.js
@@ -54,11 +58,12 @@
 //=require modules/vue__store-finder.js
 //=require modules/vue-pdp-instances.js
 //=require modules/vue-search-recipes.js
-//=require modules/vue-favourites.js
+//=require modules/vue__account-sidebar.js
 
 // ------------------------------
 // PARTIALS
 // ------------------------------
+//=require partials/announcement-bar.js
 //=require partials/featured-collection.js
 //=require partials/product__gallery.js
 //=require partials/testimonials.js
@@ -72,10 +77,13 @@
 //=require partials/tooltip.js
 //=require partials/product__atc.js
 //=require partials/main-search-menu.js
-//=require partials/mobile-search-menu.js
 //=require partials/recipes-ideas.js
 //=require partials/scroll-to.js
 //=require partials/faq.js
+//=require partials/generate-qr.js
+//=require partials/order.js
+//=require partials/header-account-menu.js
+//=require partials/accordion.js
 
 // ------------------------------
 // LEGACY

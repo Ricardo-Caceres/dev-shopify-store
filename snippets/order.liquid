@@ -7,10 +7,10 @@
     <div class="flex-td one-eighth">
       {% include 'order__status' %}
     </div>
-    <div class="flex-td one-sixth">
+    <div class="flex-td one-sixth account__order--fulfillment">
       {% include 'order__fulfillment' %}
     </div>
-    <div class="flex-td fill align-right">
+    <div class="flex-td fill align-right account__order--buttons">
       <button type="button" class="btn btn__primary js-reorder">{{ 'customer.account.orders.reorder' | prepend: lang_var | t }}</button>
       <button id="{{ order.name }}" class="btn btn__primary btn-order-details">
         {{ 'customer.order.order_details' | prepend: lang_var | t }}
@@ -42,7 +42,9 @@
           <span class="title">{{ 'customer.order.order_summary' | prepend: lang_var | t }}</span>
           <br>{{ 'customer.order.subtotal' | prepend: lang_var | t }}: {{ order_subtotal_price | money }}
           <br>{{ 'customer.order.shipping' | prepend: lang_var | t }}: {{ order_shipping_price | money }}
-          <br>{{ 'customer.order.taxes' | prepend: lang_var | t }}: {{ order_tax_price | money }}
+          {% unless order_tax_price == 0 %}
+            <br>{{ 'customer.order.taxes' | prepend: lang_var | t }}: {{ order_tax_price | money }}
+          {% endunless %}
           <br><br><span>{{ 'customer.order.total' | prepend: lang_var | t }}: {{ order_total_price | money }}</span>
         </p>
       </div>

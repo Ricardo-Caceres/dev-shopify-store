@@ -24,6 +24,7 @@
       "previous": "Pagina anterior",
       "next": "Siguiente página",
       "current_page": "Página {{ current }} de {{ total }}",
+      "of": "de",
       "page": "Página",
       "paginate": "Paginación",
       "view_all": "Ver todos",
@@ -78,7 +79,8 @@
       "text": "Ingresa tu correo para recibir, noticias de nuevos productos, recetas y ¡mucho más!",
       "email_placeholder": "Ingresa tu Email",
       "confirmation": "Gracias por suscribirte",
-      "submit": "Suscríbete"
+      "submit": "Suscríbete",
+      "success": "Ya estás registrado en mymeatme®. ¡Gracias!"
     },
     "social_media_sharing": {
       "header": "Síguenos en nuestras redes"
@@ -127,7 +129,7 @@
     "pickup": {
       "headline": "",
       "text_html": "",
-      "pickup_date_time": "Pickup Date\/Time",
+      "pickup_date_time": "Fecha \/ hora de recogida",
       "pickup_note": "",
       "pickup": "Recoge"
     },
@@ -143,8 +145,10 @@
     }
   },
   "header": {
-    "login": "Inicio",
+    "login": "Iniciar sesión",
     "account": "Cuenta",
+    "welcome": "Bienvenido",
+    "join": "Unirse\/Iniciar sesión",
     "shop_all": "Ver Todo",
     "trade_area": {
       "loading": "Cargando",
@@ -164,7 +168,8 @@
       "see_all_results": "Ver todos los resultados",
       "close": "Cerrar",
       "no_results": "Sin resultados para"
-    }
+    },
+    "my_shop": "Mi tienda"
   },
   "blogs": {
     "article": {
@@ -179,7 +184,7 @@
       "tags": "Etiquetas",
       "count": "Mostrando {{ count }} artículos.",
       "empty": "No hay articulos.",
-      "search_all": "Search All {{ inside }}"
+      "search_all": "Buscar {{ inside }}"
     },
     "comments": {
       "title": "Deja un comentario",
@@ -215,7 +220,7 @@
       "edit": "Editar",
       "cancel": "Cancelar",
       "continue_shopping": "Seguir comprando",
-      "unlock": "Obten envíos gratis",
+      "unlock": "Afíliate a mymeatme®",
       "join_login": "Ingresa \/ Registrate"
     },
     "label": {
@@ -254,7 +259,8 @@
     "ship": {
       "title": "Entregarme",
       "price": "Gratis",
-      "free_delivery_html": "Estás a solo <span class=\"accent\">{{ price }}<\/span> del envío gratis."
+      "free_delivery_html": "Estás a solo <span class=\"accent\">{{ price }}<\/span> del envío gratis.",
+      "price_unregistered": "$9.95"
     },
     "pick_up": {
       "title": "Recoger en tienda",
@@ -327,11 +333,12 @@
       "title": "Iniciar sesión",
       "email": "Correo electrónico",
       "password": "Contraseña",
-      "forgot_password": "¿Olvidó su contraseña?",
+      "forgot_password": "¿Olvidaste tu contraseña?",
       "sign_in": "Iniciar sesión",
       "guest_title": "Continuar como invitado",
       "guest_continue": "Continuar",
-      "logout": "Cerrar sesión"
+      "logout": "Cerrar sesión",
+      "benefits": "Conoce los beneficios"
     },
     "password_recovery": {
       "title": "Recover your password",
@@ -382,6 +389,7 @@
     },
     "account": {
       "title": "Mi cuenta",
+      "account_id": "ID de la cuenta",
       "header": "mymeatme®",
       "my_account": "Mi cuenta",
       "view_addresses": "Mis direcciones",
@@ -396,7 +404,34 @@
       "welcome": "Hola",
       "favorites": "Mis favoritos",
       "my_favorites": "Mis favoritos",
+      "my_membership": "Mi membresia",
       "favorites_list": "Lista de mis favoritos ",
+      "communication_preferences": "Preferencias de comunicación",
+      "communication_preferences_form": {
+        "email_input": "Email",
+        "phone_input": "Mobile Phone Number",
+        "email_subscription": {
+          "title": "Suscripciones a comunicación por email",
+          "option1": "Pedidos, facturación e información de envío",
+          "option2": "Promociones, nuevos productos, noticias, recetas y más. "
+        },
+        "sms_subscription": {
+          "title": "Subscribe to SMS notifications",
+          "option1": "Send me text messages to this number"
+        },
+        "buttons": {
+          "save": "Guardar",
+          "cancel": "Cancel"
+        },
+        "success": "Gracias, sus preferencias de comunicación se actualizaron con éxito."
+      },
+      "communication_preferences_modal": {
+        "title": "Do you want to save the changes you made?",
+        "body": "Selecting \"Don't Save\" will discard your changes.",
+        "button_save": "Save",
+        "button_cancel": "Don't save"
+      },
+      "announcement_bar": "Te damos la bienvenida, {{ first_name }} - Tu membresía te califica para envío gratis.",
       "show_all": "Mostrar todo",
       "problems_questions": "Problemas y dudas",
       "orders": {
@@ -424,7 +459,11 @@
       },
       "details": "Detalles de la cuenta",
       "return": "Regresar a detalles de la cuenta",
-      "addresses_empty": "Aún no tienes direcciones agregadas"
+      "addresses_empty": "Aún no tienes direcciones agregadas",
+      "member-modal": {
+        "title": "Mi membresía",
+        "account_id": "ID de la cuenta"
+      }
     },
     "order": {
       "title": "Pedido {{ name }}",
@@ -456,7 +495,7 @@
       "order_summary": "Resumen del pedido",
       "order_placed": "Orden Realizada",
       "in_this_order": "In This Order",
-      "pick_up_info": "Pick-up Information",
+      "pick_up_info": "Información de recogida",
       "shipping_info": "Información de envío",
       "product_image": "Product image",
       "description": "Description",
@@ -480,7 +519,7 @@
       "track_my_order": "Rastrear mi pedido",
       "order_details": "Order Details",
       "reorder": "Volver a pedir",
-      "pick_up_information": "Pick-up Information",
+      "pick_up_information": "Información de recogida",
       "shipping_information": "Shipping Information",
       "home_address": "Home Address",
       "quantity": "Qty: ",
@@ -615,6 +654,7 @@
         "other": "piezas"
       },
       "approximative": "Aproximadamente",
+      "tooltip": "Peso variable",
       "price_notice": {
         "title": "* Precio estimado",
         "text": "El precio de este producto es variable de acuerdo al precio. Nosotros haremos un cargo preautorizado a tu tarjeta con el precio máximo de tu compra pero solo te cobraremos el precio exacto."
@@ -743,6 +783,7 @@
     "pick_up": {
       "pick_up": "Recoger",
       "heading": "Recogida en tienda",
+      "join_html": "<a href='\/account\/login'>Únete \/ Inicia sesión<\/a> en mymeatme®",
       "location_heading": "Lugar de recogida",
       "change_link_txt": "Cambiar tienda de recogida",
       "hours_heading": "Horario de la tienda",

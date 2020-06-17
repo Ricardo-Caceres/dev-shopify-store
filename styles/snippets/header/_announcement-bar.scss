@@ -1,0 +1,118 @@
+.announcement-bar {
+  &--dark {
+    p,
+    a,
+    i {
+      color: $color-black;
+    }
+  }
+
+  &--light {
+    p,
+    a,
+    i {
+      color: $color-white;
+    }
+  }
+
+  &__container {
+    @include wrapper;
+    display: flow-root;
+
+    @include mq($from: tablet-w) {
+      display: flex;
+    }
+  }
+
+  &__left,
+  &__right {
+    text-align: center;
+
+    p,
+    a,
+    i {
+      svg {
+        height: 1.125rem;
+        width: 1.5rem;
+        margin-bottom: -0.175em;
+
+        &:hover {
+          cursor: pointer;
+        }
+      }
+
+      @include mq($from: tablet-w) {
+        display: inline-block;
+      }
+    }
+
+    @include mq($from: tablet-w) {
+      width: 50%;
+    }
+  }
+
+  &__left {
+    @include mq($from: tablet-w) {
+      text-align: left;
+    }
+  }
+
+  &__right {
+    @include mq($from: tablet-w) {
+      text-align: right;
+
+      @include mq($until: laptop) {
+        padding-right: 1rem;
+      }
+    }
+  }
+
+  &__mobile--hidden {
+    p {
+      @include mq($until: tablet-w) {
+        display: none;
+      }
+    }
+  }
+
+  p {
+    font-size: 0.875rem;
+  }
+
+  &-close--mobile {
+    position: absolute;
+    top: 0.33rem;
+    right: 0.33rem;
+
+    &:hover {
+      cursor: pointer;
+    }
+  }
+}
+
+.announcement-is-active {
+  .site-header__wrapper {
+    .header-nav__wrapper {
+      width: 100%;
+      height: 100%;
+      margin-top: -0.625em;
+      top: unset;
+      right: unset;
+      bottom: unset;
+    }
+  }
+}
+
+.user-logged-in.user-hidden-announcement {
+  .announcement-bar {
+    display: none;
+    height: 0;
+  }
+}
+
+.js-stuck {
+  .announcement-bar {
+    display: none;
+    height: 0;
+  }
+}

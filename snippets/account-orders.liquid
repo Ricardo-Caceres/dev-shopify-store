@@ -1,0 +1,46 @@
+{% assign header_title = 'customer.account.orders.title' | t %}
+{% include 'account-main-header', content: header_title %}
+
+<section class="mobile--hidden flex-table">
+  {%- if customer.orders_count > 0 -%}
+    <div class="flex-thead">
+      <div class="flex-tr">
+        <div class="flex-th one-sixth">{{ 'customer.order.order' | t }}</div>
+        <div class="flex-th one-sixth">{{ 'customer.order.order_placed' | t }}</div>
+        <div class="flex-th one-eighth">{{ 'customer.order.total' | t }}</div>
+        <div class="flex-th one-eighth">{{ 'customer.order.status' | t }}</div>
+      </div>
+    </div>
+    <div class="flex-tbody">
+      {% paginate customer.orders by 10 %}
+        {%- for order in customer.orders -%}
+          {% include 'order' %}
+        {%- endfor -%}
+        {% if paginate.pages > 1 %}
+          {%- include 'paginate' -%}
+        {% endif %}
+      {% endpaginate %}
+    </div>
+  {%- else -%}
+    <div class="no-items-found">{{ 'customer.account.orders.empty' | t }}</div>
+  {%- endif -%}
+</section>
+
+<section class="account__section desktop--hidden flex-table">
+  <div class="account__section-header">
+    <i class="icon icon-basket"></i>
+    <h3>{{ 'customer.account.orders.latest_order' | t }}</h3>
+  </div>
+  {%- if customer.orders_count > 0 -%}
+    {% paginate customer.orders by 10 %}
+      {%- for order in customer.orders -%}
+        {% include 'order--latest' %}
+      {%- endfor -%}
+      {% if paginate.pages > 1 %}
+        {%- include 'pagination' -%}
+      {% endif %}
+    {% endpaginate %}
+  {%- else -%}
+    <div class="no-items-found">{{ 'customer.account.orders.empty' | t }}</div>
+  {%- endif -%}
+</section>

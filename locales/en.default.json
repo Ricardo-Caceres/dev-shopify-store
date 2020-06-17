@@ -24,6 +24,7 @@
       "previous": "Previous",
       "next": "Next",
       "current_page": "Page {{ current }} of {{ total }}",
+      "of": "of",
       "page": "Page",
       "paginate": "Paginate",
       "view_all": "View All",
@@ -73,12 +74,15 @@
       "articles": "Recipes & Resources",
       "see_more": "See More"
     },
+    "my_shop": "My Shop",
+    "login": "Login",
     "newsletter_form": {
       "title": "Subscribe to our mailing list",
       "text": "Enter your email to get free shipping, promotions, new product announcements, recipes, and more!",
       "email_placeholder": "Email address",
       "confirmation": "Thanks for subscribing!",
-      "submit": "Subscribe"
+      "submit": "Subscribe",
+      "success": "You are already registered in mymeatme®. Thank you!"
     },
     "social_media_sharing": {
       "header": "Delicioso en todas sus redes"
@@ -138,6 +142,8 @@
   "header": {
     "login": "Login",
     "account": "Account",
+    "welcome": "Welcome",
+    "join": "Join\/Log in",
     "shop_all": "Shop All",
     "trade_area": {
       "loading": "Loading",
@@ -227,6 +233,12 @@
       "pickup": "Pick-up",
       "unavailable_html": "We're sorry, but your zip code ({{ zip }}) is outside our delivery range.",
       "change_zip": "Change my zip code"
+    },
+    "ship": {
+      "title": "Deliver to Me",
+      "price": "",
+      "free_delivery_html": "You're only <span class=\"accent\">{{ price }}<\/span> away.",
+      "price_unregistered": "$9.95"
     }
   },
   "collections": {
@@ -276,6 +288,7 @@
   "customer": {
     "account": {
       "title": "Account",
+      "account_id": "Account ID",
       "header": "My {{ shop_name }} Account",
       "my_account": "My Account",
       "view_addresses": "My Addresses",
@@ -290,7 +303,34 @@
       "welcome": "Welcome",
       "favorites": "Favorites",
       "my_favorites": "My Favorites",
+      "my_membership": "My Membership",
       "favorites_list": "My Favorites List",
+      "communication_preferences": "Communication Preferences",
+      "communication_preferences_form": {
+        "email_input": "Email",
+        "phone_input": "Mobile Phone Number",
+        "email_subscription": {
+          "title": "Subscribe to Email Communication",
+          "option1": "Order, Billing and Shiping information",
+          "option2": "Promotions, new product announcements, recipes, and more!"
+        },
+        "sms_subscription": {
+          "title": "Subscribe to SMS notifications",
+          "option1": "Send me text messages to this number"
+        },
+        "buttons": {
+          "save": "Save",
+          "cancel": "Cancel"
+        },
+        "success": "Thank you, your communication preferences were succesfully updated."
+      },
+      "communication_preferences_modal": {
+        "title": "Do you want to save the changes you made?",
+        "body": "Selecting \"Don't Save\" will discard your changes.",
+        "button_save": "Save",
+        "button_cancel": "Don't save"
+      },
+      "announcement_bar": "Welcome {{ first_name }} - Membership qualifies you for FREE Delivery",
       "show_all": "Show all",
       "problems_questions": "Problems\/Questions?",
       "orders": {
@@ -316,7 +356,11 @@
         "orders_completed": "Completed Orders",
         "refunded": "Refunded"
       },
-      "addresses_empty": "No addresses yet!"
+      "addresses_empty": "No addresses yet!",
+      "member-modal": {
+        "title": "My membership",
+        "account_id": "Account ID"
+      }
     },
     "activate_account": {
       "title": "Activate Account",
@@ -357,7 +401,8 @@
       "sign_in": "Sign In",
       "guest_title": "Continue as a guest",
       "guest_continue": "Continue",
-      "logout": "Logout"
+      "logout": "Logout",
+      "benefits": "See all benefits"
     },
     "orders": {
       "title": "Order History",
@@ -529,6 +574,7 @@
       "shipping_policy_html": "<a href=\"{{ link }}\">Shipping<\/a> calculated at checkout.",
       "starting_at": "Starting at",
       "variant_label": "Variant",
+      "tooltip": "Variable weight",
       "price_estimate": "Price estimate"
     },
     "add_to_cart": "Add to basket",
@@ -657,6 +703,7 @@
       "heading": "In-store pickup",
       "login": "Join \/ Log in",
       "join": "to my wild fork (no fees, it's free) and get free delivery ",
+      "join_html": "<a href='\/account\/login'>Join \/ Log in<\/a> to my meat me and get free delivery ",
       "location_heading": "Pickup location",
       "change_link_txt": "Change pickup store",
       "hours_heading": "Store Hours",
