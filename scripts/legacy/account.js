@@ -164,6 +164,14 @@ function changeActiveTab($tab, $tabMarker) {
       $(event.target).siblings('[name="customer[accepts_marketing]"]').val(event.target.checked ? 1 : 0);
     });
 
+    $('.js-account-policy').on('change', event => {
+      if($('.js-account-policy').prop('checked') == true ) {
+        $('.js-account-submit').prop('disabled', false);
+      } else {
+        $('.js-account-submit').prop('disabled', true);
+      }
+    });
+
     $('.js-account-address-form').each((index, element) => {
       const country = element.querySelector('[name="address[country]"');
       const province = element.querySelector('[name="address[province]"');

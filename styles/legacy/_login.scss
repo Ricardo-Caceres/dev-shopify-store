@@ -155,23 +155,27 @@ main.reset_password {
     margin: 30px auto;
     font-size: 14px;
   }
-  &--policy {
-    max-width: 350px;
-    margin: 18px auto;
 
-    input[type=checkbox]:checked + label:before, input[type=checkbox]:not(:checked) + label:before {
+  &--policy {
+    max-width: 21.785rem;
+    margin: 1.125rem auto;
+
+    input[type=checkbox]:checked + label:before,
+    input[type=checkbox]:not(:checked) + label:before {
       top: 50%;
       transform: translateY(-50%);
     }
 
-    input[type=checkbox]:checked + label:after, input[type=checkbox]:not(:checked) + label:after {
+    input[type=checkbox]:checked + label:after,
+    input[type=checkbox]:not(:checked) + label:after {
       transform: translateY(43%);
     }
 
-    input[type=checkbox]:checked + label, input[type=checkbox]:not(:checked) + label {
-      line-height: 15px;
+    input[type=checkbox]:checked + label,
+    input[type=checkbox]:not(:checked) + label {
+      line-height: 0.9375rem;
       text-align: left;
-      padding-left: 42px;
+      padding-left: 2.625rem;
     }
 
     &-copy {

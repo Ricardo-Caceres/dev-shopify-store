@@ -60,7 +60,7 @@
       <input type="hidden" id="customer-language" name="customer[tags][]" value="lang_{{ lang_var }}">
 
       <div class="account__form--policy">
-        <input type="checkbox" id="policy" class="" required/>
+        <input type="checkbox" id="policy" class="js-account-policy" required/>
         <label class="account__form--policy-label" for="policy">
           <span class="account__form--policy-copy">{{ 'customer.register.policy_html' | t }}</span>
         </label>
@@ -75,7 +75,7 @@
         </label>
       </div>
 
-      <input type="submit" value="{{ 'customer.register.sign_up' | t }}" class="btn btn__primary btn--login" />
+      <input type="submit" value="{{ 'customer.register.sign_up' | t }}" class="btn btn__primary btn--login js-account-submit" disabled />
 
     {% endform %}
   </div>
