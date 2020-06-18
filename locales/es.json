@@ -455,7 +455,7 @@
         "reorder_items": "Reorder These Items",
         "orders_in_progress": "Pedidos en curso",
         "orders_completed": "Pedidos completados",
-        "refunded": "Refunded"
+        "refunded": "Reembolsado"
       },
       "details": "Detalles de la cuenta",
       "return": "Regresar a detalles de la cuenta",
@@ -521,7 +521,7 @@
       "reorder": "Volver a pedir",
       "pick_up_information": "Información de recogida",
       "shipping_information": "Información de envío",
-      "home_address": "Home Address",
+      "home_address": "Dirección de casa",
       "quantity": "Cant: ",
       "add_to_basket": "Añadir al carrito"
     },
