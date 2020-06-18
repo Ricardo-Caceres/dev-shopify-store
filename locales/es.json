@@ -426,10 +426,10 @@
         "success": "Gracias, sus preferencias de comunicación se actualizaron con éxito."
       },
       "communication_preferences_modal": {
-        "title": "Do you want to save the changes you made?",
-        "body": "Selecting \"Don't Save\" will discard your changes.",
-        "button_save": "Save",
-        "button_cancel": "Don't save"
+        "title": "¿Quieres guardar los cambios?",
+        "body": "Si seleccionas \"No guardar\" se perderán los cambios.",
+        "button_save": "Guardar",
+        "button_cancel": "No guardar"
       },
       "announcement_bar": "Te damos la bienvenida, {{ first_name }} - Tu membresía te califica para envío gratis.",
       "show_all": "Mostrar todo",
