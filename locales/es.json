@@ -16,9 +16,8 @@
       "page": "Página {{ page }}"
     },
     "404": {
-      "title": "404 Página no encontrad",
-      "subtext": "La página solicitada no existe.",
-      "link": "Seguir comprando"
+      "title": "No hemos encontrado la página que buscas",
+      "subtext": "Pero seguro encontrarás algo para tí en nuestros deliciosos productos"
     },
     "pagination": {
       "previous": "Pagina anterior",
