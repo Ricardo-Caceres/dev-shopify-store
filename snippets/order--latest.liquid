@@ -8,7 +8,7 @@
   <div class="latest-order__content">
     <div class="latest-order__info">
       <p>
-        <span>{{ 'customer.latest_order.order' | prepend: lang_var | t }}#{{ order.order_number }}</span>
+        <span>{{ 'customer.latest_order.order' | prepend: lang_var | t }}{{ order.name }}</span>
         <br>{{ 'customer.latest_order.placed' | prepend: lang_var | t }}{{ order.created_at | date: "%b. %e, %Y" }}
         <br>{{ 'customer.latest_order.status' | prepend: lang_var | t }}{% include 'order__status' %}
       </p>
