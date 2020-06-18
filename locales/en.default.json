@@ -431,6 +431,8 @@
       "price": "Price",
       "quantity": "Quantity",
       "total": "Total",
+      "status": "Status",
+      "status_title": "Status",
       "fulfilled_at_html": "Fulfilled {{ date }}",
       "subtotal": "Subtotal",
       "track_shipment": "Track shipment",
