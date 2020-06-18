@@ -93,7 +93,7 @@
 
         const content = `
           <div class="review-modal__header">
-            <p class="review-modal__title">${productName} - Reviews</p>
+            <p class="review-modal__title">${productName} - Reseña</p>
             <span class="yotpo modal__star-count yotpo-stars">
               ${ starElements.map(el => `${el}`).join('') }
             </span>
