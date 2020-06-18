@@ -1,7 +1,7 @@
 {% include 'order__totals--actual' %}
 <div class="account__order--wrapper js-order" data-order="{{ order.name }}">
   <div class="account__order flex-tr">
-    <div class="flex-td one-sixth">#{{ order.order_number }}</div>
+    <div class="flex-td one-sixth">{{ order.name }}</div>
     <div class="flex-td one-sixth account__order--date">{{ order.created_at | date: format: 'ordered_at_date' }}</div>
     <div class="flex-td one-eighth">{{ order_total_price | money }}</div>
     <div class="flex-td one-eighth">
@@ -42,9 +42,6 @@
           <span class="title">{{ 'customer.order.order_summary' | prepend: lang_var | t }}</span>
           <br>{{ 'customer.order.subtotal' | prepend: lang_var | t }}: {{ order_subtotal_price | money }}
           <br>{{ 'customer.order.shipping' | prepend: lang_var | t }}: {{ order_shipping_price | money }}
-          {% unless order_tax_price == 0 %}
-            <br>{{ 'customer.order.taxes' | prepend: lang_var | t }}: {{ order_tax_price | money }}
-          {% endunless %}
           <br><br><span>{{ 'customer.order.total' | prepend: lang_var | t }}: {{ order_total_price | money }}</span>
         </p>
       </div>

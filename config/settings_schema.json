@@ -338,5 +338,22 @@
         "label": "Help Link"
       }
     ]
+  },
+  {
+    "name": "Smarphone Payments",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "google_pay",
+        "label": "Google Pay",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "apple_wallet",
+        "label": "Apple Wallet",
+        "default": true
+      }
+    ]
   }
 ]

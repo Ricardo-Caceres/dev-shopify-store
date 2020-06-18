@@ -59,11 +59,22 @@
         return undefined;
       },
       review() {
-        return this.hit.meta.yotpo.bottomline;
+        if (this.hit.meta.yotpo && this.hit.meta.yotpo.bottomline) {
+          let yotpoBottomLine = this.hit.meta.yotpo.bottomline;
+
+          yotpoBottomLine = yotpoBottomLine.replace('Write a review', this.writeReviewStr);
+          yotpoBottomLine = yotpoBottomLine.replace('Review', this.reviewStr);
+
+          return yotpoBottomLine;
+        }
+
+        return undefined;
       }
     },
     mounted() {
-      theme.yotpoApi = theme.yotpoApi || new Yotpo.API(yotpo);
+      if (Yotpo) {
+        theme.yotpoApi = theme.yotpoApi || new Yotpo.API(yotpo);
+      }
 
       const data = {
         id: this.hit.id,
@@ -108,7 +119,9 @@
     data() {
       return {
         placeholder: theme.assets.product_placeholder_image,
-        handle: this.hit.handle
+        handle: this.hit.handle,
+        reviewStr: theme.locales.product.review,
+        writeReviewStr: theme.locales.product.write_review
       };
     },
     computed: {

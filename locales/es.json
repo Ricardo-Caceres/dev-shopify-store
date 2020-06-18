@@ -145,10 +145,10 @@
     }
   },
   "header": {
-    "login": "Inicio",
+    "login": "Iniciar sesión",
     "account": "Cuenta",
     "welcome": "Bienvenido",
-    "join": "Unirse/Iniciar sesión",
+    "join": "Unirse\/Iniciar sesión",
     "shop_all": "Ver Todo",
     "trade_area": {
       "loading": "Cargando",
@@ -169,8 +169,7 @@
       "close": "Cerrar",
       "no_results": "Sin resultados para"
     },
-    "my_shop": "Mi tienda",
-    "login": "Iniciar sesión"
+    "my_shop": "Mi tienda"
   },
   "blogs": {
     "article": {
@@ -367,6 +366,7 @@
       "login": "¿Ya tienes una cuenta?",
       "policy_html": "Acepto el <a href='https:\/\/meatme-mx.myshopify.com\/pages\/aviso-de-privacidad'>aviso de privacidad<\/a> y <a href='https:\/\/meatme-mx.myshopify.com\/pages\/terminos-y-condiciones'>los términos y condiciones<\/a>.",
       "newsletter_html": "Suscríbete para recibir en tu email nuestras últimas noticias, promociones, recetas y más. Tu información personal está segura, consulta nuestro aviso de privacidad <a href='https:\/\/meatme-mx.myshopify.com\/pages\/aviso-de-privacidad'>aquí<\/a>.",
+      "newsletter_html": "Suscríbete para disfrutar de todos los beneficios mymeatme®. <a href='https:\/\/meatme-mx.myshopify.com\/pages\/mymeatme'>Conócelos aquí<\/a>.",
       "benefits": "Ver todos los beneficios"
     },
     "address": {
@@ -434,7 +434,7 @@
         "button_cancel": "Don't save"
       },
       "announcement_bar": "Te damos la bienvenida, {{ first_name }} - Tu membresía te califica para envío gratis.",
-      "show_all": "Show all",
+      "show_all": "Mostrar todo",
       "problems_questions": "Problemas y dudas",
       "orders": {
         "title": "Mis pedidos",
@@ -451,7 +451,7 @@
         "out-for-delivery": "Fuera para entrega",
         "ready-for-pickup": "Lista para recoger",
         "canceled": "Canceled",
-        "previously_ordered": "Pedidos anteriores",
+        "previously_ordered": "Mis productos",
         "latest_order": "Mi último pedido",
         "reorder": "Volver a pedir",
         "reorder_items": "Reorder These Items",
@@ -663,7 +663,9 @@
       },
       "price_estimate": "Precio Estimado",
       "back_soon": "Vuelvo pronto",
-      "change_zip": "Cambiar CP para comprar"
+      "change_zip": "Cambiar CP para comprar",
+      "review": "Reseña",
+      "write_review": "Escribe una reseña "
     },
     "add_to_cart": "Añadir al carrito",
     "save_favorite": "Guardar en favoritos",
@@ -785,7 +787,7 @@
     "pick_up": {
       "pick_up": "Recoger",
       "heading": "Recogida en tienda",
-      "join_html": "<a href='/account/login'>Únete / Inicia sesión</a> en mymeatme®",
+      "join_html": "<a href='\/account\/login'>Únete \/ Inicia sesión<\/a> en mymeatme®",
       "location_heading": "Lugar de recogida",
       "change_link_txt": "Cambiar tienda de recogida",
       "hours_heading": "Horario de la tienda",
@@ -794,7 +796,9 @@
       "time_question": "¿A qué hora?",
       "pickup_delay": "Su pedido debe ser recogido dentro de los 7 días.",
       "why": "¿Por qué?",
-      "confirm": "Confirmar recogida y continuar"
+      "confirm": "Confirmar recogida y continuar",
+      "login": "Registrarse\/Ingresar",
+      "join": "a mymeatme® gratis"
     },
     "local": {
       "heading": "Entrega",
@@ -817,6 +821,13 @@
       "heading": "Gracias por su interés en meatme",
       "cta_text_html": "Le informaremos cuando nuestros productos estén disponibles en su área.<br\/><br\/>Mientras tanto, siéntase libre de navegar por el sitio (pero no podrá comprar productos).",
       "btn_text": "Seguir"
+    },
+    "show_order_summmary": "Mostrar resumen del pedido",
+    "ground": {
+      "heading": "Entrega",
+      "next_day_html": "Al día siguiente",
+      "estimated_date": "Tiempo estimado de entrega",
+      "confirm": "Confirmar entrega y continuar"
     }
   },
   "product": {
@@ -857,6 +868,13 @@
       },
       "field_errors": {
         "address_address2_blank": "Introduce una colonia"
+      },
+      "payment_gateway": {
+        "credit_card_label": "Tarjeta de débito o crédito"
+      },
+      "thank_you": {
+        "confirmed_description": "Hemos aceptado tu pedido y estamos preparándolo.",
+        "contact_us_html": "¿Necesitas ayuda? <a href=\"mailto:soporte@meatme.mx\">Ponte en contacto con nosotros<\/a>"
       }
     }
   },
