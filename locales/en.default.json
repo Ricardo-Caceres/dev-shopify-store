@@ -17,8 +17,7 @@
     },
     "404": {
       "title": "404 Page Not Found",
-      "subtext": "The page you requested does not exist.",
-      "link": "Continue shopping"
+      "subtext": "The page you requested does not exist."
     },
     "pagination": {
       "previous": "Previous",
