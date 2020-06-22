@@ -37,7 +37,7 @@
         {% include 'order--latest' %}
       {%- endfor -%}
       {% if paginate.pages > 1 %}
-        {%- include 'pagination' -%}
+        {%- include 'paginate' -%}
       {% endif %}
     {% endpaginate %}
   {%- else -%}
