@@ -363,6 +363,8 @@
       "submit": "Crear",
       "sign_up": "Regístrate",
       "login": "¿Ya tienes una cuenta?",
+      "policy_html": "Acepto el <a href='https:\/\/meatme-mx.myshopify.com\/pages\/aviso-de-privacidad'>aviso de privacidad<\/a> y <a href='https:\/\/meatme-mx.myshopify.com\/pages\/terminos-y-condiciones'>los términos y condiciones<\/a>.",
+      "newsletter_html": "Suscríbete para recibir en tu email nuestras últimas noticias, promociones, recetas y más. Tu información personal está segura, consulta nuestro aviso de privacidad <a href='https:\/\/meatme-mx.myshopify.com\/pages\/aviso-de-privacidad'>aquí<\/a>.",
       "newsletter_html": "Suscríbete para disfrutar de todos los beneficios mymeatme®. <a href='https:\/\/meatme-mx.myshopify.com\/pages\/mymeatme'>Conócelos aquí<\/a>.",
       "benefits": "Ver todos los beneficios"
     },
