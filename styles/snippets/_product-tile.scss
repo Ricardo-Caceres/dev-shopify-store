@@ -3,6 +3,7 @@
     font-weight: 300;
     margin-bottom: 0.688em;
   }
+
   .product-weight {
     font-weight: 300;
     margin-bottom: 1.375em;
@@ -11,12 +12,18 @@
       @extend %product-weight-divider;
     }
   }
+
   .product-price {
     font-weight: 500;
     font-size: 1.125em;
   }
+
   &__review {
     margin: 0.938em 0;
+
+    .text-m {
+      color: $color-primary !important; //To override yotpo style
+    }
   }
 }
 

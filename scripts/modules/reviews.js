@@ -1,6 +1,7 @@
 ((theme, $, Yotpo) => {
   class Reviews {
     constructor(data, triggerClass, modal, productTile) {
+      if(Yotpo) {
         theme.yotpoApi = theme.yotpoApi || new Yotpo.API(yotpo);
         this.data = data;
         this.triggerClass = triggerClass;
@@ -13,6 +14,7 @@
         this.modal = modal;
 
         this.run();
+      }
     }
 
     // ------------------------------

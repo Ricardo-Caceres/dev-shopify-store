@@ -364,7 +364,7 @@
       "submit": "Crear",
       "sign_up": "Regístrate",
       "login": "¿Ya tienes una cuenta?",
-      "newsletter_html": "Suscríbete para recibir en tu email nuestras últimas noticias, promociones, recetas y más. Tu información personal está segura, consulta nuestro aviso de privacidad <a href='https:\/\/meatme-mx.myshopify.com\/pages\/aviso-de-privacidad'>aquí<\/a>.",
+      "newsletter_html": "Suscríbete para disfrutar de todos los beneficios mymeatme®. <a href='https:\/\/meatme-mx.myshopify.com\/pages\/mymeatme'>Conócelos aquí<\/a>.",
       "benefits": "Ver todos los beneficios"
     },
     "address": {
@@ -449,13 +449,13 @@
         "out-for-delivery": "Fuera para entrega",
         "ready-for-pickup": "Lista para recoger",
         "canceled": "Canceled",
-        "previously_ordered": "Pedidos anteriores",
+        "previously_ordered": "Mis productos",
         "latest_order": "Mi último pedido",
         "reorder": "Volver a pedir",
         "reorder_items": "Reorder These Items",
         "orders_in_progress": "Pedidos en curso",
         "orders_completed": "Pedidos completados",
-        "refunded": "Refunded"
+        "refunded": "Reembolsado"
       },
       "details": "Detalles de la cuenta",
       "return": "Regresar a detalles de la cuenta",
@@ -517,12 +517,12 @@
       "delivery": "Delivery",
       "get_directions": "Get Directions",
       "track_my_order": "Rastrear mi pedido",
-      "order_details": "Order Details",
+      "order_details": "Detalles del pedido",
       "reorder": "Volver a pedir",
       "pick_up_information": "Información de recogida",
-      "shipping_information": "Shipping Information",
-      "home_address": "Home Address",
-      "quantity": "Qty: ",
+      "shipping_information": "Información de envío",
+      "home_address": "Dirección de casa",
+      "quantity": "Cant: ",
       "add_to_basket": "Añadir al carrito"
     },
     "activate": {
@@ -661,7 +661,9 @@
       },
       "price_estimate": "Precio Estimado",
       "back_soon": "Vuelvo pronto",
-      "change_zip": "Cambiar CP para comprar"
+      "change_zip": "Cambiar CP para comprar",
+      "review": "Reseña",
+      "write_review": "Escribe una reseña "
     },
     "add_to_cart": "Añadir al carrito",
     "save_favorite": "Guardar en favoritos",

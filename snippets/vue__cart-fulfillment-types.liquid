@@ -23,7 +23,6 @@
           </div>
           <div class="cart-fulfillment-type__location">{{ 'cart.fulfillment.deliver_to_home' | t }}</div>
           <div class="cart-fulfillment-type__price">({{ 'cart.fulfillment.free' | t }})</div>
-          <div class="cart-fulfillment-type__window" v-if="next_pickup_window">{{ 'general.delivery.delivered' | t }} <span v-text="formatted_pickup_window"></span></div>
         </label>
         <span class="cart-fulfillment-type__progress" v-bind:style="{ transform: `scaleX(${threshold_progress})` }"></span>
       </div>
@@ -41,7 +40,6 @@
           <h2 class="cart-fulfillment-type__header">{{ 'cart.fulfillment.pickup' | t }}</h2>
           <div class="cart-fulfillment-type__location">{{ 'cart.fulfillment.deliver_to_store' | t }}</div>
           <div class="cart-fulfillment-type__price">({{ 'cart.fulfillment.free' | t }})</div>
-          <div class="cart-fulfillment-type__window" v-if="next_delivery_window">{{ 'general.pickup.pickup' | t }} <span v-text="formatted_delivery_window"></span></div>
         </label>
       </div>
     </div>

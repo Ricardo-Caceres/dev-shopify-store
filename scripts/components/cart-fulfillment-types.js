@@ -1,20 +1,6 @@
 ((theme, Vue, $) => {
   const DAYS_OF_THE_WEEK = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
-  function formatWindow(window) {
-    if (!window) {
-      return '';
-    }
-
-    let now = new Date();
-    let window_date = new Date(window.start_time * 1000);
-    if (now.toDateString() === window_date.toDateString()) {
-      return 'hoy';
-    }
-
-    return `${DAYS_OF_THE_WEEK[window_date.getDay()]}`;
-  }
-
   /**
    * A vue component to represent radio
    * button to select a fulfillment type
@@ -77,18 +63,6 @@
         }
 
         return pickup_windows.window[0];
-      },
-      /**
-       * @returns {String} The next delivery window, either today or a day of the week
-       */
-      formatted_delivery_window() {
-        return formatWindow(this.next_delivery_window);
-      },
-      /**
-       * @returns {String} The next pickup window, either today or a day of the week
-       */
-      formatted_pickup_window() {
-        return formatWindow(this.next_pickup_window);
       },
       has_store() {
         return !!this.shipping_schedule.store_id;
