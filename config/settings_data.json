@@ -199,9 +199,9 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Los más vendidos",
-          "featured_collection": "los-mas-vendidos",
-          "button_link": "shopify:\/\/collections\/los-mas-vendidos",
+          "title": "Todo para tu hamburguesa",
+          "featured_collection": "todo-para-tu-hamburguesa",
+          "button_link": "shopify:\/\/collections\/todo-para-tu-hamburguesa",
           "button_text": "Ver todos los productos",
           "button_style": "",
           "product_limit": 12,
@@ -470,15 +470,15 @@
           "1578499074317-0": {
             "type": "heading",
             "settings": {
-              "heading": "Conoce la variedad de Aves y Pollo",
+              "heading": "Hamburguesa de Picaña, tu nueva favorita",
               "style": "hero"
             }
           },
           "1578499074317-2": {
             "type": "button",
             "settings": {
-              "button_text": "Encuéntralos aquí",
-              "button_link": "https:\/\/meatme-mx.myshopify.com\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Encuéntrala aquí",
+              "button_link": "shopify:\/\/collections\/hamburguesas",
               "button_style": ""
             }
           }
@@ -488,7 +488,7 @@
           "1578499074317-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/muslos-de-pollo.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner_hamburguesas-26jun.jpg",
           "background_image_mb": "",
           "background_alignment": "left",
           "background_color": "#fff",
