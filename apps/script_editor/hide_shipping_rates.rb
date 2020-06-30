@@ -1,5 +1,5 @@
 # Shipping rate codes
-PICKUP_RATE_CODE = 'Recoger en tienda'
+PICKUP_RATE_CODE = 'Recolección en tienda'
 DELIVERY_RATE_CODE = 'Envío estándar'
 
 # Cart line item properties
