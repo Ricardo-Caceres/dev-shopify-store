@@ -1,6 +1,8 @@
 //Styles specific to the FAQ blog content
 
 .faq {
+  margin-bottom: 3.75rem;
+
   &__section {
     @include wrapper;
     margin-top: 20px;

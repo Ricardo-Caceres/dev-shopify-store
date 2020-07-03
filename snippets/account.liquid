@@ -42,15 +42,15 @@
               </div>
             </div>
             <div id="block_wallet" class="account__membership-id--grid-item">
-              {% if customer.metafields.wildfox.google_wallet_pass %}
+              {% if customer.metafields.wildfox.google_wallet_pass and settings.google_pay %}
                 <a href="https://pay.google.com/gp/v/save/{{ customer.metafields.wildfox.google_wallet_pass }}" class="member-modal__paylink member-modal__paylink--google" target="_blank">
                   <img src="{{ 'google-pay.png' | asset_url }}">
                 </a>
               {% endif %}
 
-              {% if customer.metafields.wildfox.apple_wallet_pass %}
+              {% if customer.metafields.wildfox.apple_wallet_pass and settings.apple_wallet %}
                 <a href="{{ customer.metafields.wildfox.apple_wallet_pass }}" class="member-modal__paylink member-modal__paylink--apple">
-                  <img src="{{ 'apple-wallet.svg' | asset_url }}" alt="Apple Wallet">
+                  <img src="{{ 'apple-wallet.png' | asset_url }}" alt="Apple Wallet">
                 </a>
               {% endif %}
             </div>

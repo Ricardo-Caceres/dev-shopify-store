@@ -17,8 +17,7 @@
     },
     "404": {
       "title": "404 Page Not Found",
-      "subtext": "The page you requested does not exist.",
-      "link": "Continue shopping"
+      "subtext": "The page you requested does not exist."
     },
     "pagination": {
       "previous": "Previous",
@@ -431,6 +430,8 @@
       "price": "Price",
       "quantity": "Quantity",
       "total": "Total",
+      "status": "Status",
+      "status_title": "Status",
       "fulfilled_at_html": "Fulfilled {{ date }}",
       "subtotal": "Subtotal",
       "track_shipment": "Track shipment",
@@ -503,6 +504,7 @@
       "submit": "Create",
       "sign_up": "Sign up",
       "login": "Already have an account?",
+      "policy_html": "Acepto el <a href='https:\/\/meatme-mx.myshopify.com\/pages\/aviso-de-privacidad'>aviso de privacidad<\/a> y <a href='https:\/\/meatme-mx.myshopify.com\/pages\/terminos-y-condiciones'>los términos y condiciones<\/a>.",
       "newsletter_html": "Subscribe to receive occasional promotional emails. We will not share your personal information.",
       "benefits": "See all benefits"
     },
