@@ -38,6 +38,8 @@
     "prod_algolia_id": "BXPAJMX7R1",
     "prod_algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",
     "contact_url": "shopify:\/\/pages\/faq",
+    "google_pay": false,
+    "apple_wallet": true,
     "checkout_header_image": "",
     "checkout_logo_image": "shopify:\/\/shop_images\/mm_logorojo.png",
     "checkout_logo_position": "center",
@@ -199,9 +201,9 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Nuevos lanzamientos",
-          "featured_collection": "nuevos-lanzamientos",
-          "button_link": "https:\/\/meatme-mx.myshopify.com\/collections\/nuevos-lanzamientos?sort=shopify_products_recently_ordered_count_desc",
+          "title": "Conoce las opciones más nutritivas",
+          "featured_collection": "verduras",
+          "button_link": "shopify:\/\/collections\/verduras",
           "button_text": "Ver todos los productos",
           "button_style": "",
           "product_limit": 12,
@@ -239,7 +241,7 @@
             "type": "button",
             "settings": {
               "button_text": "Conoce los productos",
-              "button_link": "https:\/\/meatme-mx.myshopify.com\/collections\/precios-bajos?sort=shopify_products_metaprice_desc",
+              "button_link": "https:\/\/meatme-mx.myshopify.com\/collections\/precios-increibles?sort=shopify_products_metaprice_desc",
               "button_style": ""
             }
           }
@@ -470,15 +472,15 @@
           "1578499074317-0": {
             "type": "heading",
             "settings": {
-              "heading": "Nosotros sazonamos el pollo, tú solo lo cocinas",
+              "heading": "Las comidas de la semana<br>son más ricas con meatme®️",
               "style": "hero"
             }
           },
           "1578499074317-2": {
             "type": "button",
             "settings": {
-              "button_text": "Encuéntralos aquí",
-              "button_link": "https:\/\/meatme-mx.myshopify.com\/collections\/sazonados-adobados-y-empanizados?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Conoce nuestra variedad aquí",
+              "button_link": "https:\/\/meatme-mx.myshopify.com\/collections\/dia-a-dia?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
           }
@@ -488,7 +490,7 @@
           "1578499074317-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner-sazonados-30jun.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner-dia-a-dia-6-jul_2.jpg",
           "background_image_mb": "",
           "background_alignment": "left",
           "background_color": "#fff",
