@@ -7,7 +7,6 @@
   class ProductInventory {
     constructor() {
       this._inventory_store = {};
-      this._store_id = null;
     }
 
     /**
@@ -16,8 +15,9 @@
      * @returns {Promise} - A promise that will be resolved with the store's inventory
      */
     getInventory(store_id) {
-      this._store_id = store_id;
-      this._inventory_store[store_id] = this._inventory_store[store_id] || this.queryInventory(store_id);
+      if (!(store_id in this._inventory_store)) {
+        this._inventory_store[store_id] = this.queryInventory(store_id);
+      }
 
       return this._inventory_store[store_id];
     }
@@ -31,48 +31,39 @@
         const minutesRotten = 15;
         const now = new Date();
         const age = Math.floor((now - timestamp) / 60000);
-        const promise = $.Deferred();
 
         if (age <= minutesRotten ) {
-          promise.resolve(inventory);
-
           if (age > minutesFresh) {
             // If not rotten but not fresh
             this.downloadInventory(store_id);
           }
 
-          return promise;
+          return $.when(inventory);
         }
       }
 
       return this.downloadInventory(store_id);
     }
 
-    downloadInventory() {
+    downloadInventory(store_id) {
       return $.ajax({
         url: '/apps/meat-me/product_availability',
         type: 'get',
         data: {
-          store_id: this._store_id
+          store_id
         }
-      }).then(response => {
-        const storeInventory = response.inventory.reduce((acc, cur) => {
-          return acc[cur.product_id] = cur, acc;
-        }, {});
-
-        this.createStorage(storeInventory);
-
-        return storeInventory;
-      });
+      })
+      .then(response => response.inventory.reduce((acc, cur) => ({ ...acc, [cur.product_id]: cur }), {}))
+      .done(inventory => this.createStorage(inventory, store_id));
     }
 
-    createStorage(inventory) {
+    createStorage(inventory, store_id) {
       const data = {
         timestamp: new Date().getTime(),
         inventory,
       };
       try {
-        sessionStorage.setItem(`inventory-${this._store_id}`, JSON.stringify(data));
+        sessionStorage.setItem(`inventory-${store_id}`, JSON.stringify(data));
       }
       catch(error) {
         console.log(error);
