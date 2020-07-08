@@ -53,7 +53,9 @@
           store_id
         }
       })
-      .then(response => response.inventory.reduce((acc, cur) => ({ ...acc, [cur.product_id]: cur }), {}))
+      .then( response => response.inventory.reduce((acc, cur) => {
+        return acc[cur.product_id] = cur, acc;
+      }, {}))
       .done(inventory => this.createStorage(inventory, store_id));
     }
 
