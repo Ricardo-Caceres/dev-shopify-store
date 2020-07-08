@@ -441,7 +441,6 @@
       "qty": "Qty",
       "taxes": "Taxes",
       "order_status": "Order status",
-      "status": "Status",
       "order_summary": "Order Summary",
       "order_placed": "Order Placed",
       "in_this_order": "In This Order",
