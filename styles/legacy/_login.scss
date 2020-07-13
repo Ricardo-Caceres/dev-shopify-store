@@ -156,7 +156,8 @@ main.reset_password {
     font-size: 14px;
   }
 
-  &--policy, &--newsletter {
+  &--policy,
+  &--newsletter {
     display: flex;
     justify-content: flex-start;
     align-items: center;
