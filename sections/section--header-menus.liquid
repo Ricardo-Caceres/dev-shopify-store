@@ -52,6 +52,7 @@
             <button class="header-nav__content js-menu-action" data-menu-action="open">{{- menu_content -}}</button>
             <div class="mega-menu js-menu js-mega-menu">
               <div class="mega-menu__container">
+                <button class="mega-menu__close header-nav__menu-item js-menu-action" data-menu-action="close">{%- include 'icon' with 'close' -%}</button>
                 {%- include 'header__mega-header' with block.settings.title -%}
                 {%- include 'header__my-shop' -%}
                 <div class="mega-menu__menu mega-menu__menu--featured">
