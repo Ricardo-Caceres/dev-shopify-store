@@ -44,7 +44,8 @@
     top: $header_height_desktop;
     max-height: calc(100% - #{$header_height_desktop});
 
-    & {
+    &,
+    &.is-open {
       pointer-events: none;
       transform: translate(-50%, -10%);
     }
