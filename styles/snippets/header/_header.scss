@@ -437,3 +437,21 @@
     display: none;
   }
 }
+
+.breadcrumb {
+  margin: 0.938em 0 1.563em 0.938em;
+
+	a,
+	span {
+		font-size: 0.75em;
+		text-decoration: none;
+		text-transform: uppercase;
+		font-weight: 500;
+		border-bottom: none;
+		letter-spacing: 0.042em;
+	}
+
+	a {
+		cursor: pointer;
+	}
+}
