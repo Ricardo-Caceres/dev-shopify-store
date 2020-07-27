@@ -156,6 +156,14 @@ main.reset_password {
     font-size: 14px;
   }
 
+  &--policy,
+  &--newsletter {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    text-align: left;
+  }
+
   &--policy {
     max-width: 21.785rem;
     margin: 1.125rem auto;
