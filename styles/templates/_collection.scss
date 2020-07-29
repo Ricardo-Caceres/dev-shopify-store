@@ -18,11 +18,21 @@
 
   &__content {
     @include wrapper;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-sizing: border-box;
     text-align: center;
   }
 
   &__title {
     margin: 0;
+    font-size: 1.5em;
+
+    @include mq($from: tablet) {
+      font-size: 2.250em;
+    }
 
     .collection-header--image & {
       color: $color-white;
