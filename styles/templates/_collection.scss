@@ -30,7 +30,7 @@
     margin: 0;
     font-size: 1.5em;
 
-    @include mq($from: tablet) {
+    @include mq($from: mobile-w) {
       font-size: 2.250em;
     }
 
