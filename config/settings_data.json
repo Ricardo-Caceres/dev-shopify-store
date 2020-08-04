@@ -38,6 +38,8 @@
     "prod_algolia_id": "BXPAJMX7R1",
     "prod_algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",
     "contact_url": "shopify:\/\/pages\/faq",
+    "google_pay": false,
+    "apple_wallet": true,
     "checkout_header_image": "",
     "checkout_logo_image": "shopify:\/\/shop_images\/mm_logorojo.png",
     "checkout_logo_position": "center",
@@ -76,7 +78,7 @@
             "type": "link",
             "settings": {
               "title": "Tiendas",
-              "subtitle": "<p>Encuentra tu tienda&nbsp;m&iexcl;s cercana<\/p>",
+              "subtitle": "<p>Encuentra tu tienda&nbsp;m&aacute;s cercana<\/p>",
               "url": "shopify:\/\/pages\/encuentra-tu-tienda",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/directions.svg?1607"
             }
@@ -85,7 +87,7 @@
             "type": "link",
             "settings": {
               "title": "Cómo comprar",
-              "subtitle": "<p>Entrega en tienda o al domicilio<\/p>\n<p><\/p>",
+              "subtitle": "<p>Entrega en tienda o a domicilio<\/p>\n<p><\/p>",
               "url": "shopify:\/\/pages\/como-comprar",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Screen_Shot_2020-01-28_at_11.36.26_AM.png"
             }
@@ -132,20 +134,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Para un platillo fácil y rápido",
-              "image": "shopify:\/\/shop_images\/80097-408_-_Carne_Molida_Res_73_27_Inspected_crudo_opt.png",
-              "link": "shopify:\/\/collections\/molidas-y-deshebradas",
-              "button_text": "Ver todos",
+              "title": "Delicioso y saludable",
+              "image": "shopify:\/\/shop_images\/medias-pechugas-pollo-piel-crudo.png",
+              "link": "https:\/\/meatme.mx\/collections\/abf-1",
+              "button_text": "Ver más",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Variedad de deliciosos empanizados",
-              "image": "shopify:\/\/shop_images\/80295-196_-_Filete_de_Pollo_Empanizado_crudo-opt.jpg",
-              "link": "shopify:\/\/collections\/empanizados-1",
-              "button_text": "Ver todos",
+              "title": "No olvides tus verduras",
+              "image": "shopify:\/\/shop_images\/80349-255_-_Floretes_de_Brocoli_La_Huerta_crudo_alta.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/verduras?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Ver más",
               "button_style": ""
             }
           }
@@ -164,15 +166,15 @@
           "1575394881504-0": {
             "type": "heading",
             "settings": {
-              "heading": "Conoce todas nuestras sucursales",
+              "heading": "¡Platillos listos en pocos minutos!",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Encuéntralas aquí",
-              "button_link": "shopify:\/\/pages\/encuentra-tu-tienda",
+              "button_text": "Conoce nuestra selección",
+              "button_link": "https:\/\/meatme.mx\/collections\/facil-y-delicioso?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
           }
@@ -182,7 +184,7 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner-tienda.jpg",
+          "background_image": "shopify:\/\/shop_images\/cochinita-pibil_4cbc6c1b-ecd5-411e-9af6-5fada1ada406.jpg",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -199,10 +201,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Nuevos lanzamientos",
-          "featured_collection": "nuevos-lanzamientos",
-          "button_link": "https:\/\/meatme-mx.myshopify.com\/collections\/nuevos-lanzamientos?sort=shopify_products_recently_ordered_count_desc",
-          "button_text": "Ver todos los productos",
+          "title": "¿Se te antoja una mariscada?",
+          "featured_collection": "mariscos",
+          "button_link": "https:\/\/meatme.mx\/collections\/mariscos?sort=shopify_products_title_desc",
+          "button_text": "Busca tus ingredientes",
           "button_style": "",
           "product_limit": 12,
           "slides_to_show": 4,
@@ -223,40 +225,6 @@
           "button_url": "",
           "button_text": "",
           "button_style": "inverted"
-        }
-      },
-      "1576078789079": {
-        "type": "basic",
-        "blocks": {
-          "1576078789079-0": {
-            "type": "heading",
-            "settings": {
-              "heading": "Una variedad deliciosa al precio que necesitas",
-              "style": "hero"
-            }
-          },
-          "1576078789079-2": {
-            "type": "button",
-            "settings": {
-              "button_text": "Conoce los productos",
-              "button_link": "https:\/\/meatme-mx.myshopify.com\/collections\/precios-bajos?sort=shopify_products_metaprice_desc",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "1576078789079-0",
-          "1576078789079-2"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/mixiote-meatme.jpg",
-          "background_image_mb": "",
-          "background_alignment": "center",
-          "background_color": "#fff",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": true
         }
       },
       "notification-bar": {
@@ -326,15 +294,27 @@
       },
       "how-it-works-header": {
         "type": "how-it-works-header",
+        "blocks": {
+          "1595348841942": {
+            "type": "heading",
+            "settings": {
+              "heading": "Cómo funciona",
+              "style": "hero"
+            }
+          }
+        },
+        "block_order": [
+          "1595348841942"
+        ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner_comofunciona.jpg",
+          "background_image": "shopify:\/\/shop_images\/home-asadod-e-tira.jpg",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
           "fade_in": true,
           "popout": false,
           "parallax": false,
-          "light": false
+          "light": true
         }
       },
       "how-it-works-content": {
@@ -464,40 +444,6 @@
           "enable_top_view_menu": true
         }
       },
-      "1578499074317": {
-        "type": "our-story-header",
-        "blocks": {
-          "1578499074317-0": {
-            "type": "heading",
-            "settings": {
-              "heading": "Nosotros sazonamos el pollo, tú solo lo cocinas",
-              "style": "hero"
-            }
-          },
-          "1578499074317-2": {
-            "type": "button",
-            "settings": {
-              "button_text": "Encuéntralos aquí",
-              "button_link": "https:\/\/meatme-mx.myshopify.com\/collections\/sazonados-adobados-y-empanizados?sort=shopify_products_recently_ordered_count_desc",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "1578499074317-0",
-          "1578499074317-2"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner-sazonados-30jun.jpg",
-          "background_image_mb": "",
-          "background_alignment": "left",
-          "background_color": "#fff",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": true
-        }
-      },
       "search-redirects": {
         "type": "search-redirects",
         "settings": {}
@@ -510,30 +456,40 @@
             "settings": {
               "blog_handle": "recetas",
               "number_of_articles": 6,
-              "heading": "",
-              "cta_text": ""
+              "heading": "Recetas",
+              "cta_text": "-"
+            }
+          },
+          "1595905935021": {
+            "type": "blog",
+            "settings": {
+              "blog_handle": "tips",
+              "number_of_articles": 6,
+              "heading": "Tips",
+              "cta_text": "-"
             }
           }
         },
         "block_order": [
-          "1579128174721"
+          "1579128174721",
+          "1595905935021"
         ],
         "settings": {
           "enable_top_view_menu": false,
           "background_image": "shopify:\/\/shop_images\/banner-res-asado.jpg",
           "background_image_mb": "",
-          "heading": "Recetas",
+          "heading": "Recetas y tips",
           "subtitle": "para cada ocasión"
         }
       },
       "recipes-ideas": {
         "type": "recipes-ideas",
         "settings": {
-          "recipe_blog_name": "",
+          "recipe_blog_name": "recetas",
           "more_recipes_url": "",
-          "slider_min": 6,
+          "slider_min": 9,
           "slider_max": 9,
-          "autoplay_speed": 0
+          "autoplay_speed": 5
         }
       },
       "account__benefits": {
@@ -827,11 +783,11 @@
         "type": "announcement-bar",
         "settings": {
           "announcement_bar": false,
-          "announcement_text_logged_in_right": "<p><strong>Bienvenido!<\/strong><\/p>",
-          "announcement_text_logged_in_left": "<p>You are logged in!<\/p>",
+          "announcement_text_logged_in_right": "<p><strong>&iexcl;Bienvenid@!<\/strong><\/p>",
+          "announcement_text_logged_in_left": "<p>Has ingresado a tu cuenta<\/p>",
           "announcement_text_logged_out_right": "<p>Ingresa a tu cuenta o registrate!<br><br><\/p>",
-          "announcement_text_logged_out_left": "<p>No te pierdas ninguna promoci&oacute;n!!<\/p>",
-          "announcement_text_color": "dark",
+          "announcement_text_logged_out_left": "<p>&iexcl;No te pierdas ninguna promoci&oacute;n!<\/p>",
+          "announcement_text_color": "light",
           "announcement_bg_color": "",
           "hide_right_text": false,
           "hide_left_text": false
@@ -847,18 +803,95 @@
               "banner_img": "shopify:\/\/shop_images\/snapper_nuoc_chom_0011.jpg",
               "mobile_banner_img": ""
             }
+          },
+          "1595907338702": {
+            "type": "image-and-text-below",
+            "settings": {
+              "handle": "tips",
+              "banner_img": "shopify:\/\/shop_images\/banner-17jul-picana.jpg",
+              "mobile_banner_img": ""
+            }
           }
         },
         "block_order": [
-          "1586794122037"
+          "1586794122037",
+          "1595907338702"
         ],
         "settings": {}
+      },
+      "1595604113282": {
+        "type": "basic",
+        "blocks": {
+          "1595604113282-0": {
+            "type": "heading",
+            "settings": {
+              "heading": "Cerdo, un clásico para los platillos del día a día",
+              "style": "hero"
+            }
+          },
+          "1595604113282-2": {
+            "type": "button",
+            "settings": {
+              "button_text": "Ver productos",
+              "button_link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
+              "button_style": ""
+            }
+          }
+        },
+        "block_order": [
+          "1595604113282-0",
+          "1595604113282-2"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/filete-de-cerdo.jpg",
+          "background_image_mb": "",
+          "background_alignment": "center",
+          "background_color": "#fff",
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
+      },
+      "1596474959174": {
+        "type": "basic",
+        "blocks": {
+          "1596474959174-0": {
+            "type": "heading",
+            "settings": {
+              "heading": "Tus pescados y mariscos<br> favoritos están en meatme®",
+              "style": "hero"
+            }
+          },
+          "1596474959174-2": {
+            "type": "button",
+            "settings": {
+              "button_text": "Encuéntralos aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/pescados?sort=shopify_products_recently_ordered_count_desc",
+              "button_style": ""
+            }
+          }
+        },
+        "block_order": [
+          "1596474959174-0",
+          "1596474959174-2"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/huachinango.jpg",
+          "background_image_mb": "",
+          "background_alignment": "center",
+          "background_color": "#fff",
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
       }
     },
     "content_for_index": [
-      "1578499074317",
+      "1596474959174",
       "1575395092740",
-      "1576078789079",
+      "1595604113282",
       "1575391948725",
       "1575394881504"
     ]
