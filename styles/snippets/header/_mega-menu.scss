@@ -48,6 +48,7 @@
     &.is-open {
       pointer-events: none;
       transform: translate(-50%, -10%);
+      opacity: 0;
     }
 
     .header-nav__item--mega-menu:hover & {
