@@ -881,9 +881,11 @@ $half-gutter: $gutter / 2;
       width: 100%;
       display: block;
     }
+
     &-video-container {
       position: relative;
     }
+
     &-video-overlay {
       position: absolute;
       top: 0;
@@ -893,11 +895,13 @@ $half-gutter: $gutter / 2;
       background-color: rgba(0,0,0,0.5);
       cursor: pointer;
     }
+
     &-video-play {
       position: absolute;
       top: 50%;
       transform: translateY(-50%) translateX(-50%);
     }
+
     p {
       font-size: 14px;
       text-align: left;
@@ -973,6 +977,11 @@ $half-gutter: $gutter / 2;
 
     p {
       text-align: left;
+
+      a {
+        color: $color-primary;
+        font-weight: bold;
+      }
     }
 
     @include mq($until: tablet-w) {
