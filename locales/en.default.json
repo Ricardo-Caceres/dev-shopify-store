@@ -485,7 +485,7 @@
     },
     "reset_password": {
       "title": "Reset account password",
-      "subtext": "Enter a new password for {{ email }}",
+      "subtext_html": "Enter a new password for <strong>{{ email }}</strong>",
       "password": "Password",
       "password_confirm": "Confirm Password",
       "submit": "Reset Password",
