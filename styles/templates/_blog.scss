@@ -16,7 +16,7 @@
     position: relative;
     min-height: 12.875rem;
 
-    @include mq($from: tablet) {
+    @include mq($from: tablet-w) {
       min-height: 26.875rem;
     }
 
