@@ -596,8 +596,8 @@
       "success": "Te hemos enviado un correo con un link para que actualices tu contraseña"
     },
     "reset_password": {
-      "title": "Restablecer contraseña de la cuenta",
-      "subtext": "Ingresa una nueva contraseña para {{ email }}",
+      "title": "Restablece la contraseña de tu cuenta",
+      "subtext_html": "Ingresa una nueva contraseña para <strong>{{ email }}</strong>",
       "password": "Contraseña",
       "password_confirm": "Confirmas Contrasela",
       "submit": "Restablecer",
