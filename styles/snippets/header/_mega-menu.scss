@@ -6,6 +6,10 @@
   text-align: left;
   margin: 0;
 
+  &__close {
+    display: none;
+  }
+
   @include mq($from: tablet) {
     @include wrapper(90rem);
     @include transition(0.4s ease, opacity, transform, visibility);
