@@ -271,7 +271,7 @@
           "1576854590623": {
             "type": "type",
             "settings": {
-              "title": "Categoría"
+              "title": "Tipo"
             }
           },
           "1576854525693": {
@@ -290,14 +290,6 @@
               "key": "category"
             }
           },
-          "1576854577132": {
-            "type": "meta",
-            "settings": {
-              "title": "Peso",
-              "namespace": "wildfox",
-              "key": "net_weight"
-            }
-          },
           "1584640969125": {
             "type": "meta",
             "settings": {
@@ -311,7 +303,6 @@
           "1576854590623",
           "1576854525693",
           "1576854563620",
-          "1576854577132",
           "1584640969125"
         ],
         "settings": {
