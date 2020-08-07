@@ -1,0 +1,51 @@
+{%- assign menu = linklists[section.settings.menu] -%}
+{%- for link in menu.links -%}
+  {% assign super_collection = link.title %}
+  {%- unless link.title == collection.title -%}
+    {% for sublink in link.links %}
+      {% if sublink.url == collection.url %}
+        {% assign isSubcollection = true %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endunless %}
+  {% if isSubcollection %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+
+{%- if menu.links.size > 0 -%}
+  {%- for link in menu.links -%}
+    {%- if link.title == collection.title -%}
+      <section class="collection-navigation">
+        {% capture navigation_links %}
+          {% include 'collection__navigation-links' with menu, submenu: link.title %}
+        {% endcapture %}
+        <nav class="js-dropdown">
+          <div class="collection-navigation__dropdown-icon js-dropdown-label">{% include 'icon' with 'down-arrow' %}</div>
+
+          <div class="js-dropdown-list">
+            {{ navigation_links }}
+          </div>
+        </nav>
+
+        {%- break -%}
+      </section>
+    {% endif %}
+  {%- endfor -%}
+{%- endif -%}
+
+
+{% schema %}
+  {
+    "name": "Collection Navigation",
+    "settings": [
+      {
+        "type": "link_list",
+        "id": "menu",
+        "label": "Navigation Menu"
+      }
+    ]
+  }
+{% endschema %}

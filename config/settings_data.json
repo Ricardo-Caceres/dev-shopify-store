@@ -853,6 +853,12 @@
           "1586794122037"
         ],
         "settings": {}
+      },
+      "collection__navigation": {
+        "type": "collection__navigation",
+        "settings": {
+          "menu": "collection-navigation"
+        }
       }
     },
     "content_for_index": [
