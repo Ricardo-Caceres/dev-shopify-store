@@ -17,10 +17,10 @@
      * Open or close this flyout menu
      * @param {boolean} open - Whether to open this menu or not
      */
-    toggleFlyout(open) {
-      this.flyout.classList.toggle('is-open', open);
+    toggleFlyout() {
+      this.flyout.classList.toggle('is-open');
         if (this.parent) {
-          this.parent.classList.toggle('is-child-open', open);
+          this.parent.classList.toggle('is-child-open');
         }
     }
   }
