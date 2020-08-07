@@ -6,7 +6,8 @@
     &__wrapper,
     &__item-wrapper,
     &__items,
-    &__item {
+    &__item,
+    &__content {
       height: 100%;
     }
   }
@@ -91,17 +92,9 @@
     }
 
     @include mq($from: tablet) {
-      display: flex;
       border: 0;
-      align-items: center;
-      padding: 0;
-      margin: 0 1em;
-      padding-bottom: 1.143em;
+      margin: 0 0.5em;
       width: auto;
-    }
-
-    @include mq($from: laptop) {
-      padding: 0;
     }
   }
 
@@ -109,6 +102,16 @@
     background: transparent;
     padding: 0.25em;
     width: 100%;
+
+    @include mq($from: tablet) {
+      display: flex;
+      align-items: center;
+      padding: 0.25em 0.5em (0.25em + 1.143em);
+    }
+
+    @include mq($from: laptop) {
+      padding: 0.25em 0.5em;
+    }
   }
 
   &__icon {
