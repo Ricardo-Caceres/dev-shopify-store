@@ -1,0 +1,37 @@
+{%- assign menu = linklists[section.settings.menu] -%}
+
+{% assign currentCollection = false %}
+
+{%- if menu.links.size > 0 -%}
+  {%- for link in menu.links -%}
+    {%- if link.child_active or link.active -%}
+      {%- assign currentCollection = link -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+
+
+{% unless currentCollection == false %}
+  <section class="collection-navigation">
+    <nav class="js-dropdown">
+      <div class="collection-navigation__dropdown-icon js-dropdown-trigger">{% include 'icon' with 'down-arrow' %}</div>
+
+      <div class="js-dropdown-list">
+        {% include 'collection__navigation-links' with menu: currentCollection %}
+      </div>
+    </nav>
+</section>
+{% endunless %}
+
+{% schema %}
+  {
+    "name": "Collection Navigation",
+    "settings": [
+      {
+        "type": "link_list",
+        "id": "menu",
+        "label": "Navigation Menu"
+      }
+    ]
+  }
+{% endschema %}
