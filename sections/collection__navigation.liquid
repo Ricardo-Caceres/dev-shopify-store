@@ -4,33 +4,24 @@
 
 {%- if menu.links.size > 0 -%}
   {%- for link in menu.links -%}
-    {%- if link.title == collection.title -%}
-      {% assign currentCollection = link %}
-      {%- break -%}
-    {% else %}
-      {% for sublink in link.links %}
-        {% if sublink.url == collection.url %}
-          {% assign currentCollection = link %}
-          {%- break -%}
-        {%- endif -%}
-      {% endfor %}
-		{% endif %}
+    {%- if link.child_active or link.active -%}
+      {%- assign currentCollection = link -%}
+    {%- endif -%}
   {%- endfor -%}
 {%- endif -%}
 
-{% capture navigation_links %}
-  {% include 'collection__navigation-links' with menu, submenu: currentCollection.title %}
-{% endcapture %}
-<section class="collection-navigation">
-  <nav class="js-dropdown">
-    <div class="collection-navigation__dropdown-icon js-dropdown-trigger">{% include 'icon' with 'down-arrow' %}</div>
 
-    <div class="js-dropdown-list">
-      {{ navigation_links }}
-    </div>
-  </nav>
+{% unless currentCollection == false %}
+  <section class="collection-navigation">
+    <nav class="js-dropdown">
+      <div class="collection-navigation__dropdown-icon js-dropdown-trigger">{% include 'icon' with 'down-arrow' %}</div>
+
+      <div class="js-dropdown-list">
+        {% include 'collection__navigation-links' with menu: currentCollection %}
+      </div>
+    </nav>
 </section>
-
+{% endunless %}
 
 {% schema %}
   {

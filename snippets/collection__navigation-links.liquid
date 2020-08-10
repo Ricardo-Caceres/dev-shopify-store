@@ -1,29 +1,21 @@
 {%- comment -%}
-	SUBMENU LINKS
+  SUBMENU LINKS
 
-	Generates the markup for collection submenus.
+  Generates the markup for collection submenus.
 
-	Variables:
-	1. submenu_links (required)
-		The Shopify menu or link with sublinks to use.
-	2. submenu (optional)
-		The menu title from which to extract the sublinks. Leaving it blank will simply generate all list levels.
+  Variables:
+  1. submenu_links (required)
+    The Shopify menu or link with sublinks to use.
+  Example usage: {% include 'submenu_links' with linklists[main-menu] %}
 
-	Example usage: {% include 'submenu_links' with linklists[main-menu] %}
-	Example usage: {% include 'submenu_links' with linklists[main-menu], submenu: link.title %} // When iterating through menu links
 {%- endcomment -%}
 
-{%- if collection__navigation-links.links != blank and submenu != blank -%}
-	{%- for link in collection__navigation-links.links -%}
-		{%- if submenu == link.title -%}
-			<ul class="collection-navigation__menu">
-				{%- for sublink in link.links -%}
-					<li class="collection-navigation__menu-item{% if sublink.active %} active{% endif %}">
-						<a class="collection-navigation__menu-link" href="{{ sublink.url }}">{{ sublink.title }}</a>
-					</li>
-				{%- endfor -%}
-			</ul>
-			{%- break -%}
-		{%- endif -%}
-	{%- endfor -%}
+{%- if menu.links != blank -%}
+  <ul class="collection-navigation__menu">
+    {%- for link in menu.links -%}
+      <li class="collection-navigation__menu-item{% if link.active %} active{% endif %}">
+        <a class="collection-navigation__menu-link" href="{{ link.url }}">{{ link.title }}</a>
+      </li>
+    {%- endfor -%}
+  </ul>
 {%- endif -%}
