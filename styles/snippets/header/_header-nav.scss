@@ -103,6 +103,10 @@
     @include mq($from: laptop) {
       padding: 0;
     }
+
+    &--mega-menu {
+      align-items: stretch;
+    }
   }
 
   &__content {

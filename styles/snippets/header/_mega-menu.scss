@@ -47,24 +47,6 @@
   @include mq($from: laptop) {
     top: $header_height_desktop;
     max-height: calc(100% - #{$header_height_desktop});
-
-    &,
-    &.is-open {
-      pointer-events: none;
-      transform: translate(-50%, -10%);
-      opacity: 0;
-    }
-
-    .header-nav__item--mega-menu:hover & {
-      transform: translate(-50%, 0);
-      opacity: 1;
-      pointer-events: auto;
-      visibility: visible;
-    }
-
-    &__close {
-      display: none;
-    }
   }
 
   &__container {

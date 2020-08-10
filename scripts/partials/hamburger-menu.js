@@ -19,9 +19,9 @@
      */
     toggleFlyout(open) {
       this.flyout.classList.toggle('is-open', open);
-        if (this.parent) {
-          this.parent.classList.toggle('is-child-open', open);
-        }
+      if (this.parent) {
+        this.parent.classList.toggle('is-child-open', open);
+      }
     }
   }
 
