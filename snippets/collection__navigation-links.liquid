@@ -13,26 +13,12 @@
 	Example usage: {% include 'submenu_links' with linklists[main-menu], submenu: link.title %} // When iterating through menu links
 {%- endcomment -%}
 
-{%- assign active_link = blank %}
-
 {%- if collection__navigation-links.links != blank and submenu != blank -%}
-	{%- for link in collection__navigation-links.links -%}
-		{%- if submenu == link.title -%}
-			{%- for sublink in link.links -%}
-				{%- if sublink.active -%}
-					{%- assign active_link = sublink.title -%}
-					{%- break -%}
-				{%- endif -%}
-			{%- endfor-%}
-		{%- break -%}
-		{%- endif -%}
-	{%- endfor -%}
-
 	{%- for link in collection__navigation-links.links -%}
 		{%- if submenu == link.title -%}
 			<ul class="collection-navigation__menu">
 				{%- for sublink in link.links -%}
-					<li class="collection-navigation__menu-item{% if active_link == sublink.title %} active{% endif %}">
+					<li class="collection-navigation__menu-item{% if sublink.active %} active{% endif %}">
 						<a class="collection-navigation__menu-link" href="{{ sublink.url }}">{{ sublink.title }}</a>
 					</li>
 				{%- endfor -%}
