@@ -158,13 +158,11 @@ main.reset_password {
 
   &--policy,
   &--newsletter {
-    display: flex;
+    display: grid;
+    grid-template-columns: 5% auto;
     justify-content: flex-start;
     align-items: center;
     text-align: left;
-  }
-
-  &--policy {
     max-width: 21.785rem;
     margin: 1.125rem auto;
 
@@ -193,29 +191,7 @@ main.reset_password {
   }
 
   &--newsletter {
-    max-width: 350px;
-    margin: 18px auto;
-    margin-bottom: 34px;
-
-    input[type=checkbox]:checked + label:before, input[type=checkbox]:not(:checked) + label:before {
-      top: 50%;
-      transform: translateY(-50%);
-    }
-
-    input[type=checkbox]:checked + label:after, input[type=checkbox]:not(:checked) + label:after {
-      transform: translateY(43%);
-    }
-
-    input[type=checkbox]:checked + label, input[type=checkbox]:not(:checked) + label {
-      line-height: 15px;
-      text-align: left;
-      padding-left: 42px;
-    }
-
-    &-copy {
-      font-size: 1.1rem;
-      line-height: normal;
-    }
+    margin-bottom: 2.429em;;
   }
 }
 
