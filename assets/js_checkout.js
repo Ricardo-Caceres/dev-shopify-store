@@ -1953,39 +1953,25 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
 					$submit.removeClass('btn--loading');
 					theme.modal.getModal('no-shipping').open();
 				}).done(function (store) {
+					if (store.delivery_type == theme.checkout.attributes.fulfillment_type && store.id == theme.cart.content.attributes.store_id) {
+						$form.submit();
+						return;
+					}
+
 					var chain = $.when();
-					theme.geolocation.user_location = zip;
+
 					chain = chain.then(function () {
+						theme.geolocation.user_location = zip;
 						return theme.cart.updateAttributes({ _user_location: zip });
 					});
-
-					var delivery_type = store.delivery_type;
 
 					chain = chain.then(function () {
 						return theme.geolocation.setStore(store, false);
 					});
 
-					if (delivery_type !== theme.checkout.attributes.fulfillment_type || store.id != theme.cart.content.attributes.store_id) {
-						var new_address = {
-							email: encodeURIComponent($('#checkout_email_or_phone').val()),
-							marketing: encodeURIComponent($('#checkout_buyer_accepts_marketing').is('checked') ? 1 : 0),
-							first_name: encodeURIComponent($('#checkout_shipping_address_first_name').val()),
-							last_name: encodeURIComponent($('#checkout_shipping_address_last_name').val()),
-							address1: encodeURIComponent($('#checkout_shipping_address_address1').val()),
-							address2: encodeURIComponent($('#checkout_shipping_address_address2').val()),
-							city: encodeURIComponent($('#checkout_shipping_address_city').val()),
-							country: encodeURIComponent($('#checkout_shipping_address_country').val()),
-							state: encodeURIComponent($('#checkout_shipping_address_province').val()),
-							zip: encodeURIComponent($('#checkout_shipping_address_zip').val()),
-							phone: encodeURIComponent($('#checkout_shipping_address_phone').val())
-						};
-
-						return chain.then(function () {
-							window.location.href = '/checkout?submit=true\n\t\t\t\t\t\t\t\t\t\t&checkout[email_or_phone]=' + new_address.email + '\n\t\t\t\t\t\t\t\t\t\t&checkout[buyer_accepts_marketing]=' + new_address.marketing + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][first_name]=' + new_address.first_name + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][last_name]=' + new_address.last_name + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][address1]=' + new_address.address1 + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][address2]=' + new_address.address2 + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][city]=' + new_address.city + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][country]=' + new_address.country + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][province]=' + new_address.state + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][zip]=' + new_address.zip + '\n\t\t\t\t\t\t\t\t\t\t&checkout[shipping_address][phone]=' + new_address.phone;
-						});
-					} else {
-						$form.submit();
-					}
+					return chain.then(function () {
+						window.location.href = `/pages/checkout`;
+					});
 				});
 			}
 
@@ -2376,6 +2362,40 @@ if (theme && theme.template && theme.template.suffix === 'delivery') {
    */
 
 
+		/**
+		* A custom object to control the disabled state
+		* of the window picker's submit button.
+		* The submit button should only be enabled if a
+		* valid window is selected and all items are in stock
+		*/
+		function WindowSubmission() {
+			var _this = this;
+			$(function() {
+				_this.$submit = $('.js-submit-time');
+				_this.update();
+			});
+		}
+
+		WindowSubmission.prototype.update = function() {
+			if (!this.$submit || !this.$submit.length) {
+				return;
+			}
+
+			this.$submit.prop('disabled', !this.windowSelected || !this.inventoryValid);
+		};
+
+		WindowSubmission.prototype.windowState = function(selected) {
+			this.windowSelected = selected;
+			this.update();
+		};
+
+		WindowSubmission.prototype.inventoryUpdate = function(valid) {
+			this.inventoryValid = valid;
+			this.update();
+		};
+
+		theme.windowPickerSubmission = new WindowSubmission();
+
 		var DatePickerGenerator = function () {
 			function DatePickerGenerator(options) {
 				_classCallCheck(this, DatePickerGenerator);
@@ -2737,7 +2757,7 @@ if (theme && theme.template && theme.template.suffix === 'delivery') {
 							});
 						}
 					}
-					$('.js-submit-time').prop('disabled', !day_available);
+					theme.windowPickerSubmission.windowState(day_available);
 
 					return this.slides.timetable.slick('getSlick').$slides;
 				}
@@ -2923,19 +2943,20 @@ function bindCartBodyScroll() {
 		return item_str;
 	}
 
+	theme.windowPickerSubmission.inventoryUpdate(false);
+
 	$(function () {
 		if (!theme.cart.content.attributes) {
 			return;
 		}
 
-		var $submit = $('.js-submit-time').prop('disabled', true);
 		checkInventory(theme.cart.content.attributes.store_id, theme.cart.content.items).then(function (cart_updates) {
 			if (!cart_updates.length) {
-				$submit.prop('disabled', false);
+				theme.windowPickerSubmission.inventoryUpdate(true);
 				$('.js-active-date').click();
 				return;
 			}
-			$submit.prop('disabled', true);
+			theme.windowPickerSubmission.inventoryUpdate(false);
 			var $confirm = $('<button class="btn btn__primary">' + theme.locales.cart.unavailable.confirm + '</button>');
 			var heading_pluralization = cart_updates.length == 1 ? 'singular' : 'plural';
 			var items = cart_updates.map(unavailableItemTemplate).join('');
@@ -2953,6 +2974,8 @@ function bindCartBodyScroll() {
 					window.location.reload();
 				});
 			});
+		}, function() {
+			theme.windowPickerSubmission.inventoryUpdate(true);
 		});
 	});
 })(window.theme = window.theme || {}, jQuery);
