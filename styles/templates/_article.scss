@@ -732,6 +732,11 @@ $half-gutter: $gutter / 2;
   .article__ingredient--product {
     .article__ingredient-title {
       text-decoration: underline;
+      text-align: left;
+
+      a {
+        color: #d22630;
+      }
     }
   }
 
