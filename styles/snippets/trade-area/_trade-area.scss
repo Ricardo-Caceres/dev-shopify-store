@@ -34,13 +34,13 @@
 
   &__wrapper {
     padding: 3.75em 0;
-    margin: 50vh 1.25em 0;
-    transform: translateY(-50%);
+    margin: 0 1.25em;
+    height: 100%;
+    align-items: center;
     display: flex;
 
     @include mq($from: tablet) {
       justify-content: center;
-      align-items: center;
     }
   }
 
