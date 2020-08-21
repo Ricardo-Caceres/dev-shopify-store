@@ -1,9 +1,12 @@
 .section {
   display: flex;
   justify-content: center;
-  align-items: center;
   position: relative;
   min-height: 39.063em;
+
+  @include mq($from: tablet) {
+    align-items: center;
+  }
 
   &--popout {
     position: relative;
@@ -49,12 +52,26 @@
     object-fit: cover;
     object-position: center center;
 
-    .section--background-left & {
+    .section--background-left--mb & {
       object-position: left center;
     }
 
-    .section--background-right & {
+    .section--background-right--mb & {
       object-position: right center;
+    }
+
+    @include mq($from: tablet) {
+      .section--background-left & {
+        object-position: left center;
+      }
+
+      .section--background-right & {
+        object-position: right center;
+      }
+
+      .section--background-center & {
+        object-position: center center;
+      }
     }
   }
 
@@ -62,7 +79,11 @@
     position: relative;
     text-align: center;
     z-index: 1;
-    padding-top: 2.5rem;
+    padding-top: 3.5rem;
+
+    @include mq($from: tablet) {
+      padding-top: 2.5rem;
+    }
 
     &__title,
     .button,

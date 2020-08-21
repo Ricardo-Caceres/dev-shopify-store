@@ -7,6 +7,7 @@
     {% if section.settings.light %} section--light{% endif %}
     {% if section.settings.popout %} section--popout{% endif %}
     {% if section.settings.parallax and section.settings.popout %} js-rellax{% endif %}
+    section--background-{{section.settings.background_alignment_mb}}--mb
     section--background-{{section.settings.background_alignment}}"{% if section.settings.user_height == true %} style="height: {{ section.settings.section_height }}px; min-height: auto;"{% endif %}
   >
     {% if section.settings.background_image %}
