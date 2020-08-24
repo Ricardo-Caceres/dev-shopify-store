@@ -1,0 +1,145 @@
+.shop-by-category {
+	align-items: center;
+	background-color: $color-white;
+	border-top: solid 1px $color-border;
+	display: flex;
+	height: 5rem;
+	width: 100%;
+	// margin-top: 5rem;
+
+	@include mq($until: tablet) {
+		margin-top: 100px;
+	}
+
+	@include mq($until: mobile) {
+		height: 87px;
+	}
+}
+
+.categories {
+	height: 100%;
+	overflow: hidden;
+
+	@include mq($from: tablet-w) {
+		margin: auto;
+	}
+}
+
+.categories__wrapper {
+	align-items: center;
+	display: flex;
+	height: 100%;
+	overflow-x: auto;
+	width: 100%;
+
+	// Hide scrollbar
+  	 scrollbar-width: none;  // Firefox
+
+	&::-webkit-scrollbar {
+    display: none;
+	}
+}
+
+.category {
+	flex: 0 0 auto;
+	margin: 0 0.8rem;
+
+	@include mq($from: mobile) {
+		margin: 0;
+		padding: 0 2.5rem;
+	}
+
+	&__icon {
+		background-color: $color-text;
+		border-radius: 50%;
+		color: $color-text-light;
+		display: block;
+		font-size: 3.2rem;
+		padding: 0.5rem;
+		transition: transform 0.25s ease;
+    line-height: 1;
+
+		@include mq($from: mobile) {
+			font-size: 2rem;
+			margin-right: 0.5rem;
+		}
+
+    path {
+      stroke: $color-white;
+    }
+
+    // not used for meatme?
+		// &-subscription {
+		// 	background-color: $color-accent-prime;
+		// 	display: inline-block;
+		// 	height: 40px;
+		// 	text-align: left;
+		// 	vertical-align: middle;
+		// 	width: 40px;
+		// }
+    //
+		// @include mq($until: mobile) {
+		// 	&-subscription {
+		// 		height: 32px;
+		// 		margin-top: 1rem;
+		// 		text-align: center;
+		// 		width: 32px;
+		// 	}
+		// }
+	}
+}
+
+.category__link {
+	align-items: center;
+	display: flex;
+	flex-direction: column;
+	font-family: $font-heading;
+	font-size: 1rem;
+	text-align: left;
+	text-transform: uppercase;
+  text-decoration: none;
+
+	@include mq($from: mobile) {
+		flex-direction: row;
+		margin: 0;
+	}
+
+	// @include mq($until: mobile) {
+	// 	&--subscription {
+	// 		text-align: center;
+	// 	}
+	// }
+
+	&:hover {
+		.category__icon {
+			transform: scale(1.1);
+		}
+	}
+}
+
+.category__label {
+	display: none;
+
+	@include mq($until: mobile) {
+		line-height: 1;
+		margin-top: 0.5rem;
+	}
+
+	@include mq($from: mobile) {
+		display: block;
+		flex: 0 0 auto;
+	}
+
+	&--short {
+		display: block;
+		font-size: 1rem;
+
+		@include mq($from: mobile) {
+			display: none;
+		}
+	}
+
+	.category__link:hover & {
+		text-decoration: underline;
+	}
+}
