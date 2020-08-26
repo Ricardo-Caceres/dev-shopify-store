@@ -7,7 +7,7 @@
   width: 100%;
 
   @include mq($until: mobile) {
-  height: 87px;
+    height: 87px;
   }
 }
 
@@ -16,7 +16,7 @@
   overflow: hidden;
 
   @include mq($from: tablet-w) {
-  margin: auto;
+    margin: auto;
   }
 }
 
@@ -28,7 +28,7 @@
   width: 100%;
 
   // Hide scrollbar
-  	 scrollbar-width: none;  // Firefox
+  scrollbar-width: none;  // Firefox
 
   &::-webkit-scrollbar {
     display: none;
@@ -55,9 +55,9 @@
     transition: transform 0.25s ease;
     line-height: 1;
 
-  @include mq($from: mobile) {
-    margin-right: 0.5rem;
-  }
+    @include mq($from: mobile) {
+      margin-right: 0.5rem;
+    }
 
     svg {
       width: 100%;
