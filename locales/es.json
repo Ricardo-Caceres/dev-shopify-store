@@ -870,7 +870,8 @@
         "address_address2_blank": "Introduce una colonia"
       },
       "payment_gateway": {
-        "credit_card_label": "Tarjeta de débito o crédito"
+        "credit_card_label": "Tarjeta de débito o crédito",
+        "cash_on_delivery_label": "Pago en efectivo"
       },
       "thank_you": {
         "confirmed_description": "Hemos aceptado tu pedido y estamos preparándolo.",
