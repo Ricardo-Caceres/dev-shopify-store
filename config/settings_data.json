@@ -87,7 +87,7 @@
             "type": "link",
             "settings": {
               "title": "Cómo comprar",
-              "subtitle": "<p>Entrega en tienda o a domicilio<\/p>\n<p><\/p>",
+              "subtitle": "<p><\/p>\n<p>Entrega a domicilio o recolecta en tienda<\/p>",
               "url": "shopify:\/\/pages\/como-comprar",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Screen_Shot_2020-01-28_at_11.36.26_AM.png"
             }
@@ -96,9 +96,18 @@
             "type": "link",
             "settings": {
               "title": "Nosotros",
-              "subtitle": "<p>Vive la experiencia meat me<\/p>",
+              "subtitle": "<p>Vive la experiencia meatme<\/p>",
               "url": "shopify:\/\/pages\/nosotros",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Screen_Shot_2020-01-28_at_11.36.34_AM.png"
+            }
+          },
+          "1597177315399": {
+            "type": "link",
+            "settings": {
+              "title": "Recetas",
+              "subtitle": "<p>Ideas para cocinar delicioso<\/p>",
+              "url": "shopify:\/\/pages\/recetas",
+              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Captura_de_Pantalla_2020-08-11_a_la_s_15.23.21.png?v=1597177414"
             }
           }
         },
@@ -106,7 +115,8 @@
           "1570206738601",
           "1570206902941",
           "1577988320961",
-          "1578437959477"
+          "1578437959477",
+          "1597177315399"
         ],
         "settings": {}
       },
@@ -134,9 +144,9 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Delicioso y saludable",
-              "image": "shopify:\/\/shop_images\/medias-pechugas-pollo-piel-crudo.png",
-              "link": "https:\/\/meatme.mx\/collections\/abf-1",
+              "title": "¿Alguien dijo <br>costillas?",
+              "image": "shopify:\/\/shop_images\/80457-St_Louis_Ribs_Kansas_Oven_Ready_crudo-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/costillas",
               "button_text": "Ver más",
               "button_style": ""
             }
@@ -144,9 +154,9 @@
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "No olvides tus verduras",
-              "image": "shopify:\/\/shop_images\/80349-255_-_Floretes_de_Brocoli_La_Huerta_crudo_alta.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/verduras?sort=shopify_products_recently_ordered_count_desc",
+              "title": "Acompaña tus comidas con estas delicias meatme®",
+              "image": "shopify:\/\/shop_images\/80120-10---Chorizo-Tipo-Espanol_80120-10---Chorizo-Tipo-Espanol_crudo-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/acompanamientos?sort=shopify_products_title_asc",
               "button_text": "Ver más",
               "button_style": ""
             }
@@ -166,15 +176,15 @@
           "1575394881504-0": {
             "type": "heading",
             "settings": {
-              "heading": "¡Platillos listos en pocos minutos!",
+              "heading": "Nuestros productos más vendidos",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Conoce nuestra selección",
-              "button_link": "https:\/\/meatme.mx\/collections\/facil-y-delicioso?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Conócelos",
+              "button_link": "https:\/\/meatme.mx\/collections\/mas-vendidos-meatme%C2%AE?sort=shopify_products_title_desc",
               "button_style": ""
             }
           }
@@ -184,7 +194,7 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/cochinita-pibil_4cbc6c1b-ecd5-411e-9af6-5fada1ada406.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner-comienza-a-comprar.jpg",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -201,10 +211,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "¿Se te antoja una mariscada?",
-          "featured_collection": "mariscos",
-          "button_link": "https:\/\/meatme.mx\/collections\/mariscos?sort=shopify_products_title_desc",
-          "button_text": "Busca tus ingredientes",
+          "title": "Dale más sabor a tus tacos",
+          "featured_collection": "salsas-y-condimentos",
+          "button_link": "https:\/\/meatme.mx\/collections\/salsas-y-condimentos",
+          "button_text": "¡Pide los tuyos!",
           "button_style": "",
           "product_limit": 12,
           "slides_to_show": 4,
@@ -457,7 +467,7 @@
               "blog_handle": "recetas",
               "number_of_articles": 6,
               "heading": "Recetas",
-              "cta_text": "-"
+              "cta_text": "Ver más recetas"
             }
           },
           "1595905935021": {
@@ -466,7 +476,7 @@
               "blog_handle": "tips",
               "number_of_articles": 6,
               "heading": "Tips",
-              "cta_text": "-"
+              "cta_text": "Ver más tips"
             }
           }
         },
@@ -825,15 +835,15 @@
           "1595604113282-0": {
             "type": "heading",
             "settings": {
-              "heading": "Cerdo, un clásico para los platillos del día a día",
+              "heading": "¡Que nunca falten las hamburguesas!",
               "style": "hero"
             }
           },
           "1595604113282-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver productos",
-              "button_link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Elige tu favorita",
+              "button_link": "https:\/\/meatme.mx\/collections\/hamburguesas",
               "button_style": ""
             }
           }
@@ -843,7 +853,7 @@
           "1595604113282-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/filete-de-cerdo.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner_hamburguesas-26jun.jpg",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -853,31 +863,38 @@
           "light": true
         }
       },
-      "1596474959174": {
+      "1597412081240": {
         "type": "basic",
         "blocks": {
-          "1596474959174-0": {
+          "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "Tus pescados y mariscos<br> favoritos están en meatme®",
+              "heading": "¿Qué tal unos deliciosos tacos <br>con productos meatme®?",
               "style": "hero"
             }
           },
-          "1596474959174-2": {
+          "1597412081240-1": {
+            "type": "paragraph",
+            "settings": {
+              "paragraph": ""
+            }
+          },
+          "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "Encuéntralos aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/pescados?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Conoce nuestras sugerencias",
+              "button_link": "https:\/\/meatme.mx\/collections\/taquiza?sort=shopify_products_metaprice_desc",
               "button_style": ""
             }
           }
         },
         "block_order": [
-          "1596474959174-0",
-          "1596474959174-2"
+          "1597412081240-0",
+          "1597412081240-1",
+          "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/huachinango.jpg",
+          "background_image": "shopify:\/\/shop_images\/tacos-14ago.jpg",
           "background_image_mb": "",
           "background_alignment": "center",
           "background_color": "#fff",
@@ -889,7 +906,7 @@
       }
     },
     "content_for_index": [
-      "1596474959174",
+      "1597412081240",
       "1575395092740",
       "1595604113282",
       "1575391948725",
