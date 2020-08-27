@@ -3,6 +3,7 @@
   position: fixed;
   left: 0;
   right: 0;
+  top:0;
   z-index: 100;
   max-width: 100vw;
 }
@@ -433,6 +434,23 @@
   }
 
   .header-menu-item__copy--name {
+    display: none;
+  }
+}
+
+.breadcrumb {
+  margin: 0.938em 0 1.563em 0.938em;
+  text-transform: uppercase;
+  letter-spacing: 0.042em;
+  font-size: 0.75em;
+  font-weight: 500;
+
+	a {
+    cursor: pointer;
+		text-decoration: none;
+  }
+
+  @include mq($until: tablet-w) {
     display: none;
   }
 }
