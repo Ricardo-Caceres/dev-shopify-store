@@ -850,9 +850,138 @@
         "settings": {
           "menu": "collection-navigation"
         }
+      },
+      "1598278421030": {
+        "type": "categories",
+        "blocks": {
+          "1598278432294": {
+            "type": "category",
+            "settings": {
+              "title": "Res",
+              "title_short": "Res",
+              "link": "shopify:\/\/collections\/res",
+              "icon": "angus-beef"
+            }
+          },
+          "1598283369641": {
+            "type": "category",
+            "settings": {
+              "title": "Pollo Y<br>Aves",
+              "title_short": "Pollo y Aves",
+              "link": "shopify:\/\/collections\/pollo-1",
+              "icon": "chicken"
+            }
+          },
+          "1598284571999": {
+            "type": "category",
+            "settings": {
+              "title": "Cerdo",
+              "title_short": "Cerdo",
+              "link": "shopify:\/\/collections\/cerdo",
+              "icon": "pork"
+            }
+          },
+          "1598284611842": {
+            "type": "category",
+            "settings": {
+              "title": "PESCADOS Y<br>MARISCOS",
+              "title_short": "PESCADOS Y MARISCOS",
+              "link": "shopify:\/\/collections\/pescados-y-mariscos",
+              "icon": "fish"
+            }
+          },
+          "1598284649296": {
+            "type": "category",
+            "settings": {
+              "title": "PLATILLOS<br>LISTOS",
+              "title_short": "PLATILLOS LISTOS",
+              "link": "shopify:\/\/collections\/platillos-listos-2",
+              "icon": "pots"
+            }
+          },
+          "1598284687159": {
+            "type": "category",
+            "settings": {
+              "title": "HAMBURGUESAS",
+              "title_short": "HAMBURGUESAS",
+              "link": "shopify:\/\/collections\/hamburguesas",
+              "icon": "cooking-methods"
+            }
+          },
+          "1598284704629": {
+            "type": "category",
+            "settings": {
+              "title": "ACOMPAÑAMIENTOS",
+              "title_short": "ACOMPAÑAMIENTOS",
+              "link": "shopify:\/\/collections\/acompanamientos",
+              "icon": "sausage"
+            }
+          },
+          "1598288645319": {
+            "type": "category",
+            "settings": {
+              "title": "SALSAS Y<br>CONDIMENTOS",
+              "title_short": "SALSAS Y CONDIMENTOS",
+              "link": "shopify:\/\/collections\/salsas-y-condimentos",
+              "icon": "sauce"
+            }
+          },
+          "1598288688704": {
+            "type": "category",
+            "settings": {
+              "title": "FRUTAS Y<br>VERDURAS",
+              "title_short": "FRUTAS Y VERDURAS",
+              "link": "shopify:\/\/collections\/frutas-y-verduras",
+              "icon": "fruits-vegetable"
+            }
+          },
+          "1598288725709": {
+            "type": "category",
+            "settings": {
+              "title": "POSTRES",
+              "title_short": "POSTRES",
+              "link": "shopify:\/\/collections\/postres",
+              "icon": "pancakes"
+            }
+          },
+          "1598289200880": {
+            "type": "category",
+            "settings": {
+              "title": "PARA EL FUEGO",
+              "title_short": "PARA EL FUEGO",
+              "link": "shopify:\/\/collections\/para-el-fuego",
+              "icon": "bbq"
+            }
+          },
+          "1598289305521": {
+            "type": "category",
+            "settings": {
+              "title": "ACCESORIOS",
+              "title_short": "ACCESORIOS",
+              "link": "shopify:\/\/collections\/accesorios",
+              "icon": "smoke"
+            }
+          }
+        },
+        "block_order": [
+          "1598278432294",
+          "1598283369641",
+          "1598284571999",
+          "1598284611842",
+          "1598284649296",
+          "1598284687159",
+          "1598284704629",
+          "1598288645319",
+          "1598288688704",
+          "1598288725709",
+          "1598289200880",
+          "1598289305521"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": [
+      "1598278421030",
       "1578499074317",
       "1575395092740",
       "1576078789079",
