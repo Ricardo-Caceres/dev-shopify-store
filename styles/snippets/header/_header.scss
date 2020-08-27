@@ -67,6 +67,7 @@
   @include mq($from: laptop) {
     padding: 0.444em 0;
     margin-left: 0.444em;
+    width: 100%;
   }
 }
 
