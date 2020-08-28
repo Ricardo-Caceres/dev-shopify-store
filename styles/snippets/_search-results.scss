@@ -29,8 +29,7 @@
   }
 
   &__hits--articles {
-    display: flex;
-    flex-wrap: wrap;
+    @include product-tile-grid;
   }
 
   &__footer {
