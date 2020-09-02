@@ -70,9 +70,7 @@
   }
 
   &__articles {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    @include product-tile-grid;
   }
 
   &__blog-link {
