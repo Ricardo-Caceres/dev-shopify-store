@@ -144,9 +144,9 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Ideales para tacos",
-              "image": "shopify:\/\/shop_images\/80453---New-York-de-Res-Bistec-Corte-Delgado-Choice_crudo-opt.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/bistecs?sort=shopify_products_metaprice_asc",
+              "title": "¡Deliciosos gelatos<br>a precio especial!",
+              "image": "shopify:\/\/shop_images\/80531-Gelato_de_brownie_y_dulce_de_leche-empaque-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/postres?sort=shopify_products_metaprice_asc",
               "button_text": "Ver más",
               "button_style": ""
             }
@@ -154,9 +154,9 @@
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Lo mejor para tus guisados",
-              "image": "shopify:\/\/shop_images\/80096-411_-_Carne_Molida_Res_93_7_Inspected_crudo_opt.png",
-              "link": "https:\/\/meatme.mx\/collections\/molidas-y-deshebradas?sort=shopify_products_metaprice_asc",
+              "title": "¡Nuevos precios bajos en hamburguesas!",
+              "image": "shopify:\/\/shop_images\/80148-38---Hamburguesa-Angus_crudo-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/hamburguesas?sort=shopify_products_metaprice_asc",
               "button_text": "Ver más",
               "button_style": ""
             }
@@ -196,6 +196,8 @@
         "settings": {
           "background_image": "shopify:\/\/shop_images\/hamburguesas.jpg",
           "background_image_mb": "",
+          "section_height": 300,
+          "user_height": false,
           "background_alignment": "center",
           "background_color": "#fff",
           "fade_in": false,
@@ -310,6 +312,8 @@
         "settings": {
           "background_image": "shopify:\/\/shop_images\/home-asadod-e-tira.jpg",
           "background_image_mb": "",
+          "section_height": 300,
+          "user_height": false,
           "background_alignment": "center",
           "background_color": "#fff",
           "fade_in": true,
@@ -388,6 +392,8 @@
         "settings": {
           "background_image": "shopify:\/\/shop_images\/banner-meatmeway.jpg",
           "background_image_mb": "",
+          "section_height": 300,
+          "user_height": false,
           "background_alignment": "center",
           "background_color": "#fff",
           "fade_in": true,
@@ -772,6 +778,8 @@
         "settings": {
           "background_image": "",
           "background_image_mb": "",
+          "section_height": 300,
+          "user_height": false,
           "background_alignment": "center",
           "background_color": "#fff",
           "fade_in": false,
@@ -852,6 +860,8 @@
         "settings": {
           "background_image": "shopify:\/\/shop_images\/arrachera.jpg",
           "background_image_mb": "",
+          "section_height": 300,
+          "user_height": false,
           "background_alignment": "center",
           "background_color": "#fff",
           "fade_in": false,
