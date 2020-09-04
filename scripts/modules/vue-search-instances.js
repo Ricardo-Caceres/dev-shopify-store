@@ -106,8 +106,11 @@
         hits_count: 0
       },
       created() {
-        this.helper = algoliasearchHelper(searchClient, this.index);
+        this.helper = algoliasearchHelper(searchClient, this.index, {
+          facets: ['tags']
+        });
         this.helper.setQueryParameter('hitsPerPage', this.hits_per_page);
+        this.helper.addExclude('tags', 'search_exclude');
         this.helper.on('result', (event) => {
           this.hits = this.hits || [];
           this.hits = this.hits.concat(event.results.hits);
