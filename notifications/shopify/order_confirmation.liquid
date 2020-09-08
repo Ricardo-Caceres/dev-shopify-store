@@ -865,143 +865,77 @@
           </td>
         </tr>
         <tr class="delivery-estimate">
-          {% if attributes.fulfillment_type == 'ground' %}
-            {% assign eng_weekday = attributes.estimated_delivery | date: '%A' | downcase %}
-            {% assign eng_month = attributes.estimated_delivery | date: '%B' | downcase %}
-            {% assign day = attributes.estimated_delivery | date: '%d' %}
-            {% if eng_weekday == 'monday' %}
-              {% assign weekday = 'Lunes' %}
-            {% endif %}
-            {% if eng_weekday == 'tuesday' %}
-              {% assign weekday = 'Martes' %}
-            {% endif %}
-            {% if eng_weekday == 'wednesday' %}
-              {% assign weekday = 'Miércoles' %}
-            {% endif %}
-            {% if eng_weekday == 'thursday' %}
-              {% assign weekday = 'Jueves' %}
-            {% endif %}
-            {% if eng_weekday == 'friday' %}
-              {% assign weekday = 'Viernes' %}
-            {% endif %}
-            {% if eng_weekday == 'saturday' %}
-              {% assign weekday = 'Sábado' %}
-            {% endif %}
-            {% if eng_weekday == 'sunday' %}
-              {% assign weekday = 'Domingo' %}
-            {% endif %}
-            {% if eng_month == 'january' %}
-              {% assign month = 'enero' %}
-            {% endif %}
-            {% if eng_month == 'february' %}
-              {% assign month = 'febrero' %}
-            {% endif %}
-            {% if eng_month == 'march' %}
-              {% assign month = 'marzo' %}
-            {% endif %}
-            {% if eng_month == 'april' %}
-              {% assign month = 'abril' %}
-            {% endif %}
-            {% if eng_month == 'may' %}
-              {% assign month = 'mayo' %}
-            {% endif %}
-            {% if eng_month == 'june' %}
-              {% assign month = 'junio' %}
-            {% endif %}
-            {% if eng_month == 'july' %}
-              {% assign month = 'julio' %}
-            {% endif %}
-            {% if eng_month == 'august' %}
-              {% assign month = 'agosto' %}
-            {% endif %}
-            {% if eng_month == 'september' %}
-              {% assign month = 'septiembre' %}
-            {% endif %}
-            {% if eng_month == 'october' %}
-              {% assign month = 'octubre' %}
-            {% endif %}
-            {% if eng_month == 'november' %}
-              {% assign month = 'noviembre' %}
-            {% endif %}
-            {% if eng_month == 'december' %}
-              {% assign month = 'diciembre' %}
-            {% endif %}
+          {%- if attributes.fulfillment_type == 'ground' -%}
+            {%- assign eng_weekday = attributes.estimated_delivery | date: '%A' | downcase -%}
+            {%- assign eng_month = attributes.estimated_delivery | date: '%B' | downcase -%}
+            {%- assign day = attributes.estimated_delivery | date: '%d' -%}
+          {%- else -%}
+            {%- assign eng_weekday = attributes.availability_window_start | date: '%A' | downcase -%}
+            {%- assign eng_month = attributes.availability_window_start | date: '%B' | downcase -%}
+            {%- assign day = attributes.availability_window_start | date: '%d' -%}
+          {%- endif %}
+
+          {%- case eng_weekday -%}
+            {%- when 'monday' -%}
+              {%- assign weekday = 'Lunes' -%}
+            {%- when 'tuesday' -%}
+              {%- assign weekday = 'Martes' -%}
+            {%- when 'wednesday' -%}
+              {%- assign weekday = 'Miércoles' -%}
+            {%- when 'thursday' -%}
+              {%- assign weekday = 'Jueves' -%}
+            {%- when 'friday' -%}
+              {%- assign weekday = 'Viernes' -%}
+            {%- when 'saturday' -%}
+              {%- assign weekday = 'Sábado' -%}
+            {%- when 'sunday' -%}
+              {%- assign weekday = 'Domingo' -%}
+          {%- endcase -%}
+
+          {%- case eng_month -%}
+            {%- when 'january' -%}
+              {%- assign month = 'enero' -%}
+            {%- when 'february' -%}
+              {%- assign month = 'febrero' -%}
+            {%- when 'march' -%}
+              {%- assign month = 'marzo' -%}
+            {%- when 'april' -%}
+              {%- assign month = 'abril' -%}
+            {%- when 'may' -%}
+              {%- assign month = 'mayo' -%}
+            {%- when 'june' -%}
+              {%- assign month = 'junio' -%}
+            {%- when 'july' -%}
+              {%- assign month = 'julio' -%}
+            {%- when 'august' -%}
+              {%- assign month = 'agosto' -%}
+            {%- when 'september' -%}
+              {%- assign month = 'septiembre' -%}
+            {%- when 'october' -%}
+              {%- assign month = 'octubre' -%}
+            {%- when 'november' -%}
+              {%- assign month = 'noviembre' -%}
+            {%- when 'december' -%}
+              {%- assign month = 'diciembre' -%}
+          {%- endcase -%}
+
+          {%- if attributes.fulfillment_type == 'ground' -%}
             <td align="center" class="delivery-table__estimate-row" colspan="2">
               <p class="delivery-block">
                 <br/>
                 <span style="font-weight:300">{{ weekday }}</span><br/>
                 <span style="font-weight:700;text-transform: uppercase;">{{ month }}</span><br/>
-                <span style="font-weight:700; font-size: 21px;">{{ day  }}</span>
+                <span style="font-weight:700; font-size: 21px;">{{ day }}</span>
                 <br/>&nbsp;
               </p>
             </td>
           {% else %}
-            {% assign eng_weekday = attributes.availability_window_start | date: '%A' | downcase %}
-            {% assign eng_month = attributes.availability_window_start | date: '%B' | downcase %}
-            {% assign day = attributes.availability_window_start | date: '%d' %}
-            {% if eng_weekday == 'monday' %}
-              {% assign weekday = 'Lunes' %}
-            {% endif %}
-            {% if eng_weekday == 'tuesday' %}
-              {% assign weekday = 'Martes' %}
-            {% endif %}
-            {% if eng_weekday == 'wednesday' %}
-              {% assign weekday = 'Miércoles' %}
-            {% endif %}
-            {% if eng_weekday == 'thursday' %}
-              {% assign weekday = 'Jueves' %}
-            {% endif %}
-            {% if eng_weekday == 'friday' %}
-              {% assign weekday = 'Viernes' %}
-            {% endif %}
-            {% if eng_weekday == 'saturday' %}
-              {% assign weekday = 'Sábado' %}
-            {% endif %}
-            {% if eng_weekday == 'sunday' %}
-              {% assign weekday = 'Domingo' %}
-            {% endif %}
-            {% if eng_month == 'january' %}
-              {% assign month = 'enero' %}
-            {% endif %}
-            {% if eng_month == 'february' %}
-              {% assign month = 'febrero' %}
-            {% endif %}
-            {% if eng_month == 'march' %}
-              {% assign month = 'marzo' %}
-            {% endif %}
-            {% if eng_month == 'april' %}
-              {% assign month = 'abril' %}
-            {% endif %}
-            {% if eng_month == 'may' %}
-              {% assign month = 'mayo' %}
-            {% endif %}
-            {% if eng_month == 'june' %}
-              {% assign month = 'junio' %}
-            {% endif %}
-            {% if eng_month == 'july' %}
-              {% assign month = 'julio' %}
-            {% endif %}
-            {% if eng_month == 'august' %}
-              {% assign month = 'agosto' %}
-            {% endif %}
-            {% if eng_month == 'september' %}
-              {% assign month = 'septiembre' %}
-            {% endif %}
-            {% if eng_month == 'october' %}
-              {% assign month = 'octubre' %}
-            {% endif %}
-            {% if eng_month == 'november' %}
-              {% assign month = 'noviembre' %}
-            {% endif %}
-            {% if eng_month == 'december' %}
-              {% assign month = 'diciembre' %}
-            {% endif %}
             <td align="right" class="delivery-table__estimate-row" colspan="1">
               <p class="delivery-block">
                 <br/>
                 <span style="font-weight:300">{{ weekday }}</span><br/>
                 <span style="font-weight:700;text-transform: uppercase;">{{ month }}</span><br/>
-                <span style="font-weight:700; font-size: 21px;">{{ day  }}</span>
+                <span style="font-weight:700; font-size: 21px;">{{ day }}</span>
                 <br/>&nbsp;
               </p>
             </td>
