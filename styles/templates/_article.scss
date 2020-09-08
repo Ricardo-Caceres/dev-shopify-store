@@ -987,6 +987,7 @@ $half-gutter: $gutter / 2;
     &__title {
       background-color: rgba(0,0,0,0.4);
       color: $color-white;
+      padding: 0 1rem;
       position: absolute;
       height: 100%;
       width: 100%;
