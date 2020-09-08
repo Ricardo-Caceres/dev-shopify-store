@@ -2,10 +2,11 @@
   display: flex;
   justify-content: center;
   position: relative;
-  min-height: 39.063em;
+  min-height: 11.25rem;
 
   @include mq($from: tablet) {
     align-items: center;
+    min-height: 14.75rem;
   }
 
   &--popout {
