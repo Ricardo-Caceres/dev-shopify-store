@@ -1,5 +1,5 @@
 .cart-flyout {
-  @include transition(0.4s ease, transform, visibility);
+  @include transition(1s ease, transform, visibility);
 
   position: fixed;
   top: 0;
@@ -36,7 +36,7 @@
 
   &__wrapper {
     &::before {
-      @include transition(0.4s ease, opacity, visibility);
+      @include transition(1s ease, opacity, visibility);
 
       content: '';
       position: fixed;
