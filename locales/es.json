@@ -595,8 +595,8 @@
       "success": "Te hemos enviado un correo con un link para que actualices tu contraseña"
     },
     "reset_password": {
-      "title": "Restablecer contraseña de la cuenta",
-      "subtext": "Ingresa una nueva contraseña para {{ email }}",
+      "title": "Restablece la contraseña de tu cuenta",
+      "subtext_html": "Ingresa una nueva contraseña para <strong>{{ email }}<\/strong>",
       "password": "Contraseña",
       "password_confirm": "Confirmas Contrasela",
       "submit": "Restablecer",
@@ -658,7 +658,7 @@
       "tooltip": "Peso variable",
       "price_notice": {
         "title": "* Precio estimado",
-        "text": "El precio de este producto es variable de acuerdo al precio. Nosotros haremos un cargo preautorizado a tu tarjeta con el precio máximo de tu compra pero solo te cobraremos el precio exacto."
+        "text": "El precio de este producto es variable de acuerdo al peso. Nosotros haremos una reserva temporal a tu tarjeta con el precio máximo del producto pero solo te cobraremos el peso exacto de tu compra."
       },
       "price_estimate": "Precio Estimado",
       "back_soon": "Vuelvo pronto",

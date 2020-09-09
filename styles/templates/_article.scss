@@ -881,9 +881,11 @@ $half-gutter: $gutter / 2;
       width: 100%;
       display: block;
     }
+
     &-video-container {
       position: relative;
     }
+
     &-video-overlay {
       position: absolute;
       top: 0;
@@ -893,11 +895,13 @@ $half-gutter: $gutter / 2;
       background-color: rgba(0,0,0,0.5);
       cursor: pointer;
     }
+
     &-video-play {
       position: absolute;
       top: 50%;
       transform: translateY(-50%) translateX(-50%);
     }
+
     p {
       font-size: 14px;
       text-align: left;
@@ -947,10 +951,61 @@ $half-gutter: $gutter / 2;
     }
   }
 
+  .article-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 1rem;
+    position: relative;
+    min-height: 12.5rem;
+
+    @include mq($from: tablet) {
+      min-height: 17.813rem;
+    }
+
+    &__background {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    &__background-image {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+      object-position: center center;
+    }
+
+    &__title {
+      color: $color-white;
+      font-size: 1.5rem;
+      position: relative;
+      text-align: center;
+      margin: 0;
+      z-index: 1;
+
+      @include mq($from: tablet) {
+        font-size: 3rem;
+      }
+    }
+  }
+
   .page-base {
     padding-top: 150px;
     padding-bottom: 150px;
     background-color: $color-white;
+
+    @include mq($until: tablet-w) {
+      padding: $gutter;
+      padding-top: 100px;
+    }
+
+    &--with-header {
+      padding-top: 30px;
+    }
 
     &__container {
       max-width: 700px;
@@ -973,11 +1028,13 @@ $half-gutter: $gutter / 2;
 
     p {
       text-align: left;
+
+      a {
+        color: $color-primary;
+        font-weight: bold;
+      }
     }
 
-    @include mq($until: tablet-w) {
-      padding: $gutter;
-      padding-top: 100px;
-    }
+
   }
 }

@@ -14,10 +14,10 @@
     align-items: center;
     justify-content: center;
     position: relative;
-    height: 17.188rem;
+    min-height: 10.5rem;
 
-    @include mq($from: tablet) {
-      height: 26.875rem;
+    @include mq($from: tablet-w) {
+      min-height: 15rem;
     }
 
     &-content {
