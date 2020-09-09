@@ -395,6 +395,7 @@
           "section_height": 300,
           "user_height": false,
           "background_alignment": "center",
+          "background_alignment_mb": "center",
           "background_color": "#fff",
           "fade_in": true,
           "popout": false,
@@ -876,6 +877,7 @@
           "background_image": "shopify:\/\/shop_images\/picana.jpg",
           "background_image_mb": "shopify:\/\/shop_images\/picana-mobile.jpg",
           "background_alignment": "center",
+          "background_alignment_mb": "center",
           "height": 625,
           "light": false,
           "title": "Prueba nuestra jugosa y deliciosa variedad de Picañas",
@@ -884,9 +886,148 @@
           "button_link": "https:\/\/meatme.mx\/collections\/picanas-para-toda-ocasion?sort=shopify_products_metaprice_asc",
           "button_style": ""
         }
+      },
+      "1599676670933": {
+        "type": "categories",
+        "blocks": {
+          "1599676679332": {
+            "type": "category",
+            "settings": {
+              "title": "Res",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/res",
+              "icon": "angus-beef"
+            }
+          },
+          "1599676826878": {
+            "type": "category",
+            "settings": {
+              "title": "Pollo y Aves",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/aves",
+              "icon": "chicken"
+            }
+          },
+          "1599676850266": {
+            "type": "category",
+            "settings": {
+              "title": "Cerdo",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/cerdo",
+              "icon": "pork"
+            }
+          },
+          "1599676870717": {
+            "type": "category",
+            "settings": {
+              "title": "Pescados y Mariscos",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/pescados",
+              "icon": "fish"
+            }
+          },
+          "1599676900249": {
+            "type": "category",
+            "settings": {
+              "title": "Platillos Listos",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/platillos-listos-2",
+              "icon": "pots"
+            }
+          },
+          "1599676938372": {
+            "type": "category",
+            "settings": {
+              "title": "Hamburguesas",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/hamburguesas",
+              "icon": "cooking-methods"
+            }
+          },
+          "1599676980567": {
+            "type": "category",
+            "settings": {
+              "title": "Acompañamientos",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/acompanamientos",
+              "icon": "sausage"
+            }
+          },
+          "1599676993199": {
+            "type": "category",
+            "settings": {
+              "title": "Exóticos",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/exoticos",
+              "icon": "emu"
+            }
+          },
+          "1599677016931": {
+            "type": "category",
+            "settings": {
+              "title": "Salsas y Condimentos",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/salsas-y-condimentos",
+              "icon": "sauce"
+            }
+          },
+          "1599677035890": {
+            "type": "category",
+            "settings": {
+              "title": "Frutas y Verduras",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/frutas-y-verduras",
+              "icon": "fruits-vegetable"
+            }
+          },
+          "1599677050257": {
+            "type": "category",
+            "settings": {
+              "title": "Postres",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/postres",
+              "icon": "pancakes"
+            }
+          },
+          "1599677062130": {
+            "type": "category",
+            "settings": {
+              "title": "Para el fuego",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/para-el-fuego",
+              "icon": "bbq"
+            }
+          },
+          "1599677082707": {
+            "type": "category",
+            "settings": {
+              "title": "Accesorios",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/accesorios",
+              "icon": "smoke"
+            }
+          }
+        },
+        "block_order": [
+          "1599676679332",
+          "1599676826878",
+          "1599676850266",
+          "1599676870717",
+          "1599676900249",
+          "1599676938372",
+          "1599676980567",
+          "1599676993199",
+          "1599677016931",
+          "1599677035890",
+          "1599677050257",
+          "1599677062130",
+          "1599677082707"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": [
+      "1599676670933",
       "1599139143364",
       "1575395092740",
       "1597412081240",
