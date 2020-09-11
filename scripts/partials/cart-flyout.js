@@ -40,10 +40,6 @@
     set open(value) {
       this._open = value;
       document.body.classList.toggle(SCROLL_LOCK, value);
-      const openCart = document.querySelector('.vue-cart-subtotal-app a');
-      openCart.addEventListener('click', () => {
-        window.location.href = '/cart';
-      })
     }
 
     /**

@@ -17,8 +17,10 @@
     },
     methods: {
       open(event) {
-        event.preventDefault();
-        this.cart_flyout.open = true;
+        if (!this.cart_flyout.open) {
+          event.preventDefault();
+          this.cart_flyout.open = true;
+        }
       },
       close(event) {
         event.preventDefault();
