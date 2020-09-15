@@ -160,6 +160,12 @@
       this._yotpoLoaded = $.Deferred();
 
       this.checkYotpo();
+
+      this._yotpoLoaded.then(() => {
+        console.log('yotpo loaded');
+        const username = document.querySelector('#yotpo_input_review_username');
+        username.value = 'Hello';
+      });
     }
 
     checkYotpo() {
@@ -168,17 +174,16 @@
         this._yotpoLoaded.resolve();
         console.log('itest');
       } else if (window.yotpo && window.yotpo.callbacks && window.yotpo.callbacks.ready) {
-          window.yotpo.callbacks.ready.push(function() {
-            this._yotpoLoaded.resolve();
-          });
+        console.log('using calback');
+        window.yotpo.callbacks.ready.push(this._yotpoLoaded.resolve);
       } else {
-          setTimeout(checkYotpo, 1000);
+        setTimeout(this.checkYotpo.bind(this), 1000);
       }
     }
   }
 
 
-  theme.productReviews = productReviews;
+  theme.productReviews = new productReviews();
 
   // Global export and initialization
   // Uses the products stored by the global object if available
