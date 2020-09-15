@@ -20,6 +20,7 @@
      */
     constructor(products) {
       this._list = products || {};
+      this._yotpoLoaded = $.Deferred();
     }
 
     // ------------------------------
@@ -138,7 +139,46 @@
         }
       });
     }
+
+    checkYotpo() {
+      console.log('test')
+      if(window.yotpo && window.yotpo.state === "ready") {
+        return this._yotpoLoaded.resolve();
+        console.log('itest');
+      } else if (window.yotpo && window.yotpo.callbacks && window.yotpo.callbacks.ready) {
+          window.yotpo.callbacks.ready.push(function() {
+            this._yotpoLoaded.resolve();
+          });
+      } else {
+          setTimeout(checkYotpo, 1000);
+      }
+    }
   }
+
+  class productReviews {
+    constructor() {
+      this._yotpoLoaded = $.Deferred();
+
+      this.checkYotpo();
+    }
+
+    checkYotpo() {
+      console.log('test')
+      if(window.yotpo && window.yotpo.state === "ready") {
+        this._yotpoLoaded.resolve();
+        console.log('itest');
+      } else if (window.yotpo && window.yotpo.callbacks && window.yotpo.callbacks.ready) {
+          window.yotpo.callbacks.ready.push(function() {
+            this._yotpoLoaded.resolve();
+          });
+      } else {
+          setTimeout(checkYotpo, 1000);
+      }
+    }
+  }
+
+
+  theme.productReviews = productReviews;
 
   // Global export and initialization
   // Uses the products stored by the global object if available
