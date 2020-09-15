@@ -111,6 +111,7 @@
 
     & > .input-group {
       flex-grow: 1;
+      margin-right: 0.625rem;
     }
   }
 
@@ -137,8 +138,8 @@
   &__close {
     position: absolute;
     padding: 0;
-    top: 1em;
-    right: 1em;
+    top: 0.3125rem;
+    right: 0.3125rem;
     background: transparent;
     cursor: pointer;
 
