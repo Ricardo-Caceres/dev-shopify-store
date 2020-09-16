@@ -20,7 +20,6 @@
      */
     constructor(products) {
       this._list = products || {};
-      this._yotpoLoaded = $.Deferred();
     }
 
     // ------------------------------
@@ -139,49 +138,34 @@
         }
       });
     }
-
-    checkYotpo() {
-      console.log('test')
-      if(window.yotpo && window.yotpo.state === "ready") {
-        return this._yotpoLoaded.resolve();
-        console.log('itest');
-      } else if (window.yotpo && window.yotpo.callbacks && window.yotpo.callbacks.ready) {
-          window.yotpo.callbacks.ready.push(function() {
-            this._yotpoLoaded.resolve();
-          });
-      } else {
-          setTimeout(checkYotpo, 1000);
-      }
-    }
   }
 
   class productReviews {
     constructor() {
       this._yotpoLoaded = $.Deferred();
+      this.customer = theme.shopify_customer;
 
       this.checkYotpo();
 
       this._yotpoLoaded.then(() => {
-        console.log('yotpo loaded');
+        console.log('yotpo loaded',  this.customer );
         const username = document.querySelector('#yotpo_input_review_username');
-        username.value = 'Hello';
+        const email = document.querySelector('#yotpo_input_review_email');
+        username.value = this.customer.name;
+        email.value = this.customer.email;
       });
     }
 
     checkYotpo() {
-      console.log('test')
       if(window.yotpo && window.yotpo.state === "ready") {
         this._yotpoLoaded.resolve();
-        console.log('itest');
       } else if (window.yotpo && window.yotpo.callbacks && window.yotpo.callbacks.ready) {
-        console.log('using calback');
         window.yotpo.callbacks.ready.push(this._yotpoLoaded.resolve);
       } else {
         setTimeout(this.checkYotpo.bind(this), 1000);
       }
     }
   }
-
 
   theme.productReviews = new productReviews();
 
