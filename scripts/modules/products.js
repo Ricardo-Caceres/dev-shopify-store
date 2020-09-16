@@ -148,7 +148,6 @@
       this.checkYotpo();
 
       this._yotpoLoaded.then(() => {
-        console.log('yotpo loaded',  this.customer );
         const username = document.querySelector('#yotpo_input_review_username');
         const email = document.querySelector('#yotpo_input_review_email');
         username.value = this.customer.name;
