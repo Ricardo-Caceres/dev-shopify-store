@@ -22,7 +22,7 @@ shipping_rates = Input.shipping_rates.delete_if do |shipping_rate|
   next shipping_rate.code != DELIVERY_RATE_CODE
 end
 
-if Input.cart.customer and Input.cart.customer.tags.include?('customer::new')
+if Input.cart.customer and Input.cart.customer.tags.include?('customer::new') and Input.cart.line_items.first.properties['customer'] == 'logged_in'
   shipping_rates.each { |rate| rate.apply_discount(rate.price, { message: 'Envío gratis' }) }
 end
 
