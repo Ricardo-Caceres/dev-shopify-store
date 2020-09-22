@@ -84,6 +84,7 @@
 //=require partials/order.js
 //=require partials/header-account-menu.js
 //=require partials/accordion.js
+//=require partials/product-reviews.js
 
 // ------------------------------
 // LEGACY
