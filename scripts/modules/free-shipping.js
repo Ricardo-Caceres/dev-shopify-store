@@ -1,6 +1,6 @@
 ((theme, $) => {
 
-  const SHIPPING_PROPERTY = 'customer';
+  const SHIPPING_PROPERTY = '_customer';
   const SHIPPING_FREE = 'eligible';
 
 
