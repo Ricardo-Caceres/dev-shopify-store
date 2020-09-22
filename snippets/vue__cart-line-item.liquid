@@ -14,7 +14,7 @@
       <lineitem-quantity-spinner :item="item"></lineitem-quantity-spinner>
     </div>
     <div class="line-item__price" v-text="display_price"></div>
-    <div class="line-item__weight-price" v-if="item.properties && item.properties._price_per_unit">(<span v-text="price_per_unit"></span>/kg)</div>
+    <div class="line-item__weight-price" v-if="item.properties && item.properties._variable_weight === 'true'">(<span v-text="price_per_unit"></span>/kg)</div>
     <a class="line-item__image" :href="item.url" :title="item.title">
       <img :src="featured_image"/>
     </a>

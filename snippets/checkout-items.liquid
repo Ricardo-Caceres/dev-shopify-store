@@ -44,9 +44,11 @@
 						{%- assign cart_total = item.price | times: item.quantity | plus: cart_total -%}
 					{% endif %}
 				</span>
+        {% if item.product.metafields.wildfox.variable_weight == 'true' %}
 				<span class="product__price__details product__price__details--unit">
 					( {{- item.product.metafields.wildfox.price_per_unit | money -}} / {{- item.product.metafields.wildfox.weight_unit | default: 'KG' -}} )
 				</span>
+        {% endif %}
 				<span class="product__price__details product__price__details--pieces">
 					{% if quantity_units_pieces != blank %}
 						{% assign quantity_plurialization = quantity_units_pieces | split: '-' | last | plus: 0 %}
