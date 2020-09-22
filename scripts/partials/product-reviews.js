@@ -39,6 +39,8 @@
   }
 
   // Global export and initialization
-  theme.ProductReviews = new ProductReviews();
+  if (document.querySelector('.js-product-reviews')) {
+    theme.ProductReviews = new ProductReviews();
+  }
 
 })(window.theme = window.theme || {}, jQuery);
