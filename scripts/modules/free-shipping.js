@@ -31,11 +31,8 @@
             }
 
             update_item.properties[SHIPPING_PROPERTY] = 'logged_in';
-
             deferred.push(theme.cart.change(update_item));
           }
-
-          console.log('this are the properties ' + item.properties.customer);
         });
       } else {
         theme.cart.content.items.forEach(item => {
@@ -45,8 +42,9 @@
               quantity: item.quantity,
               properties: item.properties || {}
             }
-            
+
             update_item.properties[SHIPPING_PROPERTY] = '';
+            deferred.push(theme.cart.change(update_item));
           }
         });
       }
