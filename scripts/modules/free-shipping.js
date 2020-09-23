@@ -1,7 +1,6 @@
 ((theme, $) => {
 
   const SHIPPING_PROPERTY = '_customer';
-  const SHIPPING_FREE = 'eligible';
 
 
   class FreeShipping {
@@ -18,7 +17,7 @@
 
     update_products(free_shipping) {
       let deferred = [];
-      let property_value = 'customer';
+      let property_value = '_customer';
 
       // Set shipping status on all items
       if(theme.shopify_customer) {
