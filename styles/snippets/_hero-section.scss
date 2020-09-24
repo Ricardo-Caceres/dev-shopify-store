@@ -4,6 +4,10 @@
     position: relative;
     z-index: 1;
 
+    @include mq($until: tablet) {
+      text-align: center;
+    }
+
     @include mq($from: tablet) {
       padding: 2.500em;
       margin: 0 auto;
