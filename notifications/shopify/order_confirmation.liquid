@@ -387,8 +387,8 @@
       }
 
       .delivery-block {
-        background-color: #3d3935;
-        color: #ffffff;
+        background-color: #ececec;
+        color: #3d3935;
         min-height: 95px;
         padding: 0 10px;
         min-width: 130px;
@@ -865,13 +865,67 @@
           </td>
         </tr>
         <tr class="delivery-estimate">
-          {% if attributes.fulfillment_type == 'ground' %}
+          {%- if attributes.fulfillment_type == 'ground' -%}
+            {%- assign eng_weekday = attributes.estimated_delivery | date: '%A' | downcase -%}
+            {%- assign eng_month = attributes.estimated_delivery | date: '%B' | downcase -%}
+            {%- assign day = attributes.estimated_delivery | date: '%d' -%}
+          {%- else -%}
+            {%- assign eng_weekday = attributes.availability_window_start | date: '%A' | downcase -%}
+            {%- assign eng_month = attributes.availability_window_start | date: '%B' | downcase -%}
+            {%- assign day = attributes.availability_window_start | date: '%d' -%}
+          {%- endif %}
+
+          {%- case eng_weekday -%}
+            {%- when 'monday' -%}
+              {%- assign weekday = 'Lunes' -%}
+            {%- when 'tuesday' -%}
+              {%- assign weekday = 'Martes' -%}
+            {%- when 'wednesday' -%}
+              {%- assign weekday = 'Miércoles' -%}
+            {%- when 'thursday' -%}
+              {%- assign weekday = 'Jueves' -%}
+            {%- when 'friday' -%}
+              {%- assign weekday = 'Viernes' -%}
+            {%- when 'saturday' -%}
+              {%- assign weekday = 'Sábado' -%}
+            {%- when 'sunday' -%}
+              {%- assign weekday = 'Domingo' -%}
+          {%- endcase -%}
+
+          {%- case eng_month -%}
+            {%- when 'january' -%}
+              {%- assign month = 'enero' -%}
+            {%- when 'february' -%}
+              {%- assign month = 'febrero' -%}
+            {%- when 'march' -%}
+              {%- assign month = 'marzo' -%}
+            {%- when 'april' -%}
+              {%- assign month = 'abril' -%}
+            {%- when 'may' -%}
+              {%- assign month = 'mayo' -%}
+            {%- when 'june' -%}
+              {%- assign month = 'junio' -%}
+            {%- when 'july' -%}
+              {%- assign month = 'julio' -%}
+            {%- when 'august' -%}
+              {%- assign month = 'agosto' -%}
+            {%- when 'september' -%}
+              {%- assign month = 'septiembre' -%}
+            {%- when 'october' -%}
+              {%- assign month = 'octubre' -%}
+            {%- when 'november' -%}
+              {%- assign month = 'noviembre' -%}
+            {%- when 'december' -%}
+              {%- assign month = 'diciembre' -%}
+          {%- endcase -%}
+
+          {%- if attributes.fulfillment_type == 'ground' -%}
             <td align="center" class="delivery-table__estimate-row" colspan="2">
               <p class="delivery-block">
                 <br/>
-                <span style="font-weight:300">{{ attributes.estimated_delivery | date: '%A' | t }}</span><br/>
-                <span style="font-weight:700;text-transform: uppercase;">{{ attributes.estimated_delivery | date: '%B' }}</span><br/>
-                <span style="font-weight:700; font-size: 21px;">{{ attributes.estimated_delivery | date: '%d' }}</span>
+                <span style="font-weight:300">{{ weekday }}</span><br/>
+                <span style="font-weight:700;text-transform: uppercase;">{{ month }}</span><br/>
+                <span style="font-weight:700; font-size: 21px;">{{ day }}</span>
                 <br/>&nbsp;
               </p>
             </td>
@@ -879,9 +933,9 @@
             <td align="right" class="delivery-table__estimate-row" colspan="1">
               <p class="delivery-block">
                 <br/>
-                <span style="font-weight:300">{{ attributes.availability_window_start | date: '%A' }}</span><br/>
-                <span style="font-weight:700;text-transform: uppercase;">{{ attributes.availability_window_start | date: '%B' }}</span><br/>
-                <span style="font-weight:700; font-size: 21px;">{{ attributes.availability_window_start | date: '%d' }}</span>
+                <span style="font-weight:300">{{ weekday }}</span><br/>
+                <span style="font-weight:700;text-transform: uppercase;">{{ month }}</span><br/>
+                <span style="font-weight:700; font-size: 21px;">{{ day }}</span>
                 <br/>&nbsp;
               </p>
             </td>
@@ -1151,7 +1205,7 @@
               <p class="customer-info-header">Dirección de entrega</p>
               <p class="customer-info-content">{{ shipping_address.first_name }} {{ shipping_address.last_name  }}</p>
               <p class="customer-info-content"> {{ shipping_address.street }}</p>
-              <p class="customer-info-content">{{ sshipping_address.city }} {{ shipping_address.country_code }} {{ shipping_address.zip }}</p>
+              <p class="customer-info-content">{{ shipping_address.city }} {{ shipping_address.country_code }} {{ shipping_address.zip }}</p>
               <p class="customer-info-content">{{ shipping_address.country }}</p>
             </td>
           {% endif %}
@@ -1193,7 +1247,7 @@
         <tr>
           <td class="customer-info__payment" colspan="2">
             <div class="cc-disclaimer">
-              <p class="customer-info__item-content">Por favor, ten en cuenta que algunos de nuestros productos son de peso variable, esto significa que te haremos una reserva temporal en tu tarjeta por {{ authorized_total | money }}. Una vez que los productos se envíen, el cargo a tu tarjeta se actualizará y cobraremos únicamente el valor del peso exacto de los productos de tu orden. El cargo final aparecerá en tu estado de cuenta con el nombre de CONEKTA.</p>
+              <p class="customer-info__item-content">Por favor, ten en cuenta que algunos de nuestros productos son de peso variable, esto significa que te haremos una reserva temporal en tu tarjeta por {{ authorized_total | money }}. Una vez que los productos se envíen, el cargo a tu tarjeta se actualizará y cobraremos únicamente el valor del peso exacto de los productos de tu orden. El cargo final aparecerá en tu estado de cuenta con el nombre de CONEKTA o PayPal.</p>
             </div>
           </td>
         </tr>
