@@ -7,6 +7,10 @@
   class ProductInventory {
     constructor() {
       this._inventory_store = {};
+
+      if(theme.customer.cart_store_id) {
+        this.getInventory(theme.customer.cart_store_id);
+      }
     }
 
     /**
@@ -73,5 +77,8 @@
     }
   }
 
-  theme.product_inventory = new ProductInventory();
+  $(() => {
+    theme.product_inventory = new ProductInventory();
+  })
+
 })(window.theme = window.theme || {}, jQuery);
