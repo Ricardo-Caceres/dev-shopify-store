@@ -8,24 +8,36 @@
     max-width: 1080px;
     margin: 0 auto;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    grid-gap: 4rem;
-    text-align: center;
+
+    @include mq($from: tablet) {
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 4rem;
+    }
   }
 
-  &__left--section {
-    text-align: left;
-  }
+  .account {
+    &__section--header {
+      color: $color-black;
+      margin-top: 0;
+    }
 
-  form .input-group {
-    width: 100%;
-    max-width: 350px;
-    margin: 0 auto;
-    margin-bottom: 10px;
-  }
+    &__main-title {
+      display: none;
+    }
 
-  .account__section--header {
-    color: $color-black;
-    margin-top: 0;
+    &__form--container {
+      text-align: center;
+
+      h2 {
+        display: block !important;
+      }
+
+      .input-group {
+        width: 100%;
+        max-width: 350px;
+        margin: 0 auto;
+        margin-bottom: 10px;
+      }
+    }
   }
 }
