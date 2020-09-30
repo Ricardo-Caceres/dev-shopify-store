@@ -1,0 +1,31 @@
+.account-campaigns {
+  padding: 3.125rem;
+  background: $color-neutral5;
+
+  &__section {
+    background-color: $color-white;
+    padding: 4rem;
+    max-width: 1080px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-gap: 4rem;
+    text-align: center;
+  }
+
+  &__left--section {
+    text-align: left;
+  }
+
+  form .input-group {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    margin-bottom: 10px;
+  }
+
+  .account__section--header {
+    color: $color-black;
+    margin-top: 0;
+  }
+}
