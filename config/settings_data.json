@@ -144,9 +144,9 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Platillos de la semana más deliciosos con meatme®",
-              "image": "shopify:\/\/shop_images\/02_Bistec_de_higado_RGB.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia?sort=shopify_products_recently_ordered_count_desc",
+              "title": "Para tus recetas <br>de la semana",
+              "image": "shopify:\/\/shop_images\/84007-383_-_Cubos_Diezmillo_Inspected_crudo-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia-1?sort=shopify_products_metaprice_asc",
               "button_text": "Ver más",
               "button_style": ""
             }
@@ -154,10 +154,10 @@
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Cerdo, un clásico para los platillos del día a día",
-              "image": "shopify:\/\/shop_images\/15_Filete_de_cerdo_con_salsa_de_pina_y_habanero.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/cerdo-tradicional?sort=shopify_products_recently_ordered_count_desc",
-              "button_text": "Ver productos",
+              "title": "Nuestras hamburguesas a un precio increíble",
+              "image": "shopify:\/\/shop_images\/05_Hamburguesa_RGB.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/hamburguesas?sort=shopify_products_metaprice_asc",
+              "button_text": "Ver más",
               "button_style": ""
             }
           }
@@ -176,15 +176,15 @@
           "1575394881504-0": {
             "type": "heading",
             "settings": {
-              "heading": "Nuestros productos <br>más vendidos",
+              "heading": "¡Las Águilas! Estamos por<br> llegar muy cerca de ustedes...",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Conócelos",
-              "button_link": "https:\/\/meatme.mx\/collections\/mas-vendidos-meatme%C2%AE?sort=shopify_products_title_desc",
+              "button_text": "Conoce todas nuestras sucursales",
+              "button_link": "shopify:\/\/pages\/encuentra-tu-tienda",
               "button_style": ""
             }
           }
@@ -194,8 +194,10 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/mas-vendidos.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner-tienda.jpg",
           "background_image_mb": "",
+          "section_height": 300,
+          "user_height": false,
           "background_alignment": "center",
           "background_color": "#fff",
           "fade_in": false,
@@ -211,10 +213,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Tan fresco como en la costa",
-          "featured_collection": "pescados",
-          "button_link": "https:\/\/meatme.mx\/collections\/pescados?sort=shopify_products_recently_ordered_count_desc",
-          "button_text": "Ver selección",
+          "title": "Los productos más buscados",
+          "featured_collection": "mas-buscados",
+          "button_link": "https:\/\/meatme.mx\/collections\/mas-buscados?sort=shopify_products_metaprice_asc",
+          "button_text": "Ver opciones",
           "button_style": "",
           "product_limit": 12,
           "slides_to_show": 4,
@@ -310,6 +312,8 @@
         "settings": {
           "background_image": "shopify:\/\/shop_images\/home-asadod-e-tira.jpg",
           "background_image_mb": "",
+          "section_height": 300,
+          "user_height": false,
           "background_alignment": "center",
           "background_color": "#fff",
           "fade_in": true,
@@ -388,7 +392,10 @@
         "settings": {
           "background_image": "shopify:\/\/shop_images\/banner-meatmeway.jpg",
           "background_image_mb": "",
+          "section_height": 300,
+          "user_height": false,
           "background_alignment": "center",
+          "background_alignment_mb": "center",
           "background_color": "#fff",
           "fade_in": true,
           "popout": false,
@@ -772,6 +779,8 @@
         "settings": {
           "background_image": "",
           "background_image_mb": "",
+          "section_height": 300,
+          "user_height": false,
           "background_alignment": "center",
           "background_color": "#fff",
           "fade_in": false,
@@ -783,13 +792,13 @@
       "announcement-bar": {
         "type": "announcement-bar",
         "settings": {
-          "announcement_bar": false,
-          "announcement_text_logged_in_right": "<p><strong>&iexcl;Bienvenid@!<\/strong><\/p>",
-          "announcement_text_logged_in_left": "<p>Has ingresado a tu cuenta<\/p>",
-          "announcement_text_logged_out_right": "<p>Ingresa a tu cuenta o registrate!<br><br><\/p>",
-          "announcement_text_logged_out_left": "<p>&iexcl;No te pierdas ninguna promoci&oacute;n!<\/p>",
+          "announcement_bar": true,
+          "announcement_text_logged_in_right": "",
+          "announcement_text_logged_in_left": "<p><strong>&iexcl;Ya puedes pagar en efectivo contra entrega!&nbsp;<\/strong><\/p>",
+          "announcement_text_logged_out_right": "",
+          "announcement_text_logged_out_left": "<p><strong>&iexcl;Ya puedes pagar en efectivo contra entrega!<\/strong><\/p>",
           "announcement_text_color": "light",
-          "announcement_bg_color": "",
+          "announcement_bg_color": "#ae242c",
           "hide_right_text": false,
           "hide_left_text": false
         }
@@ -820,21 +829,27 @@
         ],
         "settings": {}
       },
+      "collection__navigation": {
+        "type": "collection__navigation",
+        "settings": {
+          "menu": "collection-navigation"
+        }
+      },
       "1597412081240": {
         "type": "basic",
         "blocks": {
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "La hora del recreo nunca<br> fue tan deliciosa",
+              "heading": "¡Ya puedes pagar en <br>efectivo contra entrega!",
               "style": "hero"
             }
           },
           "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "Arma su lunch",
-              "button_link": "https:\/\/meatme.mx\/collections\/facil-y-delicioso?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Comienza a comprar",
+              "button_link": "https:\/\/meatme.mx\/collections\/all?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
           }
@@ -844,8 +859,10 @@
           "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/hamburguesas-regreso-a-clases.jpg",
+          "background_image": "shopify:\/\/shop_images\/020720_Wild_Fork_Foods_0696-_Fathers_Day_Desktop.jpg",
           "background_image_mb": "",
+          "section_height": 400,
+          "user_height": false,
           "background_alignment": "center",
           "background_color": "#fff",
           "fade_in": false,
@@ -854,24 +871,164 @@
           "light": true
         }
       },
-      "1597673856849": {
+      "1599139143364": {
         "type": "hero",
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/pollo-meatme.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/pollo-meatme-mobile.jpg",
+          "background_image": "shopify:\/\/shop_images\/ribeye_efdaaf27-9a33-4e01-b043-9b25c3a0acd2.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/ribeye-mobile_942a100f-a6e9-412d-be7b-1864264ef07c.jpg",
           "background_alignment": "center",
-          "height": 625,
+          "background_alignment_mb": "center",
+          "height": 500,
           "light": false,
-          "title": "Prueba nuestro Pollo para lucirte con tus recetas",
-          "text": "",
-          "button_text": "Pídelos aquí",
-          "button_link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+          "title": "Ribeye",
+          "text": "Disfruta del gran sabor <br>de nuestros productos",
+          "button_text": "Ver todos",
+          "button_link": "https:\/\/meatme.mx\/collections\/ribeye-2?sort=shopify_products_metaprice_asc",
           "button_style": ""
         }
+      },
+      "1599676670933": {
+        "type": "categories",
+        "blocks": {
+          "1599676679332": {
+            "type": "category",
+            "settings": {
+              "title": "Res",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/res",
+              "icon": "angus-beef"
+            }
+          },
+          "1599676826878": {
+            "type": "category",
+            "settings": {
+              "title": "Pollo y Aves",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/aves",
+              "icon": "chicken"
+            }
+          },
+          "1599676850266": {
+            "type": "category",
+            "settings": {
+              "title": "Cerdo",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/cerdo",
+              "icon": "pork"
+            }
+          },
+          "1599676870717": {
+            "type": "category",
+            "settings": {
+              "title": "Pescados y Mariscos",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/pescados",
+              "icon": "fish"
+            }
+          },
+          "1599676900249": {
+            "type": "category",
+            "settings": {
+              "title": "Platillos Listos",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/platillos-listos-2",
+              "icon": "pots"
+            }
+          },
+          "1599676938372": {
+            "type": "category",
+            "settings": {
+              "title": "Hamburguesas",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/hamburguesas",
+              "icon": "cooking-methods"
+            }
+          },
+          "1599676980567": {
+            "type": "category",
+            "settings": {
+              "title": "Acompañamientos",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/acompanamientos",
+              "icon": "sausage"
+            }
+          },
+          "1599676993199": {
+            "type": "category",
+            "settings": {
+              "title": "Exóticos",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/exoticos",
+              "icon": "emu"
+            }
+          },
+          "1599677016931": {
+            "type": "category",
+            "settings": {
+              "title": "Salsas y Condimentos",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/salsas-y-condimentos",
+              "icon": "sauce"
+            }
+          },
+          "1599677035890": {
+            "type": "category",
+            "settings": {
+              "title": "Frutas y Verduras",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/frutas-y-verduras",
+              "icon": "fruits-vegetable"
+            }
+          },
+          "1599677050257": {
+            "type": "category",
+            "settings": {
+              "title": "Postres",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/postres",
+              "icon": "pancakes"
+            }
+          },
+          "1599677062130": {
+            "type": "category",
+            "settings": {
+              "title": "Para el fuego",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/para-el-fuego",
+              "icon": "bbq"
+            }
+          },
+          "1599677082707": {
+            "type": "category",
+            "settings": {
+              "title": "Accesorios",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/accesorios",
+              "icon": "smoke"
+            }
+          }
+        },
+        "block_order": [
+          "1599676679332",
+          "1599676826878",
+          "1599676850266",
+          "1599676870717",
+          "1599676900249",
+          "1599676938372",
+          "1599676980567",
+          "1599676993199",
+          "1599677016931",
+          "1599677035890",
+          "1599677050257",
+          "1599677062130",
+          "1599677082707"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": [
-      "1597673856849",
+      "1599676670933",
+      "1599139143364",
       "1575395092740",
       "1597412081240",
       "1575391948725",
