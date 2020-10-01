@@ -144,9 +144,9 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Para tus recetas <br>de la semana",
-              "image": "shopify:\/\/shop_images\/84007-383_-_Cubos_Diezmillo_Inspected_crudo-opt.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia-1?sort=shopify_products_metaprice_asc",
+              "title": "Para platillos<br>típicos",
+              "image": "shopify:\/\/shop_images\/cerdo-cubos.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
               "button_text": "Ver más",
               "button_style": ""
             }
@@ -154,9 +154,9 @@
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Nuestras hamburguesas a un precio increíble",
-              "image": "shopify:\/\/shop_images\/05_Hamburguesa_RGB.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/hamburguesas?sort=shopify_products_metaprice_asc",
+              "title": "Siempre jugosas<br>y deliciosas",
+              "image": "shopify:\/\/shop_images\/80148-38---Hamburguesa-Angus_crudo-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/hamburguesas?sort=shopify_products_recently_ordered_count_desc",
               "button_text": "Ver más",
               "button_style": ""
             }
@@ -173,28 +173,36 @@
       "1575394881504": {
         "type": "basic",
         "blocks": {
+          "1601050668930": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/logo100kg_2.png",
+              "image_size": 175
+            }
+          },
           "1575394881504-0": {
             "type": "heading",
             "settings": {
-              "heading": "¡Las Águilas! Estamos por<br> llegar muy cerca de ustedes...",
+              "heading": "¡Participa y gana 100 kilos<br>de productos meatme®!",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Conoce todas nuestras sucursales",
-              "button_link": "shopify:\/\/pages\/encuentra-tu-tienda",
+              "button_text": "Descubre cómo aquí",
+              "button_link": "https:\/\/100kilosmeatme.com\/",
               "button_style": ""
             }
           }
         },
         "block_order": [
+          "1601050668930",
           "1575394881504-0",
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner-tienda.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner100kg_3.jpg",
           "background_image_mb": "",
           "section_height": 300,
           "user_height": false,
@@ -213,10 +221,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Los productos más buscados",
-          "featured_collection": "mas-buscados",
-          "button_link": "https:\/\/meatme.mx\/collections\/mas-buscados?sort=shopify_products_metaprice_asc",
-          "button_text": "Ver opciones",
+          "title": "Pollo meatme®, siempre nutritivo",
+          "featured_collection": "aves",
+          "button_link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+          "button_text": "Ver variedad",
           "button_style": "",
           "product_limit": 12,
           "slides_to_show": 4,
@@ -840,15 +848,15 @@
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "¡Ya puedes pagar en <br>efectivo contra entrega!",
+              "heading": "Los protagonistas de tus <br>mariscadas están en meatme®",
               "style": "hero"
             }
           },
           "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "Comienza a comprar",
-              "button_link": "https:\/\/meatme.mx\/collections\/all?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Compra aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
           }
@@ -858,9 +866,9 @@
           "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/020720_Wild_Fork_Foods_0696-_Fathers_Day_Desktop.jpg",
-          "background_image_mb": "",
-          "section_height": 400,
+          "background_image": "shopify:\/\/shop_images\/frutos-del-mar.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/frutos-del-mar-mobile.jpg",
+          "section_height": 450,
           "user_height": false,
           "background_alignment": "center",
           "background_color": "#fff",
@@ -873,15 +881,15 @@
       "1599139143364": {
         "type": "hero",
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/ribeye_efdaaf27-9a33-4e01-b043-9b25c3a0acd2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/ribeye-mobile_942a100f-a6e9-412d-be7b-1864264ef07c.jpg",
+          "background_image": "shopify:\/\/shop_images\/pulpa-bola-res.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/pulpa-bola-res-mobile.jpg",
           "background_alignment": "center",
           "height": 500,
           "light": false,
-          "title": "Ribeye",
-          "text": "Disfruta del gran sabor <br>de nuestros productos",
-          "button_text": "Ver todos",
-          "button_link": "https:\/\/meatme.mx\/collections\/ribeye-2?sort=shopify_products_metaprice_asc",
+          "title": "Tenemos productos de Res para cada día de la semana",
+          "text": "",
+          "button_text": "¡Pruébalos!",
+          "button_link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
           "button_style": ""
         }
       }
@@ -889,9 +897,9 @@
     "content_for_index": [
       "1599139143364",
       "1575395092740",
-      "1597412081240",
+      "1575394881504",
       "1575391948725",
-      "1575394881504"
+      "1597412081240"
     ]
   }
 }
