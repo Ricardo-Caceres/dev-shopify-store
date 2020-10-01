@@ -28,8 +28,8 @@
     &__form--container {
       text-align: center;
 
-      h2 {
-        display: block !important;
+      h2.mobile--hidden {
+        display: block;
       }
 
       .input-group {
