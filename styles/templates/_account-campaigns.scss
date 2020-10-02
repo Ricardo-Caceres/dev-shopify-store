@@ -4,7 +4,7 @@
 
   &__section {
     background-color: $color-white;
-    padding: 4rem;
+    padding: 1.5rem;
     max-width: 67.5rem;
     margin: 0 auto;
     display: grid;
@@ -19,6 +19,11 @@
     &__section--header {
       color: $color-black;
       margin-top: 0;
+      text-align: center;
+
+      @include mq($from: tablet) {
+        text-align: left;
+      }
     }
 
     &__main-title {
@@ -29,7 +34,7 @@
       text-align: center;
 
       h2.mobile--hidden {
-        display: block;
+        display: block !important;
       }
 
       .input-group {
