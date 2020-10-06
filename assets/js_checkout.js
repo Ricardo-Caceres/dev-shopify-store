@@ -2431,7 +2431,7 @@ if (theme && theme.template && theme.template.suffix === 'delivery') {
 					e.preventDefault();
 
 					var cart_attributes = void 0,
-					    basic_attributes = {
+					  basic_attributes = {
 						store_id: theme.shipping_schedule.store_id,
 						local_reservation_id: '', // Always clear local reservation id
 						note: $('#DeliveryNote').val() || ""
@@ -2513,7 +2513,7 @@ if (theme && theme.template && theme.template.suffix === 'delivery') {
 					// Generated the date and time slides based on the times
 					this.times.then(function (times) {
 						return _this17.generateSlides(times);
-					})
+					}).then(theme.inventory_check)
 					// Failed to load the times
 					.catch(function (e) {
 						$(_this17.settings.selectors.container).css('display', 'none').addClass('is-unavailable');
@@ -2950,7 +2950,7 @@ function bindCartBodyScroll() {
 			return;
 		}
 
-		checkInventory(theme.cart.content.attributes.store_id, theme.cart.content.items).then(function (cart_updates) {
+		theme.inventory_check = checkInventory(theme.cart.content.attributes.store_id, theme.cart.content.items).then(function (cart_updates) {
 			if (!cart_updates.length) {
 				theme.windowPickerSubmission.inventoryUpdate(true);
 				$('.js-active-date').click();
