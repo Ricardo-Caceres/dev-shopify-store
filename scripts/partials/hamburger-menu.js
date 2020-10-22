@@ -73,7 +73,6 @@
       document.body.addEventListener('click', (event) => {
         if (!container.contains(event.target)) {
           this.closeAll();
-          console.log('close all');
         }
       });
     }
