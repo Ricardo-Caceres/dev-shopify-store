@@ -1,236 +1,237 @@
 .account__section--login,
 .account__section--register,
 .account__section--reset-password {
-  padding: $gutter;
-  text-align: center;
-  background: $color-neutral5;
+	padding: $gutter;
+	text-align: center;
+	background: $color-neutral5;
 
-  @include mq-max($bp-md) {
-    padding: $gutter $half-gutter;
-  }
+	@include mq-max($bp-md) {
+		padding: $gutter $half-gutter;
+	}
 
-  .container {
-    display: flex;
-    padding: 50px;
-    justify-content: space-between;
-    max-width: 1080px;
-    margin: 0 auto;
-    flex-wrap: wrap;
+	.container {
+		display: flex;
+		padding: 50px;
+		justify-content: space-between;
+		max-width: 1080px;
+		margin: 0 auto;
+		flex-wrap: wrap;
 
-    @include mq-max($bp-md) {
-      display: block;
-      padding: 0px;
-    }
-  }
+		@include mq-max($bp-md) {
+			display: block;
+			padding: 0px;
+		}
+	}
 
-  .errors {
-    color: $color-accent;
-  }
+	.errors {
+		color: $color-accent;
+	}
 
-  .account__address form .input-group {
-    width: 100%;
-    max-width: 350px;
-    margin: 0 auto;
-    margin-bottom: 10px;
-  }
+	.account__address form .input-group {
+		width: 100%;
+		max-width: 350px;
+		margin: 0 auto;
+		margin-bottom: 10px;
+	}
 
-  .btn--login {
-    font-size: 1.2rem;
-    min-width: 144px;
-    padding: 14px;
-  }
+	.btn--login {
+		font-size: 1.2rem;
+		min-width: 144px;
+		padding: 14px;
+	}
 
-  .account__address form .input-group input:focus ~ label, .account__address form .input-group .has-content ~ label {
-    font-size: 1.1rem;
-  }
+	.account__address form .input-group input:focus ~ label,
+	.account__address form .input-group .has-content ~ label {
+		font-size: 1.1rem;
+	}
 }
 
 .account__section--reset-password {
-  input[type=submit],
-  button[type=submit] {
-    margin-top: 50px;
-  }
-  .account__form {
-    margin: 30px 0;
-  }
-  .container {
-    justify-content: center;
-  }
-  .reset-password-success,
-  .reset-password-fail {
-    display: none;
-  }
+	input[type='submit'],
+	button[type='submit'] {
+		margin-top: 50px;
+	}
+	.account__form {
+		margin: 30px 0;
+	}
+	.container {
+		justify-content: center;
+	}
+	.reset-password-success,
+	.reset-password-fail {
+		display: none;
+	}
 }
 
 main.login,
 main.register,
 main.reset_password {
-  display: block;
-  padding: 0;
-  margin-top: 115px;
+	display: block;
+	padding: 0;
+	margin-top: 115px;
 }
 
 .login__tabs {
-  display: flex;
+	display: flex;
 
-  &-button {
-    background-color: $color-white;
-    flex-basis: 50%;
-    border: 0;
-    min-width: auto;
-    line-height: 32px;
-    padding: 10px 20px;
+	&-button {
+		background-color: $color-white;
+		flex-basis: 50%;
+		border: 0;
+		min-width: auto;
+		line-height: 32px;
+		padding: 10px 20px;
 
-    &-header {
-      margin: 0;
-      font-size: 0.875rem;
-    }
+		&-header {
+			margin: 0;
+			font-size: 0.875rem;
+		}
 
-    &:not(.active) {
-      background-color: $color-neutral5;
+		&:not(.active) {
+			background-color: $color-neutral5;
 
-      .login__tabs-button-header {
-        color: $color-white;
-      }
-    }
-  }
-
+			.login__tabs-button-header {
+				color: $color-white;
+			}
+		}
+	}
 }
 
 .account__form {
-  width: calc(50% - 10px);
-  padding: 70px 0 55px;
-  background: $color-white;
+	width: calc(50% - 10px);
+	padding: 70px 0 55px;
+	background: $color-white;
 
-  @include mq-max($bp-md) {
-    width: auto;
-    padding: 70px 20px 30px;
-  }
+	@include mq-max($bp-md) {
+		width: auto;
+		padding: 70px 20px 30px;
+	}
 }
 
 .account__form--login {
-  @include mq-max($bp-md) {
-    margin-top: 0px;
-  }
+	@include mq-max($bp-md) {
+		margin-top: 0px;
+	}
 }
 
 .account__form--recovery-container {
-  display: none;
+	display: none;
 }
 
 .account__form--recovery-link {
-  margin-top: 13px;
-  margin-bottom: 50px;
+	margin-top: 13px;
+	margin-bottom: 50px;
 
-  & > a {
-    font-size: 1.2rem;
-  }
+	& > a {
+		font-size: 1.2rem;
+	}
 }
 
 .account__form--show-recovery {
-  .account__form--recovery-container {
-    display: block;
-  }
-  .account__form--login-container {
-    display: none;
-  }
+	.account__form--recovery-container {
+		display: block;
+	}
+	.account__form--login-container {
+		display: none;
+	}
 }
 
 .login__form-recovery-buttons {
-  display: flex;
-  max-width: 350px;
-  margin: 24px auto;
-  justify-content: space-between;
+	display: flex;
+	max-width: 350px;
+	margin: 24px auto;
+	justify-content: space-between;
 
-  &:before,
-  &:after {
-    content: '';
-    display: block;
-  }
+	&:before,
+	&:after {
+		content: '';
+		display: block;
+	}
 }
 
 .account__form {
-  &-subtitle {
-    max-width: 350px;
-    margin: 30px auto;
-    font-size: 14px;
-  }
+	&-subtitle,
+	.reset-password-success {
+		max-width: 350px;
+		margin: 30px auto;
+		font-size: 14px;
+	}
 
-  &--policy,
-  &--newsletter {
-    display: grid;
-    grid-template-columns: 5% auto;
-    justify-content: flex-start;
-    align-items: center;
-    text-align: left;
-    max-width: 21.785rem;
-    margin: 1.125rem auto;
+	&--policy,
+	&--newsletter {
+		display: grid;
+		grid-template-columns: 5% auto;
+		justify-content: flex-start;
+		align-items: center;
+		text-align: left;
+		max-width: 21.785rem;
+		margin: 1.125rem auto;
 
-    input[type=checkbox]:checked + label:before,
-    input[type=checkbox]:not(:checked) + label:before {
-      top: 50%;
-      transform: translateY(-50%);
-    }
+		input[type='checkbox']:checked + label:before,
+		input[type='checkbox']:not(:checked) + label:before {
+			top: 50%;
+			transform: translateY(-50%);
+		}
 
-    input[type=checkbox]:checked + label:after,
-    input[type=checkbox]:not(:checked) + label:after {
-      transform: translateY(43%);
-    }
+		input[type='checkbox']:checked + label:after,
+		input[type='checkbox']:not(:checked) + label:after {
+			transform: translateY(43%);
+		}
 
-    input[type=checkbox]:checked + label,
-    input[type=checkbox]:not(:checked) + label {
-      line-height: 0.9375rem;
-      text-align: left;
-      padding-left: 2.625rem;
-    }
+		input[type='checkbox']:checked + label,
+		input[type='checkbox']:not(:checked) + label {
+			line-height: 0.9375rem;
+			text-align: left;
+			padding-left: 2.625rem;
+		}
 
-    &-copy {
-      font-size: 1.1rem;
-      line-height: normal;
-    }
-  }
+		&-copy {
+			font-size: 1.1rem;
+			line-height: normal;
+		}
+	}
 
-  &--newsletter {
-    margin-bottom: 2.429em;;
-  }
+	&--newsletter {
+		margin-bottom: 2.429em;
+	}
 }
 
 // Set the default open tab on mobile
 @include mq-max($bp-md) {
-  .js-login-page:not(.login--register_page) .account__form--register {
-    display: none;
-  }
+	.js-login-page:not(.login--register_page) .account__form--register {
+		display: none;
+	}
 
-  .js-login-page.login--register_page .account__form--login {
-    display: none;
-  }
+	.js-login-page.login--register_page .account__form--login {
+		display: none;
+	}
 }
 
 // Account Login Header
 .account__section--header {
-  color: $color-white;
-  margin-top: 50px;
+	color: $color-white;
+	margin-top: 50px;
 
-  @include mq-max($bp-md) {
-    margin: 0 0 50px;
-  }
+	@include mq-max($bp-md) {
+		margin: 0 0 50px;
+	}
 }
 
 .account__icon {
-  background: $color-white;
-  border-radius: 100%;
+	background: $color-white;
+	border-radius: 100%;
 }
 
 .account__title {
-  margin: 5px 0 10px;
+	margin: 5px 0 10px;
 }
 
 .account__subtitle {
-  max-width: 485px;
-  margin: 0 auto;
+	max-width: 485px;
+	margin: 0 auto;
 }
 
 // Account Login Footer
 .account__cta-footer {
-  margin: 25px 0 70px;
+	margin: 25px 0 70px;
 }
