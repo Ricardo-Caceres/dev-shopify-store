@@ -151,7 +151,7 @@ main.reset_password {
 
 .account__form {
   &-subtitle,
-  .reset-password-success
+  .reset-password-success,
   .errors {
     max-width: 350px;
     margin: 30px auto;
