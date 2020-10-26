@@ -40,14 +40,15 @@
     padding: 14px;
   }
 
-  .account__address form .input-group input:focus ~ label, .account__address form .input-group .has-content ~ label {
+  .account__address form .input-group input:focus ~ label,
+  .account__address form .input-group .has-content ~ label {
     font-size: 1.1rem;
   }
 }
 
 .account__section--reset-password {
-  input[type=submit],
-  button[type=submit] {
+  input[type='submit'],
+  button[type='submit'] {
     margin-top: 50px;
   }
   .account__form {
@@ -94,7 +95,6 @@ main.reset_password {
       }
     }
   }
-
 }
 
 .account__form {
@@ -150,7 +150,9 @@ main.reset_password {
 }
 
 .account__form {
-  &-subtitle {
+  &-subtitle,
+  .reset-password-success,
+  .errors {
     max-width: 350px;
     margin: 30px auto;
     font-size: 14px;
@@ -166,19 +168,19 @@ main.reset_password {
     max-width: 21.785rem;
     margin: 1.125rem auto;
 
-    input[type=checkbox]:checked + label:before,
-    input[type=checkbox]:not(:checked) + label:before {
+    input[type='checkbox']:checked + label:before,
+    input[type='checkbox']:not(:checked) + label:before {
       top: 50%;
       transform: translateY(-50%);
     }
 
-    input[type=checkbox]:checked + label:after,
-    input[type=checkbox]:not(:checked) + label:after {
+    input[type='checkbox']:checked + label:after,
+    input[type='checkbox']:not(:checked) + label:after {
       transform: translateY(43%);
     }
 
-    input[type=checkbox]:checked + label,
-    input[type=checkbox]:not(:checked) + label {
+    input[type='checkbox']:checked + label,
+    input[type='checkbox']:not(:checked) + label {
       line-height: 0.9375rem;
       text-align: left;
       padding-left: 2.625rem;
@@ -191,7 +193,7 @@ main.reset_password {
   }
 
   &--newsletter {
-    margin-bottom: 2.429em;;
+    margin-bottom: 2.429em;
   }
 }
 
