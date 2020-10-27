@@ -65,8 +65,14 @@
             this.bindCloseAll(element);
             break;
           case 'toggle':
-              this.bindToggleAction(element, menu.menu);
-              break;
+            this.bindToggleAction(element, menu.menu);
+            break;
+        }
+      });
+
+      document.body.addEventListener('click', (event) => {
+        if (!container.contains(event.target)) {
+          this.closeAll();
         }
       });
     }

@@ -28,12 +28,12 @@
   &__content {
     position: relative;
     margin: 0 auto;
-    padding: 11.250em 0;
+    padding: 5rem 0;
     width: 100%;
     max-width: 84.375em;
 
     @include mq($from: tablet) {
-      padding: 4.375em 0 6.250em;
+      padding: 4.375em 0 6.25em;
     }
   }
 
@@ -42,12 +42,12 @@
     font-weight: 500;
     line-height: 1.42;
     margin: 0 0 2.188rem;
-    padding: 0 1.250em;
+    padding: 0 1.25em;
     position: relative;
     z-index: 1;
 
     @include mq($from: tablet) {
-      font-size: 2.250em;
+      font-size: 2.25em;
       line-height: 1.39;
       margin-bottom: 2.5rem;
     }
@@ -59,7 +59,7 @@
 
     @include mq($until: mobile-w) {
       padding-right: 0;
-      margin-left: -6.250em;
+      margin-left: -6.25em;
     }
 
     @include mq($from: tablet, $until: laptop-l) {

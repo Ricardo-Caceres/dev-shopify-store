@@ -33,8 +33,11 @@
       this.main.style.paddingTop = this.announcementHeight + 'px';
       this.windowHeight = window.innerHeight;
       this.headerHeight = this.header.offsetHeight;
-      this.megaMenu.style.top = this.headerHeight + 'px';
-      this.megaMenu.style.maxHeight = (this.windowHeight - this.headerHeight) + 'px';
+
+      if (window.screen.width >= 720) {
+        this.megaMenu.style.top = this.headerHeight + 'px';
+        this.megaMenu.style.maxHeight = (this.windowHeight - this.headerHeight) + 'px';
+      }
 
       this.run();
     }
@@ -92,24 +95,28 @@
       }
     }
 
-    hideElements(body, announcement, header) {
+    hideElements(body) {
       body.classList.add('user-hidden-announcement');
       body.classList.remove('announcement-is-active');
       this.announcementHeight = 0;
       this.main.style.paddingTop = this.announcementHeight + 'px';
       this.headerHeight = this.header.offsetHeight;
       this.flyoutMenu.style.top = this.headerHeight + 'px';
-      this.megaMenu.style.top = this.headerHeight + 'px';
+      if (window.screen.width >= 720) {
+        this.megaMenu.style.top = this.headerHeight + 'px';
+      }
     }
 
-    showElements(body, announcement, header) {
+    showElements(body) {
       body.classList.remove('user-hidden-announcement');
       body.classList.add('announcement-is-active');
       this.announcementHeight = this.announcementBar.offsetHeight;
       this.main.style.paddingTop = this.announcementHeight + 'px';
       this.headerHeight = this.header.offsetHeight;
       this.flyoutMenu.style.top = this.headerHeight + 'px';
-      this.megaMenu.style.top = this.headerHeight + 'px';
+      if (window.screen.width >= 720) {
+        this.megaMenu.style.top = this.headerHeight + 'px';
+      }
     }
 
     handlers() {
