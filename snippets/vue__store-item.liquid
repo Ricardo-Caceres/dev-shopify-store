@@ -15,7 +15,7 @@
 
       <div class="store__actions">
         <div class="store__buttons js-content-buttons">
-          <a :href="directionLink" class="store__button store__button--directions" target="_blank" title="Get Directions">
+          <a :href="directionLink" class="store__button store__button--directions" target="_blank" title="{{ 'find_a_store.listing.directions_button_text' | t }}">
             {% include 'icon' with 'direction' %}
             <span>{{ 'find_a_store.listing.directions_button_text' | t }}</span>
           </a>
