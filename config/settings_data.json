@@ -68,7 +68,7 @@
             "type": "menu",
             "settings": {
               "title": "Productos",
-              "subtitle": "<p>&iexcl;Prueba nuestra deliciosa variedad!<\/p>",
+              "subtitle": "<p>¡Prueba nuestra deliciosa variedad!<\/p>",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/basket-for-button.svg?1607",
               "featured": "mega-menu-featured",
               "main": "mega-menu-main"
@@ -78,7 +78,7 @@
             "type": "link",
             "settings": {
               "title": "Tiendas",
-              "subtitle": "<p>Encuentra tu tienda&nbsp;m&aacute;s cercana<\/p>",
+              "subtitle": "<p>Encuentra tu tienda más cercana<\/p>",
               "url": "shopify:\/\/pages\/encuentra-tu-tienda",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/directions.svg?1607"
             }
@@ -87,7 +87,7 @@
             "type": "link",
             "settings": {
               "title": "Cómo comprar",
-              "subtitle": "<p><\/p>\n<p>Entrega a domicilio o recolecta en tienda<\/p>",
+              "subtitle": "<p><\/p><p>Entrega a domicilio o recolecta en tienda<\/p>",
               "url": "shopify:\/\/pages\/como-comprar",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Screen_Shot_2020-01-28_at_11.36.26_AM.png"
             }
@@ -144,20 +144,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Prueba nuestras<br>costillas",
-              "image": "shopify:\/\/shop_images\/80022-280_-_Costilla_ST_Louis_de_Cerdo_crudo_opt_61190380-114e-431b-b542-387661a2b61d.png",
-              "link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_metaprice_asc",
-              "button_text": "Ver más",
+              "title": "¡No pueden faltar!",
+              "image": "shopify:\/\/shop_images\/80148-38---Hamburguesa-Angus_crudo-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/hamburguesas?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Hamburguesas",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Y los deliciososos acompañamientos",
-              "image": "shopify:\/\/shop_images\/80126-16_-_Longaniza_crudo.jpg",
+              "title": "¿Un antojo?",
+              "image": "shopify:\/\/shop_images\/80122-12---Chorizo-Tipo-Ranchero_crudo-opt.jpg",
               "link": "https:\/\/meatme.mx\/collections\/acompanamientos?sort=shopify_products_title_asc",
-              "button_text": "Ver más",
+              "button_text": "Acompañamientos",
               "button_style": ""
             }
           }
@@ -173,33 +173,33 @@
       "1575394881504": {
         "type": "basic",
         "blocks": {
-          "1575394881504-0": {
+          "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "Tenemos productos de Res<br> para cada día de la semana",
+              "heading": "¿Tienes listo el asador?<br>Disfruta nuestros cortes más deliciosos",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Compra aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
-              "button_style": ""
+              "button_text": "Cómpralos aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/res-asado?sort=shopify_products_recently_ordered_count_desc",
+              "button_style": "secondary"
             }
           }
         },
         "block_order": [
-          "1575394881504-0",
+          "1602771122729",
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/picana_1.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/picana_mov_1.jpg",
-          "section_height": 200,
+          "background_image": "shopify:\/\/shop_images\/cortes-meatme_2449914a-fffb-46bc-b5e3-18eedc5c5449.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/cortes-meatme_mobile.jpg",
+          "section_height": 275,
           "user_height": false,
           "background_alignment": "center",
-          "background_color": "#fff",
+          "background_color": "#ffffff",
           "fade_in": false,
           "popout": false,
           "parallax": false,
@@ -213,10 +213,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Los clásicos de temporada llegaron a meatme®",
-          "featured_collection": "productos-de-temporada",
-          "button_link": "https:\/\/meatme.mx\/collections\/productos-de-temporada?sort=shopify_products_metaprice_asc",
-          "button_text": "Ver selección",
+          "title": "Para después de comer",
+          "featured_collection": "postres",
+          "button_link": "https:\/\/meatme.mx\/collections\/postres?sort=shopify_products_recently_ordered_count_desc",
+          "button_text": "Ver postres",
           "button_style": "",
           "product_limit": 12,
           "slides_to_show": 4,
@@ -794,9 +794,9 @@
         "settings": {
           "announcement_bar": true,
           "announcement_text_logged_in_right": "",
-          "announcement_text_logged_in_left": "<p><strong>&iexcl;Ya puedes pagar&nbsp;en efectivo contra entrega!<\/strong><\/p>",
+          "announcement_text_logged_in_left": "<p><strong>¡Ya puedes pagar en efectivo contra entrega!<\/strong><\/p>",
           "announcement_text_logged_out_right": "",
-          "announcement_text_logged_out_left": "<p><strong>&iexcl;Ya puedes pagar&nbsp;en&nbsp;efectivo contra entrega!<\/strong><\/p>",
+          "announcement_text_logged_out_left": "<p><strong>¡Ya puedes pagar en efectivo contra entrega!<\/strong><\/p>",
           "announcement_text_color": "light",
           "announcement_bg_color": "#7b1b21",
           "hide_right_text": false,
@@ -841,15 +841,15 @@
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "Tenemos hamburguesas<br> hechas con los mejores cortes",
+              "heading": "Sorpréndete con el sabor<br>de nuestras costillas de cerdo",
               "style": "hero"
             }
           },
           "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver opciones",
-              "button_link": "https:\/\/meatme.mx\/collections\/hamburguesas?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "¡Pruébalas ya!",
+              "button_link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
           }
@@ -859,12 +859,12 @@
           "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/hamburguesas_54fa04b4-85ba-44d0-a74e-c65fec535b2d.jpg",
-          "background_image_mb": "",
+          "background_image": "shopify:\/\/shop_images\/costillas-de-cerdo_2.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/costillas-de-cerdo_2_mob.jpg",
           "section_height": 450,
           "user_height": false,
           "background_alignment": "center",
-          "background_color": "#fff",
+          "background_color": "#ffffff",
           "fade_in": false,
           "popout": false,
           "parallax": false,
@@ -877,7 +877,7 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "¡Hola, Las Águilas! Te esperamos<br> en nuestra nueva tienda en CDMX.",
+              "heading": "¡Nos vemos en nuestra<br>nueva tienda en Avenida Toluca!",
               "style": "hero"
             }
           },
@@ -896,11 +896,10 @@
         ],
         "settings": {
           "background_image": "shopify:\/\/shop_images\/banner-tienda.jpg",
-          "background_image_mb": "",
           "section_height": 300,
           "user_height": false,
           "background_alignment": "center",
-          "background_color": "#fff",
+          "background_color": "#ffffff",
           "fade_in": false,
           "popout": false,
           "parallax": false,
