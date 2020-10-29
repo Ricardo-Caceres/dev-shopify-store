@@ -2395,6 +2395,7 @@ if (theme && theme.template && theme.template.suffix === 'delivery') {
 		};
 
 		theme.windowPickerSubmission = new WindowSubmission();
+		theme.inventory_check = $.Deferred()
 
 		var DatePickerGenerator = function () {
 			function DatePickerGenerator(options) {
@@ -2976,6 +2977,6 @@ function bindCartBodyScroll() {
 			});
 		}, function() {
 			theme.windowPickerSubmission.inventoryUpdate(true);
-		});
+		}).always(() => theme.inventory_check.resolve());
 	});
 })(window.theme = window.theme || {}, jQuery);
