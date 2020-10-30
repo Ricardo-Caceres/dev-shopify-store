@@ -2395,7 +2395,7 @@ if (theme && theme.template && theme.template.suffix === 'delivery') {
 		};
 
 		theme.windowPickerSubmission = new WindowSubmission();
-		theme.inventory_check = $.Deferred()
+		theme.inventory_check = $.Deferred();
 
 		var DatePickerGenerator = function () {
 			function DatePickerGenerator(options) {
@@ -2514,7 +2514,7 @@ if (theme && theme.template && theme.template.suffix === 'delivery') {
 					// Generated the date and time slides based on the times
 					this.times.then(function (times) {
 						return _this17.generateSlides(times);
-					}).then(theme.inventory_check)
+					}).then(function() { return theme.inventory_check; })
 					// Failed to load the times
 					.catch(function (e) {
 						$(_this17.settings.selectors.container).css('display', 'none').addClass('is-unavailable');
@@ -2951,7 +2951,7 @@ function bindCartBodyScroll() {
 			return;
 		}
 
-		theme.inventory_check = checkInventory(theme.cart.content.attributes.store_id, theme.cart.content.items).then(function (cart_updates) {
+		checkInventory(theme.cart.content.attributes.store_id, theme.cart.content.items).then(function (cart_updates) {
 			if (!cart_updates.length) {
 				theme.windowPickerSubmission.inventoryUpdate(true);
 				$('.js-active-date').click();
@@ -2977,6 +2977,6 @@ function bindCartBodyScroll() {
 			});
 		}, function() {
 			theme.windowPickerSubmission.inventoryUpdate(true);
-		}).always(() => theme.inventory_check.resolve());
+		}).always(() => { theme.inventory_check.resolve(); });
 	});
 })(window.theme = window.theme || {}, jQuery);
