@@ -871,7 +871,7 @@ section.account__main {
     transition: $transition;
     text-align: center;
     z-index: 2;
-    transition-property: transform, opacity, top;
+    transition-property: transform, opacity;
 
     @include mq($from: tablet-w) {
       display: block;
