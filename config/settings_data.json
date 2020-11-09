@@ -144,20 +144,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "¡No pueden faltar!",
-              "image": "shopify:\/\/shop_images\/80148-38---Hamburguesa-Angus_crudo-opt.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/hamburguesas?sort=shopify_products_recently_ordered_count_desc",
-              "button_text": "Hamburguesas",
+              "title": "Elige tu pieza favorita",
+              "image": "shopify:\/\/shop_images\/80329-234_-_Pierna_de_Pollo_con_piel_ABF_crudo-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_metaprice_asc",
+              "button_text": "Compra Pollo",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "¿Un antojo?",
-              "image": "shopify:\/\/shop_images\/80122-12---Chorizo-Tipo-Ranchero_crudo-opt.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/acompanamientos?sort=shopify_products_title_asc",
-              "button_text": "Acompañamientos",
+              "title": "Prepara platillos deliciosos",
+              "image": "shopify:\/\/shop_images\/80007-395_-_Carne_Picada_Pulpa_Bola_Inspected_crudo-opt2.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia-1?sort=shopify_products_metaprice_asc",
+              "button_text": "Compra Res",
               "button_style": ""
             }
           }
@@ -176,26 +176,33 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "¿Tienes listo el asador?<br>Disfruta nuestros cortes más deliciosos",
+              "heading": "Tenemos todo para tu parrillada",
               "style": "hero"
+            }
+          },
+          "e905296a-6b6d-4ccc-9ec3-7c7a62a7241c": {
+            "type": "paragraph",
+            "settings": {
+              "paragraph": "Compra todo lo que necesitas para tu parrillada del fin de semana en un solo lugar"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Cómpralos aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/res-asado?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Ver productos",
+              "button_link": "https:\/\/meatme.mx\/collections\/res-asado?sort=shopify_products_metaprice_asc",
               "button_style": "secondary"
             }
           }
         },
         "block_order": [
           "1602771122729",
+          "e905296a-6b6d-4ccc-9ec3-7c7a62a7241c",
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/cortes-meatme_2449914a-fffb-46bc-b5e3-18eedc5c5449.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/cortes-meatme_mobile.jpg",
+          "background_image": "shopify:\/\/shop_images\/resasado-5nov-desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/resasado-5nov.jpg",
           "section_height": 275,
           "user_height": false,
           "background_alignment": "center",
@@ -213,10 +220,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Para después de comer",
-          "featured_collection": "postres",
-          "button_link": "https:\/\/meatme.mx\/collections\/postres?sort=shopify_products_recently_ordered_count_desc",
-          "button_text": "Ver postres",
+          "title": "Prepárate para este fin de año",
+          "featured_collection": "productos-de-temporada",
+          "button_link": "https:\/\/meatme.mx\/collections\/productos-de-temporada?sort=shopify_products_metaprice_asc",
+          "button_text": "Comprar",
           "button_style": "",
           "product_limit": 12,
           "slides_to_show": 4,
@@ -301,7 +308,7 @@
           "1595348841942": {
             "type": "heading",
             "settings": {
-              "heading": "Cómo funciona",
+              "heading": "¿Cómo comprar?",
               "style": "hero"
             }
           }
@@ -311,12 +318,11 @@
         ],
         "settings": {
           "background_image": "shopify:\/\/shop_images\/home-asadod-e-tira.jpg",
-          "background_image_mb": "",
-          "section_height": 300,
+          "section_height": 275,
           "user_height": false,
           "background_alignment": "center",
-          "background_color": "#fff",
-          "fade_in": true,
+          "background_color": "#ffffff",
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
@@ -325,49 +331,42 @@
       "how-it-works-content": {
         "type": "how-it-works-content",
         "blocks": {
-          "1576857098819": {
-            "type": "two-text-block",
-            "settings": {
-              "title": "Ingresa tu código postal",
-              "subtitle": "",
-              "blog-text": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/como_funciona_icon_4.png?v=1577987885\">\n\n<span style=\"line-height:1.5em;\">Ingresa el código postal de tu dirección de entrega para poder ofrecerte una mejor entrega.<\/span>",
-              "title-2": "Agrega a tu carrito",
-              "subtitle-2": "",
-              "blog-text-2": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/como_funciona_icon_3.png?v=1577987886\">\n\n<span style=\"line-height:1.5em;\">Comienza a agregar los productos de nuestra deliciosa variedad a tu carrito de compra.<\/span>"
-            }
-          },
-          "1577985445250": {
-            "type": "two-text-block",
-            "settings": {
-              "title": "Escoge el tipo de entrega",
-              "subtitle": "",
-              "blog-text": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/como_funciona_icon_1.png?v=1577987885\">\n\n<span style=\"line-height:1.5em;\">Puedes escoger entre nuestras dos opciones:<br><br>\n<b>Entrega a domicilio:<\/b> con nuestro envío sin costo puedes recibir tu pedido a domicilio en el horario que prefieras.<br><br>\n<b>Entrega en tienda:<\/b> si lo prefieres puedes recogerlo en la tienda más cercana a tu código postal.<\/span>",
-              "title-2": "Realiza tu pago",
-              "subtitle-2": "",
-              "blog-text-2": "<img src=\"https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/como_funciona_icon_2.png?v=1577987885\">\n\n<span style=\"line-height:1.5em;\">Puedes pagar via PayPal, tarjeta de débito o crédito.<br><br>\nTen en cuenta que algunos de nuestros productos son de <strong>peso variable<\/strong>, esto significa que te haremos una reserva temporal en tu tarjeta. Una vez que los productos se envíen, el cargo a tu tarjeta se actualizará y cobraremos únicamente el valor del peso exacto de los productos de tu orden. Esto lo podrás revisar en tu estado de cuenta bancario.<span><\/span><\/span>"
-            }
-          },
           "1576857065123": {
             "type": "map-block",
             "settings": {
-              "title": "Ubica tu tienda",
+              "title": "¿Cómo comprar?",
               "background_color": "#f0f0f0",
               "light": false,
-              "map_image": "shopify:\/\/shop_images\/tienda_1.jpg",
-              "map_side": "left",
-              "heading": "Ubica tu tienda",
+              "map_image": "shopify:\/\/shop_images\/como-comprar-video-still.jpg",
+              "map_side": "right",
+              "heading": "¿Cómo comprar en meatme.mx?",
               "subtitle": "",
-              "paragraph": "<span style=\"line-height:1.5em;\">Si lo prefieres también puedes comprar en nuestras tiendas alrededor de toda la ciudad. Encuentra la tienda más cercana a tu domicilio.<\/span>",
-              "button_text": "Búscala aquí",
-              "button_link": "shopify:\/\/pages\/encuentra-tu-tienda",
+              "paragraph": "<span style=\"line-height:1.5em;\">¡No salgas de casa! Haz tu pedido desde nuestro sitio, aquí te decimos cómo hacerlo. <\/span>",
+              "button_text": "Ver video",
+              "button_link": "https:\/\/www.youtube.com\/watch?v=3ZPP5eXgEG8&feature=youtu.be",
               "button_style": "primary--light"
+            }
+          },
+          "64ff8f82-0fbc-456d-a288-5a9aeb2b2e48": {
+            "type": "map-block",
+            "settings": {
+              "title": "Regístrate en mymeatme®",
+              "background_color": "#ffffff",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/mymeatme-como-comprar_5.jpg",
+              "map_side": "left",
+              "heading": "Disfruta de los beneficios de nuestro programa de lealtad",
+              "subtitle": "",
+              "paragraph": "Envíos gratis, historial de tus compras, contenido exclusivo y mucho más.",
+              "button_text": "Regístrate aquí",
+              "button_link": "shopify:\/\/pages\/mymeatme",
+              "button_style": "primary"
             }
           },
           "1576857313458": {
             "type": "basic-block",
             "settings": {
               "background_image": "shopify:\/\/shop_images\/banner-comienza-a-comprar.jpg",
-              "background_image_mb": "",
               "background_alignment": "center",
               "light": true,
               "title": "Comienza a comprar",
@@ -378,13 +377,12 @@
           }
         },
         "block_order": [
-          "1576857098819",
-          "1577985445250",
           "1576857065123",
+          "64ff8f82-0fbc-456d-a288-5a9aeb2b2e48",
           "1576857313458"
         ],
         "settings": {
-          "enable_top_view_menu": false
+          "enable_top_view_menu": true
         }
       },
       "our-story-header": {
@@ -791,7 +789,7 @@
       "announcement-bar": {
         "type": "announcement-bar",
         "settings": {
-          "announcement_bar": true,
+          "announcement_bar": false,
           "announcement_text_logged_in_right": "",
           "announcement_text_logged_in_left": "<p><strong>¡Ya puedes pagar en efectivo contra entrega!<\/strong><\/p>",
           "announcement_text_logged_out_right": "",
@@ -840,15 +838,15 @@
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "Sorpréndete con el sabor<br>de nuestras costillas de cerdo",
+              "heading": "Prueba el gran sabor de nuestras costillas",
               "style": "hero"
             }
           },
           "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "¡Pruébalas ya!",
-              "button_link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Pide las tuyas",
+              "button_link": "https:\/\/meatme.mx\/collections\/costillas-1?sort=shopify_products_metaprice_asc",
               "button_style": ""
             }
           }
@@ -876,15 +874,15 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "¡Nos vemos en nuestra<br>nueva tienda en Avenida Toluca!",
+              "heading": "Las mariscadas meatme® son las más ricas",
               "style": "hero"
             }
           },
           "1601568734154-2": {
             "type": "button",
             "settings": {
-              "button_text": "Encuentra tu tienda",
-              "button_link": "shopify:\/\/pages\/encuentra-tu-tienda",
+              "button_text": "Arma la tuya aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_metaprice_asc",
               "button_style": ""
             }
           }
@@ -894,7 +892,8 @@
           "1601568734154-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner-tienda.jpg",
+          "background_image": "shopify:\/\/shop_images\/mariscada-5nov-desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/mariscada-5nov-mob.jpg",
           "section_height": 300,
           "user_height": false,
           "background_alignment": "center",
