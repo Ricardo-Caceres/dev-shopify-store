@@ -322,9 +322,7 @@ section.account__main {
   box-sizing: border-box;
   height: 100%;
   border: solid 1px $color-neutral2;
-  @include mq-max($bp-md) {
-    margin: $half-gutter/2 $half-gutter;
-  }
+
   .phone-number {
     text-decoration: none;
     a {
