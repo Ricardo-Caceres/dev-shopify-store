@@ -969,9 +969,9 @@
             <div class="order-row__prices__price">
               {% comment %} Price calculation {% endcomment %}
               <strong>
-                {% if line.properties._price != blank %}
-                  {{- line.properties._price | money -}}
-                  {%- assign cart_total = line.properties._price | times: line.quantity | plus: cart_total -%}
+                {% if line.properties._display_price != blank %}
+                  {{- line.properties._display_price | money -}}
+                  {%- assign cart_total = line.properties._display_price | times: line.quantity | plus: cart_total -%}
                 {% else %}
                   {{- line.price | money -}}
                   {%- assign cart_total = line.price | times: line.quantity | plus: cart_total -%}
