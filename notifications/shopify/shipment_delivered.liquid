@@ -941,8 +941,8 @@
                 {% comment %} Price calculation {% endcomment %}
                 <strong>
                   {% if actual_price == blank or actual_price == 0 %}
-                    {% if line.properties._price != blank %}
-                      {%- assign line_price = line.properties._price -%}
+                    {% if line.properties._display_price != blank %}
+                      {%- assign line_price = line.properties._display_price -%}
                     {% else %}
                       {%- assign line_price = line.price -%}
                     {% endif %}
