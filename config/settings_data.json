@@ -144,20 +144,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Elige tu pieza favorita",
-              "image": "shopify:\/\/shop_images\/80329-234_-_Pierna_de_Pollo_con_piel_ABF_crudo-opt.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_metaprice_asc",
-              "button_text": "Compra Pollo",
+              "title": "Uno de los favoritos parrilleros",
+              "image": "shopify:\/\/shop_images\/80015-400---Bistec-Ribeye-Inspected_curdo-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/ribeye-2?sort=shopify_products_metaprice_asc",
+              "button_text": "Ver Ribeyes",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Prepara platillos deliciosos",
-              "image": "shopify:\/\/shop_images\/80007-395_-_Carne_Picada_Pulpa_Bola_Inspected_crudo-opt2.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia-1?sort=shopify_products_metaprice_asc",
-              "button_text": "Compra Res",
+              "title": "Un clásico por<br>su delicioso sabor",
+              "image": "shopify:\/\/shop_images\/80481-351_-_Arrachera_Marinada_Res_crudo-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/arrachera?sort=shopify_products_metaprice_asc",
+              "button_text": "Ver Arracheras",
               "button_style": ""
             }
           }
@@ -176,33 +176,26 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "Tenemos todo para tu parrillada",
+              "heading": "Pide uno de nuestros cortes<br>más deliciosos y emblemáticos",
               "style": "hero"
-            }
-          },
-          "e905296a-6b6d-4ccc-9ec3-7c7a62a7241c": {
-            "type": "paragraph",
-            "settings": {
-              "paragraph": "Compra todo lo que necesitas para tu parrillada del fin de semana en un solo lugar"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver productos",
-              "button_link": "https:\/\/meatme.mx\/collections\/res-asado?sort=shopify_products_metaprice_asc",
-              "button_style": "secondary"
+              "button_text": "Ver Picañas",
+              "button_link": "https:\/\/meatme.mx\/collections\/picanas-para-toda-ocasion?sort=shopify_products_metaprice_asc",
+              "button_style": ""
             }
           }
         },
         "block_order": [
           "1602771122729",
-          "e905296a-6b6d-4ccc-9ec3-7c7a62a7241c",
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/resasado-5nov-desk.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/resasado-5nov.jpg",
+          "background_image": "shopify:\/\/shop_images\/picanas.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/picanas_mobile.jpg",
           "section_height": 275,
           "user_height": false,
           "background_alignment": "center",
@@ -220,10 +213,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Prepárate para este fin de año",
-          "featured_collection": "productos-de-temporada",
-          "button_link": "https:\/\/meatme.mx\/collections\/productos-de-temporada?sort=shopify_products_metaprice_asc",
-          "button_text": "Comprar",
+          "title": "Este par no pueden faltar en tu asado",
+          "featured_collection": "cowboy-y-tomahawk",
+          "button_link": "https:\/\/meatme.mx\/collections\/cowboy-y-tomahawk?sort=shopify_products_metaprice_asc",
+          "button_text": "Comprar ahora",
           "button_style": "",
           "product_limit": 12,
           "slides_to_show": 4,
@@ -835,6 +828,7 @@
       },
       "1597412081240": {
         "type": "basic",
+        "disabled": true,
         "blocks": {
           "1597412081240-0": {
             "type": "heading",
@@ -875,15 +869,15 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "Las mariscadas meatme® son las más ricas",
+              "heading": "Un asado sin nuestros acompañamientos,<br>no es asado",
               "style": "hero"
             }
           },
           "1601568734154-2": {
             "type": "button",
             "settings": {
-              "button_text": "Arma la tuya aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_metaprice_asc",
+              "button_text": "Pídelos ya",
+              "button_link": "https:\/\/meatme.mx\/collections\/acompanamientos?sort=shopify_products_metaprice_asc",
               "button_style": ""
             }
           }
@@ -893,8 +887,8 @@
           "1601568734154-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/mariscada-5nov-desk.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/mariscada-5nov-mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/80120-10---Chorizo-Tipo-Espanol_80120-10---Chorizo-Tipo-Espanol_crudo-opt.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/80120-10---Chorizo-Tipo-Espanol_80120-10---Chorizo-Tipo-Espanol_crudo-opt.jpg",
           "section_height": 300,
           "user_height": false,
           "background_alignment": "center",
@@ -905,149 +899,26 @@
           "light": true
         }
       },
-      "1599676670933": {
-        "type": "categories",
-        "blocks": {
-          "1599676679332": {
-            "type": "category",
-            "settings": {
-              "title": "Res",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/res",
-              "icon": "angus-beef"
-            }
-          },
-          "1599676826878": {
-            "type": "category",
-            "settings": {
-              "title": "Pollo y Aves",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/aves",
-              "icon": "chicken"
-            }
-          },
-          "1599676850266": {
-            "type": "category",
-            "settings": {
-              "title": "Cerdo",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/cerdo",
-              "icon": "pork"
-            }
-          },
-          "1599676870717": {
-            "type": "category",
-            "settings": {
-              "title": "Pescados y Mariscos",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/pescados",
-              "icon": "fish"
-            }
-          },
-          "1599676900249": {
-            "type": "category",
-            "settings": {
-              "title": "Platillos Listos",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/platillos-listos-2",
-              "icon": "pots"
-            }
-          },
-          "1599676938372": {
-            "type": "category",
-            "settings": {
-              "title": "Hamburguesas",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/hamburguesas",
-              "icon": "cooking-methods"
-            }
-          },
-          "1599676980567": {
-            "type": "category",
-            "settings": {
-              "title": "Acompañamientos",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/acompanamientos",
-              "icon": "sausage"
-            }
-          },
-          "1599676993199": {
-            "type": "category",
-            "settings": {
-              "title": "Exóticos",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/exoticos",
-              "icon": "emu"
-            }
-          },
-          "1599677016931": {
-            "type": "category",
-            "settings": {
-              "title": "Salsas y Condimentos",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/salsas-y-condimentos",
-              "icon": "sauce"
-            }
-          },
-          "1599677035890": {
-            "type": "category",
-            "settings": {
-              "title": "Frutas y Verduras",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/frutas-y-verduras",
-              "icon": "fruits-vegetable"
-            }
-          },
-          "1599677050257": {
-            "type": "category",
-            "settings": {
-              "title": "Postres",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/postres",
-              "icon": "pancakes"
-            }
-          },
-          "1599677062130": {
-            "type": "category",
-            "settings": {
-              "title": "Para el fuego",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/para-el-fuego",
-              "icon": "bbq"
-            }
-          },
-          "1599677082707": {
-            "type": "category",
-            "settings": {
-              "title": "Accesorios",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/accesorios",
-              "icon": "smoke"
-            }
-          }
-        },
-        "block_order": [
-          "1599676679332",
-          "1599676826878",
-          "1599676850266",
-          "1599676870717",
-          "1599676900249",
-          "1599676938372",
-          "1599676980567",
-          "1599676993199",
-          "1599677016931",
-          "1599677035890",
-          "1599677050257",
-          "1599677062130",
-          "1599677082707"
-        ],
-        "settings": {}
+      "1605017905fce4681c": {
+        "type": "hero",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/fondo_fin.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/fondo-fin_mobile.jpg",
+          "background_alignment": "center",
+          "height": 625,
+          "light": false,
+          "title": "Porque el FIN ÚNICO es comer delicioso,",
+          "text": "disfruta estas fechas con el sabor de meatme.",
+          "button_text": "Ver productos",
+          "button_link": "https:\/\/meatme.mx\/collections\/precios-bajos-meatme%C2%AE?sort=shopify_products_metaprice_asc",
+          "button_style": ""
+        }
       }
     },
     "content_for_index": [
-      "1599676670933",
       "1575394881504",
       "1575395092740",
+      "1605017905fce4681c",
       "1597412081240",
       "1575391948725",
       "1601568734154"
