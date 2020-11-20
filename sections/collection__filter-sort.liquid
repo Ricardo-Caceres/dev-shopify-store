@@ -66,6 +66,11 @@
                 facet: {{ block.settings.key | prepend: '.' | prepend: block.settings.namespace | prepend: 'meta.' | json }},
                 title: {{ block.settings.title | json }}
               },
+            {%- when 'classfield' -%}
+              {
+                facet: {{ block.settings.key | prepend: 'named_tags.' | json }},
+                title: {{ block.settings.title | json }}
+              },
           {%- endcase -%}
         {%- endfor -%}
       ]
@@ -142,6 +147,22 @@
           {
             "type": "text",
             "label": "Metafield Key",
+            "id": "key"
+          }
+        ]
+      },
+      {
+        "type": "classfield",
+        "name": "Classfield",
+        "settings": [
+          {
+            "type": "text",
+            "label": "Filter Name",
+            "id": "title"
+          },
+          {
+            "type": "text",
+            "label": "Class Key",
             "id": "key"
           }
         ]

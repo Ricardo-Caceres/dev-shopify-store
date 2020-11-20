@@ -275,6 +275,13 @@
               "namespace": "wildfox",
               "key": "usda_grade"
             }
+          },
+          "classfield": {
+            "type": "classfield",
+            "settings": {
+              "title": "Tipoo",
+              "key": "class"
+            }
           }
         },
         "block_order": [
