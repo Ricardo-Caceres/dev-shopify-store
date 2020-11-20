@@ -276,10 +276,10 @@
               "key": "usda_grade"
             }
           },
-          "classfield": {
+          "89758239-ed56-4b79-9bf8-7acdfe4db602": {
             "type": "classfield",
             "settings": {
-              "title": "Tipoo",
+              "title": "Tipo",
               "key": "class"
             }
           }
@@ -288,7 +288,8 @@
           "1576854590623",
           "1576854525693",
           "1576854563620",
-          "1584640969125"
+          "1584640969125",
+          "89758239-ed56-4b79-9bf8-7acdfe4db602"
         ],
         "settings": {
           "recently_ordered_count_desc": true,
