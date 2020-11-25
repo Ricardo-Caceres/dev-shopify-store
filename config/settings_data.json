@@ -144,20 +144,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Uno de los favoritos parrilleros",
-              "image": "shopify:\/\/shop_images\/80015-400---Bistec-Ribeye-Inspected_curdo-opt.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/ribeye-2?sort=shopify_products_metaprice_asc",
-              "button_text": "Ver Ribeyes",
+              "title": "¿Muslos, nuggets<br>o deshebrada?",
+              "image": "shopify:\/\/shop_images\/80310-211_-_Muslo_Pollo_con_piel_y_hueso_crudo-opt_d33e8422-c1fb-4637-9e43-353e15e32912.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Ver todo",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Un clásico por<br>su delicioso sabor",
-              "image": "shopify:\/\/shop_images\/80481-351_-_Arrachera_Marinada_Res_crudo-opt.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/arrachera?sort=shopify_products_metaprice_asc",
-              "button_text": "Ver Arracheras",
+              "title": "Prepara deliciosas<br>recetas",
+              "image": "shopify:\/\/shop_images\/80357-269_-_Tocino_de_Cerdo_Rebanadas_crudo-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/cerdo-tradicional?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Ver todo Cerdo",
               "button_style": ""
             }
           }
@@ -176,15 +176,15 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "Pide uno de nuestros cortes<br>más deliciosos y emblemáticos",
+              "heading": "Con meatme® come delicioso<br> y variado todos los días",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver Picañas",
-              "button_link": "https:\/\/meatme.mx\/collections\/picanas-para-toda-ocasion?sort=shopify_products_metaprice_asc",
+              "button_text": "Ver productos",
+              "button_link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
           }
@@ -194,8 +194,8 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/picanas.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/picanas_mobile.jpg",
+          "background_image": "shopify:\/\/shop_images\/dia-a-dia_fc0c0c3d-bb3b-4930-9c32-dabbb6e89408.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/dia-a-dia_mobile.jpg",
           "section_height": 275,
           "user_height": false,
           "background_alignment": "center",
@@ -213,10 +213,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Este par no pueden faltar en tu asado",
-          "featured_collection": "cowboy-y-tomahawk",
-          "button_link": "https:\/\/meatme.mx\/collections\/cowboy-y-tomahawk?sort=shopify_products_metaprice_asc",
-          "button_text": "Comprar ahora",
+          "title": "Prepárate para las cenas de fin de año",
+          "featured_collection": "pavo",
+          "button_link": "https:\/\/meatme.mx\/collections\/pavo?sort=shopify_products_metaprice_asc",
+          "button_text": "Comprar Pavo",
           "button_style": "",
           "product_limit": 12,
           "slides_to_show": 4,
@@ -827,20 +827,19 @@
       },
       "1597412081240": {
         "type": "basic",
-        "disabled": true,
         "blocks": {
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "Prueba el gran sabor de nuestras costillas",
+              "heading": "Prueba nuestros deliciosos<br> pescados y mariscos",
               "style": "hero"
             }
           },
           "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "Pide las tuyas",
-              "button_link": "https:\/\/meatme.mx\/collections\/costillas-1?sort=shopify_products_metaprice_asc",
+              "button_text": "Ir a variedad",
+              "button_link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
           }
@@ -850,8 +849,8 @@
           "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/costillas-de-cerdo_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/costillas-de-cerdo_2_mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/pescados-19nov.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/mariscos-19nov_mobile.jpg",
           "section_height": 450,
           "user_height": false,
           "background_alignment": "center",
@@ -868,15 +867,15 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "Un asado sin nuestros acompañamientos,<br>no es asado",
+              "heading": "¿Ya probaste los Legendarios meatme®?",
               "style": "hero"
             }
           },
           "1601568734154-2": {
             "type": "button",
             "settings": {
-              "button_text": "Pídelos ya",
-              "button_link": "https:\/\/meatme.mx\/collections\/acompanamientos?sort=shopify_products_metaprice_asc",
+              "button_text": "Pruébalos aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/cortes-legendarios?sort=shopify_products_title_desc",
               "button_style": ""
             }
           }
@@ -886,8 +885,8 @@
           "1601568734154-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/80120-10---Chorizo-Tipo-Espanol_80120-10---Chorizo-Tipo-Espanol_crudo-opt.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/80120-10---Chorizo-Tipo-Espanol_80120-10---Chorizo-Tipo-Espanol_crudo-opt.jpg",
+          "background_image": "shopify:\/\/shop_images\/cortes-meatme_02417c68-f8d4-4453-aa12-8d6d09c2be64.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/legendarios-19nov_mobile.jpg",
           "section_height": 300,
           "user_height": false,
           "background_alignment": "center",
@@ -900,6 +899,7 @@
       },
       "1605017905fce4681c": {
         "type": "hero",
+        "disabled": true,
         "settings": {
           "background_image": "shopify:\/\/shop_images\/fondo_fin.jpg",
           "background_image_mb": "shopify:\/\/shop_images\/fondo-fin_mobile.jpg",
