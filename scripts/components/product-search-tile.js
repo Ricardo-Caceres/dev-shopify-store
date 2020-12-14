@@ -46,13 +46,11 @@
         return `${unit_pieces} ${theme.locales.product.pieces[pieces_plurality]}`;
       },
       badge() {
-        let badge = this.hit.tags.find(tag => tag.includes('badge_collection'));
-
-        if(badge) {
-          badge = badge.split('badge_collection:');
+        let badge = this.hit.named_tags.hasOwnProperty('badge_collection');
+        if (badge) {
           let badgeObj = {
-            name: badge[1].toLocaleLowerCase(),
-            url: theme.badges[badge[1].handleize()]
+            name: this.hit.named_tags.badge_collection,
+            url: theme.badges[this.hit.named_tags.badge_collection.handleize()]
           }
           return badgeObj;
         }
