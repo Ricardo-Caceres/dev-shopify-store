@@ -144,20 +144,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "¿Muslos, nuggets<br>o deshebrada?",
-              "image": "shopify:\/\/shop_images\/80310-211_-_Muslo_Pollo_con_piel_y_hueso_crudo-opt_d33e8422-c1fb-4637-9e43-353e15e32912.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
-              "button_text": "Ver todo",
+              "title": "Cortes deliciosos",
+              "image": "shopify:\/\/shop_images\/80487-Tomahawk_de_res_corte_grueso_Prime_crudo_opt.png",
+              "link": "https:\/\/meatme.mx\/collections\/grandes-cortes-para-un-gran-asado?sort=shopify_products_metaprice_desc",
+              "button_text": "Ver más",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Prepara deliciosas<br>recetas",
-              "image": "shopify:\/\/shop_images\/80357-269_-_Tocino_de_Cerdo_Rebanadas_crudo-opt.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/cerdo-tradicional?sort=shopify_products_recently_ordered_count_desc",
-              "button_text": "Ver todo Cerdo",
+              "title": "Disfruta su sabor",
+              "image": "shopify:\/\/shop_images\/80022-280_-_Costilla_ST_Louis_de_Cerdo_crudo_opt_61190380-114e-431b-b542-387661a2b61d.png",
+              "link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_metaprice_asc",
+              "button_text": "Ver Costillas",
               "button_style": ""
             }
           }
@@ -176,15 +176,15 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "Con meatme® come delicioso<br> y variado todos los días",
+              "heading": "Los ingredientes más frescos para tus cenas de temporada",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver productos",
-              "button_link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Compra ya",
+              "button_link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos-de-temporada",
               "button_style": ""
             }
           }
@@ -194,10 +194,10 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/dia-a-dia_fc0c0c3d-bb3b-4930-9c32-dabbb6e89408.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/dia-a-dia_mobile.jpg",
-          "section_height": 275,
-          "user_height": false,
+          "background_image": "shopify:\/\/shop_images\/mariscos-10dic.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/mariscos-10dic-mob.jpg",
+          "section_height": 525,
+          "user_height": true,
           "background_alignment": "center",
           "background_color": "#ffffff",
           "fade_in": false,
@@ -213,10 +213,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Prepárate para las cenas de fin de año",
-          "featured_collection": "pavo",
-          "button_link": "https:\/\/meatme.mx\/collections\/pavo?sort=shopify_products_metaprice_asc",
-          "button_text": "Comprar Pavo",
+          "title": "Listos en menos de 10 minutos",
+          "featured_collection": "platillos-listos-navidenos",
+          "button_link": "https:\/\/meatme.mx\/collections\/platillos-listos-navidenos",
+          "button_text": "Compruébalo",
           "button_style": "",
           "product_limit": 12,
           "slides_to_show": 4,
@@ -783,11 +783,11 @@
       "announcement-bar": {
         "type": "announcement-bar",
         "settings": {
-          "announcement_bar": false,
+          "announcement_bar": true,
           "announcement_text_logged_in_right": "",
-          "announcement_text_logged_in_left": "<p><strong>¡Ya puedes pagar en efectivo contra entrega!<\/strong><\/p>",
+          "announcement_text_logged_in_left": "<p><strong>Compra antes de las 5pm y recibe hoy mismo, o programa día y hora de entrega. <\/strong><\/p>",
           "announcement_text_logged_out_right": "",
-          "announcement_text_logged_out_left": "<p><strong>¡Ya puedes pagar en efectivo contra entrega!<\/strong><\/p>",
+          "announcement_text_logged_out_left": "<p><strong>Compra antes de las 5pm y recibe hoy mismo, o programa día y hora de entrega. <\/strong><\/p>",
           "announcement_text_color": "light",
           "announcement_bg_color": "#7b1b21",
           "hide_right_text": false,
@@ -832,15 +832,15 @@
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "Prueba nuestros deliciosos<br> pescados y mariscos",
+              "heading": "Los clásicos para las cenas de fin de año",
               "style": "hero"
             }
           },
           "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ir a variedad",
-              "button_link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Ver Pavos",
+              "button_link": "https:\/\/meatme.mx\/collections\/pavo?sort=shopify_products_metaprice_asc",
               "button_style": ""
             }
           }
@@ -850,10 +850,10 @@
           "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/pescados-19nov.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/mariscos-19nov_mobile.jpg",
-          "section_height": 450,
-          "user_height": false,
+          "background_image": "shopify:\/\/shop_images\/pavo-10dic.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/pavo-10dic-mob.jpg",
+          "section_height": 475,
+          "user_height": true,
           "background_alignment": "center",
           "background_color": "#ffffff",
           "fade_in": false,
@@ -868,15 +868,15 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "¿Ya probaste los Legendarios meatme®?",
+              "heading": "Pide los ingredientes para tu cena de Navidad",
               "style": "hero"
             }
           },
           "1601568734154-2": {
             "type": "button",
             "settings": {
-              "button_text": "Pruébalos aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/cortes-legendarios?sort=shopify_products_title_desc",
+              "button_text": "Ordena aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/productos-de-temporada?sort=shopify_products_metaprice_desc",
               "button_style": ""
             }
           }
@@ -886,10 +886,10 @@
           "1601568734154-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/cortes-meatme_02417c68-f8d4-4453-aa12-8d6d09c2be64.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/legendarios-19nov_mobile.jpg",
-          "section_height": 300,
-          "user_height": false,
+          "background_image": "shopify:\/\/shop_images\/prudctos-navidenos-10dic.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/prudctos-navidenos-10dic-mob.jpg",
+          "section_height": 450,
+          "user_height": true,
           "background_alignment": "center",
           "background_color": "#ffffff",
           "fade_in": false,
@@ -902,24 +902,206 @@
         "type": "hero",
         "disabled": true,
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/fondo_fin.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/fondo-fin_mobile.jpg",
+          "background_image": "shopify:\/\/shop_images\/pavo-26nov_2.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/pavo-26nov-mob_2.jpg",
           "background_alignment": "center",
+          "background_alignment_mb": "center",
           "height": 625,
-          "light": false,
-          "title": "Porque el FIN ÚNICO es comer delicioso,",
-          "text": "disfruta estas fechas con el sabor de meatme.",
-          "button_text": "Ver productos",
-          "button_link": "https:\/\/meatme.mx\/collections\/precios-bajos-meatme%C2%AE?sort=shopify_products_metaprice_asc",
+          "light": true,
+          "title": "Los mejores pavos están<br> en meatme®",
+          "text": "Pídelos a domicilio para estas fiestas y paga en línea o en efectivo contra entrega",
+          "button_text": "Comprar",
+          "button_link": "https:\/\/meatme.mx\/collections\/pavo?sort=shopify_products_metaprice_asc",
           "button_style": ""
         }
+      },
+      "1606759540eadcb845": {
+        "type": "basic",
+        "blocks": {
+          "1606759540eadcb845-0": {
+            "type": "heading",
+            "settings": {
+              "heading": "¿Problemas para hacer tu pedido?",
+              "style": "default"
+            }
+          },
+          "1606759540eadcb845-1": {
+            "type": "paragraph",
+            "settings": {
+              "paragraph": "Escríbenos por WhatsApp al 55 3233 4880, con gusto te ayudamos."
+            }
+          },
+          "1606759540eadcb845-2": {
+            "type": "button",
+            "settings": {
+              "button_text": "O da click aquí",
+              "button_link": "http:\/\/wa.me\/5215532334880",
+              "button_style": ""
+            }
+          }
+        },
+        "block_order": [
+          "1606759540eadcb845-0",
+          "1606759540eadcb845-1",
+          "1606759540eadcb845-2"
+        ],
+        "settings": {
+          "section_height": 300,
+          "user_height": false,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": false
+        }
+      },
+      "1607623063ef7c1d05": {
+        "type": "categories",
+        "blocks": {
+          "683c95e3-52d4-48f1-96ce-446932c142f1": {
+            "type": "category",
+            "settings": {
+              "title": "Lanzamientos",
+              "title_short": "",
+              "link": "shopify:\/\/collections\/nuevos-lanzamientos",
+              "icon": "dish"
+            }
+          },
+          "85938ff5-fca5-4f81-bba3-f8eed691cffb": {
+            "type": "category",
+            "settings": {
+              "title": "Picañas",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/picanas-para-toda-ocasion",
+              "icon": "bbq"
+            }
+          },
+          "7495aaad-603f-4aa7-a727-fa4616a8f9c6": {
+            "type": "category",
+            "settings": {
+              "title": "Ribeye",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/ribeye-2",
+              "icon": "usda-prime"
+            }
+          },
+          "ba8cc2e1-1421-4f92-9bf7-4b9dfc6c6348": {
+            "type": "category",
+            "settings": {
+              "title": "Salmón",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/salmon",
+              "icon": "fish"
+            }
+          },
+          "775c9e04-bab4-4d7b-b100-48165f6f9bca": {
+            "type": "category",
+            "settings": {
+              "title": "Mariscos",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/mariscos",
+              "icon": "smoke"
+            }
+          },
+          "852db0f5-a814-43c0-b9f5-467ec68c3028": {
+            "type": "category",
+            "settings": {
+              "title": "Costillas",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/costillas",
+              "icon": "bbq"
+            }
+          },
+          "90247d27-ecde-4a2a-957b-510c175061f6": {
+            "type": "category",
+            "settings": {
+              "title": "Res",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "angus-beef"
+            }
+          },
+          "1fb4c3d4-21f9-46a5-8b64-9657b1120089": {
+            "type": "category",
+            "settings": {
+              "title": "Pollo",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "chicken"
+            }
+          },
+          "3b1f60a5-2611-4401-8d9f-008cb72caf06": {
+            "type": "category",
+            "settings": {
+              "title": "Pescados",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "fish"
+            }
+          },
+          "616d99df-c70d-4997-9158-b785c22bfeb4": {
+            "type": "category",
+            "settings": {
+              "title": "Acompañamientos",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/acompanamientos",
+              "icon": "cooking-methods"
+            }
+          },
+          "1616e905-fa55-41c9-9d3e-e72e21d70c3b": {
+            "type": "category",
+            "settings": {
+              "title": "Platillos Listos",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/platillos-listos-2",
+              "icon": "pots"
+            }
+          },
+          "5d61099d-217a-48a4-bcdb-b84286f19c0f": {
+            "type": "category",
+            "settings": {
+              "title": "Cordero",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/cordero?sort=shopify_products_metaprice_asc",
+              "icon": "lamb"
+            }
+          },
+          "454307e5-08c3-4cd6-b36f-ff98b6e8ffa8": {
+            "type": "category",
+            "settings": {
+              "title": "Postres",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/postres",
+              "icon": "cake"
+            }
+          }
+        },
+        "block_order": [
+          "683c95e3-52d4-48f1-96ce-446932c142f1",
+          "85938ff5-fca5-4f81-bba3-f8eed691cffb",
+          "7495aaad-603f-4aa7-a727-fa4616a8f9c6",
+          "ba8cc2e1-1421-4f92-9bf7-4b9dfc6c6348",
+          "775c9e04-bab4-4d7b-b100-48165f6f9bca",
+          "852db0f5-a814-43c0-b9f5-467ec68c3028",
+          "90247d27-ecde-4a2a-957b-510c175061f6",
+          "1fb4c3d4-21f9-46a5-8b64-9657b1120089",
+          "3b1f60a5-2611-4401-8d9f-008cb72caf06",
+          "616d99df-c70d-4997-9158-b785c22bfeb4",
+          "1616e905-fa55-41c9-9d3e-e72e21d70c3b",
+          "5d61099d-217a-48a4-bcdb-b84286f19c0f",
+          "454307e5-08c3-4cd6-b36f-ff98b6e8ffa8"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": [
+      "1607623063ef7c1d05",
       "1575394881504",
       "1575395092740",
       "1605017905fce4681c",
       "1597412081240",
+      "1606759540eadcb845",
       "1575391948725",
       "1601568734154"
     ]
