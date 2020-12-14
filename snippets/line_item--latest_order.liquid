@@ -9,7 +9,8 @@
     <div class="wrapper">
       <span class="price">{{ line_item.price | money }}</span>
       <form id="product-form-{{ line_item.product_id }}" class="js-product-form" action="/cart/add" method="post">
-        {% include 'product_line_item_properties', product: line_item.product, variant: line_item.variant %}
+        {%- include 'product__bundle-ids', product: line_item.product -%}
+        {%- include 'product__line-item-properties', product: line_item.product -%}
         <input id="variant-{{ line_item.variant_id }}" type="hidden" name="id" value="{{ line_item.variant_id }}">
         <input type="hidden" name="quantity" value="{{ line_item.quantity }}">
         <button type="submit" class="product-tile__atc-button btn btn__primary btn--small js-product-atc">{{ 'products.add_to_cart' | t }}</button>

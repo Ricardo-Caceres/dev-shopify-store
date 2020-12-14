@@ -18,6 +18,10 @@
       return acc;
     }, {});
 
+    if (theme.shopify_customer) {
+      form_data['properties[_customer]'] = 'logged_in';
+    }
+
     theme.cart.add(form_data).always(() => {
       theme.cart_flyout.open = true;
     });

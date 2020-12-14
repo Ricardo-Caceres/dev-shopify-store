@@ -317,8 +317,7 @@ section.account__main {
   display: flex;
   flex-direction: column;
   align-items: center;
-    padding-top: 46px;
-  padding-bottom: 36px;
+  padding: 2.875rem 1rem 2.25rem;
   font-size: 1rem;
   box-sizing: border-box;
   height: 100%;
@@ -871,7 +870,7 @@ section.account__main {
     transition: $transition;
     text-align: center;
     z-index: 2;
-    transition-property: transform, opacity, top;
+    transition-property: transform, opacity;
 
     @include mq($from: tablet-w) {
       display: block;

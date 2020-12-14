@@ -1,0 +1,53 @@
+.account-campaigns {
+  padding: 1.25rem 0.625rem;
+  background: $color-neutral5;
+
+  &__section {
+    background-color: $color-white;
+    padding: 1.5rem;
+    max-width: 67.5rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @include mq($from: tablet) {
+    padding: 3.125rem;
+    &__section {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 4rem;
+    }
+  }
+
+  .account {
+    &__section--header {
+      color: $color-black;
+      margin-top: 0;
+      text-align: center;
+
+      @include mq($from: tablet) {
+        text-align: left;
+      }
+    }
+
+    &__main-title {
+      display: none;
+    }
+
+    &__form--container {
+      text-align: center;
+
+      h2.mobile--hidden {
+        display: block !important;
+      }
+
+      .input-group {
+        width: 100%;
+        max-width: 21.875rem;
+        margin: 0 auto;
+        margin-bottom: 10px;
+      }
+    }
+  }
+}

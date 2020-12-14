@@ -386,6 +386,7 @@
           "section_height": 300,
           "user_height": false,
           "background_alignment": "center",
+          "background_alignment_mb": "center",
           "background_color": "#fff",
           "fade_in": true,
           "popout": false,

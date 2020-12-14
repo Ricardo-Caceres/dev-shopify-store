@@ -4,6 +4,10 @@
     position: relative;
     z-index: 1;
 
+    @include mq($until: tablet) {
+      text-align: center;
+    }
+
     @include mq($from: tablet) {
       padding: 2.500em;
       margin: 0 auto;
@@ -28,6 +32,10 @@
       font-size: 3.750rem;
       line-height: 1.17;
       margin-bottom: 0.938rem;
+    }
+
+    .section--light & {
+      text-shadow: 3px 2px 15px $color-black;
     }
   }
 

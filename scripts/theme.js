@@ -50,6 +50,7 @@
 //=require modules/inventory.js
 //=require modules/account-menu.js
 //=require modules/reviews.js
+//=require modules/free-shipping.js
 //=require modules/vue-trade-area.js
 //=require modules/vue-cart-instances.js
 //=require modules/vue__current-store.js
@@ -84,6 +85,7 @@
 //=require partials/order.js
 //=require partials/header-account-menu.js
 //=require partials/accordion.js
+//=require partials/product-reviews.js
 
 // ------------------------------
 // LEGACY

@@ -21,7 +21,8 @@
   </div>
   <div class="flex-td fill align-right">
     <form id="product-form-{{ line_item.product_id }}" class="js-product-form" action="/cart/add" method="post">
-      {% include 'product_line_item_properties', product: line_item.product, variant: line_item.variant %}
+      {%- include 'product__bundle-ids', product: line_item.product -%}
+      {%- include 'product__line-item-properties', product: line_item.product -%}
       <input id="variant-{{ line_item.variant_id }}" type="hidden" name="id" value="{{ line_item.variant_id }}">
       <input type="hidden" name="quantity" value="{{ line_item.quantity }}">
       <div class="product-tile__atc js-product-atc-container">

@@ -28,8 +28,11 @@
       }
     },
     created() {
-        this.helper = algoliasearchHelper(this.algolia_client, this.index);
+        this.helper = algoliasearchHelper(this.algolia_client, this.index, {
+          facets: ['tags']
+        });
         this.helper.setQueryParameter('hitsPerPage', this.hits_per_page);
+        this.helper.addExclude('tags', 'search_exclude');
         this.helper.on('result', (event) => {
           this.hits = event.results.hits;
         });

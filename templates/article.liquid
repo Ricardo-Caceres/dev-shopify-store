@@ -16,7 +16,9 @@ Objects Referenced:
       <div class="article-header__background">
         <img src="{{ article.image.src | img_url: '1920x' }}" alt="{{ article.title }}" class="article-header__background-image">
       </div>
-      <h1 class="article-header__title">{{ article.title }}</h1>
+      <div class="article-header__title">
+        <h1>{{ article.title }}</h1>
+      </div>
     </section>
   {% endif %}
 

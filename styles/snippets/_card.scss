@@ -61,14 +61,13 @@
     margin-bottom: 1.125rem;
     text-decoration: none;
     padding: 0 0.938em;
-    text-align: left;
+    text-align: center;
 
     @include mq($from: tablet) {
       font-size: 2.063em;
       line-height: 1.52;
       margin-bottom: 1.563rem;
       padding: 0 1.875em;
-      text-align: center;
     }
   }
 }

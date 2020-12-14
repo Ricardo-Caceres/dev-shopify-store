@@ -111,10 +111,12 @@
 @import './snippets/_product-details.scss';
 @import './snippets/_product-hero.scss';
 @import './snippets/_recipes-ideas.scss';
+@import './snippets/_categories.scss';
 
 // ------------------------------
 //  TEMPLATES
 // ------------------------------
+@import './templates/_account-campaigns.scss';
 @import './templates/_article.scss';
 @import './templates/_blog.scss';
 @import './templates/_cart.scss';

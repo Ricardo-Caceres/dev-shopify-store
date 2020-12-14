@@ -1,61 +1,63 @@
 <tbody class="checkout-items js-cart-item-list">
-	{% if template == 'page.delivery' %}
-		{% assign line_items = cart.items %}
-	{% else %}
-		{% assign line_items = checkout.line_items %}
-	{% endif %}
-	{% for item in line_items %}
-		{%- assign quantity_units_pieces = item.product.metafields.wildfox.quantity_units_pieces | default: false -%}
-		{%- assign net_weight = item.product.metafields.wildfox.net_weight -%}
-		{%- assign variable_weight = item.product.metafields.wildfox.variable_weight -%}
-		{%- assign display_price = item.product.metafields.wildfox.display_price -%}
+  {% if template == 'page.delivery' %}
+    {% assign line_items = cart.items %}
+  {% else %}
+    {% assign line_items = checkout.line_items %}
+  {% endif %}
+  {% for item in line_items %}
+    {%- assign quantity_units_pieces = item.product.metafields.wildfox.quantity_units_pieces | default: false -%}
+    {%- assign net_weight = item.product.metafields.wildfox.net_weight -%}
+    {%- assign variable_weight = item.product.metafields.wildfox.variable_weight -%}
+    {%- assign display_price = item.product.metafields.wildfox.display_price -%}
 
-		<tr class="product" data-product-id="{{ product.id }}" data-variant-id="{{ variant.id }}" data-product-type="" data-customer-ready-visible="">
-			<td class="product__image">
-				<div class="product-thumbnail">
-					<div class="product-thumbnail__wrapper">
-						<img alt="{{ item.title }}" class="product-thumbnail__image" src="{{ item.image | img_url: '150x150' }}">
-					</div>
-					<span class="product-thumbnail__quantity" aria-hidden="true">{{ item.quantity }}</span>
-				</div>
-			</td>
-			<td class="product__description">
-				<span class="product__description__name order-summary__emphasis">{{ item.product.title }}</span>
-				{% comment %} <span class="product__description__variant order-summary__small-text">{% if product.variants.size > 0 %}{{ variant.title }}{% endif %}</span> {% endcomment %}
-				<p class="product__description_details">
-					{%- unless variable_weight -%}
-						{{ net_weight }}
-					{%- else -%}
-						{{ 'product.approx_weight' | t: approx_weight: net_weight }}
-					{%- endunless -%}
-					{{- item.product.metafields.wildfox.weight_unit | default: 'kg' -}}
-				</p>
-			</td>
-			<td class="product__quantity visually-hidden">
-				{{ item.quantity }}
-			</td>
-			<td class="product__price">
-				<span class="order-summary__emphasis">
-					{% if display_price != blank %}
-						{{- display_price | money -}}
-						{%- assign cart_total = display_price | times: item.quantity | plus: cart_total -%}
-					{% else %}
-						{{- item.price | money -}}
-						{%- assign cart_total = item.price | times: item.quantity | plus: cart_total -%}
-					{% endif %}
-				</span>
-				<span class="product__price__details product__price__details--unit">
-					( {{- item.product.metafields.wildfox.price_per_unit | money -}} / {{- item.product.metafields.wildfox.weight_unit | default: 'KG' -}} )
-				</span>
-				<span class="product__price__details product__price__details--pieces">
-					{% if quantity_units_pieces != blank %}
-						{% assign quantity_plurialization = quantity_units_pieces | split: '-' | last | plus: 0 %}
-						{{ 'product.quantity_unit' | t: count: quantity_plurialization, quantity: quantity_units_pieces }}
-					{% endif %}
-				</span>
-			</td>
-		</tr>
-	{% endfor %}
+    <tr class="product" data-product-id="{{ product.id }}" data-variant-id="{{ variant.id }}" data-product-type="" data-customer-ready-visible="">
+      <td class="product__image">
+        <div class="product-thumbnail">
+          <div class="product-thumbnail__wrapper">
+            <img alt="{{ item.title }}" class="product-thumbnail__image" src="{{ item.image | img_url: '150x150' }}">
+          </div>
+          <span class="product-thumbnail__quantity" aria-hidden="true">{{ item.quantity }}</span>
+        </div>
+      </td>
+      <td class="product__description">
+        <span class="product__description__name order-summary__emphasis">{{ item.product.title }}</span>
+        {% comment %} <span class="product__description__variant order-summary__small-text">{% if product.variants.size > 0 %}{{ variant.title }}{% endif %}</span> {% endcomment %}
+        <p class="product__description_details">
+          {%- unless variable_weight -%}
+            {{ net_weight }}
+          {%- else -%}
+            {{ 'product.approx_weight' | t: approx_weight: net_weight }}
+          {%- endunless -%}
+          {{- item.product.metafields.wildfox.weight_unit | default: 'kg' -}}
+        </p>
+      </td>
+      <td class="product__quantity visually-hidden">
+        {{ item.quantity }}
+      </td>
+      <td class="product__price">
+        <span class="order-summary__emphasis">
+          {% if display_price != blank %}
+            {{- display_price | money -}}
+            {%- assign cart_total = display_price | times: item.quantity | plus: cart_total -%}
+          {% else %}
+            {{- item.price | money -}}
+            {%- assign cart_total = item.price | times: item.quantity | plus: cart_total -%}
+          {% endif %}
+        </span>
+        {% if item.product.metafields.wildfox.variable_weight == 'true' %}
+          <span class="product__price__details product__price__details--unit">
+            ( {{- item.product.metafields.wildfox.price_per_unit | money -}} / {{- item.product.metafields.wildfox.weight_unit | default: 'KG' -}} )
+          </span>
+        {% endif %}
+        <span class="product__price__details product__price__details--pieces">
+          {% if quantity_units_pieces != blank %}
+            {% assign quantity_plurialization = quantity_units_pieces | split: '-' | last | plus: 0 %}
+            {{ 'product.quantity_unit' | t: count: quantity_plurialization, quantity: quantity_units_pieces }}
+          {% endif %}
+        </span>
+      </td>
+    </tr>
+  {% endfor %}
 
-	<div id="cart-total" data-total="{{ cart_total | round }}"></div>
+  <div id="cart-total" data-total="{{ cart_total | round }}"></div>
 </tbody>

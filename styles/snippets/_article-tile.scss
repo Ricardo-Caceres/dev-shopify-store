@@ -3,15 +3,6 @@
   text-align: center;
   width: 100%;
 
-  @include mq($from: tablet) {
-    padding: 0 1.250rem;
-    width: 50%;
-  }
-
-  @include mq($from: tablet-w) {
-    width: 33.3333%;
-  }
-
   &__img-link  {
     display: inline-block;
     margin-bottom: 1.250rem;
