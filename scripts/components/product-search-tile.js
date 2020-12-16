@@ -33,7 +33,7 @@
         return (this.hit.meta && this.hit.meta.wildfox) || {};
       },
       display_price() {
-        let price = parseInt(this.metafields.display_price) || (this.hit.price * 100);
+        let price = this.hit.price * 100;
         return Shopify.formatMoney(price);
       },
       price_per_unit() {
@@ -48,7 +48,7 @@
       badge() {
         let badge = this.hit.tags.find(tag => tag.includes('badge_collection'));
 
-        if(badge) {
+        if (badge) {
           badge = badge.split('badge_collection:');
           let badgeObj = {
             name: badge[1].toLocaleLowerCase(),
