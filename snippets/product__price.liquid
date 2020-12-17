@@ -1,12 +1,10 @@
 <div class="product-price">
-  {{ product.price | money }}
+  {{ product.metafields.wildfox.display_price | money }}
 
   {% if product.metafields.wildfox.variable_weight == 'true' %}
     <div class="tooltip">
-      <span class="tooltip__icon-text js-tooltip">
-          {{ 'products.product.tooltip' | t }}
-        </span>
-      <span class="tooltip__icon js-tooltip">
+      <span class="tooltip__icon-text tooltip__icon js-tooltip">
+        {{ 'products.product.tooltip' | t }}
         {% include 'icon' with 'help' %}
       </span>
       {% include 'product__price--notice' %}

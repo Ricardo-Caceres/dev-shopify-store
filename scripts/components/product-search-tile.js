@@ -32,8 +32,12 @@
       metafields() {
         return (this.hit.meta && this.hit.meta.wildfox) || {};
       },
+      product_price() {
+        let price = parseInt(this.hit.price * 100);
+        return Shopify.formatMoney(price);
+      },
       display_price() {
-        let price = this.hit.price * 100;
+        let price = parseInt(this.metafields.display_price) || (this.hit.price * 100);
         return Shopify.formatMoney(price);
       },
       price_per_unit() {
