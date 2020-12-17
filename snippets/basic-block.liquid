@@ -1,4 +1,4 @@
-<section class="section js-scroll-reveal {% if block.settings.light %} section--light{% endif %}">
+<section {% if block.settings.user_height == true %} style="height: {{block.settings.section_height}}px;" {% endif %} class="section js-scroll-reveal {% if block.settings.light %} section--light{% endif %}">
   {% if block.settings.background_image %}
   {% comment %}
     Checks if mobile background is present so that if it is not, the desktop background is used for both.
