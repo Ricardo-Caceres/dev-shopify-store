@@ -11,8 +11,10 @@
     font-size: 0.75rem;
     font-style: italic;
     font-weight: 300;
-    color: $color-neutral4;
+    color: $color-black;
+    text-decoration: underline;
     margin: 0 0.188em;
+    cursor: pointer;
     vertical-align: 0.188rem;
   }
 }
@@ -21,8 +23,8 @@
   cursor: pointer;
 
   svg {
-    height: 0.833em;
-    width: 0.833em;
+    height: 1.25em;
+    width: 1.5em;
 
     path {
       fill: $color-neutral4;
