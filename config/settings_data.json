@@ -277,13 +277,21 @@
               "namespace": "wildfox",
               "key": "usda_grade"
             }
+          },
+          "89758239-ed56-4b79-9bf8-7acdfe4db602": {
+            "type": "classfield",
+            "settings": {
+              "title": "Tipo",
+              "key": "class"
+            }
           }
         },
         "block_order": [
           "1576854590623",
           "1576854525693",
           "1576854563620",
-          "1584640969125"
+          "1584640969125",
+          "89758239-ed56-4b79-9bf8-7acdfe4db602"
         ],
         "settings": {
           "recently_ordered_count_desc": true,

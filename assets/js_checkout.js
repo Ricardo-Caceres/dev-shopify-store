@@ -2924,10 +2924,17 @@ function bindCartBodyScroll() {
 //  Checkout Inventory
 // ------------------------------
 (function (theme, $) {
+	function checkProductAvailable(product_id, quantity) {
+		return (product_id in theme.store_inventory) && quantity <= theme.store_inventory[product_id].quantity;
+	}
+
 	var checkInventory = function checkInventory(store_id, cart_items) {
 		return theme.updateInventoryByStore(store_id).then(function (data) {
 			return cart_items.filter(function (item) {
-				return !(item.product_id in theme.store_inventory) || item.quantity > theme.store_inventory[item.product_id].quantity;
+				if (item.properties?._bundle_product_ids) {
+					return JSON.parse(item.properties._bundle_product_ids).some(bundle_item => !checkProductAvailable(bundle_item.product_id, bundle_item.quantity || bundle_item.qty ));
+				}
+				return !checkProductAvailable(item.product_id, item.quantity)
 			}).map(function (item) {
 				item.quantity = item.product_id in theme.store_inventory ? theme.store_inventory[item.product_id].quantity : 0;
 				return item;
