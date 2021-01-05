@@ -103,6 +103,14 @@
       }
     }
   }
+
+  .site-header.js-stuck {
+    .header-nav__wrapper {
+      @include mq($until: tablet) {
+        margin-top: calc(-0.625em - var(--notification-height));
+      }
+    }
+  }
 }
 
 .user-logged-in.user-hidden-announcement {

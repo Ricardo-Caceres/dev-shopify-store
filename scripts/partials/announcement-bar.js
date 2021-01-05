@@ -54,7 +54,8 @@
      */
 
     run() {
-    this.handlers();
+      this.setHeightVar();
+      this.handlers();
     }
 
     action(type, preventDisplay) {
@@ -119,6 +120,17 @@
       }
     }
 
+    /**
+     * Set the announcement bar height in a var to
+     * be used through other features who may need it.
+     *
+     * @param {int} height - The height of the bar
+     * @memberof AnnouncementBar
+     */
+    setHeightVar(height = this.announcementBar.offsetHeight) {
+      this.header.style.setProperty('--notification-height', height + "px");
+    }
+
     handlers() {
       if (this.close) {
         this.close.addEventListener('click', () => this.hideAction(true));
@@ -133,6 +145,8 @@
       } else {
         this.checkVisibility(true);
       }
+
+      window.addEventListener('resize', () => this.setHeightVar());
     }
   }
 

@@ -7,7 +7,7 @@
   width: 100%;
   background-color: $color-white;
   color: $color-black;
-  overflow: scroll;
+  overflow: auto;
   z-index: -3; // Appear behind the cart flyout
 
   @include mq($from: tablet) {
@@ -18,6 +18,28 @@
   @include mq($from: laptop) {
     top: $header_height_desktop;
     max-height: calc(100% - #{$header_height_desktop});
+  }
+
+  .announcement-is-active .site-header:not(.js-stuck) & {
+    top:  calc(#{$header_height_mobile} + var(--notification-height));
+    max-height: calc(100% - #{$header_height_mobile} - var(--notification-height));
+
+    @include mq($from: tablet) {
+      top: calc(#{$header_height_tablet} + var(--notification-height));
+      max-height: calc(100% - #{$header_height_tablet} - var(--notification-height));
+    }
+
+    @include mq($from: laptop) {
+      top: calc(#{$header_height_desktop} + var(--notification-height));
+      max-height: calc(100% - #{$header_height_desktop} - var(--notification-height));
+    }
+  }
+
+  .site-header__wrapper.is-open {
+    @include mq($until: tablet) {
+      top: $header_height_mobile;
+      max-height: calc(100% - $header_height_mobile);
+    }
   }
 
   &__inner {
