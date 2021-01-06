@@ -11,46 +11,6 @@
   }
 }
 
-.collection-header {
-  position: relative;
-  overflow: hidden;
-  min-height: 4.625em;
-
-  &__content {
-    @include wrapper;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    box-sizing: border-box;
-    text-align: center;
-  }
-
-  &__title {
-    margin: 0;
-    font-size: 1.5em;
-
-    @include mq($from: mobile-w) {
-      font-size: 2.250em;
-    }
-
-    .collection-header--image & {
-      color: $color-white;
-    }
-  }
-
-  &__image {
-    max-height: 15em;
-    z-index: -1;
-
-    & > img {
-      left: 50%;
-      transform: translateX(-50%);
-      width: auto;
-    }
-  }
-}
-
 .collection__filter-menu {
   display: none;
   border: 1px solid $color-border;
