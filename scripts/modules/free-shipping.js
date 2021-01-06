@@ -15,9 +15,9 @@
       }
     }
 
-    update_products(free_shipping) {
+    update_products() {
       let deferred = [];
-      let property_value = '_customer';
+      let property_value = 'logged_in';
 
       // Set shipping status on all items
       if(theme.shopify_customer) {
@@ -29,20 +29,20 @@
               properties: item.properties || {}
             }
 
-            update_item.properties[SHIPPING_PROPERTY] = 'logged_in';
+            update_item.properties[SHIPPING_PROPERTY] = property_value;
             deferred.push(theme.cart.change(update_item));
           }
         });
       } else {
         theme.cart.content.items.forEach(item => {
-          if (item.properties || item.properties[SHIPPING_PROPERTY] === property_value) {
+          if (item.properties && item.properties[SHIPPING_PROPERTY] === property_value) {
             let update_item = {
               id: item.key,
               quantity: item.quantity,
               properties: item.properties || {}
             }
 
-            update_item.properties[SHIPPING_PROPERTY] = '';
+            delete update_item.properties[SHIPPING_PROPERTY]
             deferred.push(theme.cart.change(update_item));
           }
         });
