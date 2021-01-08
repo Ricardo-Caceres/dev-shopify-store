@@ -1,0 +1,54 @@
+.layout--checkout {
+	.price-notice {
+		font-size: 0.75em;
+		margin: 0;
+		padding: 0;
+
+		@include mq-min($bp-md) {
+			color: $color-accent;
+			font-size: 0.875em;
+			font-style: italic;
+			font-weight: bold;
+			text-align: right;
+		}
+	}
+
+	.total-line__name:not(.payment-due-label) {
+		font-family: $font-primary;
+		font-size: 0.875em;
+		font-weight: $font-weight-normal;
+		line-height: 1.71;
+		letter-spacing: 0.3px;
+		text-align: left;
+		color: $color-text;
+	}
+
+	.payment-due-label__total {
+		font-family: $font-primary;
+		text-transform: uppercase;
+		font-size: 1em;
+		font-weight: $font-weight-bold;
+		line-height: 1.94;
+		letter-spacing: 0.01875em;
+		color: $color-text;
+	}
+
+	.payment-due__currency {
+		font-family: $font-primary;
+		font-size: 1em;
+		font-weight: $font-weight-normal;
+		line-height: 1.94;
+		letter-spacing: 0.01875em;
+		color: $color-text;
+		text-transform: uppercase;
+	}
+
+	.payment-due__price {
+		font-family: $font-primary;
+		font-size: 1.3125em;
+		font-weight: $font-weight-semi-bold;
+		line-height: 1.48;
+		letter-spacing: 0.01428em;
+		color: $color-text;
+	}
+}

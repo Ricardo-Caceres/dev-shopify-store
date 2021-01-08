@@ -1,0 +1,195 @@
+.layout--checkout {
+	.subscription-info {
+		border-bottom: solid 1px $color-border-light-darker;
+		display: none;
+		margin-bottom: 2rem;
+		position: relative;
+		text-align: center;
+
+		@include mq-max($bp-sm) {
+			display: block;
+		}
+
+		&__close {
+			border: 0;
+			cursor: pointer;
+			font-size: 2.5rem;
+			padding: 0;
+			position: absolute;
+			right: 0;
+			top:0;
+		}
+
+		&__text {
+			margin-bottom: 2rem;
+			text-align: center;
+			width: 100%;
+
+			span {
+				display: inline-block;
+				width: 256px;
+			}
+		}
+
+		&__button {
+			background-color: $color-accent-prime;
+			border: none;
+			color: $color-white;
+			font-family: $font-secondary;
+			font-size: 1.2rem;
+			font-weight: bold;
+			line-height: 1.2;
+			margin-bottom: 2rem;
+			text-transform: uppercase;
+			width: 177px;
+		}
+	}
+
+	.tab {
+		margin: 1.5em 0;
+		padding: 0 1.25em;
+
+		@include mq-min($bp-md) {
+			box-shadow: 0 0 0 1px $color-text-secondary;
+			margin: 1px;
+			padding: 1.5em 1em;
+		}
+
+		h2, h3 {
+			font-size: 1.125em;
+		}
+	}
+
+	.tab__button {
+		border: none;
+		font: inherit;
+		margin: 0;
+		padding: 0 0 0 0.444em;
+		position: relative;
+		text-align: left;
+		text-transform: inherit;
+
+		&:disabled {
+			&::before,
+			.fulfillment-option__title {
+				opacity: 0.5;
+			}
+
+			.fulfillment-option__description {
+				&::before,
+				span:first-child {
+					@include mq-min($bp-md) {
+						opacity: 0.5;
+					}
+				}
+			}
+		}
+
+		&::before {
+			content: '';
+			border: solid 1px $color-text;
+			border-radius: 50%;
+			display: block;
+			height: 0.889em;
+			position: absolute;
+			right: 100%;
+			top: 0.3889em;
+			width: 0.889em;
+		}
+
+		&::after {
+			content: '';
+			background-color: $color-text;
+			border-radius: 50%;
+			display: block;
+			height: 0.556em;
+			position: absolute;
+			right: calc(100% + 0.223em);
+			transform: scale(0);
+			top: 0.6112em;
+			width: 0.556em;
+			transition: transform 0.2s ease;
+		}
+	}
+
+	.tab__summary {
+		@include mq-min($bp-md) {
+			padding-left: 1.2em;
+		}
+
+		h2 {
+			margin: 0;
+			padding: 0;
+			display: flex;
+			justify-content: space-between;
+
+			// todo global style for button
+			.subscribe__button {
+				background-color: $color-accent-prime;
+				border: none;
+				width: 177px;
+				font-family: $font-secondary;
+				font-weight: bold;
+				font-size: 1.2rem;
+				text-transform: uppercase;
+				color: $color-white;
+				line-height: 1.2;
+
+				@include mq-max($bp-sm) {
+					display: none;
+				}
+			}
+		}
+
+		p {
+			margin: 0.2857em 0;
+			padding: 0 0.5714em;
+		}
+	}
+
+	.tab__content {
+		// TODO: width animation?
+		animation: fade-in 0.5s ease forwards;
+		h3 {
+			padding: 0;
+		}
+	}
+
+	.tab--active {
+		.tab__button {
+			&::after {
+				transform: scale(1);
+			}
+		}
+
+		&.tab--delivery,
+		&.tab--login {
+			@include mq-min($bp-md) {
+				.tab__summary {
+					padding-bottom: 1.5em;
+				}
+
+				.tab__content {
+					background: #f2f2f2;
+					width: 100%;
+					margin-left: -1em;
+					margin-bottom: -1.5em;
+					padding: 0.015em 1em 1em;
+
+					.fulfillment__address,
+					.fulfillment__addresses-list {
+						background: $color-secondary-light !important;
+					}
+
+					.window-picker__button:not(.window-picker__button--selected) {
+						background: $color-white;
+					}
+
+					.window-picker__slider .slick-arrow {
+						background: #efefef;
+					}
+				}
+			}
+		}
+	}
+}

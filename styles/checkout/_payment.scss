@@ -1,0 +1,6 @@
+.layout--checkout {
+	.field__input-btn,
+	.step__footer__continue-btn {
+		@extend .btn__primary;
+	}
+}

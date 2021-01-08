@@ -1,0 +1,61 @@
+// ==============================
+//  checkout.js
+//  Necessary scripts for checkout.
+//  Do not write any javascript in this file! Only include other modules as required.
+//  Author: Diff - Foxpod
+//  Please review practices documentation before contributing.
+// ==============================
+
+// ------------------------------
+// VENDORS
+// ------------------------------
+(function() {
+//=require vendors/jquery.ba-throttle-debounce.min.js
+//=require vendors/slick.js
+}).call(window);
+
+// ------------------------------
+// MODULES
+// ------------------------------
+//=require modules/utilities.js
+//=require modules/cart.js
+//=require modules/geolocation.js
+//=require modules/vue.js
+
+// ------------------------------
+// COMPONENTS
+// ------------------------------
+//=require components/form-input.js
+//=require components/form-select.js
+//=require components/order-summary.js
+//=require components/order-summary-toggle.js
+//=require components/checkout-navigation.js
+//=require components/checkout-items.js
+//=require components/checkout-totals.js
+//=require components/checkout-modal.js
+//=require components/checkout-inventory.js
+//=require components/checkout-subscription.js
+//=require components/checkout-subscription-info.js
+//=require components/checkout-customer.js
+//=require components/checkout-shipping.js
+//=require components/checkout-fulfillment.js
+//=require components/checkout-fulfillment-option.js
+//=require components/checkout-fulfillment-summary.js
+//=require components/checkout-fulfillment-estimate.js
+//=require components/checkout-pickup-fulfillment.js
+//=require components/checkout-pickup-address.js
+//=require components/checkout-delivery-fulfillment.js
+//=require components/checkout-delivery-address.js
+//=require components/checkout-window-picker.js
+//=require components/checkout-stores-map.js
+
+// ------------------------------
+// INSTANCES
+// ------------------------------
+//=require instances/checkout.js
+
+// ------------------------------
+// PARTIALS
+// ------------------------------
+//=require partials/checkout.js
+//=require partials/inputs.js

@@ -1,0 +1,35 @@
+<script type="text/x-template" id="checkout-pickup-fulfillment">
+	<div class="address-picker">
+		<h2>Choose your pickup store</h2>
+		<div class="spinner" v-if="busy"></div>
+		<div v-else>
+			<div class="address-picker__map">
+				<button
+					class="address-picker__button"
+					:class="{ 'address-picker__button--active': showMap }"
+					type="button"
+					v-text="showMap ? 'Hide Map' : 'Show Map'"
+					@click="showMap = !showMap"
+				></button>
+				<stores-map
+					v-if="showMap"
+					:stores="loadedStores"
+				/>
+			</div>
+			<pickup-address
+				v-for="(store, index) in loadedStores"
+				:key="store.id"
+				:store="store"
+				@select-store="onSelectStore"
+				:style="'animation-delay:' + (index % 3) * 0.1 + 's'"
+			></pickup-address>
+			<div class="fulfillment__addresses-button" v-if="loadedStores.length < stores.length">
+				<button
+					class="btn btn__primary btn__primary--ghost"
+					type="button"
+					@click="storesToShow += 3"
+				>Load more</button>
+			</div>
+		</div>
+	</div>
+</script>

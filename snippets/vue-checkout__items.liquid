@@ -1,0 +1,71 @@
+<script type="text/x-template" id="checkout-items-template">
+	<table class="product-table">
+		<caption class="visually-hidden">Shopping cart</caption>
+		<thead class="product-table__header">
+			<tr>
+				<th scope="col"><span class="visually-hidden">Product image</span></th>
+				<th scope="col"><span class="visually-hidden">Description</span></th>
+				<th scope="col"><span class="visually-hidden">Quantity</span></th>
+				<th scope="col"><span class="visually-hidden">Price</span></th>
+			</tr>
+		</thead>
+		<tbody data-order-summary-section="line-items">
+			<tr
+				v-for="item in items"
+				:key="item.key"
+				:data-product-id="item.product.id"
+				:data-variant-id="item.variant_id"
+				:data-product-type="item.product.type"
+				class="product"
+				data-customer-ready-visible=""
+			>
+				<td class="product__image">
+					<div class="product-thumbnail">
+						<div class="product-thumbnail__wrapper">
+							<img
+								class="product-thumbnail__image"
+								:src="$options.filters.img_url(item.image, '500x500_crop_center')"
+								:alt="item.product.title"
+							>
+						</div>
+						<span
+							class="product-thumbnail__quantity"
+							aria-hidden="true"
+							v-text="item.quantity"
+						></span>
+					</div>
+				</td>
+				<th class="product__description" scope="row">
+					<span
+						class="product__description__name order-summary__emphasis"
+						v-text="item.product.title"
+					></span>
+					<span
+						class="product__description__variant order-summary__small-text"
+						v-text="productWeight(item.product)"
+					>
+					</span>
+				</th>
+				<td
+					class="product__quantity visually-hidden"
+					v-text="item.quantity"
+				></td>
+				<td class="product__price">
+					<span
+						class="order-summary__emphasis"
+						v-text="$options.filters.money(productPrice(item), { cents: true })"
+					></span>
+					<span
+						class="product__price__details"
+						v-text="productPriceByWeight(item)"
+					></span>
+					<span
+						class="product__price__details product__price__details--note"
+						v-text="$options.filters.pieces(item.product)"
+						v-if="item.product.quantity_units_pieces"
+					></span>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</script>

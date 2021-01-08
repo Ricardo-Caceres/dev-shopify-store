@@ -1,0 +1,115 @@
+.layout--checkout {
+	.step[data-step="thank-you"] {
+		.os-header {
+			justify-content: center;
+		}
+
+		.os-header__heading {
+			flex-grow: 0;
+		}
+	}
+
+	.thank-you__additional-content {
+		position: relative;
+
+		img[height="1"][width="1"] {
+			position: absolute;
+			top: 0;
+			left: 0;
+		}
+	}
+}
+
+.fulfillment-summary  {
+	background: $color-background;
+	margin-top: 1em;
+	padding: 1.5em 3em;
+
+	&--subscribed {
+		background: $color-secondary-light;
+		padding: 0 0 1.5em 0;
+
+		.fulfillment-summary__subscribed-icon {
+			display: inline-block;
+			margin-right: 5px;
+			width: 35px;
+		}
+
+		h2 {
+			background-color: $color-accent-prime;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: $color-white;
+			padding: 5px 0;
+			font-size: 1.125em;
+
+			@include mq-max($bp-xs) {
+				font-size: 1em;
+			}
+		}
+
+		p {
+			padding-left: 3em;
+			padding-right: 3em;
+		}
+
+	}
+
+	&__subscribed-detail {
+		display: block;
+		text-transform: capitalize;
+	}
+
+	&,
+	p {
+		text-align: center;
+	}
+
+	a {
+		text-decoration: underline;
+	}
+}
+
+.pickup-store {
+	@include mq-min($bp-md) {
+		display: flex;
+		justify-content: space-around;
+	}
+}
+
+.pickup-store__info {
+	margin-top: 1em;
+
+	@include mq-min($bp-md) {
+		flex-basis: 45%;
+	}
+}
+
+.subscriber-confirmed {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding: 1.625em 1.25em 0px;
+	text-align: center;
+
+	&__icon {
+		display: block;
+		width: 3.750em;
+		height: 3.750em;
+		margin-bottom: 0.938em;
+	}
+
+	&__title {
+		font-size: 1.5em;
+		font-weight: 600;
+		margin-bottom: 0.625em;
+	}
+
+	&__text {
+		font-size: 0.875em;
+		margin: 0;
+		width: 20em;
+		text-align: center;
+	}
+}

@@ -1,0 +1,28 @@
+// ==============================
+//  Variables
+// ==============================
+
+$navbar-height: 74px;
+$navbar-height-mobile: 70px;
+
+$banner-height: 30px;
+$banner-height-mobile: 30px;
+
+$announcement-height: 40px;
+$announcement-height-mobile: 50px;
+
+$transition-regular: 0.3s ease-in-out;
+$transition-slow: 0.5s ease;
+
+@mixin cart-count {
+	content: attr(data-count);
+	color: $color-white;
+	font-family: $font-secondary;
+	font-size: 1.0rem;
+	position: absolute;
+	letter-spacing: 0.1px;
+	text-align: center;
+	top: 50%;
+	left: 50%;
+	transform: translateX(-50%) translateY(-50%);
+}

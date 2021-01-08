@@ -1,0 +1,11 @@
+<script type="text/x-template" id="order-summary-toggle-template">
+	<button
+		class="order-summary-toggle"
+		:class="visible ? 'order-summary-toggle--hide' : 'order-summary-toggle--show'"
+		aria-controls="order-summary"
+		:aria-expanded="String(visible)"
+		@click="$emit('toggle', !visible)"
+	>
+		<slot></slot>
+	</button>
+</script>

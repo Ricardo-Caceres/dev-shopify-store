@@ -1,0 +1,149 @@
+(function(theme) {
+
+	const { checkout, settings } = theme;
+
+	const data = {
+		checkout: checkout,
+		deliveryCost: checkout.customer ? settings.member_shipping_price : settings.shipping_price,
+		inventoryProblems: [],
+		inventoryPromise: null,
+		inventoryDetails: {
+			fulfillmentType: '',
+			address: null,
+		},
+		showSummary: false,
+		stepIndex: 0,
+		steps: [
+			{
+				key: 'customer',
+				header: 'Login / Sign Up',
+				footer: 'Login / Sign Up',
+				completed: checkout.customer,
+				disabled: !!checkout.customer,
+				action: null
+			},
+			{
+				key: 'shipping',
+				header: 'Get your order',
+				footer: 'Shipping',
+				completed: Shopify.Checkout,
+				disabled: !checkout.customer || Shopify.Checkout && (Shopify.Checkout.page === 'thank_you' || Shopify.Checkout.isOrderStatusPage),
+				action: null
+			},
+			{
+				key: 'payment',
+				header: 'Payment',
+				footer: 'Payment',
+				completed: Shopify.Checkout && (Shopify.Checkout.page === 'thank_you' || Shopify.Checkout.isOrderStatusPage),
+				disabled: !Shopify.Checkout || Shopify.Checkout.page === 'thank_you' || Shopify.Checkout.isOrderStatusPage,
+				action: null
+			}
+		],
+	};
+
+	const computed = {
+		currentStep() {
+			return this.steps[this.stepIndex];
+		},
+		previousStep() {
+			return this.stepIndex - 1 >= 0 ? this.steps[this.stepIndex - 1] : null;
+		},
+		nextStep() {
+			return this.stepIndex + 1 < this.steps.length ? this.steps[this.stepIndex + 1] : null;
+		},
+		currentStepComponent() {
+			return this.currentStep && this.$options.components['checkout-' + this.currentStep.key] ? 'checkout-' + this.currentStep.key : false;
+		},
+		currentStepProperties() {
+			let props = [];
+			let sharedProps = [
+				{ customer: this.checkout.customer},
+				{ nextStep: this.nextStep }
+			];
+			if (this.currentStep.key == 'shipping') {
+				props = [
+					{ attributes: this.checkout.attributes },
+					{ lineItems: this.checkout.line_items },
+					{ minOrder: this.checkout.min_order },
+					{ shippingPrice: this.shippingPrice },
+					{ subtotalPrice: this.subtotalPrice },
+					{ subscriptionStatus: this.subscriptionStatus },
+				];
+			}
+			return sharedProps.concat(props);
+		},
+		shippingPrice() {
+			return this.subscriptionStatus ? 0 : this.deliveryCost;
+		},
+		subtotalPrice() {
+			return this.checkout.line_items.reduce((sum, item) => sum + this.getItemPrice(item) * item.quantity, 0);
+		},
+		totalPrice() {
+			return this.checkout.total_price - this.checkout.line_items_subtotal_price + this.subtotalPrice;
+		},
+		subscriptionStatus() {
+			return this.checkout.customer && (this.checkout.customer.tags.indexOf('freeship') > -1 ||
+				this.checkout.line_items.findIndex(item => item.product.handle === settings.subscription_product) > -1
+			);
+		}
+	};
+
+	const watch = {
+		stepIndex(step, oldStep) {
+			if (oldStep === 2) {
+				window.location.href = '/pages/checkout';
+			}
+		}
+	};
+
+	const created = function() {
+		this.stepIndex = this.steps.findIndex(step => !step.completed);
+		this.$on('go-to-step', (step) => this.onChangeStep(step));
+	};
+
+	const methods = {
+		onChangeStep(step) {
+			let stepIndex = this.steps.findIndex(s => s.key === step);
+			this.steps[stepIndex].action ? this.steps[stepIndex].action() : this.stepIndex = stepIndex;
+		},
+		checkInventory(address, fulfillmentType, promise) {
+			const storeId = address.storeId;
+
+			this.inventoryDetails.address = address;
+			this.inventoryDetails.fulfillmentType = fulfillmentType;
+			this.inventoryPromise = promise;
+			this.inventoryPromise.then(() => {
+				const params = { attributes: { store_id: storeId } };
+				if (this.inventoryProblems.length) {
+					params.updates = this.inventoryProblems.reduce((updates, item) => ({ ...updates, [item.key]: item.quantity }), {});
+				}
+				const update = $.post('/cart/update.js', params, null, 'json');
+				if (this.inventoryProblems.length) {
+					update.done(() => window.location.reload());
+				}
+				return update;
+			}).always(() => {
+				this.inventoryProblems = [];
+				this.inventoryPromise = null;
+			});
+			return $.getJSON('/search', { q: storeId, view: 'inventory' }).then((data) => {
+				const inventory = data.reduce((inventory, product) => ({ ...inventory, [product.product_id]: product }), {});
+				this.inventoryProblems = this.checkout.line_items.filter(item => {
+					const quantities = item.properties?._bundle ? JSON.parse(item.properties._bundle).map(item => ({ ...item, quantity: (item.qty || item.quantity) })) : [item];
+					return quantities.some(({ product_id, quantity, requires_shipping }) => requires_shipping && !(product_id in inventory && quantity <= inventory[product_id].quantity));
+				}).map(item => ({ ...item, quantity: item.product_id in inventory ? inventory[item.product_id].quantity : 0 }));
+				if (!this.inventoryProblems.length) {
+					promise.resolve();
+				};
+			});
+		},
+		getItemPrice(item) {
+			return Number(item.properties._price || item.final_price);
+		}
+	};
+
+	document.querySelectorAll('[data-vue="checkout"]').forEach(el => {
+		new Vue({ el, data, computed, watch, created, methods });
+	});
+
+})(window.theme);

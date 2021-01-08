@@ -1,0 +1,58 @@
+.layout--checkout {
+	.step {
+		animation: step-in 0.5s ease forwards;
+
+		&--shipping {
+			@include mq-max($bp-md) {
+				display: grid;
+				grid-gap: 1em;
+				grid-template: ". ." "content content" / 1fr 1fr;
+			}
+
+			.tab {
+				@include mq-max($bp-md) {
+					display: contents;
+				}
+
+				&--active {
+					.tab__summary {
+						@include mq-max($bp-md) {
+							box-shadow: 0 0 0 3px inset $color-text;
+						}
+					}
+				}
+			}
+
+			.tab__summary {
+				@include mq-max($bp-md) {
+					box-shadow: 0 0 0 1px inset $color-text;
+					padding: 0.444em;
+				}
+			}
+
+			.tab__content {
+				grid-area: content;
+			}
+
+			.tab__button {
+				@include mq-max($bp-md) {
+					margin-left: 1em;
+					text-align: left;
+					width: calc(100% - 1em);
+				}
+			}
+		}
+
+		&--single_method {
+			@include mq-max($bp-md) {
+				grid-template: "." "content";
+			}
+		}
+
+		.link {
+			color: $color-text;
+			font-size: inherit;
+			font-weight: inherit;
+		}
+	}
+}

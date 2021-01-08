@@ -1,0 +1,58 @@
+.layout--checkout {
+	.inventory {
+		margin: 1.875em 0;
+		max-height: 30vh;
+		overflow: auto;
+	}
+
+	.inventory__item {
+		display: grid;
+		grid-template:
+				"image title"
+				"image details"
+				"image details";
+		grid-gap: 0 0.625em;
+		margin: 1em auto;
+		max-width: 18.75em;
+	}
+
+	.item-image {
+		grid-area: image;
+		height: 4.5em;
+		width: 4.5em;
+
+		svg {
+			background-color: $color-secondary-light;
+		}
+	}
+
+	.item-title,
+	.item-details {
+		line-height: 1;
+		margin: 0;
+		padding: 0;
+		text-align: left;
+	}
+
+	.item-title {
+		font-size: 1em;
+		grid-area: title;
+		line-height: 1.13;
+	}
+
+	.item-details {
+		font-size: 0.875em;
+		grid-area: details;
+		line-height: normal;
+	}
+
+	.item-subtitle {
+		display: block;
+		font-style: italic;
+	}
+
+	.item-price {
+		display: block;
+		font-weight: 500;
+	}
+}

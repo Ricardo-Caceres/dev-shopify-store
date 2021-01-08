@@ -1,0 +1,26 @@
+<script type="text/x-template" id="form-input">
+	<div
+		class="input-group"
+		:class="[`input-group--${type}`, { 'input-group--error': validation.$error }]"
+	>
+		<input
+			class="text-input"
+			:class="{ 'has-content': value }"
+			:id="id"
+			:type="type"
+			:value="value"
+			:maxlength="maxlength"
+			@input="$emit('input', $event.target.value)"
+		>
+		<label
+			:for="id"
+			:class="{ 'required': !validation.required }"
+			v-text="label"
+		></label>
+		<div class="error"
+			v-for="(message, key) in messages"
+			v-if="!validation[key]"
+			v-text="message"
+		></div>
+	</div>
+</script>

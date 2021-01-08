@@ -1,0 +1,41 @@
+.layout--checkout{
+	.sidebar {
+		&::after {
+			box-shadow: none;
+		}
+	}
+
+	.sidebar__content {
+		@include mq-min($bp-md) {
+			margin-left: -1.3125em;
+			margin-right: -1.3125em;
+		}
+	}
+
+	.sidebar__content {
+		> .order-summary__section--total-lines {
+			display: none;
+
+			.total-line-table__footer .total-line:first-child {
+				th,
+				td {
+					padding-top: .75em;
+
+					&::before {
+						content: none;
+					}
+				}
+			}
+		}
+
+		.order-summary--is-collapsed + .order-summary__section--total-lines {
+			@include mq-max($bp-md) {
+				display: block;
+			}
+		}
+	}
+
+	.section--reductions {
+		display: none;
+	}
+}
