@@ -19,7 +19,7 @@
 // ------------------------------
 //=require modules/utilities.js
 //=require modules/cart.js
-//=require modules/geolocation.js
+//=require modules/customer.js
 //=require modules/vue.js
 
 // ------------------------------

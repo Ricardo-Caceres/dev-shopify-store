@@ -1,5 +1,5 @@
 (function(theme, $) {
-	//const { cart, validationConfig } = theme;
+	const { cart, validationConfig } = theme;
 
 	const googleKey = 'AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc';
 
@@ -33,7 +33,7 @@
 			showSubscription: this.customer && !this.subscriptionStatus
 		}];
 
-		if (theme.geolocation.store.shipping_types.indexOf('in_store_pickup') >= 0) {
+		if (theme.customer.store.shipping_types.indexOf('in_store_pickup') >= 0) {
 			fulfillment_methods.unshift({
 				available: true,
 				type: 'pickup',

@@ -20,7 +20,7 @@
 		'window_expiration',
 	];
 	const verifyAttributes = (keys) => theme.checkout && theme.checkout.attributes && keys.every(key => key in theme.checkout.attributes);
-	if (!theme.checkout || !theme.checkout.line_items.length || !verifyAttributes(['store_id', 'user_location'])) {
+	if (!theme.checkout || !theme.checkout.line_items.length || !verifyAttributes(['store_id', '_user_location'])) {
 		window.location.href = cartUrl;
 	}
 

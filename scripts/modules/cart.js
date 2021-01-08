@@ -533,6 +533,11 @@
      * Update a cart's custom prices
      */
     _updatePrices(cart) {
+      if (!cart.items) {
+        cart.display_subtotal = 0;
+        return;
+      }
+
       // Calculate a subtotal of all the line items' display prices
       cart.display_subtotal = cart.items.reduce((acc, cur) => {
         let display_subtotal = parseInt(cur.properties && cur.properties._display_price);

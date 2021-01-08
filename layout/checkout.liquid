@@ -143,6 +143,8 @@
 			theme.settings = {
 				shipping_price: {{ settings.shipping_price | times: 100 | json }},
 			};
+
+			theme.cart = {{ cart | json }};
 		})(window.theme = window.theme || {});
 		</script>
 		{% include 'tracking' %}
