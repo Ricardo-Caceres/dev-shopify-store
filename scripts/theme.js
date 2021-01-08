@@ -60,6 +60,7 @@
 //=require modules/vue-pdp-instances.js
 //=require modules/vue-search-recipes.js
 //=require modules/vue__account-sidebar.js
+//=require modules/bugsnag.js
 
 // ------------------------------
 // PARTIALS

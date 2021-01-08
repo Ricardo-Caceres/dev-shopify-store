@@ -22,3 +22,5 @@
 //=require vendors/shopify_common.min.js
 //=require vendors/customer_area.min.js
 //=require vendors/qrcode.min.js
+//=require ../node_modules/@bugsnag/browser/dist/bugsnag.min.js
+//=require ../node_modules/@bugsnag/plugin-vue/dist/bugsnag-vue.js
