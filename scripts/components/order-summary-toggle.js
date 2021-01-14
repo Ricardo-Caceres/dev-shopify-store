@@ -1,18 +1,18 @@
 (function() {
 
-	const id = 'order-summary-toggle';
+  const id = 'order-summary-toggle';
 
-	const template = '#order-summary-toggle-template';
+  const template = '#order-summary-toggle-template';
 
-	const props = {
-		visible: Boolean
-	};
+  const props = {
+    visible: Boolean
+  };
 
-	const model = {
-		prop: 'visible',
-		event: 'toggle'
-	};
+  const model = {
+    prop: 'visible',
+    event: 'toggle'
+  };
 
-	Vue.component(id, { props, model, template });
+  Vue.component(id, { props, model, template });
 
 })();

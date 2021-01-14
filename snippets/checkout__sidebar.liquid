@@ -1,21 +1,21 @@
 <order-summary :visible="showSummary">
-	<h2>Your Order Summary</h2>
-	<div class="order-summary__sections">
-		<div class="order-summary__section order-summary__section--product-list">
-			<div class="order-summary__section__content">
-				<checkout-items
-					:items="checkout.line_items"
-				></checkout-items>
-			</div>
-		</div>
-		<div class="order-summary__section order-summary__section--total-lines" data-order-summary-section="payment-lines">
-			<checkout-totals
-				:currency="checkout.currency"
-				:subtotal-price="subtotalPrice"
-				:shipping-price="checkout.shipping_price"
-				:tax-price="checkout.tax_price"
-				:total-price="totalPrice"
-			></checkout-totals>
-		</div>
-	</div>
+  <h2>Your Order Summary</h2>
+  <div class="order-summary__sections">
+    <div class="order-summary__section order-summary__section--product-list">
+      <div class="order-summary__section__content">
+        <checkout-items
+          :items="checkout.line_items"
+        ></checkout-items>
+      </div>
+    </div>
+    <div class="order-summary__section order-summary__section--total-lines" data-order-summary-section="payment-lines">
+      <checkout-totals
+        :currency="checkout.currency"
+        :subtotal-price="subtotalPrice"
+        :shipping-price="checkout.shipping_price"
+        :tax-price="checkout.tax_price"
+        :total-price="totalPrice"
+      ></checkout-totals>
+    </div>
+  </div>
 </order-summary>

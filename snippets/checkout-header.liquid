@@ -1,42 +1,42 @@
 <div class="margin-wrapper">
-	<a href="{{ shop.url }}" class="logo logo--left">
-		<h2 class="h1 logo__text visually-hidden">{{ shop.name }}</h2>
-		{% comment %}@TODO theme setting for logo {% endcomment %}
-		<img alt="{{ shop.name }}" class="logo__image logo__image--large" src="https://cdn.shopify.com/s/files/1/0126/8504/9920/files/meatme-mercado-de-carnes-logo.png?v=1545842902">
-	</a>
+  <a href="{{ shop.url }}" class="logo logo--left">
+    <h2 class="h1 logo__text visually-hidden">{{ shop.name }}</h2>
+    {% comment %}@TODO theme setting for logo {% endcomment %}
+    <img alt="{{ shop.name }}" class="logo__image logo__image--large" src="https://cdn.shopify.com/s/files/1/0126/8504/9920/files/meatme-mercado-de-carnes-logo.png?v=1545842902">
+  </a>
 </div>
 <div class="margin-wrapper">
-	<h2 class="h1 visually-hidden">{{ 'checkout.label.customer_info' | t }}</h2>
+  <h2 class="h1 visually-hidden">{{ 'checkout.label.customer_info' | t }}</h2>
 
-	<ul class="breadcrumb">
+  <ul class="breadcrumb">
 
-		<li class="breadcrumb__item breadcrumb__item--completed breadcrumb__item--cart">
-			<a class="breadcrumb__link" href="/cart" title="Cart"><i class="icon icon-cart"></i></a>
-			<svg class="icon-svg icon-svg--size-10 breadcrumb__chevron-icon rtl-flip" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M2 1l1-1 4 4 1 1-1 1-4 4-1-1 4-4"></path></svg>
-		</li>
+    <li class="breadcrumb__item breadcrumb__item--completed breadcrumb__item--cart">
+      <a class="breadcrumb__link" href="/cart" title="Cart"><i class="icon icon-cart"></i></a>
+      <svg class="icon-svg icon-svg--size-10 breadcrumb__chevron-icon rtl-flip" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M2 1l1-1 4 4 1 1-1 1-4 4-1-1 4-4"></path></svg>
+    </li>
 
-		<!-- Begin checkout steps -->
-		<li class="breadcrumb__item{% if template.suffix == 'delivery' %} breadcrumb__item--current{% endif %}">
-			<a class="breadcrumb__link"{% if template.suffix == 'delivery' %} aria-current="step"{% endif %} href="{{ shop.url }}/pages/checkout">
-				{%- if cart.attributes.fulfillment_type == 'in_store_pickup' or checkout.attributes.fulfillment_type == 'in_store_pickup' -%}
-					{{ 'checkout.pick_up.pick_up' | t }}
-				{%- else -%}
-					{{ 'checkout.local.delivery' | t }}
-				{%- endif -%}
-			</a>
-			<svg class="icon-svg icon-svg--size-10 breadcrumb__chevron-icon rtl-flip" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M2 1l1-1 4 4 1 1-1 1-4 4-1-1 4-4"></path></svg>
-		</li>
-		<li class="breadcrumb__item breadcrumb__item--blank">
-			<a class="breadcrumb__text" href="/checkout?step=contact_information">{{ 'checkout.label.info' | t }}</a>
-			<svg class="icon-svg icon-svg--size-10 breadcrumb__chevron-icon rtl-flip" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M2 1l1-1 4 4 1 1-1 1-4 4-1-1 4-4"></path></svg>
-		</li>
-		<li class="breadcrumb__item breadcrumb__item--blank">
-			<a class="breadcrumb__text" href="/checkout?step=shipping_method">{{ 'checkout.label.shipping' | t }}</a>
-			<svg class="icon-svg icon-svg--size-10 breadcrumb__chevron-icon rtl-flip" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M2 1l1-1 4 4 1 1-1 1-4 4-1-1 4-4"></path></svg>
-		</li>
-		<li class="breadcrumb__item breadcrumb__item--blank">
-			<a class="breadcrumb__text" href="/checkout?step=payment_method">{{ 'checkout.label.payment' | t }}</a>
-			<svg class="icon-svg icon-svg--size-10 breadcrumb__chevron-icon rtl-flip" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M2 1l1-1 4 4 1 1-1 1-4 4-1-1 4-4"></path></svg>
-		</li>
-	</ul>
+    <!-- Begin checkout steps -->
+    <li class="breadcrumb__item{% if template.suffix == 'delivery' %} breadcrumb__item--current{% endif %}">
+      <a class="breadcrumb__link"{% if template.suffix == 'delivery' %} aria-current="step"{% endif %} href="{{ shop.url }}/pages/checkout">
+        {%- if cart.attributes.fulfillment_type == 'in_store_pickup' or checkout.attributes.fulfillment_type == 'in_store_pickup' -%}
+          {{ 'checkout.pick_up.pick_up' | t }}
+        {%- else -%}
+          {{ 'checkout.local.delivery' | t }}
+        {%- endif -%}
+      </a>
+      <svg class="icon-svg icon-svg--size-10 breadcrumb__chevron-icon rtl-flip" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M2 1l1-1 4 4 1 1-1 1-4 4-1-1 4-4"></path></svg>
+    </li>
+    <li class="breadcrumb__item breadcrumb__item--blank">
+      <a class="breadcrumb__text" href="/checkout?step=contact_information">{{ 'checkout.label.info' | t }}</a>
+      <svg class="icon-svg icon-svg--size-10 breadcrumb__chevron-icon rtl-flip" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M2 1l1-1 4 4 1 1-1 1-4 4-1-1 4-4"></path></svg>
+    </li>
+    <li class="breadcrumb__item breadcrumb__item--blank">
+      <a class="breadcrumb__text" href="/checkout?step=shipping_method">{{ 'checkout.label.shipping' | t }}</a>
+      <svg class="icon-svg icon-svg--size-10 breadcrumb__chevron-icon rtl-flip" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M2 1l1-1 4 4 1 1-1 1-4 4-1-1 4-4"></path></svg>
+    </li>
+    <li class="breadcrumb__item breadcrumb__item--blank">
+      <a class="breadcrumb__text" href="/checkout?step=payment_method">{{ 'checkout.label.payment' | t }}</a>
+      <svg class="icon-svg icon-svg--size-10 breadcrumb__chevron-icon rtl-flip" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M2 1l1-1 4 4 1 1-1 1-4 4-1-1 4-4"></path></svg>
+    </li>
+  </ul>
 </div>

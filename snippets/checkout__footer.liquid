@@ -1,22 +1,22 @@
 <div class="links">
-	<a
-		href="/cart"
-		class="link"
-		v-if="!previousStep || previousStep.disabled"
-	>‹ Back to Cart</a>
-	<button
-		type="button"
-		class="link"
-		v-else
-		v-text="'‹ Back to ' + previousStep.footer"
-		@click="$emit('go-to-step', previousStep.key)"
-	></button>
-	<button
-		type="button"
-		class="btn btn__feature"
-		v-show="!nextStep.disabled"
-		v-if="nextStep"
-		v-text="'Continue to ' + nextStep.footer"
-		@click="$emit('go-to-step', nextStep.key)"
-	></button>
+  <a
+    href="/cart"
+    class="link"
+    v-if="!previousStep || previousStep.disabled"
+  >‹ Back to Cart</a>
+  <button
+    type="button"
+    class="link"
+    v-else
+    v-text="'‹ Back to ' + previousStep.footer"
+    @click="$emit('go-to-step', previousStep.key)"
+  ></button>
+  <button
+    type="button"
+    class="btn btn__feature"
+    v-show="!nextStep.disabled"
+    v-if="nextStep"
+    v-text="'Continue to ' + nextStep.footer"
+    @click="$emit('go-to-step', nextStep.key)"
+  ></button>
 </div>
