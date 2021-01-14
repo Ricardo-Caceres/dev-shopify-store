@@ -1,72 +1,72 @@
 .layout--checkout {
-	.order-summary h2 {
-		font-size: 1.125em;
-		font-weight: 500;
-		margin: 1em;
+  .order-summary h2 {
+    font-size: 1.125em;
+    font-weight: 500;
+    margin: 1em;
 
-		@include mq($until: tablet-w) {
-			text-align: center;
-		}
-	}
+    @include mq($until: tablet-w) {
+      text-align: center;
+    }
+  }
 
-	.order-summary__section__content {
-		@include hide-scrollbar;
+  .order-summary__section__content {
+    @include hide-scrollbar;
 
-		@media (min-width: 1000px) {
-			padding: 1.25em 0;
-		}
-	}
+    @media (min-width: 1000px) {
+      padding: 1.25em 0;
+    }
+  }
 
-	@media (min-width: 1000px) {
-		.order-summary__section--product-list .product-table {
-			margin: 1.25em 0;
-		}
-	}
+  @media (min-width: 1000px) {
+    .order-summary__section--product-list .product-table {
+      margin: 1.25em 0;
+    }
+  }
 
-	@media (min-width: 1000px) {
-		.order-summary__section--product-list {
-			min-height: 11.4em;
-		}
-	}
+  @media (min-width: 1000px) {
+    .order-summary__section--product-list {
+      min-height: 11.4em;
+    }
+  }
 
-	.order-summary__section--product-list {
-		@media (max-width: 1000px) {
-			max-height: 30vh;
-			overflow: auto;
-		}
-	}
+  .order-summary__section--product-list {
+    @media (max-width: 1000px) {
+      max-height: 30vh;
+      overflow: auto;
+    }
+  }
 
-	.order-summary-toggle {
-		border-left: none;
-		border-right: none;
-		margin: 0;
-	}
+  .order-summary-toggle {
+    border-left: none;
+    border-right: none;
+    margin: 0;
+  }
 
-	.order-summary-toggle__text {
-		font-family: $font-secondary;
-		text-transform: uppercase;
-		font-size: 0.875em;
-		color: $color-text;
-		font-weight: $font-weight-bold;
-	}
+  .order-summary-toggle__text {
+    font-family: $font-secondary;
+    text-transform: uppercase;
+    font-size: 0.875em;
+    color: $color-text;
+    font-weight: $font-weight-bold;
+  }
 
-	.order-summary-toggle__dropdown {
-		fill: $color-text;
-		margin-left: 0.3125em;
-	}
+  .order-summary-toggle__dropdown {
+    fill: $color-text;
+    margin-left: 0.3125em;
+  }
 
-	.order-summary-toggle:hover .order-summary-toggle__text,
-	.order-summary-toggle:focus .order-summary-toggle__text {
-		color: $color-accent;
-	}
+  .order-summary-toggle:hover .order-summary-toggle__text,
+  .order-summary-toggle:focus .order-summary-toggle__text {
+    color: $color-accent;
+  }
 
-	.order-summary-toggle:hover .order-summary-toggle__dropdown,
-	.order-summary-toggle:focus .order-summary-toggle__dropdown {
-		fill: $color-accent;
-	}
+  .order-summary-toggle:hover .order-summary-toggle__dropdown,
+  .order-summary-toggle:focus .order-summary-toggle__dropdown {
+    fill: $color-accent;
+  }
 
-	.display-table .order-summary-toggle__icon-wrapper {
-		// override shopify-checkout.scss
-		display: none;
-	}
+  .display-table .order-summary-toggle__icon-wrapper {
+    // override shopify-checkout.scss
+    display: none;
+  }
 }

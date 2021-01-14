@@ -5,133 +5,133 @@
 
 // This mixin forces an element to self clear it's children elements.
 @mixin clearfix {
-	*zoom: 1;
-	&::before,
-	&::after {
-		content: " ";
-		display: table;
-	}
-	&::after {
-		clear: both;
-	}
+  *zoom: 1;
+  &::before,
+  &::after {
+    content: " ";
+    display: table;
+  }
+  &::after {
+    clear: both;
+  }
 }
 
 // This mixin adds padding between grid items.
 @mixin gutterize() {
-	padding-left: $half-gutter;
-	padding-right: $half-gutter;
-	@include clearfix;
+  padding-left: $half-gutter;
+  padding-right: $half-gutter;
+  @include clearfix;
 }
 
 // This mixin removes padding between grid items.
 @mixin degutterize() {
-	margin-left: -$half-gutter;
-	margin-right: -$half-gutter;
-	@include clearfix;
+  margin-left: -$half-gutter;
+  margin-right: -$half-gutter;
+  @include clearfix;
 }
 
 // This mixin sets the number of columns depending on the width of the browser.
 @mixin col($mobile, $breakpoints...) {
-	position: relative;
-	box-sizing: border-box;
-	min-height: 1px;
-	float: left;
-	@include gutterize();
+  position: relative;
+  box-sizing: border-box;
+  min-height: 1px;
+  float: left;
+  @include gutterize();
 
-	@if (unitless($mobile)) {
-		width: percentage($mobile);
-	} @else {
-		width: $mobile;
-	}
+  @if (unitless($mobile)) {
+    width: percentage($mobile);
+  } @else {
+    width: $mobile;
+  }
 
-	@if length($breakpoints) > 0 {
-		@for $i from 0 to floor(length($breakpoints) / 2) {
-			@media (min-width: nth($breakpoints, $i * 2 + 1)) {
-				$width: nth($breakpoints, $i * 2 + 2);
-				@if (unitless($width)) {
-					width: percentage($width);
-				} @else {
-					width: $width;
-				}
-			}
-		}
-	}
+  @if length($breakpoints) > 0 {
+    @for $i from 0 to floor(length($breakpoints) / 2) {
+      @media (min-width: nth($breakpoints, $i * 2 + 1)) {
+        $width: nth($breakpoints, $i * 2 + 2);
+        @if (unitless($width)) {
+          width: percentage($width);
+        } @else {
+          width: $width;
+        }
+      }
+    }
+  }
 }
 
 // This mixin holds all the elements of a page contained within the grid system.
 @mixin container($breakpoints...) {
-	margin-left: auto;
-	margin-right: auto;
-	@include gutterize();
+  margin-left: auto;
+  margin-right: auto;
+  @include gutterize();
 
-	@if length($breakpoints) > 0 {
-		@for $i from 0 to floor(length($breakpoints) / 2) {
-			@media (min-width: nth($breakpoints, $i * 2 + 1)) {
-				$width: nth($breakpoints, $i * 2 + 2);
-				width: ($width + $gutter);
-			}
-		}
-	}
+  @if length($breakpoints) > 0 {
+    @for $i from 0 to floor(length($breakpoints) / 2) {
+      @media (min-width: nth($breakpoints, $i * 2 + 1)) {
+        $width: nth($breakpoints, $i * 2 + 2);
+        width: ($width + $gutter);
+      }
+    }
+  }
 }
 
 // This mixin changes the order of your built-in grid columns (push and pull).
 @mixin col-push($mobile, $breakpoints...) {
-	@if ($mobile) {
-		@if ($mobile > 0) {
-			@if (unitless($mobile)) {
-				right: percentage($mobile);
-			} @else {
-				right: $mobile;
-			}
-		}
-	}
+  @if ($mobile) {
+    @if ($mobile > 0) {
+      @if (unitless($mobile)) {
+        right: percentage($mobile);
+      } @else {
+        right: $mobile;
+      }
+    }
+  }
 
-	@if length($breakpoints) > 0 {
-		@for $i from 0 to floor(length($breakpoints) / 2) {
-			@media (min-width: nth($breakpoints, $i * 2 + 1)) {
-				$width: nth($breakpoints, $i * 2 + 2);
-				@if ($width > 0) {
-					@if (unitless($width)) {
-						left: percentage($width);
-					} @else {
-						left: $width;
-					}
-				} else {
-					left: auto;
-				}
-			}
-		}
-	}
+  @if length($breakpoints) > 0 {
+    @for $i from 0 to floor(length($breakpoints) / 2) {
+      @media (min-width: nth($breakpoints, $i * 2 + 1)) {
+        $width: nth($breakpoints, $i * 2 + 2);
+        @if ($width > 0) {
+          @if (unitless($width)) {
+            left: percentage($width);
+          } @else {
+            left: $width;
+          }
+        } else {
+          left: auto;
+        }
+      }
+    }
+  }
 }
 
 // This mixin changes the order of your built-in grid columns (push and pull).
 @mixin col-pull($mobile, $breakpoints...) {
-	@if ($mobile) {
-		@if ($mobile > 0) {
-			@if (unitless($mobile)) {
-				width: percentage($mobile);
-			} @else {
-				width: $mobile;
-			}
-		}
-	}
+  @if ($mobile) {
+    @if ($mobile > 0) {
+      @if (unitless($mobile)) {
+        width: percentage($mobile);
+      } @else {
+        width: $mobile;
+      }
+    }
+  }
 
-	@if length($breakpoints) > 0 {
-		@for $i from 0 to floor(length($breakpoints) / 2) {
-			@media (min-width: nth($breakpoints, $i * 2 + 1)) {
-				$width: nth($breakpoints, $i * 2 + 2);
-				@if ($width > 0) {
-					@if (unitless($width)) {
-						right: percentage($width);
-					} @else {
-						right: $width;
-					}
-				} else {
-					right: auto;
-				}
-			}
-		}
-	}
+  @if length($breakpoints) > 0 {
+    @for $i from 0 to floor(length($breakpoints) / 2) {
+      @media (min-width: nth($breakpoints, $i * 2 + 1)) {
+        $width: nth($breakpoints, $i * 2 + 2);
+        @if ($width > 0) {
+          @if (unitless($width)) {
+            right: percentage($width);
+          } @else {
+            right: $width;
+          }
+        } else {
+          right: auto;
+        }
+      }
+    }
+  }
 }
 
 // ==============================
