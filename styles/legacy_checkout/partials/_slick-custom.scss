@@ -10,7 +10,7 @@
 		color: $color-text;
 		background-color: transparent;
 		font-size: 4rem;
-		@include mq-max($bp-sm) {
+		@include mq($until: tablet) {
 			font-size: 3.6rem;
 		}
 	}

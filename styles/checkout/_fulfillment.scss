@@ -3,7 +3,7 @@
 		h2 {
 			text-align: center;
 
-			@include mq-max($bp-md) {
+			@include mq($until: tablet-w) {
 				font-size: 2rem;
 			}
 		}
@@ -14,7 +14,7 @@
 
 		&--delivery {
 			.shipping-address-form__wrapper {
-				@include mq-max($bp-md) {
+				@include mq($until: tablet-w) {
 					margin-bottom: 2em;
 				}
 			}
@@ -53,23 +53,23 @@
 	}
 
 	.fulfillment-option__title {
-		@include mq-max($bp-md) {
+		@include mq($until: tablet-w) {
 			display: block;
 			font-size: 1.112em;
 		}
 	}
 
 	.fulfillment-option__description {
-		@include mq-max($bp-md) {
+		@include mq($until: tablet-w) {
 			display: block;
-			font-family: $font-primary;
+			font-family: $font-body;
 			font-size: 0.556em;
 			font-weight: 300;
 			line-height: normal;
 			text-transform: none;
 		}
 
-		@include mq-min($bp-md) {
+		@include mq($from: tablet-w) {
 			&::before {
 				content: '\2014';
 				margin-right: 0.25em;
@@ -79,8 +79,8 @@
 		span {
 			display: block;
 
-			@include mq-min($bp-md) {
-				font-family: $font-primary;
+			@include mq($from: tablet-w) {
+				font-family: $font-body;
 				font-size: 0.778em;
 				font-weight: 300;
 				line-height: normal;
@@ -126,7 +126,7 @@
 		text-align: center;
 
 		h2 {
-			@include mq-min($bp-md) {
+			@include mq($from: tablet-w) {
 				font-size: 1.5em;
 			}
 		}
@@ -142,7 +142,7 @@
 			padding: 1em 1.5em;
 			width: auto;
 
-			@include mq-min($bp-md) {
+			@include mq($from: tablet-w) {
 				height: 3.334em;
 				min-width: 12em;
 				padding: 0;
@@ -207,7 +207,7 @@
 			padding-left: 1em;
 			padding-right: 1em;
 
-			@include mq-min-to-max($bp-xs, $bp-md) {
+			@include mq($from: mobile, $until: tablet-w) {
 				display: inline-block;
 				margin: 0 0.5em;
 				width: auto;
@@ -226,12 +226,12 @@
 		margin: 0.5em 0 2em;
 		padding: 0 0 1.5em 0;
 
-		@include mq-min($bp-md) {
+		@include mq($from: tablet-w) {
 			margin: 2em 0;
 		}
 
 		h2 {
-			@include mq-min($bp-md) {
+			@include mq($from: tablet-w) {
 				font-size: 1.5em;
 			}
 		}
@@ -285,7 +285,7 @@
 		display: grid;
 		grid-gap: 1em;
 
-		@include mq-min($bp-md) {
+		@include mq($from: tablet-w) {
 			grid-template-columns: 1fr 1fr;
 		}
 
@@ -295,7 +295,7 @@
 		}
 
 		& > .input-group:nth-child(odd):last-of-type() { // Simulate flex grow
-			@include mq-min($bp-md) {
+			@include mq($from: tablet-w) {
 				grid-column: span 2;
 			}
 		}

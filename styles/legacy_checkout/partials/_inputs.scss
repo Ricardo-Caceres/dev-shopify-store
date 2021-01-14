@@ -157,7 +157,7 @@
 		padding: 12px 10px;
 		border-color: $color-black;
 		border-width: 1px;
-		@include mq-min($bp-md) {
+		@include mq($from: tablet-w) {
 			border-width: 2px;
 			padding: 24px 16px;
 		}

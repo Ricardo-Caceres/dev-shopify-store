@@ -9,7 +9,7 @@ section.account__header {
     margin: 0;
     box-sizing: border-box;
     padding-bottom: $gutter;
-    @include mq-max($bp-md) {
+    @include mq($until: tablet-w) {
       padding: 50px $half-gutter $half-gutter;
     }
   }
@@ -62,7 +62,7 @@ section.account__main {
   p {
     margin: 0;
   }
-  @include mq-min($bp-md) {
+  @include mq($from: tablet-w) {
     margin: 30px $half-gutter 0;
     font-size: 1.14rem;
   }
@@ -73,7 +73,7 @@ section.account__main {
   align-items: center;
   padding: $half-gutter $gutter;
   background: $color-white;
-  @include mq-max($bp-md) {
+  @include mq($until: tablet-w) {
     padding: $half-gutter;
   }
   a {
@@ -86,13 +86,13 @@ section.account__main {
     margin: 0;
     color: $color-accent;
 
-    @include mq-max($bp-md) {
+    @include mq($until: tablet-w) {
       font-size: 1.4rem;
     }
   }
   .icon {
     font-size: 5.4rem;
-    @include mq-max($bp-md) {
+    @include mq($until: tablet-w) {
       font-size: 3.0rem;
     }
   }
@@ -108,7 +108,7 @@ section.account__main {
   background-color: rgba(224,224,224,0.5);
   padding: $half-gutter;
   min-height: 200px;
-  @include mq-min($bp-md) {
+  @include mq($from: tablet-w) {
     flex-direction: row;
     justify-content: flex-end;
     align-items: center;
@@ -160,7 +160,7 @@ section.account__main {
 }
 .account__customer-info {
   margin: 42px 0;
-  @include mq-min($bp-md) {
+  @include mq($from: tablet-w) {
     position: absolute;
     margin: 0;
     top: 50%;
@@ -169,14 +169,14 @@ section.account__main {
     }
     p {
         font-size: 12px;
-        @include mq-min($bp-md) {
+        @include mq($from: tablet-w) {
             font-size: 14px;
         }
     }
   h2 {
     margin: 0;
     font-size: 1.125rem;
-    @include mq-max($bp-md) {
+    @include mq($until: tablet-w) {
       font-size: 1rem;
     }
     span {
@@ -196,7 +196,7 @@ section.account__main {
   background: $color-white;
   padding: $gutter;
   font-size: 1em;
-  @include mq-max($bp-md) {
+  @include mq($until: tablet-w) {
     padding: $half-gutter;
   }
   h3 {
@@ -265,7 +265,7 @@ section.account__main {
             font-size: 26px;
             cursor: pointer;
         }
-    @include mq-max($bp-md) {
+    @include mq($until: tablet-w) {
       width: 100%;
       box-shadow: none;
       padding: $gutter $half-gutter;
@@ -276,7 +276,7 @@ section.account__main {
   }
   form {
     font-size: 1rem;
-    @include mq-max($bp-md) {
+    @include mq($until: tablet-w) {
       font-size: 0.875rem;
         }
         .btn {
@@ -334,14 +334,14 @@ section.account__main {
     font-size: 1.5em;
     font-weight: 700;
 
-    @include mq-max($bp-md) {
+    @include mq($until: tablet-w) {
       font-size: 1em;
     }
     &.accent {
       font-size: 1em;
       margin-top: 14px;
       margin-bottom: 3px;
-      @include mq-max($bp-md) {
+      @include mq($until: tablet-w) {
         margin-top: $half-gutter;
         font-size: 0.875em;
         display: block;
@@ -377,7 +377,7 @@ section.account__main {
   }
 
   .account__address-details {
-    @include mq-max($bp-md) {
+    @include mq($until: tablet-w) {
       margin-bottom: 24px;
     }
   }
@@ -386,7 +386,7 @@ section.account__main {
     min-width: auto;
     width: 144px;
     padding: 15px $half-gutter;
-    @include mq-max($bp-md) {
+    @include mq($until: tablet-w) {
       margin: $half-gutter auto 0;
       padding: $half-gutter/2 $half-gutter;
       width: 100px;
@@ -421,7 +421,7 @@ section.account__main {
       }
     }
   }
-  @include mq-max($bp-xs) {
+  @include mq($until: mobile-w) {
     .product-title {
       max-width: 60%;
     }
@@ -478,7 +478,7 @@ section.account__main {
     margin: $gutter 0;
     border: none;
     font-size: 1em;
-    @include mq-max($bp-lg) {
+    @include mq($until: laptop) {
       font-size: 0.875rem;
     }
     .flex-thead,
@@ -720,7 +720,7 @@ section.account__main {
         span {
           font-size: 0.875rem;
           padding: 2px;
-          @include mq-min($bp-md) {
+          @include mq($from: tablet-w) {
               font-size: 16px;
           }
           &:not(:last-child) {

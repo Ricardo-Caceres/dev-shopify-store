@@ -28,7 +28,7 @@
   cursor: pointer;
   text-decoration: none;
 
-  @include mq-max($bp-md) {
+  @include mq($until: tablet-w) {
     min-width: 144px;
     font-size: 0.75rem;
     padding: 13px $half-gutter;

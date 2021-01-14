@@ -4,7 +4,7 @@
 		font-weight: 500;
 		margin: 1em;
 
-		@include mq-max($bp-md) {
+		@include mq($until: tablet-w) {
 			text-align: center;
 		}
 	}

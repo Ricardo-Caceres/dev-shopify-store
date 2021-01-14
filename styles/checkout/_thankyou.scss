@@ -44,7 +44,7 @@
 			padding: 5px 0;
 			font-size: 1.125em;
 
-			@include mq-max($bp-xs) {
+			@include mq($until: mobile-w) {
 				font-size: 1em;
 			}
 		}
@@ -72,7 +72,7 @@
 }
 
 .pickup-store {
-	@include mq-min($bp-md) {
+	@include mq($from: tablet-w) {
 		display: flex;
 		justify-content: space-around;
 	}
@@ -81,7 +81,7 @@
 .pickup-store__info {
 	margin-top: 1em;
 
-	@include mq-min($bp-md) {
+	@include mq($from: tablet-w) {
 		flex-basis: 45%;
 	}
 }

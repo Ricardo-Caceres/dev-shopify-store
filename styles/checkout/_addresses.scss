@@ -1,6 +1,6 @@
 .layout--checkout {
 	.address-picker h2 {
-		@include mq-min($bp-md) {
+		@include mq($from: tablet-w) {
 			padding-top: 1em;
 		}
 	}

@@ -4,7 +4,7 @@
 		padding: 1em;
 		text-align: center;
 
-		@include mq-min($bp-xs) {
+		@include mq($from: mobile-w) {
 			margin: 1em 0.5em;
 		}
 	}
@@ -20,7 +20,7 @@
 		}
 
 		form {
-			@include mq-min($bp-md) {
+			@include mq($from: tablet-w) {
 				margin-top: 1.875em;
 			}
 		}

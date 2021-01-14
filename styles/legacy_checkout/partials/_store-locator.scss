@@ -39,7 +39,7 @@ $sidebar-width--new: 400px;
 	padding: 15px 4px;
 	padding-bottom: 9px;
 
-  @include mq-min($bp-lg) {
+  @include mq($from: laptop) {
     padding: 15px 43px;
   }
 
@@ -101,7 +101,7 @@ input[type="text"].store__filters-search-input {
 	padding-left: 0;
 	padding-bottom: 2px;
 
-	@include mq-min($bp-md) {
+	@include mq($from: tablet-w) {
 		min-width: 312px;
 	}
 
@@ -253,13 +253,13 @@ input[type=radio].store__filters-distance-radio {
 		height: 13.75em;
 		margin: 1em 0;
 
-		@include mq-max($bp-md) {
+		@include mq($until: tablet-w) {
 			left: 50%;
 			transform: translateX(-50%);
 			width: 100vw;
 		}
 
-		@include mq-min($bp-md) {
+		@include mq($from: tablet-w) {
 			margin: 1em -1em;
 		}
 	}
@@ -343,7 +343,7 @@ input[type=radio].store__filters-distance-radio {
   }
 }
 
-@include mq-max($bp-md) {
+@include mq($until: tablet-w) {
 	.store-locator__page-container {
 		padding-top: $navbar-height-mobile + 30px;
 	}
@@ -488,7 +488,7 @@ input[type=radio].store__filters-distance-radio {
 		float: left;
 
 		&__caption {
-			font-family: $font-primary;
+			font-family: $font-body;
 			font-weight: $font-weight-light;
 			font-size: 1.2rem;
 			text-transform: uppercase;
@@ -534,7 +534,7 @@ input[type=radio].store__filters-distance-radio {
 		margin-bottom: 4px;
 		padding-left: 0;
 
-		@include mq-min($bp-md) {
+		@include mq($from: tablet-w) {
 			text-align: center;
 			padding-left: 10px;
 		}
@@ -574,7 +574,7 @@ input[type=radio].store__filters-distance-radio {
 		margin: 0 5px 10px 5px;
 		padding: 8px;
 
-		@include mq-max($bp-md) {
+		@include mq($until: tablet-w) {
 			color: $color-white;
 			background-color: $color-primary;
 		}
@@ -756,7 +756,7 @@ input[type=radio].store__filters-distance-radio {
 	width: 80%;
 	line-height: 24px;
 
-	@include mq-min($bp-sm) {
+	@include mq($from: tablet) {
 		text-align: center;
 		max-width: 575px;
 		width: 100%;
@@ -766,7 +766,7 @@ input[type=radio].store__filters-distance-radio {
 	}
 }
 
-@include mq-max($bp-md) {
+@include mq($until: tablet-w) {
 	.store__item {
 		padding-top: 14px;
 		margin: 16px auto;
@@ -785,7 +785,7 @@ input[type=radio].store__filters-distance-radio {
 			max-width: 470px;
 			margin-right: auto;
 
-			@include mq-min($bp-sm) {
+			@include mq($from: tablet) {
 				margin-left: auto;
 			}
 		}

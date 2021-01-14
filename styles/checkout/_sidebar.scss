@@ -6,7 +6,7 @@
 	}
 
 	.sidebar__content {
-		@include mq-min($bp-md) {
+		@include mq($from: tablet-w) {
 			margin-left: -1.3125em;
 			margin-right: -1.3125em;
 		}
@@ -29,7 +29,7 @@
 		}
 
 		.order-summary--is-collapsed + .order-summary__section--total-lines {
-			@include mq-max($bp-md) {
+			@include mq($until: tablet-w) {
 				display: block;
 			}
 		}

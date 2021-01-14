@@ -1,7 +1,7 @@
 .checkout-modal.subscription-modal-container {
 	background-color: rgba(61, 57, 53, 0.6);
 
-	@include mq-min($bp-sm) {
+	@include mq($from: tablet) {
 		.checkout-modal__content {
 			padding: 2rem;
 			min-width: 658px;

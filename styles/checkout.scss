@@ -2,14 +2,19 @@
 //  MODULES
 // ==============================
 
+@import '../node_modules/sass-mq/mq';
 @import './legacy_checkout/modules/_reset.scss';
-@import './legacy_checkout/modules/_breakpoints.scss';
 @import './vars/_utilities.scss';
 @import './legacy_checkout/modules/_grid-system.scss';
-@import './legacy_checkout/modules/_colors.scss';
+//@import './legacy_checkout/modules/_colors.scss';
+@import './vars/_colors.scss';
+@import './vars/_fonts.scss';
 @import './legacy_checkout/modules/_typography.scss';
 @import './legacy_checkout/modules/_icons.scss';
 @import './legacy_checkout/modules/_variables.scss';
+@import './vars/_animations.scss';
+@import './vars/_breakpoints.scss';
+@import './vars/_gutters.scss';
 
 // ==============================
 // PARTIALS

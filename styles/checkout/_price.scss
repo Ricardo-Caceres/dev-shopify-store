@@ -4,7 +4,7 @@
 		margin: 0;
 		padding: 0;
 
-		@include mq-min($bp-md) {
+		@include mq($from: tablet-w) {
 			color: $color-accent;
 			font-size: 0.875em;
 			font-style: italic;
@@ -14,7 +14,7 @@
 	}
 
 	.total-line__name:not(.payment-due-label) {
-		font-family: $font-primary;
+		font-family: $font-body;
 		font-size: 0.875em;
 		font-weight: $font-weight-normal;
 		line-height: 1.71;
@@ -24,7 +24,7 @@
 	}
 
 	.payment-due-label__total {
-		font-family: $font-primary;
+		font-family: $font-body;
 		text-transform: uppercase;
 		font-size: 1em;
 		font-weight: $font-weight-bold;
@@ -34,7 +34,7 @@
 	}
 
 	.payment-due__currency {
-		font-family: $font-primary;
+		font-family: $font-body;
 		font-size: 1em;
 		font-weight: $font-weight-normal;
 		line-height: 1.94;
@@ -44,7 +44,7 @@
 	}
 
 	.payment-due__price {
-		font-family: $font-primary;
+		font-family: $font-body;
 		font-size: 1.3125em;
 		font-weight: $font-weight-semi-bold;
 		line-height: 1.48;

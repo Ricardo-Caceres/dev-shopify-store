@@ -1,14 +1,14 @@
 .layout--checkout {
 	.banner {
 		.wrap {
-			@include mq-min($bp-xs) {
+			@include mq($from: mobile-w) {
 				align-items: center;
 				display: grid;
 				grid-gap: 1em;
 				grid-template-columns: 1fr 3fr;
 			}
 
-			@include mq-min($bp-sm) {
+			@include mq($from: tablet) {
 				grid-gap: 2em;
 			}
 
@@ -21,7 +21,7 @@
 		.logo {
 			text-align: center;
 
-			@include mq-max($bp-xs) {
+			@include mq($until: mobile-w) {
 				margin: auto;
 				max-width: 33%;
 			}
@@ -33,7 +33,7 @@
 		display: flex;
 
 		// Shopify checkout styles use 1000px breakpoint
-		@include mq-max(999px) {
+		@include mq($until: 999px) {
 			display: none;
 		}
 
@@ -58,7 +58,7 @@
 			font-size: 0.875em;
 			justify-content: space-between;
 
-			@include mq-max($bp-xs) {
+			@include mq($until: mobile-w) {
 				flex-direction: column-reverse;
 			}
 		}
@@ -69,7 +69,7 @@
 			text-align: left;
 			text-decoration: none;
 
-			@include mq-max($bp-xs) {
+			@include mq($until: mobile-w) {
 				margin-top: 0.5em;
 				text-align: center;
 			}

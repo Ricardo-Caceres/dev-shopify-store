@@ -18,7 +18,7 @@
 		overflow: auto;
 		width: 100%;
 
-		@include mq-min($bp-md) {
+		@include mq($from: tablet-w) {
 			padding: 2em;
 		}
 	}
@@ -33,7 +33,7 @@
 		text-align: center;
 		width: 100%;
 
-		@include mq-max($bp-sm) {
+		@include mq($until: tablet) {
 			height: 100%;
 		}
 	}
@@ -55,7 +55,7 @@
 	}
 
 	.checkout-modal__controls {
-		@include mq-min($bp-md) {
+		@include mq($from: tablet-w) {
 			margin: 1em 1.875em 0;
 		}
 

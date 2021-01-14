@@ -19,7 +19,7 @@
 		&.slick-next {
 			right: -1.2rem;
 
-			@include mq-min($bp-md) {
+			@include mq($from: tablet-w) {
 				right: -1.6rem;
 			}
 		}
@@ -27,7 +27,7 @@
 		&.slick-prev {
 			left: -1.2rem;
 
-			@include mq-min($bp-md) {
+			@include mq($from: tablet-w) {
 				left: -1.6rem;
 			}
 		}
@@ -94,7 +94,7 @@
 	& > span {
 		flex-basis: 25%;
 
-		@include mq-max($bp-xs) {
+		@include mq($until: mobile-w) {
 			flex-basis: 35%;
 		}
 	}
@@ -113,7 +113,7 @@
 		}
 	}
 
-	@include mq-min($bp-sm) {
+	@include mq($from: tablet) {
 		margin: 0 0.5rem;
 	}
 }
