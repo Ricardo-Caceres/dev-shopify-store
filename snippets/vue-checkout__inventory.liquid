@@ -1,52 +1,52 @@
 <script type="text/x-template" id="checkout-inventory-template">
-	<div class="checkout-modal__wrapper">
-		<span v-if="inventoryDetails.fulfillmentType === 'pickup'">
-			<h2 class="checkout-modal__heading">Choosing this pickup store will remove items from your order</h2>
-			<p class="checkout-modal__description">The following items are note currently available for pickup at <strong v-text="inventoryDetails.address.name"></strong>.</p>
-		</span>
-		<span v-else>
-			<h2 class="checkout-modal__heading">Some of your items can't be delivered to the zip code <span v-text="inventoryDetails.address.zip"></span></h2>
-			<p>The following items are not currently available for delivery to this zip code. If you want to continue, we will remove these items from your order.</p>
-		</span>
-		<div class="inventory">
-			<article
-				class="inventory__item"
-				v-for="item in items"
-				:key="item.key"
-			>
-				<img
-					class="item-image"
-					:src="item.image"
-					:alt="item.product.title"
-					v-if="$options.filters.img_url(item.image, '500x500_crop_center')" />
-				<div
-					class="item-image"
-					v-else
-				>{{ 'image' | placeholder_svg_tag }}</div>
-				<h1 class="item-title" v-text="item.product.title"></h1>
-				<p class="item-details">
-					<span class="item-subtitle" v-text="$options.filters.pieces(item.product)"></span>
-					<span class="item-price" v-text="$options.filters.money(productPrice(item), { cents: true })"></span>
-				</p>
-			</article>
-		</div>
-		<div class="checkout-modal__controls">
-			<button
-				type="button"
-				class="btn btn__primary btn__primary--ghost"
-				@click="confirm"
-			>
-			 <span v-if="inventoryDetails.fulfillmentType === 'pickup'">Remove items and pick up at this store</span>
-			 <span v-else>Remove items and deliver to zip code <span v-text="inventoryDetails.address.zip"></span></span>
-			</button>
-			<button
-				type="button"
-				class="btn btn__primary"
-				@click="abort"
-			>
-				<span v-if="inventoryDetails.fulfillmentType === 'pickup'">Choose a different store</span>
-				<span v-else>Use a different zip code</span>
-			</button>
-		</div>
-	</div>
+  <div class="checkout-modal__wrapper">
+    <span v-if="inventoryDetails.fulfillmentType === 'pickup'">
+      <h2 class="checkout-modal__heading">Choosing this pickup store will remove items from your order</h2>
+      <p class="checkout-modal__description">The following items are note currently available for pickup at <strong v-text="inventoryDetails.address.name"></strong>.</p>
+    </span>
+    <span v-else>
+      <h2 class="checkout-modal__heading">Some of your items can't be delivered to the zip code <span v-text="inventoryDetails.address.zip"></span></h2>
+      <p>The following items are not currently available for delivery to this zip code. If you want to continue, we will remove these items from your order.</p>
+    </span>
+    <div class="inventory">
+      <article
+        class="inventory__item"
+        v-for="item in items"
+        :key="item.key"
+      >
+        <img
+          class="item-image"
+          :src="item.image"
+          :alt="item.product.title"
+          v-if="$options.filters.img_url(item.image, '500x500_crop_center')" />
+        <div
+          class="item-image"
+          v-else
+        >{{ 'image' | placeholder_svg_tag }}</div>
+        <h1 class="item-title" v-text="item.product.title"></h1>
+        <p class="item-details">
+          <span class="item-subtitle" v-text="$options.filters.pieces(item.product)"></span>
+          <span class="item-price" v-text="$options.filters.money(productPrice(item), { cents: true })"></span>
+        </p>
+      </article>
+    </div>
+    <div class="checkout-modal__controls">
+      <button
+        type="button"
+        class="btn btn__primary btn__primary--ghost"
+        @click="confirm"
+      >
+        <span v-if="inventoryDetails.fulfillmentType === 'pickup'">Remove items and pick up at this store</span>
+        <span v-else>Remove items and deliver to zip code <span v-text="inventoryDetails.address.zip"></span></span>
+      </button>
+      <button
+        type="button"
+        class="btn btn__primary"
+        @click="abort"
+      >
+        <span v-if="inventoryDetails.fulfillmentType === 'pickup'">Choose a different store</span>
+        <span v-else>Use a different zip code</span>
+      </button>
+    </div>
+  </div>
 </script>

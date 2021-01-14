@@ -1,68 +1,68 @@
 <script type="text/x-template" id="checkout-totals-template">
-	<table class="total-line-table">
-		<caption class="visually-hidden">Cost summary</caption>
-		<thead>
-			<tr>
-				<th scope="col"><span class="visually-hidden">Description</span></th>
-				<th scope="col"><span class="visually-hidden">Price</span></th>
-			</tr>
-		</thead>
-			<tbody class="total-line-table__tbody">
-				<tr class="total-line total-line--subtotal">
-					<th class="total-line__name" scope="row">Subtotal</th>
-					<td class="total-line__price">
-						<span class="order-summary__emphasis"
-							:data-checkout-subtotal-price-target="'subtotalPrice'"
-							v-text="$options.filters.money(subtotalPrice, { cents: true })"
-						></span>
-					</td>
-				</tr>
-				<tr class="total-line total-line--shipping">
-					<th class="total-line__name" scope="row">
-						<span>Shipping</span>
-					</th>
-					<td class="total-line__price">
-					<span class="order-summary__small-text"
-						:data-checkout-total-shipping-target="shippingPrice"
-						v-if="shippingPrice !== null"
-						v-text="$options.filters.money(shippingPrice, { cents: true })"
-					></span>
-					<span class="order-summary__small-text"
-						v-else
-					>Calculated at next step</span>
-				</td>
-			</tr>
-			<tr class="total-line total-line--taxes"
-				:class="{ hidden: !taxPrice }"
-				data-checkout-taxes="">
-				<th class="total-line__name" scope="row">Taxes</th>
-				<td class="total-line__price">
-					<span class="order-summary__emphasis"
-						:data-checkout-total-taxes-target="taxPrice"
-						v-if="taxPrice !== null"
-						v-text="$options.filters.money(taxPrice, { cents: true })"
-					></span>
-				</td>
-			</tr>
-		</tbody>
-		<tfoot class="total-line-table__footer">
-			<tr class="total-line">
-				<th class="total-line__name payment-due-label" scope="row">
-					<span class="payment-due-label__total">Total</span>
-				</th>
-				<td class="total-line__price payment-due">
-					<span class="payment-due__currency" v-text="currency"></span>
-					<span class="payment-due__price"
-						:data-checkout-payment-due-target="totalPrice"
-						v-text="$options.filters.money(totalPrice, { cents: true })"
-					></span>
-				</td>
-			</tr>
-			<tr class="total-line">
-				<td colspan="2">
-					<p class="price-notice">{{ 'checkout.price_notice' | prepend: lang_var | t }}</p>
-				</td>
-			</tr>
-		</tfoot>
-	</table>
+  <table class="total-line-table">
+    <caption class="visually-hidden">Cost summary</caption>
+    <thead>
+      <tr>
+        <th scope="col"><span class="visually-hidden">Description</span></th>
+        <th scope="col"><span class="visually-hidden">Price</span></th>
+      </tr>
+    </thead>
+      <tbody class="total-line-table__tbody">
+        <tr class="total-line total-line--subtotal">
+          <th class="total-line__name" scope="row">Subtotal</th>
+          <td class="total-line__price">
+            <span class="order-summary__emphasis"
+              :data-checkout-subtotal-price-target="'subtotalPrice'"
+              v-text="$options.filters.money(subtotalPrice, { cents: true })"
+            ></span>
+          </td>
+        </tr>
+        <tr class="total-line total-line--shipping">
+          <th class="total-line__name" scope="row">
+            <span>Shipping</span>
+          </th>
+          <td class="total-line__price">
+          <span class="order-summary__small-text"
+            :data-checkout-total-shipping-target="shippingPrice"
+            v-if="shippingPrice !== null"
+            v-text="$options.filters.money(shippingPrice, { cents: true })"
+          ></span>
+          <span class="order-summary__small-text"
+            v-else
+          >Calculated at next step</span>
+        </td>
+      </tr>
+      <tr class="total-line total-line--taxes"
+        :class="{ hidden: !taxPrice }"
+        data-checkout-taxes="">
+        <th class="total-line__name" scope="row">Taxes</th>
+        <td class="total-line__price">
+          <span class="order-summary__emphasis"
+            :data-checkout-total-taxes-target="taxPrice"
+            v-if="taxPrice !== null"
+            v-text="$options.filters.money(taxPrice, { cents: true })"
+          ></span>
+        </td>
+      </tr>
+    </tbody>
+    <tfoot class="total-line-table__footer">
+      <tr class="total-line">
+        <th class="total-line__name payment-due-label" scope="row">
+          <span class="payment-due-label__total">Total</span>
+        </th>
+        <td class="total-line__price payment-due">
+          <span class="payment-due__currency" v-text="currency"></span>
+          <span class="payment-due__price"
+            :data-checkout-payment-due-target="totalPrice"
+            v-text="$options.filters.money(totalPrice, { cents: true })"
+          ></span>
+        </td>
+      </tr>
+      <tr class="total-line">
+        <td colspan="2">
+          <p class="price-notice">{{ 'checkout.price_notice' | prepend: lang_var | t }}</p>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
 </script>

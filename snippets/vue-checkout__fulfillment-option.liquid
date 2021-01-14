@@ -1,24 +1,24 @@
 <script type="text/x-template" id="checkout-fulfillment-option">
-	<h2>
-		<button
-			type="button"
-			class="tab__button"
-			@click="$emit('input', method.type)"
-			:disabled="!method.available"
-		>
-			<span class="fulfillment-option__title" v-text="method.title"></span>
-			<span class="fulfillment-option__description">
-				<slot></slot>
-			</span>
-		</button>
+  <h2>
+    <button
+      type="button"
+      class="tab__button"
+      @click="$emit('input', method.type)"
+      :disabled="!method.available"
+    >
+      <span class="fulfillment-option__title" v-text="method.title"></span>
+      <span class="fulfillment-option__description">
+        <slot></slot>
+      </span>
+    </button>
 
-		<button
-			type="button"
-			class="button subscribe__button"
-			v-if="method.showSubscription"
-			@click="$root.$refs.subscriptionModal.toggle()"
-		>
-			Upgrade to Wild Fork Unlimited
-		</button>
-	</h2>
+    <button
+      type="button"
+      class="button subscribe__button"
+      v-if="method.showSubscription"
+      @click="$root.$refs.subscriptionModal.toggle()"
+    >
+      Upgrade to Wild Fork Unlimited
+    </button>
+  </h2>
 </script>
