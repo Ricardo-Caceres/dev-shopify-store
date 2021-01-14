@@ -1,27 +1,27 @@
 (() => {
-	const id = 'checkout-inventory';
+  const id = 'checkout-inventory';
 
-	const template = '#checkout-inventory-template';
+  const template = '#checkout-inventory-template';
 
-	const props = {
-		items: Array,
-		resolution: Object, // jQuery.Deferred
-		toggle: Function,
-		inventoryDetails: Object
-	};
+  const props = {
+    items: Array,
+    resolution: Object, // jQuery.Deferred
+    toggle: Function,
+    inventoryDetails: Object
+  };
 
-	const methods = {
-		abort() {
-			this.resolution.reject();
-			this.toggle();
-		},
-		confirm() {
-			this.resolution.resolve();
-		},
-		productPrice(item) {
-			return item.properties._price || item.final_price;
-		}
-	};
+  const methods = {
+    abort() {
+      this.resolution.reject();
+      this.toggle();
+    },
+    confirm() {
+      this.resolution.resolve();
+    },
+    productPrice(item) {
+      return item.properties._price || item.final_price;
+    }
+  };
 
-	Vue.component(id, { props, methods, template });
+  Vue.component(id, { props, methods, template });
 })();

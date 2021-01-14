@@ -1,13 +1,13 @@
 (function() {
 
-	const id = 'delivery-address';
+  const id = 'delivery-address';
 
-	const template = '#checkout-delivery-address';
+  const template = '#checkout-delivery-address';
 
-	const props = {
-		address: Object,
-	};
+  const props = {
+    address: Object,
+  };
 
-	Vue.component(id, { props, template });
+  Vue.component(id, { props, template });
 
 })();
