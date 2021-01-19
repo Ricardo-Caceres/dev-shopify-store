@@ -337,20 +337,22 @@
       "guest_title": "Continuar como invitado",
       "guest_continue": "Continuar",
       "logout": "Cerrar sesión",
-      "benefits": "Conoce los beneficios"
+      "benefits": "Conoce los beneficios",
+      "sign_up": "Regístrate",
+      "checkout": "Iniciar sesión y continuar"
     },
     "password_recovery": {
-      "title": "Recover your password",
-      "email": "Email Address",
-      "submit": "Submit",
-      "cancel": "Cancel",
-      "success": "A reset link has been sent to your email"
+      "title": "Recupera tu contraseña",
+      "email": "Correo electrónico",
+      "submit": "Enviar",
+      "cancel": "Cancelar",
+      "success": "Se ha enviado un enlace de restablecimiento a su correo electrónico"
     },
     "password_reset": {
-      "title": "Reset your password",
-      "new_password": "New Password",
-      "confirm_password": "Confirm New Password",
-      "submit": "Submit"
+      "title": "Restablecer su contraseña",
+      "new_password": "Nueva contraseña",
+      "confirm_password": "Confirmar nueva contraseña",
+      "submit": "Enviar"
     },
     "register": {
       "title": "Crear cuenta",
@@ -365,7 +367,8 @@
       "login": "¿Ya tienes una cuenta?",
       "policy_html": "Acepto el <a href='https:\/\/meatme-mx.myshopify.com\/pages\/aviso-de-privacidad'>aviso de privacidad<\/a> y <a href='https:\/\/meatme-mx.myshopify.com\/pages\/terminos-y-condiciones'>los términos y condiciones<\/a>.",
       "newsletter_html": "Suscríbete para disfrutar de todos los beneficios mymeatme®. <a href='https:\/\/meatme-mx.myshopify.com\/pages\/mymeatme'>Conócelos aquí<\/a>.",
-      "benefits": "Ver todos los beneficios"
+      "benefits": "Ver todos los beneficios",
+      "subscribe_checkbox": "Suscríbete para disfrutar de todos los beneficios mymeatme®."
     },
     "address": {
       "add_new_address": "Agregar nueva dirección",

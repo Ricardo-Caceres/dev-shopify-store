@@ -59,14 +59,7 @@
       <input type="hidden" name="customer[accepts_marketing]" value="{% if accepts_marketing %}1{% else %}0{% endif %}">
       <input type="checkbox" id="newsletter" class="js-accepts-marketing" {% if accepts_marketing %}checked{% endif%}/>
       <label class="account__form--newsletter-label" for="newsletter">
-        <span class="account__form--newsletter-copy">{{ 'customer.register.newsletter' | prepend: lang_var | t }}</span>
-      </label>
-    </div>
-
-    <div class="account__form--unlimited">
-      <input type="checkbox" id="unlimited" name="unlimited" value="true" class="js-unlimited-subscription" />
-      <label class="account__form--newsletter-label" for="unlimited">
-        <span class="account__form--newsletter-copy"><strong>Subscribe to get FREE, unlimited, fast delivery!</strong> Wild Fork Unlimited Annual Subscription will show in your cart and <strong>$29</strong> will be added to your total payment.</span>
+        <span class="account__form--newsletter-copy">{{ 'customer.register.subscribe_checkbox' | prepend: lang_var | t }}</span>
       </label>
     </div>
 

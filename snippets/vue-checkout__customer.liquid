@@ -10,10 +10,10 @@
             aria-controls="CustomerLogin"
             :aria-expanded="String(currentTab === 'login')"
             @click="selectTab('login')"
-            >Login to Wild Fork
+            >Inicia sesión en mymeatme
           </button>
         </h2>
-        <p>Login for a faster checkout and free delivery on your order.</p>
+        <p>Inicie sesión para un pago más rápido</p>
       </div>
       <div id="CustomerLogin" class="tab__content" v-if="currentTab === 'login'">
         {% include 'checkout__login' %}
@@ -29,10 +29,9 @@
             aria-controls="CustomerRegistration"
             :aria-expanded="String(currentTab === 'register')"
             @click="selectTab('register')"
-            >Sign Up
+            >Unirse
           </button>
         </h2>
-        <p>Get free delivery on all orders with Unlimited Membership. Regular Membership is free.</p>
       </div>
       <div id="CustomerRegistration" class="tab__content" v-if="currentTab === 'register'">
         {% include 'checkout__register' %}
@@ -48,7 +47,7 @@
             aria-controls="GuestCheckout"
             :aria-expanded="String(currentTab === 'guest')"
             @click="selectTab('guest')"
-            >Checkout as guest
+            >Pagar como invitado
           </button>
         </h2>
       </div>
@@ -58,7 +57,7 @@
             type="button"
             class="btn btn__feature"
             @click="$emit('go-to-step', nextStep.key)"
-          >Continue</button>
+          >Seguir</button>
         </div>
       </div>
     </div>
