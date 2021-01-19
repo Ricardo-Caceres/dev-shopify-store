@@ -1,0 +1,343 @@
+// Base styles
+//
+// Stylesheet for basic elements. Note the use of 'rem' units for font-sizes and 'px' for all other properties.
+//
+// No Styleguide reference.
+
+// Root font size
+html {
+  font-size: 62.5%;
+}
+
+// Base font
+body {
+  font: $font-legacy-body;
+  color: $color-text;
+  background-color: $color-secondary-light;
+  -webkit-tap-highlight-color:  rgba(255, 255, 255, 0);
+}
+
+a, area, button, iframe, input, select, textarea, [tabindex] {
+  &:focus {
+    outline: thin dotted $color-quaternary;
+  }
+}
+
+// Heading styles
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  font-family: $font-secondary;
+  font-weight: $font-weight-bold;
+  line-height: normal;
+  letter-spacing: 0.1px;
+  text-transform: uppercase;
+  padding: 0 $half-gutter;
+}
+h1, .h1 {
+  font-size: 3.0rem;
+  line-height: 40px;
+  margin-bottom: 24px;
+}
+h2, .h2 {
+  font-size: 2.4rem;
+  line-height: 32px;
+  margin-bottom: 18px;
+}
+h3, .h3 {
+  font-size: 1.8rem;
+  line-height: 24px;
+  margin-bottom: 16px;
+}
+h4 .h4 {
+  font-size: 1.6rem;
+}
+h5, .h5 {
+  font-size: 1.4rem;
+}
+h6, .h6 {
+  font-size: 1.2rem;
+}
+
+// Paragraph styles
+p {
+  font-size: 1.6rem;
+  text-align: center;
+  line-height: 1.43;
+  margin: 12px 0;
+}
+
+// Link styles
+a {
+  font-size: inherit;
+  border-bottom: solid 1px;
+  &.discrete {
+    border-bottom: 0;
+  }
+}
+.link {
+  background-color: transparent;
+  padding: 0;
+  font-family: $font-body;
+  font-size: inherit;
+  border: none;
+  text-decoration: underline;
+  min-width: auto;
+  &.discrete {
+    text-decoration: none;
+  }
+}
+
+// List styles
+li {
+  line-height: 2;
+  list-style: none;
+}
+
+// Code
+code {
+  font-family: monospace;
+}
+
+// Input styles
+label {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: smaller;
+  @include clickable;
+}
+button,
+input[type=button],
+input[type=submit],
+input[type=reset] {
+  @include clickable;
+}
+input,
+button,
+textarea,
+select {
+  font: $font-legacy-body;
+  background: $color-white;
+  border: solid 1px $color-secondary-light;
+  border-radius: 0;
+  padding: 10px;
+  box-sizing: border-box;
+  &[readonly] {
+    background: $color-secondary-light;
+  }
+}
+input[type=text],
+input[type=number],
+input[type=email],
+input[type=password],
+textarea {
+  font: $font-body-mobile-input
+}
+select {
+  display: block;
+}
+
+input[type=radio] {
+  width: 1.25em;
+  height: 1.25em;
+  border-radius: 50%;
+  border: solid 1px lightgrey;
+  float: left;
+  clear: both;
+  position: relative;
+  font-size: 16px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 12px;
+    height: 12px;
+    border-radius: 100%;
+    background: #d14124;
+    -webkit-transition: all 0.2s ease;
+    transition: all 0.2s ease;
+  }
+
+  &:checked::after {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  & + label {
+    display: table-cell;
+  }
+}
+
+input[type=checkbox] {
+  border: solid 1px $color-text;
+  clear: both;
+  cursor: pointer;
+  float: left;
+  font-size: 1em;
+  height: 1.5em;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  width: 1.5em;
+
+  &:checked {
+    &::after {
+      content: '\2713';
+      font-size: 1.25em;
+      line-height: 1.25em;
+    }
+  }
+
+  & + label {
+    display: table-cell;
+    position: relative;
+    padding-left: 16px;
+    margin: 10px 0;
+    font-size: 1.4rem;
+    text-transform: none;
+    letter-spacing: normal;
+    line-height: 24px;
+    @include clickable;
+  }
+}
+
+strong,
+.strong {
+  font-weight: $font-weight-bold;
+}
+
+// Other reusable styles
+.accent {
+  color: $color-accent;
+}
+.breadcrumbs {
+  background-color: $color-white;
+  padding: 30px $gutter;
+  width: 100%;
+  box-sizing: border-box;
+  border-bottom: solid 1px $color-secondary-light;
+
+  &.breadcrumbs--locator {
+    border-top: solid 1px $color-secondary-light;
+    border-bottom: 0;
+
+    .breadcrumb {
+      margin: 0;
+    }
+  }
+
+  a {
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 1.2rem;
+    border: none;
+    font-weight: 500;
+  }
+}
+.hero-title {
+  font-family: $font-secondary;
+  font-size: 6.0rem;
+  font-weight: $font-weight-bold;
+  color: $color-white;
+  line-height: 1.17;
+  letter-spacing: 0.1px;
+  text-shadow: 10px 8px 18px $color-black;
+  @include mq($until: tablet) {
+    font-size: 3.0rem;
+  }
+}
+.hero-subtitle {
+  font-family: $font-body;
+  font-size: 3.0rem;
+  font-weight: $font-weight-normal;
+  line-height: normal;
+  text-transform: uppercase;
+  @include mq($until: tablet) {
+    font-size: 1.8rem;
+  }
+}
+.title {
+  font-family: $font-secondary;
+  font-weight: $font-weight-bold;
+  line-height: normal;
+  letter-spacing: 0.1px;
+  text-transform: uppercase;
+}
+.subtitle {
+  font-family: $font-body;
+  font-size: medium;
+  font-weight: $font-weight-semi-bold;
+  line-height: normal;
+  letter-spacing: 0.1px;
+  text-transform: uppercase;
+}
+.price,
+.price-per-lb {
+  display: block;
+  font-family: $font-body;
+  font-size: 2.1rem;
+  font-weight: $font-weight-semi-bold;
+}
+.price-per-lb {
+  font-size: 1.6rem;
+  line-height: 1.75rem;
+  display: block;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+.compare-at-price {
+  text-decoration: line-through;
+  font-size: 0.8em;
+  color: $color-text-secondary;
+}
+.js-dropdown {
+  ul {
+    display: none;
+  }
+}
+.no-scroll {
+  overflow: hidden;
+}
+// hides titles, icons names, etc. for accessibility
+.visually-hidden,
+.icon__fallback-text {
+  position: absolute !important;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  height: 1px;
+  width: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+}
+.text-overflow {
+  position: relative;
+  overflow: hidden;
+  &:after {
+    content: '';
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    bottom: 0;
+    background: linear-gradient(rgba(255,255,255,0), rgba(255,255,255,0.75));
+  }
+}
+.truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hidden {
+  display: none !important;
+}
+@include mq($from: tablet-w) {
+  .desktop--hidden {
+    display: none !important;
+  }
+}
+@include mq($until: tablet-w) {
+  .mobile--hidden {
+    display: none !important;
+  }
+}

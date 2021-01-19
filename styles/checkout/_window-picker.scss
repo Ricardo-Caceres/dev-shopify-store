@@ -1,0 +1,141 @@
+.window-picker {
+  animation: fade-in 0.5s ease forwards;
+}
+
+.window-picker__wrapper {
+  margin: 2em 0;
+
+  p {
+    padding: 0;
+  }
+}
+
+.window-picker__slider {
+  padding: 0 1.75em;
+
+  .slick-arrow {
+    background: $color-white;
+
+    &.slick-next {
+      right: -1.2rem;
+
+      @include mq($from: tablet-w) {
+        right: -1.6rem;
+      }
+    }
+
+    &.slick-prev {
+      left: -1.2rem;
+
+      @include mq($from: tablet-w) {
+        left: -1.6rem;
+      }
+    }
+  }
+}
+
+.window-picker__slide {
+  margin-right: 0.5em;
+
+  .window-picker__slider--dates & {
+    width: 8.575em;
+  }
+
+  .window-picker__slider--times & {
+    width: 4.9em;
+  }
+}
+
+.window-picker__button {
+  background-color: inherit;
+  border: solid 1px $color-text;
+  font-family: $font-secondary;
+  height: 100%;
+  min-width: auto;
+  padding: 0;
+  text-transform: uppercase;
+  width: 100%;
+
+  &--selected {
+    background-color: $color-text;
+    color: $color-white;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.window-picker__content {
+  display: block;
+  padding: 0.25em 0;
+}
+
+.window-picker__unavailable {
+  animation: step-in 0.5s ease forwards;
+  font-weight: 700;
+  margin: 3.875em 0;
+  padding: 1em;
+  text-align: center;
+}
+
+.window-picker__day,
+.window-picker__month,
+.window-picker__date,
+.window-picker__time {
+  display: block;
+}
+
+.window-picker__spacer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  & > span {
+    flex-basis: 25%;
+
+    @include mq($until: mobile-w) {
+      flex-basis: 35%;
+    }
+  }
+
+  &:before,
+  &:after {
+    content: " ";
+    height: 0.125rem;
+    flex: 1;
+    margin: 0 0.25rem;
+    background: $color-text;
+    display: inline-block;
+
+    .window-picker__button--selected & {
+      background: $color-white;
+    }
+  }
+
+  @include mq($from: tablet) {
+    margin: 0 0.5rem;
+  }
+}
+
+.window-picker__day,
+.window-picker__month {
+  font-size: 0.875em;
+}
+
+.window-picker__month,
+.window-picker__date,
+.window-picker__time {
+  font-weight: 700;
+}
+
+.window-picker__date,
+.window-picker__time {
+  font-size: 1.375em;
+  line-height: normal;
+
+  span {
+    font-size: 0.7272em;
+    margin-left: 0.25em;
+  }
+}

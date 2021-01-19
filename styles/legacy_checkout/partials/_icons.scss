@@ -1,0 +1,502 @@
+.icon {
+  @extend %icon;
+}
+
+.icon-asterisk {
+  &::before {
+    content: $icon-asterisk;
+  }
+}
+
+.icon-account {
+  &::before {
+    content: $icon-account;
+  }
+}
+
+.icon-account-membership {
+  &::before {
+    content: $icon-account-membership;
+  }
+}
+
+.icon-angus-beef {
+  &::before {
+    content: $icon-angus-beef;
+  }
+}
+
+.icon-arrow-left {
+  &::before {
+    content: $icon-arrow-left;
+  }
+}
+
+.icon-arrow-right {
+  &::before {
+    content: $icon-arrow-right;
+  }
+}
+
+.icon-award {
+  &::before {
+    content: $icon-award;
+  }
+}
+
+.icon-barbecue {
+  &::before {
+    content: $icon-barbecue;
+  }
+}
+
+.icon-basket {
+  &::before {
+    content: $icon-basket;
+  }
+}
+
+.icon-bison {
+  &::before {
+    content: $icon-bison;
+  }
+}
+
+.icon-book {
+  &::before {
+    content: $icon-book;
+  }
+}
+
+.icon-breakfast {
+  &::before {
+    content: $icon-breakfast;
+  }
+}
+
+.icon-cake {
+  &::before {
+    content: $icon-cake;
+  }
+}
+
+.icon-calories {
+  &::before {
+    content: $icon-calories;
+  }
+}
+
+.icon-cart {
+  &::before {
+    content: $icon-cart;
+  }
+}
+
+.icon-chef {
+  &::before {
+    content: $icon-chef;
+  }
+}
+
+.icon-checkmark {
+  &::before {
+    content: $icon-checkmark;
+  }
+}
+
+.icon-chevron-down {
+  &::before {
+    content: $icon-chevron-down;
+  }
+}
+
+.icon-chevron-left {
+  &::before {
+    content: $icon-chevron-left;
+  }
+}
+
+.icon-chevron-right {
+  &::before {
+    content: $icon-chevron-right;
+  }
+}
+
+.icon-chevron-up {
+  &::before {
+    content: $icon-chevron-up;
+  }
+}
+
+.icon-chicken {
+  &::before {
+    content: $icon-chicken;
+  }
+}
+
+.icon-clock {
+  &::before {
+    content: $icon-clock;
+  }
+}
+
+.icon-comment {
+  &::before {
+    content: $icon-comment;
+  }
+}
+
+.icon-dish {
+  &::before {
+    content: $icon-dish;
+  }
+}
+
+.icon-emu {
+  &::before {
+    content: $icon-emu;
+  }
+}
+
+.icon-envelope {
+  &::before {
+    content: $icon-envelope;
+  }
+}
+
+.icon-facebook {
+  &::before {
+    content: $icon-facebook;
+  }
+}
+
+.icon-filters {
+  &::before {
+    content: $icon-filters;
+  }
+}
+
+.icon-fish {
+  &::before {
+    content: $icon-fish;
+  }
+}
+
+.icon-flame-outline {
+  &::before {
+    content: $icon-flame-outline;
+  }
+}
+
+.icon-flame {
+  &::before {
+    content: $icon-flame;
+    font-size: 35px;
+  }
+}
+
+.icon-grass {
+  &::before {
+    content: $icon-grass;
+  }
+}
+
+.icon-hamburger {
+  &::before {
+    content: $icon-hamburger;
+  }
+}
+
+.icon-heart-outline {
+  &::before {
+    content: $icon-heart-outline;
+  }
+}
+
+.icon-heart {
+  &::before {
+    content: $icon-heart;
+  }
+}
+
+.icon-help {
+  &::before {
+    content: $icon-help;
+  }
+}
+
+.icon-history {
+  &::before {
+    content: $icon-history;
+  }
+}
+
+.icon-instagram {
+  &::before {
+    content: $icon-instagram;
+  }
+}
+
+.icon-knife {
+  &::before {
+    content: $icon-knife;
+  }
+}
+
+.icon-lamb {
+  &::before {
+    content: $icon-lamb;
+  }
+}
+
+.icon-leaf {
+  &::before {
+    content: $icon-leaf;
+  }
+}
+
+.icon-location {
+  &::before {
+    content: $icon-location;
+  }
+}
+
+.icon-lock {
+  &::before {
+    content: $icon-lock;
+  }
+}
+
+.icon-membership {
+  &::before {
+    content: $icon-membership;
+  }
+}
+
+.icon-mic {
+  &::before {
+    content: $icon-mic;
+  }
+}
+
+.icon-network {
+  &::before {
+    content: $icon-network;
+  }
+}
+
+.icon-next {
+  &::before {
+    content: $icon-next;
+  }
+}
+
+.icon-pancakes {
+  &::before {
+    content: $icon-pancakes;
+  }
+}
+
+.icon-phone {
+  &::before {
+    content: $icon-phone;
+  }
+}
+
+.icon-pin {
+  &::before {
+    content: $icon-pin;
+  }
+}
+
+.icon-pinterest {
+  &::before {
+    content: $icon-pinterest;
+  }
+}
+
+.icon-plates {
+  &::before {
+    content: $icon-plates;
+  }
+}
+
+.icon-pork {
+  &::before {
+    content: $icon-pork;
+  }
+}
+
+.icon-pots {
+  &::before {
+    content: $icon-pots;
+  }
+}
+
+.icon-previously-ordered {
+  &::before {
+    content: $icon-previously-ordered;
+  }
+}
+
+.icon-quote-outline {
+  &::before {
+    content: $icon-quote-outline;
+  }
+}
+
+.icon-quote {
+  &::before {
+    content: $icon-quote;
+  }
+}
+
+.icon-sauce {
+  &::before {
+    content: $icon-sauce;
+  }
+}
+
+.icon-sausage {
+  &::before {
+    content: $icon-sausage;
+  }
+}
+
+.icon-search {
+  &::before {
+    content: $icon-search;
+  }
+}
+
+.icon-share {
+  &::before {
+    content: $icon-share;
+  }
+}
+
+.icon-smoke {
+  &::before {
+    content: $icon-smoke;
+  }
+}
+
+.icon-spinner-copy {
+  &::before {
+    content: $icon-spinner-copy;
+  }
+}
+
+.icon-spinner {
+  &::before {
+    content: $icon-spinner;
+  }
+}
+
+.icon-star {
+  &::before {
+    content: $icon-star;
+  }
+}
+
+.icon-steak {
+  &::before {
+    content: $icon-steak;
+  }
+}
+
+.icon-stove {
+  &::before {
+    content: $icon-stove;
+  }
+}
+
+.icon-table {
+  &::before {
+    content: $icon-table;
+  }
+}
+
+.icon-target {
+  &::before {
+    content: $icon-target;
+  }
+}
+
+.icon-thumbs-up {
+  &::before {
+    content: $icon-thumbs-up;
+  }
+}
+
+.icon-truck {
+  &::before {
+    content: $icon-truck;
+  }
+}
+
+.icon-twitter {
+  &::before {
+    content: $icon-twitter;
+  }
+}
+
+.icon-usda-prime {
+  &::before {
+    content: $icon-usda-prime;
+  }
+}
+
+.icon-utensils {
+  &::before {
+    content: $icon-utensils;
+  }
+}
+
+.icon-vegetables {
+  &::before {
+    content: $icon-vegetables;
+  }
+}
+
+.icon-video {
+  &::before {
+    content: $icon-video;
+  }
+}
+
+.icon-x {
+  &::before {
+    content: $icon-x;
+  }
+}
+
+.icon-youtube {
+  &::before {
+    content: $icon-youtube;
+  }
+}
+
+.icon-lock {
+  &::before {
+    content: $icon-lock;
+  }
+}
+
+.icon-info {
+  &::before {
+    content: $icon-info;
+  }
+}
+
+.icon-360-camera {
+  &::before {
+    content: $icon-360-camera;
+  }
+}
+
+.icon-box {
+  &::before {
+    content: $icon-box;
+  }
+}

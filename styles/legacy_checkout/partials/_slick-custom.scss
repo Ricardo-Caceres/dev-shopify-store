@@ -1,0 +1,98 @@
+.slick-prev.slick-arrow,
+.slick-next.slick-arrow {
+  min-width: initial;
+  width: auto;
+  height: auto;
+  margin: auto;
+  z-index: 1;
+  &:before {
+    @extend %icon;
+    color: $color-text;
+    background-color: transparent;
+    font-size: 4rem;
+    @include mq($until: tablet) {
+      font-size: 3.6rem;
+    }
+  }
+}
+.slick-prev.slick-arrow {
+  left: 5%;
+  &:before {
+    content: $icon-chevron-left;
+  }
+}
+.slick-next.slick-arrow {
+  right: 5%;
+  &:before {
+    content: $icon-chevron-right;
+  }
+}
+.slick-slider.slick-dotted {
+  margin-bottom: 0;
+
+  .slick-dots {
+    bottom: $gutter;
+
+    li button {
+      background-color: $color-white;
+      min-width: 0;
+      width: 14px;
+      height: 14px;
+      border-radius: 100%;
+      border: 1px solid $color-secondary-light;
+
+      // override slick dots
+      &:before { content: none; }
+    }
+    li.slick-active button {
+      background-color: $color-accent;
+    }
+  }
+}
+
+// ==============================
+//  ALTERNATE VERSION OF SLIDER
+//
+//  Overrides default slider styles.
+//
+//  Overridden elements:
+//    - arrows
+//    - dots
+// ==============================
+.slider-alt {
+  .slick-arrow {
+    min-width: 0;
+    height: 45px;
+    width: 45px;
+    background-color: $color-white;
+    z-index: 1;
+  }
+  .slick-next {
+    right: $gutter;
+    &:before {
+      @extend %icon;
+      content: $icon-chevron-right;
+      color: $color-text;
+      font-size: 30px;
+    }
+  }
+  .slick-prev {
+    left: $gutter;
+    &:before {
+      @extend %icon;
+      content: $icon-chevron-left;
+      color: $color-text;
+      font-size: 30px;
+    }
+  }
+}
+
+.slide-goto {
+  border: none;
+  min-width: 0;
+  height: 45px;
+  width: 45px;
+  background-color: $color-white;
+  padding: 0;
+  font-size: 32px;
+}

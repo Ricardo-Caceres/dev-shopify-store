@@ -1,0 +1,101 @@
+// Requires /partials/inputs.scss
+
+.layout--checkout {
+  .input-group {
+    padding-top: 0;
+    margin-bottom: 1em;
+
+    .text-input {
+      padding: 1.5em 0.714em 0.5em;
+
+      & ~ label {
+        left: 0;
+        margin-left: 1em;
+        transform: translateY(-50%);
+      }
+
+      &:focus ~ label,
+      &.has-content ~ label {
+        transform: translateY(0);
+      }
+    }
+
+    .error {
+      display: none;
+      color: $color-accent;
+      position: absolute;
+      right: 0;
+      margin-right: 1em;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.5625em;
+      font-style: italic;
+    }
+
+    &--error {
+      select,
+      .text-input {
+        border-color: $color-accent;
+
+        & + label {
+          color: $color-accent;
+          font-style: italic;
+        }
+      }
+
+      .error {
+        display: block;
+      }
+
+      .required {
+        &::after {
+          content: '*';
+          color: inherit;
+          margin-left: 2px;
+        }
+
+        & + .error {
+          display: none;
+        }
+      }
+
+      .select-wrapper::after {
+        color: $color-accent;
+      }
+    }
+  }
+
+  .text-input,
+  select,
+  textarea {
+    border: solid 1px $color-border-light;
+    font-size: 0.875em;
+    resize: none;
+    width: 100%;
+  }
+
+  .select-wrapper {
+    select {
+      padding: 1.5em 0.714em 0.5em;
+    }
+
+    &.has-content label {
+      font-size: 0.6875em;
+      top: 0.4545em;
+      transform: translateY(0);
+    }
+
+    label {
+      left: 0;
+      margin-left: 1em;
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    &::after {
+      font-size: 1.5em;
+      margin-right: 0.25em;
+    }
+  }
+}

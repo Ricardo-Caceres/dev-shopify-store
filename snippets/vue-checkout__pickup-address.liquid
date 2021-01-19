@@ -1,0 +1,19 @@
+<script type="text/x-template" id="checkout-pickup-address">
+  <div class="store__item">
+    <div class="store__item-pin" v-text="`${store.distance} MI`"></div>
+    <div class="store__item-header">
+      <h3 class="store__item-title" v-text="store.name"></h3>
+      <div class="store__item-address" v-html="$options.filters.formattedAddress(store.address)"></div>
+      <div class="store__item-today" v-html="todayHours"></div>
+    </div>
+    <div class="store-item__button">
+      <button
+        type="button"
+        class="btn btn__primary"
+        @click="$emit('select-store', store)"
+      ><i class="icon icon-pin"></i>
+        Pick up here
+      </button>
+    </div>
+  </div>
+</script>

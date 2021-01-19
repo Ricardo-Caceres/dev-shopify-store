@@ -1,9 +1,9 @@
-@include mq-min($bp-md) {
+@include mq($from: tablet-w) {
   .desktop--hidden {
     display: none !important;
   }
 }
-@include mq-max($bp-md) {
+@include mq($until: tablet-w) {
   .mobile--hidden {
     display: none !important;
   }

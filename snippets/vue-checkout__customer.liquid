@@ -1,0 +1,66 @@
+<script type="text/x-template" id="checkout-customer-template">
+  <div class="step step--customer">
+    <div :class="['tab', { 'tab--active': currentTab === 'login' }]">
+      <div class="tab__summary">
+        <h2>
+          <button
+            class="tab__button"
+            tabindex="0"
+            role="button"
+            aria-controls="CustomerLogin"
+            :aria-expanded="String(currentTab === 'login')"
+            @click="selectTab('login')"
+            >Login to Wild Fork
+          </button>
+        </h2>
+        <p>Login for a faster checkout and free delivery on your order.</p>
+      </div>
+      <div id="CustomerLogin" class="tab__content" v-if="currentTab === 'login'">
+        {% include 'checkout__login' %}
+      </div>
+    </div>
+    <div :class="['tab tab--login', { 'tab--active': currentTab === 'register' }]">
+      <div class="tab__summary">
+        <h2>
+          <button
+            class="tab__button"
+            tabindex="0"
+            role="button"
+            aria-controls="CustomerRegistration"
+            :aria-expanded="String(currentTab === 'register')"
+            @click="selectTab('register')"
+            >Sign Up
+          </button>
+        </h2>
+        <p>Get free delivery on all orders with Unlimited Membership. Regular Membership is free.</p>
+      </div>
+      <div id="CustomerRegistration" class="tab__content" v-if="currentTab === 'register'">
+        {% include 'checkout__register' %}
+      </div>
+    </div>
+    <div :class="['tab', { 'tab--active': currentTab === 'guest' }]">
+      <div class="tab__summary">
+        <h2>
+          <button
+            class="tab__button"
+            tabindex="0"
+            role="button"
+            aria-controls="GuestCheckout"
+            :aria-expanded="String(currentTab === 'guest')"
+            @click="selectTab('guest')"
+            >Checkout as guest
+          </button>
+        </h2>
+      </div>
+      <div id="GuestCheckout" class="tab__content" v-if="currentTab === 'guest'">
+        <div class="checkout__customer-wrapper">
+          <button
+            type="button"
+            class="btn btn__feature"
+            @click="$emit('go-to-step', nextStep.key)"
+          >Continue</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</script>

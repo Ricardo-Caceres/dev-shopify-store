@@ -1,0 +1,20 @@
+body {
+  // override base.scss styles
+  background-color: white !important;
+  font-size: 16px;
+
+  a {
+    border-bottom: none;
+  }
+
+  p,
+  address {
+    font-size: 0.875em;
+    padding: 0;
+    text-align: left;
+  }
+
+  h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+    padding: 0;
+  }
+}

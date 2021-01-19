@@ -5,7 +5,7 @@
   text-align: center;
   background: $color-neutral5;
 
-  @include mq-max($bp-md) {
+  @include mq($until: tablet-w) {
     padding: $gutter $half-gutter;
   }
 
@@ -17,7 +17,7 @@
     margin: 0 auto;
     flex-wrap: wrap;
 
-    @include mq-max($bp-md) {
+    @include mq($until: tablet-w) {
       display: block;
       padding: 0px;
     }
@@ -102,14 +102,14 @@ main.reset_password {
   padding: 70px 0 55px;
   background: $color-white;
 
-  @include mq-max($bp-md) {
+  @include mq($until: tablet-w) {
     width: auto;
     padding: 70px 20px 30px;
   }
 }
 
 .account__form--login {
-  @include mq-max($bp-md) {
+  @include mq($until: tablet-w) {
     margin-top: 0px;
   }
 }
@@ -198,7 +198,7 @@ main.reset_password {
 }
 
 // Set the default open tab on mobile
-@include mq-max($bp-md) {
+@include mq($until: tablet-w) {
   .js-login-page:not(.login--register_page) .account__form--register {
     display: none;
   }
@@ -213,7 +213,7 @@ main.reset_password {
   color: $color-white;
   margin-top: 50px;
 
-  @include mq-max($bp-md) {
+  @include mq($until: tablet-w) {
     margin: 0 0 50px;
   }
 }

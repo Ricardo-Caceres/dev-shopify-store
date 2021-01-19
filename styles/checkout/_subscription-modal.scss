@@ -1,0 +1,80 @@
+.checkout-modal.subscription-modal-container {
+  background-color: rgba(61, 57, 53, 0.6);
+
+  @include mq($from: tablet) {
+    .checkout-modal__content {
+      padding: 2rem;
+      min-width: 658px;
+    }
+  }
+}
+
+.subscription-modal {
+  box-shadow: none;
+  padding: 2.4rem;
+  text-align: center;
+  box-sizing: border-box;
+  overflow: auto;
+
+  &__title {
+    padding: 0;
+  }
+
+  &__subtitle {
+    display: block;
+    font-size: 1.6rem;
+  }
+
+  &__body {
+    max-width: 360px;
+    margin: auto;
+  }
+
+  &__footer {
+    margin: 4rem auto 6.4rem;
+    max-width: 178px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__signup {
+    font-size: 1.2rem;
+    font-family: $font-secondary;
+    font-weight: $font-weight-bold;
+    padding: 1.5rem;
+    color: $color-text-light;
+    background: $color-accent-prime;
+    border: 0;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  &__learn {
+    background-color: transparent;
+    color: $color-black;
+    font-family: $font-secondary;
+    font-size: 1.2rem;
+    padding: 1.5rem;
+    line-height: 1.17;
+    text-transform: uppercase;
+    margin-bottom: 4rem;
+  }
+
+  &__close {
+    border: 0;
+    text-decoration: underline;
+  }
+
+  &__close-btn {
+    background-color: transparent;
+    border: 0;
+    cursor: pointer;
+    font-size: 2.7rem;
+    min-width: 0;
+    padding: 1rem;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    z-index: 1;
+  }
+}
