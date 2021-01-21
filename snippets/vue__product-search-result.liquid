@@ -45,17 +45,15 @@
       <div class="product-price">
         <span v-text="display_price"></span>
         <div class="tooltip" v-if="metafields.variable_weight === 'true' && metafields.price_per_unit && metafields.net_weight">
-          <span class="tooltip__icon-text">
+          <span class="tooltip__icon-text tooltip__icon" v-tippy-tooltip>
             {{ 'products.product.tooltip' | t }}
-          </span>
-          <span class="tooltip__icon" v-tippy-tooltip>
             {% include 'icon' with 'help' %}
           </span>
           <div class="tooltip-content">
             <span class="tooltip-title">{{ 'products.product.price_notice.title' | t }}</span>
             <p class="tooltip-body">{{ 'products.product.price_notice.text' | t }}</p>
             <div class="tooltip-footer">
-              {{ 'products.product.price_estimate' | t }}: ${ display_price } = (${ price_per_unit }/kg X ${ metafields.net_weight }kg)
+              {{ 'products.product.price_estimate' | t }}: ${ product_price }
             </div>
           </div>
         </div>

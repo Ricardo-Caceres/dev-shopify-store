@@ -655,12 +655,12 @@
         "other": "piezas"
       },
       "approximative": "Aproximadamente",
-      "tooltip": "Peso variable",
+      "tooltip": "Peso variable ¿Qué es esto?",
       "price_notice": {
         "title": "* Precio estimado",
         "text": "El precio de este producto es variable de acuerdo al peso. Nosotros haremos una reserva temporal a tu tarjeta con el precio máximo del producto pero solo te cobraremos el peso exacto de tu compra."
       },
-      "price_estimate": "Precio Estimado",
+      "price_estimate": "Reserva estimada",
       "back_soon": "Vuelvo pronto",
       "change_zip": "Cambiar CP para comprar",
       "review": "Reseña",

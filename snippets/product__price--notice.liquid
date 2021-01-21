@@ -8,5 +8,5 @@
   <span class="tooltip-title">{{ 'products.product.price_notice.title' | t }}</span>
   <p class="tooltip-body">{{ 'products.product.price_notice.text' | t }}</p>
 
-  <span class="tooltip-footer">{{ 'products.product.price_estimate' | t }}: {{ product.metafields.wildfox.display_price | money }} = ({{ product.metafields.wildfox.price_per_unit | money }}/kg X {{ product.metafields.wildfox.net_weight }}kg)</span>
+  <span class="tooltip-footer">{{ 'products.product.price_estimate' | t }}: {{ product.price | money }}</span>
 </div>

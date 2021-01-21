@@ -24,6 +24,10 @@ function _classCallCheck(instance, Constructor) { if (!(instance instanceof Cons
  * @namespace utils
  */
 
+Bugsnag.start({
+	apiKey: 'b84e7cbc9eb7df0f915959f058d52193',
+});
+
 (function (theme) {
 
 	/**

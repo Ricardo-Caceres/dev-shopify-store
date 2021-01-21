@@ -19,8 +19,8 @@
 
       if(this.customer) {
         this._yotpoLoaded.then(() => {
-          const username = document.querySelector('.js-product-reviews #yotpo_input_review_username');
-          const email = document.querySelector('.js-product-reviews #yotpo_input_review_email');
+          const username = document.querySelector('.js-product-reviews .name-input .y-input');
+          const email = document.querySelector('.js-product-reviews .email-input .y-input');
           username.value = this.customer.name;
           email.value = this.customer.email;
         });

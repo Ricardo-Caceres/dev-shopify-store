@@ -1,6 +1,9 @@
-<div class="collection-header {%- if collection.image %} collection-header--image{%- endif %}">
+<div class="collection-header{%- if collection.image %} collection-header--image{%- endif %}">
   <div class="collection-header__content">
     <h1 class="collection-header__title">{{ collection.title }}</h1>
   </div>
-  {% include 'image--responsive' with image: collection.image, wrapper_class: 'collection-header__image' %}
+
+  {% if collection.image %}
+    {% include 'image--responsive' with image: collection.image, wrapper_class: 'collection-header__image' %}
+  {% endif %}
 </div>
