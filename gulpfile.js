@@ -575,8 +575,8 @@ gulp.task('browser-sync', function() {
 // Watch task to compile assets.
 
 gulp.task('watch:compile', function() {
-  gulp.watch(glob_styles_theme, gulp.series('compile:styles:theme'));
-  gulp.watch(glob_scripts_theme, gulp.series('compile:scripts:theme'));
+  gulp.watch(glob_styles_theme, gulp.series('compile:styles'));
+  gulp.watch(glob_scripts_theme, gulp.series('compile:scripts:theme', 'compile:scripts:checkout'));
   gulp.watch(glob_scripts_vendors, gulp.series('compile:scripts:vendors'));
 });
 
