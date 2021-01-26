@@ -64,7 +64,7 @@
       },
       selectedWindow: null,
       storeId: this.attributes.store_id,
-      userLocation: this.attributes.user_location,
+      userLocation: this.attributes._user_location,
       windows: [],
       methods: fulfillment_methods,
       persistentData: [
@@ -84,7 +84,7 @@
     addressProviderProps() {
       if (this.isPickup) {
         return {
-          userLocation: this.attributes.user_location,
+          userLocation: this.attributes._user_location,
         };
       }
       return {
@@ -176,11 +176,11 @@
         shippingAddress: this.shippingAddress,
       };
 
-      return $.ajax('/apps/wildfox/available_windows', {
+      return $.ajax('/search?view=shipping_windows', {
         data: JSON.stringify(data),
         contentType: 'application/json',
         type: 'POST',
-      }).then((response) => response.windows.map(window => {
+      }).then((response) => JSON.parse(response).windows.map(window => {
         window.start_timestamp = window.start_time;
         window.end_timestamp = window.end_time;
         window.expiration_timestamp = window.expiration;

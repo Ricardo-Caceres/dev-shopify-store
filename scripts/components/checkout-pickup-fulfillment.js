@@ -41,7 +41,7 @@
       const params = {
         address: address,
         key: googleKey,
-        region: 'us',
+        region: 'mx',
       };
       return $.getJSON('https://maps.googleapis.com/maps/api/geocode/json', params).then(
         (response) => {
@@ -62,7 +62,7 @@
         longitude: position.longitude,
         distance: 30000,
       };
-      return $.getJSON('/apps/wildfox/stores', params).done((response) => {
+      return $.getJSON('/apps/meat-me/stores', params).done((response) => {
         this.stores = response.stores.filter(store => store.shipping_types.indexOf('in_store_pickup') > -1);
       });
     },
