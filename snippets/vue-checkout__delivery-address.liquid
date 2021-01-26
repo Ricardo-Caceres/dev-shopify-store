@@ -7,6 +7,9 @@
       type="button"
       class="btn btn__feature"
       @click="$emit('select-address', address)"
-    ><i class="icon icon-truck"></i>Deliver Here</button>
+    >
+      {%- include 'icon' with 'truck' -%}
+      Entregar aquí
+    </button>
   </div>
 </script>

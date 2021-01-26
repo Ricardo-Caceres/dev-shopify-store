@@ -128,7 +128,7 @@
         addressData.shippingOrigin = data.store.location;
         this.$emit('select-address', addressData);
       }, () => {
-        alert('Address is not served');
+        alert('La dirección no está servida');
       }).always(() => { this.loading = false });
     },
     getServingStore(zip) {
@@ -140,7 +140,7 @@
 
       return $.ajax({
         type: 'GET',
-        url: '/apps/wildfox/locate_store',
+        url: '/apps/meat-me/locate_store',
         data: params,
       });
     },

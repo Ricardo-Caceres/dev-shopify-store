@@ -14,7 +14,6 @@
     minOrder: Number,
     shippingPrice: Number,
     subtotalPrice: Number,
-    subscriptionStatus: Boolean,
     nextStep: Object
   };
 
@@ -24,24 +23,18 @@
 
   const data = function() {
     const fulfillment_methods = [{
+      available: true,
+      type: 'pickup',
+      title: 'Recoger',
+      addressTitle: 'Tu tienda de recogida',
+      addressLink: 'Cambiar tienda',
+    },{
       available: this.subtotalPrice >= this.minOrder,
       type: 'delivery',
       title: 'Entrega',
       addressTitle: 'Entregar a',
       addressLink: 'Cambiar dirección de entrega',
-      showSubscription: this.customer && !this.subscriptionStatus
     }];
-
-    if (theme.customer.store.shipping_types.indexOf('in_store_pickup') >= 0) {
-      fulfillment_methods.unshift({
-        available: true,
-        type: 'pickup',
-        title: 'Recoger',
-        addressTitle: 'Tu tienda de recogida',
-        addressLink: 'Cambiar tienda',
-        showSubscription: false
-      })
-    }
 
     return {
       fulfillmentType: this.attributes.fulfillment_type,

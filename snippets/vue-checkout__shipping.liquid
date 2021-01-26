@@ -27,7 +27,6 @@
           :customer="customer"
           :storeId="storeId"
           :method="method.type"
-          :subscribed="subscriptionStatus"
           v-model="shippingAddress"
           @set-store="setStore"
           @reset-window="resetWindow"
@@ -47,14 +46,14 @@
                   v-if="!customer"
                   :type="'email'"
                   :id="'ShippingEmail'"
-                  :label="'Email'"
+                  :label="'Correo electrónico'"
                   :validation="$v.shippingAddress.email"
                   :messages="{ format: 'El correo no es válido' }"
                   v-model.trim.lazy="$v.shippingAddress.email.$model"
                 />
                 <form-input
                   :id="'ShippingFirstName'"
-                  :label="'Primer nombre'"
+                  :label="'Nombre'"
                   :validation="$v.shippingAddress.firstName"
                   v-model.trim.lazy="$v.shippingAddress.firstName.$model"
                 />
@@ -67,9 +66,9 @@
                 <form-input
                   :type="'tel'"
                   :id="'ShippingPhone'"
-                  :label="'Teléfono'"
+                  :label="'Número telefónico'"
                   :validation="$v.shippingAddress.phone"
-                  :messages="{ format: 'El teléfono no es válido' }"
+                  :messages="{ format: 'Número telefónico no es válido' }"
                   :maxlength="12"
                   v-model.trim.lazy="$v.shippingAddress.phone.$model"
                 />
@@ -77,8 +76,7 @@
             </div>
           </template>
           <template #address-title>
-            <span v-text="method.addressTitleSubscribed" v-if="subscriptionStatus"></span>
-            <span v-text="method.addressTitle" v-else></span>
+            <span v-text="method.addressTitle"></span>
           </template>
           <template #address-link>
             <span v-text="method.addressLink"></span>

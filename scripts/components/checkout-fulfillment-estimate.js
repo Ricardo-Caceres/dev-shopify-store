@@ -30,13 +30,13 @@
       const now = new Date();
       const days = Math.floor((this.nextWindow.start_time - now) / 86400000);
       if (days < 1 && this.nextWindow.start_time.getDay() - now.getDay() === 0) {
-        date = 'hoy';
+        date = 'Hoy';
       } else if (days < 2 &&  this.nextWindow.start_time.getDay() - now.getDay() === 1) {
-        date = 'mañana';
+        date = 'Mañana';
       } else {
         date = DAYS[this.nextWindow.start_time.getDay()];
       }
-      return `listo ${date}`;
+      return `Listo ${date}`;
     },
     pickupEstimate() {
       if (!this.nextWindow) {
@@ -49,11 +49,11 @@
         const hours = Math.floor((this.nextWindow.start_time - now) / 3600000);
         date = `en ${hours}h`;
       } else if (days < 2 &&  this.nextWindow.start_time.getDay() - now.getDay() === 1) {
-        date = 'mañana';
+        date = 'Mañana';
       } else {
         date = DAYS[this.nextWindow.start_time.getDay()];
       }
-      return `listo ${date}`;
+      return `Listo ${date}`;
     }
   }
 

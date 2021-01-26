@@ -24,15 +24,6 @@
   select {
     -webkit-appearance: none;
   }
-  &::after {
-    @extend %icon;
-    content: $icon-chevron-down;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    right: 0;
-    margin-right: 12px;
-  }
 }
 .quantity,
 .quantity--full {

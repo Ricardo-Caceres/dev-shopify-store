@@ -16,24 +16,24 @@
     steps: [
       {
         key: 'customer',
-        header: 'Login / Sign Up',
-        footer: 'Login / Sign Up',
+        header: 'Iniciar sesión / Unirse',
+        footer: 'Iniciar sesión / Unirse',
         completed: checkout.customer,
         disabled: !!checkout.customer,
         action: null
       },
       {
         key: 'shipping',
-        header: 'Get your order',
-        footer: 'Shipping',
+        header: 'Consiga su orden',
+        footer: 'Envío',
         completed: Shopify.Checkout,
         disabled: !checkout.customer || Shopify.Checkout && (Shopify.Checkout.page === 'thank_you' || Shopify.Checkout.isOrderStatusPage),
         action: null
       },
       {
         key: 'payment',
-        header: 'Payment',
-        footer: 'Payment',
+        header: 'Pago',
+        footer: 'Pago',
         completed: Shopify.Checkout && (Shopify.Checkout.page === 'thank_you' || Shopify.Checkout.isOrderStatusPage),
         disabled: !Shopify.Checkout || Shopify.Checkout.page === 'thank_you' || Shopify.Checkout.isOrderStatusPage,
         action: null
@@ -67,13 +67,12 @@
           { minOrder: this.checkout.min_order },
           { shippingPrice: this.shippingPrice },
           { subtotalPrice: this.subtotalPrice },
-          { subscriptionStatus: this.subscriptionStatus },
         ];
       }
       return sharedProps.concat(props);
     },
     shippingPrice() {
-      return this.subscriptionStatus ? 0 : this.deliveryCost;
+      return this.deliveryCost;
     },
     subtotalPrice() {
       return this.checkout.line_items.reduce((sum, item) => sum + this.getItemPrice(item) * item.quantity, 0);
@@ -81,11 +80,6 @@
     totalPrice() {
       return this.checkout.total_price - this.checkout.line_items_subtotal_price + this.subtotalPrice;
     },
-    subscriptionStatus() {
-      return this.checkout.customer && (this.checkout.customer.tags.indexOf('freeship') > -1 ||
-        this.checkout.line_items.findIndex(item => item.product.handle === settings.subscription_product) > -1
-      );
-    }
   };
 
   const watch = {

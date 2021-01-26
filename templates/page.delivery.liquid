@@ -1,9 +1,5 @@
 {% layout 'checkout' %}
 
-<subscription-info
-	v-if="checkout.customer && !subscriptionStatus"
-></subscription-info>
-
 <component
 	:is="currentStepComponent"
 	v-bind="currentStepProperties"

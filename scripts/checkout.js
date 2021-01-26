@@ -34,8 +34,6 @@
 //=require components/checkout-totals.js
 //=require components/checkout-modal.js
 //=require components/checkout-inventory.js
-//=require components/checkout-subscription.js
-//=require components/checkout-subscription-info.js
 //=require components/checkout-customer.js
 //=require components/checkout-shipping.js
 //=require components/checkout-fulfillment.js

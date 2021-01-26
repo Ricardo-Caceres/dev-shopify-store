@@ -7,18 +7,6 @@
       :disabled="!method.available"
     >
       <span class="fulfillment-option__title" v-text="method.title"></span>
-      <span class="fulfillment-option__description">
-        <slot></slot>
-      </span>
-    </button>
-
-    <button
-      type="button"
-      class="button subscribe__button"
-      v-if="method.showSubscription"
-      @click="$root.$refs.subscriptionModal.toggle()"
-    >
-      Upgrade to Wild Fork Unlimited
     </button>
   </h2>
 </script>

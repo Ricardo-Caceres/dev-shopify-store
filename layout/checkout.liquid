@@ -30,17 +30,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Montserrat:100,300,500,700|Oswald:300,700&display=swap" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:100,300,500,700|Oswald:300,700&display=swap" media="print" onload="this.media='all'" />
-    <style>
-      @font-face {
-        font-family: 'wf';
-        src:
-          url("{{ 'icomoon.woff' | asset_url }}") format('woff'),
-          url("{{ 'icomoon.ttf' | asset_url }}") format('truetype'),
-          url("{{ 'icomoon.svg' | asset_url }}") format('svg');
-        font-weight: normal;
-        font-style: normal;
-      }
-    </style>
     {{ 'css_vendor.css' | asset_url | stylesheet_tag }}
     {{ 'css_checkout.css' | asset_url | stylesheet_tag }}
 
@@ -163,7 +152,7 @@
         {% include 'order_summary_toggle' %}
       </div>
 
-      <div class="content" data-content :class="{ 'content--subscribed': subscriptionStatus }">
+      <div class="content" data-content>
         <div class="wrap">
           <div class="main{% if template.suffix == 'delivery' %} page--delivery{% else %} page--checkout{% endif %}">
             <header class="main__header" role="banner" {% if checkout %}data-vue="checkout"{% endif %}>
@@ -182,7 +171,6 @@
                     :store-id="checkout.attributes.store_id"
                     :window-start="checkout.attributes.window_start_time"
                     :window-end="checkout.attributes.window_end_time"
-                    :is-subscribed="subscriptionStatus"
                     :shipping-address="checkout.shipping_address"
                   />
                 </div>
@@ -194,23 +182,6 @@
                     Need help? <a href="/pages/contact-us" target="_blank">Contact us</a>
                   </p>
                 </div>
-
-                {% assign subscriptionBought = false %}
-
-                {% for item in checkout.line_items %}
-                  {% if item.product.handle == settings.subscription_product %}
-                    {% assign subscriptionBought = true %}
-                  {% endif %}
-                {% endfor %}
-
-                {% if subscriptionBought %}
-                  <div class="subscriber-confirmed">
-                    <img src="{{ 'account-member-prime.svg' | asset_url }}" alt="" class="subscriber-confirmed__icon">
-                    <h3 class="subscriber-confirmed__title">You are wild fork unlimited subscriber now!</h3>
-                    <p class="subscriber-confirmed__text">Your Wild Fork Unlimited Membership Qualifies you for Free Delivery for 12 Months.</p>
-                  </div>
-                {% endif %}
-
               {% endif %}
             </main>
             <footer class="main__footer" role="contentinfo">
@@ -247,17 +218,6 @@
               :inventory-details="inventoryDetails"
             />
           </checkout-modal>
-          {% unless customer.tags contains 'freeship' %}
-            <checkout-modal
-              ref="subscriptionModal"
-              :custom-class="'subscription-modal-container'"
-            >
-              <checkout-subscription
-                slot-scope="{ toggle }"
-                :toggle="toggle"
-              />
-            </checkout-modal>
-          {% endunless %}
         {% endunless %}
       </div>
 
@@ -271,8 +231,6 @@
         {% include 'vue-checkout__shipping' %}
         {% include 'vue-checkout__modal' %}
         {% include 'vue-checkout__inventory' %}
-        {% include 'vue-checkout__subscription' %}
-        {% include 'vue-checkout__subscription-info' %}
         {% include 'vue-checkout__fulfillment' %}
         {% include 'vue-checkout__fulfillment-option' %}
         {% include 'vue-checkout__fulfillment-estimate' %}

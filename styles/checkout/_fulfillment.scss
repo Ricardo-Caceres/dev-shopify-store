@@ -34,18 +34,6 @@
     }
   }
 
-  .content--subscribed {
-    .fulfillment__address-title {
-      background-color: $color-accent-prime;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: $color-white;
-      font-size: 1.125em;
-      padding: 5px 0;
-    }
-  }
-
   .fulfillment__address-title-icon {
     display: inline-block;
     margin-right: 5px;
@@ -145,13 +133,29 @@
       @include mq($from: tablet-w) {
         height: 3.334em;
         min-width: 12em;
-        padding: 0;
+        padding: 0 2rem;
+      }
+
+      svg {
+        margin-right: 10px;
+
+        path {
+          fill: $color-accent;
+        }
       }
 
       .icon-truck {
         font-size: 2em;
         line-height: 0;
         margin-right: 0.25em;
+      }
+
+      &:hover {
+        svg {
+          path {
+            fill: $color-white;
+          }
+        }
       }
     }
 
