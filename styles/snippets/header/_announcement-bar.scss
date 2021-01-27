@@ -90,39 +90,14 @@
   }
 }
 
-.announcement-is-active {
-  .site-header__wrapper {
-    .header-nav__wrapper {
-      @include mq($until: tablet) {
-        width: 100%;
-        height: 100%;
-        margin-top: -0.625em;
-        top: unset;
-        right: unset;
-        bottom: unset;
-      }
-    }
-  }
-
-  .site-header.js-stuck {
-    .header-nav__wrapper {
-      @include mq($until: tablet) {
-        margin-top: calc(-0.625em - var(--notification-height));
-      }
-    }
-  }
-}
-
+.js-stuck,
 .user-logged-in.user-hidden-announcement {
   .announcement-bar {
-    display: none;
+    // We can't use display none so that we can
+    // still measure the height when the screen
+    // resizes
     height: 0;
-  }
-}
-
-.js-stuck {
-  .announcement-bar {
-    display: none;
-    height: 0;
+    visibility: hidden;
+    pointer-events: none;
   }
 }
