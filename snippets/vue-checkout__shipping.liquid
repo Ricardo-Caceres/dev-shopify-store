@@ -14,17 +14,10 @@
             :storeId="storeId"
             :load-windows="loadWindows"
           />
-          <span v-if="method.type === 'pickup' && !customer">Free pick up in stores</span>
+          <span v-if="method.type === 'pickup' && !customer">Recogida gratuita en tiendas</span>
           <span v-else-if="method.type === 'delivery' && !method.available"
-            v-text="`Spend ${$options.filters.money(minOrder - subtotalPrice, { cents: true })} for ${customer ? 'free' : ''} delivery`"
+            v-text="`Gaste ${$options.filters.money(minOrder - subtotalPrice, { cents: true })} para ${customer ? 'envío gratuito' : 'la entrega'}`"
           ></span>
-          <span v-else-if="method.type === 'delivery' && customer && !subscriptionStatus">Get free delivery on all orders with Unlimited Membership.</span>
-<!--
-          <span v-else-if="method.type === 'delivery' && customer">Free delivery</span>
-          <span v-else-if="method.type === 'delivery' && !customer"
-            v-text="`${$options.filters.money(shippingPrice, { cents: true })} delivery fee`"
-          ></span>
--->
           </span>
         </fulfillment-option>
       </div>
@@ -47,7 +40,7 @@
             ></component>
           </template>
           <template #fulfillment-customer v-if="isPickup">
-            <h3>Who's Picking Up This Order</h3>
+            <h3>Quién está recogiendo este pedido</h3>
             <div class="shipping-address-form">
               <div class="shipping-address-form__wrapper">
                 <form-input
@@ -56,27 +49,27 @@
                   :id="'ShippingEmail'"
                   :label="'Email'"
                   :validation="$v.shippingAddress.email"
-                  :messages="{ format: 'Email is not valid' }"
+                  :messages="{ format: 'El correo no es válido' }"
                   v-model.trim.lazy="$v.shippingAddress.email.$model"
                 />
                 <form-input
                   :id="'ShippingFirstName'"
-                  :label="'First Name'"
+                  :label="'Primer nombre'"
                   :validation="$v.shippingAddress.firstName"
                   v-model.trim.lazy="$v.shippingAddress.firstName.$model"
                 />
                 <form-input
                   :id="'ShippingLastName'"
-                  :label="'Last Name'"
+                  :label="'Apellido'"
                   :validation="$v.shippingAddress.lastName"
                   v-model.trim.lazy="$v.shippingAddress.lastName.$model"
                 />
                 <form-input
                   :type="'tel'"
                   :id="'ShippingPhone'"
-                  :label="'Phone'"
+                  :label="'Teléfono'"
                   :validation="$v.shippingAddress.phone"
-                  :messages="{ format: 'Phone is not valid' }"
+                  :messages="{ format: 'El teléfono no es válido' }"
                   :maxlength="12"
                   v-model.trim.lazy="$v.shippingAddress.phone.$model"
                 />
@@ -99,31 +92,30 @@
               v-show="!loading"
             >
               <template #date-title>
-                <h3 v-if="isPickup">Select Pickup Date</h3>
-                <h3 v-else>Select Delivery Date</h3>
+                <h3 v-if="isPickup">Seleccione la fecha de recogida</h3>
+                <h3 v-else>Seleccione la fecha de entrega</h3>
               </template>
               <template #time-title>
-                <h3 v-if="isPickup">Select Pickup Time</h3>
-                <h3 v-else>Select Delivery Time</h3>
+                <h3 v-if="isPickup">Seleccione la hora de recogida</h3>
+                <h3 v-else>Seleccionar hora de entrega</h3>
               </template>
             </window-picker>
-            <p class="fulfillment__subscription-message" v-if="!isPickup && customer && !subscriptionStatus">Free Shipping with <a @click="$root.$refs.subscriptionModal.toggle()">Wild Fork Unlimited</a> Subscription</p>
             <div class="fulfillment__message" v-if="isPickup && selectedWindow">
-              <p>Your order will be ready and waiting for you in our freezer, but must be picked up within 7 days.</p>
-              <a href="/pages/how-it-works" target="_blank" class="link">Learn More</a>
+              <p>Nuestro pedido estará listo y esperándolo en nuestro congelador, pero debe recogerse dentro de los 7 días.</p>
+              <a href="/pages/nosotros" target="_blank" class="link">Aprende más</a>
             </div>
             <textarea
               v-if="noteEnabled"
               name="note"
               id="Note"
-              placeholder="Instructions"
+              placeholder="Instrucciones"
               maxlength="250"
               v-model="note"
             ></textarea>
           </template>
           <template #fulfillment-extra>
             <div class="gift-option">
-              <h3 class="gift-option__title">Is this a Gift?</h3>
+              <h3 class="gift-option__title">¿Es esto un regalo?</h3>
               <div class="gift-option__fieldset">
                 <input
                   type="checkbox"
@@ -132,12 +124,12 @@
                   class="gift-option__checkbox"
                   v-model="isGift"
                 >
-                <label for="GiftActive">This order is a gift</label>
+                <label for="GiftActive">Este pedido es un regalo</label>
                 <textarea
                   name="gift_message"
                   id="GiftMessage"
                   class="gift-option__textarea"
-                  placeholder="Enter a personalized gift message"
+                  placeholder="Ingresa un mensaje de regalo personalizado"
                   v-model="giftMessage"
                   v-show="isGift"
                 ></textarea>

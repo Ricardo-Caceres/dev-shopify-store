@@ -251,10 +251,11 @@
     .btn {
       margin: 1em auto;
       padding: 0.375em;
+      color: $color-white;
     }
 
-    .icon {
-      font-size: 2em;
+    path {
+      stroke: $color-white;
     }
   }
 

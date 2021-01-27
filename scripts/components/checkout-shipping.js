@@ -26,10 +26,9 @@
     const fulfillment_methods = [{
       available: this.subtotalPrice >= this.minOrder,
       type: 'delivery',
-      title: 'Delivery',
-      addressTitle: 'Deliver to',
-      addressTitleSubscribed: 'Free Wild Fork Unlimited delivery',
-      addressLink: 'Change delivery address',
+      title: 'Entrega',
+      addressTitle: 'Entregar a',
+      addressLink: 'Cambiar dirección de entrega',
       showSubscription: this.customer && !this.subscriptionStatus
     }];
 
@@ -37,9 +36,9 @@
       fulfillment_methods.unshift({
         available: true,
         type: 'pickup',
-        title: 'Pickup',
-        addressTitle: 'Your Pickup Store',
-        addressLink: 'Change Store',
+        title: 'Recoger',
+        addressTitle: 'Tu tienda de recogida',
+        addressLink: 'Cambiar tienda',
         showSubscription: false
       })
     }
@@ -226,7 +225,7 @@
       }
 
       if (this.isExpiredWindow()) {
-        alert('The pickup/delivery window you have selected has expired!');
+        alert('La ventana de recogida / entrega que ha seleccionado ha expirado!');
         window.location.reload();
         return;
       }
@@ -258,7 +257,7 @@
         const url = new URL(response.checkout_url);
         window.location.href = url.pathname + url.search + url.hash;
       }).fail((...args) => {
-        alert('There has been an error');
+        alert('Ha habido un error');
         console.log(args);
       }).always(() => {
         this.loading = false;
