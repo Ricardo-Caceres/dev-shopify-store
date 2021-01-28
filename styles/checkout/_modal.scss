@@ -65,6 +65,10 @@
       margin: 0.7143em 0;
       padding: 1em;
       width: 100%;
+
+      &__primary:not(.btn__primary--ghost) {
+        color: $color-white;
+      }
     }
   }
 }
