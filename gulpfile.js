@@ -60,7 +60,7 @@ const argument_config = './foxpad-config.json';
 //  Compiled File Names
 // ------------------------------
 
-const file_styles_theme = 'scss_theme.scss.liquid';
+const file_styles_theme = 'css_theme.css';
 
 const file_scripts_theme = 'js_theme.js';
 const file_scripts_vendors = 'js_vendors.js';
