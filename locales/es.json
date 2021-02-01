@@ -802,6 +802,14 @@
       "login": "Registrarse\/Ingresar",
       "join": "a mymeatme® gratis"
     },
+    "product": {
+      "approx_weight": "Aproximadamente",
+      "quantity_unit": {
+        "zero": "",
+        "one": "pieza",
+        "other": "piezas"
+      }
+    },
     "local": {
       "heading": "Entrega",
       "delivery": "Entrega",
