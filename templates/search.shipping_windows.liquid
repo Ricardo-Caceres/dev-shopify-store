@@ -14,7 +14,7 @@
     {% comment %} {{ start_time }} </br> {% endcomment %}
 
     {%- capture window -%}
-      Jan {{ day }} 2021 {{ start_time }}:00:00 GMT-0500
+      Feb {{ day }} 2021 {{ start_time }}:00:00 GMT-0500
     {%- endcapture -%}
 
     {% comment %} {{ window | date: '%s' }}</br>
@@ -23,13 +23,13 @@
     {%- assign end_time = start_time | plus: 3 -%}
 
     {%- capture end_window -%}
-      Jan {{ day }} 2021 {{ end_time }}:00:00 GMT-0500
+      Feb {{ day }} 2021 {{ end_time }}:00:00 GMT-0500
     {%- endcapture -%}
 
     {%- assign expiration_time = start_time | minus: 2 -%}
 
     {%- capture expiration_window -%}
-      Jan {{ day }} 2021 {{ expiration_time }}:00:00 GMT-0500
+      Feb {{ day }} 2021 {{ expiration_time }}:00:00 GMT-0500
     {%- endcapture -%}
 
     {% assign id = i | times: 3 | plus: j -%}
