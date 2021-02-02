@@ -23,15 +23,6 @@
 
   .fulfillment__address-title {
     padding-top: 1.5rem;
-
-    .content--subscribed & {
-      background-color: $color-accent-prime;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: $color-white;
-      padding: 5px 0;
-    }
   }
 
   .fulfillment__address-title-icon {
@@ -80,19 +71,6 @@
         font: inherit;
         text-transform: inherit;
       }
-    }
-  }
-
-  .fulfillment__subscription-message {
-    color: $color-accent-prime;
-    font-size: 1.4rem;
-    font-weight: 600;
-    margin: -1rem 0 2rem;
-
-    a {
-      color: inherit;
-      cursor: pointer;
-      text-decoration: underline;
     }
   }
 

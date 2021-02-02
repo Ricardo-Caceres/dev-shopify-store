@@ -17,7 +17,6 @@
         <cart-line-item v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
       </div>
       <div class="cart-flyout-footer" v-if="cart.content.item_count > 0">
-        <cart-fulfillment-types :cart="cart" :fulfillment_type="fulfillment_type" :shipping_schedule="shipping_schedule"></cart-fulfillment-types>
         <div class="cart-flyout-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
           <a href="/pages/checkout" class="cart-flyout-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
         </div>

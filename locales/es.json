@@ -228,17 +228,6 @@
       "quantity": "Cantidad",
       "total": "Total"
     },
-    "fulfillment": {
-      "instructions": "Elige una forma de entrega para pasar al pago.",
-      "deliver_to_me": "Entrega",
-      "deliver_to_home": "a domicilio",
-      "deliver_to_store": "en tienda",
-      "delivery_balance_html": "Estás a solo {{ balance }} de la entrega",
-      "free": "GRATIS",
-      "pickup": "Recoger",
-      "unavailable_html": "Lo sentimos, pero su código postal ({{ zip }}) está fuera de nuestro rango de entrega.",
-      "change_zip": "Cambiar mi código postal"
-    },
     "title": "Carrito",
     "cart_empty": "Carrito vacio",
     "continue_shopping": "Seguir comprando",

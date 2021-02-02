@@ -39,9 +39,10 @@
 .cart-footer {
   background-color: $color-background-light;
   padding: 0.875em 0.938em 1.25em;
+  width: 100%;
 
   @include mq($from: tablet) {
-    max-width: 23.375em;
+    max-width: 20.313em;
   }
 
   &__subtotal {
@@ -56,7 +57,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.875em;
+    font-size: 0.75em;
     font-weight: 500;
     line-height: 1.13;
     margin-bottom: 0.714em;
@@ -79,10 +80,6 @@
     margin-left: 0.142em;
   }
 
-  .cart-fulfillment-types__instructions {
-    display: none;
-  }
-
   &__checkout {
     @extend %cart-flyout-cta;
 
@@ -96,8 +93,12 @@
     }
   }
 
-  &__checkout-wrapper.is-disabled {
-    cursor: not-allowed;
+  &__checkout-wrapper {
+    margin-top: 2rem;
+
+    &.is-disabled {
+      cursor: not-allowed;
+    }
   }
 
   &__continue {
