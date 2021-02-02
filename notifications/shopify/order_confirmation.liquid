@@ -1173,8 +1173,9 @@
           <tr class="order-delivery">
             <td align="left" class="order-delivery__title">Envío</td>
             <td align="right" class="order-delivery__price">
-              {% if shipping_price > 0 %}
-                {{ shipping_price | minus: total_discounts | money }}
+            {% assign total_shipping = shipping_price | minus: total_discounts %}
+              {% if total_shipping > 0 %}
+                {{ total_shipping | money }}
               {% else %}
                 Gratis
               {% endif %}
