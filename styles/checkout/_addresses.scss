@@ -11,25 +11,23 @@
     border: none;
     font-size: 0.875em;
     margin: auto;
-    padding: 0 2em 0 0.5em;
+    padding: 0 0.5em;
     position: relative;
     text-decoration: underline;
 
-    &::after {
-      @extend .icon;
-      content: $icon-chevron-down;
-      font-size: 1.75em;
-      font-weight: 500;
+    svg {
       position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
+      margin-top: -0.5rem;
+      margin-left: 0.25rem;
+      transition: $transition;
+
+      path {
+        stroke: $color-black;
+      }
     }
 
-    &--active {
-      &::after {
-        content: $icon-chevron-up;
-      }
+    &--active svg {
+      transform: rotate(-180deg);
     }
   }
 

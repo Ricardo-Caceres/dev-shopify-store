@@ -17,7 +17,7 @@
       let openHours, openMinutes, closeHours, closeMinutes;
       [openHours, openMinutes] = today.start_time.split(':');
       [closeHours, closeMinutes] = today.end_time.split(':');
-      return `Open today:
+      return `Abierto hoy:
         ${openHours % 12 || 12}:${openMinutes}<sub>${parseInt(openHours) >= 12 ? 'pm' : 'am'}</sub> -
         ${closeHours % 12 || 12}:${closeMinutes}<sub>${parseInt(closeHours) >= 12 ? 'pm' : 'am'}</sub>
       `;

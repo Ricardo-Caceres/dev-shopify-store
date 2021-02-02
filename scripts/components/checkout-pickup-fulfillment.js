@@ -68,7 +68,7 @@
     },
     onSelectStore(store) {
       const { phone, zip_code, ...addressData } = store.address;
-      addressData.name = store.name ? `Wildfork - ${store.name}` : '';
+      addressData.name = store.name ? `Meatme - ${store.name}` : '';
       addressData.storeId = String(store.id);
       addressData.zip = zip_code;
       addressData.shippingOrigin = store.location;
