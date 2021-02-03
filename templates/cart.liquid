@@ -31,7 +31,6 @@ Objects Referenced:
           </a>
         </div>
       {%- endif -%}
-      <cart-fulfillment-types :cart="cart" :fulfillment_type="fulfillment_type" :shipping_schedule="shipping_schedule"></cart-fulfillment-types>
       <div class="cart-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
         <a href="/pages/checkout" class="cart-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
       </div>

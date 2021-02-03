@@ -151,36 +151,6 @@
   }
 }
 
-.btn__membership {
-  font-size: 1.2rem;
-  padding: 1.5rem;
-  width: 100%;
-  margin: 0 1rem;
-  transition: 0.2s;
-
-  &--dark {
-    background: $color-accent-prime;
-    border: 1px solid $color-accent-prime;
-    color: $color-white;
-
-    &:hover {
-      background: darken($color-accent-prime, 15%);
-      border-color: darken($color-accent-prime, 15%);
-    }
-  }
-
-  &--light {
-    background: $color-white;
-    border: 1px solid $color-black;
-    color: $color-black;
-
-    &:hover {
-      background: $color-black;
-      color: $color-white;
-    }
-  }
-}
-
 .btn__load {
   display: inherit;
   margin: 0 auto 50px;
@@ -190,15 +160,5 @@
   &.is-hidden {
     opacity: 0;
     pointer-events: none;
-  }
-}
-
-.btn--gold {
-  background-color: $color-accent-prime;
-  border-color: $color-accent-prime;
-  color: $color-white;
-
-  &:hover {
-    background-color: $color-accent-prime;
   }
 }

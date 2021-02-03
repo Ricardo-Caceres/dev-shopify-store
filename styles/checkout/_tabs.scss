@@ -76,23 +76,6 @@
       padding: 0;
       display: flex;
       justify-content: space-between;
-
-      // todo global style for button
-      .subscribe__button {
-        background-color: $color-accent-prime;
-        border: none;
-        width: 177px;
-        font-family: $font-secondary;
-        font-weight: bold;
-        font-size: 1.2rem;
-        text-transform: uppercase;
-        color: $color-white;
-        line-height: 1.2;
-
-        @include mq($until: tablet) {
-          display: none;
-        }
-      }
     }
 
     p {
