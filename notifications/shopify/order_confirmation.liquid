@@ -1173,8 +1173,9 @@
           <tr class="order-delivery">
             <td align="left" class="order-delivery__title">Envío</td>
             <td align="right" class="order-delivery__price">
-              {% if shipping_price > 0 %}
-                {{ shipping_price | money }}
+            {% assign total_shipping = shipping_price | minus: total_discounts %}
+              {% if total_shipping > 0 %}
+                {{ total_shipping | money }}
               {% else %}
                 Gratis
               {% endif %}
@@ -1183,7 +1184,7 @@
         {% endif %}
         <tr class="order-total">
           <td align="left" class="order-total__title">Total</td>
-          <td align="right" class="order-total__price">{{ cart_total | plus: tax_price | plus: shipping_price | money_with_currency }}</td>
+          <td align="right" class="order-total__price">{{ cart_total | plus: tax_price | plus: shipping_price | minus: total_discounts | money_with_currency }}</td>
         </tr>
       </tbody>
     </table>
