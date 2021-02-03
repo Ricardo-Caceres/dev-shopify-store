@@ -46,6 +46,6 @@
 :not(.yotpo-bottomline-empty-state) {
   .yotpo-star-distribution {
     margin-left: 5px !important; // !important needed to force yotpo
-    padding-right: 10px !important;
+    padding-right: 10px !important; // !important needed to force yotpo
   }
 }
