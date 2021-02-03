@@ -42,3 +42,18 @@
     padding-right: 0.714em;
   }
 }
+
+:not(.yotpo-bottomline-empty-state) {
+  .yotpo-default-button {
+    display: block;
+    float: none;
+    position: absolute;
+    right: auto;
+    top: 75px;
+    margin: 0;
+
+    .yotpo-icon-button-text {
+      display: none;
+    }
+  }
+}
