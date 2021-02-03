@@ -86,7 +86,7 @@
           product: Object.assign({{ line_item.product | json }}, {
             min_weight: {{ line_item.product.metafields.wildfox.min_weight | json }},
             max_weight: {{ line_item.product.metafields.wildfox.max_weight | json }},
-            weight_unit: {{ line_item.product.metafields.wildfox.weight_unit | default: 'LB' | json }},
+            weight_unit: {{ line_item.product.metafields.wildfox.weight_unit | default: 'KG' | json }},
             quantity_units_pieces: {{ line_item.product.metafields.wildfox.quantity_units_pieces | default: false | json }},
             net_weight: {{ line_item.variant.metafields.wildfox.net_weight | json }}
           }),

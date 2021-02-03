@@ -1,15 +1,15 @@
 <script type="text/x-template" id="checkout-totals-template">
   <table class="total-line-table">
-    <caption class="visually-hidden">Cost summary</caption>
+    <caption class="visually-hidden">Resumen del costo</caption>
     <thead>
       <tr>
-        <th scope="col"><span class="visually-hidden">Description</span></th>
-        <th scope="col"><span class="visually-hidden">Price</span></th>
+        <th scope="col"><span class="visually-hidden">Descripción</span></th>
+        <th scope="col"><span class="visually-hidden">Precio</span></th>
       </tr>
     </thead>
       <tbody class="total-line-table__tbody">
         <tr class="total-line total-line--subtotal">
-          <th class="total-line__name" scope="row">Subtotal</th>
+          <th class="total-line__name" scope="row">Total parcial</th>
           <td class="total-line__price">
             <span class="order-summary__emphasis"
               :data-checkout-subtotal-price-target="'subtotalPrice'"
@@ -19,7 +19,7 @@
         </tr>
         <tr class="total-line total-line--shipping">
           <th class="total-line__name" scope="row">
-            <span>Shipping</span>
+            <span>Envío</span>
           </th>
           <td class="total-line__price">
           <span class="order-summary__small-text"
@@ -29,13 +29,13 @@
           ></span>
           <span class="order-summary__small-text"
             v-else
-          >Calculated at next step</span>
+          >Calculado en el siguiente paso</span>
         </td>
       </tr>
       <tr class="total-line total-line--taxes"
         :class="{ hidden: !taxPrice }"
         data-checkout-taxes="">
-        <th class="total-line__name" scope="row">Taxes</th>
+        <th class="total-line__name" scope="row">Impuestos</th>
         <td class="total-line__price">
           <span class="order-summary__emphasis"
             :data-checkout-total-taxes-target="taxPrice"
