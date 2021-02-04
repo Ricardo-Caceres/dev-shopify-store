@@ -8,12 +8,12 @@
   } catch (e) {
   }
 
-  const isPickup = theme.checkout.attributes.fulfillment_type === 'pickup';
+  const isPickup = theme.checkout.attributes.fulfillment_type === 'in_store_pickup';
 
   const requiredAttributes = [
     'fulfillment_type',
     'store_id',
-    'user_location',
+    '_user_location',
     'window_id',
     'window_start_time',
     'window_end_time',

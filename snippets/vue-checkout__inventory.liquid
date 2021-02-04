@@ -1,6 +1,6 @@
 <script type="text/x-template" id="checkout-inventory-template">
   <div class="checkout-modal__wrapper">
-    <span v-if="inventoryDetails.fulfillmentType === 'pickup'">
+    <span v-if="inventoryDetails.fulfillmentType === 'in_store_pickup'">
       <h2 class="checkout-modal__heading">Si elige esta tienda de recogida, se eliminarán los artículos de su pedido</h2>
       <p class="checkout-modal__description">Los siguientes artículos están disponibles actualmente para recoger en <strong v-text="inventoryDetails.address.name"></strong>.</p>
     </span>
@@ -36,7 +36,7 @@
         class="btn btn__primary btn__primary--ghost"
         @click="confirm"
       >
-        <span v-if="inventoryDetails.fulfillmentType === 'pickup'">Retirar artículos y recoger en esta tienda</span>
+        <span v-if="inventoryDetails.fulfillmentType === 'in_store_pickup'">Retirar artículos y recoger en esta tienda</span>
         <span v-else>Retire los artículos y envíelos al código postal <span v-text="inventoryDetails.address.zip"></span></span>
       </button>
       <button
@@ -44,7 +44,7 @@
         class="btn btn__primary"
         @click="abort"
       >
-        <span v-if="inventoryDetails.fulfillmentType === 'pickup'">Elige una tienda diferente</span>
+        <span v-if="inventoryDetails.fulfillmentType === 'in_store_pickup'">Elige una tienda diferente</span>
         <span v-else>Use un código postal diferente</span>
       </button>
     </div>
