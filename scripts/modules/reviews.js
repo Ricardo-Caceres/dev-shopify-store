@@ -80,7 +80,7 @@
           }
         }
 
-        const modalContent = this.productTile.querySelector('.js-product-tile-review');
+        const modalContent = document.querySelector(`div[data-modal-index="product-tile__review-box-${productId}"]`);
 
         const yotpoMainWidget = `
           <div class="yotpo yotpo-main-widget"
@@ -120,10 +120,11 @@
     }
 
     setUsernameEmail(container) {
-      const username = container.querySelector('.name-input .y-input');
-      const email = container.querySelector('.email-input .y-input');
-      username.value = theme.shopify_customer.name;
-      email.value = theme.shopify_customer.email;
+      const usernameFields = container.querySelectorAll('.name-input .y-input');
+      const emailFields = container.querySelectorAll('.email-input .y-input');
+
+      usernameFields.forEach(usernameField => usernameField.value = theme.shopify_customer.name);
+      emailFields.forEach(emailField => emailField.value = theme.shopify_customer.email);
     }
   }
 
