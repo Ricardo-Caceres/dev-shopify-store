@@ -25,7 +25,7 @@
 
   const computed = {
     isPickup() {
-      return this.fulfillmentType == 'pickup';
+      return this.fulfillmentType == 'in_store_pickup';
     },
     date() {
       const dateTime = this.$options.filters.formattedDateTime(this.startDate);

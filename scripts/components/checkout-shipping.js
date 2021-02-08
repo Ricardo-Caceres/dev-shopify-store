@@ -24,7 +24,7 @@
   const data = function() {
     const fulfillment_methods = [{
       available: true,
-      type: 'pickup',
+      type: 'in_store_pickup',
       title: 'Recoger',
       addressTitle: 'Tu tienda de recogida',
       addressLink: 'Cambiar tienda',
@@ -95,7 +95,7 @@
       return !this.isPickup;
     },
     isPickup() {
-      return this.fulfillmentType === 'pickup';
+      return this.fulfillmentType === 'in_store_pickup';
     },
   };
 
@@ -227,7 +227,7 @@
       const data = {
         cartToken: cart.content.token,
         customAttributes: [
-          { key: 'user_location', value: String(this.userLocation) },
+          { key: '_user_location', value: String(this.userLocation) },
           { key: 'fulfillment_type', value: String(this.fulfillmentType) },
           { key: 'store_id', value: String(this.storeId) },
           { key: 'is_gift', value: String(this.isGift) },
@@ -242,7 +242,7 @@
         lineItems: this.mappedLineItems,
         shippingAddress: shippingAddress,
       };
-      $.ajax('/apps/wildfox/checkout', {
+      $.ajax('/apps/meat-me/checkout', {
         data: JSON.stringify(data),
         contentType: 'application/json',
         type: 'POST'
