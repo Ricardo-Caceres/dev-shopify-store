@@ -168,11 +168,11 @@
         shippingAddress: this.shippingAddress,
       };
 
-      return $.ajax('/search?view=shipping_windows', {
+      return $.ajax('/apps/meat-me/available_windows', {
         data: JSON.stringify(data),
         contentType: 'application/json',
         type: 'POST',
-      }).then((response) => JSON.parse(response).windows.map(window => {
+      }).then((response) => response.windows.map(window => {
         window.start_timestamp = window.start_time;
         window.end_timestamp = window.end_time;
         window.expiration_timestamp = window.expiration;
