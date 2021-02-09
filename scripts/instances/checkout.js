@@ -80,6 +80,9 @@
     totalPrice() {
       return this.checkout.total_price - this.checkout.line_items_subtotal_price + this.subtotalPrice;
     },
+    store() {
+      return JSON.parse(this.checkout.attributes.store.replace(/&quot;/g,'"'));
+    }
   };
 
   const watch = {

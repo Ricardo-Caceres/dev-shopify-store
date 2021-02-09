@@ -33,6 +33,10 @@
   a {
     text-decoration: underline;
   }
+
+  svg g{
+    fill: $color-black;
+  }
 }
 
 .pickup-store {

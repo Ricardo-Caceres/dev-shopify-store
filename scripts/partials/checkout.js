@@ -19,7 +19,12 @@
     'window_end_time',
     'window_expiration',
   ];
-  const verifyAttributes = (keys) => theme.checkout && theme.checkout.attributes && keys.every(key => key in theme.checkout.attributes);
+  const verifyAttributes = (keys) =>
+    theme.checkout
+    && theme.checkout.attributes
+    && keys.every(key => key in theme.checkout.attributes
+  );
+
   if (!theme.checkout || !theme.checkout.line_items.length || !verifyAttributes(['store_id', '_user_location'])) {
     window.location.href = cartUrl;
   }
@@ -84,7 +89,7 @@
       mapMarkerData = mapMarkerData.map(function (data) {
         if (data.type === 'shipping') {
           data.title = 'Pickup address';
-          data.label = `Wild Fork - ${store.name}`;
+          data.label = `Meat Me - ${store.name}`;
           data.position.lat = store.location.latitude;
           data.position.lng = store.location.longitude;
         }

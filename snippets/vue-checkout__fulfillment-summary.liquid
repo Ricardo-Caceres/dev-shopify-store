@@ -1,17 +1,16 @@
 <script type="text/x-template" id="checkout-fulfillment-summary">
-  <div class="fulfillment-summary" :class="{ 'fulfillment-summary--subscribed': isSubscribed && !isPickup }">
-    <h2 class="os-step__title" v-if="!isSubscribed && !isPickup">
-      <i class="icon icon-pin" v-if="isPickup"></i>
-      <i class="icon icon-truck" v-else></i>
-      <span v-text="`${fulfillmentType} Information`"></span>
+  <div class="fulfillment-summary">
+    <h2 class="os-step__title">
+      <span v-if="isPickup">
+        {% include 'icon' with 'pin' %}
+      </span>
+      <span v-else>
+        {% include 'icon' with 'truck' %}
+      </span>
+      <span v-text="`${fulfillmentType} Información`"></span>
     </h2>
 
-    <h2 class="os-step__title fulfillment-summary" v-else>
-      <img src="{{ 'delivery-prime.svg' | asset_url }}" class="fulfillment-summary__subscribed-icon" />
-      <span>Free Wild Fork Unlimited delivery to</span>
-    </h2>
-
-    <p v-if="isSubscribed && !isPickup">
+    <p v-if="!isPickup">
       <span class="fulfillment-summary__subscribed-detail" v-text="shippingAddress.name"></span>
       <span class="fulfillment-summary__subscribed-detail" v-text="shippingAddress.address1"></span>
       <span class="fulfillment-summary__subscribed-detail" v-text="shippingAddress.city"></span>
@@ -21,21 +20,21 @@
       </span>
       <span class="fulfillment-summary__subscribed-detail" v-text="shippingAddress.phone"></span>
     </p>
-    <p v-else>Your order is scheduled for <span v-text="fulfillmentType"></span> on
+    <p v-else>Su pedido está programado para el <span v-text="fulfillmentType"></span> on
       <strong v-text="date"></strong>
       <span v-html="time"></span>.
     </p>
 
     <div class="pickup-store" v-if="isPickup && store">
       <div class="pickup-store__info pickup-store__info--address">
-        <h4 v-text="`Wild Fork - ${store.name}`"></h4>
+        <h4 v-text="`Meat me - ${store.name}`"></h4>
         <p v-html="$options.filters.formattedAddress(store.address)"></p>
       </div>
 
       <div class="pickup-store__info pickup-store__info--hours">
-        <h4>Store Hours</h4>
+        <h4>Horario de la tienda</h4>
         <p v-html="$options.filters.formattedHours(store.hours)"></p>
-        <p><a href="/pages/find-a-store">Store details</a></p>
+        <p><a href="/pages/find-a-store">Detalles de la tienda</a></p>
       </div>
     </div>
   </div>

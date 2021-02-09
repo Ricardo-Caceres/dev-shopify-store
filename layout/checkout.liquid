@@ -168,18 +168,18 @@
                 <div class="fulfillment-summary-wrapper" data-vue="checkout">
                   <fulfillment-summary
                     :fulfillment-type="checkout.attributes.fulfillment_type"
-                    :store-id="checkout.attributes.store_id"
-                    :window-start="checkout.attributes.window_start_time"
-                    :window-end="checkout.attributes.window_end_time"
+                    :store="store"
+                    :window-start="checkout.attributes.availability_window_start"
+                    :window-end="checkout.attributes.availability_window_end"
                     :shipping-address="checkout.shipping_address"
                   />
                 </div>
                 <div class="step__footer">
                   <a href="{{ shop.secure_url }}" class="step__footer__continue-btn btn">
-                    <span class="btn__content">Continue shopping</span>
+                    <span class="btn__content">Volver a la tienda</span>
                   </a>
                   <p class="step__footer__info">
-                    Need help? <a href="/pages/contact-us" target="_blank">Contact us</a>
+                    {{ 'shopify.checkout.thank_you.contact_us_html' | t }}
                   </p>
                 </div>
               {% endif %}

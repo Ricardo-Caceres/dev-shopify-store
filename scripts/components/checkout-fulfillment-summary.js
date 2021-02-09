@@ -8,10 +8,9 @@
 
   const props = {
     fulfillmentType: String,
-    storeId: String,
+    store: Object,
     windowStart: String,
     windowEnd: String,
-    isSubscribed: Boolean,
     shippingAddress: Object,
   };
 
@@ -19,7 +18,6 @@
     return {
       startDate: this.$options.filters.shiftTime(this.windowStart * 1000),
       endDate: this.$options.filters.shiftTime(this.windowEnd * 1000),
-      store: stores[this.storeId],
     };
   };
 
