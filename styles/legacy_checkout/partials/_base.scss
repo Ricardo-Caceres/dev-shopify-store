@@ -136,39 +136,6 @@ select {
   display: block;
 }
 
-input[type=radio] {
-  width: 1.25em;
-  height: 1.25em;
-  border-radius: 50%;
-  border: solid 1px lightgrey;
-  float: left;
-  clear: both;
-  position: relative;
-  font-size: 16px;
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0);
-    width: 12px;
-    height: 12px;
-    border-radius: 100%;
-    background: #d14124;
-    -webkit-transition: all 0.2s ease;
-    transition: all 0.2s ease;
-  }
-
-  &:checked::after {
-    transform: translate(-50%, -50%) scale(1);
-  }
-
-  & + label {
-    display: table-cell;
-  }
-}
-
 input[type=checkbox] {
   border: solid 1px $color-text;
   clear: both;
