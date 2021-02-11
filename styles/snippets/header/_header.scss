@@ -205,14 +205,14 @@
 
   &__icon svg {
     display: block;
-
-    @media only screen and (min-width: 1200px) {
-      margin-right: 1em;
-    }
   }
 
   &__cart {
     grid-area: cart;
+
+    @include mq($from: laptop) {
+      margin-right: 1em;
+    }
 
     .header-menu-item__copy {
       display: block;
