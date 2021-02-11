@@ -69,7 +69,7 @@
     onSelectStore(store) {
       const { phone, zip_code, ...addressData } = store.address;
       addressData.name = store.name ? `Meatme - ${store.name}` : '';
-      addressData.storeId = String(store.id);
+      addressData.store = store;
       addressData.zip = zip_code;
       addressData.shippingOrigin = store.location;
       this.$emit('select-address', addressData);

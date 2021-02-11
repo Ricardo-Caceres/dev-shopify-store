@@ -13,6 +13,7 @@
     lineItems: Array,
     minOrder: Number,
     shippingPrice: Number,
+    initialStore: Object,
     subtotalPrice: Number,
     nextStep: Object
   };
@@ -55,7 +56,7 @@
         phone: null,
       },
       selectedWindow: null,
-      storeId: this.attributes.store_id,
+      store: this.initialStore,
       userLocation: this.attributes._user_location,
       windows: [],
       methods: fulfillment_methods,
@@ -155,7 +156,7 @@
 
   const methods = {
     setStore(address, promise) {
-      this.storeId = address.storeId;
+      this.storeId = address.store.id;
       this.$emit('check-inventory', address, this.fulfillmentType, promise);
     },
     loadWindows(fulfillmentType) {
@@ -223,13 +224,14 @@
         return;
       }
 
-      const { email, name, ...shippingAddress } = this.shippingAddress;
+      const { email, name, store, ...shippingAddress } = this.shippingAddress;
       const data = {
         cartToken: cart.content.token,
         customAttributes: [
           { key: '_user_location', value: String(this.userLocation) },
           { key: 'fulfillment_type', value: String(this.fulfillmentType) },
           { key: 'store_id', value: String(this.storeId) },
+          { key: 'store', value: JSON.stringify(store) },
           { key: 'is_gift', value: String(this.isGift) },
           { key: 'gift_message', value: String(this.giftMessage) },
           { key: 'window_id', value: String(this.selectedWindow.id) },

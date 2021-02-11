@@ -11,7 +11,7 @@
         >
           <fulfillment-estimate
             :method="method"
-            :storeId="storeId"
+            :store-id="store ? String(store.id) : attributes.store_id"
             :load-windows="loadWindows"
           />
           <span v-if="method.type === 'pickup' && !customer">Recogida gratuita en tiendas</span>
@@ -25,7 +25,7 @@
         <checkout-fulfillment
           v-if="method.available"
           :customer="customer"
-          :storeId="storeId"
+          :store="store"
           :method="method.type"
           v-model="shippingAddress"
           @set-store="setStore"

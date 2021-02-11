@@ -63,6 +63,7 @@
       if (this.currentStep.key == 'shipping') {
         props = [
           { attributes: this.checkout.attributes },
+          { initialStore: this.store },
           { lineItems: this.checkout.line_items },
           { minOrder: this.checkout.min_order },
           { shippingPrice: this.shippingPrice },
@@ -104,7 +105,7 @@
       this.steps[stepIndex].action ? this.steps[stepIndex].action() : this.stepIndex = stepIndex;
     },
     checkInventory(address, fulfillmentType, promise) {
-      const storeId = address.storeId;
+      const storeId = address.store.id;
 
       this.inventoryDetails.address = address;
       this.inventoryDetails.fulfillmentType = fulfillmentType;
