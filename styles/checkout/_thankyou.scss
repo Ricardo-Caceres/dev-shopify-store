@@ -34,8 +34,12 @@
     text-decoration: underline;
   }
 
-  svg g{
+  svg g {
     fill: $color-black;
+  }
+
+  &__pickup-icon svg path {
+    stroke: $color-black;
   }
 }
 
