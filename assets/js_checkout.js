@@ -2299,7 +2299,7 @@ if (theme && theme.template && theme.template.suffix === 'delivery') {
 					settings: {
 						dots: false,
 						slidesToScroll: 1,
-						slidesToShow: 4,
+						slidesToShow: 6,
 						variableWidth: true,
 						prevArrow: $('.featured-collection__custom-prev, .delivery-nav--prev.timetable'),
 						nextArrow: $('.featured-collection__custom-next, .delivery-nav--next.timetable'),
@@ -2568,11 +2568,6 @@ if (theme && theme.template && theme.template.suffix === 'delivery') {
 						var $firstAvailableDateSlide = void 0;
 
 						all_windows.forEach(function (timeslot, i) {
-							// For shipping windows, show a max of 5 days
-							if (_this18.settings.fulfillment_type !== 'in_store_pickup' && Object.keys(dates).length > 5) {
-								return;
-							}
-
 							// Assuming the following format for ${timeslot.start_time}: '0'
 							var date_timestamp = new Date(timeslot.start_time * 1000);
 							var date_index = date_timestamp.toDateString();

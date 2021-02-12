@@ -1,5 +1,9 @@
 <div class="product-price">
-  {{ product.metafields.wildfox.display_price | money }}
+  {% if product.type == "Bundles" %}
+    {{ product.price | money }}
+  {% else %}
+    {{ product.metafields.wildfox.display_price | money }}
+  {% endif %}
 
   {% if product.metafields.wildfox.variable_weight == 'true' %}
     <div class="tooltip">
