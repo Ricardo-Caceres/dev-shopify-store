@@ -1,26 +1,15 @@
 <script type="text/x-template" id="checkout-fulfillment-summary">
   <div class="fulfillment-summary">
-    <h2 class="os-step__title">
-      <span v-if="isPickup">
-        {% include 'icon' with 'pin' %}
-      </span>
-      <span v-else>
-        {% include 'icon' with 'truck' %}
-      </span>
-      <span v-text="`${fulfillmentType} Información`"></span>
+    <h2>
+      <template v-if="isPickup">
+        {% include 'icon' with 'location' %} Información de recogida
+      </template>
+      <template v-else>
+        {% include 'icon' with 'truck' %} Información de entrega
+      </template>
     </h2>
 
-    <p v-if="!isPickup">
-      <span class="fulfillment-summary__subscribed-detail" v-text="shippingAddress.name"></span>
-      <span class="fulfillment-summary__subscribed-detail" v-text="shippingAddress.address1"></span>
-      <span class="fulfillment-summary__subscribed-detail" v-text="shippingAddress.city"></span>
-      <span class="fulfillment-summary__subscribed-detail">
-        <span v-text="shippingAddress.province_code"></span>
-        <span v-text="shippingAddress.zip"></span>
-      </span>
-      <span class="fulfillment-summary__subscribed-detail" v-text="shippingAddress.phone"></span>
-    </p>
-    <p v-else>Su pedido está programado para el <span v-text="fulfillmentType"></span> on
+    <p>Su pedido está programado para <span v-text="fulfillmentName"></span> el
       <strong v-text="date"></strong>
       <span v-html="time"></span>.
     </p>

@@ -124,7 +124,7 @@
       }
 
       this.getServingStore(addressData.zip).then((data) => {
-        addressData.store = String(data.store);
+        addressData.store = data.store;
         addressData.shippingOrigin = data.store.location;
         this.$emit('select-address', addressData);
       }, () => {

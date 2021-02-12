@@ -80,7 +80,7 @@
   };
 
   const updateMap = function() {
-    const store = theme.stores[theme.checkout.attributes.store_id];
+    const store = JSON.parse(theme.checkout.attributes.store.replace(/&quot;/g,'"'));
     document.querySelectorAll('[data-google-maps]').forEach(mapElement => {
       let mapMarkerData = JSON.parse(mapElement.dataset.googleMapsMarker);
       if (!Array.isArray(mapMarkerData)) {

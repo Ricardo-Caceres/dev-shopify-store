@@ -156,14 +156,14 @@
 
   const methods = {
     setStore(address, promise) {
-      this.storeId = address.store.id;
+      this.store = address.store;
       this.$emit('check-inventory', address, this.fulfillmentType, promise);
     },
     loadWindows(fulfillmentType) {
       const data = {
         customAttributes: [
           { key: 'fulfillment_type', value: fulfillmentType },
-          { key: 'store_id', value: this.storeId },
+          { key: 'store_id', value: this.store.id },
         ],
         lineItems: this.mappedLineItems,
         shippingAddress: this.shippingAddress,
@@ -224,14 +224,14 @@
         return;
       }
 
-      const { email, name, store, ...shippingAddress } = this.shippingAddress;
+      const { email, name, ...shippingAddress } = this.shippingAddress;
       const data = {
         cartToken: cart.content.token,
         customAttributes: [
           { key: '_user_location', value: String(this.userLocation) },
           { key: 'fulfillment_type', value: String(this.fulfillmentType) },
-          { key: 'store_id', value: String(this.storeId) },
-          { key: 'store', value: JSON.stringify(store) },
+          { key: 'store_id', value: String(this.store.id) },
+          { key: 'store', value: JSON.stringify(this.store) },
           { key: 'is_gift', value: String(this.isGift) },
           { key: 'gift_message', value: String(this.giftMessage) },
           { key: 'window_id', value: String(this.selectedWindow.id) },
