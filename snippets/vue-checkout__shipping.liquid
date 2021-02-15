@@ -111,29 +111,6 @@
               v-model="note"
             ></textarea>
           </template>
-          <template #fulfillment-extra>
-            <div class="gift-option">
-              <h3 class="gift-option__title">¿Es esto un regalo?</h3>
-              <div class="gift-option__fieldset">
-                <input
-                  type="checkbox"
-                  name="is_gift"
-                  id="GiftActive"
-                  class="gift-option__checkbox"
-                  v-model="isGift"
-                >
-                <label for="GiftActive">Este pedido es un regalo</label>
-                <textarea
-                  name="gift_message"
-                  id="GiftMessage"
-                  class="gift-option__textarea"
-                  placeholder="Ingresa un mensaje de regalo personalizado"
-                  v-model="giftMessage"
-                  v-show="isGift"
-                ></textarea>
-              </div>
-            </div>
-          </template>
         </checkout-fulfillment>
       </div>
     </div>

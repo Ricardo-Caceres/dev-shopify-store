@@ -59,7 +59,17 @@
       <input type="hidden" name="customer[accepts_marketing]" value="{% if accepts_marketing %}1{% else %}0{% endif %}">
       <input type="checkbox" id="newsletter" class="js-accepts-marketing" {% if accepts_marketing %}checked{% endif%}/>
       <label class="account__form--newsletter-label" for="newsletter">
-        <span class="account__form--newsletter-copy">{{ 'customer.register.subscribe_checkbox' | prepend: lang_var | t }}</span>
+        <span class="account__form--newsletter-copy">
+          Suscríbete para disfrutar de todos los beneficios mymeatme®. <a href='https://meatme-mx.myshopify.com/pages/mymeatme' target="_blank">Conócelos aquí</a>.
+        </span>
+      </label>
+    </div>
+    <div class="account__form--policy">
+      <input type="checkbox" id="policy" class="js-account-policy" required/>
+      <label class="account__form--policy-label" for="policy">
+        <span class="account__form--policy-copy">
+          Acepto el <a href='https://meatme-mx.myshopify.com/pages/aviso-de-privacidad' target="_blank">aviso de privacidad</a> y <a href='https://meatme-mx.myshopify.com/pages/terminos-y-condiciones' target="_blank">los términos y condiciones</a>.
+        </span>
       </label>
     </div>
 

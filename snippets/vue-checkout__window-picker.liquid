@@ -44,6 +44,9 @@
             </button>
           </div>
         </div>
+        {%- unless customer -%}
+          <p class="window-picker__sign-up-promo">Obtenga 3 entregas gratis cuando se registre para obtener una <a href="https://meatme-mx.myshopify.com/pages/como-comprar" target="_blank">cuenta de Meat Me.</a></p>
+        {%- endunless -%}
       </div>
     </div>
     <div class="window-picker__windows" v-else>
