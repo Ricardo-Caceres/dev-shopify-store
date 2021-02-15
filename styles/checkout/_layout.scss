@@ -67,7 +67,6 @@
       color: $color-text;
       margin: 0.7142em 0;
       text-align: left;
-      text-decoration: none;
 
       @include mq($until: mobile-w) {
         margin-top: 0.5em;
