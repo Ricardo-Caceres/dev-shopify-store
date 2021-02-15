@@ -13,7 +13,7 @@
     shippingAddress: Object,
     customer: Object,
     method: String,
-    storeId: String,
+    store: Object,
     subscribed: Boolean,
   };
 
@@ -35,13 +35,13 @@
         this.showAddresses = !this.showAddresses;
         this.$emit('set-address', this.address);
       });
-      this.$emit('set-store', { storeId: this.storeId, ...this.address }, promise);
+      this.$emit('set-store', { store: this.store, ...this.address }, promise);
     }
   };
 
   const methods = {
     onSelectAddress(addressData) {
-      const { storeId, ...address} = addressData;
+      const { store, ...address} = addressData;
       const promise = $.Deferred();
       promise.done(() => {
         this.address = Object.assign({}, this.address, address);

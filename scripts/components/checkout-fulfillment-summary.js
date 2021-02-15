@@ -8,10 +8,9 @@
 
   const props = {
     fulfillmentType: String,
-    storeId: String,
+    store: Object,
     windowStart: String,
     windowEnd: String,
-    isSubscribed: Boolean,
     shippingAddress: Object,
   };
 
@@ -19,7 +18,6 @@
     return {
       startDate: this.$options.filters.shiftTime(this.windowStart * 1000),
       endDate: this.$options.filters.shiftTime(this.windowEnd * 1000),
-      store: stores[this.storeId],
     };
   };
 
@@ -27,18 +25,20 @@
     isPickup() {
       return this.fulfillmentType == 'in_store_pickup';
     },
+    fulfillmentName() {
+      return this.isPickup ? 'ser recogido' : 'la entrega';
+    },
     date() {
-      const dateTime = this.$options.filters.formattedDateTime(this.startDate);
-      return `${dateTime.day} ${dateTime.month} ${this.startDate.getDate()}, ${this.startDate.getFullYear()}`;
+      return this.startDate.toLocaleDateString('es-MX', { dateStyle: 'full' });
     },
     time() {
-      const startTime = this.startDate.toLocaleString('en-US', { hour: 'numeric', hour12: true });
-      const endTime = this.endDate.toLocaleString('en-US', { hour: 'numeric', hour12: true });
+      const startTime = this.startDate.toLocaleString('es-MX', { hour: 'numeric', hour12: true });
+      const endTime = this.endDate.toLocaleString('es-MX', { hour: 'numeric', hour12: true });
       let time = `<strong>${startTime}</strong>`;
       if (this.isPickup) {
-        time = `after ${time}`;
+        time = `después de las ${time}`;
       } else {
-        time = `between ${time} and <strong>${endTime}</strong>`;
+        time = `entre las ${time} y las <strong>${endTime}</strong>`;
       }
       return time;
     },

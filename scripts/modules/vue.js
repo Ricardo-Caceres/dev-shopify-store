@@ -14,7 +14,8 @@
   });
 
   Vue.filter('formattedHours', (hours) => {
-    const DAYS_OF_THE_WEEK = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+    const DAYS_OF_THE_WEEK = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const DAYS_OF_THE_WEEK_ES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
     let unformatted_hours = {};
     let formatted_hours = [];
     let parseTime = function(time) {
@@ -53,7 +54,7 @@
       let last_combo_day;
 
       $.each(DAYS_OF_THE_WEEK, function(index, day) {
-        let formatted_day = day.slice(0,3);
+        let formatted_day = DAYS_OF_THE_WEEK_ES[index].slice(0,3);
 
         if (days.indexOf(day) > -1 && (index + 1) != DAYS_OF_THE_WEEK.length) {
           if (days_combo > 0) {

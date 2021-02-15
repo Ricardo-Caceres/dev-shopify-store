@@ -63,6 +63,7 @@
       if (this.currentStep.key == 'shipping') {
         props = [
           { attributes: this.checkout.attributes },
+          { initialStore: this.store },
           { lineItems: this.checkout.line_items },
           { minOrder: this.checkout.min_order },
           { shippingPrice: this.shippingPrice },
@@ -80,6 +81,9 @@
     totalPrice() {
       return this.checkout.total_price - this.checkout.line_items_subtotal_price + this.subtotalPrice;
     },
+    store() {
+      return JSON.parse(this.checkout.attributes.store.replace(/&quot;/g,'"'));
+    }
   };
 
   const watch = {
@@ -101,7 +105,7 @@
       this.steps[stepIndex].action ? this.steps[stepIndex].action() : this.stepIndex = stepIndex;
     },
     checkInventory(address, fulfillmentType, promise) {
-      const storeId = address.storeId;
+      const storeId = address.store.id;
 
       this.inventoryDetails.address = address;
       this.inventoryDetails.fulfillmentType = fulfillmentType;
