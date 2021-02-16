@@ -31,13 +31,14 @@
     text-align: center;
   }
 
-  .account__form--newsletter-copy, .account__form--policy-copy {
+  .account__form--newsletter-copy,
+  .account__form--policy-copy {
     display: block;
     margin-bottom: 1.25em;
     margin-top: -0.375em;
     font-size: 1.1rem;
     line-height: 1.5;
-    
+
     a {
       text-decoration: underline;
     }

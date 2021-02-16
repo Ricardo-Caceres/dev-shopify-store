@@ -102,6 +102,9 @@
               <p>Nuestro pedido estará listo y esperándolo en nuestro congelador, pero debe recogerse dentro de los 7 días.</p>
               <a href="/pages/nosotros" target="_blank" class="link">Aprende más</a>
             </div>
+            {%- unless customer -%}
+              <p class="window-picker__sign-up-promo" v-if="!isPickup">Obtenga 3 entregas gratis cuando se registre para obtener una <a href="https://meatme-mx.myshopify.com/pages/como-comprar" target="_blank">cuenta de Meat Me.</a></p>
+            {%- endunless -%}
             <textarea
               v-if="noteEnabled"
               name="note"
