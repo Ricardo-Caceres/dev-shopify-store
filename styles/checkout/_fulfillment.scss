@@ -233,6 +233,10 @@
     .btn {
       margin: 1em auto;
       padding: 0.375em;
+      color: $color-primary;
+    }
+
+    .btn:hover {
       color: $color-white;
     }
 

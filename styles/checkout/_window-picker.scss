@@ -3,34 +3,54 @@
 }
 
 .window-picker__wrapper {
+  position: relative;
   margin: 2em 0;
 
   p {
     padding: 0;
+  }
+
+  .window-date-prev,
+  .window-time-prev,
+  .window-date-next,
+  .window-time-next {
+    position: absolute;
+    background-color: transparent;
+    cursor: pointer;
+    padding: 0;
+    border: 0;
+    z-index: 1;
+  }
+
+  .window-date-prev.slick-disabled,
+  .window-time-prev.slick-disabled,
+  .window-date-next.slick-disabled,
+  .window-time-next.slick-disabled {
+    display: none !important;
+  }
+
+  .window-date-prev,
+  .window-time-prev {
+    top: 60%;
+  }
+
+  .window-date-next,
+  .window-time-next {
+    transform: rotate(180deg);
+    right: 0;
+    top: 56%;
   }
 }
 
 .window-picker__slider {
   padding: 0 1.75em;
 
-  .slick-arrow {
-    background: $color-white;
-
-    &.slick-next {
-      right: -1.2rem;
-
-      @include mq($from: tablet-w) {
-        right: -1.6rem;
-      }
-    }
-
-    &.slick-prev {
-      left: -1.2rem;
-
-      @include mq($from: tablet-w) {
-        left: -1.6rem;
-      }
-    }
+  // Adds gaps between window elements
+  .slick-slide {
+    margin: 0 5px;
+  }
+  .slick-list {
+    margin: 0 -5px;
   }
 }
 
