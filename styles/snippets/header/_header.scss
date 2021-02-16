@@ -210,6 +210,10 @@
   &__cart {
     grid-area: cart;
 
+    @include mq($from: laptop) {
+      margin-right: 1em;
+    }
+
     .header-menu-item__copy {
       display: block;
     }
