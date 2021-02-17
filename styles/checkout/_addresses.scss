@@ -1,9 +1,4 @@
 .layout--checkout {
-  .address-picker h2 {
-    @include mq($from: tablet-w) {
-      padding-top: 1em;
-    }
-  }
 
   .address-picker__button {
     animation: fade-in 0.5s ease forwards;
@@ -14,6 +9,7 @@
     padding: 0 0.5em;
     position: relative;
     text-decoration: underline;
+    background: transparent;
 
     svg {
       position: absolute;
@@ -38,6 +34,7 @@
   }
 
   .customer-address {
+    background-color: $color-white;
     border: solid 1px $color-secondary-light;
     display: grid;
     grid-gap: 0.625em;
@@ -47,8 +44,9 @@
     text-align: center;
 
     .btn {
+      margin: 0 auto;
+      width: fit-content;
       height: 2.9167em;
-      margin: 0;
       padding: 0 1em;
     }
   }

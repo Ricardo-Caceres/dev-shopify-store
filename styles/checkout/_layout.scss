@@ -64,14 +64,38 @@
     }
 
     .link {
+      display: flex;
+      align-items: center;
       color: $color-text;
       margin: 0.7142em 0;
       text-align: left;
-      text-decoration: none;
+      text-decoration: underline;
 
       @include mq($until: mobile-w) {
         margin-top: 0.5em;
         text-align: center;
+      }
+    }
+
+    .link.to-cart {
+      svg {
+        margin-right: 10px;
+
+        path {
+          fill: $color-neutral4;
+        }
+      }
+    }
+
+    .link.to-prev {
+      svg {
+        margin-right: 15px;
+        width: 6px;
+
+        path {
+          stroke: $color-black;
+          stroke-width: 3px;
+        }
       }
     }
 

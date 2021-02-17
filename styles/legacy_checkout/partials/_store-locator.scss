@@ -475,6 +475,7 @@ input[type=radio].store__filters-distance-radio {
   margin: 20px auto;
   max-width: 25em;
   overflow: hidden;
+  background-color: $color-white;
 
   @include clearfix;
 
