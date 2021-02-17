@@ -18,7 +18,7 @@
 
         &--active {
           .tab__summary {
-            border-bottom: 1px solid $color-neutral6;
+            border-bottom: 1px solid $color-neutral2;
 
             @include mq($until: tablet-w) {
               box-shadow: 0 0 0 3px inset $color-text;

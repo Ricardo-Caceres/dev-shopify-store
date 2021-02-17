@@ -4,7 +4,7 @@
     padding: 0 1.25em;
 
     @include mq($from: tablet-w) {
-      box-shadow: 0 0 0 1px $color-neutral6;
+      box-shadow: 0 0 0 1px $color-neutral2;
       margin: 1px;
       padding: 1.5em 1em;
     }
@@ -107,7 +107,7 @@
           width: 100%;
 
           .fulfillment__address {
-            background: $color-neutral6;
+            background: $color-neutral2;
           }
 
           .window-picker__button:not(.window-picker__button--selected) {
