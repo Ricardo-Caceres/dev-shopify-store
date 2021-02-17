@@ -102,6 +102,9 @@
               <p>Nuestro pedido estará listo y esperándolo en nuestro congelador, pero debe recogerse dentro de los 7 días.</p>
               <a href="/pages/nosotros" target="_blank" class="link">Aprende más</a>
             </div>
+            {%- unless customer -%}
+              <p class="window-picker__sign-up-promo" v-if="!isPickup">Obtenga 3 entregas gratis cuando se registre para obtener una <a href="https://meatme-mx.myshopify.com/pages/como-comprar" target="_blank">cuenta de Meat Me.</a></p>
+            {%- endunless -%}
             <textarea
               v-if="noteEnabled"
               name="note"
@@ -110,29 +113,6 @@
               maxlength="250"
               v-model="note"
             ></textarea>
-          </template>
-          <template #fulfillment-extra>
-            <div class="gift-option">
-              <h3 class="gift-option__title">¿Es esto un regalo?</h3>
-              <div class="gift-option__fieldset">
-                <input
-                  type="checkbox"
-                  name="is_gift"
-                  id="GiftActive"
-                  class="gift-option__checkbox"
-                  v-model="isGift"
-                >
-                <label for="GiftActive">Este pedido es un regalo</label>
-                <textarea
-                  name="gift_message"
-                  id="GiftMessage"
-                  class="gift-option__textarea"
-                  placeholder="Ingresa un mensaje de regalo personalizado"
-                  v-model="giftMessage"
-                  v-show="isGift"
-                ></textarea>
-              </div>
-            </div>
           </template>
         </checkout-fulfillment>
       </div>
