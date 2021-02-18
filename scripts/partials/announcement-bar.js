@@ -21,23 +21,12 @@
       this.body = document.querySelector('body');
       this.main = this.body.querySelector('#MainContent');
       this.announcement = element;
-      this.header = document.querySelector('.site-header');
       this.announcementBar = document.querySelector('.announcement-bar');
-      this.megaMenu = document.querySelector('.js-mega-menu');
       this.close = document.querySelector('.js-close-announcement-bar');
       this.closeMobile = document.querySelector('.js-close-announcement-bar-mobile');
       this.messageLeft = [...document.querySelectorAll('.js-message-left')];
       this.messageRight = [...document.querySelectorAll('.js-message-right')];
-      this.flyoutMenu = this.header.querySelector('.js-flyout-panel');
-      this.announcementHeight = this.announcementBar.offsetHeight;
-      this.main.style.paddingTop = this.announcementHeight + 'px';
-      this.windowHeight = window.innerHeight;
-      this.headerHeight = this.header.offsetHeight;
-
-      if (window.screen.width >= 720) {
-        this.megaMenu.style.top = this.headerHeight + 'px';
-        this.megaMenu.style.maxHeight = (this.windowHeight - this.headerHeight) + 'px';
-      }
+      this.announcementHeight = this.announcementBar.scrollHeight;
 
       this.run();
     }
@@ -54,7 +43,8 @@
      */
 
     run() {
-    this.handlers();
+      this.setHeightVar();
+      this.handlers();
     }
 
     action(type, preventDisplay) {
@@ -67,9 +57,9 @@
       }
 
       if (type === 'SHOW') {
-        this.showElements(this.body, this.announcement, this.header);
+        this.showElements(this.body, this.announcement);
       } else if (type === 'HIDE') {
-        this.hideElements(this.body, this.announcement, this.header);
+        this.hideElements(this.body, this.announcement);
       }
 
       if (preventDisplay) {
@@ -89,9 +79,9 @@
 
     checkVisibility(show) {
       if (show) {
-        this.showElements(this.body, this.announcement, this.header);
+        this.showElements(this.body, this.announcement);
       } else {
-        this.hideElements(this.body, this.announcement, this.header);
+        this.hideElements(this.body, this.announcement);
       }
     }
 
@@ -99,24 +89,23 @@
       body.classList.add('user-hidden-announcement');
       body.classList.remove('announcement-is-active');
       this.announcementHeight = 0;
-      this.main.style.paddingTop = this.announcementHeight + 'px';
-      this.headerHeight = this.header.offsetHeight;
-      this.flyoutMenu.style.top = this.headerHeight + 'px';
-      if (window.screen.width >= 720) {
-        this.megaMenu.style.top = this.headerHeight + 'px';
-      }
     }
 
     showElements(body) {
       body.classList.remove('user-hidden-announcement');
       body.classList.add('announcement-is-active');
-      this.announcementHeight = this.announcementBar.offsetHeight;
-      this.main.style.paddingTop = this.announcementHeight + 'px';
-      this.headerHeight = this.header.offsetHeight;
-      this.flyoutMenu.style.top = this.headerHeight + 'px';
-      if (window.screen.width >= 720) {
-        this.megaMenu.style.top = this.headerHeight + 'px';
-      }
+      this.announcementHeight = this.announcementBar.scrollHeight;
+    }
+
+    /**
+     * Set the announcement bar height in a var to
+     * be used through other features who may need it.
+     *
+     * @param {int} height - The height of the bar
+     * @memberof AnnouncementBar
+     */
+    setHeightVar(height = this.announcementBar.scrollHeight) {
+      document.body.style.setProperty('--notification-height', height + "px");
     }
 
     handlers() {
@@ -133,6 +122,8 @@
       } else {
         this.checkVisibility(true);
       }
+
+      window.addEventListener('resize', () => this.setHeightVar());
     }
   }
 

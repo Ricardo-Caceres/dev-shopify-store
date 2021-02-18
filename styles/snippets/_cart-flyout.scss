@@ -2,21 +2,13 @@
   @include transition(0.4s ease, transform, visibility);
 
   position: fixed;
-  top: 0;
+  top: var(--site-header-bottom);
   right: 0;
   bottom: 0;
   width: 100%;
   background-color: $color-white;
   transform: translateX(100%);
   visibility: hidden;
-
-  @include mq($from: tablet) {
-    top: $header_height_tablet;
-  }
-
-  @include mq($from: laptop) {
-    top: $header_height_desktop;
-  }
 
   @include mq($from: tablet) {
     width: 26em;
@@ -199,20 +191,4 @@
 
 .is-cart-flyout-open {
   @include noscroll;
-}
-
-.js-stuck,
-.announcement-is-hidden,
-.user-hidden-announcement {
-  .cart-flyout {
-    top: 0 !important;
-
-    @include mq($from: tablet) {
-      top: $header_height_tablet !important;
-    }
-
-    @include mq($from: laptop) {
-      top: $header_height_desktop !important;
-    }
-  }
 }

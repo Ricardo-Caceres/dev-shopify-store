@@ -53,6 +53,7 @@
 
     headerSearch.forEach(search => {
       new Vue({
+        name: 'search',
         el: search,
         data: {
           hits: [],

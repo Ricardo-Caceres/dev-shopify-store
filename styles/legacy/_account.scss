@@ -859,6 +859,7 @@ section.account__main {
     position: fixed;
     display: none;
     width: 100%;
+    top: var(--site-header-bottom);
     right: 0;
     padding: 10px 50px;
     letter-spacing: 0.11px;
@@ -873,12 +874,10 @@ section.account__main {
     @include mq($from: tablet-w) {
       display: block;
       width: calc(100% - 300px);
-      top: $header_height_tablet;
     }
 
     @include mq($from: laptop) {
       width: calc(100% - 354px);
-      top: $header_height_desktop;
     }
 
     &.is-hidden {
@@ -999,33 +998,6 @@ section.account__main {
 
     &.active {
       display: block;
-    }
-  }
-}
-
-.announcement-is-active {
-  .account__banner {
-    top: #{$header_height_mobile + $announcement_bar};
-
-    @include mq($from: tablet) {
-      top: #{$header_height_tablet + $announcement_bar};
-    }
-
-    @include mq($from: laptop) {
-      top: #{$header_height_desktop + $announcement_bar};
-    }
-  }
-}
-.js-stuck + main {
-  .announcement-is-active {
-    top: $header_height_mobile;
-
-    @include mq($from: tablet) {
-      top: $header_height_tablet;
-    }
-
-    @include mq($from: laptop) {
-      top: $header_height_desktop;
     }
   }
 }

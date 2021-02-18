@@ -4,6 +4,7 @@ node_modules
 styles/development.scss
 assets/scss_theme.scss.liquid
 assets/css_checkout.css.liquid
+assets/css_theme.css
 assets/css_vendors.css
 assets/js_theme.js
 assets/js_checkout.js

@@ -11,6 +11,8 @@
   "dependencies": {
     "@babel/core": "^7.9.6",
     "@babel/preset-env": "^7.9.6",
+    "@bugsnag/js": "^7.5.3",
+    "@bugsnag/plugin-vue": "^7.5.3",
     "browser-sync": "^2.26.4",
     "del": "^5.0.0",
     "fs": "^0.0.1-security",
