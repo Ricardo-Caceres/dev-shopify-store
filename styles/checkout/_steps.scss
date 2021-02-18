@@ -47,7 +47,7 @@
 
       .tab--in_store_pickup .tab__content {
         @include mq($from: tablet-w) {
-          padding: 24px;
+          padding: 24px 0;
         }
       }
 

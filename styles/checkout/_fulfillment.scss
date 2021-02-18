@@ -1,5 +1,10 @@
 .layout--checkout {
   .fulfillment {
+
+    @include mq($from: tablet-w) {
+      padding: 0 24px;
+    }
+
     h2 {
       text-align: center;
 
