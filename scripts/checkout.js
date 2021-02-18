@@ -21,6 +21,7 @@
 //=require modules/cart.js
 //=require modules/customer.js
 //=require modules/vue.js
+//=require modules/bugsnag.js
 
 // ------------------------------
 // COMPONENTS
