@@ -3,7 +3,7 @@
     <div class="window-picker__windows" v-if="windowsAvailable">
       <div class="window-picker__wrapper">
         <slot name="date-title"></slot>
-        <button class="window-date-prev">{% include 'icon' with 'left-arrow' %}</button>
+        <button class="js-window-date-prev">{% include 'icon' with 'left-arrow' %}</button>
         <div class="window-picker__slider window-picker__slider--dates" ref="dates">
           <div
             class="window-picker__slide window-picker__slide--date"
@@ -22,11 +22,11 @@
             </button>
           </div>
         </div>
-        <button class="window-date-next">{% include 'icon' with 'left-arrow' %}</button>
+        <button class="js-window-date-next">{% include 'icon' with 'left-arrow' %}</button>
       </div>
       <div class="window-picker__wrapper" v-show="!dateOnly">
         <slot name="time-title"></slot>
-        <button class="window-time-prev">{% include 'icon' with 'left-arrow' %}</button>
+        <button class="js-window-time-prev">{% include 'icon' with 'left-arrow' %}</button>
         <div class="window-picker__slider window-picker__slider--times" ref="times">
           <div
             class="window-picker__slide"
@@ -47,7 +47,7 @@
             </button>
           </div>
         </div>
-        <button class="window-time-next">{% include 'icon' with 'left-arrow' %}</button>
+        <button class="js-window-time-next">{% include 'icon' with 'left-arrow' %}</button>
       </div>
     </div>
     <div class="window-picker__windows" v-else>

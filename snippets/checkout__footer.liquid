@@ -1,12 +1,12 @@
 <div class="links">
   <a
     href="/cart"
-    class="link to-cart"
+    class="link link--to-cart"
     v-if="!previousStep || previousStep.disabled"
   >{%- include 'icon' with 'cart' -%} Volver al carrito</a>
   <button
     type="button"
-    class="link to-prev"
+    class="link link--to-prev"
     v-else
     @click="$emit('go-to-step', previousStep.key)"
   >

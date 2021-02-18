@@ -8,8 +8,8 @@
       infinite: false,
       centerMode: false,
       autoplay: false,
-      prevArrow: '.window-date-prev',
-      nextArrow: '.window-date-next',
+      prevArrow: '.js-window-date-prev',
+      nextArrow: '.js-window-date-next',
       responsive: [
         {
           breakpoint: 612,
@@ -32,8 +32,8 @@
       infinite: false,
       centerMode: false,
       autoplay: false,
-      prevArrow: '.window-time-prev',
-      nextArrow: '.window-time-next',
+      prevArrow: '.js-window-time-prev',
+      nextArrow: '.js-window-time-next',
       responsive: [
         {
           breakpoint: 555,

@@ -10,10 +10,10 @@
     padding: 0;
   }
 
-  .window-date-prev,
-  .window-time-prev,
-  .window-date-next,
-  .window-time-next {
+  .js-window-date-prev,
+  .js-window-time-prev,
+  .js-window-date-next,
+  .js-window-time-next {
     position: absolute;
     background-color: transparent;
     cursor: pointer;
@@ -22,20 +22,20 @@
     z-index: 1;
   }
 
-  .window-date-prev.slick-disabled,
-  .window-time-prev.slick-disabled,
-  .window-date-next.slick-disabled,
-  .window-time-next.slick-disabled {
+  .js-window-date-prev.slick-disabled,
+  .js-window-time-prev.slick-disabled,
+  .js-window-date-next.slick-disabled,
+  .js-window-time-next.slick-disabled {
     display: none !important;
   }
 
-  .window-date-prev,
-  .window-time-prev {
+  .js-window-date-prev,
+  .js-window-time-prev {
     top: 60%;
   }
 
-  .window-date-next,
-  .window-time-next {
+  .js-window-date-next,
+  .js-window-time-next {
     transform: rotate(180deg);
     right: 0;
     top: 56%;
