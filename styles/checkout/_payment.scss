@@ -3,4 +3,15 @@
   .step__footer__continue-btn {
     @extend .btn__primary;
   }
+
+  .step__footer__previous-link {
+
+    svg {
+      color: $color-black;
+    }
+
+    .step__footer__previous-link-content {
+      text-decoration: underline;
+    }
+  }
 }

@@ -10,12 +10,16 @@
       }
 
       .tab {
+        padding: 0;
+
         @include mq($until: tablet-w) {
           display: contents;
         }
 
         &--active {
           .tab__summary {
+            border-bottom: 1px solid $color-neutral2;
+
             @include mq($until: tablet-w) {
               box-shadow: 0 0 0 3px inset $color-text;
             }
@@ -24,6 +28,8 @@
       }
 
       .tab__summary {
+        padding: 14px 34px;
+
         @include mq($until: tablet-w) {
           box-shadow: 0 0 0 1px inset $color-text;
           padding: 0.444em;
@@ -33,6 +39,16 @@
       .tab__content {
         grid-area: content;
         width: 100%;
+
+        @include mq($from: tablet-w) {
+          background-color: #fafafa;
+        }
+      }
+
+      .tab--in_store_pickup .tab__content {
+        @include mq($from: tablet-w) {
+          padding: 24px;
+        }
       }
 
       .tab__button {
