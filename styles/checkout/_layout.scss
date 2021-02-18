@@ -60,6 +60,11 @@
 
       @include mq($until: mobile-w) {
         flex-direction: column-reverse;
+
+        .link--to-cart,
+        .link--to-prev {
+          margin-top: 20px;
+        }
       }
     }
 

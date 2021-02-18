@@ -168,8 +168,10 @@
     }
   }
 
-  .fulfillment--delivery {
-    padding: 24px;
+  @include mq($from: tablet-w) {
+    .fulfillment--delivery {
+      padding: 24px;
+    }
   }
 
   .fulfillment__addresses-button {

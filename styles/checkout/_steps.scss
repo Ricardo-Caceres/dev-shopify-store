@@ -38,11 +38,16 @@
 
       .tab__content {
         grid-area: content;
-        background-color: #fafafa;
+
+        @include mq($from: tablet-w) {
+          background-color: #fafafa;
+        }
       }
 
       .tab--in_store_pickup .tab__content {
-        padding: 24px;
+        @include mq($from: tablet-w) {
+          padding: 24px;
+        }
       }
 
       .tab__button {
