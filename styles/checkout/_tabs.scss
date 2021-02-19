@@ -12,6 +12,11 @@
     h2, h3 {
       font-size: 1.125em;
     }
+
+    h3 {
+      text-transform: capitalize;
+      font-weight: normal;
+    }
   }
 
   .tab__button {
