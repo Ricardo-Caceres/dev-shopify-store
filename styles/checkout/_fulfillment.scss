@@ -80,15 +80,32 @@
   }
 
   .fulfillment__message {
-    font-size: 0.75em;
-    margin: auto;
-    max-width: 25em;
-    text-align: center;
+    font-size: 0.8em;
+    display: flex;
+    align-items: baseline;
+    margin-top: -25px;
+
+    @include mq($until: tablet-w) {
+      flex-direction: column;
+
+      p {
+        margin-bottom: 2px;
+      }
+    }
 
     a, p {
       font-size: inherit;
       text-align: inherit;
     }
+
+    a {
+      font-weight: 400 !important;
+
+      @include mq($from: tablet-w) {
+        margin-left: 10px;
+      }
+    }
+
   }
 
   .fulfillment__addresses {
@@ -115,6 +132,7 @@
       @include mq($from: tablet-w) {
         height: 3.334em;
         padding: 0 2rem;
+        font-size: 0.85em;
       }
 
       svg {
@@ -247,8 +265,11 @@
 
     .btn {
       margin: 1em auto;
-      padding: 0.375em;
+      padding: 1em;
       color: $color-primary;
+      @include mq($from: tablet-w) {
+        padding: 1.7em 1em;
+      }
     }
 
     .btn:hover {
