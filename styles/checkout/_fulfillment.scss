@@ -218,7 +218,7 @@
 
       @include mq($from: mobile, $until: tablet-w) {
         display: inline-block;
-        margin: 0 0.5em;
+        margin: 0.5em;
         width: auto;
       }
     }
