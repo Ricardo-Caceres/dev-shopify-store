@@ -24,9 +24,13 @@
           <td class="total-line__price">
           <span class="order-summary__small-text"
             :data-checkout-total-shipping-target="shippingPrice"
-            v-if="shippingPrice !== null"
+            v-if="shippingPrice !== null && shippingPrice > 0"
             v-text="$options.filters.money(shippingPrice, { cents: true })"
           ></span>
+          <span class="order-summary__small-text"
+            :data-checkout-total-shipping-target="shippingPrice"
+            v-else-if="shippingPrice === 0"
+          >GRATIS</span>
           <span class="order-summary__small-text"
             v-else
           >Calculado en el siguiente paso</span>

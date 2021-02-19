@@ -310,4 +310,7 @@ strong,
 }
 .os-header__hanging-icon {
   stroke: $color-primary;
+  position: initial;
+  transform: none;
+  margin-right: 0.75em;
 }

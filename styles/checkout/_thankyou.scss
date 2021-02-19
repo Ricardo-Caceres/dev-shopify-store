@@ -1,11 +1,18 @@
 .layout--checkout {
-  .step[data-step="thank-you"] {
+  .step[data-step="thank-you"],
+  .step[data-step="thank_you"] {
     .os-header {
       justify-content: center;
     }
 
     .os-header__heading {
       flex-grow: 0;
+    }
+
+    .thank-you__message {
+      color: $color-neutral5;
+      text-align: center;
+      margin-bottom: 0;
     }
   }
 
