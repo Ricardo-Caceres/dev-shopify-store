@@ -31,7 +31,7 @@
           <label for="CustomerPassword">{{ 'customer.login.password' | prepend: lang_var | t }}</label>
         </div>
       {% endif %}
-      <input type="submit" class="btn btn__feature btn--login" value="{{ 'customer.login.checkout' | prepend: lang_var | t }}" />
+      <input type="submit" class="btn btn__primary btn--login" value="{{ 'customer.login.checkout' | prepend: lang_var | t }}" />
       {% if form.password_needed %}
         <div class="account__form--recovery-link">
           <button type="button" class="link" @click="toggleRecoverPassword">{{ 'customer.login.forgot_password' | prepend: lang_var | t }}</button>

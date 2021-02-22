@@ -3,6 +3,9 @@
     &::after {
       box-shadow: none;
     }
+    @include mq($from: 1000px) {
+      padding-top: 7em;
+    }
   }
 
   .sidebar__content {

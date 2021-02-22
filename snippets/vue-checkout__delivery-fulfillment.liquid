@@ -14,7 +14,7 @@
         </div>
         <div class="fulfillment__addresses-button" v-if="loadedAddresses.length < addresses.length">
           <button
-            class="btn btn__feature"
+            class="btn btn__primary"
             type="button"
             @click="addressesToShow += 3"
           >Carga más</button>
@@ -24,7 +24,7 @@
             class="btn btn__feature"
             type="button"
             @click="showAddressForm = true"
-          >Agregar nueva dirección +</button>
+          >Agregar nueva dirección</button>
         </div>
       </div>
       <div class="fulfillment__addresses-new" v-show="showAddressForm">
@@ -135,6 +135,7 @@
           </div>
           <button
             class="btn btn--submit btn__primary"
+            :class="{ 'btn--disabled' : $v.$invalid }"
             type="button"
             @click="saveAddress"
           >Ingrese la dirección de entrega</button>

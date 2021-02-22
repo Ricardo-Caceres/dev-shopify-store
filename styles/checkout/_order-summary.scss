@@ -2,7 +2,7 @@
   .order-summary h2 {
     font-size: 1.125em;
     font-weight: 500;
-    margin: 1em;
+    margin: 1em 0;
 
     @include mq($until: tablet-w) {
       text-align: center;
@@ -47,14 +47,17 @@
     @media (max-width: 1000px) {
       display: flex;
     }
+
+    .wrap {
+      max-width: 45.5em;
+    }
   }
 
   .order-summary-toggle__text {
     font-family: $font-secondary;
-    text-transform: uppercase;
-    font-size: 0.875em;
+    font-size: 1em;
     color: $color-text;
-    font-weight: $font-weight-bold;
+    font-weight: $font-weight-semi-bold;
   }
 
   .order-summary-toggle__dropdown {
