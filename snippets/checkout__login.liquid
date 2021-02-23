@@ -10,7 +10,7 @@
   <div class="checkout__customer-wrapper" v-if="!recoverPassword">
     {% form 'customer_login' %}
       <input type="hidden" name="checkout_url" value="/pages/checkout">
-      <p class="errors" v-if="message" v-text="message"></p>
+      <p class="errors" :class="{'errors--success': messageSuccess == 'true'}" v-if="message && currentTab == messageOrigin" v-text="message"></p>
       <div class="input-group">
         <input type="email"
           name="customer[email]"

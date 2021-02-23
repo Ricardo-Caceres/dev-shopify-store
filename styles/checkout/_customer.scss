@@ -48,4 +48,8 @@
   .errors {
     color: $color-accent;
   }
+
+  .errors.errors--success {
+    color: $color-success;
+  }
 }

@@ -1,6 +1,6 @@
 <div class="checkout__customer-wrapper">
   {% form 'create_customer', ref: "subscribe" %}
-    <p class="errors" v-if="message" v-text="message"></p>
+    <p class="errors" v-if="message && currentTab == messageOrigin" v-text="message"></p>
     <div class="input-group">
       <input type="text"
         name="customer[first_name]"

@@ -16,6 +16,50 @@
 
 {%- endcomment -%}
 
+{% if template.name == 'index' or template.name == 'login' or template.name == 'register' %}
+  <script>
+  (function() {
+    const redirect = window.sessionStorage.getItem('checkout_redirect');
+    const template = '{{ template.name }}';
+    const message = {% liquid
+    capture form_errors
+      case template.name
+        when 'login'
+          form 'customer_login'
+            render 'account-form-errors' with form as form
+          endform
+          form 'recover_customer_password'
+            if form.posted_successfully?
+              echo 'customer.password_recovery.success' | t
+            else
+              render 'account-form-errors' with form as form
+            endif
+          endform
+        when 'register'
+          form 'create_customer'
+            render 'account-form-errors' with form as form
+          endform
+      endcase
+    endcapture
+    echo form_errors | strip_html | strip | json
+    %};
+    if (redirect) {
+      try {
+        window.sessionStorage.removeItem('checkout_redirect')
+        if (message) {
+          const success = message.includes("Se ha enviado un enlace") ? true : false;
+          window.sessionStorage.setItem('checkout_message', message);
+          window.sessionStorage.setItem('checkout_message_origin', template);
+          window.sessionStorage.setItem('checkout_message_success', success);
+        }
+      } catch (e) {
+      }
+      window.location.href = redirect;
+    }
+  })();
+  </script>
+{% endif %}
+
 <script>
 (function(theme) {
   // 1. Shop
