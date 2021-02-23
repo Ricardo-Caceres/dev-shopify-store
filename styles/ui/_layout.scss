@@ -57,7 +57,7 @@ body {
     --site-header-height: #{$header_height_desktop};
   }
 
-  --site-header-bottom: calc(var(--site-header-height) + var(--notification-height));
+  --site-header-bottom: calc(var(--site-header-height) + var(--notification-height, 0rem));
 
   & > .js-stuck,
   & > .js-stuck + main,
