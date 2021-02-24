@@ -875,7 +875,7 @@
       },
       "thank_you": {
         "confirmed_description": "Hemos aceptado tu pedido y estamos preparándolo.",
-        "contact_us_html": "¿Necesitas ayuda? <a href=\"mailto:soporte@meatme.mx\">Ponte en contacto con nosotros<\/a>"
+        "contact_us_html": "¿Necesitas ayuda? <a href=\"\/pages\/contact\" target=\"_blank\">Ponte en contacto con nosotros<\/a>"
       }
     }
   },
