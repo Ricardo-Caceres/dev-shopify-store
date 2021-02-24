@@ -13,7 +13,7 @@
 
   const data = function() {
     return {
-      currentTab: 'register',
+      currentTab: 'login',
       message: '',
       recoverPassword: false,
     }
