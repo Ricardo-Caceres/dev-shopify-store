@@ -50,7 +50,7 @@
         confirm.addEventListener('change', () => this.resetField(confirm));
         this.$refs.subscribe.addEventListener('submit', (event) => {
           if (password.value !== confirm.value) {
-            confirm.setCustomValidity('Las contraseñas no coinciden');
+            confirm.setCustomValidity('Las contraseñas no coinciden.');
             confirm.reportValidity();
             confirm.classList.add('input-error');
             event.preventDefault();
