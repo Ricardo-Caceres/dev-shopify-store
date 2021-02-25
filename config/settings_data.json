@@ -144,20 +144,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Lo mejor de pollo",
-              "image": "shopify:\/\/shop_images\/80310-211_-_Muslo_Pollo_con_piel_y_hueso_crudo-opt_d33e8422-c1fb-4637-9e43-353e15e32912.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
-              "button_text": "Ver más",
+              "title": "Congelado<br>es más fresco",
+              "image": "shopify:\/\/shop_images\/camaron-crudo-30-40-crudo-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/camaron?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Ver Camarones",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Cerdo para tus recetas",
-              "image": "shopify:\/\/shop_images\/80041-283_-_Fajitas_Pulpa_Cerdo_crudo_opt.png",
-              "link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
-              "button_text": "Ver más",
+              "title": "Congelado está siempre<br>en temporada",
+              "image": "shopify:\/\/shop_images\/filete-de-salmon-sokeye.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/salmon?sort=shopify_products_metaprice_asc",
+              "button_text": "Ver Salmón",
               "button_style": ""
             }
           }
@@ -176,15 +176,15 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "Arma tus recetas de la semana<br> con los productos de res más deliciosos",
+              "heading": "¿Qué tal un asado estilo argentino?",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver opciones",
-              "button_link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Ver productos",
+              "button_link": "https:\/\/meatme.mx\/collections\/parrillada-argentina?sort=shopify_products_title_asc",
               "button_style": ""
             }
           }
@@ -194,8 +194,8 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/res-11feb.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/res-11feb-mobile.jpg",
+          "background_image": "shopify:\/\/shop_images\/parrillada-25feb_2.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/parrillada-25feb_2-mobile.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -213,10 +213,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Perfectos para tus asados",
-          "featured_collection": "acompanamientos",
-          "button_link": "https:\/\/meatme.mx\/collections\/acompanamientos",
-          "button_text": "Ver todo",
+          "title": "Los productos más frescos están en nuestra Cuaresma Congelada",
+          "featured_collection": "cuaresma-congelada",
+          "button_link": "https:\/\/meatme.mx\/collections\/cuaresma-congelada",
+          "button_text": "Mostrar más",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
@@ -841,14 +841,14 @@
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "Prepara comidas frescas y nutritivas",
+              "heading": "No te pierdas de la frescura de nuestros productos de mar",
               "style": "hero"
             }
           },
           "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "Haz click aquí",
+              "button_text": "Mostrar más",
               "button_link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
@@ -859,8 +859,8 @@
           "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/pescados-11feb.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/pescados-11feb-mobile.jpg",
+          "background_image": "shopify:\/\/shop_images\/mariscos25feb_2.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/mariscos25feb-mobile.jpg",
           "section_height": 475,
           "user_height": true,
           "background_alignment": "center",
@@ -877,14 +877,14 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "Prueba nuestra variedad de hamburguesas, ¡te encantarán!",
+              "heading": "Jugosas y deliciosas: hamburguesas meatme®",
               "style": "hero"
             }
           },
           "1601568734154-2": {
             "type": "button",
             "settings": {
-              "button_text": "Llévame ahí",
+              "button_text": "Ver opciones",
               "button_link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
               "button_style": ""
             }
@@ -1110,10 +1110,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Delicioso y lleno de nutrientes",
-          "featured_collection": "salmon",
-          "button_link": "https:\/\/meatme.mx\/collections\/salmon?sort=shopify_products_recently_ordered_count_desc",
-          "button_text": "Ver salmón",
+          "title": "Pollo muy fresco, precios muy bajos",
+          "featured_collection": "aves",
+          "button_link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+          "button_text": "Descubre más",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
