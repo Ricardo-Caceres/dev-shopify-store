@@ -12,6 +12,8 @@
 (function() {
 //=require vendors/jquery.ba-throttle-debounce.min.js
 //=require vendors/slick.js
+//=require ../node_modules/@bugsnag/browser/dist/bugsnag.min.js
+//=require ../node_modules/@bugsnag/plugin-vue/dist/bugsnag-vue.js
 }).call(window);
 
 // ------------------------------
