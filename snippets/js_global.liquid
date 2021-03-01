@@ -22,32 +22,43 @@
     const redirect = window.sessionStorage.getItem('checkout_redirect');
     const template = '{{ template.name }}';
     const message = {% liquid
-    capture form_errors
-      case template.name
-        when 'login'
-          form 'customer_login'
-            render 'account-form-errors' with form as form
-          endform
-          form 'recover_customer_password'
-            if form.posted_successfully?
-              echo 'customer.password_recovery.success' | t
-            else
+      capture form_errors
+        case template.name
+          when 'login'
+            form 'customer_login'
               render 'account-form-errors' with form as form
-            endif
-          endform
-        when 'register'
-          form 'create_customer'
-            render 'account-form-errors' with form as form
-          endform
-      endcase
-    endcapture
-    echo form_errors | strip_html | strip | json
+            endform
+            form 'recover_customer_password'
+              if form.posted_successfully?
+                echo 'customer.password_recovery.success' | t
+              else
+                render 'account-form-errors' with form as form
+              endif
+            endform
+          when 'register'
+            form 'create_customer'
+              render 'account-form-errors' with form as form
+            endform
+        endcase
+      endcapture
+      echo form_errors | strip_html | strip | json
     %};
+
+    const success = {% liquid
+      capture success
+        if template.name == 'login'
+          form 'recover_customer_password'
+            echo form.posted_successfully?
+          endform
+        endif
+      endcapture
+      echo success | strip_html | strip | json
+    %};
+
     if (redirect) {
       try {
         window.sessionStorage.removeItem('checkout_redirect')
         if (message) {
-          const success = message.includes("Se ha enviado un enlace") ? true : false;
           window.sessionStorage.setItem('checkout_message', message);
           window.sessionStorage.setItem('checkout_message_origin', template);   // Which form does message belong to? (login, register, etc)
           window.sessionStorage.setItem('checkout_message_success', success);
