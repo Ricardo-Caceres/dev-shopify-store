@@ -58,6 +58,14 @@
     & + & {
       margin-top: 0.625em;
     }
+
+    .logo {
+      width: 150px;
+
+      @include mq($from: tablet) {
+        margin-left: -5px;
+      }
+    }
   }
 
   &__link {
