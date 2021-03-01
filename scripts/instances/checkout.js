@@ -20,8 +20,8 @@
         key: 'customer',
         header: 'Iniciar sesión / Unirse',
         footer: 'Iniciar sesión / Unirse',
-        completed: Boolean(checkout.customer) && Boolean(checkout.customer.id) || requestedStep > 0,
-        disabled: Boolean(checkout.customer.id) && checkout.customer.has_account,
+        completed: Boolean(checkout.customer) || requestedStep > 0,
+        disabled: Boolean(checkout.customer) && checkout.customer.has_account,
         action: null
       },
       {
@@ -119,7 +119,7 @@
         }
         const update = $.post('/cart/update.js', params, null, 'json');
         if (this.inventoryProblems.length) {
-          update.done(() => window.location.reload());
+          update.done(() => window.location.href = `/pages/checkout?step=1`);
         }
         return update;
       }).always(() => {

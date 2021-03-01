@@ -16,9 +16,7 @@
       this.toggle();
     },
     confirm() {
-      console.log(resolution);
       this.resolution.resolve();
-      // how to resolve without going back to first step??
     },
     productPrice(item) {
       return item.properties._price || item.final_price;
