@@ -26,13 +26,13 @@
     const fulfillment_methods = [{
       available: true,
       type: 'in_store_pickup',
-      title: 'Recoger',
-      addressTitle: 'Tu tienda de recogida',
+      title: 'Recolección en tienda',
+      addressTitle: 'Tu tienda de recolección',
       addressLink: 'Cambiar tienda',
     },{
       available: this.subtotalPrice >= this.minOrder,
       type: 'delivery',
-      title: 'Entrega',
+      title: 'Entrega a domicilio',
       addressTitle: 'Entregar a',
       addressLink: 'Cambiar dirección de entrega',
     }];

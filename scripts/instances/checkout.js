@@ -16,15 +16,15 @@
     steps: [
       {
         key: 'customer',
-        header: 'Iniciar sesión / Unirse',
-        footer: 'Iniciar sesión / Unirse',
+        header: 'Inicia sesión/Crea tu cuenta',
+        footer: 'Inicia sesión/Crea tu cuenta',
         completed: checkout.customer,
         disabled: !!checkout.customer,
         action: null
       },
       {
         key: 'shipping',
-        header: 'Consiga su orden',
+        header: 'Tu pedido',
         footer: 'Envío',
         completed: Shopify.Checkout,
         disabled: !checkout.customer || Shopify.Checkout && (Shopify.Checkout.page === 'thank_you' || Shopify.Checkout.isOrderStatusPage),

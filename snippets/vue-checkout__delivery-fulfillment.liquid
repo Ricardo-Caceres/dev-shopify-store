@@ -17,7 +17,7 @@
             class="btn btn__primary"
             type="button"
             @click="addressesToShow += 3"
-          >Carga más</button>
+          >Cargar más direcciones</button>
         </div>
         <div class="fulfillment__addresses-button">
           <button
@@ -53,7 +53,7 @@
             />
             <form-input
               :id="'ShippingAddress1'"
-              :label="'Calle y número'"
+              :label="'Calle, número interior y exterior'"
               :validation="$v.address.address1"
               v-model.trim.lazy="$v.address.address1.$model"
             />
@@ -138,7 +138,7 @@
             :class="{ 'btn--disabled' : $v.$invalid }"
             type="button"
             @click="saveAddress"
-          >Ingrese la dirección de entrega</button>
+          >Ingresar dirección</button>
         </div>
         <button
           class="btn btn--cancel btn__primary btn__primary--ghost"

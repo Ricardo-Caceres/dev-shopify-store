@@ -1,6 +1,6 @@
 <script type="text/x-template" id="checkout-pickup-fulfillment">
   <div class="address-picker">
-    <h2>Elija su tienda de recogida</h2>
+    <h2>¿En qué tienda quieres recolectar tu pedido?</h2>
     <div class="spinner" v-if="busy"></div>
     <div v-else>
       <div class="address-picker__map">
@@ -27,7 +27,7 @@
           class="btn btn__primary"
           type="button"
           @click="storesToShow += 3"
-        >Carga más</button>
+        >Cargar más tiendas</button>
       </div>
     </div>
   </div>

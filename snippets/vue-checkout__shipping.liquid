@@ -39,7 +39,7 @@
             ></component>
           </template>
           <template #fulfillment-customer v-if="isPickup">
-            <h3>Quién está recogiendo este pedido?</h3>
+            <h3>¿Quién va a recolectar este pedido?</h3>
             <div class="shipping-address-form">
               <div class="shipping-address-form__wrapper">
                 <form-input
@@ -90,17 +90,17 @@
               v-show="!loading"
             >
               <template #date-title>
-                <h3 v-if="isPickup">Seleccione la fecha de recogida</h3>
+                <h3 v-if="isPickup">Selecciona la fecha de recolección</h3>
                 <h3 v-else>Seleccione la fecha de entrega</h3>
               </template>
               <template #time-title>
-                <h3 v-if="isPickup">Seleccione la hora de recogida</h3>
+                <h3 v-if="isPickup">Selecciona la hora de recolección</h3>
                 <h3 v-else>Seleccionar hora de entrega</h3>
               </template>
             </window-picker>
             <div class="fulfillment__message" v-if="isPickup && selectedWindow">
               <p>Su pedido debe recogerse en un plazo de 7 días.</p>
-              <a href="/pages/nosotros" target="_blank" class="link">Aprende más</a>
+              <a href="/pages/faq" target="_blank" class="link">Aprende más</a>
             </div>
             {%- unless customer -%}
               <p class="window-picker__sign-up-promo" v-if="!isPickup">Obtenga 3 entregas gratis cuando se registre para obtener una <a href="https://meatme-mx.myshopify.com/pages/como-comprar" target="_blank">cuenta de Meat Me.</a></p>
