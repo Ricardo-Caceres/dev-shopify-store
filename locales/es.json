@@ -305,6 +305,7 @@
   },
   "contact": {
     "form": {
+      "title": "Contacto",
       "name": "Nombre",
       "email": "Correo electrónico",
       "phone": "Número de teléfono",
