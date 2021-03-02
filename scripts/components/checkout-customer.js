@@ -43,6 +43,21 @@
       } catch (e) {
       }
     }
+    if (this.$refs.subscribe) {
+      const [password, confirm] = this.$refs.subscribe.querySelectorAll('[type="password"]');
+      if (password && confirm) {
+        password.addEventListener('change', () => this.resetField(password));
+        confirm.addEventListener('change', () => this.resetField(confirm));
+        this.$refs.subscribe.addEventListener('submit', (event) => {
+          if (password.value !== confirm.value) {
+            confirm.setCustomValidity('Las contraseñas no coinciden.');
+            confirm.reportValidity();
+            confirm.classList.add('input-error');
+            event.preventDefault();
+          }
+        });
+      }
+    }
   };
 
   const methods = {
@@ -54,6 +69,10 @@
     },
     onCustomerLogout() {
       $.ajax('/account/logout').then(() => window.location.href = '/pages/checkout')
+    },
+    resetField(element) {
+      element.setCustomValidity('');
+      element.classList.remove('input-error');
     },
     bindSubmit(form) {
       form.addEventListener('submit', () => {

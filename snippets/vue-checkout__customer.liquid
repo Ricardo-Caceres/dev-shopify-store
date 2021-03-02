@@ -15,7 +15,7 @@
         </h2>
         <p>Inicie sesión para un pago más rápido</p>
       </div>
-      <div id="CustomerLogin" class="tab__content" v-if="currentTab === 'login'">
+      <div id="CustomerLogin" class="tab__content" v-show="currentTab === 'login'">
         {% include 'checkout__login' %}
       </div>
     </div>
@@ -34,7 +34,7 @@
         </h2>
         <p>Obtén 3 entregas gratis al crear una cuenta de Meat Me.</p>
       </div>
-      <div id="CustomerRegistration" class="tab__content" v-if="currentTab === 'register'">
+      <div id="CustomerRegistration" class="tab__content" v-show="currentTab === 'register'">
         {% include 'checkout__register' %}
       </div>
     </div>
@@ -52,7 +52,7 @@
           </button>
         </h2>
       </div>
-      <div id="GuestCheckout" class="tab__content" v-if="currentTab === 'guest'">
+      <div id="GuestCheckout" class="tab__content" v-show="currentTab === 'guest'">
         <div class="checkout__customer-wrapper">
           <button
             type="button"
