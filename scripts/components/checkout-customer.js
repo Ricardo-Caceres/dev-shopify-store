@@ -38,8 +38,12 @@
     }
     if (window.sessionStorage.getItem('checkout_message')) {
       this.message = window.sessionStorage.getItem('checkout_message');
+      this.messageOrigin = window.sessionStorage.getItem('checkout_message_origin');
+      this.messageSuccess = window.sessionStorage.getItem('checkout_message_success');
       try {
         window.sessionStorage.removeItem('checkout_message');
+        window.sessionStorage.removeItem('checkout_message_origin');
+        window.sessionStorage.removeItem('checkout_message_success');
       } catch (e) {
       }
     }
