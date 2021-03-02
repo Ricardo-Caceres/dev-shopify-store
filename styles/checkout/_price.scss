@@ -3,12 +3,12 @@
     font-size: 0.75em;
     margin: 0;
     padding: 0;
+    color: $color-accent;
+    font-size: 0.875em;
+    font-weight: bold;
 
     @include mq($from: tablet-w) {
-      color: $color-accent;
-      font-size: 0.875em;
       font-style: italic;
-      font-weight: bold;
       text-align: right;
     }
   }

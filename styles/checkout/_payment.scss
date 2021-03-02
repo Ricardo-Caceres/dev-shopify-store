@@ -3,4 +3,24 @@
   .step__footer__continue-btn {
     @extend .btn__primary;
   }
+
+  .step__footer__previous-link {
+
+    svg {
+      color: $color-black;
+    }
+
+    .step__footer__previous-link-content {
+      text-decoration: underline;
+    }
+  }
+
+  .step[data-step="payment_method"] {
+    .step__footer__continue-btn {
+      min-width: 300px;
+      padding: 0.8em;
+      font-size: 1.5rem;
+      text-transform: capitalize;
+    }
+  }
 }

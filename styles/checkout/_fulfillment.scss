@@ -1,7 +1,14 @@
 .layout--checkout {
   .fulfillment {
+
+    @include mq($from: tablet-w) {
+      padding: 0 24px;
+    }
+
     h2 {
       text-align: center;
+      text-transform: capitalize;
+      font-weight: normal;
 
       @include mq($until: tablet-w) {
         font-size: 2rem;
@@ -75,20 +82,36 @@
   }
 
   .fulfillment__message {
-    font-size: 0.75em;
-    margin: auto;
-    max-width: 25em;
-    text-align: center;
+    font-size: 0.8em;
+    display: flex;
+    align-items: baseline;
+    margin-top: -25px;
+
+    @include mq($until: tablet-w) {
+      flex-direction: column;
+
+      p {
+        margin-bottom: 2px;
+      }
+    }
 
     a, p {
       font-size: inherit;
       text-align: inherit;
     }
+
+    a {
+      font-weight: 400 !important;
+
+      @include mq($from: tablet-w) {
+        margin-left: 10px;
+      }
+    }
+
   }
 
   .fulfillment__addresses {
     counter-reset: store-address;
-    margin-top: 2em;
     text-align: center;
 
     h2 {
@@ -110,8 +133,8 @@
 
       @include mq($from: tablet-w) {
         height: 3.334em;
-        min-width: 12em;
         padding: 0 2rem;
+        font-size: 0.85em;
       }
 
       svg {
@@ -170,6 +193,12 @@
     }
   }
 
+  @include mq($from: tablet-w) {
+    .fulfillment--delivery {
+      padding: 24px;
+    }
+  }
+
   .fulfillment__addresses-button {
     margin-top: 1em;
 
@@ -191,15 +220,21 @@
 
       @include mq($from: mobile, $until: tablet-w) {
         display: inline-block;
-        margin: 0 0.5em;
+        margin: 0.5em;
         width: auto;
       }
+    }
+
+    .btn--disabled,
+    .btn--disabled:hover {
+      background-color: $color-background-dark;
+      border-color: $color-background-dark;
     }
   }
 
   .fulfillment__addresses-list{
     display: grid;
-    grid-gap: 1em;
+    grid-gap: 0.5em;
     grid-template-columns: repeat(auto-fit, minmax(12em, 1fr));
   }
 
@@ -209,7 +244,7 @@
     padding: 0 0 1.5em 0;
 
     @include mq($from: tablet-w) {
-      margin: 2em 0;
+      margin: 0 0 24px;
     }
 
     h2 {
@@ -232,7 +267,14 @@
 
     .btn {
       margin: 1em auto;
-      padding: 0.375em;
+      padding: 1em;
+      color: $color-primary;
+      @include mq($from: tablet-w) {
+        padding: 1.7em 1em;
+      }
+    }
+
+    .btn:hover {
       color: $color-white;
     }
 

@@ -39,7 +39,7 @@
             ></component>
           </template>
           <template #fulfillment-customer v-if="isPickup">
-            <h3>Quién está recogiendo este pedido</h3>
+            <h3>Quién está recogiendo este pedido?</h3>
             <div class="shipping-address-form">
               <div class="shipping-address-form__wrapper">
                 <form-input
@@ -99,7 +99,7 @@
               </template>
             </window-picker>
             <div class="fulfillment__message" v-if="isPickup && selectedWindow">
-              <p>Nuestro pedido estará listo y esperándolo en nuestro congelador, pero debe recogerse dentro de los 7 días.</p>
+              <p>Su pedido debe recogerse en un plazo de 7 días.</p>
               <a href="/pages/nosotros" target="_blank" class="link">Aprende más</a>
             </div>
             {%- unless customer -%}

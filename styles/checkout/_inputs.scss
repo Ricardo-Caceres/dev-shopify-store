@@ -12,11 +12,13 @@
         left: 0;
         margin-left: 1em;
         transform: translateY(-50%);
+        color: $color-text-placeholder;
       }
 
       &:focus ~ label,
       &.has-content ~ label {
         transform: translateY(0);
+        color: unset;
       }
     }
 

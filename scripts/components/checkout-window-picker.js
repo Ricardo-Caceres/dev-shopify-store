@@ -8,6 +8,8 @@
       infinite: false,
       centerMode: false,
       autoplay: false,
+      prevArrow: '.js-window-date-prev',
+      nextArrow: '.js-window-date-next',
       responsive: [
         {
           breakpoint: 612,
@@ -30,6 +32,8 @@
       infinite: false,
       centerMode: false,
       autoplay: false,
+      prevArrow: '.js-window-time-prev',
+      nextArrow: '.js-window-time-next',
       responsive: [
         {
           breakpoint: 555,
@@ -97,10 +101,13 @@
         times[key] = this.sortedWindows[key].map(window => {
           const start = this.$options.filters.formattedDateTime(window.start_time);
           const end = this.$options.filters.formattedDateTime(window.end_time);
+          const moreThanHourDifference = Math.abs(window.end_time - window.start_time) > 3600000;
+
           return {
             startTime: start.hours + `<span>${start.meridiem}</span>`,
             endTime: end.hours + `<span>${end.meridiem}</span>`,
-            window: window
+            window: window,
+            moreThanHourDifference: moreThanHourDifference
           };
         });
         return times;

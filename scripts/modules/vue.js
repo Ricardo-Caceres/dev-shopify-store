@@ -118,9 +118,7 @@
   const phoneRegex = /^(\+1[\s-]?)?((\(\d{3}\))|\d{3})[\s-]?\d{3}[\s-]?\d{4}$/; // US phone number
   theme.validationConfig = {
     address: {
-      email: { required, email: (value) => {
-        return email(value.toLowerCase());
-      } },
+      email: { required, email },
       firstName: { required },
       lastName: { required },
       address1: { required },
