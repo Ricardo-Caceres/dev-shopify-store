@@ -1,7 +1,9 @@
 <div class="vue-account">
   {% include 'account-sidebar' %}
 
-  <div class="account__banner text__medium uppercase is-hidden" ref="annoucementBar">{{ 'customer.account.announcement_bar' | prepend: lang_var | t: first_name: customer.first_name }}<span class="account__banner--close" @click="closeAnnouncementBar" ref="announcementBarClose"></span></div>
+  {%- if customer.tags contains 'customer::new' -%}
+    <div class="account__banner text__medium uppercase is-hidden" ref="annoucementBar">{{ 'customer.account.announcement_bar' | prepend: lang_var | t: first_name: customer.first_name }}<span class="account__banner--close" @click="closeAnnouncementBar" ref="announcementBarClose"></span></div>
+  {%- endif -%}
 
   <div class="account__main">
     <div class="account__main-container">
