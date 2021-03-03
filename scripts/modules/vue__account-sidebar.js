@@ -8,6 +8,7 @@
 
     new Vue({
       el: vueSidebar,
+      name: 'account-sidebar',
       delimiters: ['${', '}'],
       data: {
         accountMenuOb: theme.account_menu,
