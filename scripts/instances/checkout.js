@@ -1,6 +1,8 @@
 (function(theme) {
 
   const { checkout, settings } = theme;
+  const url = new URL(window.location.href);
+  const requestedStep = parseInt(url.searchParams.get('step'), 10) || 0;
 
   const data = {
     checkout: checkout,
@@ -18,8 +20,8 @@
         key: 'customer',
         header: 'Inicia sesión/Crea tu cuenta',
         footer: 'Inicia sesión/Crea tu cuenta',
-        completed: checkout.customer,
-        disabled: !!checkout.customer,
+        completed: Boolean(checkout.customer) || requestedStep > 0,
+        disabled: Boolean(checkout.customer) && checkout.customer.has_account,
         action: null
       },
       {
@@ -89,7 +91,7 @@
   const watch = {
     stepIndex(step, oldStep) {
       if (oldStep === 2) {
-        window.location.href = '/pages/checkout';
+        window.location.href = `/pages/checkout?step=${step}`;
       }
     }
   };
@@ -117,7 +119,7 @@
         }
         const update = $.post('/cart/update.js', params, null, 'json');
         if (this.inventoryProblems.length) {
-          update.done(() => window.location.reload());
+          update.done(() => window.location.href = `/pages/checkout?step=1`);
         }
         return update;
       }).always(() => {

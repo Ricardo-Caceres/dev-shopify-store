@@ -29,14 +29,15 @@
     window.location.href = cartUrl;
   }
 
-  const checkoutLinks = [
-    '[href*="?step=contact_information"]',
-    '[href*="?step=shipping_method"]',
-  ];
-  const updateLinks = function() {
-    document.querySelectorAll(checkoutLinks.join(',')).forEach(element => {
-      element.href = customCheckoutUrl;
+  const updateLinkUrl = (query, url) => {
+    document.querySelectorAll(query).forEach((element) => {
+     element.href = url;
     });
+  };
+
+  const updateLinks = () => {
+    updateLinkUrl('[href*="?step=contact_information"]', customCheckoutUrl);
+    updateLinkUrl('[href*="?step=shipping_method"]', `${customCheckoutUrl}?step=1`);
   };
 
   const textUpdates = {
