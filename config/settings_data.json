@@ -144,20 +144,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Congelado<br>es más fresco",
-              "image": "shopify:\/\/shop_images\/camaron-crudo-30-40-crudo-opt.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/camaron?sort=shopify_products_recently_ordered_count_desc",
-              "button_text": "Ver Camarones",
+              "title": "Delicioso<br>y nutritivo",
+              "image": "shopify:\/\/shop_images\/80261-154-postas-trucha-salmonada-crudo-opt_x2000.progressive_db15c7ca-53e1-4316-a61c-036e0c23c3ac.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/salmon?sort=shopify_products_metaprice_asc",
+              "button_text": "Ver Salmón",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Congelado está siempre<br>en temporada",
-              "image": "shopify:\/\/shop_images\/filete-de-salmon-sokeye.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/salmon?sort=shopify_products_metaprice_asc",
-              "button_text": "Ver Salmón",
+              "title": "¿Se te antoja<br>una mariscada?",
+              "image": "shopify:\/\/shop_images\/80236-129-almeja-blanca-del-pacifico-crudo-opt_980x1152_62602593-7e12-49d5-bec1-df393a4eeab5.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/mariscos?sort=shopify_products_metaprice_asc",
+              "button_text": "Ver Mariscos",
               "button_style": ""
             }
           }
@@ -176,15 +176,15 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "¿Qué tal un asado estilo argentino?",
+              "heading": "Disfruta de nuestra calidad y precios bajos en los mejores cortes",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver productos",
-              "button_link": "https:\/\/meatme.mx\/collections\/parrillada-argentina?sort=shopify_products_title_asc",
+              "button_text": "Ordena aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/grandes-cortes-para-un-gran-asado?sort=shopify_products_metaprice_asc",
               "button_style": ""
             }
           }
@@ -194,8 +194,8 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/parrillada-25feb_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/parrillada-25feb_2-mobile.jpg",
+          "background_image": "shopify:\/\/shop_images\/cortes4mar_4.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/cortes4mar-mobile.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -213,10 +213,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Los productos más frescos están en nuestra Cuaresma Congelada",
-          "featured_collection": "cuaresma-congelada",
-          "button_link": "https:\/\/meatme.mx\/collections\/cuaresma-congelada",
-          "button_text": "Mostrar más",
+          "title": "El Pollo nunca puede faltar",
+          "featured_collection": "aves",
+          "button_link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+          "button_text": "Comprar",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
@@ -841,15 +841,15 @@
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "No te pierdas de la frescura de nuestros productos de mar",
+              "heading": "Tus recetas de cuaresma no serían lo mismo sin Pescados meatme®",
               "style": "hero"
             }
           },
           "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "Mostrar más",
-              "button_link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Ver opciones",
+              "button_link": "https:\/\/meatme.mx\/collections\/pescados?sort=shopify_products_metaprice_asc",
               "button_style": ""
             }
           }
@@ -859,9 +859,9 @@
           "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/mariscos25feb_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/mariscos25feb-mobile.jpg",
-          "section_height": 475,
+          "background_image": "shopify:\/\/shop_images\/pescados4mar.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/pescados4mar-mobile.jpg",
+          "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
           "background_color": "#ffffff",
@@ -877,15 +877,15 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "Jugosas y deliciosas: hamburguesas meatme®",
+              "heading": "Para chuparse los dedos",
               "style": "hero"
             }
           },
           "1601568734154-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver opciones",
-              "button_link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
+              "button_text": "Ir a Costillas",
+              "button_link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
           }
@@ -895,8 +895,8 @@
           "1601568734154-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/hamburguesa-28ene.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/hamburguesa-28ene-mobile.jpg",
+          "background_image": "shopify:\/\/shop_images\/costillas4mar.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/costillas4mar-mobile.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -1110,10 +1110,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Pollo muy fresco, precios muy bajos",
-          "featured_collection": "aves",
-          "button_link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
-          "button_text": "Descubre más",
+          "title": "Camarones de todos los tamaños para tus platillos",
+          "featured_collection": "camaron",
+          "button_link": "https:\/\/meatme.mx\/collections\/camaron?sort=shopify_products_metaprice_asc",
+          "button_text": "Pídelos aquí",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
