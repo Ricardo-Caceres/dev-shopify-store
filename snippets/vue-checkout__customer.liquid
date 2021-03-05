@@ -10,10 +10,10 @@
             aria-controls="CustomerLogin"
             :aria-expanded="String(currentTab === 'login')"
             @click="selectTab('login')"
-            >Inicia sesión en mymeatme
+            >Inicia sesión en mymeatme<sup>®</sup>
           </button>
         </h2>
-        <p>Inicie sesión para un pago más rápido</p>
+        <p>Inicia sesión para consultar tus direcciones y pagar más rápido</p>
       </div>
       <div id="CustomerLogin" class="tab__content" v-show="currentTab === 'login'">
         {% include 'checkout__login' %}
@@ -29,7 +29,7 @@
             aria-controls="CustomerRegistration"
             :aria-expanded="String(currentTab === 'register')"
             @click="selectTab('register')"
-            >Unirse
+            >Crea tu cuenta
           </button>
         </h2>
         <p>Obtén 3 entregas gratis al crear una cuenta de Meat Me.</p>
@@ -58,7 +58,7 @@
             type="button"
             class="btn btn__primary"
             @click="$emit('go-to-step', nextStep.key)"
-          >Seguir</button>
+          >Continuar</button>
         </div>
       </div>
     </div>

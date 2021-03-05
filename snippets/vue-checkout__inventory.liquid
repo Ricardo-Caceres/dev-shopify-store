@@ -1,12 +1,12 @@
 <script type="text/x-template" id="checkout-inventory-template">
   <div class="checkout-modal__wrapper">
     <span v-if="inventoryDetails.fulfillmentType === 'in_store_pickup'">
-      <h2 class="checkout-modal__heading">Si elige esta tienda de recogida, se eliminarán los artículos de su pedido</h2>
-      <p class="checkout-modal__description">Los siguientes artículos están disponibles actualmente para recoger en <strong v-text="inventoryDetails.address.name"></strong>.</p>
+      <h2 class="checkout-modal__heading">¡Oh, no! No contamos con algunos artículos en la tienda de tu elección</h2>
+      <p class="checkout-modal__description">Los siguientes artículos no están disponibles actualmente para recoger en <strong v-text="inventoryDetails.address.name"></strong>.</p>
     </span>
     <span v-else>
-      <h2 class="checkout-modal__heading">Algunos de sus artículos no se pueden enviar al código postal <span v-text="inventoryDetails.address.zip"></span></h2>
-      <p>Los siguientes artículos no están disponibles actualmente para su envío a este código postal. Si desea continuar, eliminaremos estos elementos de su pedido.</p>
+      <h2 class="checkout-modal__heading">¡Oh, no! Algunos de los artículos que elegiste nos se pueden enviar al código postal <span v-text="inventoryDetails.address.zip"></span></h2>
+      <p>Estos son los artículos no disponibles para su envío en tu código postal actualmente.</p>
     </span>
     <div class="inventory">
       <article
@@ -36,16 +36,16 @@
         class="btn btn__primary btn__primary--ghost"
         @click="confirm"
       >
-        <span v-if="inventoryDetails.fulfillmentType === 'in_store_pickup'">Retirar artículos y recoger en esta tienda</span>
-        <span v-else>Retire los artículos y envíelos al código postal <span v-text="inventoryDetails.address.zip"></span></span>
+        <span v-if="inventoryDetails.fulfillmentType === 'in_store_pickup'">Eliminar los artículos y recolectar en esta tienda</span>
+        <span v-else>Eliminar los artículos y enviar el resto al código postal <span v-text="inventoryDetails.address.zip"></span></span>
       </button>
       <button
         type="button"
         class="btn btn__primary"
         @click="abort"
       >
-        <span v-if="inventoryDetails.fulfillmentType === 'in_store_pickup'">Elige una tienda diferente</span>
-        <span v-else>Use un código postal diferente</span>
+        <span v-if="inventoryDetails.fulfillmentType === 'in_store_pickup'">Elegir una tienda diferente</span>
+        <span v-else>Usar un código postal diferente</span>
       </button>
     </div>
   </div>
