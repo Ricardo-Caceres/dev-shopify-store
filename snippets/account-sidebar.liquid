@@ -1,7 +1,18 @@
 <div class="account__sidebar">
   {% if customer %}
-    <div class="account__sidebar--header">
+    {%- if customer.tags contains 'customer::new' -%}
+      <div class="account__banner text__medium uppercase is-hidden" ref="annoucementBar">
+        <div class="account__banner-content">
+          {{ 'customer.account.announcement_bar' | prepend: lang_var | t: first_name: customer.first_name }}
+        </div>
 
+        <span class="account__banner-close" @click="closeAnnouncementBar" ref="announcementBarClose">
+          {% include 'icon' with 'close' %}
+        </span>
+      </div>
+    {%- endif -%}
+
+    <div class="account__sidebar--header">
       <h2 class="account__sidebar--title title__large">
         {{ 'customer.account.my_account' | t }}
         <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"class="account__sidebar--title-icon js-open-modal" data-modal-target="#member-modal">
@@ -10,7 +21,9 @@
           <path fill="none" stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="32" stroke="#fff" d="M111.091 155.637h801.818c49.202 0 89.091 39.889 89.091 89.091v0 534.545c0 49.202-39.889 89.091-89.091 89.091v0h-801.818c-49.202 0-89.091-39.889-89.091-89.091v0-534.545c0-49.202 39.889-89.091 89.091-89.091v0z"></path>
         </svg>
       </h2>
+
       <p class="account__sidebar--customer-name js-open-customer-info" ref="sidebarHeaderTrigger" @click="openHeader">{{ 'customer.account.welcome' | t }} {{ customer.name }}</p>
+
       <div class="account__sidebar--customer-info js-customer-info-container" ref="sidebarHeader">
         <h3 class="account__sidebar--id text__medium uppercase">{{ 'customer.account.account_id' | t }}</h3>
         <p class="account__sidebar--email text__small">{{ customer.email }}</p>
@@ -64,12 +77,9 @@
           {{ 'customer.account.communication_preferences' | t }}
         </a>
       </li>
-
     </ul>
   {% else %}
-
     {% section 'membership-sidebar' %}
-
   {% endif %}
 </div>
 
@@ -99,6 +109,7 @@
     {% if customer.metafields.wildfox.qr_mapping_id %}
       <div class="member-modal__qr-code" data-qr-code="{{ customer.metafields.wildfox.qr_mapping_id }}"></div>
     {% endif %}
+
     <div class="member-modal__pay">
       {% if customer.metafields.wildfox.google_wallet_pass and settings.google_pay %}
         <a href="https://pay.google.com/gp/v/save/{{ customer.metafields.wildfox.google_wallet_pass }}" class="member-modal__paylink member-modal__paylink--google" target="_blank">
