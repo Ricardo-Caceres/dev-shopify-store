@@ -8,9 +8,14 @@
     </div>
 
     <div class="store__content">
-      <h3 class="store__title">${ store.name } - ${ store.address.address1 }</h3>
-      <div class="store__today">
-        ${ todayHours }
+      <div class="store__header">
+        <img class="store__new-store" src="{{ 'new-store-icon.png' | asset_url }}" v-if="store.new_store">
+        <div class="store__header--content">
+          <h3 class="store__title">${ store.name } - ${ store.address.address1 }</h3>
+          <div class="store__today">
+            ${ todayHours }
+          </div>
+        </div>
       </div>
 
       <div class="store__actions">
