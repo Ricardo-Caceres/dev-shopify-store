@@ -34,7 +34,6 @@ section.account__main {
   padding-right: 32px;
 
   &::after {
-    content: $icon-chevron-down;
     position: absolute;
     top: 50%;
     transform: translateY(-50%);

@@ -102,7 +102,6 @@
 
     &::after {
       animation: spin 1s linear infinite;
-      content: $icon-spinner;
       color: $color-text;
       font-size: 18px;
       font-family: 'wf' !important;
