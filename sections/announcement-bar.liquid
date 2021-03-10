@@ -2,9 +2,9 @@
   <div class="announcement-bar announcement-bar--{{ section.settings.announcement_text_color }}" style="background-color:{{ section.settings.announcement_bg_color}}">
     <div class="announcement-bar__container">
       {% if customer %}
-        <span class="announcement-bar__left js-message-left logged-in{% if section.settings.hide_left_text %} announcement-bar__mobile--hidden{% endif %}"><i class="info-icon {{ section.settings.announcement_text_color }}">{% include 'icon' with 'info' %}</i>{{ section.settings.announcement_text_logged_in_left }}</span>
-        <span class="announcement-bar__right js-message-right is-hidden logged-in{% if section.settings.hide_right_text %} announcement-bar__mobile--hidden{% endif %}">{{ section.settings.announcement_text_logged_in_right }}<i class="icon icon-x js-close-announcement-bar mobile--hidden {{ section.settings.announcement_text_color }}">{%- include 'icon' with 'close' -%}</i></span>
-        <i class="icon icon-x announcement-bar-close--mobile js-close-announcement-bar-mobile desktop--hidden {{ section.settings.announcement_text_color }}">{%- include 'icon' with 'close' -%}</i>
+        <span class="announcement-bar__left js-message-left logged-in{% if section.settings.hide_left_text %} announcement-bar__mobile--hidden{% endif %}"><i class="info-icon {{ section.settings.announcement_text_color }}">{% render 'icon' with 'info' %}</i>{{ section.settings.announcement_text_logged_in_left }}</span>
+        <span class="announcement-bar__right js-message-right is-hidden logged-in{% if section.settings.hide_right_text %} announcement-bar__mobile--hidden{% endif %}">{{ section.settings.announcement_text_logged_in_right }}<i class="icon icon-x js-close-announcement-bar mobile--hidden {{ section.settings.announcement_text_color }}">{%- render 'icon' with 'close' -%}</i></span>
+        <i class="icon icon-x announcement-bar-close--mobile js-close-announcement-bar-mobile desktop--hidden {{ section.settings.announcement_text_color }}">{%- render 'icon' with 'close' -%}</i>
       {% else %}
         <span class="announcement-bar__left js-message-left logged-out{% if section.settings.hide_left_text %} announcement-bar__mobile--hidden{% endif %}">{{ section.settings.announcement_text_logged_out_left }}</span>
         <span class="announcement-bar__right js-message-right is-hidden logged-out{% if section.settings.hide_right_text %} announcement-bar__mobile--hidden{% endif %}">{{ section.settings.announcement_text_logged_out_right }}</span>
