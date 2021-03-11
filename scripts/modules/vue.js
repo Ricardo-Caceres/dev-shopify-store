@@ -141,13 +141,13 @@
   };
 
   /**
-   * Get the equivalent local time for a time in 'America/New_York'.
+   * Get the equivalent local time for a time in 'America/Mexico_City'.
    * Times coming from wildfox are in EST, but are intended to be
    * applicable to all timezones. For example '9am' is always '9am'
    * regardless of your timezone.
    * @param {Date} date - Original date
    */
-  Vue.filter('shiftTime', (date, timeZone = 'America/New_York') => {
+  Vue.filter('shiftTime', (date, timeZone = 'America/Mexico_City') => {
     return new Date(
       new Date(date).toLocaleString('en-US', { timeZone })
     );
