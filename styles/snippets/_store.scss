@@ -2,7 +2,7 @@
   border: 1px solid $color-neutral2;
   display: grid;
   grid-template-columns: 4.375em 1fr;
-  grid-column-gap: 1.250em;
+  grid-column-gap: 1em;
   padding: 1.250em 0;
   text-align: center;
 
@@ -41,6 +41,20 @@
   &__content {
     font-size: 0.750em;
     padding-right: 1.250em;
+  }
+
+  &__header {
+    display: flex;
+
+    &-content {
+      flex-direction: column;
+    }
+  }
+
+  &__new-store {
+    width: 50px;
+    height: 50px;
+    margin-right: 1em;
   }
 
   &__title {
