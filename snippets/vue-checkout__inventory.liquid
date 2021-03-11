@@ -16,9 +16,9 @@
       >
         <img
           class="item-image"
-          :src="item.image"
+          :src="$options.filters.img_url(item.image, '200x200_crop_center')"
           :alt="item.product.title"
-          v-if="$options.filters.img_url(item.image, '500x500_crop_center')" />
+          v-if="item.image" />
         <div
           class="item-image"
           v-else

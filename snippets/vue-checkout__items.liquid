@@ -22,11 +22,15 @@
         <td class="product__image">
           <div class="product-thumbnail">
             <div class="product-thumbnail__wrapper">
-              <img
-                class="product-thumbnail__image"
-                :src="$options.filters.img_url(item.image, '500x500_crop_center')"
-                :alt="item.product.title"
-              >
+                <img
+                  class="product-thumbnail__image"
+                  :src="$options.filters.img_url(item.image, '500x500_crop_center')"
+                  :alt="item.product.title"
+                  v-if="item.image" />
+                <div
+                  class="product-thumbnail__image"
+                  v-else
+                >{{ 'image' | placeholder_svg_tag }}</div>
             </div>
             <span
               class="product-thumbnail__quantity"
