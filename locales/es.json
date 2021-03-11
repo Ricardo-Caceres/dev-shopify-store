@@ -349,6 +349,7 @@
       "subtitle": "Regístrate para guardar tus direcciones, consultar tus pedidos y pagar fácilmente.",
       "first_name": "Nombre",
       "last_name": "Apellido",
+      "zip": "Código postal",
       "email": "Correo electrónico",
       "password": "Contraseña",
       "password_confirm": "Confirmar contraseña",
