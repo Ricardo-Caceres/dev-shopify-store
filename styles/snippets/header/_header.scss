@@ -308,6 +308,21 @@
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
+
+      @include mq($from: tablet, $until: tablet-w) {
+        position: absolute;
+        height: 3.25em;
+        padding: 0 1em;
+        left: 0;
+        right: 0;
+        bottom: 0.75em;
+      }
+    }
+
+    @include mq($from: tablet, $until: tablet-w) {
+      .header-menu-item__icon:last-child {
+        display: none;
+      }
     }
   }
 
