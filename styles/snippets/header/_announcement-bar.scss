@@ -22,6 +22,20 @@
     @include mq($from: tablet-w) {
       display: flex;
     }
+
+    .info-icon svg {
+      width: 25px;
+      height: 25px;
+      margin-right: 15px;
+    }
+
+    .info-icon.light svg {
+      fill: white;
+    }
+
+    .icon-x.light svg g {
+      stroke: white;
+    }
   }
 
   &__left,
@@ -52,6 +66,9 @@
   }
 
   &__left {
+    display: flex;
+    align-items: center;
+
     @include mq($from: tablet-w) {
       text-align: left;
     }
