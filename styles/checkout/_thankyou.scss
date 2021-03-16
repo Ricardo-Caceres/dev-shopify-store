@@ -25,6 +25,10 @@
       left: 0;
     }
   }
+
+  .full-page-overlay__content:focus {
+    outline: 0 !important;    // removes yellow outline from "order is being processed" notice
+  }
 }
 
 .fulfillment-summary  {
