@@ -30,16 +30,11 @@
       "load_more": "Carga más"
     },
     "password_page": {
-      "opening_soon": "Próximamente",
-      "login_form_heading": "Ingrese a la tienda con contraseña",
-      "login_form_password_label": "Contraseña",
-      "login_form_password_placeholder": "Tu contraseña",
+      "heading_html": "¡Hola!<br/> Estamos en mantenimiento",
+      "subtitle": "En un momento más podrás seguir comprando.",
+      "login_form_password_label": "¿Tienes contraseña para ingresar?",
       "login_form_submit": "Entrar",
-      "signup_form_email_label": "Email",
-      "signup_form_success": "¡Te enviaremos un correo electrónico justo antes de abrir!",
-      "admin_link_html": "¿Eres el propietario de la tienda? <a href=\"\/admin\" class=\"text-link\">Entre aquí<\/a>",
-      "password_link": "Ingresa usando contraseña",
-      "powered_by_shopify_html": "Esta tienda estará impulsada por {{ shopify }}"
+      "admin_link_html": "¿Eres el dueño de la tienda? <a class=\"link\" href=\"\/admin\">Ingresa aquí</a>"
     },
     "social": {
       "share_on_facebook": "Compartir en Facebook",
