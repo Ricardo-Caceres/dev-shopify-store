@@ -54,7 +54,9 @@
     }
   }
 
+  theme.tileSlideshowPreview = new TileSlideshowPreview();
+
   $(() => {
-    theme.tileSlideshowPreview = new TileSlideshowPreview(document.querySelectorAll('.js-product-gallery-tile.is-gallery-candidate'));
+    document.querySelectorAll('.js-product-gallery-tile.is-gallery-candidate').forEach(theme.tileSlideshowPreview.addTile);
   });
 })(jQuery, window.theme = window.theme || {});

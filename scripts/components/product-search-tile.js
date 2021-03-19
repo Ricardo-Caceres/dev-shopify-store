@@ -73,10 +73,6 @@
       }
     },
     mounted() {
-      if (Yotpo) {
-        theme.yotpoApi = theme.yotpoApi || new Yotpo.API(yotpo);
-      }
-
       const data = {
         id: this.hit.id,
         title: this.hit.title,
