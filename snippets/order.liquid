@@ -11,9 +11,9 @@
       {% include 'order__fulfillment' %}
     </div>
     <div class="flex-td fill align-right account__order--buttons">
-      <button type="button" class="btn btn__primary js-reorder">{{ 'customer.account.orders.reorder' | prepend: lang_var | t }}</button>
+      <button type="button" class="btn btn__primary js-reorder">{{ 'customer.account.orders.reorder' | t }}</button>
       <button id="{{ order.name }}" class="btn btn__primary btn-order-details">
-        {{ 'customer.order.order_details' | prepend: lang_var | t }}
+        {{ 'customer.order.order_details' | t }}
         {%- include 'icon' with 'down-arrow' -%}
       </button>
     </div>
@@ -23,9 +23,9 @@
       <div class="flex-td one-sixth">
         <p>
           {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
-            <span class="title">{{ 'customer.order.pick_up_info' | prepend: lang_var | t }}</span>
+            <span class="title">{{ 'customer.order.pick_up_info' | t }}</span>
           {%- elsif order.attributes.fulfillment_type == 'local' -%}
-            <span class="title">{{ 'customer.order.shipping_info' | prepend: lang_var | t }}</span>
+            <span class="title">{{ 'customer.order.shipping_info' | t }}</span>
           {%- endif -%}
           {{ order.shipping_address | format_address }}
           {{ order.shipping_address.phone }}
@@ -33,20 +33,20 @@
       </div>
       <div class="flex-td one-sixth">
         <p>
-          <span class="title">{{ 'general.delivery.delivery_note' | prepend: lang_var | t }}</span>
+          <span class="title">{{ 'general.delivery.delivery_note' | t }}</span>
           <br>{{ order.note }}
         </p>
       </div>
       <div class="flex-td one-sixth">
         <p>
           <span class="title">{{ 'customer.order.order_summary' | prepend: lang_var | t }}</span>
-          <br>{{ 'customer.order.subtotal' | prepend: lang_var | t }}: {{ order_subtotal_price | money }}
-          <br>{{ 'customer.order.shipping' | prepend: lang_var | t }}: {{ order_shipping_price | money }}
-          <br><br><span>{{ 'customer.order.total' | prepend: lang_var | t }}: {{ order_total_price | money }}</span>
+          <br>{{ 'customer.order.subtotal' | t }}: {{ order_subtotal_price | money }}
+          <br>{{ 'customer.order.shipping' | t }}: {{ order_shipping_price | money }}
+          <br><br><span>{{ 'customer.order.total' | t }}: {{ order_total_price | money }}</span>
         </p>
       </div>
       <div class="flex-td one-half align-right">
-        <a href="{{ settings.contact_url }}" class="btn btn__feature">{{ 'customer.account.problems_questions' | prepend: lang_var | t }}</a>
+        <a href="{{ settings.contact_url }}" class="btn btn__feature">{{ 'customer.account.problems_questions' | t }}</a>
       </div>
     </div>
     <div class="account__order-items flex-table">

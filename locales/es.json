@@ -883,7 +883,8 @@
   "date_formats": {
     "delivery_date": "%a %d %b, %Y",
     "ordered_at_date": "%b %d, %Y",
-    "order_delivery_date": "%A, %d de %B"
+    "order_delivery_date": "%A, %d de %B",
+    "order_month": "%^b"
   },
   "recipes": {
     "title": "Recetas",
