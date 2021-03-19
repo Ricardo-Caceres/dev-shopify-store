@@ -310,12 +310,8 @@
       pointer-events: auto;
 
       @include mq($from: tablet, $until: tablet-w) {
-        position: absolute;
-        height: 3.25em;
-        padding: 0 1em;
-        left: 0;
-        right: 0;
-        bottom: 0.75em;
+        grid-area: nav;
+        margin-bottom: 1em;
       }
     }
 
