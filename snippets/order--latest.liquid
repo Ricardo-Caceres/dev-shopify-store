@@ -9,7 +9,7 @@
     <div class="latest-order__info">
       <p>
         <span>{{ 'customer.latest_order.order' | t }}{{ order.name }}</span>
-        <br>{{ 'customer.latest_order.placed' | t }}{{ order.created_at | date: "%b. %e, %Y" }}
+        <br>{{ 'customer.latest_order.placed' | t }}{{ order.created_at | date: format: "ordered_at_date" }}
         <br>{{ 'customer.latest_order.status' | t }}{% include 'order__status' %}
       </p>
       <p class="price">{{ order_total_price | money }}</p>
@@ -23,6 +23,7 @@
           </p>
           <p>
             <span>{{ 'customer.latest_order.hours' | t }}</span>
+            <!-- {{ order.attributes }} -->
             <!-- TODO: Store hours -->
             <br>{{ 'customer.latest_order.date' | t }}
             <br>{{ 'customer.latest_order.time' | t }}

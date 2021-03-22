@@ -39,7 +39,7 @@
       </div>
       <div class="flex-td one-sixth">
         <p>
-          <span class="title">{{ 'customer.order.order_summary' | prepend: lang_var | t }}</span>
+          <span class="title">{{ 'customer.order.order_summary' | t }}</span>
           <br>{{ 'customer.order.subtotal' | t }}: {{ order_subtotal_price | money }}
           <br>{{ 'customer.order.shipping' | t }}: {{ order_shipping_price | money }}
           <br><br><span>{{ 'customer.order.total' | t }}: {{ order_total_price | money }}</span>
