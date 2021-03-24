@@ -72,15 +72,8 @@
   }
 
   const updateStepContent = function() {
-    const thankYouMsg = `
-      <p class="thank-you__message">
-        Gracias por comprar en MeatMe. Recibirá un correo electrónico de confirmación con su número de pedido en breve.
-      </p>
-    `
-
     $('.fulfillment-summary-wrapper').insertAfter('.content-box:first-child');
     $('[data-step="thank-you"] .step__footer').replaceWith($('[data-step="thank-you"] ~ .step__footer'));
-    $(thankYouMsg).insertAfter('.section__header.os-header');
 
     if (document.querySelector('.subscriber-confirmed')) {
       $('.subscriber-confirmed').insertAfter('.section__header.os-header');
