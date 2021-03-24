@@ -144,20 +144,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Delicioso<br>y nutritivo",
-              "image": "shopify:\/\/shop_images\/80261-154-postas-trucha-salmonada-crudo-opt_x2000.progressive_db15c7ca-53e1-4316-a61c-036e0c23c3ac.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/salmon?sort=shopify_products_metaprice_asc",
-              "button_text": "Ver Salmón",
+              "title": "Favoritos de Cerdo",
+              "image": "shopify:\/\/shop_images\/80510-Panceta_de_Cerdo_Pork_Belly_crudo-opt_31b2c098-1fef-48d3-859e-557ee8c4ac67.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/mas-vendidos-cerdo",
+              "button_text": "Ver más",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "¿Se te antoja<br>una mariscada?",
-              "image": "shopify:\/\/shop_images\/80236-129-almeja-blanca-del-pacifico-crudo-opt_980x1152_62602593-7e12-49d5-bec1-df393a4eeab5.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/mariscos?sort=shopify_products_metaprice_asc",
-              "button_text": "Ver Mariscos",
+              "title": "Platillos Listos favoritos",
+              "image": "shopify:\/\/shop_images\/80192-83_-_Carne_al_Pastor-receta.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/mas-vendidos-platillos-listos?sort=shopify_products_metaprice_desc",
+              "button_text": "Ver más",
               "button_style": ""
             }
           }
@@ -176,15 +176,15 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "Disfruta de nuestra calidad y precios bajos en los mejores cortes",
+              "heading": "Conoce aquí nuestros productos de Res más vendidos",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ordena aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/grandes-cortes-para-un-gran-asado?sort=shopify_products_metaprice_asc",
+              "button_text": "Ver cortes",
+              "button_link": "https:\/\/meatme.mx\/collections\/mas-vendidos-res?sort=shopify_products_metaprice_desc",
               "button_style": ""
             }
           }
@@ -194,8 +194,8 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/cortes4mar_4.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/cortes4mar-mobile.jpg",
+          "background_image": "shopify:\/\/shop_images\/res22mar_2.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/res22mar_2mob.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -213,10 +213,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "El Pollo nunca puede faltar",
-          "featured_collection": "aves",
-          "button_link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
-          "button_text": "Comprar",
+          "title": "¡Más sabor por menos dinero!",
+          "featured_collection": "carruselpreciosbajosmeatme",
+          "button_link": "https:\/\/meatme.mx\/collections\/precios-bajos-meatme%C2%AE?sort=shopify_products_recently_ordered_count_desc",
+          "button_text": "Ir a precios bajos",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
@@ -793,10 +793,10 @@
         "type": "announcement-bar",
         "settings": {
           "announcement_bar": true,
-          "announcement_text_logged_in_right": "",
-          "announcement_text_logged_in_left": "<p>A partir del 15 de enero miembros nuevos y ya registrados obtendrán 3 envíos gratis.<\/p>",
-          "announcement_text_logged_out_right": "<p><a href=\"https:\/\/meatme.mx\/account\/login?return_url=%2Faccount\" title=\"https:\/\/meatme.mx\/account\/login?return_url=%2Faccount\"><strong>Regístrate aquí o inicia sesión<\/strong><\/a><strong> para aprovechar tu beneficio.<\/strong><\/p>",
-          "announcement_text_logged_out_left": "<p>A partir del 15 de enero miembros nuevos y ya registrados obtendrán 3 envíos gratis.<\/p>",
+          "announcement_text_logged_in_right": "<p>¡Recuerda que tus primeros 3 envíos son gratis!<\/p>",
+          "announcement_text_logged_in_left": "",
+          "announcement_text_logged_out_right": "",
+          "announcement_text_logged_out_left": "<p><a href=\"https:\/\/meatme.mx\/account\/login?return_url=%2Faccount\" title=\"Inicia sesión o crea tu cuenta en meatme.mx\">Crea tu cuenta mymeatme® o inicia sesión<\/a> y recibe tus primeros 3 envíos gratis<\/p>",
           "announcement_text_color": "light",
           "announcement_bg_color": "#7b1b21",
           "hide_right_text": false,
@@ -841,7 +841,7 @@
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "Tus recetas de cuaresma no serían lo mismo sin Pescados meatme®",
+              "heading": "Encuentra los favoritos de Cuaresma de nuestros clientes",
               "style": "hero"
             }
           },
@@ -849,7 +849,7 @@
             "type": "button",
             "settings": {
               "button_text": "Ver opciones",
-              "button_link": "https:\/\/meatme.mx\/collections\/pescados?sort=shopify_products_metaprice_asc",
+              "button_link": "https:\/\/meatme.mx\/collections\/mas-vendidos-pescados?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
           }
@@ -859,8 +859,8 @@
           "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/pescados4mar.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/pescados4mar-mobile.jpg",
+          "background_image": "shopify:\/\/shop_images\/mariscos22mar_2.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/mariscos22mar_2mob.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -877,15 +877,15 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "Para chuparse los dedos",
+              "heading": "¿Cuáles son nuestros productos de cerdo más vendidos?",
               "style": "hero"
             }
           },
           "1601568734154-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ir a Costillas",
-              "button_link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Decúbrelo aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/mas-vendidos-cerdo",
               "button_style": ""
             }
           }
@@ -895,8 +895,8 @@
           "1601568734154-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/costillas4mar.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/costillas4mar-mobile.jpg",
+          "background_image": "shopify:\/\/shop_images\/cerdo22mar-opt.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/cerdo22mar-mob.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -982,7 +982,7 @@
             "settings": {
               "title": "Picañas",
               "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/picanas-para-toda-ocasion?sort=shopify_products_metaprice_desc",
+              "link": "https:\/\/meatme.mx\/collections\/picanas-para-toda-ocasion?sort=shopify_products_recently_ordered_count_desc",
               "icon": "bbq"
             }
           },
@@ -1110,10 +1110,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Camarones de todos los tamaños para tus platillos",
-          "featured_collection": "camaron",
-          "button_link": "https:\/\/meatme.mx\/collections\/camaron?sort=shopify_products_metaprice_asc",
-          "button_text": "Pídelos aquí",
+          "title": "Acompaña tu asado",
+          "featured_collection": "mas-vendidos-acompanamientos",
+          "button_link": "https:\/\/meatme.mx\/collections\/mas-vendidos-acompanamientos?sort=shopify_products_recently_ordered_count_desc",
+          "button_text": "Ir a acompañamientos",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
@@ -1129,8 +1129,8 @@
       "1597412081240",
       "1612793802ecd774a8",
       "1575391948725",
-      "1606759540eadcb845",
-      "1601568734154"
+      "1601568734154",
+      "1606759540eadcb845"
     ]
   }
 }
