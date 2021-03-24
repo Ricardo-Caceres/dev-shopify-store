@@ -2,6 +2,9 @@
   .field__input-btn,
   .step__footer__continue-btn {
     @extend .btn__primary;
+    text-transform: capitalize;
+    font-size: 0.95em;
+    padding: 1em;
   }
 
   .step__footer__previous-link {
