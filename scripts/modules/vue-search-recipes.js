@@ -55,7 +55,6 @@
           this.helper.search();
         },
         loadMore() {
-          this.helper.setQueryParameter('hitsPerPage', 6);
           this.helper.nextPage();
           this.helper.search();
         }

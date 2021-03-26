@@ -12,7 +12,7 @@
       yotpoLoaded.resolve();
     } else if (window.yotpo && window.yotpo.callbacks && window.yotpo.callbacks.ready) {
       window.yotpo.callbacks.ready.push(function() {
-          yotpoLoaded.resolve();
+        yotpoLoaded.resolve();
       });
     } else {
       setTimeout(checkYotpo, 1000);
@@ -41,8 +41,6 @@
     // ------------------------------
 
     run() {
-      theme.yotpoApi = theme.yotpoApi || new Yotpo.API(yotpo);
-
       this.buildModalReviews();
     }
 
@@ -129,12 +127,12 @@
           modalContentInner.innerHTML = content;
 
           if(theme.shopify_customer) {
-            theme.yotpoApi.instance.callbacks.ready.push(() => {
+            window.yotpo.callbacks.ready.push(() => {
               this.setUsernameEmail(modalContentInner);
             });
           }
 
-          theme.yotpoApi.refreshWidgets();
+          window.yotpo.refreshWidgets();
         }
         theme.modal.showModal(`product-tile__review-box-${productId}`);
       })
