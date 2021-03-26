@@ -238,6 +238,7 @@
           { key: 'window_start_time', value: String(this.selectedWindow.start_timestamp) },
           { key: 'window_end_time', value: String(this.selectedWindow.end_timestamp) },
           { key: 'window_expiration', value: String(this.selectedWindow.expiration_timestamp) },
+          { key: 'formatted_hours', value: this.$options.filters.formattedHours(this.store.hours) },
         ],
         email: this.customer ? this.customer.email : email,
         note: this.noteEnabled ? this.note : '',
