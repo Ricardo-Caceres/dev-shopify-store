@@ -22,7 +22,6 @@
             {{- 'cart.fulfillment.delivery_balance_html' | t: balance: balance -}}
           </div>
           <div class="cart-fulfillment-type__location">{{ 'cart.fulfillment.deliver_to_home' | t }}</div>
-          <div class="cart-fulfillment-type__price">({{ 'cart.fulfillment.free' | t }})</div>
         </label>
         <span class="cart-fulfillment-type__progress" v-bind:style="{ transform: `scaleX(${threshold_progress})` }"></span>
       </div>

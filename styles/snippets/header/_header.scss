@@ -23,13 +23,12 @@
   ;
   padding-top: 0.625em;
   padding-bottom: 0;
-  height: $header_height_mobile;
+  height: var(--site-header-height);
   box-sizing: border-box;
 
   @include mq($from: tablet) {
     grid-gap: 0.875em;
     row-gap: 0.75em;
-    height: $header_height_tablet;
     grid-template-areas:
       "logo . search trade account cart"
       "nav nav nav nav nav nav"
@@ -39,7 +38,6 @@
 
   @include mq($from: laptop) {
     padding: 0;
-    height: $header_height_desktop;
     grid-template-areas:
       "logo nav search trade account cart"
     ;
@@ -211,6 +209,10 @@
 
   &__cart {
     grid-area: cart;
+
+    @include mq($from: laptop) {
+      margin-right: 1em;
+    }
 
     .header-menu-item__copy {
       display: block;

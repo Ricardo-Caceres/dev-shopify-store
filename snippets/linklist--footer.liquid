@@ -17,6 +17,11 @@
           </a>
         </li>
       {%- endfor -%}
+      {%- if forloop.first -%}
+        <li class="footer-nav__item">
+          <img class="logo" src="{{ 'footer_logo.png' | asset_url }}" />
+        </li>
+      {%- endif -%}
     </ul>
   </div>
 {%- endfor -%}

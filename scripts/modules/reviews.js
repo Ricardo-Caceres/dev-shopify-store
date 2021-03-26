@@ -1,20 +1,39 @@
 ((theme, $, Yotpo) => {
+
+  var yotpoLoaded = $.Deferred();
+
+  /**
+   * Checks for yotpo and resolves promise if its ready
+   * Will attempt to hook into yotpo callback if they are available
+   * If not it will try again later
+   */
+  function checkYotpo() {
+    if(window.yotpo && window.yotpo.initialized) {
+      yotpoLoaded.resolve();
+    } else if (window.yotpo && window.yotpo.callbacks && window.yotpo.callbacks.ready) {
+      window.yotpo.callbacks.ready.push(function() {
+          yotpoLoaded.resolve();
+      });
+    } else {
+      setTimeout(checkYotpo, 1000);
+    }
+  }
+
+  checkYotpo();
+
   class Reviews {
     constructor(data, triggerClass, modal, productTile) {
-      if(Yotpo) {
-        theme.yotpoApi = theme.yotpoApi || new Yotpo.API(yotpo);
-        this.data = data;
-        this.triggerClass = triggerClass;
-        this.yotpoAPIKey = 'JFUcOzpzWT57kptH4XGwiYWt112oGxZcMfV8kbP6';
-        this.productTile = productTile;
-        this.productTiles = '';
-        this.getProductTile = '';
-        this.productRatings = '';
-        this.trigger = '';
-        this.modal = modal;
+      this.data = data;
+      this.triggerClass = triggerClass;
+      this.yotpoAPIKey = 'JFUcOzpzWT57kptH4XGwiYWt112oGxZcMfV8kbP6';
+      this.productTile = productTile;
+      this.productTiles = '';
+      this.getProductTile = '';
+      this.productRatings = '';
+      this.trigger = '';
+      this.modal = modal;
 
-        this.run();
-      }
+      yotpoLoaded.done(this.run.bind(this));
     }
 
     // ------------------------------
@@ -22,6 +41,8 @@
     // ------------------------------
 
     run() {
+      theme.yotpoApi = theme.yotpoApi || new Yotpo.API(yotpo);
+
       this.buildModalReviews();
     }
 
@@ -80,7 +101,7 @@
           }
         }
 
-        const modalContent = this.productTile.querySelector('.js-product-tile-review');
+        const modalContent = document.querySelector(`div[data-modal-index="product-tile__review-box-${productId}"]`);
 
         const yotpoMainWidget = `
           <div class="yotpo yotpo-main-widget"
@@ -120,10 +141,11 @@
     }
 
     setUsernameEmail(container) {
-      const username = container.querySelector('.name-input .y-input');
-      const email = container.querySelector('.email-input .y-input');
-      username.value = theme.shopify_customer.name;
-      email.value = theme.shopify_customer.email;
+      const usernameFields = container.querySelectorAll('.name-input .y-input');
+      const emailFields = container.querySelectorAll('.email-input .y-input');
+
+      usernameFields.forEach(usernameField => usernameField.value = theme.shopify_customer.name);
+      emailFields.forEach(emailField => emailField.value = theme.shopify_customer.email);
     }
   }
 

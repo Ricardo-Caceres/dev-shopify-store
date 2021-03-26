@@ -17,12 +17,12 @@
     right: auto;
     bottom: auto;
     left: 50%;
-    top: $header_height_tablet;
+    top: var(--site-header-bottom);
     opacity: 0;
     z-index: -3;
     background: transparent;
     width: 100%;
-    max-height: calc(100% - #{$header_height_tablet});
+    max-height: calc(100% - var(--site-header-bottom));
     transform: translate(-50%, -10%);
 
     &.is-open {
@@ -42,11 +42,6 @@
         filter: invert(100%);
       }
     }
-  }
-
-  @include mq($from: laptop) {
-    top: $header_height_desktop;
-    max-height: calc(100% - #{$header_height_desktop});
   }
 
   &__container {
@@ -263,23 +258,6 @@
       g,
       path {
         stroke: $color-white;
-      }
-    }
-  }
-}
-
-body {
-  &.user-logged-in.user-hidden-announcement,
-  .js-stuck {
-    .mega-menu {
-      @include mq($from: tablet) {
-        top: $header_height_tablet !important; //needed to override js style
-        max-height: calc(100% - #{$header_height_tablet}) !important; //needed to override js style
-      }
-
-      @include mq($from: laptop) {
-        top: $header_height_desktop !important; //needed to override js style
-        max-height: calc(100% - #{$header_height_desktop}) !important; //needed to override js style
       }
     }
   }

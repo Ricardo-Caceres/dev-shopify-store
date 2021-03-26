@@ -1,24 +1,14 @@
 .header-search-results {
   position: fixed;
   font-size: 1rem;
-  top: $header_height_mobile;
+  top: var(--site-header-bottom);
   left: 0;
-  max-height: calc(100% - #{$header_height_mobile});
+  max-height: calc(100% - var(--site-header-bottom));
   width: 100%;
   background-color: $color-white;
   color: $color-black;
-  overflow: scroll;
+  overflow: auto;
   z-index: -3; // Appear behind the cart flyout
-
-  @include mq($from: tablet) {
-    top: $header_height_tablet;
-    max-height: calc(100% - #{$header_height_tablet});
-  }
-
-  @include mq($from: laptop) {
-    top: $header_height_desktop;
-    max-height: calc(100% - #{$header_height_desktop});
-  }
 
   &__inner {
     @include wrapper;
