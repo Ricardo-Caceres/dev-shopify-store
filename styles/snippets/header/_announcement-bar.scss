@@ -16,6 +16,8 @@
   }
 
   &__container {
+    padding: 10px;
+
     @include wrapper;
     display: flow-root;
 
@@ -66,16 +68,11 @@
   }
 
   &__left {
-    margin-top: 10px;
     display: flex;
     align-items: baseline;
 
     @include mq($from: tablet-w) {
       text-align: left;
-    }
-
-    p {
-      margin-top: 0;
     }
   }
 
