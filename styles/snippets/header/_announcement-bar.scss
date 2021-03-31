@@ -66,11 +66,16 @@
   }
 
   &__left {
+    margin-top: 10px;
     display: flex;
-    align-items: center;
+    align-items: baseline;
 
     @include mq($from: tablet-w) {
       text-align: left;
+    }
+
+    p {
+      margin-top: 0;
     }
   }
 
