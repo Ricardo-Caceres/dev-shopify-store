@@ -8,8 +8,8 @@
     constructor() {
       this._inventory_store = {};
 
-      if(theme.customer.cart_store_id) {
-        this.getInventory(theme.customer.cart_store_id);
+      if(theme.customer.store_id) {
+        this.getInventory(theme.customer.store_id);
       }
     }
 

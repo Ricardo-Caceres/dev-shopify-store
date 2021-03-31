@@ -7,7 +7,6 @@
    * @property {String} zip - The zip code the user enters in the trade area, setting this value updates the
    * store for the zip code and store id
    * @property {Object} store - The store assigned to the user based on their zip code
-   * @property {Number} cart_store_id - The store id that the user will be delivering or picking up their order from.
    * This could be different from store if the user is picking up from a store that is not for their zip code.
    */
   class Customer {
@@ -16,8 +15,6 @@
 
       const store = theme.cart.content.attributes.store
       this._store = store ? JSON.parse(store) : null;
-
-      this._store_id = theme.cart.content.attributes.store_id;
 
       this._restoreCartAttributes();
     }
@@ -34,16 +31,8 @@
       return this._store;
     }
 
-    get cart_store_id() {
-      return this._store_id;
-    }
-
-    set cart_store_id(value) {
-      this._store_id = value;
-
-      theme.cart.updateAttributes({
-        store_id: value || ''
-      });
+    get store_id() {
+      return this.store && this.store.id;
     }
 
     /**
@@ -73,11 +62,9 @@
      */
     _setStore(store) {
       this._store = store;
-      this._store_id = store ? store.id : null;
 
       return theme.cart.updateAttributes({
         store: store ? JSON.stringify(store) : '',
-        store_id: this.cart_store_id || ''
       });
     }
 
@@ -107,7 +94,7 @@
      */
     _restoreCartAttributes() {
       const local_zip = localStorage.getItem(LOCALSTORAGE_USER_ZIP);
-      if (local_zip && (!this.zip || !this.store || !this.cart_store_id)) {
+      if (local_zip && (!this.zip || !this.store)) {
         this.zip = local_zip;
         return;
       }

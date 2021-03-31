@@ -65,6 +65,7 @@
         'isGift',
         'note',
         'shippingAddress',
+        'store',
       ],
       loading: false,
     }

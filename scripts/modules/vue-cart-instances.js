@@ -37,7 +37,7 @@
     },
     computed: {
       checkout_enabled() {
-        return this.customer.cart_store_id;
+        return this.customer.store_id;
       }
     }
   }
