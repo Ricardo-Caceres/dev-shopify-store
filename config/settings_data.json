@@ -144,20 +144,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Favoritos de Cerdo",
-              "image": "shopify:\/\/shop_images\/80510-Panceta_de_Cerdo_Pork_Belly_crudo-opt_31b2c098-1fef-48d3-859e-557ee8c4ac67.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/mas-vendidos-cerdo",
-              "button_text": "Ver más",
+              "title": "La mejor variedad",
+              "image": "shopify:\/\/shop_images\/80231-124_-_Camaron_Crudo_51_60_sin_cola_crudo_opt_5421536d-2263-4217-aa64-41eba42117f5.png",
+              "link": "https:\/\/meatme.mx\/collections\/camaron?sort=shopify_products_metaprice_asc",
+              "button_text": "Pídelos aquí",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Platillos Listos favoritos",
-              "image": "shopify:\/\/shop_images\/80192-83_-_Carne_al_Pastor-receta.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/mas-vendidos-platillos-listos?sort=shopify_products_metaprice_desc",
-              "button_text": "Ver más",
+              "title": "Jugosas y deliciosas",
+              "image": "shopify:\/\/shop_images\/HAMBURGUESA-opt.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
+              "button_text": "Pruébalas",
               "button_style": ""
             }
           }
@@ -176,15 +176,15 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "Conoce aquí nuestros productos de Res más vendidos",
+              "heading": "Prende el carbón y disfruta de un delicioso asado",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver cortes",
-              "button_link": "https:\/\/meatme.mx\/collections\/mas-vendidos-res?sort=shopify_products_metaprice_desc",
+              "button_text": "Compra aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/res-asado?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
           }
@@ -194,8 +194,8 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/res22mar_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/res22mar_2mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/asado-29mar.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/asado-29mar_mob.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -213,10 +213,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "¡Más sabor por menos dinero!",
-          "featured_collection": "carruselpreciosbajosmeatme",
-          "button_link": "https:\/\/meatme.mx\/collections\/precios-bajos-meatme%C2%AE?sort=shopify_products_recently_ordered_count_desc",
-          "button_text": "Ir a precios bajos",
+          "title": "Perfectos para tus asados",
+          "featured_collection": "acompanamientos",
+          "button_link": "https:\/\/meatme.mx\/collections\/acompanamientos",
+          "button_text": "Comprar",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
@@ -841,15 +841,15 @@
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "Encuentra los favoritos de Cuaresma de nuestros clientes",
+              "heading": "En meatme® la vida es más sabrosa, compruébalo",
               "style": "hero"
             }
           },
           "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver opciones",
-              "button_link": "https:\/\/meatme.mx\/collections\/mas-vendidos-pescados?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Compra aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
           }
@@ -859,8 +859,8 @@
           "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/mariscos22mar_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/mariscos22mar_2mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/mariscos29mar.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/mariscos29mar-mob.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -877,15 +877,15 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "¿Cuáles son nuestros productos de cerdo más vendidos?",
+              "heading": "Prueba nuestras costillas",
               "style": "hero"
             }
           },
           "1601568734154-2": {
             "type": "button",
             "settings": {
-              "button_text": "Decúbrelo aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/mas-vendidos-cerdo",
+              "button_text": "Conócelas",
+              "button_link": "https:\/\/meatme.mx\/collections\/costillas",
               "button_style": ""
             }
           }
@@ -895,8 +895,8 @@
           "1601568734154-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/cerdo22mar-opt.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/cerdo22mar-mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/costillas4mar.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/costillas4mar-mobile.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -1110,10 +1110,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Acompaña tu asado",
-          "featured_collection": "mas-vendidos-acompanamientos",
-          "button_link": "https:\/\/meatme.mx\/collections\/mas-vendidos-acompanamientos?sort=shopify_products_recently_ordered_count_desc",
-          "button_text": "Ir a acompañamientos",
+          "title": "Delicioso y nutritivo",
+          "featured_collection": "salmon",
+          "button_link": "https:\/\/meatme.mx\/collections\/salmon?sort=shopify_products_metaprice_asc",
+          "button_text": "Ver Salmón",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
