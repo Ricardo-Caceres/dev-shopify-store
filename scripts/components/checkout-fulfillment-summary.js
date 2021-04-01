@@ -26,7 +26,7 @@
       return this.fulfillmentType == 'in_store_pickup';
     },
     fulfillmentName() {
-      return this.isPickup ? 'ser recogido' : 'la entrega';
+      return this.isPickup ? 'ser recolectado' : 'la entrega';
     },
     date() {
       return this.startDate.toLocaleDateString('es-MX', { dateStyle: 'full' });
