@@ -102,10 +102,6 @@
 
     a {
       font-weight: 400 !important;
-
-      @include mq($from: tablet-w) {
-        margin-left: 10px;
-      }
     }
 
   }

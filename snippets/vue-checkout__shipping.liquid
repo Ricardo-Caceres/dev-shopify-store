@@ -99,8 +99,7 @@
               </template>
             </window-picker>
             <div class="fulfillment__message" v-if="isPickup && selectedWindow">
-              <p>Su pedido debe recogerse en un plazo de 7 días.</p>
-              <a href="/pages/faq" target="_blank" class="link">Aprende más</a>
+              <p>Conoce más sobre recolección en tienda <a href="/pages/faq" target="_blank" class="link">aquí.</a></p>
             </div>
             {%- unless customer -%}
               <p class="window-picker__sign-up-promo" v-if="!isPickup">Obtenga 3 entregas gratis cuando se registre para obtener una <a href="https://meatme-mx.myshopify.com/pages/como-comprar" target="_blank">cuenta de Meat Me.</a></p>
