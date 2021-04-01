@@ -244,6 +244,14 @@
         lineItems: this.mappedLineItems,
         shippingAddress: shippingAddress,
       };
+
+      if (this.customer) {
+        data.customAttributes.push({
+          key: 'logged_in',
+          value: 'user_logged_in',
+        });
+      }
+
       $.ajax('/apps/meat-me/checkout', {
         data: JSON.stringify(data),
         contentType: 'application/json',
