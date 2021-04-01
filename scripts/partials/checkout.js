@@ -89,7 +89,7 @@
       }
       mapMarkerData = mapMarkerData.map(function (data) {
         if (data.type === 'shipping') {
-          data.title = 'Dirección de Entrega';
+          data.title = 'Dirección de Recolección';
           data.label = `Meat Me - ${store.name}`;
           data.position.lat = store.location.latitude;
           data.position.lng = store.location.longitude;
