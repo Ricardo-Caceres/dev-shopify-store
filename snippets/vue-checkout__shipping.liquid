@@ -43,15 +43,6 @@
             <div class="shipping-address-form">
               <div class="shipping-address-form__wrapper">
                 <form-input
-                  v-if="!customer"
-                  :type="'email'"
-                  :id="'ShippingEmail'"
-                  :label="'Correo electrónico'"
-                  :validation="$v.shippingAddress.email"
-                  :messages="{ format: 'El correo no es válido' }"
-                  v-model.trim.lazy="$v.shippingAddress.email.$model"
-                />
-                <form-input
                   :id="'ShippingFirstName'"
                   :label="'Nombre'"
                   :validation="$v.shippingAddress.firstName"
@@ -62,6 +53,15 @@
                   :label="'Apellido'"
                   :validation="$v.shippingAddress.lastName"
                   v-model.trim.lazy="$v.shippingAddress.lastName.$model"
+                />
+                <form-input
+                  v-if="!customer"
+                  :type="'email'"
+                  :id="'ShippingEmail'"
+                  :label="'Correo electrónico'"
+                  :validation="$v.shippingAddress.email"
+                  :messages="{ format: 'El correo no es válido' }"
+                  v-model.trim.lazy="$v.shippingAddress.email.$model"
                 />
                 <form-input
                   :type="'tel'"

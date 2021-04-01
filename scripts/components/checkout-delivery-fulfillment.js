@@ -54,7 +54,12 @@
   };
 
   const mounted = function() {
+    this.address.country = 'MX';
     theme.promises.map_loader.then(() => this.initAutocomplete());
+  };
+
+  const updated = function() {
+    this.address.country = 'MX';
   };
 
   const methods = {
@@ -173,6 +178,6 @@
     }
   };
 
-  Vue.component(id, { props, data, computed, watch, mounted, validations, methods, template });
+  Vue.component(id, { props, data, computed, watch, mounted, updated, validations, methods, template });
 
 })(window.theme);
