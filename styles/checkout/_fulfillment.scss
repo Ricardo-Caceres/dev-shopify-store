@@ -41,7 +41,13 @@
   .fulfillment-option__title {
     @include mq($until: tablet-w) {
       display: block;
-      font-size: 1.112em;
+      font-size: 1.2em;
+    }
+    @include mq($until: mobile-w) {
+      font-size: 0.8em;
+    }
+    @include mq($until: 430px) {
+      font-size: 0.69em;
     }
   }
 
