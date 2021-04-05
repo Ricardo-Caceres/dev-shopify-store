@@ -768,7 +768,7 @@
   "checkout": {
     "unavailable": "No hay ventanas disponibles para la entrega.",
     "return_to_cart": "Volver al carrito",
-    "price_notice": "Por favor, ten en cuenta que algunos de nuestros productos son de peso variable, esto significa que te haremos una reserva temporal en tu tarjeta por una cantidad mayor a tu total. Una vez que los productos se envíen, el cargo a tu tarjeta se actualizará y cobraremos únicamente el valor del peso exacto de los productos de tu orden. El cargo final aparecerá en tu estado de cuenta con el nombre de CONEKTA o PayPal.",
+    "price_notice": "Por favor, ten en cuenta que algunos de nuestros productos son de peso variable, esto significa que te haremos una reserva temporal en tu tarjeta por una cantidad mayor a tu total. Una vez que los productos se envíen, el cargo a tu tarjeta se actualizará y cobraremos únicamente el valor del peso exacto de los productos de tu orden. El cargo final aparecerá en tu estado de cuenta con el nombre de MEATMESTP o MEATMEPP.",
     "show_order_summary": "Mostrar resumen de pedido",
     "hide_order_summary": "Ocultar resumen de pedido",
     "label": {
