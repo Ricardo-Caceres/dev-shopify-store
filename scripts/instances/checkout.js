@@ -136,7 +136,7 @@
         const inventory = data.inventory.reduce((inventory, product) => ({ ...inventory, [product.product_id]: product }), {});
         this.inventoryProblems = this.checkout.line_items.filter(item => {
           const quantities = item.properties?._bundle_product_ids ? JSON.parse(item.properties._bundle_product_ids).map(item => ({ ...item, quantity: (item.qty || item.quantity) })) : [item];
-          return quantities.some(({ product_id, quantity, requires_shipping }) => requires_shipping && !(product_id in inventory && quantity <= inventory[product_id].quantity));
+          return quantities.some(({ product_id, quantity }) => !(product_id in inventory && quantity <= inventory[product_id].quantity));
         }).map(item => ({ ...item, quantity: item.product_id in inventory ? inventory[item.product_id].quantity : 0 }));
         if (!this.inventoryProblems.length) {
           promise.resolve();

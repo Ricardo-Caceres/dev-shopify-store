@@ -25,7 +25,7 @@
     && keys.every(key => key in theme.checkout.attributes
   );
 
-  if (!theme.checkout || !theme.checkout.line_items.length || !verifyAttributes(['store_id', '_user_location'])) {
+  if (!theme.checkout || !theme.checkout.line_items.length || !verifyAttributes(['_user_location'])) {
     window.location.href = cartUrl;
   }
 
