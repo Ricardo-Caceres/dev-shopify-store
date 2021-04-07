@@ -10,7 +10,7 @@
 
   const methods = {
     productPrice(item) {
-      return item.properties._price || item.final_price;
+      return item.properties._display_price || item.final_price;
     },
     productWeight(product) {
       const weights = [];

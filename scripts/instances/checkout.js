@@ -144,7 +144,7 @@
       });
     },
     getItemPrice(item) {
-      return Number(item.properties._price || item.final_price);
+      return Number(item.properties._display_price || item.final_price);
     }
   };
 
