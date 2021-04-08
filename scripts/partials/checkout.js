@@ -2,6 +2,7 @@
 
   const cartUrl = '/cart';
   const customCheckoutUrl = '/pages/checkout';
+  const homepageUrl = '/';
 
   try {
     window.sessionStorage.removeItem('checkout_redirect')
@@ -25,8 +26,10 @@
     && keys.every(key => key in theme.checkout.attributes
   );
 
-  if (!theme.checkout || !theme.checkout.line_items.length || !verifyAttributes(['store_id', '_user_location'])) {
+  if (!theme.checkout || !verifyAttributes(['_user_location'])) {
     window.location.href = cartUrl;
+  } else if (!theme.checkout.line_items.length) {
+    window.location.href = homepageUrl;
   }
 
   const updateLinkUrl = (query, url) => {
