@@ -56,6 +56,7 @@
 
   const mounted = function() {
     theme.promises.map_loader.then(() => this.initAutocomplete());
+    this.address.country = 'MX';
   };
 
   const methods = {
