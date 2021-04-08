@@ -49,17 +49,13 @@
       if (show && this.address.id !== null) {
         Object.keys(this.autofillMapping).forEach(key => this.address[key] = null);
         this.address.phone = null;
+        this.address.country = 'MX';
       }
     }
   };
 
   const mounted = function() {
-    this.address.country = 'MX';
     theme.promises.map_loader.then(() => this.initAutocomplete());
-  };
-
-  const updated = function() {
-    this.address.country = 'MX';
   };
 
   const methods = {
@@ -178,6 +174,6 @@
     }
   };
 
-  Vue.component(id, { props, data, computed, watch, mounted, updated, validations, methods, template });
+  Vue.component(id, { props, data, computed, watch, mounted, validations, methods, template });
 
 })(window.theme);
