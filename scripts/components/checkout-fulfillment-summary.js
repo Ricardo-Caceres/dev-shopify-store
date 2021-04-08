@@ -29,7 +29,7 @@
       return this.isPickup ? 'ser recolectado' : 'la entrega';
     },
     date() {
-      return this.startDate.toLocaleDateString('es-MX', { dateStyle: 'full' });
+      return this.startDate.toLocaleDateString('es-MX', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
     },
     time() {
       const startTime = this.startDate.toLocaleString('es-MX', { hour: 'numeric', hour12: true });
