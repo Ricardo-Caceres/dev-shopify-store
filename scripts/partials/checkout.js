@@ -72,6 +72,18 @@
     $('#checkout_different_billing_address_true').click();
     $('[data-same-billing-address]').remove();
     $('[data-different-billing-address]').hide();
+  };
+
+  const getItemPrice = function(item) {
+    return Number(item.properties._display_price || item.final_price);
+  }
+
+  const updatePaymentMethodTotal = function() {
+    const subtotal = theme.checkout.line_items.reduce((sum, item) => sum + getItemPrice(item) * item.quantity, 0);
+    const total = theme.checkout.total_price - theme.checkout.line_items_subtotal_price + subtotal;
+    const formattedTotal = theme.utils.toMoney(total, { cents: true });
+
+    document.querySelectorAll('.payment-method-list__item__amount').forEach(el => el.innerText = formattedTotal);
   }
 
   const updateStepContent = function() {
@@ -128,6 +140,7 @@
       } else if (Shopify.Checkout.page === 'thank_you' || Shopify.Checkout.isOrderStatusPage) {
         if (theme.checkout.order_status != 'Canceled') {
           updateStepContent();
+          updatePaymentMethodTotal();
           if (isPickup) {
             updateMap();
           }
