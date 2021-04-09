@@ -80,7 +80,7 @@
     const total = theme.checkout.total_price - theme.checkout.line_items_subtotal_price + subtotal;
     const formattedTotal = theme.utils.toMoney(total, { cents: true });
 
-    document.querySelectorAll('.payment-method-list__item__amount').forEach(el => el.innerHTML = formattedTotal);
+    document.querySelectorAll('.payment-method-list__item__amount').forEach(el => el.innerText = formattedTotal);
   }
 
   const updateStepContent = function() {
