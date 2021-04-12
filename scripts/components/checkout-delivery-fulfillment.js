@@ -49,12 +49,14 @@
       if (show && this.address.id !== null) {
         Object.keys(this.autofillMapping).forEach(key => this.address[key] = null);
         this.address.phone = null;
+        this.address.country = 'MX';
       }
     }
   };
 
   const mounted = function() {
     theme.promises.map_loader.then(() => this.initAutocomplete());
+    this.address.country = 'MX';
   };
 
   const methods = {
