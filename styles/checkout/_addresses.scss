@@ -16,6 +16,8 @@
       margin-top: -0.5rem;
       margin-left: 0.25rem;
       transition: $transition;
+      top: 0;
+      left: 100%;
 
       path {
         stroke: $color-black;
