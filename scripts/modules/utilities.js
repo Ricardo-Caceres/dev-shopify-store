@@ -190,8 +190,8 @@
      * @param {(number|string)} price - The price to format.
      * @param {object} options - The options for the currency formatter.
      * @param {boolean} [options.cents=false] - Wether or not the price is currently in cents.
-     * @param {string} [options.locale=Shop locale or 'en-CA'] - Override the locale to format to.
-     * @param {string} [options.currency=Shop currency or 'CAD'] - Override the currency to output.
+     * @param {string} [options.locale=Shop locale or 'es-MX'] - Override the locale to format to.
+     * @param {string} [options.currency=Shop currency or 'MXN'] - Override the currency to output.
      * @param {boolean} [options.no_zeros=false] - To output the price without decimal zeros.
      * @returns {(string|null)} The price formatted based on the locale and currency.
      * @memberof Utilities
@@ -220,8 +220,8 @@
 
       // Assign defaults if no options are passed.
       options.cents = options.cents || false;
-      options.locale = options.locale || (theme.shop ? theme.shop.locale : null) || 'en-CA';
-      currency_options.currency = options.currency || (theme.shop ? theme.shop.currency : null) || 'CAD';
+      options.locale = options.locale || (theme.shop ? theme.shop.locale : null) || 'es-MX';
+      currency_options.currency = options.currency || (theme.shop ? theme.shop.currency : null) || 'MXN';
 
       // Convert to dollars if the amount passed is in cents
       if (options.cents) {
