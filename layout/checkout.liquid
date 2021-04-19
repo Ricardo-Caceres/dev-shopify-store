@@ -63,7 +63,7 @@
             approx_weight: {{ 'checkout.product.approx_weight' | prepend: lang_var | t | json }}
           }
         },
-        min_order: {{ settings.min_order | times: 100 | json }},
+        min_order: {{ settings.delivery_threshold | plus: 0 | json }},
         note: {{ checkout.note | default: cart.note | json }},
         requires_shipping: {{ checkout.requires_shipping | json }},
         shipping_address: {{ checkout.shipping_address | json }},

@@ -7,6 +7,9 @@
       :disabled="!method.available"
     >
       <span class="fulfillment-option__title" v-text="method.title"></span>
+      <span v-if="method.type === 'delivery' && !method.available" class="fulfillment-option__warning"
+        v-text="`Gaste ${$options.filters.money(minOrder - subtotalPrice, { cents: true })} para ${customer ? 'envío gratuito' : 'la entrega'}`"
+      ></span>
     </button>
   </h2>
 </script>
