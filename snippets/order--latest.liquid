@@ -23,7 +23,7 @@
           </p>
           <p>
             <span>{{ 'customer.latest_order.hours' | t }}</span>
-            {% assign store_hours = order.attributes.formatted_hours | split: '<br>' %}
+            {% assign store_hours = order.attributes.formatted_hours | split: '|' %}
             {% for store_hours_pretty in store_hours %}
               <br>{{ store_hours_pretty }}
             {% endfor %}
