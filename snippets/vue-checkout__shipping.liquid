@@ -3,7 +3,7 @@
     :class="{ 'step--single_method': methods.length === 1 }">
     <div
       v-for="method in methods"
-      :class="['tab', `tab--${method.type}`,{ 'tab--active': method.type === fulfillmentType }]">
+      :class="['tab', `tab--${method.type}`,{ 'tab--active': method.type === fulfillmentType && method.available }]">
       <div class="tab__summary">
         <fulfillment-option
           :method="method"
