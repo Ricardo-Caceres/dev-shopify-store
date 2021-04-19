@@ -247,7 +247,8 @@
     "ship": {
       "title": "Entregarme",
       "price": "Gratis",
-      "free_delivery_html": "Estás a solo <span class=\"accent\">{{ price }}<\/span> del envío gratis.",
+      "qualified_for_delivery": "¡Usted califica para la entrega de su pedido!",
+      "not_qualified_for_delivery_html": "Estás a solo <span class=\"delivery-amount__currency\" v-text=\"amountTillFreeDeliveryMoney\"></span> del envío gratis.",
       "price_unregistered": "$9.95"
     },
     "pick_up": {

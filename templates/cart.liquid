@@ -19,22 +19,31 @@ Objects Referenced:
       <cart-line-item v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
     </div>
     <div class="cart-footer">
-      <div class="cart-footer__subtotal">
-        <span>{{ 'cart.general.subtotal' | t }}</span><span v-text="total_price">{{ cart.total_price | money }}</span>
+      <div class="cart-footer__shipping" v-if="cart.content.item_count > 0">
+        <delivery-amount
+          :cart-total="cart.content.display_subtotal"
+          :min-order="min_order_price"
+        >
+        </delivery-amount>
       </div>
-      {%- if customer == blank -%}
-        <div class="cart-footer__unlock">
-          <span>{{ 'cart.general.unlock' | t }}</span>
-          <a href="/account/login" class="cart-footer__join">
-            {%- include 'icon' with 'lock' -%}
-            <span class="cart-footer__login">{{ 'cart.general.join_login' | t }}</span>
-          </a>
+      <div class="cart-footer__details">
+        <div class="cart-footer__subtotal">
+          <span>{{ 'cart.general.subtotal' | t }}</span><span v-text="total_price">{{ cart.total_price | money }}</span>
         </div>
-      {%- endif -%}
-      <div class="cart-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
-        <a href="/pages/checkout" class="cart-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
+        {%- if customer == blank -%}
+          <div class="cart-footer__unlock">
+            <span>{{ 'cart.general.unlock' | t }}</span>
+            <a href="/account/login" class="cart-footer__join">
+              {%- include 'icon' with 'lock' -%}
+              <span class="cart-footer__login">{{ 'cart.general.join_login' | t }}</span>
+            </a>
+          </div>
+        {%- endif -%}
+        <div class="cart-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
+          <a href="/pages/checkout" class="cart-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
+        </div>
+        <a href="/collections/all" class="cart-footer__continue">{{ 'cart.general.continue_shopping' | t }}</a>
       </div>
-      <a href="/collections/all" class="cart-footer__continue">{{ 'cart.general.continue_shopping' | t }}</a>
     </div>
   </form>
   <div class="cart-empty" v-if="cart.content.item_count == 0">

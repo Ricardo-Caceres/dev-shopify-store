@@ -38,11 +38,14 @@
 
 .cart-footer {
   background-color: $color-background-light;
-  padding: 0.875em 0.938em 1.25em;
   width: 100%;
 
   @include mq($from: tablet) {
     max-width: 20.313em;
+  }
+
+  &__details {
+    padding: 0.875em 0.938em 1.25em;
   }
 
   &__subtotal {

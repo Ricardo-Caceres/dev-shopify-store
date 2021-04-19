@@ -13,6 +13,13 @@
           {{ 'cart.general.subtotal' | t }}<span class="cart-flyout-header__subtotal-price" v-text="total_price">{{ cart.total_price | money }}</span>
         </div>
       </div>
+      <div class="cart-flyout-shipping" v-if="cart.content.item_count > 0">
+        <delivery-amount
+          :cart-total="cart.content.display_subtotal"
+          :min-order="min_order_price"
+        >
+        </delivery-amount>
+      </div>
       <div class="cart-flyout-items" v-if="cart.content.item_count > 0">
         <cart-line-item v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
       </div>

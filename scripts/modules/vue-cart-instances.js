@@ -13,7 +13,10 @@
     computed: {
       total_price: function() {
         return Shopify.formatMoney(this.cart.content.display_subtotal);
-      }
+      },
+      min_order_price: function() {
+        return theme.settings.delivery_threshold;
+      },
     },
     methods: {
       open(event) {
