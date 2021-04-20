@@ -28,7 +28,6 @@
      * @returns {boolean} difference of cartTotal and minOrder
      */
     isFreeDelivery() {
-      console.log(this.amountTillFreeDelivery)
       return this.amountTillFreeDelivery === 0;
     },
     /**
