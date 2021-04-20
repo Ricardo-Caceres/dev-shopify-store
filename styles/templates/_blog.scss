@@ -72,23 +72,6 @@
 
   &__articles {
     @include product-tile-grid;
-
-    .article-tile__img-link  {
-      position: relative;
-
-      &::before {
-        content: '';
-        display: block;
-        padding-top: 100%;
-      }
-    }
-
-    .article-tile__img {
-      position: absolute;
-      top: 0;
-      object-fit: cover;
-      height: 100%;
-    }
   }
 
   &__blog-link {

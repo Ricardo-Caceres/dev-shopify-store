@@ -15,6 +15,25 @@
     width: 100%;
   }
 
+  .blog & {
+    &__img-link {
+      position: relative;
+
+      &::before {
+        content: '';
+        display: block;
+        padding-top: 100%;
+      }
+    }
+
+    &__img {
+      position: absolute;
+      top: 0;
+      object-fit: cover;
+      height: 100%;
+    }
+  }
+
   &__title {
     margin: 0 0 1.250rem;
 
