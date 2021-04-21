@@ -84,7 +84,7 @@
       formatted_hours.push(formatted_time)
     });
 
-    return formatted_hours.join(' <br> ');
+    return formatted_hours.join('<br>');
   });
 
   Vue.filter('formattedDateTime', (date) => {
