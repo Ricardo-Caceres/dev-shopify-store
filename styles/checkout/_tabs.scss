@@ -29,9 +29,24 @@
     text-transform: inherit;
 
     &:disabled {
+      display: flex;
+      flex-direction: column;
+
       &::before,
       .fulfillment-option__title {
         opacity: 0.5;
+      }
+
+      .fulfillment-option__warning {
+        color: $color-primary;
+        font-weight: 500;
+        text-transform: none;
+        font-size: 1.55rem;
+        line-height: normal;
+
+        @include mq($until: mobile-w) {
+          font-size: 1.2rem;
+        }
       }
 
       .fulfillment-option__description {

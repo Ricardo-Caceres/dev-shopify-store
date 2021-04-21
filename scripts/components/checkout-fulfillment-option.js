@@ -6,6 +6,9 @@
 
   const props = {
     method: Object,
+    customer: Object,
+    minOrder: Number,
+    subtotalPrice: Number,
   };
 
   Vue.component(id, { props, template });

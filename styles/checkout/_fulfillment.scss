@@ -42,6 +42,8 @@
     @include mq($until: tablet-w) {
       display: block;
       font-size: 1.2em;
+      line-height: normal;
+      margin-bottom: 1rem;
     }
     @include mq($until: mobile-w) {
       font-size: 0.8em;
@@ -52,13 +54,17 @@
   }
 
   .fulfillment-option__description {
+    @include mq($until: mobile-w) {
+      font-size: 0.8em;
+    }
+
     @include mq($until: tablet-w) {
       display: block;
       font-family: $font-body;
-      font-size: 0.556em;
       font-weight: 300;
       line-height: normal;
-      text-transform: none;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
     }
 
     @include mq($from: tablet-w) {
