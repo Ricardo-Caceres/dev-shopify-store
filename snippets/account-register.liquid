@@ -2,7 +2,7 @@
   <div class="account__form--container">
     {% form 'create_customer' %}
       <h2 class="mobile--hidden">{{ 'customer.register.title' | t }}</h2>
-      <p class="account__form-subtitle">{{ 'customer.register.subtitle' | t }}</p>
+      <p class="account__form-subtitle">{{ 'customer.register.subtitle_html' | t }}</p>
 
       {% if template contains 'register' %}
         {% include 'account-form-errors' %}

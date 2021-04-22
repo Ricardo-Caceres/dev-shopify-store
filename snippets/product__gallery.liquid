@@ -7,6 +7,10 @@
       <div class="product-gallery__slide js-gallery-slide" data-zoom="{{ image | img_url: 'x2000', format: 'pjpg' }}">
         <img src="{{ image | img_url: '980x1152', crop: center }}" alt="{{ image.alt | escape }}"/>
       </div>
+    {%- else -%}
+      <div class="product-gallery__slide">
+        <img src="{{ 'product-tile-placeholder.svg' | asset_url }}" />
+      </div>
     {%- endfor -%}
   </div>
 </div>

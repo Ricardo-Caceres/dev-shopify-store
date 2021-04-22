@@ -1,6 +1,7 @@
 {% capture login_form %}
   {% form 'customer_login' %}
     <h2 class="mobile--hidden">{{ 'customer.login.title' | t }}</h2>
+    <p class="account__form-subtitle">{{ 'customer.login.subtitle' | t }}</p>
 
     {% if template contains 'login' %}
       {% include 'account-form-errors' %}
