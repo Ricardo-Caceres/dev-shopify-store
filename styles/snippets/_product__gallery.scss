@@ -23,7 +23,6 @@ $center-padding: 28.6%;
     position: relative;
 
     @include mq($from: tablet-w) {
-      padding-top: 85%;
       cursor: zoom-in;
 
       &.is-zoomed {
