@@ -1026,11 +1026,13 @@
             <p class="order-info-content">{{ shipping_address.city }}, {{ shipping_address.province }} {{ shipping_address.zip }}</p>
             <p class="order-info-content">{{ store_phone }}</p>
           </td>
-          <td class="order-info__ship-method" valign="top">
-            <br/>
-            <p class="order-info-header">Horarios de tienda</p>
-            <p class="order-info-content">{{ store_hours | replace: '&quot;,&quot;', '<br />' }}</p>
-          </td>
+          {% if attributes.formatted_hours %}
+            <td class="order-info__ship-method" valign="top">
+              <br/>
+              <p class="order-info-header">Horarios de tienda</p>
+              <p class="order-info-content">{{ attributes.formatted_hours }}</p>
+            </td>
+          {% endif %}
         </tr>
       </tbody>
     </table>
