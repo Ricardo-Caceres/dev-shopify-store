@@ -243,7 +243,7 @@
       "title": "Entregarme",
       "price": "Gratis",
       "qualified_for_delivery": "¡Usted califica para la entrega de su pedido!",
-      "not_qualified_for_delivery_html": "Estás a solo <span class=\"delivery-amount__currency\" v-text=\"amountTillFreeDeliveryMoney\"></span> del envío gratis.",
+      "not_qualified_for_delivery_html": "Estás a solo <span class=\"delivery-amount__currency\" v-text=\"amountTillFreeDeliveryMoney\"></span> del envío a domicilio.",
       "price_unregistered": "$9.95"
     },
     "pick_up": {
