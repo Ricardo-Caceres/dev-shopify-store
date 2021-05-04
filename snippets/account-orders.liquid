@@ -28,7 +28,7 @@
 
 <section class="account__section desktop--hidden flex-table">
   <div class="account__section-header">
-    <i class="icon icon-basket"></i>
+    {%- render 'icon' with 'basket' -%}
     <h3>{{ 'customer.account.orders.latest_order' | t }}</h3>
   </div>
   {%- if customer.orders_count > 0 -%}

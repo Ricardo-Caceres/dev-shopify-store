@@ -23,7 +23,7 @@
           this.customer.setZip(this.inputted_zip)
             .done(() => {
               this.state = 'inside';
-              theme.product_inventory.getInventory(this.customer.cart_store_id);
+              theme.product_inventory.getInventory(this.customer.store_id);
             })
             .fail(() => this.state = 'outside');
         },

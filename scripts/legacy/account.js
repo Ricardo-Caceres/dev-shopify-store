@@ -106,7 +106,7 @@ function changeActiveTab($tab, $tabMarker) {
 
     let validatePassword = function() {
       if ($pw.val() !== $confirm_pw.val()) {
-        $confirm_pw.get(0).setCustomValidity('Passwords don\'t match.');
+        $confirm_pw.get(0).setCustomValidity('Las contraseñas no coinciden.');
         $confirm_pw.addClass('input-error');
         console.log('no match', $pw.val(), $confirm_pw.val());
       } else {

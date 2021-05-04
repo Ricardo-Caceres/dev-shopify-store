@@ -745,5 +745,11 @@
       "cta_text_html": "We will let you know when our products are available in your area.<br\/><br\/>Feel free to browse the site in the meantime (but you will be unable to purchase products).",
       "btn_text": "Continue"
     }
+  },
+  "date_formats": {
+    "delivery_date": "%a %d %b, %Y",
+    "ordered_at_date": "%b %d, %Y",
+    "order_delivery_date": "%A, %d de %B",
+    "order_month": "%^b"
   }
 }

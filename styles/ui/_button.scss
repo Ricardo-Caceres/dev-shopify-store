@@ -103,6 +103,10 @@ input[type="reset"] {
   border-radius: 1.7em;
   padding: 0.867em 2.667em;
   color: $color-white;
-  background-color: $color-background-dark;
+  background-color: $color-primary;
   font-weight: 500;
+
+  &:hover {
+    background-color: darken($color-primary, 10%);
+  }
 }

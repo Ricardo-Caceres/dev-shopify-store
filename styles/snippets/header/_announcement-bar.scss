@@ -16,11 +16,27 @@
   }
 
   &__container {
+    padding: 10px;
+
     @include wrapper;
     display: flow-root;
 
     @include mq($from: tablet-w) {
       display: flex;
+    }
+
+    .info-icon svg {
+      width: 25px;
+      height: 25px;
+      margin-right: 15px;
+    }
+
+    .info-icon.light svg {
+      fill: white;
+    }
+
+    .icon-x.light svg g {
+      stroke: white;
     }
   }
 
@@ -52,6 +68,9 @@
   }
 
   &__left {
+    display: flex;
+    align-items: baseline;
+
     @include mq($from: tablet-w) {
       text-align: left;
     }

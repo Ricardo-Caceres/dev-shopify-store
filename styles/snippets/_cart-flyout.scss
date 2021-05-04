@@ -41,7 +41,6 @@
       @include mq($from: tablet) {
         z-index: -2; // Appear behind the mega menu
       }
-
     }
 
     &.is-shown::before {
@@ -130,7 +129,7 @@
 .cart-flyout-items {
   flex-grow: 1;
   padding: 0.5em;
-  overflow: scroll;
+  overflow: auto;
 
   @include mq($from: tablet) {
     padding: 1em 1.5em;
@@ -144,8 +143,9 @@
   flex-shrink: 0;
 
   @include mq($from: tablet) {
-    padding: 0.875em 1.875em 1.75em;
+    padding: 1.75em 1.875em;
   }
+
   &__checkout {
     @extend %cart-flyout-cta;
 

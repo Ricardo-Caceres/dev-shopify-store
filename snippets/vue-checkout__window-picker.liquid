@@ -1,0 +1,57 @@
+<script type="text/x-template" id="checkout-window-picker">
+  <div class="window-picker">
+    <div class="window-picker__windows" v-if="windowsAvailable">
+      <div class="window-picker__wrapper">
+        <slot name="date-title"></slot>
+        <button class="js-window-date-prev">{% include 'icon' with 'left-arrow' %}</button>
+        <div class="window-picker__slider window-picker__slider--dates" ref="dates">
+          <div
+            class="window-picker__slide window-picker__slide--date"
+            v-for="date in dates">
+            <button
+              class="window-picker__button"
+              :class="{ 'window-picker__button--selected': selectedDate === date.key }"
+              type="button"
+              :disabled="!date.available"
+              @click="selectDate(date.key)">
+              <span class="window-picker__content">
+                <span class="window-picker__day" v-text="date.day"></span>
+                <span class="window-picker__month" v-text="date.month"></span>
+                <span class="window-picker__date" v-text="date.date"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <button class="js-window-date-next">{% include 'icon' with 'left-arrow' %}</button>
+      </div>
+      <div class="window-picker__wrapper" v-show="!dateOnly">
+        <slot name="time-title"></slot>
+        <button class="js-window-time-prev">{% include 'icon' with 'left-arrow' %}</button>
+        <div class="window-picker__slider window-picker__slider--times" ref="times">
+          <div
+            class="window-picker__slide"
+            v-for="timeslot in timeslots">
+            <button
+              class="window-picker__button"
+              :class="{ 'window-picker__button--selected': selectedWindow && selectedWindow.id === timeslot.window.id }"
+              type="button"
+              :disabled="!timeslot.window.available"
+              @click="selectWindow(timeslot.window)">
+              <span class="window-picker__content">
+                <span class="window-picker__time" v-html="timeslot.startTime"></span>
+                <span class="window-picker__spacer" v-if="timeslot.moreThanHourDifference">
+                  <span>a</span>
+                </span>
+                <span class="window-picker__time" v-html="timeslot.endTime" v-if="timeslot.moreThanHourDifference"></span>
+              </span>
+            </button>
+          </div>
+        </div>
+        <button class="js-window-time-next">{% include 'icon' with 'left-arrow' %}</button>
+      </div>
+    </div>
+    <div class="window-picker__windows" v-else>
+      <p class="window-picker__unavailable">No hay ventanas disponibles.</p>
+    </div>
+  </div>
+</script>

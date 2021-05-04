@@ -6,6 +6,12 @@
   top:0;
   z-index: 1000;
   max-width: 100vw;
+
+  .is-search-open{
+    .header-menu-item--search {
+      display: none;
+    }
+  }
 }
 
 .site-header__wrapper {
@@ -237,6 +243,11 @@
     @include mq($from: tablet) {
       grid-column: 2 / span 2;
       height: 100%;
+    }
+
+    @include mq($from: tablet, $until: tablet-w) {
+      grid-area: nav;
+      margin-bottom: 1em;
     }
 
     @include mq($from: laptop) {

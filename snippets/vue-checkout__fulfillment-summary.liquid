@@ -1,0 +1,30 @@
+<script type="text/x-template" id="checkout-fulfillment-summary">
+  <div class="fulfillment-summary">
+    <h2>
+      <template v-if="isPickup">
+        <span class="fulfillment-summary__pickup-icon">{% include 'icon' with 'location' %}</span> Información de recogida
+      </template>
+      <template v-else>
+        {% include 'icon' with 'truck' %} Información de entrega
+      </template>
+    </h2>
+
+    <p>Su pedido está programado para <span v-text="fulfillmentName"></span> el
+      <strong v-text="date"></strong>
+      <span v-html="time"></span>.
+    </p>
+
+    <div class="pickup-store" v-if="isPickup && store">
+      <div class="pickup-store__info pickup-store__info--address">
+        <h4 v-text="`Meat Me - ${store.name}`"></h4>
+        <p v-html="$options.filters.formattedAddress(store.address)"></p>
+      </div>
+
+      <div class="pickup-store__info pickup-store__info--hours">
+        <h4>Horario de la tienda</h4>
+        <p v-html="$options.filters.formattedHours(store.hours)"></p>
+        <p><a href="/pages/find-a-store">Detalles de la tienda</a></p>
+      </div>
+    </div>
+  </div>
+</script>

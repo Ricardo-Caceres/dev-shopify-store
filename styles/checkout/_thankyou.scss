@@ -1,0 +1,92 @@
+.layout--checkout {
+  .step[data-step="thank-you"],
+  .step[data-step="thank_you"] {
+    .os-header {
+      justify-content: center;
+    }
+
+    .os-header__heading {
+      flex-grow: 0;
+    }
+  }
+
+  .thank-you__additional-content {
+    position: relative;
+
+    img[height="1"][width="1"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+  }
+
+  .full-page-overlay__content:focus {
+    outline: 0 !important;    // removes yellow outline from "order is being processed" notice
+  }
+}
+
+.fulfillment-summary  {
+  background: $color-background;
+  margin-top: 1em;
+  padding: 1.5em 3em;
+
+  &,
+  p {
+    text-align: center;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  svg g {
+    fill: $color-black;
+  }
+
+  &__pickup-icon svg path {
+    stroke: $color-black;
+  }
+}
+
+.pickup-store {
+  @include mq($from: tablet-w) {
+    display: flex;
+    justify-content: space-around;
+  }
+}
+
+.pickup-store__info {
+  margin-top: 1em;
+
+  @include mq($from: tablet-w) {
+    flex-basis: 45%;
+  }
+}
+
+.subscriber-confirmed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.625em 1.25em 0px;
+  text-align: center;
+
+  &__icon {
+    display: block;
+    width: 3.750em;
+    height: 3.750em;
+    margin-bottom: 0.938em;
+  }
+
+  &__title {
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-bottom: 0.625em;
+  }
+
+  &__text {
+    font-size: 0.875em;
+    margin: 0;
+    width: 20em;
+    text-align: center;
+  }
+}

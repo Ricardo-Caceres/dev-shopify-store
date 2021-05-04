@@ -1,0 +1,55 @@
+// ==============================
+//  MODULES
+// ==============================
+
+@import '../node_modules/sass-mq/mq';
+@import './legacy_checkout/modules/_reset.scss';
+@import './vars/_utilities.scss';
+@import './legacy_checkout/modules/_grid-system.scss';
+@import './vars/_colors.scss';
+@import './vars/_fonts.scss';
+@import './legacy_checkout/modules/_typography.scss';
+@import './legacy_checkout/modules/_variables.scss';
+@import './vars/_animations.scss';
+@import './vars/_breakpoints.scss';
+@import './vars/_gutters.scss';
+
+// ==============================
+// PARTIALS
+// ==============================
+
+@import './legacy_checkout/partials/_buttons.scss';
+@import './legacy_checkout/partials/_inputs.scss';
+@import './legacy_checkout/partials/_base.scss';
+@import './legacy_checkout/partials/_store-picker.scss';
+@import './legacy_checkout/partials/_store-locator.scss';
+@import './legacy_checkout/partials/_slick-custom.scss';
+
+// ==============================
+// CHECKOUT
+// ==============================
+@import './checkout/_animations.scss';
+@import './checkout/_base.scss';
+@import './checkout/_inputs.scss';
+@import './checkout/_layout.scss';
+
+@import './checkout/_modal.scss';
+@import './checkout/_breadcrumbs.scss';
+@import './checkout/_sidebar.scss';
+@import './checkout/_spinner.scss';
+@import './checkout/_steps.scss';
+@import './checkout/_tabs.scss';
+
+@import './checkout/_customer.scss';
+@import './checkout/_fulfillment.scss';
+
+@import './checkout/_inventory.scss';
+@import './checkout/_addresses.scss';
+@import './checkout/_order-summary.scss';
+@import './checkout/_price.scss';
+@import './checkout/_product.scss';
+
+@import './checkout/_window-picker.scss';
+
+@import './checkout/_payment.scss';
+@import './checkout/_thankyou.scss';
