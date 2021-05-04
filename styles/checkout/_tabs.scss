@@ -1,0 +1,144 @@
+.layout--checkout {
+  .tab {
+    margin: 1.5em 0;
+    padding: 0 1.25em;
+
+    @include mq($from: tablet-w) {
+      box-shadow: 0 0 0 1px $color-neutral2;
+      margin: 1px;
+      padding: 1.5em 1em;
+    }
+
+    h2, h3 {
+      font-size: 1.125em;
+    }
+
+    h3 {
+      text-transform: capitalize;
+      font-weight: normal;
+    }
+  }
+
+  .tab__button {
+    border: none;
+    font: inherit;
+    margin: 0;
+    padding: 0 0 0 0.444em;
+    position: relative;
+    text-align: left;
+    text-transform: inherit;
+
+    &:disabled {
+      display: flex;
+      flex-direction: column;
+
+      &::before,
+      .fulfillment-option__title {
+        opacity: 0.5;
+      }
+
+      .fulfillment-option__warning {
+        color: $color-primary;
+        font-weight: 500;
+        text-transform: none;
+        font-size: 1.55rem;
+        line-height: normal;
+
+        @include mq($until: mobile-w) {
+          font-size: 1.2rem;
+        }
+      }
+
+      .fulfillment-option__description {
+        &::before,
+        span:first-child {
+          @include mq($from: tablet-w) {
+            opacity: 0.5;
+          }
+        }
+      }
+    }
+
+    &::before {
+      content: '';
+      border: solid 1px $color-text;
+      border-radius: 50%;
+      display: block;
+      height: 0.889em;
+      position: absolute;
+      right: 100%;
+      top: 0.3889em;
+      width: 0.889em;
+    }
+
+    &::after {
+      content: '';
+      background-color: $color-text;
+      border-radius: 50%;
+      display: block;
+      height: 0.556em;
+      position: absolute;
+      right: calc(100% + 0.223em);
+      transform: scale(0);
+      top: 0.6112em;
+      width: 0.556em;
+      transition: transform 0.2s ease;
+    }
+  }
+
+  .tab__summary {
+    @include mq($from: tablet-w) {
+      padding-left: 1.2em;
+    }
+
+    h2 {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    p {
+      margin: 0.2857em 0;
+      padding: 0 0.5714em;
+    }
+  }
+
+  .tab__content {
+    // TODO: width animation?
+    animation: fade-in 0.5s ease forwards;
+    h3 {
+      padding: 0;
+    }
+  }
+
+  .tab--active {
+    .tab__button {
+      &::after {
+        transform: scale(1);
+      }
+    }
+
+    &.tab--delivery,
+    &.tab--login {
+      @include mq($from: tablet-w) {
+
+        .tab__content {
+          width: 100%;
+
+          .fulfillment__address {
+            background: $color-neutral2;
+          }
+
+          .window-picker__button:not(.window-picker__button--selected) {
+            background: $color-white;
+          }
+
+          .window-picker__slider .slick-arrow {
+            background: #efefef;
+          }
+        }
+      }
+    }
+  }
+}

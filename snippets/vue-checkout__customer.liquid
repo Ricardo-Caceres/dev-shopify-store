@@ -1,0 +1,66 @@
+<script type="text/x-template" id="checkout-customer-template">
+  <div class="step step--customer">
+    <div :class="['tab', { 'tab--active': currentTab === 'login' }]">
+      <div class="tab__summary">
+        <h2>
+          <button
+            class="tab__button"
+            tabindex="0"
+            role="button"
+            aria-controls="CustomerLogin"
+            :aria-expanded="String(currentTab === 'login')"
+            @click="selectTab('login')"
+            >Inicia sesión en mymeatme<sup>®</sup>
+          </button>
+        </h2>
+        <p>Inicia sesión para consultar tus direcciones e historial de compra.</p>
+      </div>
+      <div id="CustomerLogin" class="tab__content" v-show="currentTab === 'login'">
+        {% include 'checkout__login' %}
+      </div>
+    </div>
+    <div :class="['tab tab--login', { 'tab--active': currentTab === 'register' }]">
+      <div class="tab__summary">
+        <h2>
+          <button
+            class="tab__button"
+            tabindex="0"
+            role="button"
+            aria-controls="CustomerRegistration"
+            :aria-expanded="String(currentTab === 'register')"
+            @click="selectTab('register')"
+            >Crea tu cuenta
+          </button>
+        </h2>
+        <p>Obtén tus primeros 3 envíos gratis al crear una cuenta en meatme®.</p>
+      </div>
+      <div id="CustomerRegistration" class="tab__content" v-show="currentTab === 'register'">
+        {% include 'checkout__register' %}
+      </div>
+    </div>
+    <div :class="['tab', { 'tab--active': currentTab === 'guest' }]">
+      <div class="tab__summary">
+        <h2>
+          <button
+            class="tab__button"
+            tabindex="0"
+            role="button"
+            aria-controls="GuestCheckout"
+            :aria-expanded="String(currentTab === 'guest')"
+            @click="selectTab('guest')"
+            >Pagar como invitado
+          </button>
+        </h2>
+      </div>
+      <div id="GuestCheckout" class="tab__content" v-show="currentTab === 'guest'">
+        <div class="checkout__customer-wrapper">
+          <button
+            type="button"
+            class="btn btn__primary"
+            @click="$emit('go-to-step', nextStep.key)"
+          >Continuar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</script>

@@ -1,0 +1,14 @@
+<script type="text/x-template" id="checkout-delivery-address">
+  <div class="customer-address">
+    <div class="customer-address__name" v-text="address.name"></div>
+    <div class="customer-address__details" v-html="$options.filters.formattedAddress(address)"></div>
+
+    <button
+      type="button"
+      class="btn btn__feature"
+      @click="$emit('select-address', address)"
+    >
+      Entregar aquí
+    </button>
+  </div>
+</script>
