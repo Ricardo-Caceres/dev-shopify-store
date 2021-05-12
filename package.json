@@ -9,8 +9,6 @@
   "author": "Diff Agency",
   "license": "UNLICENSED",
   "dependencies": {
-    "@babel/core": "^7.9.6",
-    "@babel/preset-env": "^7.9.6",
     "@bugsnag/js": "^7.5.3",
     "@bugsnag/plugin-vue": "^7.5.3",
     "algoliasearch": "^4.8.6",
@@ -27,8 +25,8 @@
     "vue": "^2.6.12"
   },
   "devDependencies": {
-    "babel-core": "^6.26.3",
-    "babel-preset-env": "^1.7.0",
+    "@babel/core": "^7.9.6",
+    "@babel/preset-env": "^7.9.6",
     "browser-sync": "^2.26.4",
     "del": "^5.0.0",
     "fs": "^0.0.1-security",
