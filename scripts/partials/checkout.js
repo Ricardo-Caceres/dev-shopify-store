@@ -3,6 +3,7 @@
   const cartUrl = '/cart';
   const customCheckoutUrl = '/pages/checkout';
   const homepageUrl = '/';
+  let checkoutValid = false;
 
   try {
     window.sessionStorage.removeItem('checkout_redirect')
@@ -115,9 +116,36 @@
     });
   };
 
+  const validateWindow = (event) => {
+    if (checkoutValid) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const expiration = theme.checkout.attributes.window_expiration;
+
+    // Check if the window has expired
+    if ((new Date(parseInt(expiration, 10) * 1000)).getTime() < Date.now()) {
+      alert('La ventana de recogida que ha seleccionado ha expirado!');
+
+      window.location.href = customCheckoutUrl;
+      return;
+    }
+
+    checkoutValid = true;
+
+    if (event.currentTarget) {
+      event.currentTarget.click();
+    } else {
+      document.getElementById('continue_button').click();
+    }
+  }
+
   if (Shopify.Checkout) {
     $(document).on('page:load page:change', function () {
       if (isPickup) {
+        document.getElementById('continue_button').addEventListener('click', validateWindow);
         updatePickupText();
       }
       if (Shopify.Checkout.page === 'show') {
