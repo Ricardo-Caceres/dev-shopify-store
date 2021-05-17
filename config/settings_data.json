@@ -144,8 +144,8 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Frescos y deliciosos",
-              "image": "shopify:\/\/shop_images\/80261-154-postas-trucha-salmonada-crudo-opt_x2000.progressive_db15c7ca-53e1-4316-a61c-036e0c23c3ac.jpg",
+              "title": "Pide los favoritos del mar",
+              "image": "shopify:\/\/shop_images\/filetes-de-tilapia-crudo-opt.jpg",
               "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
               "button_text": "Ver Pescados y Mariscos",
               "button_style": ""
@@ -154,10 +154,10 @@
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Pollo muy fresco, precios muy bajos",
-              "image": "shopify:\/\/shop_images\/80301-202_-_Fajitas_de_Pechuga_de_Pollo_crudo4120_abf_chicken_thigh_strips_0012-opt.jpg",
+              "title": "Lo más vendido de Pollo",
+              "image": "shopify:\/\/shop_images\/filetes-pechuga-grill-cocidas_42bf04ab-c2fd-4f41-a2af-856da106a6d2.jpg",
               "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
-              "button_text": "Descrubre más",
+              "button_text": "Ver Pollo",
               "button_style": ""
             }
           }
@@ -176,16 +176,16 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "En meatme® tenemos productos de Res para cada día.",
+              "heading": "Prepara el asado perfecto con nuestros productos más vendidos.",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver opciones",
-              "button_link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia?sort=shopify_products_recently_ordered_count_desc",
-              "button_style": ""
+              "button_text": "Compra aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/todo-para-tu-asado?sort=shopify_products_metaprice_desc",
+              "button_style": "secondary"
             }
           }
         },
@@ -194,8 +194,8 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/35_Tacos_campechanos_banner-desk.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/35_Tacos_campechanos_banner-mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/res22mar_2.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/res22mar_2mob.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -213,10 +213,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Para tus recetas de la semana",
-          "featured_collection": "molidas-y-deshebradas",
-          "button_link": "https:\/\/meatme.mx\/collections\/molidas-y-deshebradas?sort=shopify_products_metaprice_asc",
-          "button_text": "Elige tu producto",
+          "title": "Fácil, práctico y totalmente delicioso",
+          "featured_collection": "platillos-listos-2",
+          "button_link": "https:\/\/meatme.mx\/collections\/platillos-listos-2?sort=shopify_products_metaprice_desc",
+          "button_text": "Ver Platillos Listos",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
@@ -495,7 +495,7 @@
             "type": "grid-layout",
             "settings": {
               "heading": "ENVÍOS GRATIS",
-              "text": "<p>Al afiliarte, el env&iacute;o de tus primeras 3 compras en l&iacute;nea es gratis.<\/p>",
+              "text": "<p>Al afiliarte, recibe todos tus envíos gratis durante el mes de mayo en compras mínimas de $400 MXN.<\/p>",
               "icon_size": 36,
               "icon_size_mobile": 36,
               "icon": "star"
@@ -540,11 +540,10 @@
         ],
         "settings": {
           "section_title": "Beneficios de mymeatme®",
-          "section_subtitle": "<p>Ahora puedes obtener grandes beneficios con nuestro programa de lealtad mymeatme&reg;. &iexcl;Sin costo!&nbsp;&iexcl;<a href=\"\/account\" title=\"\/account\">Af&iacute;liate<\/a>!<\/p>",
+          "section_subtitle": "<p>Ahora puedes obtener grandes beneficios con nuestro programa de lealtad mymeatme®. ¡Sin costo! ¡<a href=\"\/account\" title=\"\/account\">Afíliate<\/a>!<\/p>",
           "icon": "account",
           "show_section": true,
           "button_text": "Button Text",
-          "button_link": "",
           "button_style": "primary",
           "button_inline": true,
           "open-chat-box": false
@@ -595,7 +594,6 @@
           "icon": "none",
           "show_section": true,
           "button_text": "Button Text",
-          "button_link": "",
           "button_style": "primary",
           "button_inline": true,
           "open-chat-box": false
@@ -614,7 +612,7 @@
           "1583949594314": {
             "type": "summary-list",
             "settings": {
-              "heading": "3 envíos gratis",
+              "heading": "Envíos gratis durante mayo",
               "description": ""
             }
           },
@@ -749,7 +747,6 @@
       "membership-sidebar": {
         "type": "membership-sidebar",
         "settings": {
-          "section_image": "",
           "section_title": "Afíliate hoy",
           "section_subtitle": "Disfruta de los beneficios exclusivos de nuestro programa de lealtad sin costo.",
           "button_text": "Únete ahora",
@@ -786,13 +783,13 @@
         "type": "announcement-bar",
         "settings": {
           "announcement_bar": true,
-          "announcement_text_logged_in_right": "<p>¡Recuerda que tus primeros 3 envíos son gratis!<\/p>",
-          "announcement_text_logged_in_left": "",
+          "announcement_text_logged_in_right": "",
+          "announcement_text_logged_in_left": "<p>Debido a temas climáticos, los pedidos pueden tener retrasos en la entrega, agradecemos tu comprensión<\/p><p><\/p>",
           "announcement_text_logged_out_right": "",
-          "announcement_text_logged_out_left": "<p><a href=\"https:\/\/meatme.mx\/account\/login?return_url=%2Faccount\" title=\"Inicia sesión o crea tu cuenta en meatme.mx\">Crea tu cuenta mymeatme® o inicia sesión<\/a> y recibe tus primeros 3 envíos gratis<\/p>",
+          "announcement_text_logged_out_left": "<p>Debido a temas climáticos, los pedidos pueden tener retrasos en la entrega, agradecemos tu comprensión<\/p><p><\/p>",
           "announcement_text_color": "light",
           "announcement_bg_color": "#7b1b21",
-          "hide_right_text": false,
+          "hide_right_text": true,
           "hide_left_text": false
         }
       },
@@ -834,16 +831,15 @@
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "Llega el calor y los mejores asados de fin de semana",
+              "heading": "",
               "style": "hero"
             }
           },
           "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "Compra aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/res-asado?sort=shopify_products_recently_ordered_count_desc",
-              "button_style": "secondary"
+              "button_text": "",
+              "button_style": ""
             }
           }
         },
@@ -852,9 +848,9 @@
           "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/asado5abr.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/asado5abr-mob.jpg",
-          "section_height": 525,
+          "background_image": "shopify:\/\/shop_images\/banner-principal-home-6_1.png",
+          "background_image_mb": "shopify:\/\/shop_images\/middle-banner-mob_1.png",
+          "section_height": 250,
           "user_height": true,
           "background_alignment": "center",
           "background_color": "#ffffff",
@@ -870,16 +866,16 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "Prueba nuestras famosas hamburguesas hechas de cortes deliciosos",
+              "heading": "Por su delicioso sabor, estas son nuestras Hamburguesas más vendidas",
               "style": "hero"
             }
           },
           "1601568734154-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ir a opciones",
+              "button_text": "Ver selección",
               "button_link": "https:\/\/meatme.mx\/collections\/hamburguesas-1?sort=shopify_products_recently_ordered_count_desc",
-              "button_style": ""
+              "button_style": "secondary"
             }
           }
         },
@@ -888,8 +884,8 @@
           "1601568734154-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/Hamburguesa_de_Picana_banner-desk.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/Hamburguesa_de_Picana_banner-mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/Hamburguesas_de_pollo_bbq_banner-desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/Hamburguesas_de_pollo_bbq_banner-mob.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -1103,10 +1099,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "No pueden faltar en tu asado",
-          "featured_collection": "costillas",
-          "button_link": "https:\/\/meatme.mx\/collections\/costillas",
-          "button_text": "Ver opciones",
+          "title": "Arma el menú de la semana con los favoritos de Res Día a Día",
+          "featured_collection": "carruselresdiaadia",
+          "button_link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia-1?sort=shopify_products_recently_ordered_count_desc",
+          "button_text": "Ordena aquí",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
@@ -1120,10 +1116,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "¿Poco tiempo y mucha hambre?",
-          "featured_collection": "platillos-listos-2",
-          "button_link": "https:\/\/meatme.mx\/collections\/platillos-listos-2",
-          "button_text": "Ver platillos listos",
+          "title": "Más calidad y sabor por menos precio",
+          "featured_collection": "carruselpreciosbajosmeatme",
+          "button_link": "https:\/\/meatme.mx\/collections\/precios-bajos-meatme%C2%AE?sort=shopify_products_recently_ordered_count_desc",
+          "button_text": "¡Compruébalo!",
           "button_style": "",
           "product_limit": 12,
           "slides_to_show": 4,
