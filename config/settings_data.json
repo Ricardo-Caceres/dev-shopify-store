@@ -144,19 +144,19 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Pide los favoritos del mar",
-              "image": "shopify:\/\/shop_images\/filetes-de-tilapia-crudo-opt.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
-              "button_text": "Ver Pescados y Mariscos",
+              "title": "Las Costillas más jugosas desde $158 \/ kg",
+              "image": "shopify:\/\/shop_images\/costillas11mar-mob.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_metaprice_asc",
+              "button_text": "Comprar aquí",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Lo más vendido de Pollo",
-              "image": "shopify:\/\/shop_images\/filetes-pechuga-grill-cocidas_42bf04ab-c2fd-4f41-a2af-856da106a6d2.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+              "title": "Complementa tu asado desde $58 \/ 212g",
+              "image": "shopify:\/\/shop_images\/acompanamientos.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/acompanamientos?sort=shopify_products_title_asc",
               "button_text": "Ver Pollo",
               "button_style": ""
             }
@@ -176,15 +176,15 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "Prepara el asado perfecto con nuestros productos más vendidos.",
+              "heading": "Compra cortes deliciosos para tus asados desde $178 \/ kg",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Compra aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/todo-para-tu-asado?sort=shopify_products_metaprice_desc",
+              "button_text": "Ver Productos",
+              "button_link": "https:\/\/meatme.mx\/collections\/grandes-cortes-para-un-gran-asado?sort=shopify_products_metaprice_asc",
               "button_style": "secondary"
             }
           }
@@ -194,8 +194,8 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/res22mar_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/res22mar_2mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/res4_banner-desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/res4_banner-mob.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -213,10 +213,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Fácil, práctico y totalmente delicioso",
-          "featured_collection": "platillos-listos-2",
-          "button_link": "https:\/\/meatme.mx\/collections\/platillos-listos-2?sort=shopify_products_metaprice_desc",
-          "button_text": "Ver Platillos Listos",
+          "title": "Prepara una deliciosa comida desde $82 \/ kg",
+          "featured_collection": "carruselresdiaadia",
+          "button_link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia?sort=shopify_products_recently_ordered_count_desc",
+          "button_text": "Ver Res Día a Día",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
@@ -766,13 +766,25 @@
       },
       "basic": {
         "type": "basic",
+        "blocks": {
+          "514fdb36-8e4a-463f-9a67-1569a398cb4e": {
+            "type": "heading",
+            "settings": {
+              "heading": "La manera más facil de saber cuánta carne comprar para el asado",
+              "style": "hero"
+            }
+          }
+        },
+        "block_order": [
+          "514fdb36-8e4a-463f-9a67-1569a398cb4e"
+        ],
         "settings": {
-          "background_image": "",
-          "background_image_mb": "",
+          "background_image": "shopify:\/\/shop_images\/asado-28ene.png",
+          "background_image_mb": "shopify:\/\/shop_images\/09_Tomahawk_RGB_banner-desk.jpg",
           "section_height": 300,
           "user_height": false,
           "background_alignment": "center",
-          "background_color": "#fff",
+          "background_color": "#ffffff",
           "fade_in": false,
           "popout": false,
           "parallax": false,
@@ -850,7 +862,7 @@
         "settings": {
           "background_image": "shopify:\/\/shop_images\/banner-principal-home-6_1.png",
           "background_image_mb": "shopify:\/\/shop_images\/middle-banner-mob_1.png",
-          "section_height": 250,
+          "section_height": 300,
           "user_height": true,
           "background_alignment": "center",
           "background_color": "#ffffff",
@@ -866,15 +878,14 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "Por su delicioso sabor, estas son nuestras Hamburguesas más vendidas",
+              "heading": "",
               "style": "hero"
             }
           },
           "1601568734154-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver selección",
-              "button_link": "https:\/\/meatme.mx\/collections\/hamburguesas-1?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "",
               "button_style": "secondary"
             }
           }
@@ -884,8 +895,8 @@
           "1601568734154-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/Hamburguesas_de_pollo_bbq_banner-desk.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/Hamburguesas_de_pollo_bbq_banner-mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner-tiendas-nuevas.png",
+          "background_image_mb": "shopify:\/\/shop_images\/Banner-mob--xola-montevideo.png",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -1099,10 +1110,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Arma el menú de la semana con los favoritos de Res Día a Día",
-          "featured_collection": "carruselresdiaadia",
-          "button_link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia-1?sort=shopify_products_recently_ordered_count_desc",
-          "button_text": "Ordena aquí",
+          "title": "La mejor calidad al mejor precio",
+          "featured_collection": "carruselpreciosbajosmeatme",
+          "button_link": "https:\/\/meatme.mx\/collections\/precios-bajos-meatme%C2%AE?sort=shopify_products_recently_ordered_count_desc",
+          "button_text": "Ir a selección",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
@@ -1250,6 +1261,38 @@
         "settings": {
           "enable_top_view_menu": false
         }
+      },
+      "featured-collection": {
+        "type": "featured-collection",
+        "settings": {
+          "background_color": "#fff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "light": false,
+          "title": "¡Ahora elige tus cortes!",
+          "featured_collection": "sugerencias-para-tu-asado",
+          "button_text": "Button Text",
+          "button_style": "",
+          "product_limit": 12,
+          "slides_to_show": 4,
+          "autoplay_speed": 0
+        }
+      },
+      "featured-collection-2": {
+        "type": "featured-collection-2",
+        "settings": {
+          "background_color": "#fff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "light": false,
+          "title": "No te olvides de ellos",
+          "featured_collection": "acompanamientos-para-tu-asado",
+          "button_text": "Button Text",
+          "button_style": "",
+          "product_limit": 12,
+          "slides_to_show": 4,
+          "autoplay_speed": 0
+        }
       }
     },
     "content_for_index": [
@@ -1261,8 +1304,8 @@
       "1612793802ecd774a8",
       "1575391948725",
       "1606759540eadcb845",
-      "1601568734154",
-      "1617633873ed302cad"
+      "1617633873ed302cad",
+      "1601568734154"
     ]
   }
 }
