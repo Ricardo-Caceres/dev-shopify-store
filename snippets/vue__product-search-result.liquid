@@ -25,48 +25,46 @@
     </a>
     <h2 class="product-tile__title">
       <a class="product-tile__link" :href="'/products/' + hit.handle" :title="hit.title" v-text="hit.title"></a>
-      <small class="product-tile__subtitle" v-if="metafields.product_sub" v-text="metafields.product_sub"></small>
     </h2>
+
+    <div class="yotpo product-tile__review js-trigger-collection-review-modal js-product-tile-rating" v-html="review" v-if="review"></div>
+    <div class="review-modal js-product-tile-review modal-content is-closed" :data-modal-index="`product-tile__review-box-${hit.id}`" v-if="review">
+      <button type="button" class="modal-close js-close-modal store-view__close">
+        {%- include 'icon' with 'close' -%}
+      </button>
+      <div class="review-modal__content js-review-modal-content"></div>
+    </div>
+
     <div class="product-tile__details">
-      <div class="product-portion" v-if="metafields.quantity_units_pieces">
-        <span v-text="pieces"></span>
-      </div>
-
-      <div class="product-weight" v-if="metafields.net_weight">
-        <span>
-          <span class="product-weight__label" v-if="metafields.variable_weight === 'true'">{{ "products.product.approximative" | t }} </span>
-          <span class="product-weight__value" v-text="metafields.net_weight"></span>&nbsp;<span class="product-weight__unit">kg</span>
-        </span v-if="metafields.price_per_unit">
-        <span v-if="metafields.variable_weight === 'true'" class="product-weight__price-per-unit">
-          <span v-text="price_per_unit"></span>/kg
-        </span>
-      </div>
-
-      <div class="product-price">
-        <span v-text="display_price"></span>
-        <div class="tooltip" v-if="metafields.variable_weight === 'true' && metafields.price_per_unit && metafields.net_weight">
-          <span class="tooltip__icon-text tooltip__icon" v-tippy-tooltip>
-            {{ 'products.product.tooltip' | t }}
-            {% include 'icon' with 'help' %}
+      <div class="product-tile__info">
+        <div class="product-weight" v-if="metafields.net_weight">
+          <span>
+            <span class="product-portion" v-if="metafields.quantity_units_pieces">
+              <span v-text="pieces"></span>
+            </span>
+            <span class="product-weight__label" v-if="metafields.variable_weight === 'true'">{{ "products.product.approximative_short" | t }} </span>
+            <span class="product-weight__value" v-text="metafields.net_weight"></span>&nbsp;<span class="product-weight__unit">kg</span>
+          </span v-if="metafields.price_per_unit">
+          <span v-if="metafields.variable_weight === 'true'" class="product-weight__price-per-unit">
+            <span v-text="price_per_unit"></span>/kg
           </span>
-          <div class="tooltip-content">
-            <span class="tooltip-title">{{ 'products.product.price_notice.title' | t }}</span>
-            <p class="tooltip-body">{{ 'products.product.price_notice.text' | t }}</p>
-            <div class="tooltip-footer">
-              {{ 'products.product.price_estimate' | t }}: ${ product_price }
+        </div>
+
+        <div class="product-price">
+          <span v-text="display_price"></span>
+          <div class="tooltip" v-if="metafields.variable_weight === 'true' && metafields.price_per_unit && metafields.net_weight">
+            <span class="tooltip__icon-text tooltip__icon" v-tippy-tooltip>
+              {% include 'icon' with 'help' %}
+            </span>
+            <div class="tooltip-content">
+              <span class="tooltip-title">{{ 'products.product.price_notice.title' | t }}</span>
+              <p class="tooltip-body">{{ 'products.product.price_notice.text' | t }}</p>
+              <div class="tooltip-footer">
+                {{ 'products.product.price_estimate' | t }}: ${ product_price }
+              </div>
             </div>
           </div>
         </div>
-      </div>
-
-      <div class="yotpo product-tile__review js-trigger-collection-review-modal js-product-tile-rating" v-html="review" v-if="review"></div>
-
-      <div class="review-modal js-product-tile-review modal-content is-closed" :data-modal-index="`product-tile__review-box-${hit.id}`" v-if="review">
-        <button type="button" class="modal-close js-close-modal store-view__close">
-          {%- include 'icon' with 'close' -%}
-        </button>
-
-        <div class="review-modal__content js-review-modal-content"></div>
       </div>
 
       <form class="product-tile__form" method="post" action="/cart/add" accept-charset="UTF-8" enctype="multipart/form-data" v-product-atc>
@@ -80,7 +78,7 @@
         <input type="hidden" name="properties[_quantity_units_pieces]" :value="metafields.quantity_units_pieces || ''">
         <input type="hidden" name="properties[_bundle_product_ids]" :value="bundle_product_ids_property || ''">
 
-        <atc-button :product_bundle="product_bundle"></atc-button>
+        <atc-button :product_bundle="product_bundle" :product_id="hit.objectID"></atc-button>
       </form>
       {%- if customer -%}
         <toggle-favorite :product_handle="handle"></toggle-favorite>

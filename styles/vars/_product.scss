@@ -8,3 +8,19 @@
     }
   }
 }
+
+%product-portion-divider {
+  &::after {
+    display: inline-block;
+    content: '|';
+    margin: 0 0.2em 0 0.4em;
+  }
+}
+
+%clamped-title {
+  // Clamp product tile titles to 2 lines, using experimental styles
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

@@ -647,11 +647,11 @@
       "starting_at": "Comenzando en",
       "variant_label": "Variante",
       "unit_pieces": {
-        "one": "pieza",
-        "other": "piezas"
+        "one": "pza",
+        "other": "pzas"
       },
       "approximative": "Aproximadamente",
-      "tooltip": "Peso variable ¿Qué es esto?",
+      "approximative_short": "Aprox",
       "price_notice": {
         "title": "* Precio estimado",
         "text": "El precio de este producto es variable de acuerdo al peso. Nosotros haremos una reserva temporal a tu tarjeta con el precio máximo del producto pero solo te cobraremos el peso exacto de tu compra."
