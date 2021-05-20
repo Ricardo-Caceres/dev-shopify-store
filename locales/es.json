@@ -142,14 +142,23 @@
     "login": "Iniciar sesión",
     "account": "Cuenta",
     "welcome": "Bienvenido",
-    "join": "Unirse\/Iniciar sesión",
+    "join": "Inicio \/ Registro",
     "shop_all": "Ver Todo",
     "trade_area": {
       "loading": "Cargando",
       "change": "Cambiar Código Postal",
-      "we_deliver": "Entregamos en",
-      "we_dont_deliver": "No entregamos en",
+      "keep": "Seguir Comprando",
+      "delivery_and_pickup": "Entregamos a domicilio o Recoger en tienda",
+      "delivery_only": "Entrega a domicilio solamente",
+      "pickup_only": "Recoger en tienda solamente",
+      "not_served": "No estan disponibles los envios o recoger en tienda",
       "serving_area": "Entregamos en CDMX y área metropolitana, pero te invitamos a conocer nuestros productos. "
+    },
+    "trade_area_dropdown": {
+      "served_title": "Los plazos de entrega están sujetos a disponibilidad.",
+      "served_subtitle": "Puede programar una entrega con hasta siete días de anticipación.",
+      "not_served_title": "Todos los días se agregan nuevas ventanas de entrega.",
+      "not_served_subtitle": "Consulta mañana para disponibilidad."
     },
     "search": {
       "search": "Buscar",

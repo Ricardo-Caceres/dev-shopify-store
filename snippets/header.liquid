@@ -21,14 +21,13 @@ Objects Referenced:
       {% comment %} {% include 'form--search' %} {% endcomment %}
     </a>
     <div class="header-menu-item header-menu-item--search-menu vue-header-search">
-      <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
       <form class="header-menu-item__search-form" action="/search" method="get" @submit="submitSearch">
-        <input type="text" name="q" class="js-header-search" placeholder="{{ 'header.search.search' | t }}" v-$model="query"/>
+        <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
+        <input type="text" name="q" class="js-header-search js-search-open" placeholder="{{ 'header.search.search' | t }}" v-$model="query"/>
       </form>
       <button class="header-menu-item__search-close js-search-close">{%- include 'icon' with 'close' -%}</button>
       {%- include 'header__search-results' -%}
     </div>
-    {%- include 'header__trade-area' -%}
       {%- unless customer == blank -%}
         <div class="header-menu-item header-menu-item--desktop header-menu-item--account header-menu-item--logged-in js-account-menu">
           <button class="js-account-menu__button header-menu__account-menu--button">
@@ -42,7 +41,7 @@ Objects Referenced:
         </div>
       {%- else -%}
         <a class="header-menu-item header-menu-item--desktop header-menu-item--account" href="/account">
-          <span class="header-menu-item__copy header-menu-item__copy--name"><span class="header-menu-item__copy--welcome">{{ 'header.welcome' | t }}</span>{{ 'header.join' | t }}</span>
+          <span class="header-menu-item__copy header-menu-item__copy--name">{{ 'header.join' | t }}</span>
           <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
         </a>
       {%- endunless -%}
@@ -58,6 +57,9 @@ Objects Referenced:
     <button class="header-menu-item header-menu-item--hamburger js-menu-action" data-menu-action="open" href="/">
       <span class="header-menu-item__icon">{%- include 'icon' with 'hamburger' -%}</span>
     </button>
+  </div>
+  <div class="site-header__trade">
+    {%- include 'header__trade-area' -%}
   </div>
   {%- include 'cart--flyout' -%}
   {% include 'shop__schema' %}

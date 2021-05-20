@@ -56,8 +56,10 @@ body {
   min-height: 100vh;
 
   --site-header-height: #{$header_height_mobile};
+  --site-trade-height: #{$trade_bar_mobile};
   @include mq($from: tablet) {
     --site-header-height: #{$header_height_tablet};
+    --site-trade-height: #{$trade_bar};
   }
   @include mq($from: laptop) {
     --site-header-height: #{$header_height_desktop};
@@ -74,6 +76,6 @@ body {
 
 main {
   flex-grow: 1;
-  margin-top: var(--site-header-bottom);
+  margin-top: calc(var(--site-header-bottom) + var(--site-trade-height));
   position: relative;
 }

@@ -20,6 +20,7 @@
     z-index: 1;
 
     @include mq($from: tablet) {
+      width: max-content;
       display: block;
       position: static;
       background: transparent;
