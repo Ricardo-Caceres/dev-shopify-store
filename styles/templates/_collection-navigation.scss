@@ -2,91 +2,114 @@
   background: $color-white;
   min-height: 13px;
 
-  @include mq($until: tablet-w) {
-    .js-dropdown-list {
-      display: none;
+  &__title {
+    font-size: 1.125em;
+    color: $color-primary;
+
+    @include mq($from: tablet) {
+      font-size: 1.875em;
     }
   }
 
-  .collection-navigation__filters-btn {
-    position: absolute;
-    top: 10%;
-    right: 0;
-    transform: translateY(-50%);
-    border: none;
+  &__toggle {
+    background-color: $color-white;
+    cursor: pointer;
     padding: 0;
-    min-width: auto;
-    background: transparent;
   }
 
-  &__dropdown-icon {
-    transition: transform $transition;
+  &__toggle-icon {
+    svg {
+      transition: transform $transition;
 
-    .js-dropdown.open & {
-      transform: rotate(180deg);
-    }
+      path {
+        stroke: $color-text-placeholder;
+      }
 
-    svg path {
-      stroke: $color-black;
+      .is-open & {
+        transform: rotate(180deg);
+
+        path {
+          stroke: $color-primary;
+        }
+      }
+
+      @include mq($until: tablet) {
+        vertical-align: top;
+      }
     }
   }
 
   &__menu {
+    position: absolute;
+    z-index: 2;
+    background-color: $color-white;
+    left: 0px;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    list-style: none;
-    padding: 0 20px;
     margin: 0;
+    padding: 0;
+    width: 100%;
+    list-style: none;
+    border: 1px solid $color-neutral2;
+    border-width: 1px 0px;
+    padding: 0px 1.25em;
+    flex-wrap: wrap;
 
-    @include mq($from: tablet) {
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: center;
+    @include mq($until: tablet) {
+      flex-direction: column;
+      align-items: center;
+      flex-wrap: unset;
     }
   }
 
   &__menu-item {
-    padding: 10px 12px;
+    padding: 1em 1.875em 1em 0;
+
+    &:last-child {
+      padding-right: 0;
+    }
 
     &.active {
       a {
-        border-bottom: solid 1px;
+        border-bottom: solid 2px;
+
+        @include mq($until: tablet) {
+          color: $color-primary;
+          border: 0;
+        }
       }
     }
 
-    @include mq($until: tablet-w) {
+    @include mq($until: tablet) {
       position: relative;
+      padding: 0;
+
+      &:first-child {
+        margin-top: 15px;
+      }
+
+      &::after {
+        content: "";
+        display: block;
+        height: 0;
+        width: 40px;
+        border-top: 1px solid $color-black;
+        margin: 15px auto;
+      }
     }
   }
 
   &__menu-link {
-    font-weight: 700;
-    font-size: 1rem;
+    font-weight: 300;
+    font-size: 0.875em;
     text-transform: uppercase;
     text-decoration: none;
 
-    @include mq($from: tablet-w) {
+    @include mq($from: tablet) {
+      font-weight: 700;
+
       &:hover {
-        border-bottom: solid 1px;
+        border-bottom: solid 2px;
       }
-    }
-  }
-
-  .js-dropdown-trigger {
-    position: relative;
-    font-weight: 700;
-    font-size: 1.4rem;
-    text-transform: uppercase;
-    padding: $gutter 0;
-    text-align: center;
-
-    @include mq($until: tablet-w) {
-      padding: $half-gutter 0;
-    }
-
-    @include mq($from: tablet-w) {
-      display: none;
     }
   }
 }

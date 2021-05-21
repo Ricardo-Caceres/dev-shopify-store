@@ -27,6 +27,7 @@ $color-text: $color-black;
 $color-text-light: lighten($color-text, 20%);
 $color-text-dark: darken($color-text, 20%);
 
+$color-text-selection: #d14124;
 $color-text-placeholder: #666666;
 $color-text-delivery-method-gray: #3d3935;
 
@@ -70,3 +71,4 @@ $color-success-border: #006600;
 
 // Overlay
 $modal-overlay: rgba(255, 255, 255, 0.5);
+$modal-overlay-dark: rgba(61, 57, 53, 0.5);

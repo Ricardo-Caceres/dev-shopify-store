@@ -8,10 +8,17 @@
         facet_expanded: false
       };
     },
+    computed: {
+      applied_filters_count() {
+        const applied_filters_count = this.facet.refinements.filter(refinement => refinement._refined).length;
+        return applied_filters_count ? '(' + applied_filters_count + ')' : '';
+      }
+    },
     methods: {
       toggleDropdown() {
         this.facet_expanded = !this.facet_expanded;
-      }
+        this.$emit('opened-filters-menu', this.facet_expanded);
+      },
     },
     template: '#vue-search-facet-dropdown'
   });

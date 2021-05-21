@@ -186,7 +186,10 @@
           nbPages: 0,
           sort_orders: theme.collection_search_config.sort_orders,
           sort_open: false,
-          menu_open: false,
+          filters_open: false,
+          subcollections_open: true,
+          filters_active: false,
+          filters_flyout_open: false,
           algolia_facets: [],
           search_state
         },
@@ -219,6 +222,10 @@
           // Setup trottled functions
           this.trottledScrollCheck = $.throttle(250, this.checkScroll);
           this.trottledURLParamUpdate = $.throttle(250, this.updateParams);
+
+          if ("named_tags.class" in this.search_state.initial_facets) { // check if collection is loaded with filters in url params
+            this.filters_active = true;
+          }
 
           this.search_state.helper.on('result', (event) => {
             if (event.results.page === 0 || !this.infinite) {
@@ -306,12 +313,6 @@
               }, 400);
             }
           },
-          toggleSortDropdown() {
-            this.sort_open = !this.sort_open;
-          },
-          toggleMenu() {
-            this.menu_open = !this.menu_open;
-          },
           /**
            * Compute the current URL parameters as
            * an object
@@ -346,7 +347,47 @@
               params.facets = applied_facets.join(':');
             }
 
+            this.filters_active = params.facets ? true : false;
+
             return params;
+          },
+          toggleSubCollectionMenu() {
+            if (this.subcollections_open) {
+              this.subcollections_open = false;
+            } else {
+              this.subcollections_open = true;
+              this.filters_open = false;
+              this.sort_open = false;
+            }
+          },
+          toggleFiltersMenu(filters_opened) {
+            if (filters_opened) {
+              this.filters_open = true;
+              this.subcollections_open = false;
+              this.sort_open = false;
+            } else {
+              this.filters_open = false;
+            }
+          },
+          toggleSortMenu() {
+            if (this.sort_open) {
+              this.sort_open = false;
+            } else {
+              this.sort_open = true;
+              this.filters_open = false;
+              this.subcollections_open = false;
+            }
+          },
+          openFiltersMobile() {
+            this.filters_flyout_open = !this.filters_flyout_open;
+          },
+          closeFiltersMobile() {
+            this.filters_flyout_open = false;
+          },
+          clearFilters() {
+            document.querySelectorAll('.collection-facet__input').forEach(input => {
+              if (input.checked) input.click();
+            })
           }
         },
         watch: {

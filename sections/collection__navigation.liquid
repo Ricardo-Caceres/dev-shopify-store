@@ -13,14 +13,14 @@
 
 {% unless currentCollection == false %}
   <section class="collection-navigation">
-    <nav class="js-dropdown">
-      <div class="collection-navigation__dropdown-icon js-dropdown-trigger">{% include 'icon' with 'down-arrow' %}</div>
-
-      <div class="js-dropdown-list">
-        {% include 'collection__navigation-links' with menu: currentCollection %}
-      </div>
-    </nav>
-</section>
+    <button class="collection-navigation__toggle" @click.prevent="toggleSubCollectionMenu" :class="{'is-open': subcollections_open}">
+      <h1 class="collection-navigation__title">
+        <span>{{ collection.title }}</span>
+        <span class="collection-navigation__toggle-icon">{% include 'icon' with 'down-arrow' %}</span>
+      </h1>
+    </button>
+    {% include 'collection__navigation-links' with menu: currentCollection %}
+  </section>
 {% endunless %}
 
 {% schema %}

@@ -1,12 +1,12 @@
 .collection-sort,
 .collection-facet {
-  position: relative;
-
   &__toggle {
     background: transparent;
     outline: 0;
     font-size: 0.875em;
     padding: 0.714em 1.429em;
+    font-weight: 700;
+    cursor: pointer;
 
     &-content {
       vertical-align: middle;
@@ -21,101 +21,178 @@
         stroke: $color-text;
       }
     }
-
-    &-selected {
-      font-weight: 700;
-    }
   }
 
   &__dropdown {
     position: absolute;
-    display: none;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    left: 0;
     background: $color-white;
-    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
     z-index: 2;
-    border: 1px solid $color-black;
-    padding: 0 0.625em;
+
+    @include mq($from: tablet) {
+      margin-top: 1.115em;
+      padding: 0.15em 1.2em;
+      flex-wrap: wrap;
+    }
+  }
+
+  &__toggle-icon svg {
+    width: 1.5em;
+    height: 1.5em;
+
+    path {
+      stroke-width: 1.5;
+    }
+
+    @include mq($from: tablet) {
+      width: 0.875em;
+      height: 0.875em;
+
+      path {
+        stroke-width: 3;
+      }
+    }
+  }
+
+  &.is-open &__toggle {
+    color: $color-primary;
+  }
+
+  &.is-open &__dropdown {
+    @include mq($from: tablet) {
+      border: 1px solid $color-neutral2;
+      border-width: 1px 0px;
+    }
   }
 
   &.is-open &__toggle-icon svg {
     transform: rotateZ(180deg);
+
+    path {
+      stroke: $color-primary;
+    }
   }
 
   &__option {
     margin: 0.625em 0;
+    margin-right: 2em;
   }
 
   &__input {
     display: none;
   }
 
+  &__input:checked + &__label {
+    &::before {
+      border-color: $color-black;
+    }
+
+    &::after {
+      content: "";
+    }
+  }
+
+  &__label:hover {
+    &::before {
+      border-color: $color-black;
+    }
+  }
+
   &__label {
     display: block;
-    border: 1px solid $color-border;
+    position: relative;
     background-color: $color-white;
     text-transform: uppercase;
     font-size: 0.875em;
-    padding: 0.286em 0.714em;
+    padding: 0.286em 0;
+    padding-left: 2.143em;
     white-space: nowrap;
+    cursor: pointer;
 
-    @include transition($transition, background-color, border-color, color);
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.15em;
+      height: 1.42875em;
+      width: 1.42875em;
+      margin-right: 1em;
+      border: 1px solid $color-neutral2;
+      border-radius: 5px;
+    }
+
+    &::after {
+      position: absolute;
+      left: 0.5em;
+      top: 0.3em;
+      height: 1em;
+      width: .5em;
+      border: solid $color-black;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
   }
 
-  &__input:checked + &__label {
-    background-color: $color-black;
-    border-color: $color-black;
-    color: $color-white;
+  // Styles for filters flyout on mobile
+  @include mq($until: tablet) {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    border-top: 1px solid $color-border;
+
+    &__toggle {
+      padding: 1em 0;
+      text-transform: uppercase;
+      font-size: 1em;
+    }
+
+    &__toggle, &__toggle-content-wrapper {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    &__dropdown {
+      position: unset;
+      flex-wrap: wrap;
+    }
+
+    &__option {
+      width: 100%;
+    }
   }
 }
 
 .collection-sort {
-  margin-left: auto;
-
-  &__toggle {
-    padding-right: 0;
+  &__chosen-option {
+    display: none;
+    color: $color-text-selection;
+    font-weight: 300;
   }
 
-  &__dropdown {
-    right: 0;
+  @include mq($until: tablet) {
+    border-bottom: 1px solid $color-border;
+
+    &__toggle {
+      flex-direction: column;
+    }
+    &__chosen-option {
+      display: block;
+      text-align: left;
+    }
   }
 }
 
 .collection-facet {
-  &__toggle-content {
-    font-weight: 700;
-  }
+  &__refinements-count {
+    margin-right: auto;
+    margin-left: 0.25em;
 
-  &__label {
-    position: relative;
-    padding-right: 2.143em;
-
-    &::before,
-    &::after {
-      content: '';
-      position: absolute;
-      right: 0.714em;
-      top: 50%;
-      height: 1px;
-      width: 0.714em;
-      background-color: $color-border;
-
-      @include transition($transition, transform, background-color);
-    }
-
-    &::after {
-      transform: translateY(-50%) rotate(90deg);
-    }
-  }
-
-  &__input:checked + &__label {
-    &::before {
-      background-color: $color-white;
-      transform: translateY(-50%) rotate(45deg);
-    }
-
-    &::after {
-      background-color: $color-white;
-      transform: translateY(-50%) rotate(135deg);
+    @include mq($from: tablet) {
+      display: none;
     }
   }
 }
