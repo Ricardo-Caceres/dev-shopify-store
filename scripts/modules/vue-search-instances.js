@@ -385,7 +385,7 @@
             this.filters_flyout_open = false;
           },
           clearFilters() {
-            document.querySelectorAll('.collection-facet__input').forEach(input => {
+            document.querySelectorAll('.collection-toolbar .collection-facet__input').forEach(input => {
               if (input.checked) input.click();
             })
           }

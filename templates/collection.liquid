@@ -18,13 +18,13 @@ Objects Referenced:
       {%- section 'collection__navigation' -%}
       <div class="collection__filter-menu-backdrop" :class="{ 'is-open' : filters_flyout_open }"></div>
       <div class="collection__filter-menu" :class="{ 'is-open' : filters_flyout_open }">
-        <div class="collection__filter-menu-container">
+        <div class="collection__filter-menu-content">
           <div class="collection__filters">
             <div class="collection__filters-title">
               {% include 'icon' with 'filter' %}
               <span>{{ 'collections.filters.title_tags' | t }}</span>
             </div>
-            <div class="collection__filter-menu-header">
+            <div class="collection__filter-menu-mobile-header">
               <button class="collection__filter-menu-close" @click.prevent="closeFiltersMobile">
                 {% include 'icon' with 'close' %}
               </button>

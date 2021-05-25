@@ -33,7 +33,7 @@
   border-width: 1px 0;
   overflow-y: auto;
 
-  &-container {
+  &-content {
     display: flex;
     flex-wrap: wrap;
 
@@ -162,7 +162,7 @@
   }
 }
 
-.collection__filter-menu-header {
+.collection__filter-menu-mobile-header {
   width: 100%;
   padding-bottom: 1.25em;
 
