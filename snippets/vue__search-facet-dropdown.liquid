@@ -1,6 +1,6 @@
 <script id="vue-search-facet-dropdown" type="text/x-template">
   <div class="collection-facet" v-search-dropdown="facet_expanded" :class="{'is-open': facet_expanded}">
-    <button class="collection-facet__toggle" type="button" @click="toggleDropdown">
+    <button class="collection-facet__toggle" type="button" @click="toggleDropdown" :class="{'active': applied_filters_count}">
       <span class="collection-facet__toggle-content" v-text="facet.title"></span>
       <span class="collection-facet__refinements-count" v-text="applied_filters_count"></span>
       <span class="collection-facet__toggle-icon">{% include 'icon' with 'down-arrow' %}</span>

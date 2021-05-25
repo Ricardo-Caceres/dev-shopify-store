@@ -26,7 +26,7 @@ Objects Referenced:
             </div>
             <div class="collection__filter-menu-header">
               <button class="collection__filter-menu-close" @click.prevent="closeFiltersMobile">
-                <span>{% include 'icon' with 'close' %}</span>
+                {% include 'icon' with 'close' %}
               </button>
             </div>
             <search-facet-dropdown v-for="facet in facets" :facet="facet" :key="facet.facet" @opened-filters-menu="toggleFiltersMenu"></search-facet-dropdown>

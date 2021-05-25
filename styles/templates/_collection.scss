@@ -51,7 +51,7 @@
     @include mq($until: tablet) {
       margin-top: auto;
       background-color: $color-background-light;
-      padding: 0.5em 0.75em;
+      padding: 0.5em 0.5em 0.625em 0.75em;
     }
   }
 
@@ -85,8 +85,13 @@
       padding: 0;
       background-color: transparent;
 
-      g {
-        stroke-width: 2;
+      svg {
+        height: 1.5em;
+        width: auto;
+
+        g {
+          stroke-width: 3;
+        }
       }
     }
   }

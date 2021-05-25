@@ -37,7 +37,7 @@
     z-index: 2;
 
     @include mq($from: tablet) {
-      margin-top: 1.115em;
+      top: 5rem;
       padding: 0.15em 1.2em;
       flex-wrap: wrap;
     }
@@ -93,7 +93,6 @@
     display: block;
     position: relative;
     background-color: $color-white;
-    text-transform: uppercase;
     font-size: 0.875em;
     padding: 0.286em 0;
     white-space: nowrap;
@@ -111,6 +110,7 @@
     &__label {
       font-size: 1em;
       font-weight: 300;
+      text-transform: uppercase;
     }
 
     &__toggle {
@@ -205,7 +205,7 @@
   }
 
   &__label {
-    padding-left: 2.143em;
+    padding-left: 25px;
 
     &::before {
       content: "";
@@ -229,6 +229,10 @@
       border-width: 0 2px 2px 0;
       transform: rotate(45deg);
     }
+  }
+
+  &__toggle.active {
+    color: $color-primary;
   }
 
   &__refinements-count {
