@@ -31,6 +31,7 @@
 .collection__filter-menu {
   border: 1px solid $color-border;
   border-width: 1px 0;
+  overflow-y: auto;
 
   &-container {
     display: flex;
@@ -95,6 +96,10 @@
     border: 0;
     margin: 0;
     align-items: center;
+    margin-left: 1em;
+  }
+
+  @include mq($from: tablet-w) {
     margin-left: 2.50em;
   }
 }
@@ -113,7 +118,7 @@
 
   &-title {
     font-size: 0.875em;
-    padding-right: 0.714em;
+    margin-right: 1.4285em;
   }
 
   &-apply {

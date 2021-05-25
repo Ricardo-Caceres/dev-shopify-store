@@ -187,7 +187,7 @@
           sort_orders: theme.collection_search_config.sort_orders,
           sort_open: false,
           filters_open: false,
-          subcollections_open: true,
+          subcollections_open: window.innerWidth >= 720 ? true : false,
           filters_active: false,
           filters_flyout_open: false,
           algolia_facets: [],
