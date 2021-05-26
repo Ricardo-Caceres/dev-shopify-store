@@ -19,7 +19,7 @@
     computed: {
       applied_filters_count() {
         const applied_filters_count = this.facet.refinements.filter(refinement => refinement._refined).length;
-        return applied_filters_count ? '(' + applied_filters_count + ')' : '';
+        return applied_filters_count ? `(${applied_filters_count})` : '';
       }
     },
     methods: {

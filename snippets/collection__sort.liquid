@@ -9,7 +9,7 @@
       <span class="collection-sort__chosen-option" v-text="selected_sort_title"></span>
     </button>
     <div class="collection-sort__dropdown" v-search-dropdown-content="sort_open" style="display: none;">
-      <div class="collection-sort__option" v-for="(sort, i) in sort_orders">
+      <div class="collection-sort__option" v-for="(sort, i) in sort_orders" :key="sort.index">
         <input class="collection-sort__input" type="radio" :id="`sort_${sort.index}_${i}`" name="index" :value="sort.index" v-model="index"/>
         <label class="collection-sort__label" :for="`sort_${sort.index}_${i}`" v-text="sort.title"></label>
       </div>

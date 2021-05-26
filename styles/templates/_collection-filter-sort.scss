@@ -120,7 +120,8 @@
       justify-content: space-between;
     }
 
-    &__toggle, &__toggle-content-wrapper {
+    &__toggle,
+    &__toggle-content-wrapper {
       display: flex;
       align-items: center;
     }
