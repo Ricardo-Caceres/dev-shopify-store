@@ -8,7 +8,7 @@
     <div class="collection-facet__dropdown" v-search-dropdown-content="facet_expanded" style="display: none;">
       <div class="collection-facet__option" v-for="(refinement, index) in facet.refinements">
         <input class="collection-facet__input" type="checkbox" :id="`facet_${refinement.facet}_${refinement.refinement}`" :name="facet.facet" v-model="refinement.refined"/>
-        <label class="collection-facet__label" :for="`facet_${refinement.facet}_${refinement.refinement}`" v-text="refinement.refinement"></label>
+        <label class="collection-facet__label" :for="`facet_${refinement.facet}_${refinement.refinement}`" v-text="$options.filters.capitalize(refinement.refinement)"></label>
       </div>
     </div>
   </div>

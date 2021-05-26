@@ -8,6 +8,14 @@
         facet_expanded: false
       };
     },
+    filters: {
+      capitalize: function (value) {
+        if (!value) return '';
+
+        value = value.toString();
+        return value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
+      }
+    },
     computed: {
       applied_filters_count() {
         const applied_filters_count = this.facet.refinements.filter(refinement => refinement._refined).length;
