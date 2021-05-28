@@ -70,13 +70,17 @@
       top: unset;
     }
 
+    @include mq($from: tablet, $until: laptop) {
+      top: 6rem;
+    }
+
     &.is-open {
       display: flex !important; // override jquery slide styling
     }
   }
 
   &__menu-item {
-    padding: 1em 1.875em 1em 0;
+    padding: 1em 2.2em 1em 0;
     text-align: center;
     font-size: 0.875em;
 
@@ -100,7 +104,11 @@
       padding: 0;
 
       &:first-child {
-        margin-top: 15px;
+        margin-top: 1.725em;
+      }
+
+      &:last-child {
+        margin-bottom: 1.075em;
       }
 
       &::after {
@@ -116,7 +124,7 @@
 
   &__menu-link {
     font-weight: 300;
-    font-size: 1.143em;
+    font-size: 1.285em;
     text-transform: uppercase;
     text-decoration: none;
 

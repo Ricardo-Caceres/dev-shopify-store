@@ -4,7 +4,7 @@
     background: transparent;
     outline: 0;
     font-size: 0.875em;
-    padding: 0.714em 1.429em;
+    padding: 0.714em 1.85em;
     font-weight: 700;
     cursor: pointer;
 
@@ -37,9 +37,13 @@
     z-index: 2;
 
     @include mq($from: tablet) {
-      top: 5rem;
+      top: 6rem;
       padding: 0.15em 1.2em;
       flex-wrap: wrap;
+    }
+
+    @include mq($from: laptop) {
+      top: 5rem;
     }
   }
 
@@ -48,6 +52,7 @@
     width: auto;
 
     path {
+      stroke: $color-neutral3;
       stroke-width: 1.5;
     }
 
@@ -97,6 +102,7 @@
     padding: 0.286em 0;
     white-space: nowrap;
     cursor: pointer;
+    font-weight: 300;
   }
 
   // Styles for filters flyout on mobile
@@ -114,7 +120,7 @@
     }
 
     &__toggle {
-      padding: 1em 0;
+      padding: 0.625em 0;
       text-transform: uppercase;
       font-size: 1em;
       justify-content: space-between;
@@ -140,7 +146,6 @@
 }
 
 .collection-sort {
-  &__label:hover,
   &__input:checked + &__label {
     color: $color-text-selection;
   }
@@ -166,6 +171,7 @@
 
     &__toggle {
       flex-direction: column;
+      padding: 1em 0;
     }
 
     &__toggle-content-wrapper {
@@ -191,17 +197,11 @@
 
   &__input:checked + &__label {
     &::before {
-      border-color: $color-black;
+      border-color: $color-neutral2;
     }
 
     &::after {
       content: "";
-    }
-  }
-
-  &__label:hover {
-    &::before {
-      border-color: $color-black;
     }
   }
 
@@ -216,7 +216,7 @@
       height: 20px;
       width: 20px;
       margin-right: 1em;
-      border: 1px solid $color-neutral2;
+      border: 1px solid $color-black;
       border-radius: 5px;
     }
 
@@ -242,6 +242,14 @@
 
     @include mq($from: tablet) {
       display: none;
+    }
+  }
+
+  @include mq($until: tablet) {
+    &__option {
+      &:last-child {
+        margin-bottom: 1.81em;
+      }
     }
   }
 }
