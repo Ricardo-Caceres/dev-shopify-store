@@ -1,3 +1,8 @@
+.collection-navigation-section {
+  flex-grow: 1;
+  flex-basis: 0;
+}
+
 .collection-navigation {
   background: $color-white;
   min-height: 13px;
@@ -13,6 +18,10 @@
     }
     @include mq($until: tablet) {
       margin-right: 1em;
+    }
+
+    .title {
+      @extend %clamped-title;
     }
   }
 

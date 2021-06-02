@@ -15,7 +15,7 @@
   <section class="collection-navigation">
     <button class="collection-navigation__toggle" @click.prevent="toggleSubCollectionMenu" :class="{'is-open': subcollections_open}">
       <h1 class="collection-navigation__title">
-        <span>{{ collection.title }}</span>
+        <span class="title">{{ collection.title }}</span>
         <span class="collection-navigation__toggle-icon">{% include 'icon' with 'down-arrow' %}</span>
       </h1>
     </button>
@@ -26,6 +26,7 @@
 {% schema %}
   {
     "name": "Collection Navigation",
+    "class": "collection-navigation-section",
     "settings": [
       {
         "type": "link_list",
