@@ -297,11 +297,10 @@
       "collection_label": "Colección"
     },
     "sorting": {
-      "title": "Ordenar por",
       "submit": "Ordenar"
     },
     "sort": {
-      "sort": "Ordenar por:",
+      "sort": "Ordenar por",
       "recently_ordered_count_desc": "Más popular",
       "price_asc": "Precio (bajo - alto)",
       "price_desc": "Precio (alto - bajo)",
@@ -312,7 +311,9 @@
     },
     "filters": {
       "title_tags": "Filtrar por",
-      "all_tags": "Todos los productos"
+      "all_tags": "Todos los productos",
+      "clear": "Limpiar todo",
+      "apply": "Aplicar"
     },
     "list": {
       "empty": "No hay colecciones"
