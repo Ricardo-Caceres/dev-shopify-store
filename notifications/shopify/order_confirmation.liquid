@@ -1,7 +1,7 @@
 {% capture email_title %} Confirmación de pedido {{order.name}} {% endcapture %}
 
 {% comment %} Start address parse {% endcomment %}
-{% if attributes.fulfillment_type == 'in_store_pickup' %
+{% if attributes.fulfillment_type == 'in_store_pickup' %}
   {% assign store_phone = attributes.store | split: 'phone&quot;:&quot;' %}
   {% if store_phone.size > 1 %}
     {% assign store_phone = store_phone | last | split: '&quot;' | first %}
@@ -865,15 +865,9 @@
           </td>
         </tr>
         <tr class="delivery-estimate">
-          {%- if attributes.fulfillment_type == 'ground' -%}
-            {%- assign eng_weekday = attributes.estimated_delivery | date: '%A' | downcase -%}
-            {%- assign eng_month = attributes.estimated_delivery | date: '%B' | downcase -%}
-            {%- assign day = attributes.estimated_delivery | date: '%d' -%}
-          {%- else -%}
-            {%- assign eng_weekday = attributes.availability_window_start | date: '%A' | downcase -%}
-            {%- assign eng_month = attributes.availability_window_start | date: '%B' | downcase -%}
-            {%- assign day = attributes.availability_window_start | date: '%d' -%}
-          {%- endif %}
+          {%- assign eng_weekday = attributes.window_start_time | date: '%A' | downcase -%}
+          {%- assign eng_month = attributes.window_start_time | date: '%B' | downcase -%}
+          {%- assign day = attributes.window_start_time | date: '%d' -%}
 
           {%- case eng_weekday -%}
             {%- when 'monday' -%}
@@ -942,9 +936,9 @@
             <td align="left" class="delivery-table__estimate-row" colspan="1">
               <p class="delivery-block">
                 <br/>
-                <span style="font-weight:700">{{ attributes.availability_window_start | date: '%l%P' }}</span><br/>
+                <span style="font-weight:700">{{ attributes.window_start_time | date: '%l%P' }}</span><br/>
                 <span style="font-weight:700;text-transform: uppercase;">a</span><br/>
-                <span style="font-weight:700">{{ attributes.availability_window_end | date: '%l%P' }}</span>
+                <span style="font-weight:700">{{ attributes.window_end_time | date: '%l%P' }}</span>
                 <br/>&nbsp;
               </p>
             </td>
@@ -1032,11 +1026,13 @@
             <p class="order-info-content">{{ shipping_address.city }}, {{ shipping_address.province }} {{ shipping_address.zip }}</p>
             <p class="order-info-content">{{ store_phone }}</p>
           </td>
-          <td class="order-info__ship-method" valign="top">
-            <br/>
-            <p class="order-info-header">Horarios de tienda</p>
-            <p class="order-info-content">{{ store_hours | replace: '&quot;,&quot;', '<br />' }}</p>
-          </td>
+          {% if attributes.formatted_hours %}
+            <td class="order-info__ship-method" valign="top">
+              <br/>
+              <p class="order-info-header">Horarios de tienda</p>
+              <p class="order-info-content">{{ attributes.formatted_hours }}</p>
+            </td>
+          {% endif %}
         </tr>
       </tbody>
     </table>
@@ -1248,7 +1244,7 @@
         <tr>
           <td class="customer-info__payment" colspan="2">
             <div class="cc-disclaimer">
-              <p class="customer-info__item-content">Por favor, ten en cuenta que algunos de nuestros productos son de peso variable, esto significa que te haremos una reserva temporal en tu tarjeta por {{ authorized_total | money }}. Una vez que los productos se envíen, el cargo a tu tarjeta se actualizará y cobraremos únicamente el valor del peso exacto de los productos de tu orden. El cargo final aparecerá en tu estado de cuenta con el nombre de CONEKTA o PayPal.</p>
+              <p class="customer-info__item-content">Por favor, ten en cuenta que algunos de nuestros productos son de peso variable, esto significa que te haremos una reserva temporal en tu tarjeta por {{ authorized_total | money }}. Una vez que los productos se envíen, el cargo a tu tarjeta se actualizará y cobraremos únicamente el valor del peso exacto de los productos de tu orden. El cargo final aparecerá en tu estado de cuenta con el nombre de MEATMESTP o MEATMEPP.</p>
             </div>
           </td>
         </tr>

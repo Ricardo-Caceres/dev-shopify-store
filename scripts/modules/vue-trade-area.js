@@ -34,7 +34,7 @@
                 this.state = 'delivery_only'
               }
 
-              theme.product_inventory.getInventory(this.customer.cart_store_id);
+              theme.product_inventory.getInventory(this.customer.store_id);
             })
             .fail(() => this.state = 'outside');
         },

@@ -16,7 +16,6 @@
 // ------------------------------
 //=require components/cart-line-item.js
 //=require components/product-quantity-spinner.js
-//=require components/cart-fulfillment-types.js
 //=require components/product-search-tile.js
 //=require components/atc-button.js
 //=require components/store-item.js
@@ -27,6 +26,7 @@
 //=require components/favourites.js
 //=require components/toggle-favorite.js
 //=require components/communication-preferences.js
+//=require components/delivery-amount.js
 
 // ------------------------------
 // MODULES
@@ -44,8 +44,6 @@
 //=require modules/blog-filters.js
 //=require modules/lazy-load.js
 //=require modules/customer.js
-//=require modules/fulfillment-type.js
-//=require modules/shipping-schedule.js
 //=require modules/search-state.js
 //=require modules/inventory.js
 //=require modules/account-menu.js

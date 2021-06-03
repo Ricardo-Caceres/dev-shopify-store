@@ -72,7 +72,7 @@
     &.align-left {
       @include space-between(vertical, 10px, left);
     }
-    @include mq-max($bp-xl) {
+    @include mq($until: hd) {
       &.x-large {
         &--one-eighth {
           flex: 0 0 calc(100%/8);
@@ -100,7 +100,7 @@
         }
       }
     }
-    @include mq-max($bp-lg) {
+    @include mq($until: laptop) {
       &.large {
         &--one-eighth {
           flex: 0 0 calc(100%/8);
@@ -128,7 +128,7 @@
         }
       }
     }
-    @include mq-max($bp-md) {
+    @include mq($until: tablet-w) {
       &.medium {
         &--one-eighth {
           flex: 0 0 calc(100%/8);
@@ -156,7 +156,7 @@
         }
       }
     }
-    @include mq-max($bp-sm) {
+    @include mq($until: tablet) {
       &.small {
         &--one-eighth {
           flex: 0 0 calc(100%/8);

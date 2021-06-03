@@ -1,0 +1,112 @@
+<script type="text/x-template" id="checkout-shipping-template">
+  <div class="step step--shipping"
+    :class="{ 'step--single_method': methods.length === 1 }">
+    <div
+      v-for="method in methods"
+      :class="['tab', `tab--${method.type}`,{ 'tab--active': method.type === fulfillmentType && method.available }]">
+      <div class="tab__summary">
+        <fulfillment-option
+          :method="method"
+          :min-order="minOrder"
+          :subtotal-price="subtotalPrice"
+          v-model="fulfillmentType"
+        >
+        </fulfillment-option>
+      </div>
+      <div class="tab__content" v-if="method.type === fulfillmentType">
+        <checkout-fulfillment
+          v-if="method.available"
+          :customer="customer"
+          :store="store"
+          :method="method.type"
+          v-model="shippingAddress"
+          @set-store="setStore"
+          @reset-window="resetWindow"
+          >
+          <template v-slot:default="{ onSelectAddress, validating }">
+            <component
+              :is="addressProvider"
+              v-bind="{ ...addressProviderProps, validating }"
+              @select-address="onSelectAddress"
+            ></component>
+          </template>
+          <template #fulfillment-customer v-if="isPickup">
+            <h3>¿Quién va a recolectar este pedido?</h3>
+            <div class="shipping-address-form">
+              <div class="shipping-address-form__wrapper">
+                <form-input
+                  :id="'ShippingFirstName'"
+                  :label="'Nombre'"
+                  :validation="$v.shippingAddress.firstName"
+                  v-model.trim.lazy="$v.shippingAddress.firstName.$model"
+                />
+                <form-input
+                  :id="'ShippingLastName'"
+                  :label="'Apellido'"
+                  :validation="$v.shippingAddress.lastName"
+                  v-model.trim.lazy="$v.shippingAddress.lastName.$model"
+                />
+                <form-input
+                  v-if="!customer"
+                  :type="'email'"
+                  :id="'ShippingEmail'"
+                  :label="'Correo electrónico'"
+                  :validation="$v.shippingAddress.email"
+                  :messages="{ format: 'El correo no es válido' }"
+                  v-model.trim.lazy="$v.shippingAddress.email.$model"
+                />
+                <form-input
+                  :type="'tel'"
+                  :id="'ShippingPhone'"
+                  :label="'Número telefónico'"
+                  :validation="$v.shippingAddress.phone"
+                  :messages="{ format: 'Número telefónico no es válido' }"
+                  :maxlength="12"
+                  v-model.trim.lazy="$v.shippingAddress.phone.$model"
+                />
+              </div>
+            </div>
+          </template>
+          <template #address-title>
+            <span v-text="method.addressTitle"></span>
+          </template>
+          <template #address-link>
+            <span v-text="method.addressLink"></span>
+          </template>
+          <template #fulfillment-time>
+            <div class="spinner" v-if="loading"></div>
+            <window-picker
+              :windows="windows"
+              :shippingPrice="isPickup ? null : shippingPrice"
+              v-model="selectedWindow"
+              v-show="!loading"
+            >
+              <template #date-title>
+                <h3 v-if="isPickup">Selecciona la fecha de recolección</h3>
+                <h3 v-else>Seleccione la fecha de entrega</h3>
+              </template>
+              <template #time-title>
+                <h3 v-if="isPickup">Selecciona la hora de recolección</h3>
+                <h3 v-else>Seleccionar hora de entrega</h3>
+              </template>
+            </window-picker>
+            <div class="fulfillment__message" v-if="isPickup && selectedWindow">
+              <p>Conoce más sobre recolección en tienda <a href="/pages/faq" target="_blank" class="link">aquí.</a></p>
+            </div>
+            {%- unless customer -%}
+              <p class="window-picker__sign-up-promo" v-if="!isPickup"><a href="/account/login" target="_blank">Crea tu cuenta aquí</a> y obtén tus primeros 3 envíos gratis.</p>
+            {%- endunless -%}
+            <textarea
+              v-if="noteEnabled"
+              name="note"
+              id="Note"
+              placeholder="Instrucciones"
+              maxlength="250"
+              v-model="note"
+            ></textarea>
+          </template>
+        </checkout-fulfillment>
+      </div>
+    </div>
+  </div>
+</script>

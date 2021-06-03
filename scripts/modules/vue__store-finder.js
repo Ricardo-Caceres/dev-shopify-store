@@ -7,6 +7,7 @@
     }
     new Vue({
       el: vueStoreFinder,
+      name: 'store-locator',
       delimiters: ['${', '}'],
       data: {
         address: theme.customer.zip,

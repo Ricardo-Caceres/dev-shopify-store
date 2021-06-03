@@ -37,7 +37,7 @@ $color-background-dark: #666666;
 
 // Borders
 $color-border: #c6c6c6;
-$color-border-light: lighten($color-border, 20%);
+$color-border-light: #E0E0E0;
 $color-border-dark: darken($color-border, 20%);
 
 // States
@@ -72,3 +72,8 @@ $color-success-border: #006600;
 // Overlay
 $modal-overlay: rgba(255, 255, 255, 0.5);
 $modal-overlay-dark: rgba(61, 57, 53, 0.5);
+
+// Legacy:
+$color-text-secondary: $color-neutral4;
+$color-secondary-light: $color-neutral2;
+$color-background: $color-background-light;

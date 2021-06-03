@@ -232,17 +232,6 @@
       "quantity": "Cantidad",
       "total": "Total"
     },
-    "fulfillment": {
-      "instructions": "Elige una forma de entrega para pasar al pago.",
-      "deliver_to_me": "Entrega",
-      "deliver_to_home": "a domicilio",
-      "deliver_to_store": "en tienda",
-      "delivery_balance_html": "Estás a solo {{ balance }} de la entrega",
-      "free": "GRATIS",
-      "pickup": "Recoger",
-      "unavailable_html": "Lo sentimos, pero su código postal ({{ zip }}) está fuera de nuestro rango de entrega.",
-      "change_zip": "Cambiar mi código postal"
-    },
     "title": "Carrito",
     "cart_empty": "Carrito vacio",
     "continue_shopping": "Seguir comprando",
@@ -262,7 +251,8 @@
     "ship": {
       "title": "Entregarme",
       "price": "Gratis",
-      "free_delivery_html": "Estás a solo <span class=\"accent\">{{ price }}<\/span> del envío gratis.",
+      "qualified_for_delivery": "¡Usted califica para la entrega de su pedido!",
+      "not_qualified_for_delivery_html": "Estás a solo <span class=\"delivery-amount__currency\" v-text=\"amountTillFreeDeliveryMoney\"><\/span> del envío gratis.",
       "price_unregistered": "$9.95"
     },
     "pick_up": {
@@ -321,6 +311,7 @@
   },
   "contact": {
     "form": {
+      "title": "Contacto",
       "name": "Nombre",
       "email": "Correo electrónico",
       "phone": "Número de teléfono",
@@ -343,26 +334,29 @@
       "guest_title": "Continuar como invitado",
       "guest_continue": "Continuar",
       "logout": "Cerrar sesión",
-      "benefits": "Conoce los beneficios"
+      "benefits": "Conoce los beneficios",
+      "sign_up": "Regístrate",
+      "checkout": "Iniciar sesión y continuar"
     },
     "password_recovery": {
-      "title": "Recover your password",
-      "email": "Email Address",
-      "submit": "Submit",
-      "cancel": "Cancel",
-      "success": "A reset link has been sent to your email"
+      "title": "Recupera tu contraseña",
+      "email": "Correo electrónico",
+      "submit": "Enviar",
+      "cancel": "Cancelar",
+      "success": "Se ha enviado un enlace de restablecimiento a su correo electrónico"
     },
     "password_reset": {
-      "title": "Reset your password",
-      "new_password": "New Password",
-      "confirm_password": "Confirm New Password",
-      "submit": "Submit"
+      "title": "Restablecer su contraseña",
+      "new_password": "Nueva contraseña",
+      "confirm_password": "Confirmar nueva contraseña",
+      "submit": "Enviar"
     },
     "register": {
       "title": "¿Eres cliente nuevo?",
       "subtitle_html": "Regístrate en mymeatme® y aprovecha los diferentes beneficios. <a href='https:\/\/meatme-mx.myshopify.com\/pages\/mymeatme'>Cónocelos aquí<\/a>.",
       "first_name": "Nombre",
       "last_name": "Apellido",
+      "zip": "Código postal",
       "email": "Correo electrónico",
       "password": "Contraseña",
       "password_confirm": "Confirmar contraseña",
@@ -371,18 +365,19 @@
       "login": "¿Ya tienes una cuenta?",
       "policy_html": "Acepto el <a href='https:\/\/meatme-mx.myshopify.com\/pages\/aviso-de-privacidad'>aviso de privacidad<\/a> y <a href='https:\/\/meatme-mx.myshopify.com\/pages\/terminos-y-condiciones'>los términos y condiciones<\/a>.",
       "newsletter_html": "Suscríbete para disfrutar de todos los beneficios mymeatme®. <a href='https:\/\/meatme-mx.myshopify.com\/pages\/mymeatme'>Conócelos aquí<\/a>.",
-      "benefits": "Ver todos los beneficios"
+      "benefits": "Ver todos los beneficios",
+      "subscribe_checkbox": "Suscríbete para disfrutar de todos los beneficios mymeatme®."
     },
     "address": {
       "add_new_address": "Agregar nueva dirección",
       "edit_address": "Editar dirección",
       "cancel": "Cancelar",
-      "address_label": "ADDRESS LABEL",
+      "address_label": "Dirección",
       "my_primary_address": "Mi dirección principal",
       "make_my_primary_address": "Hacerla mi dirección principal",
       "first_name": "Nombre",
       "last_name": "Apellido",
-      "company": "Company",
+      "company": "Compañía",
       "address": "Calle y número",
       "address2": "Colonia",
       "address_number": "Address {{ number }}",
@@ -405,12 +400,12 @@
       "for": "Para",
       "primary_address": "Mi dirección principal",
       "add_new_address": "Agregar nueva dirección",
-      "information": "My Information",
+      "information": "Mi información",
       "help": "Ayuda",
       "welcome": "Hola",
       "favorites": "Mis favoritos",
       "my_favorites": "Mis favoritos",
-      "my_membership": "Mi membresia",
+      "my_membership": "Mi membresía",
       "favorites_list": "Lista de mis favoritos ",
       "communication_preferences": "Preferencias de comunicación",
       "communication_preferences_form": {
@@ -446,7 +441,7 @@
         "unavailable": "No information on your previous order is available",
         "order_number": "Order Number",
         "date": "Date",
-        "payment_status": "Payment Status",
+        "payment_status": "Estatus de pago",
         "fulfillment_status": "Fulfillment Status",
         "total": "Order Total",
         "delivered": "Entregado",
@@ -454,7 +449,7 @@
         "in-progress": "En curso",
         "out-for-delivery": "Fuera para entrega",
         "ready-for-pickup": "Lista para recoger",
-        "canceled": "Canceled",
+        "canceled": "Cancelado",
         "previously_ordered": "Mis productos",
         "latest_order": "Mi último pedido",
         "reorder": "Volver a pedir",
@@ -482,7 +477,7 @@
       "fulfillment_status": " Estado de cumplimiento",
       "discount": "Descuento",
       "shipping": "Envío",
-      "tax": "impuesto",
+      "tax": "Impuesto",
       "product": "Producto",
       "sku": "SKU",
       "price": "Precio",
@@ -516,13 +511,13 @@
       "order": "Pedido: ",
       "placed": "Fecha: ",
       "status": "Estatus: ",
-      "pick_up_location": "Lugar de recogida",
-      "hours": "HORAS",
+      "pick_up_location": "Tienda de recolección",
+      "hours": "Horarios",
       "date": "Lunes - Viernes",
       "time": "8AM - 11PM",
       "pickup": "Recoger",
       "delivery": "Entrega",
-      "get_directions": "Obtener las direcciones",
+      "get_directions": "Cómo llegar",
       "track_my_order": "Rastrear mi pedido",
       "order_details": "Detalles del pedido",
       "reorder": "Volver a pedir",
@@ -568,12 +563,12 @@
       "last_name": "Apellido",
       "company": "Empresa",
       "address1": "Dirección",
-      "address2": "Apartamento, suite, etc.",
+      "address2": "Departamento, Colonia",
       "city": "Ciudad",
       "country": "País",
       "province": "Provincia",
-      "zip": "Código postal \/ Código postal",
-      "phone": "Phone",
+      "zip": "Código postal ",
+      "phone": "Teléfono",
       "set_default": "Establecer como dirección predeterminada",
       "add": "Agregar dirección",
       "update": "Actualizar dirección",
@@ -608,7 +603,7 @@
       "submit": "Restablecer",
       "email": "Dirección de correo electrónico",
       "cancel": "Cancelar",
-      "success": "e ha enviado un enlace de restablecimiento a su correo electrónico."
+      "success": "Se ha enviado un enlace de restablecimiento a su correo electrónico."
     }
   },
   "layout": {
@@ -686,7 +681,7 @@
       "ingredients": "Ingredientes",
       "aging": "Añejamiento",
       "thickness": "Grosor",
-      "allergens": "Alergenos",
+      "allergens": "Alérgenos",
       "diet": "Dieta",
       "religion": "Consideraciones Religiosas",
       "package_type": "Tipo de Empaque",
@@ -780,7 +775,7 @@
   "checkout": {
     "unavailable": "No hay ventanas disponibles para la entrega.",
     "return_to_cart": "Volver al carrito",
-    "price_notice": "Por favor, ten en cuenta que algunos de nuestros productos son de peso variable, esto significa que te haremos una reserva temporal en tu tarjeta por una cantidad mayor a tu total. Una vez que los productos se envíen, el cargo a tu tarjeta se actualizará y cobraremos únicamente el valor del peso exacto de los productos de tu orden. El cargo final aparecerá en tu estado de cuenta con el nombre de CONEKTA o PayPal.",
+    "price_notice": "Por favor, ten en cuenta que algunos de nuestros productos son de peso variable, esto significa que te haremos una reserva temporal en tu tarjeta por una cantidad mayor a tu total. Una vez que los productos se envíen, el cargo a tu tarjeta se actualizará y cobraremos únicamente el valor del peso exacto de los productos de tu orden. El cargo final aparecerá en tu estado de cuenta con el nombre de PayPal o Meatme.",
     "show_order_summary": "Mostrar resumen de pedido",
     "hide_order_summary": "Ocultar resumen de pedido",
     "label": {
@@ -804,6 +799,14 @@
       "confirm": "Confirmar recolección y continuar",
       "login": "Registrarse\/Ingresar",
       "join": "a mymeatme® gratis"
+    },
+    "product": {
+      "approx_weight": "Aproximadamente",
+      "quantity_unit": {
+        "zero": "",
+        "one": "pieza",
+        "other": "piezas"
+      }
     },
     "local": {
       "heading": "Entrega",
@@ -881,14 +884,15 @@
       },
       "thank_you": {
         "confirmed_description": "Hemos aceptado tu pedido y estamos preparándolo.",
-        "contact_us_html": "¿Necesitas ayuda? <a href=\"mailto:soporte@meatme.mx\">Ponte en contacto con nosotros<\/a>"
+        "contact_us_html": "¿Necesitas ayuda? <a href=\"\/pages\/contact\" target=\"_blank\">Ponte en contacto con nosotros<\/a>"
       }
     }
   },
   "date_formats": {
     "delivery_date": "%a %d %b, %Y",
-    "ordered_at_date": "%b %d, %Y",
-    "order_delivery_date": "%A, %d de %B"
+    "ordered_at_date": "%d %b %Y",
+    "order_delivery_date": "%A, %d de %B",
+    "order_month": "%^b"
   },
   "recipes": {
     "title": "Recetas",
