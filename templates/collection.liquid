@@ -13,7 +13,8 @@ Objects Referenced:
 <article class="collection">
 
   {%- section 'collection__filter-sort' -%}
-  <div class="collection__search vue-collection-results" v-cloak>
+
+  <div class="collection__search" v-cloak data-vue="collectionResults">
     <form class="collection-toolbar">
       {%- section 'collection__navigation' -%}
       <div class="collection__filters-backdrop" :class="{ 'is-open' : filters_flyout_open }"></div>
@@ -52,6 +53,7 @@ Objects Referenced:
     <div class="collection__products" v-if="hits" :class="{ 'collection__products--paginated' : nbPages > 1 }">
       <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
     </div>
+    {%- section 'collection__nosto' -%}
     {%- include 'collection__pagination' -%}
   </div>
 </article>

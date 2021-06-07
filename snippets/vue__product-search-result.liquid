@@ -10,7 +10,7 @@
             :alt="hit.title"/>
           <img :src="placeholder"
             class="product-tile__image product-tile__image--placeholder"
-            a:alt="hit.title"/>
+            :alt="hit.title"/>
         </li>
         <li class="product-tile__gallery-image" v-if="images.length === 0">
           <img :src="placeholder"

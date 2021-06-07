@@ -166,7 +166,7 @@ $this: '.product-tile';
     }
 
     &__price-per-unit {
-      font-weight: 500;
+      font-weight: 700;
     }
 
     span {
@@ -177,7 +177,7 @@ $this: '.product-tile';
   .product-price {
     display: flex;
     margin-top: 0.5em;
-    font-size: 1em;
+    font-size: 1em !important;
     font-weight: 700;
 
     @include mq($from: tablet) {
@@ -249,6 +249,7 @@ $this: '.product-tile';
     }
 
     input[type="number"].qty-spinner__input {
+      background: transparent;
       font-size: 1.125em;
       font-family: $font-body;
       font-weight: 700;

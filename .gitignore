@@ -9,6 +9,7 @@ assets/css_vendors.css
 assets/js_theme.js
 assets/js_checkout.js
 assets/js_vendors.js
+assets/theme.bundle.js
 styles/development.scss
 scripts/development.js
 theme.lock
