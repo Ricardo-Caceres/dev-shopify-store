@@ -12,6 +12,8 @@
  .carruseles a, .mega-menu__container a,.header-nav__item{
   color:#000 ;
   }
+  h2{
+  line-height:1.5;}
   .btn__primary, .btn__primary--light {
     background: #d22630;
     color: #fff;
@@ -95,7 +97,7 @@
 </span>
     <div class="container" style="margin-top:-30px; margin-bottom:-100px;">
         <div class="row churrascometro">
-            <h1>Ingrese el número de invitados
+            <h1>¿Cu&aacute;ntos invitados esperas? 
             </h1>
             <div class="col-12 col-md-4 text-center">
                 <button class="modificar-personas" onclick="substract('hombres');">-</button>
@@ -116,7 +118,7 @@
                 <p>Niños</p>
             </div>
             <div class="col-12 text-center">
-                <button onclick="showCalculo();" class="btn btn-danger">Hacer cálculo</button>
+                <button onclick="showCalculo();" class="btn btn-danger">Calcular Asado</button>
             </div>
             <div id="total-calculo" class="container col-12 text-center row d-none" >
                 <h1 id="titulo-asado">Para su asado, necesitará:</h1>
@@ -128,7 +130,7 @@
                     <div class="resultado-calculo" id="total-acompanamientos"></div>
                 </div>
             </div>
-                <h1>Productos que te sugerimos</h1>
+                <h1>Sugerencias meatme® para un asado perfecto</h1>
 
         </div>
     </div>
@@ -138,7 +140,7 @@
 {% section 'featured-collection-2' %}
 </div>
 </div>
-  
+<div  class="text-center"><small>*El contenido y uso de “la Calculadora” se proporcionan únicamente con fines meramente informativos y solamente para dar una referencia genérica. Consulta términos y condiciones <a href="https://meatme.mx/pages/terminos-y-condiciones">aquí</a>.</small></div>
     <script>
         var input_hombres = document.getElementById("input-hombres");
         var input_mujeres = document.getElementById("input-mujeres");
@@ -158,7 +160,7 @@
         }
 
         function calculate() {
-            var carne_hombre = 200;
+            var carne_hombre = 250;
             var carne_mujer = 200;
             var carne_ninio = 100;
             var acompanamiento_hombre = 100;
@@ -167,14 +169,14 @@
             var numero_hombres = document.getElementById("input-hombres").value;
             var numero_mujeres = document.getElementById("input-mujeres").value;
             var numero_ninios = document.getElementById("input-ninios").value;
-            var peso_carne = numero_hombres * carne_hombre + numero_mujeres * carne_mujer + numero_ninios * carne_ninio;
-            var peso_acompanamientos = numero_hombres * acompanamiento_hombre + numero_mujeres * acompanamiento_mujer + numero_ninios * acompanamiento_ninio;
+            var peso_carne = (numero_hombres * carne_hombre + numero_mujeres * carne_mujer + numero_ninios * carne_ninio)/1000;
+            var peso_acompanamientos = (numero_hombres * acompanamiento_hombre + numero_mujeres * acompanamiento_mujer + numero_ninios * acompanamiento_ninio)/1000;
             paintTotal(peso_carne, peso_acompanamientos);
         }
 
         function paintTotal(peso_carne, peso_acompanamientos) {
-            document.getElementById('total-carne').innerHTML = parseFloat(peso_carne / 1000) + " Kg de carne";
-            document.getElementById('total-acompanamientos').innerHTML = parseFloat(peso_acompanamientos / 1000) + " Kg de acompañamientos";
+            document.getElementById('total-carne').innerHTML = parseFloat(peso_carne) + " Kg de carne";
+            document.getElementById('total-acompanamientos').innerHTML = parseFloat(peso_acompanamientos) + " Kg de acompañamientos";
         }
 
         function showCalculo(){
