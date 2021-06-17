@@ -80,7 +80,7 @@ $this: '.product-tile';
   #{$this}__info {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
+    align-items: center;
 
     @include mq($until: tablet) {
       flex-direction: column;
@@ -179,9 +179,11 @@ $this: '.product-tile';
     margin-top: 0.5em;
     font-size: 1em !important;
     font-weight: 700;
+    align-items: center;
 
     @include mq($from: tablet) {
-      font-size: 1.31em;
+      font-size: 1.31em !important;
+      margin-top: 0;
     }
   }
 

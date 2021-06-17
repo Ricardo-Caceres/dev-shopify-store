@@ -30,6 +30,12 @@
   height: var(--site-header-height);
   box-sizing: border-box;
 
+  &:not(.mobile-search-open) {
+    .header-menu-item--search-mobile-menu {
+      display: none;
+    }
+  }
+
   @include mq($from: tablet) {
     grid-gap: 0.875em;
     row-gap: 0.75em;
@@ -50,10 +56,12 @@
 }
 
 .site-header__wrapper:not(.is-search-open) {
-  .header-search-results {
-    @include transition(0.2s ease, opacity, visibility);
-    opacity: 0;
-    visibility: hidden;
+  @include mq($from: tablet) {
+    .header-search-results {
+      @include transition(0.2s ease, opacity, visibility);
+      opacity: 0;
+      visibility: hidden;
+    }
   }
 }
 

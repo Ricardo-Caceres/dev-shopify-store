@@ -125,8 +125,17 @@
         },
         togglePopup() {
           this.popup_shown = !this.popup_shown;
+        },
+        closePopup() {
+          this.popup_shown = false;
         }
-      }
+      },
+      created() {
+        document.addEventListener('close-trade-popup', this.closePopup);
+      },
+      destroyed() {
+        document.removeEventListener('close-trade-popup', this.closePopup);
+      },
     })
   }
 
