@@ -102,6 +102,12 @@
   }
 
   $(() => {
-    theme.customer = new Customer();
+    // Makes sure that cart object is fetched before assigning customer
+    if (theme.cart?.content?.attributes) theme.customer = new Customer();
+    else {
+      $(document).one('Cart:fetch', () => {
+        theme.customer = new Customer();
+      })
+    }
   })
 })(window.theme = window.theme || {}, jQuery);
