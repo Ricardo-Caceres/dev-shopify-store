@@ -8,7 +8,10 @@ Objects Referenced:
 {%- endcomment -%}
 
 <header class="site-header js-header js-sticky">
-  {%- section 'announcement-bar' -%}
+  {% if template == 'index' %}
+    {%- section 'download-app-bar' -%}
+{% endif %}
+    {%- section 'announcement-bar' -%}
   <div class="site-header__wrapper js-main-menu js-menu-container js-main-search">
     <{% if template.name == 'index' %}h1{% else %}div{% endif %} class="site-logo">
       {%- section 'header__logo' -%}
@@ -62,3 +65,12 @@ Objects Referenced:
   {%- include 'cart--flyout' -%}
   {% include 'shop__schema' %}
 </header>
+<script>
+  function initFreshChat() {
+    window.fcWidget.init({
+      token: "10ec94b6-6d72-4ae6-8529-a5b091eb5908",
+      host: "https://wchat.freshchat.com"
+    });
+  }
+  function initialize(i,t){var e;i.getElementById(t)?initFreshChat():((e=i.createElement("script")).id=t,e.async=!0,e.src="https://wchat.freshchat.com/js/widget.js",e.onload=initFreshChat,i.head.appendChild(e))}function initiateCall(){initialize(document,"Freshchat-js-sdk")}window.addEventListener?window.addEventListener("load",initiateCall,!1):window.attachEvent("load",initiateCall,!1);
+</script>
