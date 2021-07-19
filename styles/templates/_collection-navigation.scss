@@ -1,92 +1,151 @@
+.collection-navigation-section {
+  @include mq($until: tablet) {
+    flex-grow: 1;
+    flex-basis: 0;
+  }
+}
+
 .collection-navigation {
   background: $color-white;
   min-height: 13px;
 
-  @include mq($until: tablet-w) {
-    .js-dropdown-list {
-      display: none;
+  &__title {
+    font-size: 1.125em;
+    color: $color-primary;
+    display: flex;
+    align-items: center;
+
+    @include mq($from: tablet-w) {
+      font-size: 1.875em;
+    }
+    @include mq($until: tablet) {
+      margin-right: 1em;
+    }
+
+    .title {
+      @extend %clamped-title;
     }
   }
 
-  .collection-navigation__filters-btn {
-    position: absolute;
-    top: 10%;
-    right: 0;
-    transform: translateY(-50%);
-    border: none;
+  &__toggle {
+    background-color: $color-white;
+    cursor: pointer;
     padding: 0;
-    min-width: auto;
-    background: transparent;
   }
 
-  &__dropdown-icon {
-    transition: transform $transition;
+  &__toggle-icon {
+    svg {
+      transition: transform $transition;
+      width: auto;
+      height: 1.333em;
+      margin-left: 0.333em;
 
-    .js-dropdown.open & {
-      transform: rotate(180deg);
-    }
+      path {
+        stroke: $color-text-placeholder;
+      }
 
-    svg path {
-      stroke: $color-black;
+      .is-open & {
+        transform: rotate(180deg);
+
+        path {
+          stroke: $color-primary;
+        }
+      }
+
+      @include mq($from: tablet-w) {
+        height: 0.8em;
+      }
     }
   }
 
   &__menu {
+    position: absolute;
+    top: 5rem;
+    left: 0;
+    z-index: 2;
+    background-color: $color-white;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    list-style: none;
-    padding: 0 20px;
     margin: 0;
+    padding: 0;
+    width: 100%;
+    list-style: none;
+    border: 1px solid $color-neutral2;
+    border-width: 1px 0px;
+    padding: 0px 1.25em;
+    flex-wrap: wrap;
+    align-items: center;
 
-    @include mq($from: tablet) {
-      flex-direction: row;
-      flex-wrap: wrap;
-      justify-content: center;
+    @include mq($until: tablet) {
+      flex-direction: column;
+      flex-wrap: unset;
+      top: unset;
+    }
+
+    @include mq($from: tablet, $until: laptop) {
+      top: 6rem;
+    }
+
+    &.is-open {
+      display: flex !important; // override jquery slide styling
     }
   }
 
   &__menu-item {
-    padding: 10px 12px;
+    padding: 1em 2.2em 1em 0;
+    text-align: center;
+    font-size: 0.875em;
+
+    &:last-child {
+      padding-right: 0;
+    }
 
     &.active {
       a {
-        border-bottom: solid 1px;
+        border-bottom: solid 2px;
+
+        @include mq($until: tablet) {
+          color: $color-primary;
+          border: 0;
+        }
       }
     }
 
-    @include mq($until: tablet-w) {
+    @include mq($until: tablet) {
       position: relative;
+      padding: 0;
+
+      &:first-child {
+        margin-top: 1.725em;
+      }
+
+      &:last-child {
+        margin-bottom: 1.075em;
+      }
+
+      &::after {
+        content: "";
+        display: block;
+        height: 0;
+        width: 40px;
+        border-top: 1px solid $color-black;
+        margin: 15px auto;
+      }
     }
   }
 
   &__menu-link {
-    font-weight: 700;
-    font-size: 1rem;
+    font-weight: 300;
+    font-size: 1.285em;
     text-transform: uppercase;
     text-decoration: none;
 
-    @include mq($from: tablet-w) {
+    @include mq($from: tablet) {
+      font-weight: 700;
+      font-size: 1em;
+
       &:hover {
-        border-bottom: solid 1px;
+        border-bottom: solid 2px;
       }
-    }
-  }
-
-  .js-dropdown-trigger {
-    position: relative;
-    font-weight: 700;
-    font-size: 1.4rem;
-    text-transform: uppercase;
-    padding: $gutter 0;
-    text-align: center;
-
-    @include mq($until: tablet-w) {
-      padding: $half-gutter 0;
-    }
-
-    @include mq($from: tablet-w) {
-      display: none;
     }
   }
 }

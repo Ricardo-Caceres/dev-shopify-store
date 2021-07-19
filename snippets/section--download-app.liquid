@@ -1,0 +1,65 @@
+<div style="display:none; max-width:100%; background-color:#f3f3f3;" id="download-app-ios">
+  <div style="display:flex; width:5%; margin:auto;">
+    <span onclick="hideAppDownloadNotifications();">&times;</span>
+  </div>
+  <div style="display:flex; width:15%;">
+   	<img style="width:100%; height:auto;" src="{{'meatme.svg'|asset_url}}">
+  </div>
+  <div style="display:flex; width:50%;">
+    <p><strong>Descarga nuestra app</strong> <br> Gratis en la App Store</p>
+  </div>
+  <div style="display:flex; margin:auto; color:#f44336;">
+    <a href="https://apps.apple.com/mx/app/meatme-mx/id1569858810?l=en" style="color:#0000EE;">Ver</a>
+  </div>
+</div>
+<div style="display:none; background-color:#f3f3f3;" id="download-app-android">
+  <div style="display:flex; width:5%; margin:auto;">
+    <span onclick="hideAppDownloadNotifications();">&times;</span>
+  </div>
+  <div style="display:flex; width:15%;">
+   	<img style="width:100%; height:auto;" src="{{'meatme.svg'|asset_url}}">
+  </div>
+  <div style="display:flex; width:50%;">
+    <p><strong>Descarga nuestra app</strong> <br> Gratis en Google Play</p>
+  </div>
+  <div style="display:flex; margin:auto; color:#f44336;"> 
+    <a href="https://play.google.com/store/apps/details?id=com.meat.me" style="color:#0000EE;">Ver</a>
+  </div>
+</div>
+<script>
+  getMobileOperatingSystem();
+function getMobileOperatingSystem() { 
+  var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+ if (/android/i.test(userAgent)) {
+      return document.getElementById('download-app-android').style.display="flex";
+    }
+    
+    if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+      return document.getElementById('download-app-ios').style.display="flex";
+    }
+
+    return "unknown";
+  
+}
+  function hideAppDownloadNotifications(){
+     document.getElementById('download-app-android').style.display="none";
+     document.getElementById('download-app-ios').style.display="none";
+    return "";
+  }
+function getCookie(cname) {
+  var name = cname + "=";
+  var decodedCookie = decodeURIComponent(document.cookie);
+  var ca = decodedCookie.split(';');
+  for(var i = 0; i <ca.length; i++) {
+    var c = ca[i];
+    while (c.charAt(0) == ' ') {
+      c = c.substring(1);
+    }
+    if (c.indexOf(name) == 0) {
+      return c.substring(name.length, c.length);
+    }
+  }
+  return "";
+}  
+  
+</script>

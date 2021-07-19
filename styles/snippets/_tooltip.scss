@@ -15,7 +15,7 @@
     text-decoration: underline;
     margin: 0 0.188em;
     cursor: pointer;
-    vertical-align: 0.188rem;
+    vertical-align: middle;
   }
 }
 
@@ -23,11 +23,11 @@
   cursor: pointer;
 
   svg {
-    height: 1.25em;
-    width: 1.5em;
+    height: 2em;
+    width: 2em;
 
     path {
-      fill: $color-neutral4;
+      fill: none;
     }
   }
 }

@@ -70,6 +70,23 @@
         }
 
         return undefined;
+      },
+    },
+    methods: {
+      /**
+       * Hides the product's review stars if there are no reviews yet
+       */
+      hideEmptyReviews() {
+        const productTile = this.$el;
+        const reviewStars = productTile.querySelector('.yotpo-stars');
+
+        if (reviewStars) {
+          const hasReviews = reviewStars.querySelector('.yotpo-icon-star') || reviewStars.querySelector('.yotpo-icon-half-star');
+
+          if (!hasReviews) {
+            reviewStars.classList.add("hidden");
+          }
+        }
       }
     },
     mounted() {
@@ -87,6 +104,7 @@
         productTitles: '.js-product-titles'
       }
 
+      this.hideEmptyReviews();
       new theme.Reviews(data, 'js-trigger-collection-review-modal', modalConfigs, this.$el);
     },
   }

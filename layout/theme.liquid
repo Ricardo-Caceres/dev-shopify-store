@@ -37,11 +37,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="stylesheet" href="{{ 'css_theme.css' | asset_url }}">
   <script src="{{ 'js_vendors.js' | asset_url }}" defer></script>
   <script src="{{ 'js_theme.js' | asset_url }}" defer></script>
+  <script src="{{ 'theme.bundle.js' | asset_url }}" defer></script>
   <script>document.documentElement.classList.remove('js-noscript');</script>
   {% include 'js_global' %}
   {%- include 'vue__global-components' -%}
 
-  
+
   <!-- Start VWO Async Smartcode -->
 <script type='text/javascript'>
   var _vwo_clicks=10;
@@ -58,7 +59,7 @@ f=false,d=document,code={use_existing_jquery:function(){return use_existing_jque
 window.settings_timer=setTimeout('_vwo_code.finish()',settings_tolerance);var a=d.createElement('style'),b=hide_element?hide_element+'{opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important;}':'',h=d.getElementsByTagName('head')[0];a.setAttribute('id','_vis_opt_path_hides');a.setAttribute('type','text/css');if(a.styleSheet)a.styleSheet.cssText=b;else a.appendChild(d.createTextNode(b));h.appendChild(a);this.load('https://dev.visualwebsiteoptimizer.com/j.php?a='+account_id+'&u='+encodeURIComponent(d.URL)+'&f='+(+is_spa)+'&r='+Math.random());return settings_timer; }};window._vwo_settings_timer = code.init(); return code; }());
 </script>
 <!-- End VWO Async Smartcode -->
-  
+
 
 <script type="text/javascript">
 	window.VWO = window.VWO || [];
@@ -69,6 +70,38 @@ window.settings_timer=setTimeout('_vwo_code.finish()',settings_tolerance);var a=
 
 </head>
 <body class="template-{{ template.name }}{%- if customer %} user-logged-in{%- endif -%}">
+
+<!--
+
+Start of Floodlight Tag: Please do not remove
+
+Activity name of this tag: MEAT ME RMKT
+
+URL of the webpage where the tag is expected to be placed: 
+
+This tag must be placed between the <body> and </body> tags, as close as possible to the opening tag.
+
+Creation Date: 06/04/2021
+
+-->
+
+<script type="text/javascript">
+
+var axel = Math.random() + "";
+
+var a = axel * 10000000000000;
+
+document.write('<iframe src="https://11015668.fls.doubleclick.net/activityi;src=11015668;type=invmedia;cat=meatm0;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=${GDPR};gdpr_consent=${GDPR_CONSENT_755};ord=' + a + '?" width="1" height="1" frameborder="0" style="display:none"></iframe>');
+
+</script>
+
+<noscript>
+
+<iframe src="https://11015668.fls.doubleclick.net/activityi;src=11015668;type=invmedia;cat=meatm0;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=${GDPR};gdpr_consent=${GDPR_CONSENT_755};ord=1?" width="1" height="1" frameborder="0" style="display:none"></iframe>
+
+</noscript>
+
+<!-- End of Floodlight Tag: Please do not remove -->
   <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PPRBFFL"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

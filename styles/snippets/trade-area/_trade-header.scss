@@ -1,7 +1,7 @@
 .trade-header {
-  font-size: 1em;
-  padding: 0.25em;
-  background: $color-background-dark;
+  font-size: 1.15em;
+  padding: 0.8em;
+  background: $color-neutral5;
   color: $color-white;
   font-weight: 500;
   display: flex;
@@ -12,6 +12,7 @@
 
   &__label {
     margin: 0 1em;
+    text-align: left;
 
     &[v-cloak] {
       display: none;
@@ -26,6 +27,11 @@
     }
   }
 
+  &__zip {
+    margin-right: 0.71em;
+    font-weight: 500;
+  }
+
   &__icon > svg {
     display: block;
   }
@@ -35,6 +41,7 @@
   }
 
   &__icon--down > svg {
+    width: 1rem;
     max-width: 1.429em;
     transition: transform $transition;
   }
@@ -57,20 +64,12 @@
   }
 
   @include mq($from: tablet) {
-    padding: 0.325em 0.5em;
-    background: $color-white;
-    color: $color-text;
+    padding: 1.1em 0.5em;
     font-weight: normal;
     height: 100%;
 
     &__label {
-      margin-left: 0.286em;
-      margin-right: 1.5em;
       text-align: left;
-    }
-
-    &__icon > svg > path {
-      stroke: $color-primary;
     }
 
     &__icon--down > svg {
@@ -79,9 +78,6 @@
 
     &__icon--location {
       display: block;
-    }
-    &__icon--truck {
-      display: none;
     }
 
     &__inside-zip {

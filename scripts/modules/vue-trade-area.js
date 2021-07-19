@@ -21,8 +21,19 @@
           }
 
           this.customer.setZip(this.inputted_zip)
-            .done(() => {
-              this.state = 'inside';
+            .done((store) => {
+              const { store: { shipping_types } } = store;
+              const hasPickup = shipping_types.includes('in_store_pickup');
+              const hasDelivery = shipping_types.includes('local');
+
+              if (hasPickup && hasDelivery) {
+                this.state = 'delivery_and_pickup'
+              } else if (hasPickup && !hasDelivery) {
+                this.state = 'pickup_only'
+              } else {
+                this.state = 'delivery_only'
+              }
+
               theme.product_inventory.getInventory(this.customer.store_id);
             })
             .fail(() => this.state = 'outside');
@@ -64,6 +75,17 @@
           });
         }
       },
+      computed: {
+        zip_not_set() {
+          return this.state === 'welcome';
+        },
+        zip_served() {
+          return this.state !== 'welcome' && this.state !== 'outside';
+        },
+        zip_not_served() {
+          return this.state === 'outside'
+        },
+      },
       mounted() {
         this.modal_open = !theme.customer.zip;
       }
@@ -77,13 +99,19 @@
       },
       computed: {
         trade_state() {
-          if (!this.customer.zip && !this.customer.store) {
-            return 'welcome';
-          } else if (this.customer.zip && this.customer.store) {
-            return 'inside';
-          } else {
-            return 'outside';
+          if (!this.customer.zip && !this.customer.store) return 'welcome'; // zip code not set
+
+          if (this.customer.zip && this.customer.store) { // zip code served
+            const hasPickup = this.customer.store.shipping_types.includes('in_store_pickup');
+            const hasDelivery = this.customer.store.shipping_types.includes('local');
+
+            if (hasPickup && hasDelivery) return 'delivery_and_pickup';
+            if (hasPickup && !hasDelivery) return 'pickup_only';
+
+            return 'delivery_only';
           }
+
+          return 'outside'; // zip code not served
         }
       },
       methods: {
@@ -91,10 +119,23 @@
           theme.trade_area_modal.openModal();
           this.popup_shown = false;
         },
+        closeTradeModal() {
+          theme.trade_area_modal.closeModal();
+          this.popup_shown = false;
+        },
         togglePopup() {
           this.popup_shown = !this.popup_shown;
+        },
+        closePopup() {
+          this.popup_shown = false;
         }
-      }
+      },
+      created() {
+        document.addEventListener('close-trade-popup', this.closePopup);
+      },
+      destroyed() {
+        document.removeEventListener('close-trade-popup', this.closePopup);
+      },
     })
   }
 

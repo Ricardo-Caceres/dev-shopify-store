@@ -6,9 +6,24 @@
   Vue.component('atc-button', {
     mixins: [theme.inventory_mixin],
     props: {
-      product_bundle: { type: Array, required: true }
+      product_bundle: { type: Array, required: true },
+      product_id: { type: String, required: true }
+    },
+    data() {
+      return {
+        cart: theme.cart,
+      };
     },
     computed: {
+      lineItem() {
+        if (!this.cart || !this.product_id) {
+          return null;
+        }
+        return this.cart._object.items.find((line) => line.id === Number(this.product_id));
+      },
+      quantityInCart() {
+        return this.lineItem ? this.lineItem.quantity : 0;
+      },
       quantity() {
         return this.inventory;
       },

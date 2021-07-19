@@ -1,0 +1,34 @@
+import Vue from 'vue';
+import Vuelidate from 'vuelidate';
+import {
+  email, maxLength, minLength, numeric, required,
+} from 'vuelidate/lib/validators';
+
+Vue.use(Vuelidate);
+
+const zipRegex = /^[0-9]{5}(?:-[0-9]{4})?$/; // US zip code
+const phoneRegex = /^(\+1[\s-]?)?((\(\d{3}\))|\d{3})[\s-]?\d{3}[\s-]?\d{4}$/; // 10 digit number or null
+
+export default {
+  address: {
+    email: { required, email },
+    firstName: { required },
+    lastName: { required },
+    address1: { required },
+    address2: {},
+    city: { required },
+    country: { required },
+    province: { required },
+    zip: {
+      required,
+      numeric,
+      minLength: minLength(5),
+      maxLength: maxLength(5),
+      format: (value) => zipRegex.test(value),
+    },
+    phone: {
+      required,
+      format: (value) => phoneRegex.test(value),
+    },
+  },
+};

@@ -9,6 +9,8 @@
   color: $color-black;
   overflow: auto;
   z-index: -3; // Appear behind the cart flyout
+  visibility: visible;
+  opacity: 1;
 
   &__inner {
     @include wrapper;

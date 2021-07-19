@@ -1,12 +1,18 @@
-<div class="collection-sort" v-search-dropdown="sort_open" :class="{'is-open': sort_open}">
-  <button class="collection-sort__toggle" type="button" @click="toggleSortDropdown">
-    <span class="collection-sort__toggle-content">{{ 'collections.sort.sort' | t }} <span class="collection-sort__toggle-selected" v-text="selected_sort_title"></span></span>
-    <span class="collection-sort__toggle-icon">{% include 'icon' with 'down-arrow' %}</span>
-  </button>
-  <div class="collection-sort__dropdown" v-search-dropdown-content="sort_open">
-    <div class="collection-sort__option" v-for="(sort, i) in sort_orders">
-      <input class="collection-sort__input" type="radio" :id="`sort_${sort.index}_${i}`" name="index" :value="sort.index" v-model="index"/>
-      <label class="collection-sort__label" :for="`sort_${sort.index}_${i}`" v-text="sort.title"></label>
+<div class="collection__sort">
+  <div class="collection-sort" v-search-dropdown="sort_open" :class="{'is-open': sort_open}">
+    <button class="collection-sort__toggle" type="button" @click="toggleSortMenu">
+      <div class="collection-sort__toggle-content-wrapper">
+        <span class="collection-sort__filter-icon">{% include 'icon' with 'sort' %}</span>
+        <span class="collection-sort__toggle-content">{{ 'collections.sort.sort' | t }}</span>
+        <span class="collection-sort__toggle-icon">{% include 'icon' with 'down-arrow' %}</span>
+      </div>
+      <span class="collection-sort__chosen-option" v-text="selected_sort_title"></span>
+    </button>
+    <div class="collection-sort__dropdown" v-search-dropdown-content="sort_open" style="display: none;">
+      <div class="collection-sort__option" v-for="(sort, i) in sort_orders" :key="sort.index">
+        <input class="collection-sort__input" type="radio" :id="`sort_${sort.index}_${i}`" name="index" :value="sort.index" v-model="index"/>
+        <label class="collection-sort__label" :for="`sort_${sort.index}_${i}`" v-text="sort.title"></label>
+      </div>
     </div>
   </div>
 </div>
