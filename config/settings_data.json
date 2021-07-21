@@ -154,9 +154,9 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Cortes exquisitos",
-              "image": "shopify:\/\/shop_images\/4xJZaj5Q.png",
-              "link": "https:\/\/meatme.mx\/collections\/grandes-cortes-para-un-gran-asado",
+              "title": "Taquitos estilo meatme®",
+              "image": "shopify:\/\/shop_images\/35_Tacos_campechanos_banner-desk.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/taquiza",
               "button_text": "Ver más",
               "button_style": ""
             }
@@ -164,9 +164,9 @@
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "Costillas jugosas",
-              "image": "shopify:\/\/shop_images\/baby-back-ribs-crudo-opt_4cd8b041-a40a-40c3-8f85-978a8c5141a8.png",
-              "link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_recently_ordered_count_desc",
+              "title": "Una mariscada espectacular",
+              "image": "shopify:\/\/shop_images\/coctel-de-camaron_fcdd2c5e-4525-4bb1-902b-a38441e7a29a.png",
+              "link": "https:\/\/meatme.mx\/collections\/mariscada?sort=shopify_products_recently_ordered_count_desc",
               "button_text": "Ver más",
               "button_style": ""
             }
@@ -186,15 +186,15 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "Tus recetas de la semana quedan más ricas con meatme®",
+              "heading": "Prepárate para el fin de semana con un buen asado argentino",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Compra aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia-1",
+              "button_text": "Ver selección",
+              "button_link": "https:\/\/meatme.mx\/collections\/parrillada-argentina?sort=shopify_products_metaprice_desc",
               "button_style": ""
             }
           }
@@ -204,8 +204,8 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/res2_banner-desk_1.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/res2_banner-mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/Father_s_Day_Desktop_1920x1080_30bcda10-1edb-42e4-9783-03435ef0b6c1.png",
+          "background_image_mb": "shopify:\/\/shop_images\/Father_s_Day_Mobile_Banner_840x1493_d85d2e9d-6c3f-4d2f-92ba-1746878e3798.png",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -223,10 +223,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Molidas y Deshebradas prácticas y deliciosas",
-          "featured_collection": "molidas-y-deshebradas",
-          "button_link": "https:\/\/meatme.mx\/collections\/molidas-y-deshebradas",
-          "button_text": "Ver opciones",
+          "title": "La botana perfecta si existe",
+          "featured_collection": "alitas",
+          "button_link": "https:\/\/meatme.mx\/collections\/alitas",
+          "button_text": "Ir a Alitas",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
@@ -855,15 +855,15 @@
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "Prepara las recetas más frescas para toda la familia",
+              "heading": "No podrás resistirte a nuestras deliciosas hamburguesas",
               "style": "hero"
             }
           },
           "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ir a productos",
-              "button_link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
+              "button_text": "Ver opciones",
+              "button_link": "https:\/\/meatme.mx\/collections\/hamburguesas-1?sort=shopify_products_metaprice_desc",
               "button_style": ""
             }
           }
@@ -873,8 +873,8 @@
           "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/Tarjeta_1.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/pescados_filetes_banner-mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/Hamburguesa_de_Picana_banner-desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/hamburguesa5abr-mob.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -891,16 +891,16 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "Prueba nuestras hamburguesas hechas con los cortes más jugosos",
+              "heading": "Sorpréndete con el sabor de nuestra variedad de costillas",
               "style": "hero"
             }
           },
           "1601568734154-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver opciones",
-              "button_link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
-              "button_style": "secondary"
+              "button_text": "Ordena aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_recently_ordered_count_desc",
+              "button_style": ""
             }
           }
         },
@@ -909,8 +909,8 @@
           "1601568734154-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/Hamburguesas_de_pollo_bbq_banner-desk.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/Hamburguesas_de_pollo_bbq_banner-mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/costillas4mar.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/costillas4mar-mobile.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -1125,10 +1125,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Elige tu pieza de Pollo favorita",
-          "featured_collection": "carruselpollo",
-          "button_link": "https:\/\/meatme.mx\/collections\/aves",
-          "button_text": "Comprar",
+          "title": "Platillos Listos en pocos minutos",
+          "featured_collection": "platillos-listos-2",
+          "button_link": "https:\/\/meatme.mx\/collections\/platillos-listos-2?sort=shopify_products_metaprice_desc",
+          "button_text": "Compra aquí",
           "button_style": "",
           "product_limit": 8,
           "slides_to_show": 4,
@@ -1142,7 +1142,7 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Acompaña tu asado",
+          "title": "Los infaltables del asado",
           "featured_collection": "carrusel-acompanamientos",
           "button_link": "https:\/\/meatme.mx\/collections\/acompanamientos",
           "button_text": "Pide aquí",
