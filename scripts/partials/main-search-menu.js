@@ -8,16 +8,18 @@
       this.container = container;
       this.input = container.querySelector('.js-header-search');
       this.mobileInput = container.querySelector('.js-mobile-search');
-      const open = container.querySelector('.js-search-open');
+      const openers = container.querySelectorAll('.js-search-open');
       const mobileOpen = container.querySelector('.js-mobile-search-open');
       const closers = container.querySelectorAll('.js-search-close');
 
-      open.addEventListener('click', event => {
-        event.preventDefault();
-        this.open();
-        setTimeout(() => {
-          this.input.focus();
-        }, 250);
+      openers.forEach(open => {
+        open.addEventListener('click', event => {
+          event.preventDefault();
+          this.open();
+          setTimeout(() => {
+            this.input.focus();
+          }, 250);
+        });
       });
       mobileOpen.addEventListener('click', event => {
         event.preventDefault();

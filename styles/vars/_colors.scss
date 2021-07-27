@@ -27,12 +27,14 @@ $color-text: $color-black;
 $color-text-light: lighten($color-text, 20%);
 $color-text-dark: darken($color-text, 20%);
 
+$color-text-selection: #d14124;
 $color-text-placeholder: #666666;
 $color-text-delivery-method-gray: #3d3935;
 
 // Backgrounds
 $color-background-light: #f5f5f5;
 $color-background-dark: #666666;
+$color-carousel-arrow-bg: rgba(255, 255, 255, 0.6);
 
 // Borders
 $color-border: #c6c6c6;
@@ -70,8 +72,12 @@ $color-success-border: #006600;
 
 // Overlay
 $modal-overlay: rgba(255, 255, 255, 0.5);
+$modal-overlay-dark: rgba(61, 57, 53, 0.5);
 
 // Legacy:
 $color-text-secondary: $color-neutral4;
 $color-secondary-light: $color-neutral2;
 $color-background: $color-background-light;
+
+// Gradients
+$nosto-carousel-bg: linear-gradient(180deg, #F5F5F5 0%, #FFFFFF 10.42%, #ECECEC 97.4%);

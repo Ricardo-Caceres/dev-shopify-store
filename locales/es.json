@@ -149,14 +149,23 @@
     "login": "Iniciar sesión",
     "account": "Cuenta",
     "welcome": "Bienvenido",
-    "join": "Unirse\/Iniciar sesión",
+    "join": "Inicio \/ Registro",
     "shop_all": "Ver Todo",
     "trade_area": {
       "loading": "Cargando",
       "change": "Cambiar Código Postal",
-      "we_deliver": "Entregamos en",
-      "we_dont_deliver": "No entregamos en",
+      "keep": "Seguir Comprando",
+      "delivery_and_pickup": "Entregamos a domicilio o Recoger en tienda",
+      "delivery_only": "Entrega a domicilio solamente",
+      "pickup_only": "Recoger en tienda solamente",
+      "not_served": "No estan disponibles los envios o recoger en tienda",
       "serving_area": "Entregamos en CDMX y área metropolitana, pero te invitamos a conocer nuestros productos. "
+    },
+    "trade_area_dropdown": {
+      "served_title": "Los plazos de entrega están sujetos a disponibilidad.",
+      "served_subtitle": "Puede programar una entrega con hasta siete días de anticipación.",
+      "not_served_title": "Todos los días se agregan nuevas ventanas de entrega.",
+      "not_served_subtitle": "Consulta mañana para disponibilidad."
     },
     "search": {
       "search": "Buscar",
@@ -285,11 +294,10 @@
       "collection_label": "Colección"
     },
     "sorting": {
-      "title": "Ordenar por",
       "submit": "Ordenar"
     },
     "sort": {
-      "sort": "Ordenar por:",
+      "sort": "Ordenar por",
       "recently_ordered_count_desc": "Más popular",
       "price_asc": "Precio (bajo - alto)",
       "price_desc": "Precio (alto - bajo)",
@@ -300,7 +308,9 @@
     },
     "filters": {
       "title_tags": "Filtrar por",
-      "all_tags": "Todos los productos"
+      "all_tags": "Todos los productos",
+      "clear": "Limpiar todo",
+      "apply": "Aplicar"
     },
     "list": {
       "empty": "No hay colecciones"
@@ -649,11 +659,11 @@
       "starting_at": "Comenzando en",
       "variant_label": "Variante",
       "unit_pieces": {
-        "one": "pieza",
-        "other": "piezas"
+        "one": "pza",
+        "other": "pzas"
       },
       "approximative": "Aproximadamente",
-      "tooltip": "Peso variable ¿Qué es esto?",
+      "approximative_short": "Aprox",
       "price_notice": {
         "title": "* Precio estimado",
         "text": "El precio de este producto es variable de acuerdo al peso. Nosotros haremos una reserva temporal a tu tarjeta con el precio máximo del producto pero solo te cobraremos el peso exacto de tu compra."

@@ -28,6 +28,7 @@ const spawn = require('child_process').spawn;
 const stripCssComments = require('gulp-strip-css-comments');
 const template = require('gulp-md-template');
 const uglify = require('gulp-uglify');
+const webpack = require('webpack-stream');
 
 // ------------------------------
 //  Default Values
@@ -216,6 +217,16 @@ gulp.task('compile:scripts:theme', function() {
 
 // Compile the checkout.js file which should include all
 // required javascript files
+gulp.task('compile:scripts:webpack', function (cb) {
+  pump([
+    gulp.src('scripts/entry.js'),
+    webpack(require('./webpack.config.js')),
+    gulp.dest('assets/')
+  ], cb);
+});
+
+// Compile the checkout.js file which should include all
+// required javascript files
 gulp.task('compile:scripts:checkout', function (cb) {
   pump([
     gulp.src('scripts/checkout.js'),
@@ -238,7 +249,7 @@ gulp.task('compile:scripts:checkout', function (cb) {
 // ------------------------------
 // Compile theme and vendor scripts.
 
-gulp.task('compile:scripts', gulp.series('compile:scripts:vendors', 'compile:scripts:theme', 'compile:scripts:checkout'));
+gulp.task('compile:scripts', gulp.series('compile:scripts:vendors', 'compile:scripts:theme', 'compile:scripts:webpack', 'compile:scripts:checkout'));
 
 // ------------------------------
 //  Task: Compile
@@ -576,7 +587,7 @@ gulp.task('browser-sync', function() {
 
 gulp.task('watch:compile', function() {
   gulp.watch(glob_styles_theme, gulp.series('compile:styles'));
-  gulp.watch(glob_scripts_theme, gulp.series('compile:scripts:theme', 'compile:scripts:checkout'));
+  gulp.watch(glob_scripts_theme, gulp.series('compile:scripts:theme', 'compile:scripts:webpack', 'compile:scripts:checkout'));
   gulp.watch(glob_scripts_vendors, gulp.series('compile:scripts:vendors'));
 });
 

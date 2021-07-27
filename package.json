@@ -9,8 +9,11 @@
   "author": "Diff Agency",
   "license": "UNLICENSED",
   "dependencies": {
-    "@bugsnag/js": "^7.5.3",
-    "@bugsnag/plugin-vue": "^7.5.3",
+    "@babel/core": "^7.9.6",
+    "@babel/preset-env": "^7.9.6",
+    "@bugsnag/js": "^7.9.2",
+    "@bugsnag/plugin-vue": "^7.9.2",
+    "@shopify/theme-currency": "^4.1.1",
     "algoliasearch": "^4.8.6",
     "algoliasearch-helper": "^3.4.4",
     "jquery": "^3.6.0",
@@ -22,11 +25,14 @@
     "sass-rem": "^2.0.1",
     "scrollreveal": "^4.0.9",
     "slick-carousel": "^1.8.1",
-    "vue": "^2.6.12"
+    "vue": "^2.6.12",
+    "vue-i18n": "^8.24.4",
+    "vue-match-media": "^1.0.3"
   },
   "devDependencies": {
-    "@babel/core": "^7.9.6",
-    "@babel/preset-env": "^7.9.6",
+    "babel-core": "^6.26.3",
+    "babel-loader": "^8.2.2",
+    "babel-preset-env": "^1.7.0",
     "browser-sync": "^2.26.4",
     "del": "^5.0.0",
     "fs": "^0.0.1-security",
@@ -50,6 +56,8 @@
     "kss": "^3.0.0-beta.25",
     "node-notifier": "^5.2.1",
     "pump": "^1.0.2",
+    "webpack": "^5.37.0",
+    "webpack-stream": "^6.1.2",
     "yargs": "^10.1.2"
   }
 }

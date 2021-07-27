@@ -31,6 +31,7 @@
     "out_of_trade_id": "KjwUH9",
     "delivery_threshold": "5000",
     "delivery_charge": "995",
+    "nosto_account_id": "shopify-7857307737",
     "dev_algolia_prefix": "dev_",
     "dev_algolia_id": "BXPAJMX7R1",
     "dev_algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",

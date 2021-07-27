@@ -176,11 +176,31 @@
   theme.collection = {{ collection | json }};
   theme.page = {{ page | json }};
 
+  // 7. Routes
+  theme.routes = {
+    rootUrl: {{ routes.root_url | json }},
+    accountUrl: {{ routes.account_url | json }},
+    accountLoginUrl: {{ routes.account_login_url | json }},
+    accountLogoutUrl: {{ routes.account_logout_url | json }},
+    accountRegisterUrl: {{ routes.account_register_url | json }},
+    accountAddressesUrl: {{ routes.account_addresses_url | json }},
+    collectionsUrl: {{ routes.collections_url | json }},
+    allProductsCollectionUrl: {{ routes.all_products_collection_url | json }},
+    searchUrl: {{ routes.search_url | json }},
+    cartUrl: {{ routes.cart_url | json }},
+    cartAddUrl: {{ routes.cart_add_url | json }},
+    cartChangeUrl: {{ routes.cart_change_url | json }},
+    cartClearUrl: {{ routes.cart_clear_url | json }},
+    productRecommendationsUrl: {{ routes.product_recommendations_url | json }},
+    productsUrl: {{ routes.product_recommendations_url | replace_first: 'recommendations/', '' | json }},
+  };
+
   theme.assets = {
     product_placeholder_image: {{ 'product-tile-placeholder.svg' | asset_url | json }}
   }
 
   theme.settings = {
+    nostoAccountId: {{ settings.nosto_account_id | json }},
     delivery_threshold: {{ settings.delivery_threshold | plus: 0 | json }},
     products_page_size: {{ settings.products_page_size | plus: 0 | json }}
   };

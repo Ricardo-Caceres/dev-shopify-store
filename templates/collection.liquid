@@ -11,31 +11,49 @@ Objects Referenced:
 {%- endcomment -%}
 
 <article class="collection">
-  {%- include 'collection__header' -%}
-
-  {%- section 'collection__navigation' -%}
 
   {%- section 'collection__filter-sort' -%}
 
-  <div class="collection__search vue-collection-results" v-cloak>
+  <div class="collection__search" v-cloak data-vue="collectionResults">
     <form class="collection-toolbar">
-      <div class="collection-toolbar__header">
-        <button class="collection-toolbar__toggle" type="button" @click="toggleMenu">{% include 'icon' with 'filter' %}</button>
-      </div>
-      <div class="collection__filter-menu" v-search-dropdown-content="menu_open" :class="{'is-open': menu_open}">
-        <div class="collection__filter-menu-container">
-          <div class="collection__filters">
-            <span class="collection__filters-title">{{ 'collections.filters.title_tags' | t }}:</span>
-            <search-facet-dropdown v-for="facet in facets" :facet="facet" :key="facet.facet"></search-facet-dropdown>
+      {%- section 'collection__navigation' -%}
+      <div class="collection__filters-backdrop" :class="{ 'is-open' : filters_flyout_open }"></div>
+      <div class="collection__filters" :class="{ 'is-open' : filters_flyout_open }">
+        <div class="collection__filters-content">
+          <div class="collection__facets">
+            <div class="collection__facets-heading">
+              {% include 'icon' with 'filter' %}
+              <span>{{ 'collections.filters.title_tags' | t }}</span>
+            </div>
+            <div class="collection__filters-mobile-header">
+              <button class="collection__filters-close" @click.prevent="closeFiltersMobile">
+                {% include 'icon' with 'close' %}
+              </button>
+            </div>
+            <search-facet-dropdown v-for="facet in facets" :facet="facet" :key="facet.facet" @opened-filters-menu="toggleFiltersMenu"></search-facet-dropdown>
           </div>
           {%- include 'collection__sort' -%}
+          <div class="collection__filters-actions">
+            <button :disabled="!filters_active" @click.prevent="closeFiltersMobile" class="button button--primary collection__facets-apply">
+            {{ 'collections.filters.apply' | t }}
+            <span v-if="filters_active" class="collection__facets-hits-count" v-text="hits_count"></span>
+            </button>
+            <button v-if="filters_active" @click.prevent="clearFilters" class="collection__filters-clear">{{ 'collections.filters.clear' | t }}</button>
+          </div>
         </div>
+      </div>
+      <div class="collection-toolbar__filters-mobile">
+        <button class="collection-toolbar__toggle" type="button" @click.prevent="openFiltersMobile">
+        {% include 'icon' with 'filter' %}
+        <span>{{ 'collections.filters.title_tags' | t }}</span>
+        </button>
       </div>
     </form>
     {%- include 'breadcrumbs' -%}
     <div class="collection__products" v-if="hits" :class="{ 'collection__products--paginated' : nbPages > 1 }">
       <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
     </div>
+    {%- section 'collection__nosto' -%}
     {%- include 'collection__pagination' -%}
   </div>
 </article>

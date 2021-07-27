@@ -4,7 +4,7 @@
     margin-bottom: 0.688em;
   }
 
-  .product-weight {
+  &:not(.product-tile--collection).product-weight {
     font-weight: 300;
     margin-bottom: 1.375em;
 
@@ -22,7 +22,33 @@
     margin: 0.938em 0;
 
     .text-m {
-      color: $color-primary !important; //To override yotpo style
+      color: $color-neutral5 !important; // To override review text color
+      font-family: $font-body;
+    }
+
+    .yotpo-stars:not(.hidden) + .text-m { // Styles review text when there's reviews
+      margin-left: 0.3em;
+
+      &::before {
+        content: '(';
+      }
+      &::after {
+        content: ')';
+      }
+    }
+
+    .yotpo-stars.hidden { // Styles review text when there's no reviews
+      display: none;
+
+      & + .text-m {
+        text-decoration: underline !important;
+      }
+    }
+
+    @include mq($until: mobile-w) { // Stacks review stars and text on smallest screens
+      .yotpo-bottomline {
+        flex-direction: column;
+      }
     }
   }
 }
@@ -47,10 +73,29 @@ $this: '.product-tile';
     }
   }
 
+  .product-portion {
+    @extend %product-portion-divider;
+  }
+
+  #{$this}__info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    @include mq($until: tablet) {
+      flex-direction: column;
+      align-items: unset;
+    }
+  }
+
+  #{$this}__details {
+    margin-top: auto;
+  }
+
   #{$this}__badge {
     position: absolute;
-    right: 1.25rem;
-    top: 1.25rem;
+    right: 0;
+    top: 0;
     max-width: 25%;
     z-index: 1;
   }
@@ -96,28 +141,54 @@ $this: '.product-tile';
   }
 
   #{$this}__title {
-    font-size: 1.8em;
+    font-size: 0.94em;
     margin: 0.5em 0;
-    flex-grow: 1;
 
-    & > a {
+    .product-tile__link {
       text-decoration: none;
+      @extend %clamped-title;
     }
 
     @include mq($from: tablet) {
-      font-size: 2em;
-    }
-
-    @include mq($from: laptop) {
-      font-size: 2.4em;
+      font-size: 1.125em;
+      margin: 0.7em 0 0.5em;
     }
   }
 
-  #{$this}__subtitle {
-    display: block;
-    font-size: 0.75rem;
+  .product-weight {
     font-weight: 300;
-    font-style: italic;
+    font-size: 0.75em;
+    display: flex;
+    flex-direction: column;
+
+    @include mq($from: tablet) {
+      font-size: 0.875em;
+    }
+
+    &__price-per-unit {
+      font-weight: 700;
+    }
+
+    span {
+      margin-top: 0.25em;
+    }
+  }
+
+  .product-price {
+    display: flex;
+    margin-top: 0.5em;
+    font-size: 1em !important;
+    font-weight: 700;
+    align-items: center;
+
+    @include mq($from: tablet) {
+      font-size: 1.31em !important;
+      margin-top: 0;
+    }
+  }
+
+  #{$this}__review {
+    margin: 0 0 0.25em;
   }
 
   .shopify-product-form {
@@ -166,6 +237,38 @@ $this: '.product-tile';
 
   #{$this}__form {
     margin-top: 0.5em;
+    display: flex;
+    justify-content: center;
+
+    .qty-spinner__action {
+      width: 2.188em;
+      height: 2.188em;
+
+      @include mq($from: tablet) {
+        width: 2.625em;
+        height: 2.625em;
+      }
+    }
+
+    input[type="number"].qty-spinner__input {
+      background: transparent;
+      font-size: 1.125em;
+      font-family: $font-body;
+      font-weight: 700;
+    }
+
+    .product-atc {
+      height: 2.5em;
+      width: 9.643em;
+      font-size: 0.875em;
+      padding: 0;
+
+      @include mq($from: tablet) {
+        height: 3em;
+        width: 11.2em;
+        font-size: 0.94em;
+      }
+    }
   }
 }
 

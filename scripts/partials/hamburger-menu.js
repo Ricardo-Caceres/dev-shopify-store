@@ -22,6 +22,12 @@
       if (this.parent) {
         this.parent.classList.toggle('is-child-open', open);
       }
+
+      // This event is captured in the vue-trade-header component to close the trade menu popup on megamenu open
+      if (this.flyout.classList.contains("is-open")) {
+        const event = new CustomEvent('close-trade-popup');
+        document.dispatchEvent(event);
+      }
     }
   }
 

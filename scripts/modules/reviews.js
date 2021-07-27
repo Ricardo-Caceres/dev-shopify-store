@@ -99,7 +99,7 @@
           }
         }
 
-        const modalContent = document.querySelector(`div[data-modal-index="product-tile__review-box-${productId}"]`);
+        const modalContentInstances = document.querySelectorAll(`div[data-modal-index="product-tile__review-box-${productId}"]`);
 
         const yotpoMainWidget = `
           <div class="yotpo yotpo-main-widget"
@@ -122,13 +122,17 @@
             ${yotpoMainWidget}
           <div>`;
 
-        if(modalContent) {
-          const modalContentInner = modalContent.querySelector('.js-review-modal-content')
-          modalContentInner.innerHTML = content;
+        if (modalContentInstances.length) {
+          modalContentInstances.forEach(modalContent => {
+            modalContent.querySelector('.js-review-modal-content').innerHTML = content;
+          })
 
+          // If user is logged in, we prefill their username/email in the yotpo modal
           if(theme.shopify_customer) {
             window.yotpo.callbacks.ready.push(() => {
-              this.setUsernameEmail(modalContentInner);
+              modalContentInstances.forEach(modalContent => {
+                this.setUsernameEmail(modalContent.querySelector('.js-review-modal-content'));
+              })
             });
           }
 

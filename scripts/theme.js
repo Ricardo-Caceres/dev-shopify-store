@@ -17,6 +17,7 @@
 //=require components/cart-line-item.js
 //=require components/product-quantity-spinner.js
 //=require components/product-search-tile.js
+//=require components/product-nosto-tile.js
 //=require components/atc-button.js
 //=require components/store-item.js
 //=require components/search-preview-results.js
