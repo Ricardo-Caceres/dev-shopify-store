@@ -279,7 +279,8 @@
       "adjusted": "Cantidad de artículo ajustada",
       "removed": "Artículo eliminado",
       "quantity": "Cantidad",
-      "confirm": "Confirmar"
+      "confirm": "Confirmar",
+      "window_picker": "No hay ventanas disponibles."
     }
   },
   "collections": {
