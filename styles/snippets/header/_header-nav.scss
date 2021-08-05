@@ -73,7 +73,7 @@
       margin: 0 -1em;
     }
 
-    @include mq($from: laptop) {
+    @include mq($from: laptop-l) {
       padding-left: 1.25em;
       margin: 0;
     }
@@ -110,7 +110,7 @@
       padding: 0.25em 0.5em (0.25em + 1.143em);
     }
 
-    @include mq($from: laptop) {
+    @include mq($from: laptop-l) {
       padding: 0.25em 0.5em;
     }
   }
