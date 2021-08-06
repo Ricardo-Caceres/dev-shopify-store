@@ -130,7 +130,7 @@
 
     const searchResults = document.querySelector('.vue-search-results');
 
-    if(searchResults) {
+    if (searchResults) {
       /**
        * The vue instance for the product results on
        * the search page
@@ -152,17 +152,24 @@
 
     const articleSearchResults = document.querySelector('.vue-article-search-results');
 
-    if(articleSearchResults) {
+    if (articleSearchResults) {
       /**
        * The vue instance for the article results on
        * the search page
        */
+
+      // TODO: add a utility function once we migrate project to ES6
+      function hitsByScreenSize() {
+        if (document.body.clientWidth < 720) return 2
+        if (document.body.clientWidth < 1200) return 3
+        return 4
+      }
       new Vue({
         el: articleSearchResults,
         mixins: [search_page_mixin],
         data: {
           index: DEFAULT_ARTICLE_INDEX,
-          hits_per_page: 3
+          hits_per_page: hitsByScreenSize()
         }
       });
     }
