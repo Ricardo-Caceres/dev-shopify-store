@@ -21,10 +21,6 @@ $trade_bar: 3.4rem;
   left: 0;
   background: $color-white;
 
-  &:not(.is-child-open) {
-    overflow-x: hidden;
-  }
-
   &.is-open {
     transform: translateX(0);
     visibility: visible;
