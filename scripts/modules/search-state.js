@@ -43,12 +43,12 @@
       this._index = url_parameters.sort || default_index;
       this.initial_facets = url_parameters.facets ? this.decodeInitialRefinements(url_parameters.facets) : {};
 
-      this.filters = theme.collection_search_config.filters;
+      this.filters = theme.collection_search_config?.filters;
       this.facets = [];
 
       // Get the facets for filtering and collection handle from the config
-      let filter_facets = this.filters.map(filter => filter.facet);
-      let collection_handle = theme.collection_search_config.collection;
+      let filter_facets = this.filters?.map(filter => filter.facet);
+      let collection_handle = theme.collection_search_config?.collection;
 
       // Setup the helper
       this.helper = algoliasearchHelper(search_client, this.index, {
@@ -136,7 +136,7 @@
      * @param {[Object]} facets - Facets for filtering as returned by Algolia
      */
     initFacets(facets) {
-      this.facets = this.filters.reduce((acc, cur) => {
+      this.facets = this.filters?.reduce((acc, cur) => {
         let algolia_facet = facets.find(facet => facet.name === cur.facet);
 
         if (algolia_facet) {
