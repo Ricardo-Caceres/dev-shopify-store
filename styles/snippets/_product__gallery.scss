@@ -29,6 +29,10 @@ $center-padding: 28.6%;
         cursor: zoom-out;
       }
     }
+
+    @include mq($from: laptop) {
+      padding-top: 85%;
+    }
   }
 
   &__slide > img {
