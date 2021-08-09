@@ -1,9 +1,12 @@
-$header_height_mobile: 5rem;
+$header_height_mobile: 3rem;
 $header_height_tablet: 8rem;
 $header_height_desktop: 5rem;
 
 $announcement_bar_mobile: 4.625rem;
 $announcement_bar: 2.75rem;
+
+$trade_bar_mobile: 2.9rem;
+$trade_bar: 3.4rem;
 
 @mixin header_flyout {
   @include transition(0.4s ease, visibility, transform);
@@ -17,10 +20,6 @@ $announcement_bar: 2.75rem;
   bottom: 0;
   left: 0;
   background: $color-white;
-
-  &:not(.is-child-open) {
-    overflow-x: hidden;
-  }
 
   &.is-open {
     transform: translateX(0);

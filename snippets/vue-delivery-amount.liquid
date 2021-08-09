@@ -1,0 +1,26 @@
+{%- comment -%}
+
+Cart shipping - distance form free delivery.
+
+{%- endcomment -%}
+
+<script type="text/x-template" id="vue-delivery-amount">
+  <div
+    v-if="minOrder > 0"
+    class="delivery-amount"
+    :class="{'delivery-amount--free': isFreeDelivery}"
+  >
+    <p
+      v-if="isFreeDelivery"
+      class="delivery-amount__message"
+    >
+      {{ 'cart.ship.qualified_for_delivery' | t }}
+    </p>
+    <p
+      v-else
+      class="delivery-amount__message"
+    >
+      {{ 'cart.ship.not_qualified_for_delivery_html' | t }}
+    </p>
+  </div>
+</script>

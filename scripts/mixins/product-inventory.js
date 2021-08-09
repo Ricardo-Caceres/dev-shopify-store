@@ -12,7 +12,7 @@
     },
     computed: {
       store_id() {
-        return theme.customer.cart_store_id;
+        return theme.customer.store_id;
       },
       no_store() {
         return !this.store_id && this.store_id !== 0;

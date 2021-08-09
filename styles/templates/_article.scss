@@ -90,16 +90,9 @@ $half-gutter: $gutter / 2;
   }
   .slick-prev.slick-arrow {
     left: 5%;
-    &:before {
-      // content: $icon-chevron-left;
-    }
   }
   .slick-next.slick-arrow {
     right: 5%;
-
-    &:before {
-      // content: $icon-chevron-right;
-    }
   }
   .slick-slider.slick-dotted {
     margin-bottom: 0;
@@ -147,7 +140,6 @@ $half-gutter: $gutter / 2;
       right: $gutter;
       &:before {
         //@extend .icon;
-        // content: $icon-chevron-right;
         color: $color-text;
         font-size: 30px;
       }
@@ -854,14 +846,6 @@ $half-gutter: $gutter / 2;
       padding: 15px;
       padding-right: 33px;
       padding-left: 47px;
-
-      .icon-utensils {
-        font-size: 34px;
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        left: 12px;
-      }
     }
 
     @include mq($until: tablet-w) {

@@ -28,6 +28,7 @@ const spawn = require('child_process').spawn;
 const stripCssComments = require('gulp-strip-css-comments');
 const template = require('gulp-md-template');
 const uglify = require('gulp-uglify');
+const webpack = require('webpack-stream');
 
 // ------------------------------
 //  Default Values
@@ -141,12 +142,26 @@ gulp.task('compile:styles:theme', function() {
   );
 });
 
+// Compile the checkout.scss file which should include all
+gulp.task('compile:styles:checkout', function (cb) {
+  pump([
+    gulp.src('styles/checkout.scss'),
+    sass.sync().on('error', sass.logError),
+    autoprefixer({
+      browsers: ['last 2 versions', 'ie >= 11'],
+      cascade: false
+    }),
+    rename('css_checkout.css.liquid'),
+    gulp.dest('assets/')
+  ], cb);
+});
+
 // ------------------------------
 //  Task: Compile: Styles
 // ------------------------------
 // Compile theme styles.
 
-gulp.task('compile:styles', gulp.series('compile:styles:theme'));
+gulp.task('compile:styles', gulp.series('compile:styles:theme', 'compile:styles:checkout'));
 
 // ------------------------------
 //  Task: Compile: Scripts: Vendors
@@ -187,7 +202,7 @@ gulp.task('compile:scripts:theme', function() {
       include(),
       babel({
         'presets': [
-          ['env', {
+          ['@babel/env', {
             'targets': {
               'browsers': ['last 2 versions', 'ie >= 11']
             }
@@ -200,12 +215,41 @@ gulp.task('compile:scripts:theme', function() {
   );
 });
 
+// Compile the checkout.js file which should include all
+// required javascript files
+gulp.task('compile:scripts:webpack', function (cb) {
+  pump([
+    gulp.src('scripts/entry.js'),
+    webpack(require('./webpack.config.js')),
+    gulp.dest('assets/')
+  ], cb);
+});
+
+// Compile the checkout.js file which should include all
+// required javascript files
+gulp.task('compile:scripts:checkout', function (cb) {
+  pump([
+    gulp.src('scripts/checkout.js'),
+    include(),
+    babel({
+      'presets': [
+        ['@babel/env', {
+          'targets': {
+            'browsers': ['last 2 versions', 'ie >= 11']
+          }
+        }]
+      ]
+    }),
+    rename('js_checkout.js'),
+    gulp.dest('assets/')
+  ], cb);
+});
 // ------------------------------
 //  Task: Compile: Scripts
 // ------------------------------
 // Compile theme and vendor scripts.
 
-gulp.task('compile:scripts', gulp.series('compile:scripts:vendors', 'compile:scripts:theme'));
+gulp.task('compile:scripts', gulp.series('compile:scripts:vendors', 'compile:scripts:theme', 'compile:scripts:webpack', 'compile:scripts:checkout'));
 
 // ------------------------------
 //  Task: Compile
@@ -542,8 +586,8 @@ gulp.task('browser-sync', function() {
 // Watch task to compile assets.
 
 gulp.task('watch:compile', function() {
-  gulp.watch(glob_styles_theme, gulp.series('compile:styles:theme'));
-  gulp.watch(glob_scripts_theme, gulp.series('compile:scripts:theme'));
+  gulp.watch(glob_styles_theme, gulp.series('compile:styles'));
+  gulp.watch(glob_scripts_theme, gulp.series('compile:scripts:theme', 'compile:scripts:webpack', 'compile:scripts:checkout'));
   gulp.watch(glob_scripts_vendors, gulp.series('compile:scripts:vendors'));
 });
 

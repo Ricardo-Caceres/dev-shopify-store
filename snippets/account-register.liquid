@@ -27,6 +27,16 @@
         <label for="last_name">{{ 'customer.register.last_name' | t }}</label>
       </div>
       <div class="input-group">
+        <input type="text"
+          name="customer[note][zip]"
+          id="zip"
+          class="text-input"
+          maxlength="5"
+          pattern="[0-9]{5}"
+          required />
+        <label for="zip">{{ 'customer.register.zip' | t }}</label>
+      </div>
+      <div class="input-group">
         <input type="email"
           name="customer[email]"
           id="register_email"

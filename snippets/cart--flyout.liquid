@@ -13,11 +13,17 @@
           {{ 'cart.general.subtotal' | t }}<span class="cart-flyout-header__subtotal-price" v-text="total_price">{{ cart.total_price | money }}</span>
         </div>
       </div>
+      <div class="cart-flyout-shipping" v-if="cart.content.item_count > 0">
+        <delivery-amount
+          :cart-total="cart.content.display_subtotal"
+          :min-order="min_order_price"
+        >
+        </delivery-amount>
+      </div>
       <div class="cart-flyout-items" v-if="cart.content.item_count > 0">
         <cart-line-item v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
       </div>
       <div class="cart-flyout-footer" v-if="cart.content.item_count > 0">
-        <cart-fulfillment-types :cart="cart" :fulfillment_type="fulfillment_type" :shipping_schedule="shipping_schedule"></cart-fulfillment-types>
         <div class="cart-flyout-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
           <a href="/pages/checkout" class="cart-flyout-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
         </div>

@@ -69,10 +69,10 @@
 @import './snippets/_product__gallery.scss';
 @import './snippets/_section.scss';
 @import './snippets/_cart-flyout.scss';
+@import './snippets/_delivery-amount.scss';
 @import './snippets/_product-tile.scss';
 @import './snippets/_qty-action.scss';
 @import './snippets/_tooltip.scss';
-@import './snippets/_cart-fulfillment-types.scss';
 @import './snippets/trade-area/_trade-area.scss';
 @import './snippets/trade-area/_trade-header.scss';
 @import './snippets/trade-area/_trade-popup.scss';
@@ -125,6 +125,7 @@
 @import './templates/_collection-toolbar.scss';
 @import './templates/_collection-filter-sort.scss';
 @import './templates/_collection-navigation.scss';
+@import './templates/_collection-recommendations.scss';
 @import './templates/_customers_account.scss';
 @import './templates/_customers_activate_account.scss';
 @import './templates/_customers_addresses.scss';
@@ -144,9 +145,7 @@
 //  Legacy
 // ------------------------------
 @import './legacy/_utilities.scss';
-@import './legacy/_breakpoints.scss';
 @import './legacy/_base.scss';
-@import './legacy/_icons.scss';
 @import './legacy/_buttons.scss';
 @import './legacy/_account.scss';
 @import './legacy/_login.scss';

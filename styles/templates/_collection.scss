@@ -11,35 +11,161 @@
   }
 }
 
-.collection__filter-menu {
-  display: none;
+.collection__filters {
   border: 1px solid $color-border;
   border-width: 1px 0;
+  overflow-y: auto;
 
-  &-container {
+  &-backdrop {
+    display: none;
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    right: 0;
+    background: $modal-overlay-dark;
+
+    @include mq($until: tablet) {
+      &.is-open {
+        display: block;
+      }
+    }
+  }
+
+  &-mobile-header {
+    width: 100%;
+    padding-bottom: 1.25em;
+
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+
+  &-content {
     display: flex;
     flex-wrap: wrap;
+
+    @include mq($until: tablet) {
+      flex-direction: column;
+      height: 100%;
+      padding-top: 1.125em;
+    }
+  }
+
+  &-actions {
+    display: flex;
+    justify-content: space-between;
+
+    @include mq($until: tablet) {
+      margin-top: auto;
+      background-color: $color-background-light;
+      padding: 0.5em 0.5em 0.625em 0.75em;
+    }
+  }
+
+  &-clear {
+    background-color: transparent;
+    text-decoration: underline;
+    font-size: 0.875em;
+    cursor: pointer;
+
+    @include mq($from: tablet) {
+      text-transform: lowercase;
+    }
   }
 
   @include wrapper;
 
-  @include mq($from: tablet) {
-    display: block !important; // Override jQuery slideUp
-    width: 100%;
+  @include mq($until: tablet) {
+    z-index: 1000;
+    top: 0;
+    left: 100%;
+    position: fixed;
+    background-color: $color-white;
     border: 0;
-    padding-top: 0.25em;
-    padding-bottom: 0.25em;
+    width: 75%;
+    height: 100%;
+    padding: 0;
+    transform: translateX(0);
+    transition: transform .2s ease;
+
+    &-close {
+      padding: 0;
+      background-color: transparent;
+
+      svg {
+        height: 1.5em;
+        width: auto;
+
+        g {
+          stroke: $color-neutral5;
+          stroke-width: 3;
+        }
+      }
+    }
+  }
+
+  @include mq($from: tablet) {
+    display: flex;
+    border: 0;
+    margin: 0;
+    align-items: center;
+    margin-left: 1em;
+  }
+
+  @include mq($from: tablet-w) {
+    margin-left: 2.50em;
   }
 }
 
-.collection__filters {
+.collection__filters.is-open {
+  @include mq($until: tablet) {
+    display: block;
+    transform: translateX(-100%);
+  }
+}
+
+.collection__facets {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
 
-  &-title {
+  &-heading {
+    display: flex;
+    align-items: center;
     font-size: 0.875em;
-    padding-right: 0.714em;
+    margin-right: 1.4285em;
+
+    @include mq($until: tablet) {
+      display: none;
+    }
+  }
+
+  &-apply {
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+
+  &-hits-count {
+    &::before {
+      content: "(";
+    }
+    &::after {
+      content: ")";
+    }
+
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+}
+
+.collection__facets,
+.collection__sort {
+  @include mq($until: tablet) {
+    margin: 0 1.25em;
   }
 }
 

@@ -48,14 +48,13 @@ Objects Referenced:
   </a>
   <h2 class="product-tile__title">
     <a class="product-tile__link" href="{{ product.url | within: collection }}" title="{{ product.title | escape }}">{{ product.title }}</a>
-    {%- unless product.metafields.wildfox.product_sub == blank -%}
-      <small class="product-tile__subtitle">{{ product.metafields.wildfox.product_sub }}</small>
-    {%- endunless -%}
   </h2>
   <div class="product-tile__details">
-    {%- include 'product__portions' -%}
-    {%- include 'product__weight' -%}
-    {%- include 'product__price' -%}
+    <div class="product-tile__info">
+      {%- include 'product__portions' -%}
+      {%- include 'product__weight' -%}
+      {%- include 'product__price' -%}
+    </div>
 
     {%- form 'product', product, class: 'product-tile__form js-product-form' -%}
       <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
@@ -63,7 +62,7 @@ Objects Referenced:
       {%- include 'product__bundle-ids' -%}
       {%- include 'product__line-item-properties' -%}
 
-      <button type="submit" class="button button--secondary" name="add" {%- unless product.available %} disabled {%- endunless -%}>
+      <button type="submit" class="button button--primary" name="add" {%- unless product.available %} disabled {%- endunless -%}>
         {{- 'products.product.add_to_cart' | t -}}
       </button>
     {%- endform -%}

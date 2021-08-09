@@ -25,28 +25,43 @@
   grid-template-columns: auto 1fr repeat(3, auto);
   grid-template-areas:
     "logo . search cart hamburger"
-    "trade trade trade trade trade"
   ;
-  padding-top: 0.625em;
   padding-bottom: 0;
   height: var(--site-header-height);
   box-sizing: border-box;
+
+  &:not(.mobile-search-open) {
+    .header-menu-item--search-mobile-menu {
+      display: none;
+    }
+  }
 
   @include mq($from: tablet) {
     grid-gap: 0.875em;
     row-gap: 0.75em;
     grid-template-areas:
-      "logo . search trade account cart"
-      "nav nav nav nav nav nav"
+      "logo . search account cart"
+      "nav nav nav nav nav"
     ;
     padding-top: 1em;
   }
 
-  @include mq($from: laptop) {
+  @include mq($from: laptop-l) {
     padding: 0;
     grid-template-areas:
-      "logo nav search trade account cart"
+      "logo nav search account cart"
     ;
+    grid-template-columns: repeat(2, auto) 1fr repeat(2, auto);
+  }
+}
+
+.site-header__wrapper:not(.is-search-open) {
+  @include mq($from: tablet) {
+    .header-search-results {
+      @include transition(0.2s ease, opacity, visibility);
+      opacity: 0;
+      visibility: hidden;
+    }
   }
 }
 
@@ -62,32 +77,31 @@
   }
 
   @include mq($from: tablet) {
+    width: 7.875rem;
     &__image {
       max-width: none;
       max-height: 1.2em;
     }
   }
 
-  @include mq($from: laptop) {
+  @include mq($from: laptop-l) {
     padding: 0.444em 0;
     margin-left: 0.444em;
-    width: 100%;
   }
 }
 
 .site-header__trade {
-  grid-area: trade;
   position: relative;
   font-size: 0.875em;
   display: flex;
   font-family: $font-body;
   align-items: center;
   justify-content: center;
-  margin: 0 -1.071em;
-  padding: 0 0.214em;
-  background: $color-background-dark;
+  background: $color-neutral5;
   color: $color-white;
   font-weight: 500;
+  width: 100%;
+  z-index: -2;
 
   &-label {
     margin: 0 1em;
@@ -124,6 +138,10 @@
 
   &--search {
     grid-area: search;
+
+    @include mq($from: tablet) {
+      display: none;
+    }
   }
 
   &--account {
@@ -179,6 +197,10 @@
       display: flex;
       position: relative;
     }
+
+    @include mq($from: laptop-l) {
+      margin-left: 0.5em;
+    }
   }
 
   &--hamburger {
@@ -216,7 +238,7 @@
   &__cart {
     grid-area: cart;
 
-    @include mq($from: laptop) {
+    @include mq($from: laptop-l) {
       margin-right: 1em;
     }
 
@@ -241,16 +263,14 @@
     @include transition($transition, opacity, visibility);
 
     @include mq($from: tablet) {
-      grid-column: 2 / span 2;
       height: 100%;
+      grid-column: unset;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
-    @include mq($from: tablet, $until: tablet-w) {
-      grid-area: nav;
-      margin-bottom: 1em;
-    }
-
-    @include mq($from: laptop) {
+    @include mq($from: laptop-l) {
       padding: 1.5em 0;
     }
   }
@@ -284,6 +304,9 @@
   }
 
   &__search-form {
+    display: flex;
+    background-color: $color-white;
+    align-items: center;
     flex-grow: 1;
     padding: 0 0.5em;
     align-self: stretch;
@@ -293,7 +316,20 @@
       padding: 6px;
       border: 0;
       height: 100%;
-      font-size: 1rem;
+      font-size: 0.875rem;
+
+      &::placeholder {
+        color: $color-black;
+        opacity: 1; /* Firefox */
+      }
+    }
+
+    circle {
+      stroke: $color-primary;
+    }
+
+    path {
+      fill: $color-primary;
     }
   }
 
@@ -310,6 +346,9 @@
       & > g {
         stroke: $color-white;
       }
+    }
+    @include mq($from: tablet) {
+      display: none;
     }
   }
 
@@ -328,7 +367,7 @@
     }
 
     &--name {
-      font-size: 0.75rem;
+      font-size: 1em;
       text-align: left;
       margin-top: -0.125rem;
     }
@@ -363,7 +402,7 @@
     background: $color-primary;
   }
 
-  @include mq($from: laptop) {
+  @include mq($from: laptop-l) {
     top: calc(100% + 1.5rem);
     width: 18rem;
   }
