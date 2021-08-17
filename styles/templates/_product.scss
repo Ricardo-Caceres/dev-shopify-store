@@ -40,6 +40,7 @@
       margin-top: 0;
       box-shadow: none;
       z-index: 2;
+      padding: 1em;
     }
 
     @include mq($from: laptop) {
@@ -175,6 +176,10 @@
 
     @include mq($from: laptop) {
       margin: 3.750em auto;
+    }
+
+    @include mq($from: tablet-w) {
+      width: 90%;
     }
   }
 

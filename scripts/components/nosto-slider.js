@@ -109,7 +109,7 @@ export default {
       });
     },
     showRecommendations() {
-      document.querySelector('.collection__recommendations').classList.remove("loading");
+      document.querySelectorAll('.collection__recommendations').forEach(el => el.classList.remove("loading"));
     }
   },
 };

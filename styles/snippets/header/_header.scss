@@ -46,7 +46,7 @@
     padding-top: 1em;
   }
 
-  @include mq($from: laptop) {
+  @include mq($from: laptop-l) {
     padding: 0;
     grid-template-areas:
       "logo nav search account cart"
@@ -77,13 +77,14 @@
   }
 
   @include mq($from: tablet) {
+    width: 7.875rem;
     &__image {
       max-width: none;
       max-height: 1.2em;
     }
   }
 
-  @include mq($from: laptop) {
+  @include mq($from: laptop-l) {
     padding: 0.444em 0;
     margin-left: 0.444em;
   }
@@ -197,7 +198,7 @@
       position: relative;
     }
 
-    @include mq($from: laptop) {
+    @include mq($from: laptop-l) {
       margin-left: 0.5em;
     }
   }
@@ -237,7 +238,7 @@
   &__cart {
     grid-area: cart;
 
-    @include mq($from: laptop) {
+    @include mq($from: laptop-l) {
       margin-right: 1em;
     }
 
@@ -269,7 +270,7 @@
       pointer-events: auto;
     }
 
-    @include mq($from: laptop) {
+    @include mq($from: laptop-l) {
       padding: 1.5em 0;
     }
   }
@@ -401,7 +402,7 @@
     background: $color-primary;
   }
 
-  @include mq($from: laptop) {
+  @include mq($from: laptop-l) {
     top: calc(100% + 1.5rem);
     width: 18rem;
   }

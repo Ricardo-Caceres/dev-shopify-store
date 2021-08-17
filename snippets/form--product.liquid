@@ -40,12 +40,9 @@ Objects Referenced:
   {% else %}
     <input type="hidden" name="id" value="{{ current_variant.id }}">
   {% endif %}
-
-  <product-quantity-spinner :product_bundle="product_bundle"></product-quantity-spinner>
-
   {%- include 'product__line-item-properties' -%}
 
   <div class="form__actions">
-    <atc-button :product_bundle="product_bundle"></atc-button>
+    <atc-button :product_bundle="product_bundle" :product_id="{{ current_variant.id }}"></atc-button>
   </div>
 {% endform %}

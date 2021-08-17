@@ -11,12 +11,12 @@ const search_state = new theme.SearchState(searchClient, DEFAULT_INDEX);
  */
 const collectionResults = {
   data: {
-    handle: theme.collection_search_config.collection,
+    handle: theme.collection_search_config?.collection,
     infinite: false,
     hits: [],
     hits_count: -1,
     nbPages: 0,
-    sort_orders: theme.collection_search_config.sort_orders,
+    sort_orders: theme.collection_search_config?.sort_orders,
     sort_open: false,
     filters_open: false,
     subcollections_open: window.innerWidth >= 720 ? true : false,
@@ -236,6 +236,17 @@ const collectionResults = {
   }
 }
 
+/**
+ * Creates a vue instance on the homepage, to allow the use of components
+ */
+ const homepageInstance = {
+  name: 'homepageInstance',
+  components: {
+    NostoSlider,
+  },
+}
+
 load({
   collectionResults: () => Promise.resolve(collectionResults),
+  homepageInstance: () => Promise.resolve(homepageInstance)
 });
