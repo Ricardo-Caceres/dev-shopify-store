@@ -43,28 +43,12 @@
     }
   };
 
-  /**
-   * A vue component for a number spinner
-   * for a line item's quantity
-   */
-  Vue.component('product-quantity-spinner', {
-    mixins: [quantity_mixin],
-    props: {
-      product_bundle: { type: Array, required: true }
-    },
-    data() {
-      return {
-        current_quantity: 1
-      }
-    },
-    template: "#vue-quantity-spinner"
-  });
 
   /**
    * A vue component for a number spinner
    * for a line item's quantity
    */
-  Vue.component('lineitem-quantity-spinner', {
+  Vue.component('quantity-spinner', {
     mixins: [quantity_mixin],
     props: {
       item: { type: Object, required: true }
@@ -91,7 +75,13 @@
         theme.cart.update({
           id: this.item.key, quantity: this.quantity
         });
-      }
+      },
+      increment() {
+        this.quantity += 1;
+      },
+      decrement() {
+        this.quantity -= 1;
+      },
     },
     template: "#vue-quantity-spinner"
   });
