@@ -19,11 +19,11 @@
     row-gap: 0.625em;
     column-gap: 0.625em;
 
-    @include mq($from: tablet) {
+    @include mq($from: tablet, $until: tablet-w) {
       grid-template-columns: repeat(2, 1fr);
     }
 
-    @include mq($from: laptop) {
+    @include mq($from: laptop-l) {
       grid-template-columns: repeat(4, 1fr);
     }
   }

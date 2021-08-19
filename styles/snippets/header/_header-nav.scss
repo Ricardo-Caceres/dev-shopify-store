@@ -69,9 +69,7 @@
     @include ul--discrete;
     font-size: 0.875em;
 
-
-
-    @include mq($from: mobile, $until: tablet) {
+    @include mq($from: mobile-w, $until: laptop) {
       overflow-y: scroll;
       -ms-overflow-style: none;
       scrollbar-width: none;
