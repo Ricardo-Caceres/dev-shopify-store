@@ -5,6 +5,13 @@
   color: $color-text;
   text-align: left;
   margin: 0;
+  overflow-y: scroll;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
 
   &__close {
     display: none;
