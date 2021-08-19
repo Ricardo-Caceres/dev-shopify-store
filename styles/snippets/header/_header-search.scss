@@ -18,8 +18,7 @@
     padding-bottom: 0.938em;
 
     @include mq($from: tablet) {
-      padding-top: 0.938em;
-      margin-top: -1.25em;
+      padding-top: var(--notification-height);
     }
   }
 

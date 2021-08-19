@@ -1001,7 +1001,7 @@ section.account__main {
 
     @include mq($from: tablet-w) {
       position: fixed;
-      top: var(--site-header-bottom);
+      top: var(--from-tablet-w-site-header-bottom);
       right: 0;
       width: calc(100% - 300px);
     }

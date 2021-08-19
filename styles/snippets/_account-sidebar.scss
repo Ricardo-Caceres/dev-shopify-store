@@ -7,6 +7,9 @@
   overflow: hidden;
 
   @include mq($from: tablet-w) {
+    &--header {
+      padding-top: var(--notification-height);
+    };
     width: $membershipSideSizeTablet;
     position: fixed;
     top: 0;
@@ -15,6 +18,9 @@
   }
 
   @include mq($from: laptop) {
+    &--header {
+      padding-top: var(--notification-height);
+    }
     width: $membershipSideSize;
   }
 
