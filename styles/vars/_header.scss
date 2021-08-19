@@ -18,13 +18,13 @@ $trade_bar: 3.4rem;
   top: 0;
   right: 0;
   bottom: 0;
-  @include mq($until: tablet) {
+  @include mq($until: tablet-w) {
     left: 0;
   }
   background: $color-white;
 
   &.is-open {
-    @include mq($from: tablet) {
+    @include mq($from: tablet-w, $until: laptop-l) {
       width: 26em;
     }
     transform: translateX(0);

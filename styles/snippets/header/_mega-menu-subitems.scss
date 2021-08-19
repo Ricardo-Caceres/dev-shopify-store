@@ -1,7 +1,7 @@
 .mega-subitems {
   @include ul--discrete;
 
-  @include mq($from: tablet) {
+  @include mq($from: laptop-l) {
     padding-left: 2.875em;
   }
 
@@ -9,7 +9,7 @@
     @include header_flyout;
     z-index: 1;
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       transition: none;
       visibility: visible;
       position: static;
@@ -37,7 +37,7 @@
       position: relative;
     }
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       padding: 0;
       margin: 0.3125em 0;
       text-align: left;
@@ -69,14 +69,14 @@
   padding-left: 2.875em;
   padding-top: 0.5em;
 
-  @include mq($from: tablet) {
+  @include mq($from: laptop-l) {
     padding-top: 0;
   }
 
   .mega-subitems__item {
     text-align: left;
 
-    @include mq($until: tablet) {
+    @include mq($until: laptop-l) {
       padding: 0.75em 0;
 
       &:after {
