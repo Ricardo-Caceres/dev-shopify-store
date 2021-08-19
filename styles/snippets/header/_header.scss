@@ -35,7 +35,6 @@
   }
 
   @include mq($from: laptop-l) {
-    height: 100%;
     padding: 0;
     place-content: center;
     grid-template-areas: "logo nav search account cart";
@@ -245,13 +244,11 @@
     @include transition($transition, opacity, visibility);
 
     @include mq($from: laptop-l) {
-      height: 100%;
       grid-column: unset;
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      padding: 1.5em 0;
-      place-self: end;
+      place-self: center;
     }
   }
 
