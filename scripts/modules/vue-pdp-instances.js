@@ -16,6 +16,7 @@
      * on the PDP
      */
     new Vue({
+      name: 'product-form-instance',
       el: PDP_FORM_SELECTOR,
       data: {
         product_bundle: product_bundle

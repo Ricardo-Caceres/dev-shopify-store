@@ -3,11 +3,11 @@
   position: fixed;
   left: 0;
   right: 0;
-  top:0;
+  top: 0;
   z-index: 1000;
   max-width: 100vw;
 
-  .is-search-open{
+  .is-search-open {
     .header-menu-item--search {
       display: none;
     }
@@ -23,9 +23,7 @@
   grid-gap: 1.5em;
   row-gap: 0.625em;
   grid-template-columns: auto 1fr repeat(3, auto);
-  grid-template-areas:
-    "logo . search cart hamburger"
-  ;
+  grid-template-areas: "logo . search cart hamburger";
   padding-bottom: 0;
   height: var(--site-header-height);
   box-sizing: border-box;
@@ -36,27 +34,16 @@
     }
   }
 
-  @include mq($from: tablet) {
-    grid-gap: 0.875em;
-    row-gap: 0.75em;
-    grid-template-areas:
-      "logo . search account cart"
-      "nav nav nav nav nav"
-    ;
-    padding-top: 1em;
-  }
-
-  @include mq($from: laptop) {
+  @include mq($from: laptop-l) {
     padding: 0;
-    grid-template-areas:
-      "logo nav search account cart"
-    ;
+    place-content: center;
+    grid-template-areas: "logo nav search account cart";
     grid-template-columns: repeat(2, auto) 1fr repeat(2, auto);
   }
 }
 
 .site-header__wrapper:not(.is-search-open) {
-  @include mq($from: tablet) {
+  @include mq($from: laptop-l) {
     .header-search-results {
       @include transition(0.2s ease, opacity, visibility);
       opacity: 0;
@@ -68,7 +55,7 @@
 .site-logo {
   grid-area: logo;
   margin: 0;
-  font-size: 2.250em;
+  font-size: 2.25em;
 
   &__image {
     display: block;
@@ -77,13 +64,11 @@
   }
 
   @include mq($from: tablet) {
+    width: 7.875rem;
     &__image {
       max-width: none;
       max-height: 1.2em;
     }
-  }
-
-  @include mq($from: laptop) {
     padding: 0.444em 0;
     margin-left: 0.444em;
   }
@@ -122,7 +107,7 @@
     display: none;
   }
 
-  @include mq($from: tablet) {
+  @include mq($from: laptop-l) {
     margin: 0;
     background: transparent;
   }
@@ -138,7 +123,7 @@
   &--search {
     grid-area: search;
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       display: none;
     }
   }
@@ -147,13 +132,13 @@
     grid-area: account;
 
     &.header-menu-item--desktop {
-      @include mq($until: tablet) {
+      @include mq($until: laptop-l) {
         display: none;
       }
     }
 
     &.header-menu-item--mobile {
-      @include mq($from: tablet) {
+      @include mq($from: laptop-l) {
         display: none;
       }
 
@@ -173,7 +158,7 @@
         circle {
           stroke: $color-black;
         }
-        path{
+        path {
           fill: $color-black;
         }
       }
@@ -192,12 +177,9 @@
       }
     }
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       display: flex;
       position: relative;
-    }
-
-    @include mq($from: laptop) {
       margin-left: 0.5em;
     }
   }
@@ -207,7 +189,7 @@
     background: transparent;
     padding: 0;
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       display: none;
     }
   }
@@ -237,7 +219,7 @@
   &__cart {
     grid-area: cart;
 
-    @include mq($from: laptop) {
+    @include mq($from: laptop-l) {
       margin-right: 1em;
     }
 
@@ -261,16 +243,12 @@
 
     @include transition($transition, opacity, visibility);
 
-    @include mq($from: tablet) {
-      height: 100%;
+    @include mq($from: laptop-l) {
       grid-column: unset;
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-    }
-
-    @include mq($from: laptop) {
-      padding: 1.5em 0;
+      place-self: center;
     }
   }
 
@@ -317,6 +295,9 @@
       height: 100%;
       font-size: 0.875rem;
 
+      @include mq($from: tablet) {
+        height: 3rem;
+      }
       &::placeholder {
         color: $color-black;
         opacity: 1; /* Firefox */
@@ -346,7 +327,7 @@
         stroke: $color-white;
       }
     }
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       display: none;
     }
   }
@@ -395,13 +376,10 @@
   transform: translateX(-50%);
   width: 100%;
 
-  @include mq($from: tablet) {
+  @include mq($from: laptop-l) {
     display: none;
     width: 20rem;
     background: $color-primary;
-  }
-
-  @include mq($from: laptop) {
     top: calc(100% + 1.5rem);
     width: 18rem;
   }
@@ -410,7 +388,7 @@
     padding: 1rem;
     margin: 0;
 
-    @include mq($until: tablet) {
+    @include mq($until: laptop-l) {
       border-top: 1px solid $color-border;
       border-bottom: 1px solid $color-border;
       background: $color-white;
@@ -423,7 +401,7 @@
       a {
         text-decoration: none;
 
-        @include mq($from: tablet) {
+        @include mq($from: laptop-l) {
           color: $color-white;
         }
 
@@ -483,12 +461,12 @@
   font-size: 0.75em;
   font-weight: 500;
 
-	a {
+  a {
     cursor: pointer;
-		text-decoration: none;
+    text-decoration: none;
   }
 
-  @include mq($until: tablet-w) {
+  @include mq($until: laptop-l) {
     display: none;
   }
 }

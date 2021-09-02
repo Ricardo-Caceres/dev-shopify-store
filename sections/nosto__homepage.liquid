@@ -1,0 +1,42 @@
+<section class="collection__recommendations loading">
+  <h1 class="collection__recommendations-title">{{ section.settings.heading }}</h1>
+  <nosto-slider
+    placement-id="{{ section.settings.placement_id }}"
+    v-cloak
+    inline-template
+  >
+    <div class="recommendations">
+      <div class="recommendations__arrows">
+        <div class="prev" ref="jsNostoCollectionPrev"></div>
+        <div class="next" ref="jsNostoCollectionNext"></div>
+      </div>
+      <div class="recommendations__slider" ref="jsNostoCollection">
+        <product-nosto-tile v-for="product in products" :product="product" :key="product.id"></product-nosto-tile>
+      </div>
+    </div>
+  </nosto-slider>
+</section>
+
+{% schema %}
+{
+  "name": "Nosto Suggestions",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Nosto Section Title"
+    },
+    {
+      "type": "text",
+      "id": "placement_id",
+      "label": "Nosto Div ID"
+    }
+  ],
+    "presets": [
+    {
+      "name": "Nosto Suggestions",
+      "category": "Sections"
+    }
+  ]
+}
+{% endschema %}

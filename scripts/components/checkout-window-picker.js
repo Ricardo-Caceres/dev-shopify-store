@@ -114,6 +114,9 @@
       }, {});
     },
     timeslots() {
+      if (this.times[this.selectedDate]) {
+        return this.times[this.selectedDate].filter(time => time.window.available)
+      }
       return this.times[this.selectedDate] || [];
     },
     dateOnly() {

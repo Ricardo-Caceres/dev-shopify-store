@@ -4,13 +4,13 @@
 
   class AnnouncementBar {
 
-  /**
-   * Creates an instance of Sticky.
-   *
-   * @param {HTMLElement} $elements - Announcement Bar & Related Elements
-   * @constructs AnnouncementBar
-   * @memberof AnnouncementBar
-   */
+    /**
+     * Creates an instance of Sticky.
+     *
+     * @param {HTMLElement} $elements - Announcement Bar & Related Elements
+     * @constructs AnnouncementBar
+     * @memberof AnnouncementBar
+     */
 
     constructor(element) {
 
@@ -27,6 +27,7 @@
       this.messageLeft = [...document.querySelectorAll('.js-message-left')];
       this.messageRight = [...document.querySelectorAll('.js-message-right')];
       this.announcementHeight = this.announcementBar.scrollHeight;
+      this.header = document.querySelector('.js-header');
 
       this.run();
     }
@@ -105,7 +106,15 @@
      * @memberof AnnouncementBar
      */
     setHeightVar(height = this.announcementBar.scrollHeight) {
-      document.body.style.setProperty('--notification-height', height + "px");
+      this.headerHeight = this.header.offsetHeight;
+      document.body.style.setProperty('--notification-height', `${height}px`);
+      document.body.style.setProperty('--from-tablet-w-site-header-bottom', `${this.headerHeight}px`);
+      if (document.body.scrollTop > 0 || document.documentElement.scrollTop > 0) {
+        document.body.style.setProperty('--notification-height', "0px");
+      } else {
+        document.body.style.setProperty('--notification-height', `${height}px`);
+      };
+
     }
 
     handlers() {
@@ -124,6 +133,7 @@
       }
 
       window.addEventListener('resize', () => this.setHeightVar());
+      window.addEventListener('scroll', () => this.setHeightVar());
     }
   }
 

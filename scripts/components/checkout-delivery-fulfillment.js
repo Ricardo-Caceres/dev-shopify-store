@@ -81,6 +81,7 @@
         last_name: lastName,
         province_code: province,
         country_code: country,
+        phone,
         ...addressData
       } = address;
 
@@ -97,6 +98,10 @@
 
       if (country) {
         addressData.country = country;
+      }
+
+      if (phone) {
+        addressData.phone = phone.replaceAll(' ', '');
       }
 
       if (!addressData.email && this.customer) {

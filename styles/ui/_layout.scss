@@ -61,7 +61,7 @@ body {
     --site-header-height: #{$header_height_tablet};
     --site-trade-height: #{$trade_bar};
   }
-  @include mq($from: laptop) {
+  @include mq($from: laptop-l) {
     --site-header-height: #{$header_height_desktop};
   }
 

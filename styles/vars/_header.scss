@@ -1,5 +1,5 @@
 $header_height_mobile: 3rem;
-$header_height_tablet: 8rem;
+$header_height_tablet: 5rem;
 $header_height_desktop: 5rem;
 
 $announcement_bar_mobile: 4.625rem;
@@ -18,14 +18,15 @@ $trade_bar: 3.4rem;
   top: 0;
   right: 0;
   bottom: 0;
-  left: 0;
+  @include mq($until: tablet-w) {
+    left: 0;
+  }
   background: $color-white;
 
-  &:not(.is-child-open) {
-    overflow-x: hidden;
-  }
-
   &.is-open {
+    @include mq($from: tablet-w, $until: laptop-l) {
+      width: 26em;
+    }
     transform: translateX(0);
     visibility: visible;
     pointer-events: auto;

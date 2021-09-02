@@ -2,8 +2,9 @@
   $(() => {
 
     const $galleries = $('.js-product-gallery');
+    const slides = $galleries.find('.js-gallery-slide').get();
 
-    $galleries.find('.js-gallery-slide').get().forEach(slide => {
+    slides.forEach(slide => {
       let $slide = $(slide);
 
       slide.addEventListener('mouseenter', () => {
@@ -31,7 +32,7 @@
       dots: true,
       responsive: [
         {
-          breakpoint: 720,
+          breakpoint: slides.length < 2 ? 960 : 720,
           settings: {
             centerMode: true,
             centerPadding: '28.6%',

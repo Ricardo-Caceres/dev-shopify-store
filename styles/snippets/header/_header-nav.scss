@@ -1,7 +1,8 @@
 .header-nav {
   max-width: 100vw;
 
-  @include mq($from: tablet) {
+
+  @include mq($from: laptop-l) {
     &,
     &__wrapper,
     &__item-wrapper,
@@ -19,7 +20,7 @@
     position: fixed;
     z-index: 1;
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       width: max-content;
       display: block;
       position: static;
@@ -40,7 +41,7 @@
     margin: 0.625em 0;
     justify-content: space-between;
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       display: none;
     }
   }
@@ -68,12 +69,24 @@
     @include ul--discrete;
     font-size: 0.875em;
 
-    @include mq($from: tablet) {
+    @include mq($from: mobile-w, $until: laptop) {
+      overflow-y: scroll;
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      ::-webkit-scrollbar {
+        display: none;
+      }
+      height: 85vh;
+    }
+
+
+
+    @include mq($from: laptop-l) {
       display: flex;
       margin: 0 -1em;
     }
 
-    @include mq($from: laptop) {
+    @include mq($from: laptop-l) {
       padding-left: 1.25em;
       margin: 0;
     }
@@ -92,7 +105,7 @@
       text-decoration: underline;
     }
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       border: 0;
       margin: 0 0.5em;
       width: auto;
@@ -104,19 +117,19 @@
     padding: 0.25em;
     width: 100%;
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       display: flex;
       align-items: center;
       padding: 0.25em 0.5em (0.25em + 1.143em);
     }
 
-    @include mq($from: laptop) {
+    @include mq($from: laptop-l) {
       padding: 0.25em 0.5em;
     }
   }
 
   &__icon {
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       display: none;
     }
   }
@@ -126,7 +139,7 @@
     font-weight: 700;
     font-size: 1.28em;
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       font-weight: 400;
       font-size: 1em;
       text-transform: uppercase;
@@ -140,7 +153,7 @@
       margin: 0.455em 0;
     }
 
-    @include mq($from: tablet) {
+    @include mq($from: laptop-l) {
       display: none;
     }
   }
