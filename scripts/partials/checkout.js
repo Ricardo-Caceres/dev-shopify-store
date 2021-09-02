@@ -144,8 +144,9 @@
 
   if (Shopify.Checkout) {
     $(document).on('page:load page:change', function () {
+      document.getElementById('continue_button').addEventListener('click', validateWindow);
+
       if (isPickup) {
-        document.getElementById('continue_button').addEventListener('click', validateWindow);
         updatePickupText();
       }
       if (Shopify.Checkout.page === 'show') {
