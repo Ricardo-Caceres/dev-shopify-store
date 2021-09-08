@@ -48,7 +48,7 @@
         cart_level_discount_applications: {{ checkout.cart_level_discount_applications | default: cart.cart_level_discount_applications | json }},
         currency: Shopify.Checkout ? Shopify.Checkout.currency : {{ cart.currency.iso_code | json }},
         customer: null,
-        discount_applications: {{ checkout.discount_applications | default: cart.discount_applications | json }},
+        discount_applications: [],
         discounts_amount: {{ checkout.discounts_amount | default: cart.total_discount | json }},
         discounts_savings: {{ checkout.discounts_savings | json }},
         email: {{ checkout.email | default: customer.email | json }},
@@ -81,6 +81,14 @@
           final_price: {{ line_item.final_price | json }},
           image: {{ line_item.image | json }},
           key: {{ line_item.key | json }},
+          discount_allocations: [
+            {%- for discount_allocation in line_item.discount_allocations -%}
+              {
+                amount: {{ discount_allocation.amount | json }},
+              }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          ],
+          message: {{ line_item.message | json }},
           original_line_price: {{ line_item.original_line_price | json }},
           original_price: {{ line_item.original_price | json }},
           product: Object.assign({{ line_item.product | json }}, {
@@ -102,6 +110,18 @@
           variant_id: {{ line_item.variant_id | json }}
         });
       {% endfor %}
+      {%- assign discount_applications = checkout.discount_applications | default: cart.discount_applications -%}
+      {%- for discount_application in discount_applications -%}
+        theme.checkout.discount_applications.push({
+          target_selection: {{ discount_application.target_selection | json }},
+          target_type: {{ discount_application.target_type | json }},
+          title: {{ discount_application.title | json }},
+          total_allocated_amount: {{ discount_application.total_allocated_amount | json }},
+          type: {{ discount_application.type | json }},
+          value: {{ discount_application.value | json }},
+          value_type: {{ discount_application.value_type | json }},
+        });
+      {%- endfor -%}
       {% assign customer = checkout.customer | default: customer %}
       {% if customer %}
         theme.checkout.customer = {

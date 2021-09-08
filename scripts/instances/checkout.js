@@ -77,6 +77,9 @@
     shippingPrice() {
       return this.deliveryCost;
     },
+    discountsTotal() {
+      return this.checkout.discounts_amount;
+    },
     subtotalPrice() {
       return this.checkout.line_items.reduce((sum, item) => sum + this.getItemPrice(item) * item.quantity, 0);
     },
