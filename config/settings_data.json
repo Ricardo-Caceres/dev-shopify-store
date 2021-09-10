@@ -155,20 +155,20 @@
           "1575391960917": {
             "type": "card",
             "settings": {
-              "title": "Fresco y nutritivo",
-              "image": "shopify:\/\/shop_images\/filetes-de-tilapia-crudo-opt.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/pescados?sort=shopify_products_metaprice_asc",
-              "button_text": "Ver Pescado",
+              "title": "Tu Salmón favorito a la puerta de tu casa",
+              "image": "shopify:\/\/shop_images\/80261-154-postas-trucha-salmonada-crudo-opt_x2000.progressive_db15c7ca-53e1-4316-a61c-036e0c23c3ac.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/salmon",
+              "button_text": "Ordena aquí",
               "button_style": ""
             }
           },
           "1575392030637": {
             "type": "card",
             "settings": {
-              "title": "¿Postas, carpaccio o filete?",
-              "image": "shopify:\/\/shop_images\/80261-154-postas-trucha-salmonada-crudo-opt_x2000.progressive_db15c7ca-53e1-4316-a61c-036e0c23c3ac.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/salmon?sort=shopify_products_recently_ordered_count_desc",
-              "button_text": "Ver Salmón",
+              "title": "Elige tu pieza de Pollo favorita",
+              "image": "shopify:\/\/shop_images\/80559-filete-aplanado-de-pechuga-de-pollo-abf-crudo-opt_x2000.progressive_c24644f8-d087-44e3-9277-3ea129c5592a.jpg",
+              "link": "https:\/\/meatme.mx\/collections\/aves",
+              "button_text": "Ordena aquí",
               "button_style": ""
             }
           }
@@ -187,15 +187,15 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "Exquisitos cortes para el asado perfecto desde $175 \/ kg",
+              "heading": "Encuentra aquí los mejores cortes para el asado perfecto",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Pide aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/grandes-cortes-para-un-gran-asado?sort=shopify_products_metaprice_asc",
+              "button_text": "Pídelos aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/grandes-cortes-para-un-gran-asado?sort=shopify_products_recently_ordered_count_desc",
               "button_style": ""
             }
           }
@@ -205,8 +205,8 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/res22mar_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/res22mar_2mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/26_Cowboy_con_mantequilla_cajun_al_horno_banner-desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/26_Cowboy_con_mantequilla_cajun_al_horno_banner-mob.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -224,7 +224,7 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Prueba nuestras deliciosas Costillas",
+          "title": "Prueba nuestra variedad de costillas",
           "featured_collection": "costillas",
           "button_link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_metaprice_asc",
           "button_text": "Ver opciones",
@@ -811,8 +811,8 @@
           "announcement_text_logged_in_left": "<p>Por temas climáticos, los pedidos a domicilio pueden sufrir retrasos.<\/p>",
           "announcement_text_logged_out_right": "",
           "announcement_text_logged_out_left": "<p>Por temas climáticos, los pedidos a domicilio pueden sufrir retrasos.<\/p>",
-          "announcement_text_color": "light",
-          "announcement_bg_color": "#363636",
+          "announcement_text_color": "dark",
+          "announcement_bg_color": "#ffd200",
           "hide_right_text": true,
           "hide_left_text": false
         }
@@ -855,15 +855,15 @@
           "1597412081240-0": {
             "type": "heading",
             "settings": {
-              "heading": "Res día a día a precios increíbles",
+              "heading": "No podrás resistirte a nuestras deliciosas hamburguesas",
               "style": "hero"
             }
           },
           "1597412081240-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver todo",
-              "button_link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia-1",
+              "button_text": "Ver más",
+              "button_link": "https:\/\/meatme.mx\/collections\/hamburguesas-1?sort=shopify_products_metaprice_desc",
               "button_style": ""
             }
           }
@@ -873,8 +873,8 @@
           "1597412081240-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/res2_banner-desk_1.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/res2_banner-mob.jpg",
+          "background_image": "shopify:\/\/shop_images\/Hamburguesas_de_pollo_bbq_banner-desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/Hamburguesas_de_pollo_bbq_banner-mob.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -891,15 +891,15 @@
           "1601568734154-0": {
             "type": "heading",
             "settings": {
-              "heading": "La solución perfecta cuando tienes poco tiempo para cocinar",
+              "heading": "¡Ya abrimos la tienda Del Valle Norte! Compra en línea o visita nuestra tienda.",
               "style": "hero"
             }
           },
           "1601568734154-2": {
             "type": "button",
             "settings": {
-              "button_text": "Ver Platillos Listos",
-              "button_link": "https:\/\/meatme.mx\/collections\/platillos-listos-2?sort=shopify_products_metaprice_desc",
+              "button_text": "",
+              "button_link": "",
               "button_style": ""
             }
           }
@@ -909,8 +909,8 @@
           "1601568734154-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/listos_banner-desk.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/listos_banner-mob_e1c6519a-6ae6-4927-8203-68a94321be4a.jpg",
+          "background_image": "shopify:\/\/shop_images\/tienda_1_2b1717fa-c6e5-4106-a21d-0f35c851bfb5.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/tienda_1_2b1717fa-c6e5-4106-a21d-0f35c851bfb5.jpg",
           "section_height": 525,
           "user_height": true,
           "background_alignment": "center",
@@ -1125,9 +1125,9 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Conoce nuestras Molidas y Deshebradas",
-          "featured_collection": "molidas-y-deshebradas",
-          "button_link": "https:\/\/meatme.mx\/collections\/molidas-y-deshebradas",
+          "title": "El mejor acompañamiento para tus asados",
+          "featured_collection": "carrusel-acompanamientos",
+          "button_link": "https:\/\/meatme.mx\/collections\/acompanamientos",
           "button_text": "Compra aquí",
           "button_style": "",
           "product_limit": 8,
@@ -1142,10 +1142,10 @@
           "background_size": "fit_content",
           "background_size_custom": 300,
           "light": false,
-          "title": "Pollo al mejor precio",
-          "featured_collection": "carruselpollo",
-          "button_link": "https:\/\/meatme.mx\/collections\/aves",
-          "button_text": "Pide aquí",
+          "title": "¿Tienes poco tiempo para cocinar?",
+          "featured_collection": "platillos-listos-mexicanos",
+          "button_link": "https:\/\/meatme.mx\/collections\/platillos-listos-2?sort=shopify_products_metaprice_desc",
+          "button_text": "Ver Platillos Listos",
           "button_style": "",
           "product_limit": 12,
           "slides_to_show": 4,
@@ -1459,6 +1459,215 @@
           "1a67a318-402e-499f-bc74-a606acc91777"
         ],
         "settings": {}
+      },
+      "categories": {
+        "type": "categories",
+        "blocks": {
+          "57f1321b-b2c2-4297-8028-0224722a0100": {
+            "type": "category",
+            "settings": {
+              "title": "Res",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "angus-beef"
+            }
+          },
+          "65d42fca-b575-469a-bdf1-7a33feb4caa5": {
+            "type": "category",
+            "settings": {
+              "title": "Pollo",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "chicken"
+            }
+          },
+          "a4afba11-bae9-41d5-a89d-e127afe4e384": {
+            "type": "category",
+            "settings": {
+              "title": "Pescado",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "fish"
+            }
+          },
+          "662bc030-9c42-4400-bbf1-3704b62194db": {
+            "type": "category",
+            "settings": {
+              "title": "Cerdo",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "pork"
+            }
+          },
+          "3d1a193a-5f55-4956-9f33-43ef7c1d5320": {
+            "type": "category",
+            "settings": {
+              "title": "Hamburgesas",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
+              "icon": "cooking-methods"
+            }
+          },
+          "a6f7345f-37c7-4d82-b517-9c5de0dc503e": {
+            "type": "category",
+            "settings": {
+              "title": "Acompañamientos",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/acompanamientos",
+              "icon": "sausage"
+            }
+          },
+          "bf2a80ff-26a4-487f-8a10-ccae6ce3d435": {
+            "type": "category",
+            "settings": {
+              "title": "Platillos Listos",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/platillos-listos-2",
+              "icon": "pots"
+            }
+          }
+        },
+        "block_order": [
+          "57f1321b-b2c2-4297-8028-0224722a0100",
+          "65d42fca-b575-469a-bdf1-7a33feb4caa5",
+          "a4afba11-bae9-41d5-a89d-e127afe4e384",
+          "662bc030-9c42-4400-bbf1-3704b62194db",
+          "3d1a193a-5f55-4956-9f33-43ef7c1d5320",
+          "a6f7345f-37c7-4d82-b517-9c5de0dc503e",
+          "bf2a80ff-26a4-487f-8a10-ccae6ce3d435"
+        ],
+        "settings": {}
+      },
+      "basic-for-test-ab": {
+        "type": "basic-for-test-ab",
+        "blocks": {
+          "78dbb75a-f8ab-4b61-b64f-e0ba3e777d62": {
+            "type": "heading",
+            "settings": {
+              "heading": "Encuentra aquí los mejores cortes para el asado perfecto",
+              "style": "hero"
+            }
+          },
+          "7e6d768f-fae5-4cf9-ba74-99f5ece9bad6": {
+            "type": "button",
+            "settings": {
+              "button_text": "Pídelos aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/grandes-cortes-para-un-gran-asado?sort=shopify_products_recently_ordered_count_desc",
+              "button_style": ""
+            }
+          }
+        },
+        "block_order": [
+          "78dbb75a-f8ab-4b61-b64f-e0ba3e777d62",
+          "7e6d768f-fae5-4cf9-ba74-99f5ece9bad6"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/26_Cowboy_con_mantequilla_cajun_al_horno_banner-desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/26_Cowboy_con_mantequilla_cajun_al_horno_banner-mob.jpg",
+          "section_height": 525,
+          "user_height": true,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
+      },
+      "featured-for-test-ab-1": {
+        "type": "featured-for-test-ab-1",
+        "settings": {
+          "background_color": "#ffffff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "light": false,
+          "title": "Prueba nuestra variedad de costillas",
+          "featured_collection": "costillas",
+          "button_link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_recently_ordered_count_desc",
+          "button_text": "Ver opciones",
+          "button_style": "",
+          "product_limit": 12,
+          "slides_to_show": 4,
+          "autoplay_speed": 5
+        }
+      },
+      "featured-for-test-ab-2": {
+        "type": "featured-for-test-ab-2",
+        "settings": {
+          "background_color": "#ffffff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "light": false,
+          "title": "El mejor acompañamiento para tus asados",
+          "featured_collection": "carrusel-acompanamientos",
+          "button_link": "https:\/\/meatme.mx\/collections\/acompanamientos",
+          "button_text": "Compra aquí",
+          "button_style": "",
+          "product_limit": 12,
+          "slides_to_show": 4,
+          "autoplay_speed": 5
+        }
+      },
+      "featured-for-test-ab-3": {
+        "type": "featured-for-test-ab-3",
+        "settings": {
+          "background_color": "#ffffff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "light": false,
+          "title": "Tu Salmón favorito a la puerta de tu casa",
+          "featured_collection": "salmon",
+          "button_link": "https:\/\/meatme.mx\/collections\/salmon",
+          "button_text": "Ordena aquí",
+          "button_style": "",
+          "product_limit": 12,
+          "slides_to_show": 4,
+          "autoplay_speed": 5
+        }
+      },
+      "featured-for-test-ab-4": {
+        "type": "featured-for-test-ab-4",
+        "settings": {
+          "background_color": "#ffffff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "light": false,
+          "title": "¿Tienes poco tiempo para cocinar?",
+          "featured_collection": "platillos-listos-mexicanos",
+          "button_link": "https:\/\/meatme.mx\/collections\/platillos-listos-2?sort=shopify_products_metaprice_desc",
+          "button_text": "Ver Platillos Listos",
+          "button_style": "",
+          "product_limit": 12,
+          "slides_to_show": 4,
+          "autoplay_speed": 5
+        }
+      },
+      "basic-for-test-ab-1": {
+        "type": "basic-for-test-ab-1",
+        "blocks": {
+          "650c8e9c-e195-4d64-8ce9-9f415a7b8d12": {
+            "type": "heading",
+            "settings": {
+              "heading": "¡Ya abrimos la tienda Del Valle Norte! Compra en línea o visita nuestra tienda.",
+              "style": "hero"
+            }
+          }
+        },
+        "block_order": [
+          "650c8e9c-e195-4d64-8ce9-9f415a7b8d12"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/tienda_1_2b1717fa-c6e5-4106-a21d-0f35c851bfb5.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/tienda_1_2b1717fa-c6e5-4106-a21d-0f35c851bfb5.jpg",
+          "section_height": 525,
+          "user_height": true,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
       }
     },
     "content_for_index": [
