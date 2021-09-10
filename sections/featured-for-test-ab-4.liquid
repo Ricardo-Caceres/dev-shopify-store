@@ -1,0 +1,142 @@
+{% include 'section--featured-collection' %}
+
+{% schema %}
+  {
+    "name": "Featured for test ab 1",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#fff"
+      },
+      {
+        "type": "select",
+        "id": "background_size",
+        "label": "Background Size",
+        "options": [
+          {
+            "value": "fit_content",
+            "label": "Fit Content"
+          },
+          {
+            "value": "full_screen",
+            "label": "Full Screen"
+          },
+          {
+            "value": "custom",
+            "label": "Custom"
+          }
+        ],
+        "info": "Select 'Custom' for the setting below to take effect."
+      },
+      {
+        "type": "range",
+        "id": "background_size_custom",
+        "min": 300,
+        "max": 1000,
+        "step": 25,
+        "unit": "px",
+        "label": "Custom Background Size",
+        "default": 300,
+        "info": "Minimum section height."
+      },
+      {
+        "type": "checkbox",
+        "id": "light",
+        "label": "Light text",
+        "info": "Check this box to adjust text color for darker backgrounds."
+      },
+      {
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "Our featured Collection"
+      },
+      {
+        "type": "collection",
+        "id": "featured_collection",
+        "label": "Collection"
+      },
+      {
+        "type": "url",
+        "id": "button_link",
+        "label": "Button Link"
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button Text",
+        "default": "Button Text"
+      },
+      {
+        "type": "select",
+        "id": "button_style",
+        "label": "Button Style",
+        "options": [
+          {
+            "value": "",
+            "label": "Primary Button"
+          },
+          {
+            "value": "secondary",
+            "label": "Secondary button"
+          },
+          {
+            "value": "tertiary",
+            "label": "Tertiary Button"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Slider"
+      },
+      {
+        "type": "range",
+        "id": "product_limit",
+        "min": 3,
+        "max": 20,
+        "step": 1,
+        "label": "Number of Products",
+        "default": 12,
+        "info": "Sets an upper limit on the number of products to take from the collection."
+      },
+      {
+        "type": "range",
+        "id": "slides_to_show",
+        "min": 1,
+        "max": 5,
+        "step": 1,
+        "label": "Slides Shown",
+        "default": 4,
+        "info": "Number of slides shown at a time."
+      },
+      {
+        "type": "range",
+        "id": "autoplay_speed",
+        "min": 0,
+        "max": 5,
+        "step": 1,
+        "unit": "s",
+        "label": "Autoplay Speed",
+        "default": 0,
+        "info": "Time between slide transitions. Set to 0 to disable autoplay."
+      }
+    ],
+    "presets": [
+      {
+        "name": "Featured Collection 2",
+        "category": "Sections"
+      }
+    ]
+  }
+{% endschema %}
