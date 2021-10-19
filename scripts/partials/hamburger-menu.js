@@ -81,6 +81,7 @@
           this.closeAll();
         }
       });
+
       window.addEventListener('resize', () => {
         this.closeAll()
       });

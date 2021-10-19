@@ -46,6 +46,7 @@
       left: 0;
       background: transparent;
       flex-shrink: 0;
+      cursor: pointer;
       & > svg {
         filter: invert(100%);
       }

@@ -52,7 +52,7 @@ Objects Referenced:
       {%- capture cart_subtotal -%}
         {%- include 'cart__display-subtotal' -%}
       {%- endcapture -%}
-      <a class="header-menu-item header-menu-item--flyout-click" v-on:click="open" v-flyout-focus="cart_flyout" href="/cart">
+      <a class="header-menu-item header-menu-item--flyout-click" @click="open" v-flyout-focus="cart_flyout" href="/cart">
         <span class="header-menu-item__copy" v-text="total_price">{{ cart_subtotal }}</span>
         <span class="header-menu-item__icon">{%- include 'icon' with 'cart' -%}</span>
       </a>

@@ -116,6 +116,7 @@
     background: transparent;
     padding: 0.25em;
     width: 100%;
+    cursor: pointer;
 
     @include mq($from: laptop-l) {
       display: flex;
