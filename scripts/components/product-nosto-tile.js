@@ -187,6 +187,12 @@
   Vue.component('product-nosto-tile', {
     mixins: [search_result_mixin],
     delimiters: ['${', '}'],
+    props: {
+      is_cart_flyout_action_off: {
+        type: Boolean,
+        required: false
+      }
+    },
     data() {
       return {
         placeholder: theme.assets.product_placeholder_image,
@@ -225,6 +231,9 @@
       },
       bundle_product_ids_property() {
         return JSON.stringify(this.product_bundle);
+      },
+      is_cart_flyout_off() {
+        return this.is_cart_flyout_action_off;
       }
     },
     mounted() {

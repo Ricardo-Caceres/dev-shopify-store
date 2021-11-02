@@ -77,6 +77,7 @@
         <input type="hidden" name="properties[_display_price]" :value="metafields.display_price || ''">
         <input type="hidden" name="properties[_quantity_units_pieces]" :value="metafields.quantity_units_pieces || ''">
         <input type="hidden" name="properties[_bundle_product_ids]" :value="bundle_product_ids_property || ''">
+        <input type="hidden" name="is_cart_flyout_off" :value="is_cart_flyout_off">
 
         <atc-button :product_bundle="product_bundle" :product_id="variant_id"></atc-button>
       </form>

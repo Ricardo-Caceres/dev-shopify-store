@@ -69,11 +69,12 @@ export default {
         .then(({ products, title }) => {
           this.products = products;
           this.title = title;
-
-          this.$nextTick(() => {
-            this.initSlider();
-            this.showRecommendations();
-          })
+          if (products.length) {
+            this.$nextTick(() => {
+              this.initSlider();
+              this.$emit('slider-loaded', this.placementId);
+            })
+          }
         });
     },
     initSlider() {
@@ -108,8 +109,5 @@ export default {
         ]
       });
     },
-    showRecommendations() {
-      document.querySelectorAll('.collection__recommendations').forEach(el => el.classList.remove("loading"));
-    }
   },
 };
