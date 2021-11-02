@@ -4,7 +4,7 @@
   padding: 0.625em;
   border-bottom: 1px solid $color-border;
 
-  @include mq($from: laptop-l) {
+  @include mq($from: laptop) {
     display: none;
   }
 

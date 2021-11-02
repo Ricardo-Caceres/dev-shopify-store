@@ -51,7 +51,7 @@
     }
   }
 
-  @include mq($from: laptop-l) {
+  @include mq($from: laptop) {
     padding: 0;
     place-content: center;
     grid-template-areas: "logo nav search account cart";
@@ -60,7 +60,7 @@
 }
 
 .site-header__wrapper:not(.is-search-open) {
-  @include mq($from: laptop-l) {
+  @include mq($from: laptop) {
     .header-search-results {
       @include transition(0.2s ease, opacity, visibility);
       opacity: 0;
@@ -125,7 +125,7 @@
     display: none;
   }
 
-  @include mq($from: laptop-l) {
+  @include mq($from: laptop) {
     margin: 0;
     background: transparent;
   }
@@ -145,7 +145,7 @@
   &--search {
     grid-area: search;
 
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       display: none;
     }
   }
@@ -154,13 +154,13 @@
     grid-area: account;
 
     &.header-menu-item--desktop {
-      @include mq($until: laptop-l) {
+      @include mq($until: laptop) {
         display: none;
       }
     }
 
     &.header-menu-item--mobile {
-      @include mq($from: laptop-l) {
+      @include mq($from: laptop) {
         display: none;
       }
 
@@ -199,7 +199,7 @@
       }
     }
 
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       display: flex;
       position: relative;
       margin-left: 0.5em;
@@ -211,7 +211,7 @@
     background: transparent;
     padding: 0;
 
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       display: none;
     }
   }
@@ -241,7 +241,7 @@
   &__cart {
     grid-area: cart;
 
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       margin-right: 1em;
     }
 
@@ -265,7 +265,7 @@
 
     @include transition($transition, opacity, visibility);
 
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       grid-column: unset;
       opacity: 1;
       visibility: visible;
@@ -349,7 +349,7 @@
         stroke: $color-white;
       }
     }
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       display: none;
     }
   }
@@ -398,7 +398,7 @@
   transform: translateX(-50%);
   width: 100%;
 
-  @include mq($from: laptop-l) {
+  @include mq($from: laptop) {
     display: none;
     width: 20rem;
     background: $color-primary;
@@ -410,7 +410,7 @@
     padding: 1rem;
     margin: 0;
 
-    @include mq($until: laptop-l) {
+    @include mq($until: laptop) {
       border-top: 1px solid $color-border;
       border-bottom: 1px solid $color-border;
       background: $color-white;
@@ -423,7 +423,7 @@
       a {
         text-decoration: none;
 
-        @include mq($from: laptop-l) {
+        @include mq($from: laptop) {
           color: $color-white;
         }
 
@@ -488,7 +488,7 @@
     text-decoration: none;
   }
 
-  @include mq($until: laptop-l) {
+  @include mq($until: laptop) {
     display: none;
   }
 }
