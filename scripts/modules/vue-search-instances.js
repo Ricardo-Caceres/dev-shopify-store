@@ -90,6 +90,9 @@
                 return;
               }
             }
+          },
+          clearSearch(){
+            this.search_state.query = ""
           }
         }
       });

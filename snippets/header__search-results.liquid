@@ -31,7 +31,7 @@
     <div class="header-search-results__footer">
       <a class="button header-search-results__view-all" :href="'/search?q=' + query">{{ 'header.search.see_all_results' | t }}</a>
       <br>
-      <button class="header-search-results__footer-close js-search-close">{{ 'header.search.close' | t }}</button>
+      <button class="header-search-results__footer-close js-search-close" @click="clearSearch">{{ 'header.search.close' | t }}</button>
     </div>
   </div>
 </div>

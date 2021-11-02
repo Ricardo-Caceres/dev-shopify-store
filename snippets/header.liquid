@@ -9,9 +9,13 @@ Objects Referenced:
 
 <header class="site-header js-header js-sticky">
   {% if template == 'index' %}
-    {%- section 'download-app-bar' -%}
-{% endif %}
+    <div class="site-header__download-bar">
+      {%- section 'download-app-bar' -%}
+    </div>
+  {% endif %}
+  <div class="site-header__announcement-bar">
     {%- section 'announcement-bar' -%}
+  </div>
   <div class="site-header__wrapper js-main-menu js-menu-container js-main-search">
     <{% if template.name == 'index' %}h1{% else %}div{% endif %} class="site-logo">
       {%- section 'header__logo' -%}
@@ -28,8 +32,7 @@ Objects Referenced:
         <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
         <input type="text" name="q" class="js-header-search js-search-open" placeholder="{{ 'header.search.search' | t }}" v-$model="query"/>
       </form>
-      <button class="header-menu-item__search-close js-search-close">{%- include 'icon' with 'close' -%}</button>
-      {%- include 'header__search-results' -%}
+      <button class="header-menu-item__search-close js-search-close" @click="clearSearch">{%- include 'icon' with 'close' -%}</button>
     </div>
       {%- unless customer == blank -%}
         <div class="header-menu-item header-menu-item--desktop header-menu-item--account header-menu-item--logged-in js-account-menu">
@@ -63,6 +66,9 @@ Objects Referenced:
   </div>
   <div class="site-header__trade">
     {%- include 'header__trade-area' -%}
+  </div>
+  <div class="site-header__search-results vue-header-search">
+    {%- include 'header__search-results' -%}
   </div>
   {%- include 'cart--flyout' -%}
   {% include 'shop__schema' %}
