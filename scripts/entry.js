@@ -247,6 +247,11 @@ const collectionResults = {
   components: {
     NostoSlider,
   },
+  methods: {
+    handleNostoSliderLoad(loadedSlider) {
+      this.$refs[loadedSlider].classList.remove("is-hidden");
+    }
+  },
 }
 
 /**
