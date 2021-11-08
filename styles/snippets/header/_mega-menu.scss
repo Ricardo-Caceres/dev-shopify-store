@@ -22,7 +22,7 @@
     @include transition(0.4s ease, opacity, transform, visibility);
     position: fixed;
     right: auto;
-    bottom: auto;
+    bottom: 0;
     left: 50%;
     top: var(--site-header-bottom);
     opacity: 0;
