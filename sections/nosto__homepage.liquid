@@ -1,26 +1,28 @@
-<section class="recommendations loading">
-  <nosto-slider
-    placement-id="{{ section.settings.placement_id }}"
-    v-cloak
-    inline-template
-    @slider-loaded="handleNostoSliderLoad"
-  >
-    <div class="recommendations__wrapper">
-      {%- if block.settings.title != blank -%}
-        <h1 class="recommendations__title">{{ block.settings.title }}</h1>
-      {%- else -%}
-        <h1 class="recommendations__title" v-text="title"></h1>
-      {%- endif -%}
-      <div class="recommendations__arrows">
-        <div class="prev" ref="jsNostoCollectionPrev"></div>
-        <div class="next" ref="jsNostoCollectionNext"></div>
+{% if section.settings.placement_id != blank %}
+  <section class="recommendations is-hidden" ref="{{ section.settings.placement_id }}">
+    <nosto-slider
+      placement-id="{{ section.settings.placement_id }}"
+      v-cloak
+      inline-template
+      @slider-loaded="handleNostoSliderLoad"
+    >
+      <div class="recommendations__wrapper">
+        {%- if section.settings.title != blank -%}
+          <h1 class="recommendations__title">{{ section.settings.title }}</h1>
+        {%- else -%}
+          <h1 class="recommendations__title" v-text="title"></h1>
+        {%- endif -%}
+        <div class="recommendations__arrows">
+          <div class="prev" ref="jsNostoCollectionPrev"></div>
+          <div class="next" ref="jsNostoCollectionNext"></div>
+        </div>
+        <div class="recommendations__slider" ref="jsNostoCollection">
+          <product-nosto-tile v-for="product in products" :product="product" :key="product.id"></product-nosto-tile>
+        </div>
       </div>
-      <div class="recommendations__slider" ref="jsNostoCollection">
-        <product-nosto-tile v-for="product in products" :product="product" :key="product.id"></product-nosto-tile>
-      </div>
-    </div>
-  </nosto-slider>
-</section>
+    </nosto-slider>
+  </section>
+{% endif %}
 
 {% schema %}
 {
