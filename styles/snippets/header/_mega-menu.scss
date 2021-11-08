@@ -17,6 +17,20 @@
     display: none;
   }
 
+  @include mq($until: laptop) {
+    width: 100vw;
+    overflow-x: hidden;
+
+    &.is-child-open {
+      height: 100vh;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+  }
+
   @include mq($from: laptop) {
     @include wrapper(90rem);
     @include transition(0.4s ease, opacity, transform, visibility);
