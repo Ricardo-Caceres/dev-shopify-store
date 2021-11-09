@@ -1,4 +1,5 @@
 ((theme, Vue, $) => {
+  const SCROLL_LOCK = 'is-search-results-open';
   const DEFAULT_INDEX = theme.algolia_config.prefix + 'products';
   const DEFAULT_ARTICLE_INDEX = theme.algolia_config.prefix + 'articles';
 
@@ -53,14 +54,68 @@
 
     headerSearch.forEach(search => {
       new Vue({
-        name: 'search',
+        name: 'main-nav-search',
         el: search,
         data: {
           hits: [],
           product_index: DEFAULT_INDEX,
           article_index: DEFAULT_ARTICLE_INDEX,
           algolia_client: searchClient,
-          search_state: headerSearchState
+          search_state: headerSearchState,
+        },
+        computed: {
+          query: {
+            get() {
+              return this.search_state.query;
+            },
+            set(value) {
+              this.search_state.query = value;
+              document.body.classList.toggle(SCROLL_LOCK, value.length);
+            }
+          }
+        },
+        methods: {
+          // When the user submits the search box, check
+          // if they've entered a keyword that's a candidate
+          // for a redirect, and redirect the user
+          submitSearch(event) {
+            if (!theme.search_redirects) {
+              return;
+            }
+
+            let query = this.query.trim().toLowerCase();
+
+            theme.search_redirects.forEach(redirect => {
+              if (redirect.keywords.includes(query)) {
+                window.location.href = redirect.url;
+                event.preventDefault();
+                return;
+              }
+            })
+          },
+          clearSearch(){
+            this.search_state.query = ""
+            document.body.classList.remove(SCROLL_LOCK);
+          }
+        }
+      });
+    });
+
+    const hamburgerHeaderSearchState = {
+      query: ''
+    };
+    const hamburgerHeaderSearch = document.querySelectorAll('.vue-hamburger-header-search');
+
+    hamburgerHeaderSearch.forEach(search => {
+      new Vue({
+        name: 'hamburger-nav-search',
+        el: search,
+        data: {
+          hits: [],
+          product_index: DEFAULT_INDEX,
+          article_index: DEFAULT_ARTICLE_INDEX,
+          algolia_client: searchClient,
+          search_state: hamburgerHeaderSearchState,
         },
         computed: {
           query: {
@@ -83,13 +138,13 @@
 
             let query = this.query.trim().toLowerCase();
 
-            for (let redirect of theme.search_redirects) {
-              if (redirect.keywords.indexOf(query) > -1) {
+            theme.search_redirects.forEach(redirect => {
+              if (redirect.keywords.includes(query)) {
                 window.location.href = redirect.url;
                 event.preventDefault();
                 return;
               }
-            }
+            })
           },
           clearSearch(){
             this.search_state.query = ""

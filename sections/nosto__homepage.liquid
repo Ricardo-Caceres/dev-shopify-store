@@ -17,7 +17,13 @@
           <div class="next" ref="jsNostoCollectionNext"></div>
         </div>
         <div class="recommendations__slider" ref="jsNostoCollection">
-          <product-nosto-tile v-for="product in products" :product="product" :key="product.id"></product-nosto-tile>
+          <product-nosto-tile
+            v-for="product in products"
+            :product="product"
+            :key="product.id"
+            :is_cart_flyout_action_off="false"
+            >
+          </product-nosto-tile>
         </div>
       </div>
     </nosto-slider>

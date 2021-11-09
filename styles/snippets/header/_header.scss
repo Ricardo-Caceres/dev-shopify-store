@@ -1,6 +1,6 @@
 .site-header {
   background: $color-primary;
-  position: fixed;
+  position: sticky;
   left: 0;
   right: 0;
   top: 0;
@@ -460,6 +460,7 @@
   }
 
   .header-search-results {
+    position: fixed;
     top: 3rem;
     max-height: calc(100% - 3rem);
     z-index: 0;

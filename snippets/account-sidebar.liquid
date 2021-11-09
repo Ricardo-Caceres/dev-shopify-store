@@ -1,17 +1,5 @@
 <div class="account__sidebar">
   {% if customer %}
-    {%- if customer.tags contains 'customer::new' -%}
-      <div class="account__banner text__medium uppercase is-hidden" ref="annoucementBar">
-        <div class="account__banner-content">
-          {{ 'customer.account.announcement_bar' | prepend: lang_var | t: first_name: customer.first_name }}
-        </div>
-
-        <span class="account__banner-close" @click="closeAnnouncementBar" ref="announcementBarClose">
-          {% include 'icon' with 'close' %}
-        </span>
-      </div>
-    {%- endif -%}
-
     <div class="account__sidebar--header">
       <h2 class="account__sidebar--title title__large">
         {{ 'customer.account.my_account' | t }}

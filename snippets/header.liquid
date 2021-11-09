@@ -30,7 +30,7 @@ Objects Referenced:
     <div class="header-menu-item header-menu-item--search-menu vue-header-search">
       <form class="header-menu-item__search-form" action="/search" method="get" @submit="submitSearch">
         <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
-        <input type="text" name="q" class="js-header-search js-search-open" placeholder="{{ 'header.search.search' | t }}" v-$model="query"/>
+        <input type="text" name="q" class="js-header-search js-search-open" placeholder="{{ 'header.search.search' | t }}" v-model="query"/>
       </form>
       <button class="header-menu-item__search-close js-search-close" @click="clearSearch">{%- include 'icon' with 'close' -%}</button>
     </div>

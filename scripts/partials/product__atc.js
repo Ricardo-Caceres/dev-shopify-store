@@ -22,10 +22,7 @@
     }
 
     theme.cart.add(form_data).always(() => {
-      if (form_data.is_cart_flyout_off) {
-       return theme.cart_flyout.open = false
-      }
-      return theme.cart_flyout.open = true;
+      theme.cart_flyout.open = form_data.is_cart_flyout_off === 'true' ? true : false;
     });
   }
 

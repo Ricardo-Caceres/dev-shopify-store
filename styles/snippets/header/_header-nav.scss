@@ -159,3 +159,8 @@
     }
   }
 }
+
+
+.is-mega-menu-open {
+  @include noscroll;
+}

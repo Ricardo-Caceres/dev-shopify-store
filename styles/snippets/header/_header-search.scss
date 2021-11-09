@@ -1,5 +1,5 @@
 .header-search-results {
-  position: fixed;
+  height: 100vh;
   font-size: 1rem;
   left: 0;
   max-height: calc(100% - var(--site-header-bottom));
@@ -49,4 +49,8 @@
     text-decoration: underline;
     cursor: pointer;
   }
+}
+
+.is-search-results-open {
+  @include noscroll;
 }
