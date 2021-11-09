@@ -40,6 +40,9 @@
         let price = parseInt(this.metafields.display_price) || (this.hit.price * 100);
         return Shopify.formatMoney(price);
       },
+      subtitle() {
+        return this.metafields.product_sub || '';
+      },
       price_per_unit() {
         return Shopify.formatMoney(this.metafields.price_per_unit);
       },

@@ -13,6 +13,13 @@
     }
   }
 
+  &__subtitle {
+    font-size: 0.8em;
+    margin-top: 0;
+    font-weight: 300;
+    color: $color-text-light;
+  }
+
   .product-price {
     font-weight: 500;
     font-size: 1.125em;

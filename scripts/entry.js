@@ -10,6 +10,7 @@ const search_state = new theme.SearchState(searchClient, DEFAULT_INDEX);
  * tiles and pagination
  */
 const collectionResults = {
+  name: 'collection',
   data: {
     handle: theme.collection_search_config?.collection,
     infinite: false,
