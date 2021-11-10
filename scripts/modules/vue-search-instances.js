@@ -149,6 +149,9 @@
           clearSearch(){
             this.search_state.query = ""
           }
+        },
+        mounted() {
+          this.$el.dispatchEvent(new CustomEvent('hamburgerMenuNavMounted', { bubbles: true }));
         }
       });
     });
