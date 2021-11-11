@@ -149,44 +149,12 @@
           "guarantee_url": "shopify:\/\/pages\/terminos-y-condiciones"
         }
       },
-      "1575391948725": {
-        "type": "cards",
-        "disabled": true,
-        "blocks": {
-          "1575391960917": {
-            "type": "card",
-            "settings": {
-              "title": "Tu Salmón favorito a la puerta de tu casa",
-              "image": "shopify:\/\/shop_images\/80261-154-postas-trucha-salmonada-crudo-opt_x2000.progressive_db15c7ca-53e1-4316-a61c-036e0c23c3ac.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/salmon",
-              "button_text": "Ordena aquí",
-              "button_style": ""
-            }
-          },
-          "1575392030637": {
-            "type": "card",
-            "settings": {
-              "title": "Elige tu pieza de Pollo favorita",
-              "image": "shopify:\/\/shop_images\/80559-filete-aplanado-de-pechuga-de-pollo-abf-crudo-opt_x2000.progressive_c24644f8-d087-44e3-9277-3ea129c5592a.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/aves",
-              "button_text": "Ordena aquí",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "1575391960917",
-          "1575392030637"
-        ],
-        "settings": {
-          "fade_in": false
-        }
-      },
       "1575394881504": {
         "type": "basic",
         "blocks": {
           "8b343426-ff24-4f7b-8e76-e9ca4bf66a23": {
             "type": "image",
+            "disabled": true,
             "settings": {
               "image": "shopify:\/\/shop_images\/badge_choice_1b66dd72-0a13-481c-84d1-598a4fc34d16.png",
               "image_size": 300
@@ -195,15 +163,15 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "¿Ya probaste nuestros productos Choice en tu asado?",
+              "heading": "Todo lo que necesitas para tu asado lo encuentras en  meatme®",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Pídelos aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/choice?sort=shopify_products_metaprice_asc",
+              "button_text": "Compra aquí",
+              "button_link": "shopify:\/\/collections\/todo-para-tu-asado",
               "button_style": ""
             }
           }
@@ -214,34 +182,16 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_Ribeye_Crudo_0042_F1_desktop_opt.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_de_Asado_Argentino_Crudo_0042_F_mob_opt.jpg",
-          "section_height": 525,
-          "user_height": false,
+          "background_image": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_de_Asado_Argentino_Cocido_0055_F1_desktop_opt.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_de_Asado_Argentino_Cocido_0058_F_mob_opt.jpg",
+          "section_height": 650,
+          "user_height": true,
           "background_alignment": "center",
           "background_color": "#ffffff",
           "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
-        }
-      },
-      "1575395092740": {
-        "type": "featured-collection",
-        "disabled": true,
-        "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "Prueba nuestra variedad de costillas",
-          "featured_collection": "costillas",
-          "button_link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_metaprice_asc",
-          "button_text": "Ver opciones",
-          "button_style": "",
-          "product_limit": 8,
-          "slides_to_show": 4,
-          "autoplay_speed": 5
         }
       },
       "product--details": {
@@ -891,147 +841,6 @@
           "menu": "collection-navigation"
         }
       },
-      "1597412081240": {
-        "type": "basic",
-        "disabled": true,
-        "blocks": {
-          "1597412081240-0": {
-            "type": "heading",
-            "settings": {
-              "heading": "No podrás resistirte a nuestras deliciosas hamburguesas",
-              "style": "hero"
-            }
-          },
-          "1597412081240-2": {
-            "type": "button",
-            "settings": {
-              "button_text": "Ver más",
-              "button_link": "https:\/\/meatme.mx\/collections\/hamburguesas-1?sort=shopify_products_metaprice_desc",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "1597412081240-0",
-          "1597412081240-2"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/Hamburguesas_de_pollo_bbq_banner-desk.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/Hamburguesas_de_pollo_bbq_banner-mob.jpg",
-          "section_height": 525,
-          "user_height": true,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": true
-        }
-      },
-      "1601568734154": {
-        "type": "basic",
-        "disabled": true,
-        "blocks": {
-          "aeea3454-7133-4e24-a185-370d4ca10235": {
-            "type": "image",
-            "settings": {
-              "image": "shopify:\/\/shop_images\/fucam3.png",
-              "image_size": 175
-            }
-          },
-          "1601568734154-0": {
-            "type": "heading",
-            "settings": {
-              "heading": "Este mes nos  volvemos rosas",
-              "style": "hero"
-            }
-          },
-          "66cd2131-a7a3-450c-a492-3bfd76656a3f": {
-            "type": "button",
-            "settings": {
-              "button_text": "Conoce la iniciativa",
-              "button_link": "https:\/\/meatme.mx\/pages\/somos-parte-del-cambio",
-              "button_style": "secondary"
-            }
-          }
-        },
-        "block_order": [
-          "aeea3454-7133-4e24-a185-370d4ca10235",
-          "1601568734154-0",
-          "66cd2131-a7a3-450c-a492-3bfd76656a3f"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/Banners-Mes-Rosa_fondo5.png",
-          "background_image_mb": "shopify:\/\/shop_images\/fondomob_6.png",
-          "section_height": 450,
-          "user_height": true,
-          "background_alignment": "left",
-          "background_color": "#f45197",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": true
-        }
-      },
-      "1605017905fce4681c": {
-        "type": "hero",
-        "disabled": true,
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/pavo-26nov_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/pavo-26nov-mob_2.jpg",
-          "background_alignment": "center",
-          "background_alignment_mb": "center",
-          "height": 625,
-          "light": true,
-          "title": "Los mejores pavos están<br> en meatme®",
-          "text": "Pídelos a domicilio para estas fiestas y paga en línea o en efectivo contra entrega",
-          "button_text": "Comprar",
-          "button_link": "https:\/\/meatme.mx\/collections\/pavo?sort=shopify_products_metaprice_asc",
-          "button_style": ""
-        }
-      },
-      "1606759540eadcb845": {
-        "type": "basic",
-        "disabled": true,
-        "blocks": {
-          "1606759540eadcb845-0": {
-            "type": "heading",
-            "settings": {
-              "heading": "¿Problemas para hacer tu pedido?",
-              "style": "default"
-            }
-          },
-          "1606759540eadcb845-1": {
-            "type": "paragraph",
-            "settings": {
-              "paragraph": "Escríbenos por WhatsApp al 55 3233 4880, con gusto te ayudamos."
-            }
-          },
-          "1606759540eadcb845-2": {
-            "type": "button",
-            "settings": {
-              "button_text": "O da click aquí",
-              "button_link": "http:\/\/wa.me\/5215532334880",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "1606759540eadcb845-0",
-          "1606759540eadcb845-1",
-          "1606759540eadcb845-2"
-        ],
-        "settings": {
-          "section_height": 300,
-          "user_height": false,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": false
-        }
-      },
       "1607623063ef7c1d05": {
         "type": "categories",
         "blocks": {
@@ -1049,7 +858,7 @@
             "settings": {
               "title": "Pollo",
               "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+              "link": "https:\/\/meatme.mx\/collections\/aves",
               "icon": "chicken"
             }
           },
@@ -1058,7 +867,7 @@
             "settings": {
               "title": "Pescados",
               "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
+              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos",
               "icon": "fish"
             }
           },
@@ -1109,42 +918,6 @@
           "1616e905-fa55-41c9-9d3e-e72e21d70c3b"
         ],
         "settings": {}
-      },
-      "1612793802ecd774a8": {
-        "type": "featured-collection",
-        "disabled": true,
-        "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "Conoce lo nuevo que tenemos para ti",
-          "featured_collection": "lanzamientoscarrusel",
-          "button_link": "https:\/\/meatme.mx\/collections\/nuevos-lanzamientos",
-          "button_text": "Compra aquí",
-          "button_style": "",
-          "product_limit": 8,
-          "slides_to_show": 4,
-          "autoplay_speed": 3
-        }
-      },
-      "1617633873ed302cad": {
-        "type": "featured-collection",
-        "disabled": true,
-        "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "¿Tienes poco tiempo para cocinar?",
-          "featured_collection": "platillos-listos-mexicanos",
-          "button_link": "https:\/\/meatme.mx\/collections\/platillos-listos-2?sort=shopify_products_metaprice_desc",
-          "button_text": "Ver Platillos Listos",
-          "button_style": "",
-          "product_limit": 12,
-          "slides_to_show": 4,
-          "autoplay_speed": 0
-        }
       },
       "congelado-header": {
         "type": "congelado-header",
@@ -1725,7 +1498,7 @@
       "1633472159ad118d80": {
         "type": "nosto__homepage",
         "settings": {
-          "heading": "Lo más buscado",
+          "heading": "¿Antojo de pescados y mariscos?",
           "placement_id": "frontpage-nosto-2"
         }
       },
@@ -1829,24 +1602,87 @@
           "parallax": false,
           "light": false
         }
+      },
+      "16361340083485f41a": {
+        "type": "basic",
+        "blocks": {
+          "bf3acd32-44c0-40b3-864e-cbd4070d71df": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/banner_cupon_7.png",
+              "image_size": 300
+            }
+          },
+          "16361340083485f41a-2": {
+            "type": "button",
+            "settings": {
+              "button_text": "Regístrate aquí",
+              "button_link": "shopify:\/\/pages\/crea-tu-cuenta",
+              "button_style": ""
+            }
+          }
+        },
+        "block_order": [
+          "bf3acd32-44c0-40b3-864e-cbd4070d71df",
+          "16361340083485f41a-2"
+        ],
+        "settings": {
+          "section_height": 300,
+          "user_height": false,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": false
+        }
+      },
+      "16364809648ef3a620": {
+        "type": "basic-for-test-ab-1",
+        "blocks": {
+          "16364809648ef3a620-0": {
+            "type": "heading",
+            "settings": {
+              "heading": "La comida de la semana más fácil, elige tu menú con nuestros paquetes",
+              "style": "hero"
+            }
+          },
+          "16364809648ef3a620-2": {
+            "type": "button",
+            "settings": {
+              "button_text": "Compra aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/paquetes-para-tu-semana?sort=shopify_products_recently_ordered_count_desc",
+              "button_style": ""
+            }
+          }
+        },
+        "block_order": [
+          "16364809648ef3a620-0",
+          "16364809648ef3a620-2"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/banner-paquetes_2_opt.jpg",
+          "section_height": 500,
+          "user_height": true,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
       }
     },
     "content_for_index": [
       "1607623063ef7c1d05",
       "1575394881504",
-      "1575395092740",
-      "1605017905fce4681c",
-      "1597412081240",
-      "1612793802ecd774a8",
-      "1575391948725",
-      "1606759540eadcb845",
-      "1617633873ed302cad",
       "16334721677aad9313",
+      "16361340083485f41a",
       "1633472140e71fd86b",
+      "16364809648ef3a620",
       "1633472159ad118d80",
       "16334721874997577d",
       "16334721780259f610",
-      "1601568734154",
       "1634737419581d2a5d"
     ]
   }
