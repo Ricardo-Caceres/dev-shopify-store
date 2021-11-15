@@ -27,11 +27,15 @@
         <div class="cart-flyout-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
           <a href="/pages/pre-checkout" class="cart-flyout-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
         </div>
-        <button class="cart-flyout-footer__continue" type="button" @click="close">{{ 'cart.general.continue_shopping' | t }}</button>
+        <button class="cart-flyout-footer__continue">
+          <a href="/collections/all">{{ 'cart.general.continue_shopping' | t }}</a>
+        </button>
       </div>
       <div class="cart-flyout-empty" v-if="cart.content.item_count == 0">
         <p>{{ 'cart.general.empty' | t }}</p>
-        <button class="cart-flyout-empty__continue" type="button" @click="close">{{ 'cart.general.continue_shopping' | t }}</button>
+        <button class="cart-flyout-empty__continue">
+          <a href="/collections/all">{{ 'cart.general.continue_shopping' | t }}</a>
+        </button>
       </div>
     </form>
   </aside>
