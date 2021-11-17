@@ -66,7 +66,7 @@
           yotpoBottomLine = yotpoBottomLine.replace('Write a review', this.writeReviewStr);
           yotpoBottomLine = yotpoBottomLine.replace('Review', this.reviewStr);
 
-          return yotpoBottomLine;
+          return this.renderReviewsHTML(yotpoBottomLine);
         }
 
         return undefined;
@@ -87,6 +87,63 @@
             reviewStars.classList.add("hidden");
           }
         }
+      },
+      renderReviewsHTML(yotpoString) {
+        const STARS_COUNT = 5;
+        let stars_markup = '';
+        let review_cta_text = '';
+        let aria_label_text = '';
+
+        if (yotpoString.includes("Escribe una reseña") || yotpoString.includes("Escriba una opinión")) {
+          for (let i = 0; i < STARS_COUNT; i++) {
+            stars_markup += `<span class="yotpo-icon yotpo-icon-empty-star rating-star pull-left"></span>`;
+          }
+          review_cta_text = `Escribe una reseña`;
+          aria_label_text = `0.0 star rating`;
+        } else {
+          const rating = Number(yotpoString.slice(0, yotpoString.indexOf("star")).trim());
+
+          if (rating % 1 === 0) {
+            for (let i = 0; i < STARS_COUNT; i++) {
+              if (i < Math.floor(rating)) {
+                stars_markup += `<span class="yotpo-icon yotpo-icon-star rating-star pull-left"></span>`;
+              } else {
+                stars_markup += `<span class="yotpo-icon yotpo-icon-empty-star rating-star pull-left"></span>`;
+              }
+            }
+          } else {
+            for (let i = 0; i < STARS_COUNT; i++) {
+              if (i < Math.floor(rating)) {
+                stars_markup += `<span class="yotpo-icon yotpo-icon-star rating-star pull-left"></span>`;
+              } else if (i === Math.floor(rating)) {
+                stars_markup += `<span class="yotpo-icon yotpo-icon-half-star rating-star pull-left"></span>`;
+              } else {
+                stars_markup += `<span class="yotpo-icon yotpo-icon-empty-star rating-star pull-left"></span>`;
+              }
+            }
+          }
+          review_cta_text = yotpoString.slice(yotpoString.indexOf("rating") + 6, yotpoString.length).trim();
+          console.log('review_cta_text', review_cta_text);
+          aria_label_text = yotpoString.slice(0, yotpoString.indexOf("rating")).trim();
+        }
+
+        const content = `
+          <div class="yotpo-display-wrapper" aria-hidden="false" style="">
+            <div class="standalone-bottomline" data-source="offload">
+              <div class="yotpo-bottomline pull-left star-clickable" tabindex="0">
+                <span class="yotpo-stars">`
+                + stars_markup +
+                `<span class="sr-only">${aria_label_text}</span>
+                </span>
+                <a class="text-m" aria-label="${aria_label_text}">${review_cta_text}</a>
+                <div class="yotpo-clr"></div>
+              </div>
+              <div class="yotpo-clr"></div>
+            </div>
+            <div class="yotpo-clr"></div>
+          </div>
+        `
+        return content;
       }
     },
     mounted() {

@@ -110,7 +110,7 @@
         let review_cta_text = '';
         let aria_label_text = '';
 
-        if (yotpoString.includes("Escribe una reseña")) {
+        if (yotpoString.includes("Escribe una reseña") || yotpoString.includes("Escriba una opinión")) {
           for (let i = 0; i < STARS_COUNT; i++) {
             stars_markup += `<span class="yotpo-icon yotpo-icon-empty-star rating-star pull-left"></span>`;
           }
