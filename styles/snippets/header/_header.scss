@@ -461,9 +461,12 @@
 
   .header-search-results {
     position: fixed;
-    top: 4rem;
+    top: 3rem;
     max-height: calc(100% - 3rem);
     z-index: 0;
+    @include mq($from: tablet) {
+      top: 4rem
+    }
   }
 
   .header-menu-item--search-mobile-menu {
