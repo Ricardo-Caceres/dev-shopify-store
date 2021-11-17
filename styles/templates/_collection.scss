@@ -48,6 +48,7 @@
 
     @include mq($until: tablet) {
       flex-direction: column;
+      flex-wrap: nowrap;
       height: 100%;
       padding-top: 1.125em;
     }
@@ -162,10 +163,15 @@
   }
 }
 
-.collection__facets,
-.collection__sort {
+.collection__facets {
   @include mq($until: tablet) {
     margin: 0 1.25em;
+  }
+}
+
+.collection__sort {
+  @include mq($until: tablet) {
+    margin: 0 1.25em 3rem;
   }
 }
 
