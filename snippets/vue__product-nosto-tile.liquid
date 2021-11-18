@@ -79,7 +79,7 @@
         <input type="hidden" name="properties[_bundle_product_ids]" :value="bundle_product_ids_property || ''">
         <input type="hidden" name="is_cart_flyout_off" :value="is_cart_flyout_off">
 
-        <atc-button :product_bundle="product_bundle" :product_id="variant_id"></atc-button>
+        <atc-button :product_bundle="product_bundle" :variant_id="variant_id" :product_id="product.id"></atc-button>
       </form>
       {%- if customer -%}
         <toggle-favorite :product_handle="handle"></toggle-favorite>

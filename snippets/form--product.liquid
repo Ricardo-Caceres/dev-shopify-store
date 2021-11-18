@@ -43,6 +43,6 @@ Objects Referenced:
   {%- include 'product__line-item-properties' -%}
 
   <div class="form__actions">
-    <atc-button :product_bundle="product_bundle" :product_id="{{ current_variant.id }}"></atc-button>
+    <atc-button :product_bundle="product_bundle" :variant_id="{{ current_variant.id }}" :product_id="{{ product.id }}"></atc-button>
   </div>
 {% endform %}

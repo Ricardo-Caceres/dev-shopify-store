@@ -7,7 +7,8 @@
     mixins: [theme.inventory_mixin],
     props: {
       product_bundle: { type: Array, required: true },
-      product_id: { type: String, required: true }
+      variant_id: { type: String, required: true },
+      product_id: { type: String, required: true },
     },
     data() {
       return {
@@ -16,10 +17,10 @@
     },
     computed: {
       lineItem() {
-        if (!this.cart || !this.product_id) {
+        if (!this.cart || !this.variant_id) {
           return null;
         }
-        return this.cart._object.items.find((line) => line.id === Number(this.product_id));
+        return this.cart._object.items.find((line) => line.id === Number(this.variant_id));
       },
       quantityInCart() {
         return this.lineItem ? this.lineItem.quantity : 0;

@@ -78,7 +78,7 @@
         <input type="hidden" name="properties[_quantity_units_pieces]" :value="metafields.quantity_units_pieces || ''">
         <input type="hidden" name="properties[_bundle_product_ids]" :value="bundle_product_ids_property || ''">
 
-        <atc-button :product_bundle="product_bundle" :product_id="hit.objectID"></atc-button>
+        <atc-button :product_bundle="product_bundle" :product_id="hit.id" :variant_id="hit.objectID"></atc-button>
       </form>
       {%- if customer -%}
         <toggle-favorite :product_handle="handle"></toggle-favorite>

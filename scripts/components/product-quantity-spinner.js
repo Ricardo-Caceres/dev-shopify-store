@@ -65,7 +65,10 @@
       },
       product_bundle() {
         return JSON.parse(this.item.properties._bundle_product_ids);
-      }
+      },
+      product_id() {
+        return this.item.product_id;
+      },
     },
     created() {
       this.debouncedUpdate = $.debounce(500, this.updateItem);
