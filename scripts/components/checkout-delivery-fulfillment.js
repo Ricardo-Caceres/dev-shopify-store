@@ -25,7 +25,7 @@
       loading: false,
       autocomplete: null,
       autofillMapping: {
-        address1: ['street_number', 'route'],
+        address1: ['route', 'street_number'],
         address2: [],
         city: ['locality'],
         province: ['administrative_area_level_1'],
@@ -170,7 +170,6 @@
     fillInAddress() {
       // Get the place details from the autocomplete object.
       const place = this.autocomplete.getPlace();
-
       Object.keys(this.autofillMapping).forEach(key => {
         this.address[key] = this.autofillMapping[key].map(type => {
           const value = place.address_components.find(component => component.types[0] === type);
