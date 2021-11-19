@@ -1,17 +1,20 @@
 {%- assign weight = product.metafields.wildfox.net_weight -%}
+{%- assign is_product_set = product.metafields.wildfox.bundle_product_ids -%}
 
 {%- unless weight == blank -%}
   <div class="product-weight">
-    <span>
-      {%- if product.metafields.wildfox.variable_weight == 'true' -%}
-        <span class="product-weight__label">{{ "products.product.approximative_short" | t }} </span>
-      {%- endif -%}
-      <span class="product-weight__value">{{ weight }}</span>&nbsp;<span class="product-weight__unit">kg</span>
-    </span>
-    {%- if product.metafields.wildfox.variable_weight == 'true' -%}
-      <span class="product-weight__price-per-unit">
-        {{ product.metafields.wildfox.price_per_unit | money }}/kg
+    {%- unless is_product_set != blank -%}
+      <span>
+        {%- if product.metafields.wildfox.variable_weight == 'true' -%}
+          <span class="product-weight__label">{{ "products.product.approximative_short" | t }} </span>
+        {%- endif -%}
+        <span class="product-weight__value">{{ weight }}</span>&nbsp;<span class="product-weight__unit">kg</span>
       </span>
-    {%- endif -%}
+      {%- if product.metafields.wildfox.variable_weight == 'true' -%}
+        <span class="product-weight__price-per-unit">
+          {{ product.metafields.wildfox.price_per_unit | money }}/kg
+        </span>
+      {%- endif -%}
+    {%- endunless -%}
   </div>
 {%- endunless -%}

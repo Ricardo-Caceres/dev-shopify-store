@@ -37,10 +37,15 @@
 
         theme.product_inventory.getInventory(this.store_id)
           .done(store => {
-            const inventories = this.product_bundle.map(item => {
-              const product = store[item.product_id];
-              return product ? Math.floor(product.quantity / item.qty) : 0;
-            });
+            const inventoryDetails = store[this.product_id];
+            let inventories = [inventoryDetails ? inventoryDetails.quantity : 0];
+
+            if (this.product_bundle.length) {
+              inventories = this.product_bundle.map(item => {
+                const product = store[item.product_id];
+                return product ? Math.floor(product.quantity / item.qty) : 0;
+              });
+            }
 
             this.inventory = Math.min(...inventories);
           })

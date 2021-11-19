@@ -45,6 +45,7 @@
             v-text="item.product.title"
           ></span>
           <span
+            v-if="isWeightVisible(item)"
             class="product__description__variant order-summary__small-text"
             v-text="productWeight(item.product)"
           >
@@ -60,6 +61,7 @@
             v-text="$options.filters.money(productPrice(item), { cents: true })"
           ></span>
           <span
+            v-if="isWeightVisible(item)"
             class="product__price__details"
             v-text="productPriceByWeight(item)"
           ></span>
