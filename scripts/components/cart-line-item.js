@@ -25,6 +25,9 @@
         let pieces = parseInt(unit_pieces);
         let pieces_plurality = pieces === 1 ? 'one' : 'other';
         return `${unit_pieces} ${theme.locales.product.pieces[pieces_plurality]}`;
+      },
+      is_weight_set() {
+        return this.item.properties?._net_weight && !JSON.parse(this.item.properties?._bundle_product_ids).length
       }
     },
     methods: {

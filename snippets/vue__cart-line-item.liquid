@@ -3,7 +3,7 @@
     <a class="line-item__title" :href="item.url" :title="item.title">
       <h2 class="line-item__title-heading" v-text="item.product_title"></h2>
     </a>
-    <div class="line-item__weight" v-if="item.properties && item.properties._net_weight">
+    <div class="line-item__weight" v-if="is_weight_set">
       <span v-if="item.properties._variable_weight === 'true'">{{ 'products.product.approximative' | t }} </span>
       <span v-text="item.properties._net_weight"></span> kg
     </div>

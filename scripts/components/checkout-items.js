@@ -9,6 +9,9 @@
   };
 
   const methods = {
+    isWeightVisible(item) {
+      return item.properties?._net_weight && !JSON.parse(item.properties?._bundle_product_ids).length
+    },
     productPrice(item) {
       return item.properties._display_price || item.final_price;
     },

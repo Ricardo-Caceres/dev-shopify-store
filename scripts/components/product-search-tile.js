@@ -159,10 +159,7 @@
         if (this.metafields.bundle_product_ids) {
           return JSON.parse(this.metafields.bundle_product_ids);
         } else {
-          return [{
-            product_id: parseInt(this.hit.id),
-            qty: 1
-          }];
+          return [];
         }
       },
       bundle_product_ids_property() {
