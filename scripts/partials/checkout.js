@@ -144,7 +144,9 @@
 
   if (Shopify.Checkout) {
     $(document).on('page:load page:change', function () {
-      document.getElementById('continue_button').addEventListener('click', validateWindow);
+      const continueBtn = document.getElementById('continue_button');
+      if (continueBtn) continueBtn.addEventListener('click', validateWindow);
+
 
       if (isPickup) {
         updatePickupText();
