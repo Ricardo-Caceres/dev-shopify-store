@@ -1,0 +1,17 @@
+<div class="quick-add">
+  <template v-if="!quantityInCart">
+    <button v-if="!inStock && isServed" class="quick-add__atc--secondary" @click.prevent="showOOSRecommendations">
+      <span>{{ 'products.product.find_similar_products' | t }}</span>
+    </button>
+    <button v-else class="quick-add__atc" @click="addToCart" :disabled="!isServed">
+      <span v-if="inStock && isServed">{{ 'products.product.add_to_cart' | t }}</span>
+      <span v-else-if="!isServed">{{ 'products.product.not_served' | t }}</span>
+    </button>
+  </template>
+  <quantity-selector v-else
+    :value="quantityInCart"
+    @input="updateQuantity"
+    :max-quantity="maxQuantity"
+    :themes="['new']">
+  </quantity-selector>
+</div>

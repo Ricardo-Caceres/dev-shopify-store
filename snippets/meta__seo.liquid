@@ -14,23 +14,19 @@ Objects Referenced:
 {%- endcomment -%}
 
 {%- capture seo_title -%}
-  {{ page_title }}
+  {{- page_title -}}
   {%- if current_tags -%}
     {%- assign meta_tags = current_tags | join: ', ' -%}
-    &ndash; {{ 'general.meta.tags' | t: tags: meta_tags -}}
+    {{- 'general.meta.tags' | t: tags: meta_tags | prepend: ' &ndash; ' -}}
   {%- endif -%}
   {%- if current_page != 1 -%}
-    &ndash; {{ 'general.meta.page' | t: page: current_page }}
+    {{- 'general.meta.page' | t: page: current_page | prepend: ' &ndash; ' -}}
   {%- endif -%}
   {%- assign escaped_page_title = page_title | escape -%}
   {%- unless escaped_page_title contains shop.name -%}
-    &ndash; {{ shop.name }}
+    {{- shop.name | prepend: ' &ndash; ' -}}
   {%- endunless -%}
 {%- endcapture -%}
 <title>{{ seo_title | strip }}</title>
-
-{% if page_description %}
-  <meta name="description" content="{{ page_description | escape }}">
-{% endif %}
-
+<meta name="description" content="{{ page_description | escape }}">
 <link rel="canonical" href="{{ canonical_url }}">

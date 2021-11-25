@@ -1,27 +1,13 @@
 {%- comment -%}
-  MENU LINKS
 
-  Recursively generates the markup for menus.
+Default link list renderer.
+Used to render each level in the link list.
+
+Objects Referenced:
+ • linklist https://help.shopify.com/en/themes/liquid/objects/linklist
 
 {%- endcomment -%}
 
-{%- for link in linklist.links -%}
-  <div class="footer-nav__col">
-    <span class="footer-nav__heading">{{ link.title }}</span>
-
-    <ul class="footer-nav__list">
-      {%- for subLink in link.links -%}
-        <li class="footer-nav__item">
-          <a class="footer-nav__link" href="{{ subLink.url }}">
-            {{ subLink.title }}
-          </a>
-        </li>
-      {%- endfor -%}
-      {%- if forloop.first -%}
-        <li class="footer-nav__item footer-nav__item--logo">
-          <img class="footer-nav__logo" src="{{ 'footer_logo.png' | asset_url }}" />
-        </li>
-      {%- endif -%}
-    </ul>
-  </div>
-{%- endfor -%}
+<nav class="linklist linklist--{{ linklist.handle }}">
+  {% render 'linklist__links--footer', links: linklist.links %}
+</nav>

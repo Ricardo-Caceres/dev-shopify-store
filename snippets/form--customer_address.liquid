@@ -11,11 +11,11 @@ Objects Referenced:
 
 {%- assign form_address = customer_address | default: customer.new_address -%}
 {%- assign address_id = form_address.id | default: 'New' -%}
-{%- assign form_id = 'CustomerAddressForm' | append: address_id -%}
-{%- assign form_class = 'form form--customer-address' -%}
+{%- assign form_id = form_id | default: 'CustomerAddressForm' | append: address_id -%}
+{%- assign form_class = form_class | prepend: 'form form--customer-address ' -%}
 
 {% form 'customer_address', form_address, id: form_id, class: form_class %}
-  {% include 'form__status', form_id: form_id %}
+  {% render 'form__status' with form as form, form_id: form_id %}
 
   <h2 class="customer-addresses__subtitle">
     {%- if address_id == 'New' -%}
@@ -25,100 +25,118 @@ Objects Referenced:
     {%- endif -%}
   </h2>
 
-  <div class="form__field form__field--text">
-    {% assign field_id = form_id | append: '-AddressFirstName' %}
-    <label for="{{ field_id }}">{{ 'customer.addresses.first_name' | t }}</label>
-    <input type="text"
-      id="{{ field_id }}"
-      name="address[first_name]"
-      value="{{ form.first_name }}">
-  </div>
+  <div data-address="root" ref="addressFields">
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressFirstName' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.first_name' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[first_name]"
+        value="{{ form.first_name }}"
+      >
+    </div>
 
-  <div class="form__field form__field--text">
-    {% assign field_id = form_id | append: '-AddressLastName' %}
-    <label for="{{ field_id }}">{{ 'customer.addresses.last_name' | t }}</label>
-    <input type="text"
-      id="{{ field_id }}"
-      name="address[last_name]"
-      value="{{ form.last_name }}">
-  </div>
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressLastName' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.last_name' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[last_name]"
+        value="{{ form.last_name }}"
+      >
+    </div>
 
-  <div class="form__field form__field--text">
-    {% assign field_id = form_id | append: '-AddressCompany' %}
-    <label for="{{ field_id }}">{{ 'customer.addresses.company' | t }}</label>
-    <input type="text"
-      id="{{ field_id }}"
-      name="address[company]"
-      value="{{ form.company }}">
-  </div>
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressCompany' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.company' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[company]"
+        value="{{ form.company }}"
+      >
+    </div>
 
-  <div class="form__field form__field--text">
-    {% assign field_id = form_id | append: '-AddressAddress1' %}
-    <label for="{{ field_id }}">{{ 'customer.addresses.address1' | t }}</label>
-    <input type="text"
-      id="{{ field_id }}"
-      name="address[address1]"
-      value="{{ form.address1 }}">
-  </div>
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressAddress1' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.address1' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[address1]"
+        value="{{ form.address1 }}"
+      >
+    </div>
 
-  <div class="form__field form__field--text">
-    {% assign field_id = form_id | append: '-AddressAddress2' %}
-    <label for="{{ field_id }}">{{ 'customer.addresses.address2' | t }}</label>
-    <input type="text"
-      id="{{ field_id }}"
-      name="address[address2]"
-      value="{{ form.address2 }}">
-  </div>
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressAddress2' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.address2' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[address2]"
+        value="{{ form.address2 }}"
+      >
+    </div>
 
-  <div class="form__field form__field--text">
-    {% assign field_id = form_id | append: '-AddressCity' %}
-    <label for="{{ field_id }}">{{ 'customer.addresses.city' | t }}</label>
-    <input type="text"
-      id="{{ field_id }}"
-      name="address[city]"
-      value="{{ form.city }}">
-  </div>
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressCity' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.city' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[city]"
+        value="{{ form.city }}"
+      >
+    </div>
 
-  <div class="form__field form__field--select">
-    {% assign field_id = form_id | append: '-AddressCountry' %}
-    <label for="{{ field_id }}">{{ 'customer.addresses.country' | t }}</label>
-    <select
-      id="{{ field_id }}"
-      name="address[country]"
-      class="address-country-option"
-      data-form-id="{{ form_id }}"
-      data-default="{{ form.country }}">
-        {{- all_country_option_tags -}}
+    <div class="form__field form__field--select">
+      {% assign field_id = form_id | append: '-AddressCountry' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.country' | t }}</label>
+      <select
+        id="{{ field_id }}"
+        name="address[country]"
+        class="address-country-option"
+        data-default="{{ form_address.country_code | default: form.country }}"
+      >
       </select>
-  </div>
+    </div>
 
-  <div class="form__field form__field--select" id="{{ form_id | append: '-AddressProvinceContainer' }}" style="display:none">
-    {% assign field_id = form_id | append: '-AddressProvince' %}
-    <label for="{{ field_id }}">{{ 'customer.addresses.province' | t }}</label>
-    <select
-      id="{{ field_id }}"
-      name="address[province]"
-      data-default="{{ form.province }}"
-      ></select>
-  </div>
+    <div class="form__field form__field--select" id="{{ form_id | append: '-AddressProvinceContainer' }}">
+      {% assign field_id = form_id | append: '-AddressProvince' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.province' | t }}</label>
+      <select
+        id="{{ field_id }}"
+        name="address[province]"
+        data-default="{{ form_address.province_code | default: form.province }}"
+      >
+      </select>
+    </div>
 
-  <div class="form__field form__field--text">
-    {% assign field_id = form_id | append: '-AddressZip' %}
-    <label for="{{ field_id }}">{{ 'customer.addresses.zip' | t }}</label>
-    <input type="text"
-      id="{{ field_id }}"
-      name="address[zip]"
-      value="{{ form.zip }}"
-      autocapitalize="characters">
-  </div>
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressZip' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.zip' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[zip]"
+        value="{{ form.zip }}"
+        autocapitalize="characters"
+      >
+    </div>
 
-  <div class="form__field form__field--tel">
-    {% assign field_id = form_id | append: '-AddressPhone' %}
-    <label for="{{ field_id }}">{{ 'customer.addresses.phone' | t }}</label>
-    <input type="tel"
-      id="{{ field_id }}"
-      name="address[phone]"
-      value="{{ form.phone }}">
+    <div class="form__field form__field--tel">
+      {% assign field_id = form_id | append: '-AddressPhone' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.phone' | t }}</label>
+      <input
+        type="tel"
+        id="{{ field_id }}"
+        name="address[phone]"
+        value="{{ form.phone }}"
+      >
+    </div>
   </div>
 
   <div class="form__field form__field--checkbox">
@@ -127,7 +145,7 @@ Objects Referenced:
   </div>
 
   <div class="form__actions">
-    <button type="submit">
+    <button type="submit" id="{{ form_id }}-Submit" class="action">
       {%- if address_id == 'New' -%}
         {{- 'customer.addresses.add' | t -}}
       {%- else -%}

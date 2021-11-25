@@ -1,3 +1,5 @@
+{% render 'shogun-products', content: collection %}
+{{collection.metafields.shogun.above}}
 {%- comment -%}
 
 Default collection template.
@@ -10,50 +12,80 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-<article class="collection">
+{%- if request.design_mode -%}
+  {%- section 'collection__promo-tiles' -%}
+{%- endif -%}
 
-  {%- section 'collection__filter-sort' -%}
-
-  <div class="collection__search" v-cloak data-vue="collectionResults">
-    <form class="collection-toolbar">
-      {%- section 'collection__navigation' -%}
-      <div class="collection__filters-backdrop" :class="{ 'is-open' : filters_flyout_open }"></div>
-      <div class="collection__filters" :class="{ 'is-open' : filters_flyout_open }">
-        <div class="collection__filters-content">
-          <div class="collection__facets">
-            <div class="collection__facets-heading">
-              {% include 'icon' with 'filter' %}
-              <span>{{ 'collections.filters.title_tags' | t }}</span>
-            </div>
-            <div class="collection__filters-mobile-header">
-              <button class="collection__filters-close" @click.prevent="closeFiltersMobile">
-                {% include 'icon' with 'close' %}
-              </button>
-            </div>
-            <search-facet-dropdown v-for="facet in facets" :facet="facet" :key="facet.facet" @opened-filters-menu="toggleFiltersMenu"></search-facet-dropdown>
-          </div>
-          {%- include 'collection__sort' -%}
-          <div class="collection__filters-actions">
-            <button :disabled="!filters_active" @click.prevent="closeFiltersMobile" class="button button--primary collection__facets-apply">
-            {{ 'collections.filters.apply' | t }}
-            <span v-if="filters_active" class="collection__facets-hits-count" v-text="hits_count"></span>
-            </button>
-            <button v-if="filters_active" @click.prevent="clearFilters" class="collection__filters-clear">{{ 'collections.filters.clear' | t }}</button>
-          </div>
-        </div>
+<article data-vue="collection">
+  <faceted-collection
+    :collection="collection"
+    :limit="{{ settings.products_page_size }}"
+    :on-plp="true"
+    @update-collection="initCollection"
+    inline-template
+  >
+    <div class="collection collection--faceted" :class="{ 'hide-nosto': isFilterActive }">
+      {%- render 'collection__toolbar' -%}
+      {%- section 'collection_nosto' -%}
+      <div class="collection__products collection__products--seo" v-if="!loaded">
+        {% paginate collection.products by settings.products_page_size %}
+          {% for product in collection.products %}
+            <article class="product-tile">
+              <div class="product-tile__gallery">
+                <a class="product-tile__link" href="{{ product.url | within: collection }}">
+                  {% render 'image--responsive' with product.featured_image as image, wrapper_class: 'product-tile__gallery-image' %}
+                </a>
+              </div>
+              <h2 class="product-tile__title">
+                <a class="product-tile__link" href="{{ product.url | within: collection }}">
+                  {{- product.title -}}
+                </a>
+              </h2>
+            </article>
+            {% render 'paginate' with paginate as paginate %}
+          {% endfor %}
+        {% endpaginate %}
       </div>
-      <div class="collection-toolbar__filters-mobile">
-        <button class="collection-toolbar__toggle" type="button" @click.prevent="openFiltersMobile">
-        {% include 'icon' with 'filter' %}
-        <span>{{ 'collections.filters.title_tags' | t }}</span>
-        </button>
+      <pagination
+        v-else-if="products.length"
+        v-model="page"
+        :content="content"
+        :items="productsCount"
+        :page-size="limit"
+        :load-more="$mq.phone"
+      >
+        <template v-slot="{ paginatedContent, currentOffset }">
+          <div class="collection__products">
+            <template v-for="(content, index) in paginatedContent">
+              <promo-tile v-if="content.type == 'promo_tile'" :promo="content" :key="content.id"></promo-tile>
+              <product-tile
+                v-else
+                :key="content.id"
+                :product="content"
+                :index="content.position"
+                :collection="collection"
+            ></product-tile>
+            </template>
+          </div>
+        </template>
+      </pagination>
+      <div class="collection__empty" v-else v-cloak>
+        <p v-if="emptyMessage" v-text="emptyMessage"></p>
+        <p v-else>{{ 'collections.general.no_matches' | t }}</p>
       </div>
-    </form>
-    {%- include 'breadcrumbs' -%}
-    <div class="collection__products" v-if="hits" :class="{ 'collection__products--paginated' : nbPages > 1 }">
-      <product-search-tile v-for="hit in hits" :hit="hit" :key="hit.id"></product-search-tile>
     </div>
-    {%- section 'collection__nosto' -%}
-    {%- include 'collection__pagination' -%}
-  </div>
+  </faceted-collection>
 </article>
+
+{%- section 'collection__filter-sort' -%}
+
+<script type="text/x-template" id="product-tile">
+  {% render 'vue-product-tile' %}
+</script>
+<script type="text/x-template" id="promo-tile">
+  {% render 'vue-promo-tile' %}
+</script>
+{% render 'vue-pagination' %}
+
+
+{{collection.metafields.shogun.below}}

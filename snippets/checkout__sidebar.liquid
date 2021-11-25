@@ -1,4 +1,5 @@
 <order-summary :visible="showSummary">
+  <h2>Your Order Summary</h2>
   <div class="order-summary__sections">
     <div class="order-summary__section order-summary__section--product-list">
       <div class="order-summary__section__content">
@@ -12,8 +13,11 @@
         :currency="checkout.currency"
         :subtotal-price="subtotalPrice"
         :shipping-price="checkout.shipping_price"
+        :shipping-discounts="shippingDiscounts"
+        :show-tip="isLocal"
         :tax-price="checkout.tax_price"
         :total-price="totalPrice"
+        :total-tip="checkout.total_tip"
       ></checkout-totals>
     </div>
   </div>

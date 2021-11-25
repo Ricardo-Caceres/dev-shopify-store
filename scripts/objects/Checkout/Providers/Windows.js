@@ -1,32 +1,27 @@
 import axios from 'axios';
 import Bugsnag from '@bugsnag/js';
 import mapLineItems from '../../../utilities/mapLineItems';
-import { shiftTime, unshiftTime } from '../../../utilities/shiftTime';
+import { shiftTime } from '../../../utilities/shiftTime';
 
 const apiEndpoint = '/apps/wildfox/available_windows';
 
-const normalizeData = (data, timezone) => data.map((window) => {
-  const fulfillmentType = window.fulfillment_type;
+const normalizeData = (windowData, storeTimezone) => windowData.map((window) => {
+  const fulfillmentTypeGround = window.fulfillment_type === 'ground';
   /**
    * Pickup and local fulfillment types use the real time for their windows,
    * taking into account the timezone that the window originates from.
    * Ground air fulfilmment types use a time that is only correct when
    * formatted in the 'America/New_York' timezone
    */
-  const timezoneNormalized = fulfillmentType === 'pickup' || fulfillmentType === 'local';
-  const renderTimezone = timezoneNormalized ? timezone : undefined;
+  const renderTimezone = fulfillmentTypeGround ? undefined : storeTimezone;
 
-  /**
-   * Shift the start and end times into the browser's timezone for
-   * ease of use.
-   * For example, if the browser is in Denver (America/Denver), but they
-   * are shipping to Chicago (America/Chicago). The windows are in Chicago
-   * time, but would show to be an hour off. (3pm in Chicago is 2pm in Denver).
-   * Here we shift the 3pm Chicago to 3pm Denver to use native Javascript
-   * datetime operations.
-   */
   const startTime = shiftTime(window.start_time * 1000, renderTimezone);
   const endTime = shiftTime(window.end_time * 1000, renderTimezone);
+
+  // Fix for WFF-2122: end times set to 23:59 need to be shifted forward by 1 minute
+  if (endTime.getMinutes() === 59) {
+    endTime.setMinutes(endTime.getMinutes() + 1);
+  }
 
   return {
     ...window,
@@ -34,23 +29,11 @@ const normalizeData = (data, timezone) => data.map((window) => {
     original_end_time: window.end_time,
     start_time: startTime,
     end_time: endTime,
-    /**
-     * If the time is "wrong" (!timezoneNormalized), it needs to be shifted
-     * from the default server timezone of America/New_York
-     */
-    expiration: !timezoneNormalized
-      ? unshiftTime(shiftTime(window.expiration * 1000), timezone) : window.expiration * 1000,
-    /**
-     * The timestamps are the attributes stores in cart attributes for
-     * use in emails. Since we have limited control over time formatting in
-     * Shopify and Klaviyo emails (we can't specify which timezone to use
-     * for formatting), we must prepare the time here that will appear correct
-     * when passed through a formatter hardcoded to EST.
-     */
-    start_timestamp: timezoneNormalized
-      ? unshiftTime(startTime).getTime() / 1000 : window.start_time,
-    end_timestamp: timezoneNormalized
-      ? unshiftTime(endTime).getTime() / 1000 : window.end_time,
+
+    expiration: shiftTime(window.expiration * 1000, renderTimezone),
+
+    start_timestamp: startTime.getTime() / 1000,
+    end_timestamp: endTime.getTime() / 1000,
   };
 });
 
@@ -85,12 +68,14 @@ export default ({
     lineItems: mapLineItems(lineItems),
     shippingAddress,
   };
+  const { stores } = window.theme;
+  const { time_zone: storeTimezone } = stores[storeId];
 
   return axios.post(apiEndpoint, params)
     .then(({ data: { windows } }) => {
       Bugsnag.leaveBreadcrumb('Windows Response', { windows }, 'request');
       const newWindows = createWindows(
-        normalizeData(windows, shippingAddress.originTimezone),
+        normalizeData(windows, storeTimezone),
       );
       Bugsnag.leaveBreadcrumb('Providing Windows', { windows }, 'state');
       return newWindows;

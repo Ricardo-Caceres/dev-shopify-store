@@ -1,0 +1,34 @@
+<div class="announcement-bar" style="background-color:{{ settings.announcement_bg_color}}">
+  <div class="announcement-bar__content">
+    {%- liquid
+      if customer
+        assign messageRight = settings.announcement_text_logged_in_right
+        assign messageLeft = settings.announcement_text_logged_in_left
+      else
+        assign messageRight = settings.announcement_text_logged_out_right
+        assign messageLeft = settings.announcement_text_logged_out_left
+      endif
+    -%}
+
+    <div class="announcement-bar__left">
+      {% if customer %}
+        <div class="announcement-bar__info-icon site-header__icon">
+          {% render 'icons' with 'info' as icon %}
+        </div>
+      {% endif %}
+      {{ messageLeft }}
+    </div>
+
+    <div class="announcement-bar__right" v-if="isSubscriptionClosed || subscriptionActive || !subscriptionServed">
+      {{ messageRight }}
+    </div>
+
+    <div class="announcement-bar__right announcement-bar__right--subscription" v-else>
+      {% render 'header-membership' %}
+    </div>
+
+    <div class="announcement-bar__close site-header__icon" @click="dismissAnnouncementBar">
+      {% render 'icons' with 'x' as icon %}
+    </div>
+  </div>
+</div>

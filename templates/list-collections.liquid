@@ -13,7 +13,7 @@ Objects Referenced:
   <h1 class="collections__title">{{ page_title }}</h1>
   <div class="collections__list">
     {% for collection in collections %}
-      {% include 'collection__tile' %}
+      {% render 'collection__tile' with collection as collection %}
     {% else %}
       <div class="collections__empty">
         <p>{{ 'collections.list.empty' | t }}</p>

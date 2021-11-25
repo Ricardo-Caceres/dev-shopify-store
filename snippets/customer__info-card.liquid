@@ -1,0 +1,20 @@
+<div class="membership-modal">
+  <h3 class="membership-modal__title">{{ 'customer.membership.modal_title' | t }}</h3>
+
+  <div class="membership-modal__card">
+    <img src="{{ 'card.jpg' | asset_url }}" class="membership-modal__card-img">
+
+    <div class="membership-modal__card-content">
+      <div class="membership-modal__card-top">
+        <img src="{{ 'card__logo.png' | asset_url }}" class="membership-modal__card-logo">
+        <div class="membership-modal__card-name"> {{ customer.name }}</div>
+      </div>
+
+      <div class="membership-modal__card-bottom">
+        <div class="membership-modal__card-label">{{ 'customer.membership.account_id' | t }}</div>
+        <div class="membership-modal__card-data">{{ customer.email }}</div>
+      </div>
+    </div>
+  </div>
+
+</div>

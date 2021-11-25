@@ -1,0 +1,10 @@
+<div class="store-map">
+  <button class="store-map__trigger" @click="toggleMap">
+    <span v-if="mapOpened">{{ 'find_a_store.hide_map' | t }}</span>
+    <span v-else>{{ 'find_a_store.show_map' | t }}</span>
+  </button>
+
+  <div class="store-map__content-wrapper" :class="{ 'is-opened': mapOpened }">
+    <div class="store-map__content" ref="map"></div>
+  </div>
+</div>

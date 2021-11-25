@@ -1,38 +1,67 @@
+{%- comment -%}
+
+Line item renderer.
+Must be included in a table.
+
+Objects Referenced:
+ • order https://help.shopify.com/en/themes/liquid/objects/order
+ • line_item https://help.shopify.com/en/themes/liquid/objects/line_item
+
+{%- endcomment -%}
+
+{%- liquid
+assign weight_unit = line_item.product.metafields.wildfox.weight_unit
+assign actual_weight = line_item.id | prepend: 'actual_weight_'
+assign actual_weight = order.attributes[actual_weight]
+
+if actual_weight == blank
+  assign min_weight = line_item.product.metafields.wildfox.min_weight
+  assign max_weight = line_item.product.metafields.wildfox.max_weight
+  assign product_weights = '' | split: ''
+  if max_weight != blank
+    assign product_weights = max_weight | concat: product_weights
+  endif
+  if min_weight != blank
+    assign product_weights = min_weight | concat: product_weights
+  endif
+  assign actual_weight = product_weights | join: ' - '
+endif
+-%}
+
 <div class="flex-tr">
   <div class="flex-td">
-    {{ line_item.image | img_url: '100x100', crop: 'center' | img_tag }}
+    <a href="{{ line_item.url }}" class="list-item-link" title="{{ line_item.title }}">
+      {{ line_item.image | img_url: '100x100', crop: 'center' | img_tag }}
+    </a>
   </div>
-  <div class="flex-td one-quarter">
-    <p><span class="title">{{ line_item.product.title | default: line_item.title }}</span>
-      <br>{% include 'line_item__weight' %}
+  <div class="flex-td">
+    <p>
+      <a href="{{ line_item.url }}" class="list-item-link">
+        <span class="title">{{ line_item.product.title | default: line_item.title }}</span>
+      </a>
+      <br>{{ actual_weight | append: ' ' | append: weight_unit | downcase }}
     </p>
   </div>
   <div class="flex-td one-sixth">
-    <p>{{ 'customer.order.qty' | prepend: lang_var | t }}: {{ line_item.quantity }}</p>
+    <p class="uppercase">{{ 'customer.order.quantity' | t }}: {{ line_item.quantity }}</p>
   </div>
   <div class="flex-td one-sixth">
-    {% assign actual_price = line_item.id | prepend: 'actual_price_' %}
-    {% assign actual_price = order.attributes[actual_price] %}
-    {% if actual_price %}
+    {%- assign actual_price = line_item.id | prepend: 'actual_price_' -%}
+    {%- assign actual_price = order.attributes[actual_price] -%}
+    {%- if actual_price -%}
       <p><span>{{ actual_price | times: 100 | money }}</span></p>
-    {% else %}
-      <p><span>{{ line_item.price | money }}</span></p>
-    {% endif %}
+    {%- else -%}
+      <p><span>{{ line_item.properties['_price'] | times: line_item.quantity | money }}</span></p>
+    {%- endif -%}
   </div>
   <div class="flex-td fill align-right">
-    <form id="product-form-{{ line_item.product_id }}" class="js-product-form" action="/cart/add" method="post">
-      {%- include 'product__bundle-ids', product: line_item.product -%}
-      {%- include 'product__line-item-properties', product: line_item.product -%}
-      <input id="variant-{{ line_item.variant_id }}" type="hidden" name="id" value="{{ line_item.variant_id }}">
-      <input type="hidden" name="quantity" value="{{ line_item.quantity }}">
-      <div class="product-tile__atc js-product-atc-container">
-        <button type="submit" class="product-tile__atc-button btn btn__primary js-product-atc">{{ 'products.add_to_cart' | prepend: lang_var | t }}</button>
-      </div>
-    </form>
-    {% if customer %}
-      <div class="vue-pdp-favorites" data-product-handle="{{ line_item.product.handle }}">
-        <toggle-favorite :product_handle="product_handle"></toggle-favorite>
-      </div>
-    {% endif %}
+    {% render 'line_item--form' with line_item as line_item %}
+
+    {% comment %} TODO: Favorites
+    <button class="account__save-for-later" data-handle="{{ line_item.product.handle }}">
+      <span v-if="false">{{ 'favorite.saved' | t }}<span>
+      <span v-else>{{ 'favorite.save_for_later' | t }}</span>
+    </button>
+     {% endcomment %}
   </div>
 </div>

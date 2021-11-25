@@ -1,9 +1,0 @@
-{% if form.errors %}
-  {% assign confirmation = false %}
-  {% if form.errors.messages.form contains 'verificar tu dirección de correo electrónico' %}
-    {% assign confirmation = true %}
-  {% endif %}
-  <div class="errors{% if confirmation %} errors--success{% endif %}">
-    {{ form.errors | default_errors }}
-  </div>
-{% endif %}

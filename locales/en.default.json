@@ -17,11 +17,12 @@
     },
     "404": {
       "title": "404 Page Not Found",
-      "subtext": "The page you requested does not exist."
+      "subtext": "The page you requested does not exist.",
+      "link": "Continue shopping"
     },
     "pagination": {
-      "previous": "Previous",
-      "next": "Next",
+      "previous": "Previous page",
+      "next": "Next page",
       "current_page": "Page {{ current }} of {{ total }}",
       "of": "of",
       "page": "Page",
@@ -58,9 +59,6 @@
         "one": "{{ count }} result for \"{{ terms }}\"",
         "other": "{{ count }} results for \"{{ terms }}\""
       },
-      "results_for": "Search results for: \"{{ terms }}\"",
-      "results_found_html": "result(s) found for <strong>\"{{ terms }}\"<\/strong>",
-      "no_results": "No",
       "title": "Search our site",
       "placeholder": "Search",
       "submit": "Submit",
@@ -69,28 +67,24 @@
         "one": "Search result",
         "other": "Search results"
       },
-      "products": "Products",
+      "all_results": "All Search Results",
+      "results_for_query": "Search Results for \"{{ query }}\"",
       "articles": "Recipes & Resources",
-      "see_more": "See More"
+      "favorites": "Favorites",
+      "products": "Products",
+      "results_for": "{ count } results for \"{ query }\"",
+      "load_more": "Load More"
     },
-    "my_shop": "My Shop",
-    "login": "Login",
     "newsletter_form": {
-      "title": "Subscribe to our mailing list",
-      "text": "Enter your email to get free shipping, promotions, new product announcements, recipes, and more!",
-      "email_placeholder": "Email address",
+      "newsletter_email": "Subscribe to our mailing list",
+      "email_placeholder": "Email",
       "confirmation": "Thanks for subscribing!",
-      "submit": "Subscribe",
-      "success": "You are already registered in mymeatme®. Thank you!"
+      "submit": "Sign Up",
+      "submit_desktop": "Let's Go"
     },
-    "social_media_sharing": {
-      "header": "Delicioso en todas sus redes"
-    },
-    "footer_store": {
-      "title": "Tu tienda más cercana:",
-      "link_text": "Mostrar en Mapa",
-      "no_store_title": "No store",
-      "no_store_text": "You are outside of the areas we serve. Feel free to browse the site (but you will be unable to purchase products)."
+    "cookies": {
+      "body_html": "Our site uses cookies. By clicking accept you agree to our <a href=\"\/pages\/privacy-policy\">privacy policy<\/a>",
+      "button": "Accept"
     },
     "filters": {
       "show_more": "Show More",
@@ -104,64 +98,16 @@
       "submit": "Change Currency"
     },
     "footer": {
-      "copyright": "© {{ year }}"
-    },
-    "address": {
-      "edit": "Edit",
-      "delete": "Delete",
-      "add_new_address": "Add New Address"
-    },
-    "delivery": {
-      "headline": "",
-      "text_html": "",
-      "delivery_date_time": "Delivery Date\/Time",
-      "delivery_note": "",
-      "delivery_window": "Between {{ window_start }} - {{ window_end }}",
-      "track_shipment": "Track Shipment",
-      "delivered": "Delivered"
-    },
-    "pickup": {
-      "headline": "",
-      "text_html": "",
-      "pickup_date_time": "Pickup Date\/Time",
-      "pickup_note": "",
-      "pickup": "Pick up"
-    },
-    "favorite": {
-      "save": "Save to your favorites",
-      "saved": "Saved!",
-      "saving": "Saving...",
-      "remove": "Remove",
-      "removing": "Removing...",
-      "error": "Something went wrong!",
-      "save_for_later": "Save for later",
-      "no-favorites": "You have no items in your favorites!"
-    }
-  },
-  "header": {
-    "login": "Login",
-    "account": "Account",
-    "welcome": "Welcome",
-    "join": "Join\/Log in",
-    "shop_all": "Shop All",
-    "trade_area": {
-      "loading": "Loading",
-      "change": "Change ZIP Code",
-      "we_deliver": "We deliver to",
-      "we_dont_deliver": "We don't deliver to",
-      "serving_area": "We only serve the Mexico City area right now, but you are welcome to look around."
-    },
-    "search": {
-      "search": "Search",
-      "products": "Products",
-      "articles": "Recipes & Resources",
-      "see_all": "See all",
-      "product_see_all": "products",
-      "articles_see_all_short": "See all",
-      "articles_see_all_full": "recipes & resources",
-      "see_all_results": "See all results",
-      "close": "Close",
-      "no_results": "No results for"
+      "copyright": "© {{ year }}",
+      "newsletter_title": "Indulge In a More Delicious Inbox",
+      "newsletter_content": "Enter your email to get special shipping rates, promotions, new product announcements, recipes, and more!",
+      "social_title_desktop": "Deliciousness Across All Your Networks",
+      "social_title_mobile": "Get the Wild Fork Foods market app",
+      "store_title": "Your Store Is:",
+      "store_show_map": "Show on Map",
+      "delivery_only": "Convenient Delivery",
+      "no_store_title": "No Store",
+      "no_store_content": "You are outside of the areas we serve. Feel free to browse the site (but you will be unable to purchase products)"
     }
   },
   "blogs": {
@@ -195,9 +141,182 @@
       }
     }
   },
+  "hiw": {
+    "navigation": {
+      "get_started": "Get Started",
+      "shipping": "Pick-up & Delivery",
+      "delivery": "Getting it Ready",
+      "enjoy": "Enjoy",
+      "membership": "Wild Fork Unlimited"
+    },
+    "delivery": {
+      "header": {
+        "mobile_title": "Pick-up and Delivery",
+        "title": "Options Available in your Area",
+        "zip_button": "Change ZIP"
+      },
+      "pickup": {
+        "title": "Pick-up in 1 hour",
+        "subtitle": "Is Always Free",
+        "closest": "Your Closest Store is",
+        "open": "Open today: ",
+        "store_details": "Store details",
+        "note": "7 locations in South Florida",
+        "find_store": "Find a store",
+        "how_pickup_works": "See how pickup works",
+        "how_pickup_works_button_mobile": "How pickup works",
+        "slides": {
+          "first_title": "Ready to pick-up in 59 minutes",
+          "first_content": "We pick the best looking meat just as if you were personally at the stores.",
+          "second_title": "Designated parking area",
+          "second_content": "Pull into one of our dedicated pickup parking spots.",
+          "third_title": "Pick-up in the Online Service Area",
+          "third_content": "Just show your receipt or your ID and we will assist you."
+        }
+      },
+      "shipping": {
+        "same_day_title": "Same Day Delivery",
+        "next_day_title": "Next Day Delivery",
+        "two_days_title": "Two Day Delivery",
+        "free_delivery": "Free delivery",
+        "for_members": "for Wild Fork Unlimited Members",
+        "local_price": "$4.95",
+        "one_day_price": "$9.95",
+        "other_price": "$14.95",
+        "for_others": "for guests \/ non-members",
+        "minimum_order_price": "$35 local\/ $50 national",
+        "mimimum_order": "minimum order",
+        "order_by": "Order by",
+        "get_it": "Get it",
+        "schedule": "Scheduled delivery 7 days a week, 4 time slots per day",
+        "same_day": {
+          "text": "Order before 4 pm to get it today",
+          "see": "See",
+          "hide": "Hide",
+          "delivery_windows": "delivery windows",
+          "convenient": "Or when it’s most convenient",
+          "certain_locations": "Available in certain locations",
+          "options_zip": "See options available in your ZIP area",
+          "availability": "Available in certain locations",
+          "availability_options": "See options available in your ZIP area"
+        },
+        "other_days": {
+          "order_by": "Order by 5 PM to get it",
+          "next_day": "next day",
+          "two_days": "in two days",
+          "availability": "Delivery available Tuesday to Saturday.*.",
+          "availability_other": "Or when it’s most convenient",
+          "availability_shedule": "Scheduled delivery 7 days a week, 4 time slots per day",
+          "availability_saturday": "*Saturday delivery subject to availability by area.",
+          "availability_same_day": "Same day delivery available in certain locations"
+        },
+        "map_button": {
+          "see": "See",
+          "same_day": "Same Day",
+          "one_day": "One Day",
+          "two_days": "Two Days",
+          "ground": "Ground",
+          "zone": "Delivery zone map"
+        },
+        "map": {
+          "title": "Free for Wild Fork Unlimited Members",
+          "membership_member": "Membership is $29",
+          "membership_non_member": "*9.95 for guests\/non-members",
+          "button": "Join for Free"
+        }
+      },
+      "not_served": {
+        "title": "Looks like your ZIP code is outside of our delivery area",
+        "subtitle": "Sorry, we do not serve your zip code right now.",
+        "form_title": "Do you want to know when we’re available in your location?",
+        "email": "Enter Email",
+        "zip": "Enter Your ZIP",
+        "submit": "Submit"
+      }
+    },
+    "shopper": {
+      "top_title": "We treat every order with exceptional care",
+      "pre_big_title": "We Pick It",
+      "big_title": "Personal Shopper",
+      "sub_big_title": "We Pack It",
+      "first_quality": {
+        "title": "Perfect Package",
+        "text": "Vaccuum sealed or individually quick frozen for flavor &amp; convenience"
+      },
+      "second_quality": {
+        "title": "Best Appearance",
+        "text": "We pick the best looking pieces as you would do"
+      },
+      "third_quality": {
+        "title": "Closest Weight",
+        "text": "We pick pieces closest in size to what you ordered"
+      },
+      "bottom_text_mobile": "We treat every order with exceptional care, from the moment we get it until the moment you get it.",
+      "bottom_text_desktop": "Every product in your order is hand chosen and lovingly packed by one of our associates. We do our best to meet your standards of quality and price, like you were picking them yourself."
+    },
+    "insulated": {
+      "title": "Carefully Packaged",
+      "mobile_toggles": {
+        "bag": "Bag",
+        "box": "Box"
+      },
+      "bag": {
+        "subtitle": "Pick-up\/Same day delivery",
+        "title": "Insulated Bag",
+        "content": "Our bags are carefully packed with dry ice to last up to 4 hours on your doorstep."
+      },
+      "box": {
+        "subtitle": "Ground Delivery",
+        "title": "Insulated Box",
+        "night_temperature": "95",
+        "day_temperature": "104",
+        "box_temperature": "Box 20",
+        "body_title": "Our boxes are so good you can gift them",
+        "body_content": "We use dry ice in our boxes to keep our products frozen all day long."
+      }
+    },
+    "enjoy": {
+      "title": "Carefully Packaged",
+      "mobile_nav": {
+        "defrost": "Defrost",
+        "cook": "Cook",
+        "store": "Store"
+      },
+      "defrost": {
+        "title": "Defrost",
+        "text": "Defrost it in cold water or overnight in the refrigerator.",
+        "link": "See more Defrosting tips"
+      },
+      "cook": {
+        "title": "Cook",
+        "text": "Look up some ideas to inspire you.",
+        "link": "See our Recipes"
+      },
+      "store": {
+        "title": "Store",
+        "text": "Keep it frozen for up to 12 months."
+      },
+      "side_box": {
+        "title": "Quality Guarantee",
+        "text_html": "We have a 100% satisfaction guarantee. No excuses. If you’re not satisfied for any reason, <a href='\/pages\/contact-us'>contact customer service<\/a> and we’ll give you a full refund."
+      }
+    },
+    "membership": {
+      "pre_title": "Wild fork unlimited",
+      "title": "Free shipping on all orders",
+      "text_html": "From $2.50 per month, get unlimited free delivery all year.<br>Plus get exclusive recipes, promos and more.",
+      "button": "Learn More",
+      "button_link": "\/pages\/membership-tiers"
+    },
+    "questions": {
+      "title": "Still have Questions?",
+      "faq_button": "See our FAQ page",
+      "contact_button": "Contact us"
+    }
+  },
   "cart": {
     "general": {
-      "title": "Your cart",
+      "title": "Basket",
       "note": "Add a note to your order",
       "remove": "Remove",
       "subtotal": "Subtotal",
@@ -208,13 +327,28 @@
       "taxes_included_and_shipping_policy_html": "Tax included. <a href=\"{{ link }}\">Shipping<\/a> calculated at checkout.",
       "update": "Update",
       "checkout": "Check out",
-      "empty": "Your cart is currently empty.",
+      "subscription_error": "You cannot checkout with only the subscription. Add a physical product to continue.",
+      "location_error": "We only serve select areas right now, but are working hard to expand our coverage.",
+      "empty": "Basket empty",
       "cookies_required": "Enable cookies to use the shopping cart",
       "edit": "Edit",
       "cancel": "Cancel",
       "continue_shopping": "Continue shopping",
-      "unlock": "Unlock Free Delivery",
-      "join_login": "Join \/ Log In"
+      "approx_weight": "approx {weight}",
+      "pieces": "{piece} piece | {piece} pieces",
+      "min_delivery_html": "Add {0} to reach the order minimum of {1}.",
+      "added_to_cart": "Added to your cart"
+    },
+    "item": {
+      "quantity": "Quantity",
+      "max_quantity": "Max Quantity Reached",
+      "save": "Save for later"
+    },
+    "ship": {
+      "title": "Deliver to Me",
+      "price": "",
+      "free_delivery": "You qualify for delivery on your order!",
+      "price_unregistered": "Free"
     },
     "label": {
       "product": "Product",
@@ -222,26 +356,124 @@
       "quantity": "Quantity",
       "total": "Total"
     },
-    "fulfillment": {
-      "instructions": "Choose a fulfillment method to checkout",
-      "deliver_to_me": "Deliver to me",
-      "deliver_to_home": "at home",
-      "deliver_to_store": "in shop",
-      "delivery_balance_html": "You're only {{ balance }} away from delivery",
-      "free": "FREE",
-      "pickup": "Pick-up",
-      "unavailable_html": "We're sorry, but your zip code ({{ zip }}) is outside our delivery range.",
+    "recommendations": {
+      "title": "Before you checkout",
+      "copy": "We think these products would help make your meals even better!",
+      "continue": "Continue to Checkout"
+    },
+    "subscription": {
+      "subtitle": "Annual Subscription",
+      "description": "Free Unlimited Delivery"
+    },
+    "validation": {
+      "unavailable": {
+        "one": "1 item is no longer available",
+        "other": "{n} items are no longer available"
+      },
+      "removed": {
+        "one": "It has been removed from the basket.",
+        "other": "They have been removed from the basket."
+      },
+      "updated": "Your subtotal has been updated",
+      "item_removed": {
+        "one": "Item Removed",
+        "other": "{n} Items Removed"
+      }
+    }
+  },
+  "checkout": {
+    "unavailable": "There are no available windows for delivery and pickup in store, please check back later as new windows are released everyday. Thank you for your patience and support!",
+    "price_notice": "Please note that many of the products we sell are variable in weight and your card will be temporarily authorized for an amount that is higher than your cart total above.  Once we select the product(s) that will be shipped, your credit card will only be charged for the correct weight of the items picked.",
+    "label": {
+      "info": "Info",
+      "shipping": "Shipping",
+      "payment": "Payment",
+      "customer_info": "Customer information"
+    },
+    "pick_up": {
+      "pick_up": "Pickup",
+      "heading": "In-store pickup",
+      "login": "Join \/ Log in",
+      "join": "to wild fork unlimited and get benefits!",
+      "location_heading": "Pickup location",
+      "change_link_txt": "Change pickup store",
+      "hours_heading": "Store Hours",
+      "details_link_txt": "Store details",
+      "when_question": "When will you pick up your order?",
+      "time_question": "At what time?",
+      "pickup_delay": "Your order will be ready and waiting for you in our freezer, but must be picked up within 7 days.",
+      "why": "Why?",
+      "confirm": "Confirm Pickup & Continue"
+    },
+    "product": {
+      "quantity_unit": {
+        "one": "piece",
+        "other": "pieces"
+      },
+      "approx_weight": "approx."
+    },
+    "local": {
+      "heading": "Deliver to me",
+      "delivery": "Delivery",
+      "when_question": "When should we deliver your order?",
+      "time_question": "At what time?",
+      "instructions": "Instructions for your delivery driver only (maximum 250 characters - local delivery)",
+      "confirm": "Confirm Delivery & Continue",
+      "delivery_caption_html": ""
+    },
+    "ground": {
+      "heading": "Delivery",
+      "next_day_html": "Next day delivery - <span class=\"delivry-price\">$9.95<\/span>",
+      "estimated_date": "Estimated delivery date",
+      "confirm": "Confirm Delivery & Continue"
+    },
+    "pickup": {
+      "address_title": "Pickup address"
+    },
+    "delivery_error_modal": {
+      "heading": "The delivery window selected is no longer available.",
+      "cta_text": "Please choose another delivery window.",
+      "btn_text": "Continue"
+    },
+    "shipping_error_modal": {
+      "heading": "Thank you for your interest in Wild Fork",
+      "cta_text_html": "We will let you know when our products are available in your area.<br\/><br\/>Feel free to browse the site in the meantime (but you will be unable to purchase products).",
+      "btn_text": "Continue"
+    },
+    "store_change_modal": {
+      "heading": "looks like you’re delivering to a different zip code",
+      "entered_zip": "You entered the zip code:",
+      "warning": "This will affect which delivery options are available to you, and you will need to choose a new delivery date.",
+      "change_date": "Ok, choose a different delivery date",
       "change_zip": "Change my zip code"
     },
-    "ship": {
-      "title": "Deliver to Me",
-      "price": "",
-      "free_delivery_html": "You're only <span class=\"accent\">{{ price }}<\/span> away.",
-      "price_unregistered": "$9.95"
+    "gift": {
+      "title": "Gift Option",
+      "label": "This order is a gift",
+      "placeholder": "Enter a personalized gift message"
+    },
+    "problems": {
+      "delivery_problem": {
+        "heading": "You no longer qualify for delivery using zip code",
+        "amount_remaining": "To qualify, you would need to add",
+        "info": "Either add more items to your cart, or use a different zip code for your delivery address.",
+        "confirm": "Continue Shopping",
+        "abort": "Use a different zip code"
+      }
+    },
+    "subscription_warning": {
+      "title": "Warning",
+      "charge": {
+        "text": "This Zipcode ({zip}) is outside of the shipping range, and doesn’t qualify for free shipping",
+        "subtext": "You will be charged for Shipping.",
+        "action": "Continue with Shipping Charge"
+      }
     }
   },
   "collections": {
     "general": {
+      "continue_shopping": "Continue shopping.",
+      "login_require": "You must be logged in in order to view your previously purchased products.",
       "view_all": "View all",
       "view_all_label": "View all products in the {{ collection_name }} collection",
       "no_matches": "Sorry, there are no products in this collection",
@@ -253,113 +485,79 @@
     },
     "sorting": {
       "title": "Sort by",
-      "submit": "Sort"
-    },
-    "sort": {
-      "sort": "Sort By:",
-      "recently_ordered_count_desc": "Most Popular",
-      "price_asc": "Price (Low - High)",
-      "price_desc": "Price (High - Low)",
-      "published_at_desc": "Newest First",
-      "published_at_asc": "Oldest First",
-      "title_asc": "Title (A - Z)",
-      "title_desc": "Title (Z - A)"
+      "submit": "Sort",
+      "manual": "Featured",
+      "best-selling": "Most Popular",
+      "price-ascending": "Price (Low-High)",
+      "price-descending": "Price (High-Low)",
+      "created-ascending": "Newest First",
+      "created-descending": "Oldest First",
+      "title-ascending": "Title (A-Z)",
+      "title-descending": "Title (Z-A)"
     },
     "filters": {
+      "filter": "Filter",
       "title_tags": "Filter by",
-      "all_tags": "All products"
+      "all_tags": "All products",
+      "back": "Back to Products",
+      "clear_all": "Clear All",
+      "see_products": {
+        "one": "See {n} Product",
+        "other": "See {n} Products"
+      }
     },
     "list": {
       "empty": "There are no collections."
     }
   },
   "contact": {
+    "communicate": {
+      "title": "Talk to us",
+      "chat": "Chat with us",
+      "local_store": "Visit your local store",
+      "address_html": "833 300-9453 <br> 7 NW 25TH ST, <br> DORAL, FL",
+      "customer_service": "Call customer service",
+      "toll_info_html": "Toll free <a href=\"tel:8333009453\" class=\"desktop--hidden\">+1 (833) 300-9453<\/a><span class=\"mobile--hidden\">+1 (833) 300-9453<\/span>"
+    },
     "form": {
+      "post_success": "Your form has been submitted successfully.",
+      "phone": "Phone number.",
+      "title": "Write to us",
+      "f_name": "First name",
+      "l_name": "Last name",
       "name": "Name",
-      "email": "Email",
-      "phone": "Phone Number",
-      "message": "Message",
+      "email": "Email address",
+      "message": "Your Question (e.g. “How do I give feedback about an order?”)",
+      "message_reply": "Please allow up to 24 business hours for your reply.",
       "submit": "Send",
-      "post_success": "Thanks for contacting us. We'll get back to you as soon as possible.",
-      "error_heading": "Please adjust the following:"
+      "error_heading": "There was an error submitting your request"
     }
   },
   "customer": {
+    "password_recovery": {
+      "success": "Your form was successfully submitted"
+    },
     "account": {
-      "title": "Account",
+      "title": "My Account",
+      "details": "Account Details",
+      "view_addresses": "View Addresses",
+      "return": "Return to Account Details",
+      "announcement_bar": "Welcome {{ first_name }} - Membership qualifies you for a special delivery rate",
       "account_id": "Account ID",
-      "header": "My {{ shop_name }} Account",
-      "my_account": "My Account",
-      "view_addresses": "My Addresses",
-      "home_address": "Home Address",
-      "work_address": "Work Address",
-      "edit_address": "Edit Address",
-      "for": "For",
-      "primary_address": "My Primary Address",
-      "add_new_address": "Add New Address",
-      "information": "My Information",
-      "help": "Help",
-      "welcome": "Welcome",
-      "favorites": "Favorites",
-      "my_favorites": "My Favorites",
-      "my_membership": "My Membership",
-      "favorites_list": "My Favorites List",
-      "communication_preferences": "Communication Preferences",
-      "communication_preferences_form": {
-        "email_input": "Email",
-        "phone_input": "Mobile Phone Number",
-        "email_subscription": {
-          "title": "Subscribe to Email Communication",
-          "option1": "Order, Billing and Shiping information",
-          "option2": "Promotions, new product announcements, recipes, and more!"
-        },
-        "sms_subscription": {
-          "title": "Subscribe to SMS notifications",
-          "option1": "Send me text messages to this number"
-        },
-        "buttons": {
-          "save": "Save",
-          "cancel": "Cancel"
-        },
-        "success": "Thank you, your communication preferences were succesfully updated."
+      "welcome": "Welcome {{ name }}",
+      "upgrade": "Upgrade to Wild Fork Unlimited"
+    },
+    "navigation": {
+      "subscription": {
+        "text": "Get free delivery on all orders with Wild Fork Unlimited Membership.",
+        "button": "Upgrade to Free Shipping with Wild Fork Unlimited"
       },
-      "communication_preferences_modal": {
-        "title": "Do you want to save the changes you made?",
-        "body": "Selecting \"Don't Save\" will discard your changes.",
-        "button_save": "Save",
-        "button_cancel": "Don't save"
-      },
-      "announcement_bar": "Welcome {{ first_name }} - Membership qualifies you for FREE Delivery",
-      "show_all": "Show all",
-      "problems_questions": "Problems\/Questions?",
-      "orders": {
-        "title": "My Orders",
-        "empty": "No orders yet!",
-        "unavailable": "No information on your previous order is available",
-        "order_number": "Order Number",
-        "date": "Date",
-        "payment_status": "Payment Status",
-        "fulfillment_status": "Fulfillment Status",
-        "total": "Order Total",
-        "delivered": "Delivered",
-        "in_progress": "In Progress",
-        "in-progress": "In Progress",
-        "out-for-delivery": "Out for delivery",
-        "ready-for-pickup": "Ready for pickup",
-        "canceled": "Canceled",
-        "previously_ordered": "Previously Ordered",
-        "latest_order": "My Latest Order",
-        "reorder": "Reorder",
-        "reorder_items": "Reorder These Items",
-        "orders_in_progress": "Orders In Progress",
-        "orders_completed": "Completed Orders",
-        "refunded": "Refunded"
-      },
-      "addresses_empty": "No addresses yet!",
-      "member-modal": {
-        "title": "My membership",
-        "account_id": "Account ID"
-      }
+      "addresses": "My Addresses",
+      "communication": "Communication Preferences",
+      "favorites": "My Favorites",
+      "membership": "My Membership",
+      "orders": "My Orders",
+      "previously_ordered": "Previously Ordered"
     },
     "activate_account": {
       "title": "Activate Account",
@@ -371,7 +569,10 @@
     },
     "addresses": {
       "title": "Your Addresses",
-      "default": "Default",
+      "home_title": "Home Address",
+      "work_title": "Work Address",
+      "for": "For",
+      "default": "My Primary Address",
       "add_new": "Add a New Address",
       "edit_address": "Edit address",
       "first_name": "First Name",
@@ -385,6 +586,7 @@
       "zip": "Postal\/Zip Code",
       "phone": "Phone",
       "set_default": "Set as default address",
+      "load_more": "Load more",
       "add": "Add Address",
       "update": "Update Address",
       "cancel": "Cancel",
@@ -397,25 +599,30 @@
       "email": "Email",
       "password": "Password",
       "forgot_password": "Forgot your password?",
-      "sign_in": "Sign In",
+      "register": "Create an account",
+      "sign_in": "Secure Login",
       "guest_title": "Continue as a guest",
       "guest_continue": "Continue",
-      "logout": "Logout",
-      "benefits": "See all benefits"
+      "checkout": "Login & Continue"
     },
     "orders": {
-      "title": "Order History",
+      "title": "My Order",
+      "subtitle": "My Latest Order",
       "order_number": "Order",
       "order_number_link": "Order number {{ number }}",
-      "date": "Date",
+      "date": "Placed",
+      "status": "Status",
       "payment_status": "Payment Status",
       "fulfillment_status": "Fulfillment Status",
       "total": "Total",
-      "none": "You haven't placed any orders yet."
+      "none": "No orders yet!"
     },
     "order": {
       "title": "Order {{ name }}",
+      "title_mobile": "Order:",
       "date_html": "Placed on {{ date }}",
+      "date_mobile": "Placed:",
+      "status_mobile": "Status:",
       "cancelled_html": "Order Cancelled on {{ date }}",
       "cancelled_reason": "Reason: {{ reason }}",
       "billing_address": "Billing Address",
@@ -424,55 +631,41 @@
       "fulfillment_status": "Fulfillment Status",
       "discount": "Discount",
       "shipping": "Shipping",
-      "tax": "Tax",
+      "tax": "Taxes",
+      "tip": "Tip",
       "product": "Product",
       "sku": "SKU",
       "price": "Price",
-      "quantity": "Quantity",
+      "quantity": "QTY",
+      "quantity_mobile": "Qty:",
       "total": "Total",
-      "status": "Status",
-      "status_title": "Status",
       "fulfilled_at_html": "Fulfilled {{ date }}",
       "subtotal": "Subtotal",
       "track_shipment": "Track shipment",
-      "order": "Order",
-      "order_details": "Order details",
-      "item_name": "Item Name",
-      "qty": "Qty",
-      "taxes": "Taxes",
-      "order_status": "Order status",
-      "order_summary": "Order Summary",
-      "order_placed": "Order Placed",
-      "in_this_order": "In This Order",
-      "pick_up_info": "Pick-up Information",
+      "track_my_order": "Track My Order",
+      "status_canceled": "Canceled",
+      "status_refunded": "Refunded",
+      "status_in_progress": "In Progress",
+      "status_delivered": "Delivered",
+      "pickup_fulfillment": "Pickup Date\/Time",
+      "delivery_fulfillment": "Delivery Date\/Time",
+      "delivery_window": "Between {{ window_start }} - {{ window_end }}",
+      "reorder": "Reorder",
+      "reorder_items": "Reorder These Items",
+      "order_details": "Order Details",
+      "pickup_info": "Pick-up Information",
+      "pickup_location": "Pick Up Location",
       "shipping_info": "Shipping Information",
-      "product_image": "Product image",
-      "description": "Description",
-      "updated_total_price": "Updated total price",
-      "shopping_cart": "Shopping cart",
-      "cost_summary": "Cost summary",
-      "not_yet_available": "Not yet available",
-      "scroll_more": "Scroll for more items"
-    },
-    "latest_order": {
-      "order": "Order: ",
-      "placed": "Placed: ",
-      "status": "Status: ",
-      "pick_up_location": "Pick Up Location",
+      "delivery_note": "Instructions:",
+      "order_summary": "Order Summary",
       "hours": "HOURS",
       "date": "Monday - Friday",
       "time": "8AM - 11PM",
       "pickup": "Pickup",
       "delivery": "Delivery",
-      "get_directions": "Get Directions",
-      "track_my_order": "Track My Order",
-      "order_details": "Order Details",
-      "reorder": "Reorder",
-      "pick_up_information": "Pick-up Information",
-      "shipping_information": "Shipping Information",
       "home_address": "Home Address",
-      "quantity": "Qty: ",
-      "add_to_basket": "Add To Basket"
+      "get_directions": "Get Directions",
+      "contact": "Problems\/Questions?"
     },
     "recover_password": {
       "title": "Reset your password",
@@ -484,51 +677,136 @@
     },
     "reset_password": {
       "title": "Reset account password",
-      "subtext_html": "Enter a new password for <strong>{{ email }}<\/strong>",
+      "subtext": "Enter a new password for {{ email }}",
       "password": "Password",
       "password_confirm": "Confirm Password",
-      "submit": "Reset Password",
-      "email": "Email Address",
-      "cancel": "Cancel",
-      "success": "A reset link has been sent to your email"
+      "submit": "Reset Password"
     },
     "register": {
-      "title": "Create Account",
-      "subtitle": "Registering makes checkout fast and easy and saves your order information in your account.",
+      "title": "Create an account today",
+      "subtitle": "Create an account to order online, access past purchases and make reordering easy.",
       "first_name": "First Name",
       "last_name": "Last Name",
       "email": "Email",
       "password": "Password",
       "password_confirm": "Confirm Password",
-      "submit": "Create",
-      "sign_up": "Sign up",
-      "login": "Already have an account?",
-      "policy_html": "Acepto el <a href='https:\/\/meatme-mx.myshopify.com\/pages\/aviso-de-privacidad'>aviso de privacidad<\/a> y <a href='https:\/\/meatme-mx.myshopify.com\/pages\/terminos-y-condiciones'>los términos y condiciones<\/a>.",
-      "newsletter_html": "Subscribe to receive occasional promotional emails. We will not share your personal information.",
+      "password_mismatch": "Passwords do not match.",
+      "submit": "Sign up",
+      "login": "Already have an account? Log in",
+      "newsletter": "Hear about new products, new store openings, and special offers.",
+      "unlimited_html": "<strong>Subscribe to get FREE, unlimited, fast delivery!<\/strong><br> Wild Fork Unlimited Annual Subscription will show in your cart and <strong>$29<\/strong> will be added to your total payment."
+    },
+    "welcome": {
+      "title": "Welcome to Wild Fork!",
+      "subtitle": "Enjoy quality products at amazing prices!",
       "benefits": "See all benefits"
     },
-    "address": {
-      "add_new_address": "Add New Address",
-      "edit_address": "Edit Address",
-      "cancel": "Cancel",
-      "address_label": "ADDRESS LABEL",
-      "my_primary_address": "My primary address",
-      "make_my_primary_address": "Make my primary address",
-      "first_name": "First Name",
-      "last_name": "Last Name",
-      "company": "Company",
-      "address": "Address",
-      "address2": "Address 2",
-      "address_number": "Address {{ number }}",
-      "city": "City",
-      "state": "State",
-      "country": "Country",
-      "zipcode": "Zipcode",
-      "phone_number": "Phone Number",
-      "save": "save"
+    "previously_ordered": {
+      "title": "Previously Ordered",
+      "none": "No orders yet!"
+    },
+    "favorites": {
+      "title": "My Favorites",
+      "none": "You have no items in your favorites!"
+    },
+    "membership": {
+      "title": "My Membership",
+      "welcome": "Welcome",
+      "modal_title": "My Membership",
+      "account_id": "Account ID",
+      "qr_message": "Scan your ID code at stores to link purchases",
+      "subscription": {
+        "title": "Get free delivery on all orders with Wild Fork Unlimited Membership",
+        "subscribe": "Subscribe Now $29",
+        "learn": "Learn More"
+      },
+      "best_match": "Best for ZIP",
+      "subscribe": "Subscribe Now",
+      "table": {
+        "title": "Which level do I need?",
+        "description": "Enter the zip code you want delivery to"
+      },
+      "current_membership_heading": "Membership Type",
+      "have_questions": "Have Questions?",
+      "learn_more": "Learn More"
+    },
+    "communication": {
+      "title": "Communication Preferences",
+      "post_success": "Thank you, your communication preferences were succesfully updated.",
+      "post_error": "Your communication preferences could not be saved.",
+      "email_label": "Email",
+      "email_title": "Subscribe to Email Communication",
+      "transactional_label": "Order, Billing and Shiping information",
+      "marketing_label": "Promotions, new product announcements, recipes, and more!",
+      "submit": "Save",
+      "reset": "Cancel",
+      "confirmation_title": "Do you want to save the changes you made?",
+      "confirmation_body": "Selecting \"Don't Save\" will discard your changes.",
+      "confirmation_save": "Save",
+      "confirmation_cancel": "Don't save"
+    },
+    "form_errors": {
+      "invalid_email": "The e-mail address you entered is incorrect.",
+      "existing_account_html": "This email address is already associated with an account. If this account is yours, you can <a href=\"\/account\/login#recover\"> reset your password<\/a>.",
+      "short_password": "Your password must be at least 5 characters long.",
+      "blank_email": "Please enter a valid e-mail address.",
+      "blank_password": "Please enter a valid password.",
+      "blank_field": "Certain fields must be filled.",
+      "invalid_login_credentials": "Invalid login credentials",
+      "reset_password": "Please reset your password.",
+      "account_not_found": "No account found with that email.",
+      "password_error": "There was an error resetting your password. Remember that your password must be at least 5 characters long and that the passwords must match."
     }
   },
   "layout": {
+    "header": {
+      "menu": {
+        "shop_html": "Shop Wild Fork's delicious food!",
+        "how-it-works_html": "Get information on orders, delivery, <br> and store pick-up",
+        "our-story_html": "Learn why Wild Fork is the best <br> in meat and grocery",
+        "why-frozen_html": "Read about all the reasons why.",
+        "gifting_html": "Prepare the perfect gift",
+        "become-a-member_html": "Get free shipping with Wild Fork Unlimited",
+        "recipes_html": "Get meal suggestions, tips and recipes",
+        "search": "Search",
+        "stores": {
+          "title": "Stores",
+          "description": "Visit our stores"
+        }
+      },
+      "account": {
+        "title": "Join \/ Log in",
+        "dropdown": {
+          "orders": "My Orders",
+          "addresses": "My Addresses",
+          "previously_ordered": "Previously Ordered",
+          "favorites": "My Favorites",
+          "membership": "My Membership",
+          "communication": "Communication Preferences",
+          "subscription": "Get Free Shipping with Wild Fork Unlimited",
+          "log_out": "Log Out"
+        }
+      },
+      "store_locator": {
+        "zip": "Your ZIP",
+        "delivery": "Delivery",
+        "pickup": "Pickup",
+        "available": "Available",
+        "available_abrev": "Avail",
+        "unavailable": "Not Available",
+        "unavailable_abrev": "Not Avail",
+        "delivery_available_html": "<strong>Delivery windows are subject to availability.<\/strong><br>You can schedule a delivery up to seven days in advance.",
+        "delivery_unavailable_html": "<strong>New Delivery windows are added every day.<\/strong><br>Check tomorrow for availability.",
+        "pickup_available_html": "<strong>Pick-up in {0}<\/strong><br>available.",
+        "pickup_unavailable_html": "<strong>Pick-up in {0}<\/strong><br>not available at this time. Come back tomorrow or check other locations.",
+        "change_zip": "Change zip code",
+        "find_store": "Finding a store",
+        "continue": "Continue Shopping"
+      },
+      "search": {
+        "close_search": "Close"
+      }
+    },
     "navigation": {
       "search": "Search",
       "expand": "expand",
@@ -549,24 +827,35 @@
       "create_account": "Create account"
     },
     "footer": {
-      "copyright": "©{{ year }} {{ shop }}",
       "social_platform": "{{ name }} on {{ platform }}"
+    },
+    "search": {
+      "see_all": "See all",
+      "articles": "recipes & resources",
+      "favorites": "favorites",
+      "products": "products",
+      "start": "Start typing to search",
+      "no_results": "No results for",
+      "see_all_results": "See all results",
+      "close": "Close"
     }
   },
   "products": {
     "product": {
+      "approx_weight": "approx {{ approx_weight }}",
       "compare_at_price": "Compare at",
       "regular_price": "Regular price",
       "in_stock": "In stock",
+      "find_similar_products": "Find Similar Products",
       "sold_out": "Sold out",
+      "back_soon": "Back Soon",
+      "not_served": "Change the zip code to shop",
       "available": "Available",
       "unavailable": "Unavailable",
       "on_sale": "Sale",
       "sale_price": "Sale price",
       "quantity": "Quantity",
-      "add_to_cart": "Add to cart",
-      "back_soon": "Back Soon",
-      "change_zip": "Change ZIP to shop",
+      "add_to_cart": "Add to Basket",
       "back_to_collection": "Back to {{ title }}",
       "type": "Type",
       "vendor": "Vendor",
@@ -575,38 +864,61 @@
       "shipping_policy_html": "<a href=\"{{ link }}\">Shipping<\/a> calculated at checkout.",
       "starting_at": "Starting at",
       "variant_label": "Variant",
-      "tooltip": "Variable weight",
-      "price_estimate": "Price estimate",
-      "review": "Review",
-      "write_review": "Write a review"
+      "select_option": "Select a {name}",
+      "unit_pieces": {
+        "one": "piece",
+        "other": "pieces"
+      },
+      "unit_pieces_short": "pcs",
+      "unit_price": "Price per {{ unit }}",
+      "approx": "approx",
+      "price_notice_title": "Price Estimate",
+      "price_notice_body": "The price of individual products may vary based on weight. However, your credit card will only be charged for the actual weight of the product.",
+      "price_estimate": "Price estimate: {{ price }} = ({{ price_per_unit }}\/{{ unit }} X {{ weight }}{{ unit }})",
+      "price_estimate_vue": "Price estimate: {price} = ({price_per_unit}\/{unit} X {weight}{unit})",
+      "guarantee_title": "Quality or your money back",
+      "guarantee_link": "Learn more",
+      "quantity_unit": {
+        "zero": "",
+        "one": "{{ quantity }} piece",
+        "other": "{{ quantity }} pieces"
+      }
     },
-    "add_to_cart": "Add to basket",
-    "save_favorite": "Save to Favorites",
-    "remove_favorite": "Remove from Favorites"
-  },
-  "product-details": {
-    "title": "Producto e Información Nutricional",
-    "nutrifacts": {
-      "fact": "fact",
-      "value": "value",
-      "calories": "Calories (per #g serving)",
-      "quantity": "Quantity\/Pieces",
-      "ingredients": "Ingredients",
-      "aging": "Aging",
-      "thickness": "Thickness",
-      "allergens": "Allergens",
-      "diet": "Diet",
-      "religion": "Religious Consideration",
-      "country_of_origin": "Country of Origin",
-      "package_type": "Package Type",
-      "package_dimensions": "Package Dimensions"
+    "product_details": {
+      "title": "Product and nutrition info",
+      "badges_title": "Product's Accredited Badges",
+      "badges": {
+        "angus_beef": "Angus beef",
+        "tenderloin_steak": "Tenderloin steak",
+        "grassfed_organic": "Grass-fed organic",
+        "prime_grade": "Prime Grade",
+        "new": "New Product"
+      },
+      "nutrifacts_title": "Nutritional Facts",
+      "nutrifacts": {
+        "calories": "Calories (per #g serving)",
+        "quantity": "Quantity\/Pieces",
+        "ingredients": "Ingredients",
+        "enhancement": "Enhancement",
+        "aging": "Aging",
+        "thickness": "Thickness",
+        "allergens": "Allergens",
+        "diet": "Diet",
+        "religion": "Religious Consideration",
+        "country_of_origin": "Country of Origin",
+        "package_type": "Package Type",
+        "package_dimensions": "Package Dimensions",
+        "view_full_table": "View full nutrition table"
+      }
     },
-    "view_all_facts": "Ver la Guía de Cortes y Calificaciones"
-  },
-  "recipes": {
-    "title": "Recipe Ideas",
-    "cta_header": "Need more advice?",
-    "cta_text": "Read more recipes"
+    "recipes": {
+      "title": "Recipes Ideas"
+    },
+    "bundle": {
+      "heading": "What's in the box?",
+      "serves": "Serves {{ servings }}",
+      "pieces": "({{ pieces }} pieces)"
+    }
   },
   "gift_cards": {
     "issued": {
@@ -625,21 +937,25 @@
     }
   },
   "trade_area": {
+    "title": "Welcome to Wild Fork",
+    "text": "We offer delivery and in-store pick-up! Please enter your ZIP so we can serve you better.",
+    "placeholder": "Enter delivery ZIP code",
+    "continue": "Continue",
     "welcome": {
-      "title": "Welcome to Meat Me",
-      "message": "We offer delivery and in-store pick-up to the Mexico City area with Free Shipping! Please enter your ZIP so we can serve you better.",
+      "title": "Welcome to Wild Fork",
+      "message": "We offer delivery and in-store pick-up! Please enter your ZIP so we can serve you better.",
       "zip": "Enter delivery ZIP code",
-      "primary_action": "Continue",
+      "primary_action": "continue",
       "unavailable_html": "We don't deliver to you. <strong>Change zip code<\/strong>"
     },
     "inside": {
-      "title_html": "We deliver to {{ zip }}",
+      "title_html": "We deliver to",
       "message": "We hope you're hungry, because an amazing meal is just a few clicks away!",
       "primary_action": "Start shopping"
     },
     "outside": {
-      "title_html": "We don't deliver to {{ zip }}",
-      "message": "We only serve the Mexico City area right now but you are welcome to look around or come visit us in one of our stores.",
+      "title_html": "We don't deliver to",
+      "message": "We only serve select areas right now, but are working hard to expand our coverage",
       "primary_action": "Continue without shopping",
       "secondary_action": "Notify me when you serve my zip code",
       "signup": {
@@ -649,27 +965,40 @@
     },
     "email": "Email",
     "submit": "Submit",
-    "zipcode": "Zipcode",
+    "zip": "Zipcode",
     "change_zip": "Change ZIP code"
   },
+  "favorite": {
+    "save": "Save to Favorites",
+    "saved": "My Favorite",
+    "saving": "Saving...",
+    "remove": "Remove",
+    "removing": "Removing...",
+    "error": "Something went wrong!",
+    "save_for_later": "Save to favorites",
+    "no-favorites": "You have no items in your favorites!"
+  },
   "find_a_store": {
+    "curbside_pickup": "Curbside Pickup",
+    "title": "Find a Wild Fork store",
     "distance": "Distance",
     "go": "Go",
+    "distance_unit": "miles",
     "no_limit": "No Limit",
-    "open": "Show Map",
-    "close": "Hide Map",
+    "show_map": "Show Map",
+    "hide_map": "Hide Map",
     "nearby": "Locations Near:",
     "stores_nearby": "Store Locations Near",
     "you": "You",
     "results": "Results",
-    "miles": "Miles",
     "search_placeholder": "Enter a City or ZIP",
     "page": "Showing results",
     "load_more": "Load More",
     "closed": "Closed",
     "label": "Stores",
     "listing": {
-      "title": "Store locations near: ",
+      "title": "Locations near: ",
+      "open_today": "Open today:",
       "result": {
         "one": "result",
         "other": "results"
@@ -688,68 +1017,91 @@
       "friday": "Friday",
       "saturday": "Saturday",
       "sunday": "Sunday"
-    }
-  },
-  "checkout": {
-    "unavailable": "There are no available windows for delivery.",
-    "price_notice": "Please note that many of the products we sell are variable in weight and your card will be temporarily authorized for an amount that is higher than your cart total above.  Once we select the product(s) that will be shipped, your credit card will only be charged for the correct weight of the items picked.",
-    "show_order_summmary": "Show order summary",
-    "hide_order_summary": "Hide order summary",
-    "label": {
-      "info": "Info",
-      "shipping": "Shipping",
-      "payment": "Payment",
-      "customer_info": "Customer information"
     },
-    "pick_up": {
-      "pick_up": "Pickup",
-      "heading": "In-store pickup",
-      "login": "Join \/ Log in",
-      "join": "to my wild fork (no fees, it's free) and get free delivery ",
-      "join_html": "<a href='\/account\/login'>Join \/ Log in<\/a> to my meat me and get free delivery ",
-      "location_heading": "Pickup location",
-      "change_link_txt": "Change pickup store",
-      "hours_heading": "Store Hours",
-      "details_link_txt": "Store details",
-      "when_question": "When will you pick up your order?",
-      "time_question": "At what time?",
-      "pickup_delay": "Your order will be ready and waiting for you in our freezer, but must be picked up within 7 days.",
-      "why": "Why?",
-      "confirm": "Confirm Pickup & Continue"
-    },
-    "local": {
-      "heading": "Deliver to me",
-      "delivery": "Delivery",
-      "when_question": "When should we deliver your order?",
-      "time_question": "At what time?",
-      "instructions": "Instructions for your delivery driver (maximum 250 characters)",
-      "confirm": "Confirm Delivery & Continue",
-      "delivery_caption_html": ""
-    },
-    "ground": {
-      "heading": "Delivery",
-      "next_day_html": "Next day delivery - <span class='delivry-price'>$9.95<\/span>",
-      "estimated_date": "Estimated delivery date",
-      "confirm": "Confirm Delivery & Continue"
-    },
-    "pickup": {
-      "address_title": "Pickup address"
-    },
-    "delivery_error_modal": {
-      "heading": "The delivery window selected is no longer available.",
-      "cta_text": "Please choose another delivery window.",
-      "btn_text": "Continue"
-    },
-    "shipping_error_modal": {
-      "heading": "Thank you for your interest in Wild Fork",
-      "cta_text_html": "We will let you know when our products are available in your area.<br\/><br\/>Feel free to browse the site in the meantime (but you will be unable to purchase products).",
-      "btn_text": "Continue"
+    "days_abbr": {
+      "monday": "Mon",
+      "tuesday": "Tue",
+      "wednesday": "Wed",
+      "thursday": "Thu",
+      "friday": "Fri",
+      "saturday": "Sat",
+      "sunday": "Sun"
     }
   },
   "date_formats": {
-    "delivery_date": "%a %d %b, %Y",
-    "ordered_at_date": "%b %d, %Y",
-    "order_delivery_date": "%A, %d de %B",
-    "order_month": "%^b"
+    "month_day_year": "%B %d, %Y"
+  },
+  "shopify": {
+    "checkout": {
+      "order_summary": {
+        "discount_title": "Promo ",
+        "discount_label": "Promo Code",
+        "discount_placeholder": "Promo Code"
+      },
+      "thank_you": {
+        "unfulfilled_items_title": "Unfulfilled",
+        "fulfillment": {
+          "unfulfilled_table_title": "Unfulfilled"
+        },
+        "unfulfilled_items_description": "Please contact customer service if you need assistance with your order."
+      }
+    }
+  },
+  "membership_tiers": {
+    "general": {
+      "subscribe": "Subscribe to Unlimited Membership",
+      "renew": "Renew Unlimited Membership",
+      "membership_id_title": "My membership ID",
+      "my_membership": "My membership",
+      "learn_more": "Learn More"
+    },
+    "zip_picker": {
+      "title": "Enter your zip code",
+      "subtitle": "To view options in your area",
+      "already_subscribed": "You're already subscribed",
+      "not_served": "Wild Fork Unlimited is not yet available in your area"
+    },
+    "form": {
+      "payment_group_title": "Payment Schedule",
+      "see_benefits": "See Benefits",
+      "expiration_notice_prefix": "Your membership expires on ",
+      "renew": "Renew",
+      "subscribe_login_prefix": "Log in to ",
+      "subscribe": "Subscribe"
+    },
+    "summary": {
+      "tiers": {
+        "non_member": "Non-Member",
+        "monthly": "Unlimited Monthly",
+        "yearly": "Unlimited Yearly"
+      },
+      "actions": {
+        "renew": "Renew Unlimited Membership",
+        "subscribe": "Subscribe to Unlimited Membership",
+        "learn_more": "Learn More",
+        "email_sent": "An email has been sent to {{ email }}",
+        "email_error": "There has been an error"
+      },
+      "renewal": {
+        "title": "Renewal",
+        "renewal_prefix": "Your membership renews on: ",
+        "future_expiration_prefix": "Your membership expires on: ",
+        "past_expiration_prefix": "Your membership expired on: ",
+        "notice": "Membership will renew automatically.",
+        "action": "Renew Membership"
+      },
+      "payment": {
+        "title": "Payment Method",
+        "action": "Update payment method"
+      }
+    },
+    "membership_modal": {
+      "title": "UNLIMITED, FAST AND FREE DELIVERY",
+      "subtitle": "WITH A WILD FORK UNLIMITED MEMBERSHIP",
+      "description": "Subscribe to Wild Fork Unlimited and get free shipping to ZIP",
+      "learn_more": "Learn More",
+      "no_thanks": "No Thanks",
+      "footer": "You will be redirected to the membership page."
+    }
   }
 }

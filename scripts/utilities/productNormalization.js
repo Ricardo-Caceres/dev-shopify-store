@@ -1,68 +1,84 @@
-import Factory from '../objects/Factory';
-import ProductAttributes from '../objects/Product/Attributes/WildFork';
-import VariantAttributes from '../objects/Variant/Attributes/Default';
-// import VariantInventory from '../objects/Variant/Providers/Inventory';
-
-const productFactory = new Factory(ProductAttributes);
-const variantFactory = new Factory(VariantAttributes);
+import productFactory from '../objects/Product/Factory';
+import variantFactory from '../objects/Variant/Factory';
+import { getTrackingData } from './algoliaTracking';
 
 /**
  * Convert an Algolia product hit into a Shopify product
  *
- * @param {object[]} productData - Algolia products
+ * @param {object[]} results - Algolia search results
  * @returns {object[]} Shopify products
  */
-const normalizeData = (productData) => productData.map((product) => {
-  const { meta: metafields = {} } = product;
-  if (!('wildfox' in metafields)) {
-    metafields.wildfox = {};
-  }
-  if (!('yotpo' in metafields)) {
-    metafields.yotpo = {};
-  }
+const normalizeData = (results) => results.hits.map((product) => {
+  const {
+    compare_at_price: compareAtPrice,
+    image,
+    objectID: variantId,
+    meta: {
+      wildfox: {
+        alternate_img_url: altImage,
+        max_quantity: maxQuantity,
+        max_weight: maxWeight,
+        min_weight: minWeight,
+        net_weight: netWeight,
+        price_per_unit: unitPrice,
+        product_set: sets,
+        product_sub: subtitle,
+        quantity_units_pieces: pieces,
+        weight_unit: weightUnit,
+      } = {},
+      yotpo: {
+        reviews_average: reviewsAverage,
+        reviews_count: reviewsCount,
+      } = {},
+    } = {},
+    price,
+    ...etc
+  } = product;
 
-  // Algolia only indexes the featured image but we want atleast 2 images to
+  // Algolia only indexes the featured image but we want at least 2 images to
   // show on product tiles, merge the image from Algolia, and the alternate
   // image from the metafield into an images array
   const images = [];
-
-  const { image } = product;
-  const { alternate_img_url: altImage } = metafields.wildfox;
-
   if (image) {
-    images.push({
-      src: image,
-    });
+    images.push({ src: image });
   }
-
   if (altImage) {
-    images.push({
-      src: altImage,
-    });
+    images.push({ src: altImage });
   }
 
-  // Turn the product set/bundle metafields into objects
-  const { bundle_product_ids: bundles } = metafields.wildfox;
-  if (bundles) {
-    metafields.wildfox.bundle_product_ids = JSON.parse(bundles);
-  }
-
-  const { product_set: sets } = metafields.wildfox;
+  let productSet;
   if (sets) {
-    metafields.wildfox.product_set = JSON.parse(sets);
+    try {
+      productSet = JSON.parse(sets).product_set;
+    } catch (error) {
+      window.console.warn('Could not parse product set:', error, sets);
+    }
   }
 
   return {
-    ...product,
-    price: Math.round(product.price * 100),
-    compare_at_price: Math.round(product.compare_at_price * 100),
-    metafields,
+    ...etc,
     images,
+    max_quantity: parseFloat(maxQuantity),
+    max_weight: parseFloat(maxWeight),
+    min_weight: parseFloat(minWeight),
+    net_weight: parseFloat(netWeight),
+    pieces,
+    price_per_unit: Math.round(
+      parseFloat(unitPrice * 100) || (parseFloat(product.price / netWeight) * 100),
+    ),
+    product_set: productSet,
+    reviews_average: reviewsAverage,
+    reviews_count: reviewsCount,
+    subtitle,
+    tracking_data: getTrackingData(results),
     variants: [{
       ...product,
-      id: parseInt(product.objectID, 10),
+      price: Math.round(price * 100),
+      compare_at_price: Math.round(compareAtPrice * 100),
+      id: parseFloat(variantId),
       selected: true,
     }],
+    weight_unit: weightUnit,
   };
 });
 
@@ -73,11 +89,13 @@ const normalizeData = (productData) => productData.map((product) => {
  * @returns {object[]} Hydrated product entities
  */
 const createProducts = (productsData) => Promise.all(productsData
-  .map((productData) => productFactory.load(productData)
-    .then((product) => Promise.all(product.variants
+  .map((productData) => {
+    const product = productFactory.create(productData);
+    return Promise.all(product.variants
       .map((variantData) => variantFactory
         .load(variantData, { sku: variantData.sku, product_set: product.product_set })
-        .then((variant) => Object.assign(variantData, variant)))).then(() => product))));
+        .then((variant) => Object.assign(variantData, variant)))).then(() => product);
+  }));
 
 export {
   normalizeData,

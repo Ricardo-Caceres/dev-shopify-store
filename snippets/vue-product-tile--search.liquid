@@ -1,0 +1,78 @@
+<article class="product-tile product-tile--search" :class="{
+    'availability--in-stock': product.available,
+    'availability--out-of-stock': !product.available,
+    'price--sale': product.compare_at_price_min > product.price_min,
+    'price--regular': product.compare_at_price_min <= product.price_min,
+    'price--varies': product.price_varies,
+    'price--same': !product.price_varies
+  }"
+  :data-insights-object-id="product.objectID"
+  :data-insights-position="index"
+  :data-insights-query-id="queryID"
+  :data-insights-index="algoliaIndexName"
+>
+  <div class="product-tile__gallery">
+    <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails">
+      <responsive-image
+        v-if="product.featured_image"
+        :image-data="{ ...product.featured_image, width: 2048 }"
+        max-size="500x500"
+        crop="center"
+      ></responsive-image>
+      <span v-else>
+        {{ 'product-1' | placeholder_svg_tag }}
+      </span>
+      <div v-if="newProduct" class="badge badge--new-product"><span class="badge__name">{{ 'products.product_details.badges.new' | t }}</span></div>
+      <div v-if="badge" class="badge" :class="`badge--${ $options.filters.handleize(badge) }`"><span class="badge__name" v-text="badge"></span></div>
+    </a>
+  </div>
+  <div class="product-tile__content">
+    <h2 class="product-tile__title">
+      <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails" v-text="product.title"></a>
+    </h2>
+    <p class="product-pieces"
+      v-if="pieces"
+      v-t="{ path: 'cart.general.pieces', choice: piecesCount || 2, args: { piece: pieces } }"
+    ></p>
+    <div>
+      <span v-if="product.net_weight" v-text="`${ product.variable_weight ? $t('product.approx') : ''} ${ product.net_weight }${ product.weight_unit }`"></span> |
+      <span v-if="product.price_per_unit" v-text="`${ $options.filters.money(product.price_per_unit) }/${ product.weight_unit }`"></span>
+    </div>
+    <div class="product-tile__pricing">
+      <product-pricing :product="product" inline-template>
+        {% render 'product__pricing' %}
+      </product-pricing>
+      <span v-if="product.variable_weight" class="product-tile__price-estimate">
+        <button type="button"
+          class="product-tile__price-estimate-trigger"
+          @click="isPriceEstimateShown = true"
+          ref="priceEstimateTrigger"
+        >
+          {%- render 'icons' with 'help-left' as icon -%}
+        </button>
+        <tippy
+          v-if="isPriceEstimateShown"
+          arrow
+          trigger="click"
+          interactive
+          theme="light"
+          :to-element="$refs.priceEstimateTrigger"
+          :show-on-init="true"
+        >
+          <div class="price-estimate-notice">
+            <h3 class="price-estimate-notice__title">{{ 'products.product.price_notice_title' | t }}</h3>
+            <p class="price-estimate-notice__body">
+              {{ 'products.product.price_notice_body' | t }}<br>
+              <strong v-text="$t('product.price_estimate', {
+                price: $options.filters.money(product.display_price),
+                price_per_unit: $options.filters.money(product.price_per_unit),
+                unit: product.weight_unit,
+                weight: product.net_weight
+              })"></strong>
+            </p>
+          </div>
+        </tippy>
+      </span>
+    </div>
+  </div>
+</article>

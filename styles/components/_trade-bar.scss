@@ -1,0 +1,118 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.trade-bar {
+  position: relative;
+  background-color: $color-primary;
+  color: $color-white;
+  font-family: $font-oswald;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  width: 100%;
+
+  @include mq($from: tablet) {
+    font-size: 0.875rem;
+  }
+
+  &__target {
+    height: 30px;
+    width: 30px;
+    @include animation('fadeout 1s ease alternate infinite');
+
+    svg {
+      fill: $color-white;
+    }
+  }
+
+  &__find-store {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    height: 100%;
+
+    svg {
+      height: 30px;
+      width: 30px;
+    }
+
+    &-message {
+      margin: 0;
+
+      &::after {
+        content: '';
+        position: absolute;
+        @include animation('ellipsis 2s linear infinite');
+      }
+    }
+  }
+
+  &__available,
+  &__unavailable {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    padding: 0.375rem 0;
+  }
+
+  &__available {
+    svg {
+      height: 30px;
+      width: 30px;
+    }
+
+    &-message {
+      margin: 0 0.3125rem;
+
+      > span {
+        display: inline-block;
+        font-weight: 500;
+        margin-left: 0.3125rem;
+      }
+    }
+  }
+
+  &__unavailable {
+    &-message {
+      flex: unset;
+      font-size: 0.75rem;
+      margin: 0;
+      padding: 0 0.3125rem;
+
+      span {
+        display: inline-block;
+        margin-left: 0.1875rem;
+      }
+
+      strong {
+        margin-left: 0.1875rem;
+      }
+    }
+  }
+
+  &__message-full {
+    @include mq($until: tablet) {
+      display: none;
+    }
+  }
+
+  &__message-abrev {
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+
+  &__chevron {
+    cursor: pointer;
+    height: 25px;
+    width: 25px;
+
+    @include transition(0.2s ease, transform);
+
+    &--opened {
+      transform: translateY(0%) rotate(180deg);
+    }
+
+    svg {
+      fill: $color-white;
+    }
+  }
+}

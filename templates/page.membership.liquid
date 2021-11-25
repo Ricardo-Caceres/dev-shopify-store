@@ -1,0 +1,28 @@
+{% layout 'account' %}
+
+{%- comment -%}
+
+Membership page template.
+
+Documentation: https://help.shopify.com/en/themes/development/templates/page-liquid
+
+Objects Referenced:
+ • page https://help.shopify.com/en/themes/liquid/objects/page
+
+{%- endcomment -%}
+
+{% assign page_class = 'page--membership-tiers' %}
+
+<article class="page {{ page_class }}">
+  {% section 'membership-tiers__hero' %}
+  <membership-widget inline-template>
+    {% render 'membership-tiers__widget', modifier: 'stacked' %}
+  </membership-widget>
+  {% section 'membership-tiers__perks' %}
+  {% section 'membership-tiers__faq' %}
+
+  <div class="membership-tiers__sidebar--mobile">
+    {% section 'membership_sidebar' %}
+  </div>
+  {% section 'membership-tiers__cta' %}
+</article>

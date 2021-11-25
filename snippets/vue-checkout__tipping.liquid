@@ -1,0 +1,36 @@
+<div class="section checkout-tip" data-vue="checkout-tipping-template" v-cloak>
+  <div class="section__header">
+    <h2 class="section__title">Tip the Driver</h2>
+    <p class="section__text">100% of the tip goes to the driver. Select the amount.</p>
+  </div>
+  <div v-if="requestTip" class="notice notice--error">
+    <div class="notice__content">
+      <p class="notice__text">Please select a tip</p>
+    </div>
+  </div>
+  <div class="section__content checkout-tip__content">
+    <button
+      v-for="tip in tipAmounts"
+      class="checkout-tip__button"
+      :key="tip"
+      v-text="`$${tip}`"
+      :class="{ 'selected': currentTip === parseFloat(tip) && !customTipSelected }"
+      type="button"
+      :value="tip"
+      @click="updateTip"
+    >
+    </button>
+
+    <button type="button" class="checkout-tip__button" :class="{ 'selected': customTipSelected }" @click="showCustomInput">custom</button>
+
+    <div class="checkout-tip__custom" v-if="customShown">
+      <input type="number" class="checkout-tip__custom-input" placeholder="$0.00" min="0" max="100.01" v-model="customTipAmount">
+      <button type="button" value="" class="btn checkout-tip__custom-submit" @click="submitCustom" :disabled="!canSubmitCustomTip">Apply</button>
+    </div>
+
+    <div class="checkout-tip__custom-choice" v-if="customTipSelected && !customShown">
+      <div class="checkout-tip__current" v-text="`Your tip: $${currentTip}`" v-if="currentTip !== 0"></div>
+      <button type="button" class="btn checkout-tip__custom-submit" @click="showCustomInput">Change</button>
+    </div>
+  </div>
+</div>

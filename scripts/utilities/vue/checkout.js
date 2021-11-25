@@ -122,6 +122,6 @@ Vue.filter('formattedDateTime', (date) => ({
 
 Vue.filter('pieces', (product) => {
   const quantityUnits = product.quantity_units_pieces.split('-');
-  const maxUnits = quantityUnits[quantityUnits.length - 1];
+  const maxUnits = Number(quantityUnits[quantityUnits.length - 1]);
   return `${maxUnits} ${locales.product[maxUnits === 1 ? 'quantity_unit' : 'quantity_units']}`;
 });

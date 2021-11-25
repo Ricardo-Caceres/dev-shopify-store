@@ -1,0 +1,32 @@
+<div class="favorite">
+  {% if customer %}
+    <button
+      type="button"
+      class="favorite__action favorite__action--button"
+      @click="toggle"
+      :disabled="loading"
+    >
+      <span class="favorite__icon" :class="{ 'favorite--is-favorite': isFavorite }">
+        <span v-if="isFavorite">{%- render 'icons' with 'heart' as icon -%}</span>
+        <span v-else>{%- render 'icons' with 'heart-outline' as icon -%}</span>
+      </span>
+      <span class="favorite__text">
+        <span v-if="loading && isFavorite">{{- 'favorite.saving'| t -}}</span>
+        <span v-else-if="isFavorite">{{- 'favorite.saved'| t -}}</span>
+        <span v-else-if="loading">{{- 'favorite.removing'| t -}}</span>
+        <span v-else>{{- 'favorite.save'| t -}}</span>
+      </span>
+    </button>
+  {%- else -%}
+  <a
+    class="favorite__action favorite__action--link"
+    href="{{ request.path | url_encode | prepend: '?return_url=' | prepend: routes.account_login_url }}"
+  >
+    <span class="favorite__icon">
+      {%- render 'icons' with 'heart-outline' as icon -%}
+    </span>
+    <span class="favorite__text">
+      {{- 'favorite.save'| t -}}</a>
+    </span>
+  {%- endif -%}
+</div>

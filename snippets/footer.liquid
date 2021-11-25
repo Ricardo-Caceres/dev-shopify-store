@@ -1,0 +1,51 @@
+{%- comment -%}
+
+Site footer.
+
+{%- endcomment -%}
+
+<div class="site-footer" data-vue="footer">
+  <div class="site-footer__grid">
+    <div class="site-footer__newsletter">
+      <div class="newsletter">
+        <div class="newsletter__content">
+          <div class="newsletter__icon">
+            {%- render 'icons' with 'envelope' as icon -%}
+          </div>
+          <h2 class="newsletter__title">{{- 'general.footer.newsletter_title' | t -}}</h2>
+          <p>{{- 'general.footer.newsletter_content' | t -}}</p>
+        </div>
+        <klaviyo-newsletter-form
+          v-if="footerVisible"
+          klaviyo-id="{{ settings.klaviyo_company_id }}"
+          :hide-on-success="true"
+          inline-template
+        >
+          {%- render 'form--klaviyo-newsletter' -%}
+        </klaviyo-newsletter-form>
+        <div class="social__container">
+          {%- render 'social-media' -%}
+        </div>
+      </div>
+    </div>
+    {%- render 'footer-store' -%}
+  </div>
+  <div class="site-footer__menu">
+    {% render 'linklist--footer' with linklists['footer-menu'] as linklist %}
+  </div>
+  <div class="site-footer__copyright">
+    <div class="footer__logo">
+      {%- render 'image--responsive' with settings.footer_logo as image -%}
+    </div>
+    {% assign current_year = 'now' | date: '%Y' %}
+    <span class="copyright__legal">{{ 'general.footer.copyright' | t: year: current_year }} {{ shop.name }}</span>
+  </div>
+  <ccpa-notice
+    v-if="!ccpaAccepted"
+    v-model="ccpaAccepted"
+    v-cloak
+    inline-template
+  >
+    {% render 'ccpa__notice' %}
+  </ccpa-notice>
+</div>

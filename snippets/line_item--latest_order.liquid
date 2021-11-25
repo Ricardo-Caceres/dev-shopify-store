@@ -1,20 +1,47 @@
+{%- comment -%}
+
+Line item renderer.
+Must be included in a table.
+
+Objects Referenced:
+ • order https://help.shopify.com/en/themes/liquid/objects/order
+ • line_item https://help.shopify.com/en/themes/liquid/objects/line_item
+
+{%- endcomment -%}
+
+{%- liquid
+assign weight_unit = line_item.product.metafields.wildfox.weight_unit
+assign actual_weight = line_item.id | prepend: 'actual_weight_'
+assign actual_weight = order.attributes[actual_weight]
+
+if actual_weight == blank
+  assign min_weight = line_item.product.metafields.wildfox.min_weight
+  assign max_weight = line_item.product.metafields.wildfox.max_weight
+  assign product_weights = '' | split: ''
+  if max_weight != blank
+    assign product_weights = max_weight | concat: product_weights
+  endif
+  if min_weight != blank
+    assign product_weights = min_weight | concat: product_weights
+  endif
+  assign actual_weight = product_weights | join: ' - '
+endif
+-%}
+
 <div class="latest-order__item">
   {{ line_item.image | img_url: '115x115', crop: 'center' | img_tag }}
   <div class="latest-order__item-details">
     <p class="line-item-details">
-      <span class="title" title="{{ line_item.title }}">{{ line_item.title }}</span>
-      {% include 'line_item__weight' %}<br />
-      {{ 'customer.latest_order.quantity' | t }}{{ line_item.quantity }}
+      <span class="title" title="{{ line_item.product.title | default: line_item.title }}">
+        {{- line_item.product.title | default: line_item.title -}}
+      </span>
+      <br />{{ actual_weight | append: ' ' | append: weight_unit | downcase }}
+      <br />{{ 'customer.order.quantity_mobile' | t }} {{ line_item.quantity }}
     </p>
     <div class="wrapper">
-      <span class="price">{{ line_item.price | money }}</span>
-      <form id="product-form-{{ line_item.product_id }}" class="js-product-form" action="/cart/add" method="post">
-        {%- include 'product__bundle-ids', product: line_item.product -%}
-        {%- include 'product__line-item-properties', product: line_item.product -%}
-        <input id="variant-{{ line_item.variant_id }}" type="hidden" name="id" value="{{ line_item.variant_id }}">
-        <input type="hidden" name="quantity" value="{{ line_item.quantity }}">
-        <button type="submit" class="product-tile__atc-button btn btn__primary btn--small js-product-atc">{{ 'products.add_to_cart' | t }}</button>
-      </form>
+      <span class="price">{{ line_item.properties['_price'] | times: line_item.quantity | money }}</span>
+
+      {% render 'line_item--form' with line_item as line_item %}
     </div>
   </div>
 </div>

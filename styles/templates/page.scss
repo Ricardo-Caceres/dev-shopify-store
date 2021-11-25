@@ -1,0 +1,107 @@
+@import '../common';
+
+.page {
+  @include wrapper;
+  padding-top: 150px;
+  padding-bottom: 150px;
+  background-color: $color-white;
+
+  max-width: 43.75rem;
+  margin: auto;
+
+}
+
+.page--generic {
+  // TODO: These styles should not be included in this manner as they increase specificity and require overrides. Adding a modifier as a temporary fix to prevent pages currently using it from breaking.
+
+  h1, h2, h3, h4, h5, h6 {
+    padding: 0;
+  }
+
+  /* stylelint-disable selector-max-combinators, selector-max-type */
+
+  ul > li {
+    margin-left: 16px;
+    list-style: disc;
+    font-size: 0.875rem;
+  }
+
+  /* stylelint-enable selector-max-combinators, selector-max-type */
+
+  ol, ul {
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    line-height: 2;
+  }
+
+  /* stylelint-disable selector-max-combinators, selector-max-type */
+
+  ol > li {
+    margin-left: 16px;
+    list-style-type: decimal;
+    font-size: 0.875rem;
+  }
+
+  /* stylelint-enable selector-max-combinators, selector-max-type */
+
+  strong {
+    font-weight: 700;
+  }
+
+  p {
+    text-align: left;
+    line-height: 1.43;
+    margin: 12px 0;
+  }
+
+  h1 {
+    font-size: 1.875rem;
+    margin-bottom: 1.5rem;
+    line-height: 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.625rem;
+  }
+
+  h4 {
+    font-size: 1.5rem;
+  }
+
+  h5 {
+    font-size: 1.375rem;
+  }
+
+  table {
+    border-collapse: collapse;
+     /* stylelint-disable selector-max-combinators, selector-max-type */
+
+    tbody {
+      vertical-align: baseline;
+    }
+
+    tr:not(:last-child) {
+      border-bottom: solid 1px #e0e0e0;
+    }
+
+    td, th {
+      padding: 10px
+    }
+
+    td {
+      font-weight: 100;
+    }
+    /* stylelint-enable selector-max-combinators, selector-max-type */
+}
+
+  @include mq($until: tablet) {
+    padding: $page_gutter;
+  }
+}

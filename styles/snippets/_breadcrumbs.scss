@@ -1,0 +1,26 @@
+.breadcrumb {
+  margin: 25px 0 25px 20px;
+
+  @include mq($until: tablet) {
+    display: none;
+  }
+
+  a,
+  span {
+    font-size: 12px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-bottom: none;
+    letter-spacing: 0.5px;
+  }
+
+  a {
+    cursor: pointer;
+  }
+}
+
+.menu {
+  list-style-type: none;
+  padding: 0;
+}

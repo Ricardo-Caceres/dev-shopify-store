@@ -1,48 +1,26 @@
-@mixin fadeIn($duration: 0.5s, $delay: 0.2s) {
-  opacity: 0;
-  animation: fadein $duration ease $delay forwards;
-}
 
-@mixin fadeOut($duration: 0.5s, $delay: 0.2s) {
-  animation: fadeout $duration ease $delay forwards;
-}
-
-@mixin slideUp($duration: 0.5s, $delay: 0s, $fadeOut: false) {
-  @if $fadeOut == true {
-    animation: slideup $duration ease $delay forwards;
-  }
-  @else {
-    animation: slideup $duration ease $delay forwards, fadeout $duration ease $delay forwards;
-  }
-}
-
-@mixin slideDown($duration: 0.5s, $delay: 0.5s, $fadeIn: false) {
-  @if $fadeIn == true {
-    animation: slidedown $duration ease $delay forwards;
-  }
-  @else {
-    animation: slidedown $duration ease $delay forwards, fadein $duration ease $delay forwards;
-  }
-}
-
-@keyframes fadein {
-  from { opacity: 0; }
-  to   { opacity: 1; }
+@mixin animation($str) {
+  animation: #{$str};
 }
 
 @keyframes fadeout {
-  from { opacity: 1; }
-  to   { opacity: 0; }
+  0%   { opacity: 1; }
+
+  100% { opacity: 0; }
 }
 
-@keyframes slideup {
-  from { top: 0; }
-  to   { top: -10%; }
+@keyframes ellipsis {
+  0% { content: ''; }
+
+  25% { content: '.'; }
+
+  50% { content: '..'; }
+
+  100% { content: '...'; }
 }
 
-@keyframes slidedown {
-  from { top: -10%; }
-  to   { top: 0; }
-}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(209, 65, 36, 0.5); }
 
-$transition: 0.2s ease;
+  50% { box-shadow: 0 0 0 15px rgba(209, 65, 36, 0); }
+}

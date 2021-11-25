@@ -1,0 +1,19 @@
+<script type="text/x-template" id="vue-quantity-selector">
+  <div class="quantity-selector" :class="modifiers">
+    <button type="button" class="quantity-selector__button quantity-selector__button--down" @click="decrement"></button>
+    <label>
+      <span class="quantity-selector__label">{{ 'cart.label.quantity' | t }}</span>
+      <input
+        type="number"
+        class="quantity-selector__input"
+        min="0"
+        :max="maxQuantity"
+        :name="name"
+        pattern="[0-9]*"
+        v-model.lazy.number="quantity"
+      >
+    </label>
+    <button type="button" class="quantity-selector__button quantity-selector__button--up" @click="increment"></button>
+    <p class="quantity-selector__message" v-if="hitMaxQuantity">{{- 'cart.item.max_quantity' | t -}}</p>
+  </div>
+</script>

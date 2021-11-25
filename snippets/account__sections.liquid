@@ -1,0 +1,101 @@
+<keep-alive>
+  <account-section
+    v-if="activeSection === 'orders'"
+    :key="'orders'"
+    section-id="orders"
+  >
+    <template #title>
+      <span class="icon">{% render 'icons' with 'asterisk' as icon %}</span>
+      {{- 'customer.orders.title' | t -}}
+    </template>
+    {% render 'customer__orders' %}
+  </account-section>
+  <account-section
+    v-if="activeSection === 'addresses'"
+    :key="'addresses'"
+    section-id="addresses"
+  >
+    <template #title>
+      <span class="icon">{% render 'icons' with 'pin' as icon %}</span>
+      {{- 'customer.addresses.title' | t -}}
+    </template>
+    <customer-addresses
+      v-model="customer.addresses"
+      :customer="customer"
+      inline-template
+    >
+      {%- render 'customer__addresses' -%}
+    </customer-communication>
+  </account-section>
+  <account-section
+    v-if="activeSection === 'history'"
+    :key="'history'"
+    section-id="history"
+  >
+    <template #title>
+      <span class="icon">{% render 'icons' with 'previously-ordered' as icon %}</span>
+      {{- 'customer.previously_ordered.title' | t -}}
+    </template>
+    <faceted-collection
+      :key="'previously-ordered'"
+      :collection="createCollection({ handle: 'previously-ordered' })"
+      :product-handles="customer.previously_ordered"
+      :limit="{{ settings.products_page_size }}"
+      empty-message="{{ 'customer.previously_ordered.none' | t }}"
+      inline-template
+    >
+      {%- render 'collection--customer' -%}
+    </faceted-collection>
+  </account-section>
+  <account-section
+    v-if="activeSection === 'favorites'"
+    :key="'favorites'"
+    section-id="favorites"
+  >
+    <template #title>
+      <span class="icon">{% render 'icons' with 'heart-outline' as icon %}</span>
+      {{- 'customer.favorites.title' | t -}}
+    </template>
+    <faceted-collection
+      :key="'favorites'"
+      :collection="createCollection({ handle: 'favorites' })"
+      :product-handles="customer.favorites"
+      :limit="{{ settings.products_page_size }}"
+      empty-message="{{ 'customer.favorites.none' | t }}"
+      inline-template
+    >
+      {%- render 'collection--customer' -%}
+    </faceted-collection>
+  </account-section>
+  <account-section
+    v-if="activeSection === 'membership'"
+    :key="'membership'"
+    section-id="membership"
+  >
+    <template #title>
+      <span class="icon">{% render 'icons' with 'account2' as icon %}</span>
+      {{- 'customer.membership.title' | t -}}
+      <div class="account-section__welcome">
+        {{- 'customer.membership.welcome' | t | append: ' ' | append: customer.first_name -}}
+      </div>
+    </template>
+    {%- render 'customer__membership' -%}
+  </account-section>
+  <account-section
+    v-if="activeSection === 'communication'"
+    :key="'communication'"
+    section-id="communication"
+  >
+    <template #title>
+      <span class="icon">{% render 'icons' with 'envelope' as icon %}</span>
+      {{- 'customer.communication.title' | t -}}
+    </template>
+    <customer-communication
+      v-model="customer.accepts_marketing"
+      :customer="customer"
+      inline-template
+    >
+      {%- render 'customer__communication' -%}
+    </customer-communication>
+  </account-section>
+</keep-alive>

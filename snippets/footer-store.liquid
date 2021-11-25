@@ -1,0 +1,28 @@
+<template v-if="!customer.store">
+  <div class="site-footer__store site-footer__store--no-store">
+    <div class="store__icon">
+      {%- render 'icons' with 'pin' as icon -%}
+    </div>
+    <h2 class="store__title">{{- 'general.footer.no_store_title' | t -}}</h2>
+    <p class="store__name">{{- 'general.footer.no_store_content' | t -}}</p>
+  </div>
+</template>
+<template v-else>
+  <div class="site-footer__store" v-if="customer.store.is_pickup_available === true">
+    <div class="store__icon">
+      {%- render 'icons' with 'pin' as icon -%}
+    </div>
+    <h2 class="store__title">{{- 'general.footer.store_title' | t -}}</h2>
+    <p class="store__name">
+      <span v-text="customer.store.address.address1"></span>, <span v-text="customer.store.address.city"></span>, <span v-text="customer.store.address.province"></span>
+    </p>
+    <a href="/pages/find-a-store" class="store__link">{{ 'general.footer.store_show_map' | t }}</a>
+  </div>
+
+  <div class="site-footer__store site-footer__store--delivery-only" v-if="customer.store.is_pickup_available != true">
+    <div class="store__icon">
+      {%- render 'icons' with 'truck' as icon -%}
+    </div>
+    <h2 class="store__title">{{- 'general.footer.delivery_only' | t -}}</h2>
+  </div>
+</template>

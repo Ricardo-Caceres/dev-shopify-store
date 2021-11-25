@@ -1,7 +1,0 @@
-<script id="vue-toggle-favorite" type="text/x-template">
-  <button class="favorite-toggle" @click="toggle" :class="{ 'is-saved': on_wishlist }">
-    {%- include 'icon' with 'heart' -%}
-    <span v-if="on_wishlist" v-cloak>{{ 'products.remove_favorite' | t }}</span>
-    <span v-else>{{ 'products.save_favorite' | t }}</span>
-  </button>
-</script>

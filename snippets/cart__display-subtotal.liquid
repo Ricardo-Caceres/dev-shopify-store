@@ -1,9 +1,0 @@
-{%- assign subtotal = 0 -%}
-{%- for line_item in cart.items -%}
-  {%- unless line_item.properties._display_price == blank -%}
-    {%- assign subtotal = line_item.properties._display_price | times: line_item.quantity | plus: subtotal -%}
-  {%- else -%}
-    {%- assign subtotal = line_item.final_line_price | plus: subtotal -%}
-  {%- endunless -%}
-{%- endfor -%}
-{{- subtotal | money -}}

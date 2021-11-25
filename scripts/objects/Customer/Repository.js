@@ -1,20 +1,14 @@
 import axios from 'axios';
-import CustomerAttributes from './Attributes/WildFork';
-import Factory from '../Factory';
+import customerFactory from './Factory';
 import Storage from '../../utilities/storage';
-import StoresRepository from '../Stores/Repository';
-import StoreAttributes from '../Stores/Attributes/Default';
+import StoreRepository from '../Store/Repository';
+import storeFactory from '../Store/Factory';
 
 /** @constant {Storage} locationCache - User location cache storage */
 const locationCache = new Storage(window.localStorage, 'user_location');
 
 /** @constant {Storage} storeCache - User store cache storage */
 const storeCache = new Storage(window.localStorage, 'user_store');
-
-/** @constant {Factory} factory - Customer factory */
-const factory = new Factory(CustomerAttributes);
-/** @constant {Factory} factory - Store factory */
-const storeFactory = new Factory(StoreAttributes);
 
 /**
  * Loads customer data from storage
@@ -56,7 +50,7 @@ const saveToStorage = (data) => {
 const { customer: customerData = {} } = window.theme;
 
 /** @constant {object} singleton - Customer singleton */
-const singleton = factory.create({ ...customerData, ...loadFromStorage() });
+const singleton = customerFactory.create({ ...customerData, ...loadFromStorage() });
 
 /**
  * Get customer singleton
@@ -93,7 +87,7 @@ const setLocation = (location) => {
     zip: location,
     radius: 25,
   };
-  const promise = StoresRepository.findStore(params).then((store) => {
+  const promise = StoreRepository.findStore(params).then((store) => {
     singleton.location = location;
     singleton.store = store;
     return singleton;
@@ -104,6 +98,36 @@ const setLocation = (location) => {
   });
 
   return promise;
+};
+
+/**
+ * Get customer's membership details from cache, otherwise from Wildfox
+ *
+ * @returns {Promise<object>} - Customer Membership Details
+ */
+const getMembershipDetails = () => {
+  if (!singleton.id) return Promise.reject(new Error('Customer id not defined.'));
+
+  return axios.get('/apps/wildfox/active_membership', { params: { customer_id: singleton.id } })
+    .then(({ data: membershipDetails }) => membershipDetails)
+    .catch((err) => window.console.warn(err));
+};
+
+/**
+ * Set customer's membership details
+ *
+ */
+const setMembershipDetails = () => {
+  getMembershipDetails()
+    .then((membershipDetails) => {
+      let expiryTimestamp = null;
+      if (membershipDetails.expiration_date) {
+        expiryTimestamp = new Date(membershipDetails.expiration_date).getTime();
+      }
+      singleton.active_membership_id = membershipDetails.active_membership_id;
+      singleton.membership_expiration_date = expiryTimestamp;
+    })
+    .catch((err) => window.console.warn(err));
 };
 
 /**
@@ -122,6 +146,19 @@ const setAcceptsMarketing = (subscription) => {
 };
 
 /**
+ * Sends the associated customer an email to update their subscription payment information
+ *
+ * @returns {Promise} Update payment email request
+ */
+const sendPaymentUpdateEmail = () => {
+  const data = {
+    customer_id: singleton.id,
+  };
+
+  return axios.post('/apps/wildfox/send_payment_method_update_email', data);
+};
+
+/**
  * Customer repository API
  *
  * @type {object}
@@ -131,4 +168,6 @@ export default {
   setAcceptsMarketing,
   setFavorites,
   setLocation,
+  sendPaymentUpdateEmail,
+  setMembershipDetails,
 };

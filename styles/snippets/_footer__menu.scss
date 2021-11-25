@@ -1,0 +1,59 @@
+.linklist--footer-menu {
+  padding: 3.125rem 0 1rem;
+
+  @include mq($until: tablet) {
+    text-align: center;
+    padding: 0 0 1rem;
+  }
+
+  ul {
+    @include ul--discrete;
+  }
+
+  .linklist__links--level1 {
+    padding: 0;
+
+    @include mq($from: tablet) {
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+
+  .link--level1 {
+    @include mq($from: tablet) {
+      max-width: 12.5rem;
+    }
+  }
+
+  .link--level2 {
+    font-size: 0.875rem;
+    margin: 1rem 0;
+
+    @include mq($from: tablet) {
+      font-size: 1rem;
+      margin: 0.25rem 0;
+    }
+  }
+
+  .link__title {
+    font-family: $font-heading;
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 2rem 0;
+
+    @include mq($from: tablet) {
+      margin: 1rem 0;
+    }
+  }
+
+  .link__anchor {
+    text-decoration: none;
+  }
+
+  .link__icon {
+    display: inline-block;
+    width: 1.5rem;
+    height: 1.5rem;
+    vertical-align: middle;
+  }
+}

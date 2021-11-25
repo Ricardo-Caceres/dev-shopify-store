@@ -9,53 +9,95 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{%- assign form_id = 'CreateCustomer' -%}
-{%- assign form_class = 'form form--create-customer' -%}
+{%- assign form_id = form_id | default: 'CreateCustomer' -%}
+{%- assign form_class = form_class | prepend: 'form form--create-customer ' -%}
 
-{% form 'create_customer', id: form_id, class: form_class %}
-  {% include 'form__status', form_id: form_id %}
+{% form 'create_customer', id: form_id, class: form_class, ref: 'registerForm' %}
+  {% render 'form__status' with form as form, form_id: form_id %}
+
+  <input type="hidden" name="return_to" value="/account?tab=membership" />
 
   <div class="form__field form__field--text">
     {% assign field_id = form_id | append: '-FirstName' %}
     <label for="{{ field_id }}">{{ 'customer.register.first_name' | t }}</label>
-    <input type="text"
+    <input
       name="customer[first_name]"
+      type="text"
       id="{{ field_id }}"
       {% if form.first_name %}value="{{ form.first_name }}"{% endif %}
-      autofocus>
+      autofocus
+      v-floating-label
+    >
   </div>
 
   <div class="form__field form__field--text">
     {% assign field_id = form_id | append: '-LastName' %}
     <label for="{{ field_id }}">{{ 'customer.register.last_name' | t }}</label>
-    <input type="text"
+    <input
+      type="text"
       name="customer[last_name]"
       id="{{ field_id }}"
-      {% if form.last_name %}value="{{ form.last_name }}"{% endif %}>
+      {% if form.last_name %}value="{{ form.last_name }}"{% endif %}
+      v-floating-label
+    >
   </div>
 
-  <div class="form__field form__field--email">
+  <div class="form__field form__field--text form__field--email">
     {% assign field_id = form_id | append: '-Email' %}
     <label for="{{ field_id }}">{{ 'customer.register.email' | t }}</label>
-    <input type="email"
+    <input
+      type="email"
       name="customer[email]"
       id="{{ field_id }}"
       class="input{% if form.errors contains 'email' %} input--error{% endif %}"
       {% if form.email %} value="{{ form.email }}"{% endif %}
-      autocorrect="off"
-      autocapitalize="off">
+      autocapitalize="off"
+      v-floating-label
+    >
   </div>
 
-  <div class="form__field form__field--password">
+  <div class="form__field form__field--text form__field--password">
     {% assign field_id = form_id | append: '-CreatePassword' %}
     <label for="{{ field_id }}">{{ 'customer.register.password' | t }}</label>
-    <input type="password"
+    <input
+      type="password"
       name="customer[password]"
       id="{{ field_id }}"
-      class="input{% if form.errors contains 'password' %} input--error{% endif %}">
+      class="input{% if form.errors contains 'password' %} input--error{% endif %}"
+      v-floating-label
+    >
+  </div>
+
+  <div class="form__field form__field--text form__field--password">
+    {% assign field_id = form_id | append: '-ConfirmPassword' %}
+    <label for="{{ field_id }}">{{ 'customer.register.password_confirm' | t }}</label>
+    <input
+      type="password"
+      name="password_confirm"
+      id="{{ field_id }}"
+      class="input{% if form.errors contains 'password' %} input--error{% endif %}"
+      v-floating-label
+    >
+  </div>
+
+  <div class="form__field form__field--checkbox form__field--newsletter">
+    {% assign field_id = form_id | append: '-AcceptMarketing' %}
+    <input
+      type="hidden"
+      name="customer[accepts_marketing]"
+      :value="acceptsMarketing ? 1 : 0"
+    >
+    <input
+      type="checkbox"
+      id="{{ field_id }}"
+      v-model="acceptsMarketing"
+    >
+    <label for="{{ field_id }}">{{ 'customer.register.newsletter' | t }}</label>
   </div>
 
   <div class="form__actions">
-    <button type="submit">{{ 'customer.register.submit' | t }}</button>
+    <button type="submit" id="{{ form_id }}-Submit" class="action">
+      {{- 'customer.register.submit' | t -}}
+    </button>
   </div>
 {% endform %}

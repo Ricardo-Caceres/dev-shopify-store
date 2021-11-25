@@ -1,0 +1,108 @@
+<div class="checkout-recommendations__inner" data-vue="nostoCheckout">
+  <modal
+    v-if="isReviewsShown"
+    v-model="isReviewsShown"
+    :bg-close="true"
+    v-cloak
+    class="featured-reviews"
+  >
+    <product-reviews :product="product"></product-reviews>
+  </modal>
+  <transition name="flyout">
+    <oos-recommendations
+      v-show="isOOSRecommendationsOpen"
+      :close-recommendations="closeRecommendations"
+      ref="oosFlyout"
+      v-cloak
+      inline-template
+    >
+      {% render 'vue-oos-recommendations' %}
+    </oos-recommendations>
+  </transition>
+  <transition name="flyout--overlay">
+    <div
+      class="flyout__overlay"
+      v-if="isOOSRecommendationsOpen"
+      v-cloak
+    >
+    </div>
+  </transition>
+  <div class="checkout-recommendations__footer">
+    <a class="checkout-recommendations__btn action action--feature" href="/pages/checkout">{{ 'cart.recommendations.continue' | t }}</a>
+  </div>
+
+  {%- for block in section.blocks -%}
+    {%- if block.settings.placement_id -%}
+    {%- assign checkout_slider = block.settings.placement_id -%}
+      <div class="section section--slider">
+        <div class="section__content">
+          <nosto-slider
+            placement-id="{{ block.settings.placement_id }}"
+            page-type="cart"
+            v-cloak
+            inline-template
+          >
+            <div class="section__slider" v-if="products.length > 0">
+              {%- render 'slider__arrows' with id: checkout_slider -%}
+
+              <h2 class="section__heading" v-if="title" v-text="title"></h2>
+              <h2 class="section__heading" v-else>{{ section.settings.title }}</h2>
+
+              <div class="slider"
+                is="tiny-slider"
+                v-if="products.length > 0"
+                :autoplay="false"
+                :controls="true"
+                :controls-container="'{{ checkout_slider | prepend: '#arrows_' }}'"
+                :items="2"
+                :loop="false"
+                :nav="false"
+                :gutter="16"
+                :touch="true"
+                :responsive="{ 640: { items: 2.5 }, 960: { items: 4 }, 1440: { items: 6 } }"
+              >
+                <product-tile
+                  v-for="product in products"
+                  :key="product.id"
+                  :product="product"
+                  inline-template
+                >
+                  {% render 'vue-product-tile--featured' %}
+                </product-tile>
+              </div>
+            </div>
+          </nosto-slider>
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</div>
+
+{% render 'vue-quantity-selector' %}
+
+{% schema %}
+  {
+    "name": "Checkout Recommendations",
+    "class": "checkout-recommendations",
+    "tag": "section",
+    "blocks": [
+      {
+        "type": "nosto_div_id",
+        "name": "Nosto ID",
+        "settings": [
+          {
+            "type": "text",
+            "label": "Nosto div ID",
+            "id": "placement_id",
+            "info": "The Nosto recommendation ID"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

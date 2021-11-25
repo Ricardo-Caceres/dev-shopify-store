@@ -2,9 +2,13 @@ import axios from 'axios';
 import InventoryItem from '../../utilities/inventoryItem';
 import Storage from '../../utilities/storage';
 
-/** @constant {string} searchUrl - Base search URL */
+/**
+ * @constant {string} searchUrl - Base search URL
+ * @constant {object} subscriptionProductHandle - Subscription product handle
+ */
 const {
   routes: { searchUrl },
+  settings: { subscriptionProducts },
 } = window.theme;
 
 /** @constant {object} cache - Cached store inventory data */
@@ -83,22 +87,28 @@ const getStoreInventory = (storeId) => {
  */
 const checkStoreInventory = (storeId, items) => getStoreInventory(storeId)
   .then((inventory) => items.reduce((problems, item) => {
-    if ((item.handle || (item.product && item.product.handle))
-      === window.theme.settings.subscription_product) {
+    const { _is_tax: isTaxItem } = item.properties || {};
+    const isSubscriptionProduct = subscriptionProducts.includes(
+      item.handle || item.product?.handle,
+    );
+
+    const isItemTrackInventory = isSubscriptionProduct || isTaxItem;
+
+    if (isItemTrackInventory) {
       return problems;
     }
 
-    const { _product_set: bundle } = item.properties || {};
-    if (bundle) {
-      const products = JSON.parse(bundle).map(({ sku, quantity, product_id: productID }) => ({
+    const { _product_set: productSet } = item.properties || {};
+    if (productSet) {
+      const products = JSON.parse(productSet).map(({ sku, quantity, product_id: productID }) => ({
         sku, quantity, product_id: productID,
       }));
-      const bundleStock = Math.min(...products
+      const productSetStock = Math.min(...products
         .map((variant) => Math.floor(variant.product_id in inventory
           ? inventory[variant.product_id] / variant.quantity : 0)));
 
-      if (item.quantity > bundleStock) {
-        problems.push({ item, unavailable: item.quantity - bundleStock, reason: 'out_of_stock' });
+      if (item.quantity > productSetStock) {
+        problems.push({ item, unavailable: item.quantity - productSetStock, reason: 'out_of_stock' });
       }
     } else {
       const { sku, quantity, max_quantity: maxQuantity } = item;

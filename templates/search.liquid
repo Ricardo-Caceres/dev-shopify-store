@@ -10,19 +10,138 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{% assign search_classes = 'search' | split: ' ' %}
-{% if search.performed %}
-  {% assign search_classes = 'search--performed' | concat: search_classes %}
-{% endif %}
-{% if search.results_count == 0 %}
-  {% assign search_classes = 'search--no-results' | concat: search_classes %}
-{% endif %}
-{% assign search_classes = search_classes | reverse | join: ' ' %}
+{%- liquid
+assign search_classes = 'search' | split: ' '
+if search.performed
+  assign search_classes = 'search--performed' | concat: search_classes
+endif
+if search.results_count == 0
+  assign search_classes = 'search--no-results' | concat: search_classes
+endif
+-%}
 
-<article class="{{ search_classes }}">
-  <div class="search__header">
-    <h1 class="search__title">{{ 'general.search.results_for' | t: terms: search.terms }}</h1>
-  </div>
-  {%- include 'search__products' -%}
-  {%- include 'search__articles' -%}
+<article class="{{ search_classes | reverse | join: ' ' }}" data-vue="searchPage">
+  <h1 class="search__title">
+    {%- if search.performed -%}
+      {{- 'general.search.all_results' | t -}}
+    {%- else -%}
+      {{- 'general.search.title' | t -}}
+    {%- endif -%}
+  </h1>
+  <h2 class="search__subtitle">
+    {{ 'general.search.results_for_query' | t: query: search.terms }}
+  </h2>
+
+  <search-results
+    v-if="'product' in searchByType"
+    :key="'product'"
+    :search="searchByType.product"
+    :limit="{{ settings.results_page_size }}"
+    inline-template
+  >
+    <div class="search__results">
+      <h3 class="search__product-type">Products</h3>
+      <span class="search__query-count" v-html='`${resultsCount} results for <strong>"{{ search.terms }}"</strong>`'></span>
+      <pagination
+        v-if="results.length"
+        v-model="page"
+        :content="results"
+        :items="resultsCount"
+        :page-size="limit"
+        :load-more="true"
+      >
+        <template v-slot="{ paginatedContent, currentOffset }">
+          <div class="search__products">
+            <product-tile
+              v-for="(product, index) in paginatedContent"
+              :key="product.id"
+              :product="product"
+              :index="currentOffset + index + 1"
+            ></product-tile>
+          </div>
+        </template>
+      </pagination>
+      <div class="search__empty" v-else>
+        <p>{{ 'collections.general.no_matches' | t }}</p>
+      </div>
+    </div>
+  </search-results>
+
+  <search-results
+    v-if="'favorite' in searchByType"
+    :key="'favorite'"
+    :search="searchByType.favorite"
+    :limit="{{ settings.results_page_size }}"
+    inline-template
+  >
+    <div class="search__results">
+      <h3 class="search__product-type">Favorites</h3>
+      <span class="search__query-count" v-html='`${resultsCount} results for <strong>"{{ search.terms }}"</strong>`'></span>
+
+      <pagination
+        v-if="results.length"
+        v-model="page"
+        :content="results"
+        :items="resultsCount"
+        :page-size="limit"
+        :load-more="true"
+      >
+        <template v-slot="{ paginatedContent }">
+          <div class="search__products">
+            <product-tile
+              v-for="product in paginatedContent"
+              :key="product.id"
+              :product="product"
+            ></product-tile>
+          </div>
+        </template>
+      </pagination>
+      <div class="search__empty" v-else>
+        <p>{{ 'customer.favorites.none' | t }}</p>
+      </div>
+    </div>
+  </search-results>
+
+  <search-results
+    v-if="'article' in searchByType"
+    :key="'article'"
+    :search="searchByType.article"
+    :limit="{{ settings.results_page_size }}"
+    inline-template
+  >
+    <div class="search__results">
+      <h3 class="search__product-type">Articles</h3>
+      <span class="search__query-count" v-html='`${resultsCount} results for <strong>"{{ search.terms }}"</strong>`'></span>
+
+      <pagination
+        v-if="results.length"
+        v-model="page"
+        :content="results"
+        :items="resultsCount"
+        :page-size="limit"
+        :load-more="true"
+      >
+        <template v-slot="{ paginatedContent }">
+          <div class="blog__articles">
+            <article-tile
+              v-for="article in paginatedContent"
+              :key="article.handle"
+              :article="article"
+            ></article-tile>
+          </div>
+        </template>
+      </pagination>
+      <div class="blog__empty" v-else>
+        <p>{{ 'blogs.article.empty' | t }}</p>
+      </div>
+    </div>
+  </search-results>
+
+  <script type="text/x-template" id="product-tile">
+    {%- render 'vue-product-tile' -%}
+  </script>
+  <script type="text/x-template" id="article-tile">
+    {% render 'vue-article-tile' %}
+  </script>
+  {%- render 'vue-pagination' -%}
 </article>

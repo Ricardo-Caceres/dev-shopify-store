@@ -1,0 +1,53 @@
+{%- comment -%}
+
+Default link.
+
+Objects Referenced:
+ • link https://help.shopify.com/en/themes/liquid/objects/link
+
+{%- endcomment -%}
+
+{%- liquid
+assign link_classes = 'link' | split: ' '
+if link.active
+  assign link_classes = 'link--active' | concat: link_classes
+elsif link.child_active
+  assign link_classes = 'link--child-active' | concat: link_classes
+endif
+if link.current
+  assign link_classes = 'link--current' | concat: link_classes
+elsif link.child_current
+  assign link_classes = 'link--child-current' | concat: link_classes
+endif
+if link.levels > 0
+  assign link_classes = 'link--has-children' | concat: link_classes
+endif
+assign link_classes = level | prepend: 'link--level' | concat: link_classes
+assign link_classes = link.type | prepend: 'link--' | concat: link_classes
+
+assign link_parts = link.title | split: '::'
+assign link_title = link_parts | first
+if link_parts.size > 1
+  assign link_icon = link_parts | last
+endif
+-%}
+
+<li class="{{ link_classes | reverse | join: ' ' }}">
+  {%- if link.url == '#' -%}
+    <p class="link__title">
+  {%- else -%}
+    <a href="{{ link.url }}" class="link__anchor">
+  {%- endif -%}
+    {%- if link_icon -%}
+      <span class="link__icon">{%- render 'icons' with link_icon as icon -%}</span>
+    {%- endif -%}
+    {{ link_title }}
+  {%- if link.url == '#' -%}
+    </p>
+  {%- else -%}
+    </a>
+  {%- endif -%}
+  {% if link.levels > 0 %}
+    {% render 'linklist__links--footer', links: link.links, level: level %}
+  {% endif %}
+</li>

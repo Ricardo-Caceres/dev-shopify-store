@@ -10,4 +10,48 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{% section 'customized-blog-layout' %}
+{% section 'blog' %}
+
+<article class="blog blog--single" data-vue="blog">
+  <div class="blog__search">
+    <div class="blog__search-content">
+      <div class="blog__search-icon">
+        {% render 'icons' with 'search' as icon %}
+      </div>
+      <input type="text" class="blog__search-input" name="query" placeholder="{{ 'blogs.article.search_all' | t: inside: blog.title }}" v-model="query" />
+    </div>
+  </div>
+
+  <pagination
+    v-if="articles.length"
+    v-model="page"
+    :content="articles"
+    :items="articlesCount"
+    :page-size="limit"
+    :load-more="true"
+  >
+    <template v-slot="{ paginatedContent }">
+      <div class="blog__articles">
+        <article-tile
+          v-for="article in paginatedContent"
+          :key="article.handle"
+          :article="article"
+          :blog="blog"
+        ></article-tile>
+      </div>
+    </template>
+  </pagination>
+  <div class="blog__empty" v-else>
+    <p>{{ 'blogs.article.empty' | t }}</p>
+  </div>
+</article>
+
+<script type="text/x-template" id="article-tile">
+  {% render 'vue-article-tile' %}
+</script>
+{% render 'vue-pagination' %}
+
+<script type="text/x-template" id="article-tile">
+  {% render 'vue-article-tile' %}
+</script>
+{% render 'vue-pagination' %}

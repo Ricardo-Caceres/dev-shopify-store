@@ -1,0 +1,37 @@
+@import '../common'; /* stylelint-disable scss/partial-no-import */
+
+.store-locator {
+  display: flex;
+  flex-direction: column;
+
+  @include mq($from: tablet-w) {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    grid-template-rows: auto 46.875em;
+    grid-template-areas:
+      "search search"
+      "results map";
+  }
+
+  @include mq($from: tablet-w) {
+    grid-template-columns: auto 1fr;
+  }
+
+  &__search {
+    grid-area: search;
+
+    @include mq($until: tablet-w) {
+      order: 1;
+    }
+  }
+
+  &__results {
+    grid-area: results;
+    display: flex;
+    flex-direction: column;
+
+    @include mq($until: tablet-w) {
+      order: 3;
+    }
+  }
+}

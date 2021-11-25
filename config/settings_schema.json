@@ -1,9 +1,9 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Foxpad",
+    "theme_name": "Wild Fork Foods",
     "theme_author": "Diff",
-    "theme_version": "3.0.0",
+    "theme_version": "2.4.0",
     "theme_documentation_url": "https:\/\/www.diffagency.com\/",
     "theme_support_url": "https:\/\/www.diffagency.com\/"
   },
@@ -25,6 +25,11 @@
         "type": "image_picker",
         "id": "logo",
         "label": "Logo image"
+      },
+      {
+        "type": "image_picker",
+        "id": "footer_logo",
+        "label": "Footer Logo image"
       }
     ]
   },
@@ -40,33 +45,8 @@
     ]
   },
   {
-    "name": "Klaviyo",
-    "settings": [
-      {
-        "type": "text",
-        "id": "klaviyo_company_id",
-        "label": "Klaviyo Company Id"
-      },
-      {
-        "type": "text",
-        "id": "klaviyo_newsletter_id",
-        "label": "Klaviyo Signup Form Id"
-      }
-    ]
-  },
-  {
     "name": "Social media",
     "settings": [
-      {
-        "type": "header",
-        "content": "Social sharing image"
-      },
-      {
-        "type": "image_picker",
-        "id": "share_image",
-        "label": "Image",
-        "info": "Shown when sharing a link on social media. [Learn more](https:\/\/help.shopify.com\/manual\/using-themes\/troubleshooting\/showing-social-media-thumbnail-images\/) about image thumbnails."
-      },
       {
         "type": "header",
         "content": "Social sharing options"
@@ -148,6 +128,15 @@
     "settings": [
       {
         "type": "range",
+        "id": "product_gallery_image_max",
+        "min": 160,
+        "max": 1920,
+        "step": 40,
+        "label": "Product Gallery",
+        "default": 800
+      },
+      {
+        "type": "range",
         "id": "product_tile_image_max",
         "min": 160,
         "max": 1920,
@@ -186,7 +175,7 @@
         "type": "text",
         "id": "responsive_sizes",
         "label": "Responsive Sized",
-        "default": "360,540,720,900,1080,1440,2160,3240",
+        "default": "360,540,720,900,1080,1200,1440,1680,1920",
         "info": "Comma-separated list of sizes"
       }
     ]
@@ -251,36 +240,37 @@
     ]
   },
   {
-    "name": "Trade Modal Settings",
+    "name": "Collection",
     "settings": [
       {
-        "type": "header",
-        "content": "Out of Trade Area"
-      },
-      {
-        "type": "text",
-        "id": "out_of_trade_id",
-        "label": "Klaviyo Subscription List ID",
-        "default": "J3YZWQ"
+        "type": "link_list",
+        "id": "collection_navigation",
+        "label": "Collection Navigation"
       }
     ]
   },
   {
-    "name": "Delivery",
+    "name": "OOS Recommendations",
     "settings": [
       {
-        "type": "text",
-        "id": "delivery_threshold",
-        "label": "Free shipping threshold",
-        "info": "Min cart subtotal for free shipping in cents",
-        "default": "5000"
+        "type": "range",
+        "id": "oos_recommendations_to_show",
+        "label": "Number of recommendations to show",
+        "min": 2,
+        "max": 24,
+        "step": 2,
+        "default": 10
       },
       {
         "type": "text",
-        "id": "delivery_charge",
-        "label": "Delivery Charge",
-        "info": "Delivery charge in cents",
-        "default": "995"
+        "id": "oos_recommendations_fallback_title",
+        "label": "Fallback Recommendations Title"
+      },
+      {
+        "type": "collection",
+        "id": "oos_recommendations_fallback",
+        "label": "Fallback Collection",
+        "info": "Products from this collection will be used to fill up recommendation slots if limit cannot be reached"
       }
     ]
   },
@@ -336,33 +326,272 @@
         "type": "text",
         "id": "prod_algolia_key",
         "label": "Algolia Key"
+      },
+      {
+        "type": "header",
+        "content": "General settings"
+      },
+      {
+        "type": "text",
+        "id": "query_suggestions_index",
+        "label": "Query Suggestions Index",
+        "info": "This index is used for the autocomplete search feature",
+        "default": "shopify_products_query_suggestions"
       }
     ]
   },
   {
-    "name": "Account settings",
+    "name": "Klaviyo",
     "settings": [
+      {
+        "type": "text",
+        "id": "klaviyo_company_id",
+        "label": "Company ID"
+      },
+      {
+        "type": "text",
+        "id": "klaviyo_default_list_id",
+        "label": "Subscription List ID"
+      },
+      {
+        "type": "text",
+        "id": "klaviyo_trade_area_list_id",
+        "label": "Trade Area List ID"
+      }
+    ]
+  },
+  {
+    "name": "Yotpo",
+    "settings": [
+      {
+        "type": "text",
+        "id": "yotpo_app_key",
+        "label": "Application Key"
+      }
+    ]
+  },
+  {
+    "name": "Notification Bar",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "announcement_bar",
+        "label": "Enable announcement bar"
+      },
+      {
+        "type": "header",
+        "content": "Logged In"
+      },
+      {
+        "type": "richtext",
+        "id": "announcement_text_logged_in_left",
+        "label": "Announcement text - Logged In - Left"
+      },
+      {
+        "type": "richtext",
+        "id": "announcement_text_logged_in_right",
+        "label": "Announcement text - Logged In - Right"
+      },
+      {
+        "type": "header",
+        "content": "Logged Out"
+      },
+      {
+        "type": "richtext",
+        "id": "announcement_text_logged_out_left",
+        "label": "Announcement text - Logged Out - Left"
+      },
+      {
+        "type": "richtext",
+        "id": "announcement_text_logged_out_right",
+        "label": "Announcement text - Logged Out - Right"
+      },
+      {
+        "type": "color",
+        "id": "announcement_bg_color",
+        "label": "Announcement bar color",
+        "default": "#d14124"
+      },
+      {
+        "type": "header",
+        "content": "Announcement bar - Mobile settings"
+      }
+    ]
+  },
+  {
+    "name": "Delivery",
+    "settings": [
+      {
+        "type": "text",
+        "id": "shipping_price",
+        "label": "Shipping rate",
+        "default": "9.95",
+        "info": "Example: 9.95"
+      },
+      {
+        "type": "range",
+        "id": "min_order_local",
+        "label": "Minimum order amount for local delivery",
+        "min": 0,
+        "max": 250,
+        "step": 5,
+        "unit": "$",
+        "default": 35
+      },
+      {
+        "type": "range",
+        "id": "min_order_ground",
+        "label": "Minimum order amount for ground delivery",
+        "min": 0,
+        "max": 250,
+        "step": 5,
+        "unit": "$",
+        "default": 35
+      },
+      {
+        "type": "range",
+        "id": "min_order_air",
+        "label": "Minimum order amount for air delivery",
+        "min": 0,
+        "max": 250,
+        "step": 5,
+        "unit": "$",
+        "default": 35
+      }
+    ]
+  },
+  {
+    "name": "Store Locator",
+    "settings": [
+      {
+        "type": "text",
+        "id": "google_map_api_key",
+        "label": "Google map API key",
+        "default": "AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc"
+      }
+    ]
+  },
+  {
+    "name": "Customer Account",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Orders"
+      },
       {
         "type": "url",
         "id": "contact_url",
-        "label": "Help Link"
+        "label": "Contact Page Link"
+      },
+      {
+        "type": "header",
+        "content": "Addresses"
+      },
+      {
+        "type": "range",
+        "id": "addresses_per_page",
+        "label": "Addresses per page",
+        "min": 9,
+        "max": 50,
+        "step": 1,
+        "default": 20
       }
     ]
   },
   {
-    "name": "Smarphone Payments",
+    "name": "Subscription",
     "settings": [
       {
-        "type": "checkbox",
-        "id": "google_pay",
-        "label": "Google Pay",
-        "default": false
+        "type": "header",
+        "content": "PROD"
       },
       {
-        "type": "checkbox",
-        "id": "apple_wallet",
-        "label": "Apple Wallet",
-        "default": true
+        "type": "product",
+        "id": "subscription_product_monthly_prod",
+        "label": "Monthly Membership Product",
+        "info": "The product to signup for the monthly unlimited Membership"
+      },
+      {
+        "type": "product",
+        "id": "subscription_product_yearly_prod",
+        "label": "Yearly Membership Product",
+        "info": "The product to signup for the yearly unlimited Membership"
+      },
+      {
+        "type": "page",
+        "id": "subscription_page_prod",
+        "label": "Subscription product landing page",
+        "info": "Used to redirect users to the membership landing page when clicking on the membership product in the cart."
+      },
+      {
+        "type": "header",
+        "content": "DEV"
+      },
+      {
+        "type": "product",
+        "id": "subscription_product_monthly_dev",
+        "label": "Monthly Membership Product",
+        "info": "The product to signup for the monthly unlimited Membership"
+      },
+      {
+        "type": "product",
+        "id": "subscription_product_yearly_dev",
+        "label": "Yearly Membership Product",
+        "info": "The product to signup for the yearly unlimited Membership"
+      },
+      {
+        "type": "page",
+        "id": "subscription_page_dev",
+        "label": "Subscription product landing page",
+        "info": "Used to redirect users to the membership landing page when clicking on the membership product in the cart."
+      },
+      {
+        "type": "header",
+        "content": "Announcement bar"
+      },
+      {
+        "type": "text",
+        "id": "subscription_announcement",
+        "label": "Announcement bar text"
+      },
+      {
+        "type": "text",
+        "id": "subscription_announcement_link_text",
+        "label": "Anouncement link text"
+      }
+    ]
+  },
+  {
+    "name": "Performance",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Lazy Loading"
+      },
+      {
+        "type": "range",
+        "id": "async_delay",
+        "min": 0,
+        "max": 9900,
+        "step": 100,
+        "unit": "ms",
+        "label": "Apps and Analytics",
+        "default": 3300
+      }
+    ]
+  },
+  {
+    "name": "Storefront API",
+    "settings": [
+      {
+        "type": "text",
+        "id": "storefront_api_access_token_prod",
+        "label": "Storefront API access token (PROD)"
+      },
+      {
+        "type": "text",
+        "id": "storefront_api_access_token_dev",
+        "label": "Storefront API access token (DEV)"
       }
     ]
   }

@@ -1,0 +1,91 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.pagination {
+  @include wrapper;
+  @include wrapper_padded;
+  margin-bottom: 1.875em;
+  text-align: right;
+  font-size: 0.8em;
+
+  @include mq($from: tablet) {
+    font-size: 1em;
+  }
+
+  &__mode {
+    @include buttonReset;
+    font-size: 0.75em;
+    font-family: $font-montserrat;
+    font-weight: 300;
+    padding: 0.75em;
+    text-decoration: underline;
+    cursor: pointer;
+    vertical-align: middle;
+  }
+
+  &__menu {
+    @include mq($from: tablet) {
+      margin-right: -20px;
+      margin-left: -10px;
+    }
+  }
+
+  &__chevron {
+    @include buttonReset;
+    text-decoration: none;
+    display: inline-block;
+    padding: 0 0.25em;
+    margin: 0 0.625em;
+
+    &:disabled {
+      visibility: hidden;
+    }
+
+    > svg {
+      vertical-align: middle;
+      height: 30px;
+      width: 30px;
+    }
+  }
+
+  &__text {
+    vertical-align: middle;
+  }
+
+  &__chevron-copy {
+    @include visuallyhidden;
+  }
+
+  &__dropdown-wrapper {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      right: 1.25em;
+      border-width: 8px 6px 0;
+      border-style: solid;
+      border-color: transparent;
+      border-top-color: $color-primary;
+      transform: translateY(-50%);
+    }
+  }
+
+  &__dropdown {
+    display: inline-block;
+    border-radius: 0;
+    appearance: none;
+    width: 3.5em;
+    height: 2.75em;
+    border: solid 1px $color-border-lighter;
+    margin: 0 0.625em;
+    padding: 0.625em;
+    background: transparent;
+    cursor: pointer;
+  }
+}
+
+.paginate__actions {
+  text-align: center;
+  margin: 30px 0 50px;
+}

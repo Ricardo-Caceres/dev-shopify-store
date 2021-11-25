@@ -6,28 +6,28 @@ Documentation: https://help.shopify.com/en/themes/development/templates/cart-liq
 
 Objects Referenced:
  • cart https://help.shopify.com/en/themes/liquid/objects/cart
+ • line_item https://help.shopify.com/en/themes/liquid/objects/line_item
  • shop https://help.shopify.com/en/themes/liquid/objects/shop
 
 {%- endcomment -%}
 
+{%- liquid
+assign cart_total = 0
+for line_item in cart.items
+  assign line_price = line_item.final_line_price
+  unless line_item.properties._price == blank
+    assign line_price = line_item.properties._price | times: line_item.quantity
+  endunless
+  assign cart_total = line_price | plus: cart_total
+endfor
+-%}
+
 <div class="cart__totals">
-  {% if cart.cart_level_discount_applications != blank %}
-    {% include 'discount_application' with cart.cart_level_discount_applications %}
-  {% endif %}
   <div class="total total--price">
     <span class="total__label">{{ 'cart.general.subtotal' | t }}</span>
-    <span class="total__value">{{ cart.total_price | money }}</span>
+    <span
+      class="total__value"
+      v-text="$options.filters.money(cart.items_subtotal_price)"
+    >{{ cart_total | money }}</span>
   </div>
-  <div class="total total--shipping-taxes">
-    <span class="total__note">
-      {%- if shop.taxes_included and shop.shipping_policy.body != blank -%}
-        {{ 'cart.general.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
-      {%- elsif shop.taxes_included -%}
-        {{ 'cart.general.taxes_included_but_shipping_at_checkout' | t }}
-      {%- elsif shop.shipping_policy.body != blank -%}
-        {{ 'cart.general.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
-      {%- else -%}
-        {{ 'cart.general.taxes_and_shipping_at_checkout' | t }}
-      {%- endif -%}
-    </span>
 </div>

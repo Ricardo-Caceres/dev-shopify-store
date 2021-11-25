@@ -1,27 +1,40 @@
 body {
+  background: $color-white;
+  color: $color-text;
   font-family: $font-body;
-  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.4;
 }
 
-p {
+p { /* stylelint-disable-line block-no-empty */
 }
 
 a {
-  color: $color-text;
+  background: transparent;
+  color: $color-link;
+
+  &:focus,
+  &:hover {
+    color: $color-link-hover;
+  }
+
+  &:active {
+    color: $color-link-active;
+  }
 }
 
 ol,
-ul {
+ul { /* stylelint-disable-line block-no-empty */
 }
 
-li {
+li { /* stylelint-disable-line block-no-empty */
 }
 
-dl {
+dl { /* stylelint-disable-line block-no-empty */
 }
 
-dt {
+dt { /* stylelint-disable-line block-no-empty */
 }
 
-dd {
+dd { /* stylelint-disable-line block-no-empty */
 }

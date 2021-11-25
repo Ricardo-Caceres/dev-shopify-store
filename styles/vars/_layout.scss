@@ -1,0 +1,36 @@
+$page_gutter_mobile: 0.5rem;
+$page_gutter: 1.25rem;
+
+@mixin wrapper($max-width: 90rem) {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: $max-width;
+}
+
+@mixin wrapper_padded {
+  padding-left: $page_gutter_mobile;
+  padding-right: $page_gutter_mobile;
+
+  @include mq($from: tablet) {
+    padding-left: $page_gutter;
+    padding-right: $page_gutter;
+  }
+}
+
+@mixin grid {
+  display: grid;
+  grid-gap: 1em;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: $page_gutter_mobile;
+  row-gap: 2rem;
+
+  @include mq($from: tablet) {
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 2.5rem;
+    row-gap: 3rem;
+  }
+
+  @include mq($from: laptop) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

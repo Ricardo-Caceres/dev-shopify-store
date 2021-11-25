@@ -5,12 +5,8 @@ import {
   multiSearch,
 } from '../../../utilities/algoliaClient';
 import { normalizeData, createProducts } from '../../../utilities/productNormalization';
-import ArticleAttributes from '../../Article/Attributes/Default';
+import articleFactory from '../../Article/Factory';
 import CustomerRepository from '../../Customer/Repository';
-import Factory from '../../Factory';
-
-/** @constant {Factory} articleFactory - Article factory */
-const articleFactory = new Factory(ArticleAttributes);
 
 /**
  * Convert an Algolia article hit into a Shopify article
@@ -18,10 +14,9 @@ const articleFactory = new Factory(ArticleAttributes);
  * @param {object[]} articleData - Algolia article
  * @returns {object[]} Shopify article
  */
-const normalizeArticleData = (articleData) => articleData.map((article) => ({
+const normalizeArticleData = ({ hits }) => hits.map((article) => ({
   ...article,
   content: article.body_html_safe,
-  metafields: article.meta,
   url: `/blogs/${article.blog.handle}/${article.handle}`,
 }));
 
@@ -124,16 +119,16 @@ const injectType = (items, type) => items.map((item) => ({ ...item, object_type:
  * @returns {Promise<object[]>[]} Promises of search result item entities
  */
 export const loadItems = (types, results) => types.map((type, index) => {
-  const { hits } = results[index];
+  const result = results[index];
   let promise;
   switch (type) {
     case 'article':
-      promise = createArticles(normalizeArticleData(hits));
+      promise = createArticles(normalizeArticleData(result));
       break;
     case 'favorite':
     case 'product':
     default:
-      promise = createProducts(normalizeData(hits));
+      promise = createProducts(normalizeData(result));
       break;
   }
   return promise.then((items) => injectType(items, type));
@@ -170,6 +165,7 @@ export default ({
     ),
     hitsPerPage: limit,
     page: page - 1,
+    clickAnalytics: true,
   };
 
   if (sortBy) {

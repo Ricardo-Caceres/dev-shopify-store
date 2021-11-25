@@ -1,0 +1,40 @@
+{%- assign section_selector = '#section-' | append: block.id -%}
+
+<section id="{{ section_selector }}" class="section{%-if block.settings.light %} section--light{%- endif %} js-scroll-reveal">
+  <div class="section__container story block">
+
+    <i class="icon icon--header icon-{{ block.settings.icon }} story-title--desktop" ></i>
+    <div class="h1 story__name block_text story-title--desktop">{{ block.settings.title }}</div>
+
+    <div class= "story__content {% if block.settings.text-side == 'right' %}text-on-right{% endif %}">
+
+      <div class="story-text">
+        <div class="story-title--mobile">
+          <i class="icon icon--header icon-{{ block.settings.icon }}"></i>
+          <div class="h1 story__name block_text">{{ block.settings.title }}</div>
+        </div>
+        {{ block.settings.story-content }}
+        {% if block.settings.read-story-link and block.settings.read-story-link-text != "" %}
+          <button class="btn btn__primary">
+            <a href="{{ block.settings.read-story-link }}">{{ block.settings.read-story-link-text }}</a>
+          </button>
+        {% endif %}
+      </div>
+
+      {% if block.settings.read-story-link and block.settings.read-story-link-text != "" %}
+        <a href="{{ block.settings.read-story-link }}" class="story-link">
+      {% endif %}
+
+      {%- if block.settings.mobile-story-img -%}
+        {% render 'image--responsive' with image: block.settings.mobile-story-img, image_class: "mobile story-image", wrapper_class: "section__content-img--mb" %}
+      {%- endif -%}
+      {%- if block.settings.story-img -%}
+        {% render 'image--responsive' with image: block.settings.story-img, image_class: "story-image", wrapper_class: "section__content-img" %}
+      {%- endif -%}
+      {% if block.settings.read-story-link and block.settings.read-story-link-text != "" %}
+        </a>
+      {% endif %}
+
+    </div>
+  </div>
+</section>

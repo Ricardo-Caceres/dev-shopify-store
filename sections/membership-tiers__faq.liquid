@@ -1,0 +1,59 @@
+<div class="membership-faq">
+  <h2 class="membership-faq__title">{{ section.settings.faq_title }}</h2>
+  <div class="page-content">
+    {% comment %} Generate the content {% endcomment %}
+    {% for block in section.blocks %}
+      <section id="block{{ block.id }}">
+        {% if block.type == "faq-block" %}
+          {% render 'block--faq' with block as block %}
+        {% endif %}
+      </section>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Membership FAQ",
+    "settings": [
+      {
+        "type": "text",
+        "id": "faq_title",
+        "label": "FAQ Title"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "faq-block",
+        "name": "FAQ Block Section",
+        "settings": [
+          {
+            "type":"blog",
+            "id": "faq-blog",
+            "label": "Choose FAQ blog"
+          },
+          {
+            "type": "range",
+            "id": "number_of_articles",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "label": "Number of articles displayed in the block (Max 10)",
+            "default": 5
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Menu label"
+          },
+
+          {
+            "type": "text",
+            "id": "blog-text",
+            "label": "Blog Text"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

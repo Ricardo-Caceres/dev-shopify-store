@@ -1,5 +1,5 @@
 {% if customer %}
-  <p class="checkout__customer">You are logged in as <strong>{{ customer.name }}</strong>.<br>
+  <p >You are logged in as <strong>{{ customer.name }}</strong>.<br>
     <button
       title="Log out link"
       class="link"
@@ -7,56 +7,90 @@
     >Sign in</button> with a different account.
   </p>
 {% else %}
-  <div class="checkout__customer-wrapper" v-if="!recoverPassword">
-    {% form 'customer_login' %}
+  <div v-if="!recoverPassword">
+
+    {%- assign form_id = 'CheckoutLogin' -%}
+    {%- assign form_class = 'form form--customer-login ' -%}
+    {% form 'customer_login', id: form_id, class: form_class %}
+
       <input type="hidden" name="checkout_url" value="/pages/checkout">
-      <p :class="[messageSuccess == 'true' ? 'success' : 'errors']" v-if="message && currentTab == messageOrigin" v-text="message"></p>
-      <div class="input-group">
-        <input type="email"
+
+      <p class="errors" v-if="message" v-text="message"></p>
+
+      <div class="form__field form__field--text form__field--email">
+      {% assign field_id = form_id | append: '-CustomerEmail' %}
+        <label for="{{ field_id }}">{{ 'customer.login.email' | t }}</label>
+        <input
+          type="email"
           name="customer[email]"
-          id="CustomerEmail"
-          class="text-input{% if form.errors contains 'email' and template contains 'login' %} input-error{% endif %}"
-          spellcheck="false"
-          autocomplete="on"
+          id="{{ field_id }}"
+          class="input{% if form.errors contains 'email' %} input--error{% endif %}"
           autocapitalize="off"
-          {% if template contains 'login' %}autofocus{% endif %} />
-        <label for="CustomerEmail">{{ 'customer.login.email' | prepend: lang_var | t }}</label>
+          autofocus
+          v-floating-label
+        >
       </div>
+
       {% if form.password_needed %}
-        <div class="input-group">
-          <input type="password"
+        <div class="form__field form__field--text form__field--password">
+          {% assign field_id = form_id | append: '-CustomerPassword' %}
+          <label for="{{ field_id }}">{{ 'customer.login.password' | t }}</label>
+          <input
+            type="password"
             name="customer[password]"
-            id="CustomerPassword"
-            class="text-input{% if form.errors contains 'password' and template contains 'login' %} input-error{% endif %}" />
-          <label for="CustomerPassword">{{ 'customer.login.password' | prepend: lang_var | t }}</label>
+            id="{{ field_id }}"
+            class="input{% if form.errors contains 'password' %} input--error{% endif %}"
+            v-floating-label
+          >
         </div>
       {% endif %}
-      <input type="submit" class="btn btn__primary btn--login" value="{{ 'customer.login.checkout' | prepend: lang_var | t }}" />
-      {% if form.password_needed %}
-        <div class="account__form--recovery-link">
-          <button type="button" class="link" @click="toggleRecoverPassword">{{ 'customer.login.forgot_password' | prepend: lang_var | t }}</button>
-        </div>
-      {% endif %}
-    {% endform %}
-  </div>
-  <div class="checkout__customer-wrapper" v-else>
-    {% form 'recover_customer_password' %}
-      <div class="input-group">
-        <input type="email"
-          name="email"
-          id="RecoverEmail"
-          spellcheck="false"
-          autocapitalize="off"
-          autocomplete="on"
-          class="text-input" />
-        <label for="RecoverEmail">{{ 'customer.password_recovery.email' | prepend: lang_var | t }}</label>
+
+      <div class="form__actions">
+        <button type="submit" class="action action--primary action--login">
+          {{- 'customer.login.checkout' | t -}}
+        </button>
+        {% if form.password_needed %}
+          <p class="account__form--recovery-link">
+            <a href="#recover" @click.prevent="toggleRecoverPassword">
+              {{- 'customer.login.forgot_password' | t -}}
+            </a>
+          </p>
+        {% endif %}
       </div>
-      <div class="login__form-recovery-buttons">
-        <input type="submit" class="btn btn__feature btn--login" value="{{ 'customer.password_recovery.submit' | prepend: lang_var | t }}" />
-        <button type="button" class="btn btn__primary btn--login" id="HideRecoverPasswordLink" @click="toggleRecoverPassword">
-          {{ 'customer.password_recovery.cancel' | prepend: lang_var | t }}
+
+    {% endform %}
+
+  </div>
+
+  <div v-else>
+
+    {%- assign form_id = 'RecoverCustomerPassword' -%}
+    {%- assign form_class = 'form form--recover-customer-password ' -%}
+    {% form 'recover_customer_password', id: form_id, class: form_class %}
+
+      <div class="form__field form__field--text form__field--email">
+        {% assign field_id = form_id | append: '-RecoverEmail' %}
+        <label for="{{ field_id }}">{{ 'customer.recover_password.email' | t }}</label>
+        <input
+          type="email"
+          name="email"
+          id="{{ field_id }}"
+          autocapitalize="off"
+          required
+          v-floating-label
+        >
+      </div>
+
+      <div class="form__actions login__form-recovery-buttons">
+        <button type="submit" class="action action--primary action--login">
+          {{- 'customer.recover_password.submit' | t -}}
+        </button>
+        <button type="button" class="action action--feature" @click.prevent="toggleRecoverPassword">
+          {{- 'customer.recover_password.cancel' | t -}}
         </button>
       </div>
+
     {% endform %}
+
   </div>
 {% endif %}

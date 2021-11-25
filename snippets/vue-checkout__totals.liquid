@@ -1,51 +1,60 @@
 <script type="text/x-template" id="checkout-totals-template">
   <table class="total-line-table">
-    <caption class="visually-hidden">Resumen del costo</caption>
+    <caption class="visually-hidden">Cost summary</caption>
     <thead>
       <tr>
-        <th scope="col"><span class="visually-hidden">Descripción</span></th>
-        <th scope="col"><span class="visually-hidden">Precio</span></th>
+        <th scope="col"><span class="visually-hidden">Description</span></th>
+        <th scope="col"><span class="visually-hidden">Price</span></th>
       </tr>
     </thead>
-      <tbody class="total-line-table__tbody">
-        <tr class="total-line total-line--subtotal">
-          <th class="total-line__name" scope="row">Total parcial</th>
-          <td class="total-line__price">
-            <span class="order-summary__emphasis"
-              :data-checkout-subtotal-price-target="'subtotalPrice'"
-              v-text="$options.filters.money(subtotalPrice, { cents: true })"
-            ></span>
-          </td>
-        </tr>
-        <tr class="total-line total-line--shipping">
-          <th class="total-line__name" scope="row">
-            <span>Envío</span>
-          </th>
-          <td class="total-line__price">
-          <span class="order-summary__small-text"
-            :data-checkout-total-shipping-target="shippingPrice"
-            v-if="shippingPrice !== null && shippingPrice > 0"
-            v-text="$options.filters.money(shippingPrice, { cents: true })"
+    <tbody class="total-line-table__tbody">
+      <tr class="total-line total-line--subtotal">
+        <th class="total-line__name" scope="row">Subtotal</th>
+        <td class="total-line__price">
+          <span class="order-summary__emphasis"
+            :data-checkout-subtotal-price-target="'subtotalPrice'"
+            v-text="$options.filters.money(subtotalPrice)"
           ></span>
-          <span class="order-summary__small-text"
+        </td>
+      </tr>
+      <tr class="total-line total-line--shipping">
+        <th class="total-line__name" scope="row">
+          <span>Shipping</span>
+        </th>
+        <td class="total-line__price">
+          <span class="order-summary__emphasis"
             :data-checkout-total-shipping-target="shippingPrice"
-            v-else-if="shippingPrice === 0"
-          >GRATIS</span>
+            v-if="shippingPrice !== null"
+          >
+            <span v-if="shippingDiscounted"
+              class="total-line__price-compare"
+              v-text="$options.filters.money(shippingPrice)"></span>
+            <span v-text="$options.filters.money(finalShippingPrice)"></span>
+          </span>
           <span class="order-summary__small-text"
             v-else
-          >Calculado en el siguiente paso</span>
+          >Calculated at next step</span>
         </td>
       </tr>
       <tr class="total-line total-line--taxes"
         :class="{ hidden: !taxPrice }"
         data-checkout-taxes="">
-        <th class="total-line__name" scope="row">Impuestos</th>
+        <th class="total-line__name" scope="row">Taxes</th>
         <td class="total-line__price">
           <span class="order-summary__emphasis"
             :data-checkout-total-taxes-target="taxPrice"
             v-if="taxPrice !== null"
-            v-text="$options.filters.money(taxPrice, { cents: true })"
+            v-text="$options.filters.money(taxPrice)"
           ></span>
+        </td>
+      </tr>
+      <tr class="total-line" v-if="showTip">
+        <th class="total-line__name" scope="row">Tip</th>
+        <td class="total-line__price">
+          <span v-if="totalTip > 0" class="order-summary__emphasis"
+            v-text="$options.filters.money(totalTip)"
+          ></span>
+          <span v-else>---</span>
         </td>
       </tr>
     </tbody>
@@ -58,15 +67,17 @@
           <span class="payment-due__currency" v-text="currency"></span>
           <span class="payment-due__price"
             :data-checkout-payment-due-target="totalPrice"
-            v-text="$options.filters.money(totalPrice, { cents: true })"
+            v-text="$options.filters.money(totalPrice)"
           ></span>
         </td>
       </tr>
-      <tr class="total-line">
-        <td colspan="2">
-          <p class="price-notice">{{ 'checkout.price_notice' | prepend: lang_var | t }}</p>
-        </td>
-      </tr>
+      {% unless is_membership_checkout %}
+        <tr class="total-line">
+          <td colspan="2">
+            <p class="price-notice">{{ 'checkout.price_notice' | t }}</p>
+          </td>
+        </tr>
+      {% endunless %}
     </tfoot>
   </table>
 </script>

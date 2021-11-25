@@ -1,24 +1,124 @@
-.footer {
-  background-color: $color-neutral3;
+.layout__footer {
+  display: block; // Override critical CSS
+  padding: 2rem 1.25rem;
 
-  .template-account & {
-    @include mq($from: tablet-w) {
-      padding-left: $membershipSideSizeTablet;
-    }
-
-    @include mq($from: laptop) {
-      padding-left: $membershipSideSize;
-    }
+  @include mq($from: tablet) {
+    padding: 3.75rem 1.25rem 3.125rem;
   }
 }
 
-.footer__content {
-  padding-top: 0.938em;
-  padding-bottom: 3.125em;
-  width: 100%;
+.site-footer {
+  @include wrapper;
+
+  &__grid {
+    align-items: center;
+    display: grid;
+    grid-template-areas:
+      'newsletter'
+      'social';
+    width: 100%;
+
+    @include mq($until: tablet) {
+      text-align: center;
+    }
+
+    @include mq($from: tablet) {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-areas:
+        'newsletter store';
+      grid-gap: 2px;
+    }
+  }
+
+  &__newsletter {
+    grid-area: newsletter;
+    background: $color-white;
+    padding: 2rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+
+    @include mq($from: tablet) {
+      display: flex;
+      justify-content: center;
+    }
+
+    @include mq($from: tablet-w) {
+      padding: 2rem 3.25rem;
+    }
+
+    @include mq($until: tablet) {
+      padding: 2rem 1rem;
+    }
+  }
+
+  &__social {
+    grid-area: social;
+    background: $color-white;
+    padding: 2rem;
+    height: 100%;
+    text-align: center;
+
+    @include mq($from: tablet-w) {
+      padding: 4.375rem 3.25rem;
+    }
+  }
+
+  &__store {
+    grid-area: store;
+    background: $color-white;
+    padding: 2rem;
+    height: 100%;
+    text-align: center;
+    display: none;
+
+    @include mq($from: tablet-w) {
+      padding: 4.375rem 3.25rem;
+    }
+
+    @include mq($from: tablet) {
+      display: block;
+
+      &--delivery-only {
+        padding: 8.5rem 4.375rem;
+      }
+    }
+  }
+
+  &__menu {
+    max-width: 45.5rem;
+    margin: 0 auto;
+
+    .social-icons {
+      padding-top: 2rem;
+
+      @include mq($from: tablet) {
+        display: none;
+      }
+    }
+  }
+
+  &__copyright {
+    max-width: 45.5rem;
+    margin: 0 auto;
+    text-align: center;
+  }
+}
+
+.footer__logo {
+  display: flex;
+  justify-content: center;
+}
+
+.copyright__legal {
+  font-family: $font-heading;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: $color-red;
+  text-transform: uppercase;
 
   @include mq($from: tablet) {
-    padding-top: 3.125em;
-    padding-bottom: 5em;
+    font-size: 1rem;
   }
 }

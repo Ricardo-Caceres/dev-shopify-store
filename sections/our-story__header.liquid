@@ -1,0 +1,89 @@
+{%- liquid
+  if section.settings.section_height == 'full_screen'
+    assign section_style = '90vh;' | prepend: '--min-height:'
+  elsif section.settings.section_height == 'custom'
+    assign section_style = section.settings.section_height_custom | append: 'px;' | prepend: '--min-height:'
+  endif
+-%}
+
+<h1 style="display:none;">{{ page_title }}</h1>
+<div class="{% if section.settings.parallax and section.settings.popout %}rellax-wrapper{% endif %}">
+  <section>
+    <div class="section__wrapper" style="{{ section_style }}">
+      <div style="overflow: hidden;">
+        <video id="slideshowVideo" autoplay loop playsinline muted style="max-height:475px;">
+        </video>
+        <script type="text/javascript">
+          var videoNode = document.getElementById("slideshowVideo");
+
+          if (videoNode) {
+            var node = document.createElement("source");
+            node.setAttribute("type", "video/mp4");
+
+            if (document.documentElement.clientWidth <= 996) {
+              node.setAttribute("src", "{{ 'Wild_Fork_Foods_-_Explainer_Video_Short_Version_9_-_16_Online_-_Captions.mp4' | file_url }}");
+              } else {
+              node.setAttribute("src", "{{ 'Wild_Fork_Foods_-_Explainer_Video_Short_Version_Online_-_Captions_1920x1080_Stretched.mp4' | file_url }}");
+            }
+
+            videoNode.appendChild(node);
+          }
+        </script>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+  {
+    "name": "Our Story Header",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "select",
+        "id": "section_height",
+        "label": "Section Height",
+        "options": [
+          {
+            "value": "fit_content",
+            "label": "Fit Content"
+          },
+          {
+            "value": "full_screen",
+            "label": "Full Screen"
+          },
+          {
+            "value": "custom",
+            "label": "Custom"
+          }
+        ],
+        "info": "Select 'Custom' for the setting below to take effect."
+      },
+      {
+        "type": "range",
+        "id": "section_height_custom",
+        "min": 100,
+        "max": 750,
+        "step": 25,
+        "unit": "px",
+        "label": "Custom Section Height (not mobile)",
+        "default": 425,
+        "info": "Minimum section height."
+      },
+      {
+        "type": "checkbox",
+        "id": "popout",
+        "label": "Pop-out"
+      },
+      {
+        "type": "checkbox",
+        "id": "parallax",
+        "label": "Parallax",
+        "info": "Parallax will only work for popout sections."
+      }
+    ]
+  }
+{% endschema %}

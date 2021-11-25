@@ -1,0 +1,80 @@
+<div class="customer-communication">
+  {%- assign form_id = form_id | default: 'CustomerCommunication' -%}
+  {%- assign form_class = form_class | prepend: 'form form--customer-communication' -%}
+  <form
+    action="{{ request.path }}"
+    method="post"
+    class="{{ form_class }}"
+    id="{{ form_id }}"
+    @submit.prevent="onSubmit"
+  >
+
+    <div
+      class="form__status form__status--success"
+      v-if="postedSuccessfully"
+      v-cloak
+    >
+      <p class="form__message" tabindex="-1" data-form-status>
+        {{- success_message | default: 'customer.communication.post_success' | t -}}
+      </p>
+    </div>
+
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-CustomerEmail' %}
+      <label for="{{ field_id }}">
+        {{- 'customer.communication.email_label' | t -}}
+      </label>
+      <input
+        type="email"
+        name="email"
+        id="{{ field_id }}"
+        value="{{ customer.email }}"
+        disabled
+      >
+    </div>
+
+    <fieldset class="form__fieldset">
+      <legend class="form__legend">
+        {{- 'customer.communication.email_title' | t -}}
+      </legend>
+
+      <div class="form__field form__field--checkbox">
+        {% assign field_id = form_id | append: '-Transactional' %}
+        <input
+          type="checkbox"
+          name="email-option1"
+          id="{{ field_id }}"
+          checked
+          disabled
+        >
+        <label for="{{ field_id }}">
+          {{- 'customer.communication.transactional_label' | t -}}
+        </label>
+      </div>
+
+      <div class="form__field form__field--checkbox">
+        {% assign field_id = form_id | append: '-Marketing' %}
+        <input
+          type="checkbox"
+          name="email-option2"
+          id="{{ field_id }}"
+          {% if customer.accepts_marketing %}checked{% endif %}
+          v-model="checked"
+        >
+        <label for="{{ field_id }}">
+          {{- 'customer.communication.marketing_label' | t -}}
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="form__actions">
+      <button type="submit"  class="action action--primary">
+        {{- 'customer.communication.submit' | t -}}
+      </button>
+      <button type="reset" class="action action--feature">
+        {{- 'customer.communication.reset' | t -}}
+      </button>
+    </div>
+  </form>
+
+</div>

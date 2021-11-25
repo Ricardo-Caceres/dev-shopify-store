@@ -1,18 +1,14 @@
 import axios from 'axios';
 import Bugsnag from '@bugsnag/js';
-import Factory from '../Factory';
-import CheckoutAttributes from './Attributes/Wildfork';
+import { checkoutWindowsFactory as checkoutFactory } from './Factory';
 import mapLineItems from '../../utilities/mapLineItems';
-import WindowsProvider from './Providers/Windows';
+import { shiftTime } from '../../utilities/shiftTime';
 
 /** @constant {object} checkoutData - Checkout data from Liquid */
 const { checkout: checkoutData } = window.theme;
 
-/** @constant {string} factory - Checkout factory */
-const factory = new Factory(CheckoutAttributes, [WindowsProvider]);
-
 /** @constant {string} singleton - Checkout singleton */
-const singleton = factory.create(checkoutData);
+const singleton = checkoutFactory.create(checkoutData);
 
 /**
  * Get checkout singleton
@@ -34,15 +30,19 @@ const updateCheckout = (data) => Object.assign(singleton, data);
  *
  * @returns {Promise.<object>} Checkout singleton
  */
-const reloadCheckout = () => factory.load(singleton, singleton).then(updateCheckout);
+const reloadCheckout = () => checkoutFactory.load(singleton, singleton).then(updateCheckout);
 
 /**
  * Checks if the window for this checkout is expired in the shipping origin's timezone
  *
  * @returns {boolean} - Whether the current checkout is expired
  */
-const isExpiredWindow = () => new Date(singleton.attributes.window_expiration * 1000).getTime()
-  < Date.now();
+const isExpiredWindow = () => {
+  const expirationTime = new Date(singleton.attributes?.window_expiration * 1000).getTime();
+  const currentTime = shiftTime(Date.now(), singleton.shipping_address?.originTimezone);
+
+  return expirationTime < currentTime;
+};
 
 /**
  * Get payment URL for current checkout
@@ -63,6 +63,8 @@ const getPaymentUrl = () => {
     'gift_message',
     'is_gift',
     'store_id',
+    'store_phone',
+    'store_hours',
     'user_location',
     'window_end_display_time',
     'window_end_time',

@@ -1,0 +1,24 @@
+<section
+  class="customer-login"
+  :class="{ 'customer-login--recover': showRecoveryForm }"
+>
+  <h2 class="customer-login__title">{{ 'customer.login.title' | t }}</h2>
+
+  <div class="customer-login__login">
+    {% render 'form--customer_login' %}
+  </div>
+
+  <div class="customer-login__recover">
+    {% render 'form--recover_customer_password' %}
+  </div>
+
+  {% comment %}
+    If accounts are set as optional, the following will be shown as an option
+    during checkout, not on the default /login page.
+  {% endcomment %}
+  {% if shop.checkout.guest_login %}
+    <div class="customer-login__guest">
+      {% render 'form--guest_login' %}
+    </div>
+  {% endif %}
+</section>

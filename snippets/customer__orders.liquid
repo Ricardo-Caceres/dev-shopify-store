@@ -1,0 +1,48 @@
+<section class="customer-orders" v-if="$mq.desktop">
+  {%- if customer.orders.size > 0 -%}
+    <div class="flex-table">
+      <div class="flex-thead">
+        <div class="flex-tr">
+          <div class="flex-th one-sixth">{{ 'customer.orders.order_number' | t }}</div>
+          <div class="flex-th one-sixth">{{ 'customer.orders.date' | t }}</div>
+          <div class="flex-th one-eighth">{{ 'customer.orders.total' | t }}</div>
+          <div class="flex-th one-eighth">{{ 'customer.orders.status' | t }}</div>
+        </div>
+      </div>
+      <div class="flex-tbody">
+        {% paginate customer.orders by settings.orders_page_size %}
+          {%- for order in customer.orders -%}
+            <customer-order :key="{{ order.id }}" inline-template>
+              {% render 'order' with order as order %}
+            </customer-order>
+          {%- endfor -%}
+          {% if paginate.pages > 1 %}
+            {%- render 'paginate' with paginate as paginate -%}
+          {% endif %}
+        {% endpaginate %}
+      </div>
+    </div>
+  {%- else -%}
+    <p>{{ 'customer.orders.none' | t }}</p>
+  {%- endif -%}
+</section>
+<section class="customer-orders" v-else>
+  <h3 class="customer-orders__title">
+    <span class="icon">{% render 'icons' with 'basket' as icon %}</span>
+    {{ 'customer.orders.subtitle' |  t }}
+  </h3>
+  {%- if customer.orders.size > 0 -%}
+    {% paginate customer.orders by settings.orders_page_size %}
+      {%- for order in customer.orders -%}
+        <customer-order :key="{{ order.id }}" inline-template>
+          {% render 'order--latest' with order as order %}
+        </customer-order>
+      {%- endfor -%}
+      {% if paginate.pages > 1 %}
+        {%- render 'paginate' with paginate as paginate -%}
+      {% endif %}
+    {% endpaginate %}
+  {%- else -%}
+    <p>{{ 'customer.orders.none' | t }}</p>
+  {%- endif -%}
+</section>

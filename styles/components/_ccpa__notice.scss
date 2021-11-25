@@ -1,0 +1,50 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.ccpa {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  display: none;
+  width: 100%;
+  background: $color-white;
+
+  &__container {
+    text-align: center;
+    padding: 1.25rem 5%;
+
+    @include mq($from: tablet) {
+      padding: 1.25rem 6.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  &__body {
+    font-size: 1rem;
+    font-weight: 500;
+
+    @include mq($from: tablet) {
+      font-size: 1.25rem;
+      margin: 0.75rem 1.25rem 0.75rem 0;
+      text-align: left;
+    }
+  }
+
+  &__button {
+    color: $color-white;
+    font-family: $font-button;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 1rem 0.9375rem;
+    min-width: 10.875rem;
+  }
+}
+
+.layout--ccpa-shown {
+  .ccpa {
+    display: block;
+  }
+}

@@ -1,0 +1,66 @@
+{%- comment -%}
+
+[DEPRECATED] Use customer collection template instead.
+
+Favorites collection template.
+
+Documentation: https://help.shopify.com/en/themes/development/templates/collection-liquid
+
+Objects Referenced:
+ • collection https://help.shopify.com/en/themes/liquid/objects/collection
+ • settings https://help.shopify.com/en/themes/liquid/objects#settings
+
+{%- endcomment -%}
+
+{% if customer %}
+  <article data-vue="collection">
+    <faceted-collection
+      :collection="collection"
+      :product-handles="productHandles"
+      :limit="{{ settings.products_page_size }}"
+      @update-collection="initCollection"
+      inline-template
+    >
+      <div class="collection collection--faceted collection--customer">
+        {%- render 'collection__toolbar' -%}
+        <pagination
+          v-if="products.length"
+          v-model="page"
+          :content="products"
+          :items="productsCount"
+          :page-size="limit"
+          :load-more="$mq.phone"
+        >
+          <template v-slot="{ paginatedContent }">
+            <div class="collection__products">
+              <product-tile
+                v-for="product in paginatedContent"
+                :key="product.id"
+                :product="product"
+                :collection="collection"
+              ></product-tile>
+            </div>
+          </template>
+        </pagination>
+        <div class="collection__empty" v-else v-cloak>
+          <p v-if="emptyMessage" v-text="emptyMessage"></p>
+          <p v-else>{{ 'collections.general.no_matches' | t }}</p>
+        </div>
+      </div>
+    </faceted-collection>
+  </article>
+  {%- section 'collection__filter-sort' -%}
+  <script type="text/x-template" id="product-tile">
+    {% render 'vue-product-tile' %}
+  </script>
+  {% render 'vue-pagination' %}
+{% else %}
+  <article class="collection collection--customer">
+    <div class="collection__logout">
+      <p>{{ 'collections.general.login_require' | t }}</p>
+      <a href="{{ routes.account_login_url }}" class="action action--feature">
+        {{- 'customer.login.title' | t -}}
+      </a>
+    </div>
+  </article>
+{% endif %}

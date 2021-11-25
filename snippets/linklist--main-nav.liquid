@@ -1,0 +1,122 @@
+{%- comment -%}
+
+Header link list.
+
+Objects Referenced:
+ • link https://help.shopify.com/en/themes/liquid/objects/link
+ • linklist https://help.shopify.com/en/themes/liquid/objects/linklist
+
+{%- endcomment -%}
+
+<nav class="main-nav scroll-lock" :class="{ 'main-nav--active': isMobileNavOpen, 'main-nav--current': isMegaNavOpen == false }" ref="mainNav">
+  <div class="main-nav__mobile-buttons">
+    {% if customer %}
+      <div class="account-menu account-menu--mobile">
+        <a href="/account" class="account-menu__trigger" :class="{ 'is-active': isAccountMenuOpen }" @click.prevent="toggleAccountMenu">
+          <div class="account-menu__icon-member">
+            {% render 'icons' with 'account-member' as icon %}
+          </div>
+          <div class="account-menu__trigger-content">
+            <span class="account-menu__trigger-name" v-text="customer.name">{{ customer.name }}</span>
+          </div>
+          <div class="account-menu__trigger-icon">
+            {% render 'icons' with 'chevron-down' as icon %}
+          </div>
+        </a>
+      </div>
+    {% else %}
+      <a href="/account" class="main-nav__account-link">
+        <div class="main-nav__account-link-icon">
+          {% render 'icons' with 'account2' as icon %}
+        </div>
+
+        <div class="main-nav__account-link-label">
+          <span class="main-nav__account-link-title">{{ 'layout.header.account.title' | t }}</span>
+        </div>
+      </a>
+    {% endif %}
+
+    <button class="main-nav__mobile-icon" @click="toggleMobileNav(false)">
+      {% render 'icons' with 'x' as icon %}
+    </button>
+  </div>
+
+  {% if customer %}
+    <div class="account-menu__dropdown account-menu__dropdown--mobile" :class="{ 'is-active': isAccountMenuOpen }" ref="mobileAccountMenuDropdown">
+      {% render 'header-account-menu' %}
+    </div>
+  {% endif %}
+
+  <ul class="main-nav__level1" ref="megaNavWrapper">
+    {% for links in linklist.links %}
+      <li class="main-nav__item-level1">
+        {%- assign link1Array = links.title | split: '::' -%}
+
+        <a href="{{ links.url }}" title="{{ link1Array[0] | remove: '<br>' }}" class="main-nav__link-level1"{% if forloop.first %} @click.prevent="toggleMegaNav()"{% endif %}>
+          <div class="main-nav__level1-icon">
+            {% render 'icons' with link1Array[1] as icon %}
+          </div>
+
+          <span class="main-nav__link-level1-text">{{ link1Array[0] }}</span>
+          <div class="main-nav__level1-description">
+            {% assign linkDescription = link1Array[0] | remove: '<br>' | handleize | prepend: 'layout.header.menu.' | append: '_html' %}
+            {{ linkDescription | t }}
+          </div>
+        </a>
+
+        {% if links.links != blank %}
+          <div class="mega-nav scroll-lock" :class="{ 'mega-nav--active': isMegaNavOpen, 'mega-nav--current': currentSubmenu == null }" ref="megaNav">
+            <div class="mega-nav__mobile-header">
+              <div class="site-header__icon" @click="toggleMegaNav(false)">
+                {% render 'icons', icon: 'chevron-left' %}
+              </div>
+
+              <div class="mega-nav__mobile-header-title">{{ link1Array[0] }}</div>
+
+              <div class="site-header__icon" @click="toggleMobileNav(false)">
+                {% render 'icons', icon: 'x' %}
+              </div>
+            </div>
+
+            {%- assign collection_items = "" -%}
+
+            {% for level2Links in links.links %}
+              {%- assign link2Array = level2Links.title | split: '::' -%}
+
+              {%- capture sub_menu -%}
+                {%- render 'linklist--sub-menu' with linklist: level2Links, forloop: forloop -%}
+              {%- endcapture -%}
+
+              {%- case link2Array[2] -%}
+                {%- when 'featured' -%}
+                  {%- assign featured_items = featured_items | append: sub_menu -%}
+                {%- else -%}
+                  {%- assign collection_items = collection_items | append: sub_menu -%}
+              {%- endcase -%}
+            {%- endfor -%}
+
+            <div class="mega-nav__featured">
+              {{- featured_items -}}
+            </div>
+
+            <div class="mega-nav__collections">
+              {{- collection_items -}}
+            </div>
+          </div>
+        {% endif %}
+      </li>
+    {% endfor %}
+
+    <li class="main-nav__item-level1 main-nav__item-level1--desktop-hidden">
+      <a href="/pages/find-a-store" title="{{ 'layout.header.menu.stores.title' | t }}" class="main-nav__link-level1">
+        <div class="main-nav__level1-icon">
+          {% render 'icons' with 'pin' as icon %}
+        </div>
+        <span class="main-nav__link-level1-text">{{ 'layout.header.menu.stores.title' | t }}</span>
+        <div class="main-nav__level1-description">
+          {{ 'layout.header.menu.stores.description' | t }}
+        </div>
+      </a>
+    </li>
+  </ul>
+</nav>

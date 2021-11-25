@@ -1,16 +1,11 @@
 import axios from 'axios';
-import Factory from '../Factory';
-import CartAttributes from './Attributes/WildFork';
-import CartProvider from './Providers/Default';
+import cartFactory from './Factory';
 
 /** @constant {string} cartUrl - Base cart URL */
-const { cartUrl } = window.theme.routes;
-
-/** @constant {Factory} factory - Cart factory */
-const factory = new Factory(CartAttributes, [CartProvider]);
+const { routes: { cartUrl } } = window.theme;
 
 /** @constant {object} singleton - Cart singleton */
-const singleton = factory.create();
+const singleton = cartFactory.create();
 
 /** @member {boolean} stale - True if the cart singleton needs to be refreshed */
 let stale = true;
@@ -46,7 +41,7 @@ const queue = (method, url, params = {}) => {
  */
 const cartCallback = (cartData, partial = false) => {
   stale = partial;
-  Object.assign(singleton, factory.hydrate(singleton, cartData));
+  Object.assign(singleton, cartFactory.hydrate(singleton, cartData));
   return singleton;
 };
 
@@ -68,7 +63,9 @@ const itemsCallback = (itemsData) => {
  */
 const fetch = () => {
   if (!loadPromise) {
-    loadPromise = factory.load(singleton).then(cartCallback).finally(() => { loadPromise = null; });
+    loadPromise = cartFactory.load(singleton).then(cartCallback).finally(() => {
+      loadPromise = null;
+    });
   }
   return loadPromise;
 };
@@ -208,6 +205,28 @@ const clearAll = () => {
 };
 
 /**
+ * Get minimal cart data required to rebuild cart
+ *
+ * @returns {Promise<object>} Promise to minimal cart data
+ */
+const getMinimalCartData = () => getCart().then(({ attributes, note, items }) => ({
+  attributes,
+  items: items.map(({ id, properties, quantity }) => ({ id, properties, quantity })),
+  note,
+}));
+
+/**
+ * Restores the cart from minimal cart data
+ *
+ * @param {object} cartData - Cart data to restore
+ * @returns {Promise<object>} Promise to the cart singleton
+ */
+const restoreCart = (cartData) => {
+  const { attributes = {}, note, items = [] } = cartData;
+  return addItems(items.reverse()).then(() => update({ attributes, note }));
+};
+
+/**
  * Cart repository API
  *
  * @type {object}
@@ -232,4 +251,6 @@ export default {
   removeItems,
   clearItems: clear,
   clearAll,
+  getMinimalCartData,
+  restoreCart,
 };

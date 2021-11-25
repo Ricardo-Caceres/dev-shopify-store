@@ -1,0 +1,52 @@
+<article class="customer-welcome customer-welcome--{{ template.name }}" data-vue="login">
+  <header class="customer-welcome__header">
+    <div class="customer-welcome__icon">
+      {% render 'icons' with 'account-member' as icon %}
+    </div>
+    <h1 class="customer-welcome__title">
+      {{- 'customer.welcome.title' | t -}}
+    </h1>
+    <p class="customer-welcome__subtitle">
+      {{- 'customer.welcome.subtitle' | t -}}
+    </p>
+  </header>
+  <main class="customer-welcome__main">
+    <div class="customer-welcome__tabs">
+      <a
+        href="{{ routes.account_login_url }}"
+        class="customer-welcome__tab"
+        :class="{ 'customer-welcome__tab--active': !showRegisterForm }"
+        @click.prevent="showRegisterForm = false"
+      >
+        {{- 'customer.login.title' | t -}}
+      </a>
+      <a
+        href="{{ routes.account_register_url }}"
+        class="customer-welcome__tab"
+        :class="{ 'customer-welcome__tab--active': showRegisterForm }"
+        @click.prevent="showRegisterForm = true"
+      >
+        {{- 'customer.register.title' | t -}}
+      </a>
+    </div>
+    <div class="customer-welcome__forms">
+      <div
+        class="customer-welcome__form"
+        :class="{ 'customer-welcome__form--active': !showRegisterForm }"
+      >
+        {% render 'customer_login' %}
+      </div>
+      <div
+        class="customer-welcome__form"
+        :class="{ 'customer-welcome__form--active': showRegisterForm }"
+      >
+        {% render 'customer_register' %}
+      </div>
+    </div>
+  </main>
+  <footer class="customer-welcome__footer">
+    <a href="/pages/membership-tiers" class="action action--primary--light">
+      {{- 'customer.welcome.benefits' | t -}}
+    </a>
+  </footer>
+</article>

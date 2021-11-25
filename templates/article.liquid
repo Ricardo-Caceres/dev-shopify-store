@@ -10,25 +10,11 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-<article class="article legacy-article">
-  {% if article.image %}
-    <section class="article-header">
-      <div class="article-header__background">
-        <img src="{{ article.image.src | img_url: '1920x' }}" alt="{{ article.title }}" class="article-header__background-image">
-      </div>
-      <div class="article-header__title">
-        <h1>{{ article.title }}</h1>
-      </div>
-    </section>
-  {% endif %}
+<article class="article article--standard">
+  <h1 class="article__title">{{ article.title }}</h1>
 
-  <div class="page-base{% if article.image %} page-base--with-header{% endif %}">
-    <div class="page-base__container">
-      {% unless article.image %}
-        <h1>{{ article.title }}</h1>
-      {% endunless %}
-      {{ article.content }}
-    </div>
+  <div class="article__content">
+    {{ article.content }}
   </div>
 </article>
-{% include 'article__schema' %}
+{% render 'article__schema' %}

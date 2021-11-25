@@ -1,0 +1,2 @@
+{%- layout none -%}
+{% paginate customer.addresses by settings.addresses_per_page %}{"addresses": {{ customer.addresses | json }}}{% endpaginate %}

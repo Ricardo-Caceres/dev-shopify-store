@@ -1,75 +1,43 @@
-/* eslint-disable camelcase */
-// TODO: Create MeatMe specific attributes
+/**
+ * @typedef {string} AttributeName - Attribute name
+ * @typedef {Function|*} AttributeDefault - Attribute default value
+ * @typedef {Array.<AttributeName, AttributeDefault>} Attribute - Attribute definition
+ */
 
-import DefaultAttributes from './Default';
-
-const normalizeProductSets = (product) => {
-  const productSet = product.metafields?.wildfox?.product_set;
-  const productBundle = product.metafields?.wildfox?.bundle_product_ids;
-  if (productSet) {
-    return productSet.product_set;
-  }
-
-  if (productBundle) {
-    return productBundle.map((bundleItem) => ({
-      ...bundleItem,
-      quantity: bundleItem.qty,
-    }));
-  }
-
-  return undefined;
-};
-
-export default DefaultAttributes.concat([
-  /**
-   * @param {object} product - Product
-   * @returns {string} - Number of pieces for the product
-   */
-  ['pieces', (product) => (product.metafields?.wildfox?.quantity_units_pieces || '')],
-  /**
-   * @param {object} product - Product
-   * @returns {number} - The product's weight
-   */
-  ['net_weight', (product) => (parseFloat(product.metafields?.wildfox?.net_weight) || 0)],
-  /**
-   * @param {object} product - Product
-   * @returns {string} - The unit for the product's weight
-   */
-  ['weight_unit', (product) => (product.metafields?.wildfox?.weight_unit || 'LB')],
-  /**
-   * @param {object} product - Product
-   * @returns {boolean} Whether this product is variable weight or not
-   */
-  ['variable_weight', (product) => (!!product.metafields?.wildfox?.max_weight)],
-  /**
-   * Product's price per unit of weight, variable weights product store this info in
-   * a metafields. For fixed weight products we must calculate it
-   *
-   * @param {object} product - Product
-   * @returns {number} - The price per unit of this product
-   */
-  ['price_per_unit', (product) => Math.round(
-    parseFloat(product.metafields?.wildfox?.price_per_unit) * 100
-    || (product.price / parseFloat(product.net_weight)),
-  )],
-  /**
-   * @param {object} product - Product
-   * @returns {number} - The price to be displayed
-   */
-  ['display_price', (product) => {
-    if (product.variable_weight) {
-      return Math.round(product.net_weight * product.price_per_unit);
+/**
+ * Custom product attributes
+ *
+ * @type {Attribute[]}
+ */
+export default [
+  ['pieces', ''],
+  ['max_quantity', 0],
+  ['max_weight', 0],
+  ['min_weight', 0],
+  ['net_weight', 0],
+  ['product_set', null],
+  ['subtitle', ''],
+  ['reviews_average', 0],
+  ['reviews_count', 0],
+  ['weight_unit', 'LB'],
+  // Depends on net_weight, price
+  ['price_per_unit', ({ net_weight: netWeight, price }) => Math.round(price / netWeight)],
+  // Depends on max_weight
+  ['variable_weight', ({ max_weight: maxWeight }) => !!maxWeight],
+  // Depends on net_weight, price, price_per_unit, variable_weight
+  ['display_price', ({
+    net_weight: netWeight,
+    price,
+    price_per_unit: unitPrice,
+    variable_weight: variableWeight,
+    product_set: productSet,
+    selected_or_first_available_variant: variant,
+  }) => {
+    if (productSet && variant.meta?.wildfox?.product_set) {
+      const productSetInfo = JSON.parse(variant.meta.wildfox.product_set);
+      return productSetInfo.display_price;
     }
-
-    return product.price;
+    return (variableWeight ? Math.round(netWeight * unitPrice) : price);
   }],
-  /**
-   * @param {object} product - Product
-   * @returns {string} - The subtitle for this product
-   */
-  ['subtitle', (product) => (product.metafields?.wildfox?.product_sub)],
-  ['max_quantity', (product) => parseInt(product.metafields?.wildfox?.max_quantity, 10)],
-  ['product_set', normalizeProductSets],
-  ['reviews_average', ({ metafields: { yotpo = {} } }) => parseFloat(yotpo.reviews_average) || 0],
-  ['reviews_count', ({ metafields: { yotpo = {} } }) => parseInt(yotpo.reviews_count, 10) || 0],
-]);
+  ['tracking_data', null],
+];

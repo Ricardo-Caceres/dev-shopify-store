@@ -1,0 +1,170 @@
+.main-nav {
+  min-width: fit-content;
+
+  @include mq($until: laptop) {
+    background: $color-white;
+    position: fixed;
+    z-index: 1002;
+    top: 0;
+    right: 0;
+    height: 100%;
+    width: 100%;
+    max-width: 425px;
+    overflow: hidden;
+    transform: translateX(100%);
+    transition: $transition transform;
+  }
+
+  @include mq($from: laptop) {
+    grid-area: mainNav;
+    display: flex;
+    margin-left: 10px;
+    height: 100%;
+  }
+
+  &--active {
+    @include mq($until: laptop) {
+      transform: translateX(0);
+    }
+  }
+
+  &--current {
+    @include mq($until: laptop) {
+      overflow-y: auto;
+    }
+  }
+}
+
+.main-nav__mobile-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+
+  @include mq($from: laptop) {
+    display: none;
+  }
+}
+
+.main-nav__mobile-icon {
+  @include buttonReset;
+  width: 30px;
+  height: 30px;
+
+  path {
+    fill: $color-primary;
+  }
+}
+
+.main-nav__account-link {
+  display: flex;
+  align-items: center;
+  font-weight: 300;
+  text-decoration: none;
+}
+
+.main-nav__account-link-icon {
+  height: 25px;
+  width: 25px;
+}
+
+.main-nav__account-link-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.main-nav__account-link-subtitle {
+  font-size: 0.625rem;
+}
+
+.main-nav__account-link-title {
+  font-size: 0.75rem;
+}
+
+.main-nav__level1 {
+  list-style: none;
+  margin: 0;
+  padding: 0 10px 20px;
+
+  @include mq($from: laptop) {
+    display: flex;
+    padding: 0;
+  }
+}
+
+.main-nav__item-level1 {
+  & + & {
+    @include mq($until: laptop) {
+      margin-top: 10px;
+    }
+  }
+
+  &--desktop-hidden {
+    @include mq($from: laptop) {
+      display: none;
+    }
+  }
+}
+
+.main-nav__link-level1 {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  text-decoration: none;
+  text-align: center;
+
+  @include mq($until: laptop) {
+    border: 2px solid $color-secondary;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  @include mq($from: laptop) {
+    height: 100%;
+  }
+}
+
+.main-nav__level1-icon {
+  height: 30px;
+  width: 30px;
+
+  @include mq($from: laptop) {
+    display: none;
+  }
+
+  path {
+    fill: $color-primary;
+  }
+}
+
+.main-nav__link-level1-text {
+  font-weight: 500;
+  text-transform: uppercase;
+
+  @include mq($until: laptop) {
+    font-size: 1.125rem;
+    font-family: $font-heading;
+    font-weight: 700;
+  }
+
+  @include mq($from: laptop) {
+    border: 1px solid transparent;
+  }
+
+  .main-nav__link-level1:hover & {
+    @include mq($from: laptop) {
+      border-bottom: 1px solid;
+    }
+  }
+}
+
+.main-nav__level1-description {
+  font-size: 0.688rem;
+  font-weight: 300;
+  margin-top: 5px;
+
+  @include mq($from: laptop) {
+    display: none;
+  }
+}

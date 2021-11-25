@@ -1,0 +1,9 @@
+{% comment %}
+Sets up webpack's public path to use Shopify's CDN asset URL
+{% endcomment %}
+
+{% capture file %}{{ 'layout.theme.js' | asset_url }}{% endcapture %}
+{% assign assetsPath = file | split: 'layout.theme.js' | first %}
+<script>
+  window.__webpack_public_path__ = "{{ assetsPath }}";
+</script>

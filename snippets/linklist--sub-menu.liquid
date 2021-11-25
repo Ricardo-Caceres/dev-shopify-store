@@ -1,0 +1,42 @@
+{%- assign link_arr = linklist.title | split: '::' -%}
+
+<div class="mega-nav__collection-nav">
+  <div class="mega-nav__collection-title" @click.stop="openSubmenu">
+    <div class="mega-nav__collection-nav-icon">
+      {% render 'icons', icon: link_arr[1] %}
+    </div>
+
+    <a href="{{ linklist.url }}" class="mega-nav__link-level2" title="{{ link_arr[0] }}">{{ link_arr[0] }}</a>
+
+    {% unless customer %}
+      {% if forloop.first and link_arr[2] == 'featured' %}
+        <a href="/account" class="mega-nav__featured-nav-cta">Log In</a>
+      {% endif %}
+    {% endunless %}
+
+    <div class="mega-nav__submenu-button site-header__icon">
+      {% render 'icons', icon: 'chevron-right' %}
+    </div>
+  </div>
+
+  <div class="mega-nav__submenu">
+    <div class="mega-nav__mobile-header">
+      <div class="site-header__icon" @click.stop="closeSubmenu">
+        {% render 'icons', icon: 'chevron-left' %}
+      </div>
+
+      <div class="mega-nav__mobile-header-title">{{ link_arr[0] }}</div>
+
+      <div class="site-header__icon" @click="toggleMobileNav(false)">
+        {% render 'icons', icon: 'x' %}
+      </div>
+    </div>
+    <ul class="mega-nav__submenu-list">
+      {% for level3Links in linklist.links %}
+        <li class="mega-nav__item-level3">
+          <a href="{{ level3Links.url }}" class="mega-nav__link-level3" title="{{ level3Links.title }}">{{ level3Links.title }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>

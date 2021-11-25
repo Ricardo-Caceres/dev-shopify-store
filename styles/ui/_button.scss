@@ -1,114 +1,187 @@
 button,
-input[type="button"],
-input[type="submit"],
-input[type="reset"] {
-  appearance: none;
-  border: none;
-  font-family: $font-body;
+input {
+  &[type="button"],
+  &[type="submit"],
+  &[type="reset"] {
+    &:not([class]) {
+      @include button;
+    }
+  }
 }
 
-.button {
-  background: $color-primary;
-  border: 0.125em solid $color-primary;
-  border-radius: 1.563em;
-  color: white;
-  cursor: pointer;
-  display: inline-block;
-  font-size: 0.938rem;
-  font-weight: 500;
-  line-height: 1;
-  padding: 1em 1.333em;
-  text-decoration: none;
-  transition: color $transition, background-color $transition, border-color $transition;
+.action {
+  @include button;
+  position: relative;
 
-  &:hover,
-  &:focus {
-    background-color: $color-white;
-    color: $color-primary;
+  &--secondary,
+  &--secondary--light {
+    background-color: transparent;
+    border-color: $color-primary;
+    color: $color-accent;
+    fill: $color-accent;
+
+    &:hover,
+    &:focus {
+      background: $color-primary;
+    }
   }
 
-  &:disabled {
-    background: mix($color-primary, $color-white);
-    border-color: mix($color-primary, $color-white);
-    cursor: not-allowed;
-    pointer-events: none;
-  }
-
-  &--inverted {
-    background-color: $color-primary;
+  &--primary--light,
+  &--secondary--light {
     border-color: $color-white;
 
     &:hover,
     &:focus {
-      background-color: $color-white;
-      color: $color-primary;
-    }
-  }
-
-  &--secondary {
-    background: $color-white;
-    color: $color-primary;
-
-    &:hover,
-    &:focus {
-      background-color: $color-primary;
-      color: $color-white;
-    }
-
-    &:disabled {
-      border-color: mix($color-primary, $color-white);
-      color: mix($color-primary, $color-white);
-    }
-  }
-
-
-  &--secondary-inverted {
-    background-color: $color-white;
-    color: $color-primary;
-
-    &:hover,
-    &:focus {
-      background-color: $color-primary;
+      background: $color-white;
       border-color: $color-white;
+      color: $color-red;
+    }
+  }
+
+  &--primary--light {
+    &:hover,
+    &:focus {
+      color: $color-text;
+      fill: $color-text;
+    }
+  }
+
+  &--primary--ghost {
+    background-color: transparent;
+    color: $color-primary;
+    fill: $color-primary;
+
+    &:hover,
+    &:focus {
+      background-color: $color-primary;
       color: $color-white;
+      fill: $color-white;
+    }
+  }
+
+  &--feature,
+  &--feature--light {
+    background: transparent;
+    color: $color-accent;
+    border-color: $color-primary;
+
+    &:hover,
+    &:focus {
+      background: $color-primary;
+    }
+  }
+
+  &--feature--light {
+    border-color: $color-white;
+
+    &:hover,
+    &:focus {
+      background: $color-white;
+    }
+  }
+
+  &--subscription {
+    color: $color-white;
+    background: $gradient-button;
+    border-color: $color-accent-prime;
+    border-radius: 0.25rem;
+
+    &:hover,
+    &:focus {
+      background: $gradient-button;
+      border-color: $color-accent-prime;
     }
   }
 
   &--tertiary {
-    background: $color-secondary;
-    border-color: $color-secondary;
+    display: inline-block;
+    margin: 1rem;
     color: $color-white;
-
-    &:hover,
-    &:focus {
-      background-color: $color-white;
-      color: $color-secondary;
-    }
+    background: $gradient-button--dark;
+    font-size: 0.75rem;
+    padding: 0.95rem;
+    border: 1px solid $color-black;
+    box-shadow: 0 0.25rem 0.25rem rgba($color-black, 0.1);
+    border-radius: 0.25rem;
+    text-transform: uppercase;
+    line-height: 1.5;
   }
 
-  &--tertiary-inverted {
-    background-color: $color-secondary;
-    border-color: $color-white;
+  &--info {
+    border-radius: 0.25rem;
 
+    &,
     &:hover,
-    &:focus {
-      color: $color-secondary;
+    &:focus,
+    &:active {
+      background: $gradient-button--white;
+      color: $color-greyish-brown;
+      border: 1px solid $color-background;
     }
   }
 }
 
-%cart-flyout-cta {
-  display: block;
-  cursor: pointer;
-  text-decoration: none;
-  font-size: 0.938em;
-  border-radius: 1.7em;
-  padding: 0.867em 2.667em;
-  color: $color-white;
-  background-color: $color-primary;
-  font-weight: 500;
+.action__icon {
+  position: absolute;
+  top: 0;
+  left: 0.75rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 100%;
+  background: $color-white;
+  fill: $color-text;
+  transform: translateY(-50%);
+}
 
-  &:hover {
-    background-color: darken($color-primary, 10%);
+.text-input {
+  ~ label {
+    position: absolute;
+    top: 50%;
+    left: 0;
   }
+
+  &:focus ~ label,
+  &.has-content ~ label {
+    top: 5px;
+    font-size: 11px;
+    transition: 0.2s ease-in-out;
+  }
+}
+
+.input-group {
+  position: relative;
+  padding-top: 1.25rem;
+  margin-bottom: 1.25rem;
+
+  input,
+  select {
+    font-size: inherit;
+    padding: 3px 0;
+    width: 100%;
+    border: none;
+    border-bottom: solid 1px $color-primary;
+  }
+
+  label {
+    transition: 0.2s ease-in-out;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  .select-wrapper {
+    &::after {
+      margin: 0;
+    }
+  }
+}
+
+.select-wrapper {
+  label {
+    top: -1.25rem;
+    font-size: small;
+  }
+}
+
+.visually-hidden{
+  display: none;
 }

@@ -1,0 +1,39 @@
+<article class="product-tile" :class="{
+    'availability--in-stock': product.available,
+    'availability--out-of-stock': !product.available,
+    'price--sale': product.compare_at_price_min > product.price_min,
+    'price--regular': product.compare_at_price_min <= product.price_min,
+    'price--varies': product.price_varies,
+    'price--same': !product.price_varies,
+    'product-tile--gallery': galleryImages.length > 1,
+    'product-tile--show-alt-image': isAlternateImageShown
+  }"
+  v-touch:swipe.left="showAlternateImage"
+  v-touch:swipe.right="hideAlternateImage"
+  :data-insights-object-id="product.objectID"
+  :data-insights-position="index"
+  :data-insights-query-id="queryID"
+  :data-insights-index="algoliaIndexName"
+>
+  <div class="product-tile__gallery">
+    <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails">
+      <div class="product-tile__gallery-wrapper">
+        <ul class="product-tile__gallery-track">
+          <li class="product-tile__gallery-image" v-for="image in galleryImages">
+            <responsive-image :image-data="{ ...image, width: 2048 }" max-size="500x500" crop="center"></responsive-image>
+          </li>
+          <span v-if="!galleryImages.length">
+            {{ 'product-1' | placeholder_svg_tag }}
+          </span>
+        </ul>
+      </div>
+      <div v-if="newProduct" class="badge badge--new-product"><span class="badge__name">{{ 'products.product_details.badges.new' | t }}</span></div>
+      <div v-if="badge" class="badge" :class="`badge--${ $options.filters.handleize(badge) }`"><span class="badge__name" v-text="badge"></span></div>
+    </a>
+    <ul class="product-tile__dots" v-if="galleryImages.length > 1 && isTouch">
+      <li role="presentation"><button type="button" role="tab" @click="hideAlternateImage">1</button></li>
+      <li role="presentation"><button type="button" role="tab" @click="showAlternateImage">2</button></li>
+    </ul>
+  </div>
+  {% render 'vue-product-tile__footer' %}
+</article>

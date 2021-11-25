@@ -1,31 +1,55 @@
-.site-header .linklist {
+/* stylelint-disable selector-max-class */
+/* stylelint-disable selector-max-combinators */
+/* stylelint-disable selector-max-specificity */
+
+.linklist--main-menu {
   ul {
     @include ul--discrete;
   }
 
   .linklist__links {
-    display: flex;
-    align-items: center;
-    font-size: 0.875em;
-    margin: 0 -1em;
+    &--level1 {
+      @include mq($from: tablet) {
+        align-items: center;
+        display: flex;
+        justify-content: center;
+      }
+    }
 
-    @include mq($from: laptop) {
-      padding-left: 1.5em;
-      margin: 0;
+    &--level2 {
+      position: absolute;
+      top: calc(100% - 1em);
+      left: 0;
+      display: none;
+      justify-content: center;
+      align-items: start;
+      grid-template-rows: repeat(10, auto);
+      grid-auto-flow: column;
+      width: 100%;
+      background: $color-white;
+      box-shadow: 0 2px 2px $color-black;
+
+      > .link--has-children {
+        grid-row: 1 / span 10;
+      }
+    }
+
+    &--level3 {
+      display: block;
+      padding-top: 1em;
+    }
+  }
+
+  .link--has-children {
+    &:hover {
+      > .linklist__links--level2 {
+        display: grid;
+      }
     }
   }
 
   .link {
-    margin: 0.5em 1em;
-
-    &__anchor {
-      color: $color-white;
-      text-decoration: none;
-      text-transform: uppercase;
-
-      &:hover {
-        text-decoration: underline;
-      }
-    }
+    display: inline-block;
+    padding: 1em;
   }
 }

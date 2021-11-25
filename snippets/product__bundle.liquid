@@ -1,0 +1,33 @@
+{%- liquid
+assign bundle_items = blank
+if product_meta.bundle
+  assign bundle_items = product_meta.bundle
+  assign pieces = product_meta.pieces
+  assign bundle_items = bundle_items | split: ';;'
+elsif product_meta.product_set
+  assign bundle_items = product_meta.product_set.product_set | map: "title"
+  assign pieces = product_meta.product_set.pieces
+endif
+-%}
+
+{%- unless bundle_items == blank -%}
+  <div class="product-bundle" :class="{ 'product-bundle--open': bundleOpen }">
+    <h3 class="product-bundle__heading">
+      <button type="button" class="product-bundle__toggle" @click="bundleOpen = !bundleOpen">
+        {%- render 'icons' with 'box' as icon -%}
+        <span class="product-bundle__copy">{{ 'products.bundle.heading' | prepend: lang_var | t }}</span>
+        {%- if pieces != blank -%}
+          <span class="product-bundle__pieces">&nbsp;{{ 'products.bundle.pieces' | prepend: lang_var | t: pieces: pieces }}</span>
+        {%- endif -%}
+        <span class="product-bundle__chevron">
+          {%- render 'icons' with 'chevron-down' as icon -%}
+        </span>
+      </button>
+    </h3>
+    <slide-up-down :active="bundleOpen || !$mq.tablet" :duration="400" tag="ul">
+      {%- for item in bundle_items -%}
+        <li class="product-bundle__item">{{ item }}</li>
+      {%- endfor -%}
+    </slide-up-down>
+  </div>
+{%- endunless -%}

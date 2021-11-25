@@ -1,15 +1,17 @@
-{% if order.cancelled %}
-  {{ 'customer.account.orders.canceled' | t }}
-{% elsif order.financial_status == 'refunded' %}
-  {{ 'customer.account.orders.refunded' | t }}
-{% elsif order.fulfillment_status == 'unfulfilled' %}
-  {{ 'customer.account.orders.in_progress' | t }}
-{% elsif order.fulfillment_status == 'fulfilled' %}
-  {% unless order.attributes.order_state == blank %}
-    {{ order.attributes.order_state | handleize | prepend: 'customer.account.orders.' | t }}
-  {% else %}
-    {{ 'customer.account.orders.delivered' | t }}
-  {% endunless %}
-{% else %}
-  {{ order.fulfillment_status_label }}
-{% endif %}
+{%- liquid
+if order.cancelled
+  echo 'customer.order.status_canceled' | t
+elsif order.financial_status == 'refunded'
+  echo 'customer.order.status_refunded' | t
+elsif order.fulfillment_status == 'unfulfilled'
+  echo 'customer.order.status_in_progress' | t
+elsif order.fulfillment_status == 'fulfilled'
+  unless order.attributes.order_state == blank
+    echo order.attributes.order_state
+  else
+    echo 'customer.order.status_delivered' | t
+  endunless
+else
+  echo order.fulfillment_status_label
+endif
+-%}

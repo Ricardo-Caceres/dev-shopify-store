@@ -1,10 +1,11 @@
 <script type="text/x-template" id="checkout-navigation-template">
-  <ul class="breadcrumbs">
+  <ul class="checkout-steps">
     <li
       v-for="(step, index) in steps"
-      :class="['breadcrumb', { 'breadcrumb--current': stepIndex === index }, { 'breadcrumb--completed': step.completed }]"
+      :class="['checkout-steps__step', { 'checkout-steps__step--current': stepIndex === index }, { 'checkout-steps__step--completed': step.completed }]"
     ><button
         type="button"
+        class="checkout-steps__button"
         role="navigation"
         v-text="step.header"
         :disabled="step.disabled"

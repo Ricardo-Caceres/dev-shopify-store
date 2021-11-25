@@ -1,49 +1,106 @@
-(function(theme) {
+import Bugsnag from '@bugsnag/js';
+import CheckoutCustomer from '../components/CheckoutCustomer';
+import CheckoutInventory from '../components/CheckoutInventory';
+import CheckoutItems from '../components/CheckoutItems';
+import CheckoutNavigation from '../components/CheckoutNavigation';
+import CheckoutRepository from '../objects/Checkout/Repository';
+import CheckoutShipping from '../components/CheckoutShipping';
+import CheckoutTotals from '../components/CheckoutTotals';
+import FulfillmentSummary from '../components/CheckoutFulfillmentSummary';
+import Modal from '../components/Modal';
+import OrderSummary from '../components/OrderSummary';
+import OrderSummaryToggle from '../components/OrderSummaryToggle';
+import SubscriptionInfo from '../components/CheckoutSubscriptionInfo';
+import CustomerRepository from '../objects/Customer/Repository';
+import getMinDeliveryPrice from '../utilities/getMinDeliveryPrice';
+import DeliveryProblems from '../components/CheckoutDeliveryProblem';
 
-  const { checkout, settings } = theme;
-  const url = new URL(window.location.href);
-  const requestedStep = parseInt(url.searchParams.get('step'), 10) || 0;
+const url = new URL(window.location.href);
+const requestedStep = parseInt(url.searchParams.get('step'), 10) || 0;
 
-  const data = {
-    checkout: checkout,
-    deliveryCost: checkout.customer ? settings.member_shipping_price : settings.shipping_price,
-    inventoryProblems: [],
-    inventoryPromise: null,
-    inventoryDetails: {
-      fulfillmentType: '',
-      address: null,
-    },
+const checkout = CheckoutRepository.getCheckout();
+const customer = CustomerRepository.getCustomer();
+
+const {
+  routes: { cartUrl },
+  settings,
+  checkout: { is_payment_update_page: isPaymentUpdatePage },
+} = window.theme;
+const {
+  shipping_price: deliveryCost,
+} = settings;
+const { Checkout: ShopifyCheckout = {} } = window.Shopify;
+const checkoutComplete = ShopifyCheckout.page === 'thank_you' || ShopifyCheckout.isOrderStatusPage;
+const { settings: { subscriptionProducts } } = window.theme;
+
+if (!checkout.attributes.user_location) {
+  checkout.attributes.user_location = customer.location;
+}
+if (!checkout.attributes.store_id && customer.store) {
+  checkout.attributes.store_id = customer.store.id;
+}
+if ((!checkout.attributes.user_location
+    || !Number(checkout.attributes.store_id))
+     && !isPaymentUpdatePage) {
+  window.location.href = cartUrl;
+}
+
+/**
+ * Checkout instance options
+ *
+ * @type {object}
+ */
+export default {
+  name: 'Checkout',
+  components: {
+    CheckoutCustomer,
+    CheckoutInventory,
+    CheckoutItems,
+    CheckoutNavigation,
+    CheckoutShipping,
+    CheckoutTotals,
+    DeliveryProblems,
+    FulfillmentSummary,
+    Modal,
+    OrderSummary,
+    OrderSummaryToggle,
+    SubscriptionInfo,
+  },
+  data: {
+    checkout,
+    customer,
+    deliveryCost,
     showSummary: false,
+    inventoryModalOpen: false,
     stepIndex: 0,
     steps: [
       {
         key: 'customer',
-        header: 'Inicia sesión/Crea tu cuenta',
-        footer: 'Inicia sesión/Crea tu cuenta',
-        completed: Boolean(checkout.customer) || requestedStep > 0,
-        disabled: Boolean(checkout.customer) && checkout.customer.has_account,
-        action: null
+        header: 'Login / Sign Up',
+        footer: 'Login / Sign Up',
+        completed: Boolean(customer.id) || requestedStep > 0,
+        disabled: Boolean(customer.id) && customer.has_account,
+        action: null,
       },
       {
         key: 'shipping',
-        header: 'Tu pedido',
-        footer: 'Envío',
-        completed: Shopify.Checkout,
-        disabled: !checkout.customer || Shopify.Checkout && (Shopify.Checkout.page === 'thank_you' || Shopify.Checkout.isOrderStatusPage),
-        action: null
+        header: 'Get your order',
+        footer: 'Shipping',
+        completed: ShopifyCheckout.page,
+        disabled: !(customer.id) || checkoutComplete,
+        action: null,
       },
       {
         key: 'payment',
-        header: 'Pago',
-        footer: 'Pago',
-        completed: Shopify.Checkout && (Shopify.Checkout.page === 'thank_you' || Shopify.Checkout.isOrderStatusPage),
-        disabled: !Shopify.Checkout || Shopify.Checkout.page === 'thank_you' || Shopify.Checkout.isOrderStatusPage,
-        action: null
-      }
+        header: 'Payment',
+        footer: 'Payment',
+        completed: checkoutComplete,
+        disabled: !checkoutComplete,
+        action: null,
+      },
     ],
-  };
-
-  const computed = {
+  },
+  computed: {
     currentStep() {
       return this.steps[this.stepIndex];
     },
@@ -54,102 +111,114 @@
       return this.stepIndex + 1 < this.steps.length ? this.steps[this.stepIndex + 1] : null;
     },
     currentStepComponent() {
-      return this.currentStep && this.$options.components['checkout-' + this.currentStep.key] ? 'checkout-' + this.currentStep.key : false;
+      return `checkout-${this.currentStep.key}`;
     },
     currentStepProperties() {
       let props = [];
-      let sharedProps = [
-        { customer: this.checkout.customer},
-        { nextStep: this.nextStep }
+      const sharedProps = [
+        { customer: this.customer },
+        { nextStep: this.nextStep },
+        { subscriptionStatus: this.subscriptionStatus },
       ];
-      if (this.currentStep.key == 'shipping') {
+      if (this.currentStep.key === 'shipping') {
         props = [
           { attributes: this.checkout.attributes },
-          { initialStore: this.store },
           { lineItems: this.checkout.line_items },
-          { minOrder: this.checkout.min_order },
-          { shippingPrice: this.shippingPrice },
+          { minOrder: getMinDeliveryPrice(settings, customer.store) },
           { subtotalPrice: this.subtotalPrice },
+          { subtotalForDelivery: this.subtotalForDelivery },
         ];
       }
       return sharedProps.concat(props);
     },
     shippingPrice() {
-      return this.deliveryCost;
+      return this.checkout.shipping_price || 0;
+    },
+    /**
+     * Retrieve discounts applied to the shipping price
+     *
+     * @returns {object[]} - Shipping discounts
+     */
+    shippingDiscounts() {
+      return this.checkout.discount_applications
+        .filter((discount) => discount.target_type === 'shipping_line'
+          && discount.total_allocated_amount > 0);
+    },
+    lineItemPercentageDiscounts() {
+      return this.checkout.discount_applications
+        .filter((discount) => discount.target_type === 'line_item'
+          && discount.total_allocated_amount > 0 && discount.value_type === 'percentage');
     },
     subtotalPrice() {
-      return this.checkout.line_items.reduce((sum, item) => sum + this.getItemPrice(item) * item.quantity, 0);
+      return this.checkout.line_items.reduce((sum, item) => (
+        sum + this.getItemPrice(item) * item.quantity
+      ), 0);
+    },
+    subtotalForDelivery() {
+      const cartItemsLessMembership = this.checkout.line_items
+        .filter((item) => !settings.subscriptionProducts.includes(item.product.handle));
+      return cartItemsLessMembership.reduce((sum, item) => (
+        sum + this.getItemPrice(item) * item.quantity
+      ), 0);
+    },
+    partialPrice() {
+      return this.checkout.total_price - this.checkout.line_items_subtotal_price
+        + this.subtotalPrice;
     },
     totalPrice() {
-      return this.checkout.total_price - this.checkout.line_items_subtotal_price + this.subtotalPrice;
+      if (this.lineItemPercentageDiscounts.length > 0) {
+        return this.totalPricePercentageDiscount;
+      }
+      return this.partialPrice;
     },
-    store() {
-      return JSON.parse(this.checkout.attributes.store.replace(/&quot;/g,'"'));
-    }
-  };
-
-  const watch = {
+    totalPricePercentageDiscount() {
+      return this.lineItemPercentageDiscounts.reduce((sum, discount) => (
+        sum + this.percentageDiscount(discount)
+      ), this.partialPrice);
+    },
+    subscriptionInCart() {
+      return this.checkout.line_items.some(
+        (item) => subscriptionProducts.includes(item.product.handle),
+      );
+    },
+    subscriptionStatus() {
+      return !!(this.customer.membership_tier || this.subscriptionInCart);
+    },
+    subscriptionServed() {
+      return !this.customer.store || this.customer.store.subscription_eligible;
+    },
+    isLocal() {
+      return this.checkout.attributes.window_fulfillment_type === 'local';
+    },
+  },
+  watch: {
     stepIndex(step, oldStep) {
       if (oldStep === 2) {
         window.location.href = `/pages/checkout?step=${step}`;
       }
-    }
-  };
-
-  const created = function() {
-    this.stepIndex = this.steps.findIndex(step => !step.completed);
+    },
+  },
+  created() {
+    this.stepIndex = this.steps.findIndex((step) => !step.completed);
     this.$on('go-to-step', (step) => this.onChangeStep(step));
-  };
-
-  const methods = {
+    Bugsnag.leaveBreadcrumb('Checkout Loaded', {
+      user_location: checkout.attributes.user_location,
+    }, 'log');
+  },
+  methods: {
     onChangeStep(step) {
-      let stepIndex = this.steps.findIndex(s => s.key === step);
+      const stepIndex = this.steps.findIndex((s) => s.key === step);
       this.steps[stepIndex].action ? this.steps[stepIndex].action() : this.stepIndex = stepIndex;
     },
-    checkInventory(address, fulfillmentType, promise) {
-      const storeId = address.store.id;
-
-      this.inventoryDetails.address = address;
-      this.inventoryDetails.fulfillmentType = fulfillmentType;
-      this.inventoryPromise = promise;
-      this.inventoryPromise.then(() => {
-        const params = { attributes: { store_id: storeId } };
-        if (this.inventoryProblems.length) {
-          params.updates = this.inventoryProblems.reduce((updates, item) => ({ ...updates, [item.key]: item.quantity }), {});
-        }
-        const update = $.post('/cart/update.js', params, null, 'json');
-        if (this.inventoryProblems.length) {
-          update.done(() => window.location.href = `/pages/checkout?step=1`);
-        }
-        return update;
-      }).always(() => {
-        this.inventoryProblems = [];
-        this.inventoryPromise = null;
-      });
-      return $.ajax({
-        url: '/apps/meat-me/product_availability',
-        type: 'get',
-        data: {
-          store_id: storeId
-        }
-      }).then((data) => {
-        const inventory = data.inventory.reduce((inventory, product) => ({ ...inventory, [product.product_id]: product }), {});
-        this.inventoryProblems = this.checkout.line_items.filter(item => {
-          const quantities = item.properties?._bundle_product_ids ? JSON.parse(item.properties._bundle_product_ids).map(item => ({ ...item, quantity: (item.qty || item.quantity) })) : [item];
-          return quantities.some(({ product_id, quantity }) => !(product_id in inventory && quantity <= inventory[product_id].quantity));
-        }).map(item => ({ ...item, quantity: item.product_id in inventory ? inventory[item.product_id].quantity : 0 }));
-        if (!this.inventoryProblems.length) {
-          promise.resolve();
-        };
-      });
-    },
     getItemPrice(item) {
-      return Number(item.properties._display_price || item.final_price);
-    }
-  };
+      const { _price: displayPrice } = item.properties;
+      return Number(displayPrice || item.final_price);
+    },
+    percentageDiscount(discount) {
+      const percentage = discount.value / 100;
+      const subtotalDiscount = this.subtotalPrice * percentage;
 
-  document.querySelectorAll('[data-vue="checkout"]').forEach(el => {
-    new Vue({ el, data, computed, watch, created, methods });
-  });
-
-})(window.theme);
+      return discount.total_allocated_amount - subtotalDiscount;
+    },
+  },
+};

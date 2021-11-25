@@ -1,0 +1,17 @@
+{%- assign class_name = ' membership-zip' -%}
+{%- if modifier != blank -%}
+  {%- assign class_name = class_name | append: '--' | append: modifier | prepend: class_name -%}
+{%- endif -%}
+
+<div class="{{- class_name -}}">
+  <h2 class="membership-zip__heading">{{ "membership_tiers.zip_picker.title" | t }}</h2>
+  <p class="membership-zip__subheading">{{ "membership_tiers.zip_picker.subtitle" | t }}</p>
+  <div class="membership-zip__picker">
+    <div class="membership-zip__picker-code" v-text="customer.location"></div>
+    <button @click.prevent="openTradeModal" class="action action--tertiary membership-zip__picker-button">
+      {{ 'hiw.delivery.header.zip_button' | t }}
+    </button>
+  </div>
+  <p v-if="isWidgetDisabled && !isZipServed" class="membership-zip__notice">{{ "membership_tiers.zip_picker.not_served" | t }}</p>
+  <p v-else-if="isWidgetDisabled" class="membership-zip__notice">{{ "membership_tiers.zip_picker.already_subscribed" | t }}</p>
+</div>

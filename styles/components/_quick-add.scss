@@ -1,0 +1,39 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.quick-add__atc, .quick-add__atc--secondary {
+  @include button;
+  background: linear-gradient(180deg, #64615D 0%, $color-primary 6.25%, #181818 100%);
+  border: 1px solid $color-black;
+  box-shadow: 0 4px 4px rgba($color-black, 0.1);
+  border-radius: 4px;
+  min-height: 34px;
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+
+  @include mq($from: tablet) {
+    min-height: 44px;
+  }
+
+  &:disabled {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(100, 97, 93, 0.5) 0%, rgba(61, 57, 53, 0.5) 6.25%, rgba(24, 24, 24, 0.5) 100%);
+    border: 0;
+  }
+}
+
+.quick-add__atc--secondary {
+
+  &,
+  &:hover,
+  &:focus,
+  &:active {
+    background: $gradient-button--white;
+    color: $color-greyish-brown;
+    border: 1px solid $color-background;
+  }
+
+  @include mq($from: tablet) {
+    width: 11rem;
+    max-width: fit-content;
+  }
+}

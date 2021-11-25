@@ -1,0 +1,68 @@
+{%- liquid
+  if nosto_enabled != true
+    assign nosto_enabled = false
+  endif
+-%}
+
+<div class="section__slider" :class="{ 'section__slider--nosto': {{nosto_enabled}} }">
+  <div class="section__header">
+    {%- render 'slider__arrows', id: slide_id -%}
+    <i class="section__icon">
+      {%- render 'icons' icon: section_icon -%}
+    </i>
+    <div class="section__flex-wrapper">
+      {%- if nosto_enabled -%}
+        <h2 class="section__heading" v-if="title" v-text="title"></h2>
+        <h2 class="section__heading" v-else>{{- heading -}}</h2>
+      {%- elsif heading -%}
+        <h2 class="section__heading">{{- heading -}}</h2>
+      {%- endif -%}
+      {% if button_text != blank and button_link != blank and nosto_enabled == false  %}
+        {%- render 'vue-nosto--suggestions-button' with
+          button_style: button_style,
+          button_link: button_link,
+          button_icon: button_icon,
+          button_text: button_text
+        -%}
+      {% endif %}
+    </div>
+
+  </div>
+  <div class="slider"
+    is="tiny-slider"
+    v-if="products.length > 0"
+    :autoplay="false"
+    :autoplay-timeout="{{ section.settings.autoplay_speed | times: 1000 }}"
+    :controls="true"
+    :controls-container="'{{ slide_id | prepend: '#arrows_' }}'"
+    :items="2"
+    :loop="false"
+    :nav="{{nosto_enabled}}"
+    :gutter="16"
+    :touch="true"
+    :responsive="{ 640: { items: 2.5 }, 960: { items: 4 }, 1440: { items: 6 } }"
+  >
+    <product-tile
+      v-for="(product, index) in products"
+      :key="product.id"
+      :product="product"
+      :index="index + 1"
+      inline-template
+    >
+      {% render 'vue-product-tile--featured' %}
+    </product-tile>
+  </div>
+  {% if suggestions_title != blank %}
+    <h2 class="button__heading">
+      {{ suggestions_title }}
+    </h2>
+    {% if button_text != blank and button_link != blank and nosto_enabled == true  %}
+      {%- render 'vue-nosto--suggestions-button' with
+        button_style: button_style,
+        button_link: button_link,
+        button_icon: button_icon,
+        button_text: button_text
+      -%}
+    {% endif %}
+  {% endif %}
+</div>
