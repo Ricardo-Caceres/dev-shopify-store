@@ -4,7 +4,7 @@
   </div>
   {%- for block in section.blocks -%}
     {%- if block.settings.placement_id != blank -%}
-      <section class="recommendations is-hidden" ref="{{ block.settings.placement_id }}">
+      <section class="recommendations recommendations__pre-checkout is-hidden" ref="{{ block.settings.placement_id }}">
         <nosto-slider
           placement-id="{{ block.settings.placement_id }}"
           v-cloak
@@ -13,22 +13,24 @@
         >
           <div class="recommendations__wrapper">
             {%- if block.settings.title != blank -%}
-              <h1 class="recommendations__title">{{ block.settings.title }}</h1>
+              <h1 class="recommendations__center-title">{{ block.settings.title }}</h1>
             {%- else -%}
-              <h1 class="recommendations__title" v-text="title"></h1>
+              <h1 class="recommendations__center-title" v-text="title"></h1>
             {%- endif -%}
-            <div class="recommendations__arrows">
-              <div class="prev" ref="jsNostoCollectionPrev"></div>
-              <div class="next" ref="jsNostoCollectionNext"></div>
-            </div>
-            <div class="recommendations__slider" ref="jsNostoCollection">
-              <product-nosto-tile
-                v-for="product in products"
-                :product="product"
-                :key="product.id"
-                :is_cart_flyout_action_off="true"
-              >
-              </product-nosto-tile>
+            <div class="recommendations__slider">
+              <div class="recommendations__arrows">
+                <div class="prev" ref="jsNostoCollectionPrev"></div>
+                <div class="next" ref="jsNostoCollectionNext"></div>
+              </div>
+              <div class="recommendations__nosto-tile" ref="jsNostoCollection">
+                <product-nosto-tile
+                  v-for="product in products"
+                  :product="product"
+                  :key="product.id"
+                  :is_cart_flyout_action_off="true"
+                >
+                </product-nosto-tile>
+              </div>
             </div>
           </div>
         </nosto-slider>

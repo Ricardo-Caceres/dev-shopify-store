@@ -4,6 +4,10 @@
   padding: 1.65em 0;
   margin: 3.75em 0 2.5em;
 
+  &__pre-checkout {
+    background: $color-white
+  }
+
   @include mq($from: tablet) {
     padding: 3em 0 2.5em;
   }
@@ -49,6 +53,18 @@
     @include mq($from: laptop) {
       font-size: 1.625em;
       margin: 0 0 0.8em 0.685em;
+    }
+  }
+
+  &__center-title {
+    text-align: center;
+    font-size: 1.25em;
+    margin-bottom: 0.8em;
+    text-transform: uppercase;
+    font-family: "Oswald", sans-serif;
+
+    @include mq($from: laptop) {
+      font-size: 1.625em;
     }
   }
 
