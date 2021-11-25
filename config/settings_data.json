@@ -59,7 +59,7 @@
       "header__logo": {
         "type": "header__logo",
         "settings": {
-          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-white.svg?575"
+          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-navidad_2.svg?v=1637685684"
         }
       },
       "section--header-menus": {
@@ -163,16 +163,16 @@
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "Todo lo que necesitas para tu asado lo encuentras en  meatme®",
+              "heading": "Llegaron los productos navideños a meatme®️",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Compra aquí",
-              "button_link": "shopify:\/\/collections\/todo-para-tu-asado",
-              "button_style": ""
+              "button_text": "Conócelos aquí",
+              "button_link": "shopify:\/\/collections\/productos-navidenos",
+              "button_style": "secondary"
             }
           }
         },
@@ -182,8 +182,8 @@
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_de_Asado_Argentino_Cocido_0055_F1_desktop_opt.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_de_Asado_Argentino_Cocido_0058_F_mob_opt.jpg",
+          "background_image": "shopify:\/\/shop_images\/navidad21_desk_opt_af88fbbc-b65e-4adb-8b20-947d73bdef74.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/navidad21_mob_opt_8ae85a17-066e-46b5-a75d-046b45149a6b.jpg",
           "section_height": 650,
           "user_height": true,
           "background_alignment": "center",
@@ -1190,7 +1190,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "",
-              "heading": "También podría interesarte",
+              "title": "",
               "placement_id": "frontpage-nosto-1"
             }
           },
@@ -1198,7 +1198,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "aves",
-              "heading": "También podría interesarte",
+              "title": "",
               "placement_id": "frontpage-nosto-4"
             }
           },
@@ -1206,7 +1206,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "cerdo",
-              "heading": "También podría interesarte",
+              "title": "",
               "placement_id": "categorypage-nosto-1"
             }
           },
@@ -1214,7 +1214,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "pescados-y-mariscos",
-              "heading": "También podría interesarte",
+              "title": "",
               "placement_id": "cartpage-nosto-1"
             }
           },
@@ -1222,7 +1222,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "hamburguesas-1",
-              "heading": "También podría gustarte",
+              "title": "",
               "placement_id": "categorypage-nosto-2"
             }
           },
@@ -1230,7 +1230,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "platillos-listos-2",
-              "heading": "También podría gustarte",
+              "title": "",
               "placement_id": "frontpage-nosto-2"
             }
           },
@@ -1238,7 +1238,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "acompanamientos",
-              "heading": "También podría gustarte",
+              "title": "",
               "placement_id": "productpage-nosto-2"
             }
           }
@@ -1480,46 +1480,39 @@
           "light": true
         }
       },
-      "banner-blog": {
-        "type": "banner-blog",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner-parrillometro_opt.jpg",
-          "heading": "La manera más fácil de saber cuánta carne comprar para el asado*",
-          "subtitle": ""
-        }
-      },
       "1633472140e71fd86b": {
         "type": "nosto__homepage",
         "settings": {
-          "heading": "Lo más nuevo",
+          "title": "Prepara tus comidas de la semana",
           "placement_id": "frontpage-nosto-1"
         }
       },
       "1633472159ad118d80": {
         "type": "nosto__homepage",
         "settings": {
-          "heading": "¿Antojo de pescados y mariscos?",
+          "title": "¿Antojo de pescados y mariscos?",
           "placement_id": "frontpage-nosto-2"
         }
       },
       "16334721677aad9313": {
         "type": "nosto__homepage",
         "settings": {
-          "heading": "Los Cortes más comprados",
+          "title": "¿Poco tiempo para cocinar?",
           "placement_id": "frontpage-nosto-3"
         }
       },
       "16334721780259f610": {
         "type": "nosto__homepage",
+        "disabled": true,
         "settings": {
-          "heading": "Populares en tu zona",
+          "title": "Populares en tu zona",
           "placement_id": "frontpage-nosto-4"
         }
       },
       "16334721874997577d": {
         "type": "nosto__homepage",
         "settings": {
-          "heading": "Para tu semana",
+          "title": "Pide el Pollo más fresco",
           "placement_id": "frontpage-nosto-5"
         }
       },
@@ -1563,6 +1556,7 @@
       },
       "1634737419581d2a5d": {
         "type": "basic",
+        "disabled": true,
         "blocks": {
           "1634737419581d2a5d-0": {
             "type": "heading",
@@ -1643,7 +1637,7 @@
           "16364809648ef3a620-0": {
             "type": "heading",
             "settings": {
-              "heading": "La comida de la semana más fácil, elige tu menú con nuestros paquetes",
+              "heading": "Festejos y comidas más fáciles y rápidas con nuestros paquetes",
               "style": "hero"
             }
           },
@@ -1661,8 +1655,9 @@
           "16364809648ef3a620-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner-paquetes_2_opt.jpg",
-          "section_height": 500,
+          "background_image": "shopify:\/\/shop_images\/navidad2_b2_desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/navidad2_b2__mob.jpg",
+          "section_height": 625,
           "user_height": true,
           "background_alignment": "center",
           "background_color": "#ffffff",
@@ -1671,18 +1666,42 @@
           "parallax": false,
           "light": true
         }
+      },
+      "nosto__checkout": {
+        "type": "nosto__checkout",
+        "blocks": {
+          "c90480ab-612e-4172-94eb-0af943f184db": {
+            "type": "checkout_recommendations",
+            "settings": {
+              "title": "¿Se te olvida algo?",
+              "placement_id": "precheckout-1"
+            }
+          },
+          "c35547b7-f4d8-4b58-9143-d97c65ac123b": {
+            "type": "checkout_recommendations",
+            "settings": {
+              "title": "Qué tal un postre",
+              "placement_id": "precheckout-2"
+            }
+          }
+        },
+        "block_order": [
+          "c90480ab-612e-4172-94eb-0af943f184db",
+          "c35547b7-f4d8-4b58-9143-d97c65ac123b"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": [
       "1607623063ef7c1d05",
       "1575394881504",
       "16334721677aad9313",
-      "16361340083485f41a",
       "1633472140e71fd86b",
       "16364809648ef3a620",
       "1633472159ad118d80",
       "16334721874997577d",
       "16334721780259f610",
+      "16361340083485f41a",
       "1634737419581d2a5d"
     ]
   }
