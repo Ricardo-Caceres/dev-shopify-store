@@ -25,7 +25,7 @@
       </div>
       <div class="cart-flyout-footer" v-if="cart.content.item_count > 0">
         <div class="cart-flyout-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
-          <a href="/pages/checkout" class="cart-flyout-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
+          <a href="/pages/pre-checkout" class="cart-flyout-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
         </div>
         <button class="cart-flyout-footer__continue" type="button" @click="close">{{ 'cart.general.continue_shopping' | t }}</button>
       </div>

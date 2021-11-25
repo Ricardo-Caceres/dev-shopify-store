@@ -1,14 +1,19 @@
 {%- for block in section.blocks -%}
   {%- if block.settings.handle == collection.handle -%}
     {%- if block.settings.placement_id != blank -%}
-      <section class="collection__recommendations loading">
-        <h1 class="collection__recommendations-title">{{ block.settings.heading }}</h1>
+      <section class="recommendations is-hidden" ref="{{ block.settings.placement_id }}">
         <nosto-slider
           placement-id="{{ block.settings.placement_id }}"
           v-cloak
           inline-template
+          @slider-loaded="handleNostoSliderLoad"
         >
-          <div class="recommendations">
+          <div class="recommendations__wrapper">
+            {%- if block.settings.title != blank -%}
+              <h1 class="recommendations__title">{{ block.settings.title }}</h1>
+            {%- else -%}
+              <h1 class="recommendations__title" v-text="title"></h1>
+            {%- endif -%}
             <div class="recommendations__arrows">
               <div class="prev" ref="jsNostoCollectionPrev"></div>
               <div class="next" ref="jsNostoCollectionNext"></div>
@@ -38,13 +43,14 @@
         },
         {
           "type": "text",
-          "id": "heading",
+          "id": "title",
           "label": "Nosto Section Title"
         },
         {
           "type": "text",
           "id": "placement_id",
-          "label": "Nosto Div ID"
+          "label": "Nosto Placement ID",
+          "info": "Enter the placement ID found in the Nosto app for the desired recommendations collection to be displayed"
         }
       ]
     }

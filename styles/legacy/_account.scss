@@ -999,17 +999,6 @@ section.account__main {
     width: 100%;
     z-index: 2;
 
-    @include mq($from: tablet-w) {
-      position: fixed;
-      top: var(--from-tablet-w-site-header-bottom);
-      right: 0;
-      width: calc(100% - 300px);
-    }
-
-    @include mq($from: laptop) {
-      width: calc(100% - 354px);
-    }
-
     &.is-hidden {
       @include mq($until: tablet-w) {
         display: none;
@@ -1045,20 +1034,7 @@ section.account__main {
 
   &__main {
     width: 100%;
-    margin-left: auto;
     min-height: 60vh;
-
-    @include mq($from: tablet-w) {
-      margin-left: 18.75rem;
-      width: calc(100% - 20rem);
-      padding: 0 0.625rem;
-    }
-
-    @include mq($from: laptop) {
-      margin-left: 22.125rem;
-      width: calc(100% - 23.375rem);
-    }
-
     .pagination {
       margin: 1rem 0;
       text-align: right;
@@ -1096,18 +1072,6 @@ section.account__main {
 
   &__main {
     width: 100%;
-    margin-left: auto;
-
-    @include mq($from: tablet-w) {
-      margin-left: 18.75rem;
-      width: calc(100% - 20rem);
-      padding: 0 0.625rem;
-    }
-
-    @include mq($from: laptop) {
-      margin-left: 22.125rem;
-      width: calc(100% - 23.375rem);
-    }
   }
 
   &__main-content,

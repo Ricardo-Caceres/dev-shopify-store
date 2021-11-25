@@ -17,12 +17,26 @@
     display: none;
   }
 
-  @include mq($from: laptop-l) {
+  @include mq($until: laptop) {
+    width: 100vw;
+    overflow-x: hidden;
+
+    &.is-child-open {
+      height: 100vh;
+      overflow-y: scroll;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+  }
+
+  @include mq($from: laptop) {
     @include wrapper(90rem);
     @include transition(0.4s ease, opacity, transform, visibility);
     position: fixed;
     right: auto;
-    bottom: auto;
+    bottom: 0;
     left: 50%;
     top: var(--site-header-bottom);
     opacity: 0;
@@ -46,6 +60,7 @@
       left: 0;
       background: transparent;
       flex-shrink: 0;
+      cursor: pointer;
       & > svg {
         filter: invert(100%);
       }
@@ -53,7 +68,7 @@
   }
 
   &__container {
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       display: grid;
       grid-template-areas:
         "my-shop categories"
@@ -62,7 +77,7 @@
       grid-template-columns: 33% auto;
       grid-template-rows: auto 1fr;
     }
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       grid-template-columns: 27% auto;
     }
   }
@@ -81,11 +96,11 @@
       padding-bottom: 1.25em;
       background: darken($color-neutral3, 20%);
 
-      @include mq($from: laptop-l) {
+      @include mq($from: laptop) {
         padding-bottom: 1.25em;
       }
 
-      @include mq($from: laptop-l) {
+      @include mq($from: laptop) {
         padding-top: 3.125em;
       }
 
@@ -101,7 +116,7 @@
         margin-left: 2.875rem;
         font-size: 0.875rem;
 
-        @include mq($until: laptop-l) {
+        @include mq($until: laptop) {
           margin-top: 1.25rem;
         }
       }
@@ -111,7 +126,7 @@
       }
     }
 
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       padding: 1.25em 1em 1.25em 0.75em;
 
       &--categories {
@@ -132,7 +147,7 @@
       }
     }
 
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       padding: 3.125em percentage(4/73) 1.25em percentage(2.9/73);
 
       &--featured, &--my-shop {
@@ -145,7 +160,7 @@
   &__menu-container {
     @include ul--discrete;
 
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       column-count: 2;
 
       .mega-menu__menu--featured &,
@@ -154,7 +169,7 @@
       }
     }
 
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       column-count: 3;
     }
   }
@@ -167,7 +182,7 @@
     content: none;
   }
 
-  @include mq($from: laptop-l) {
+  @include mq($from: laptop) {
     &--has-children:last-child &__title::after {
       content: '';
     }
@@ -178,7 +193,7 @@
     position: relative;
     font-size: 1em;
 
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       margin-bottom: 0.75em;
     }
 
@@ -216,12 +231,12 @@
     &--action + &--link {
       display: none;
 
-      @include mq($from: laptop-l) {
+      @include mq($from: laptop) {
         display: block;
       }
     }
 
-    @include mq($from: laptop-l) {
+    @include mq($from: laptop) {
       padding-right: 0;
 
       &--action {
@@ -241,7 +256,7 @@
         stroke: $color-black;
       }
 
-      @include mq($from: laptop-l) {
+      @include mq($from: laptop) {
         display: none;
       }
     }

@@ -11,7 +11,6 @@
    */
   function submitProduct(event) {
     event.preventDefault();
-
     let form_data_array = $(this).serializeArray();
     let form_data = form_data_array.reduce((acc, cur) => {
       acc[cur.name] = cur.value;
@@ -23,7 +22,7 @@
     }
 
     theme.cart.add(form_data).always(() => {
-      theme.cart_flyout.open = true;
+      theme.cart_flyout.open = form_data.is_cart_flyout_off === 'true' ? false : true;
     });
   }
 

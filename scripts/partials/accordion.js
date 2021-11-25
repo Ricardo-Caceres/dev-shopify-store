@@ -55,20 +55,24 @@
     }
   }
 
-  // On document ready
-  document.addEventListener("DOMContentLoaded", () => {
-    let accordions = [];
+  // Events on which to initialize the Accordion objects
+  const initEvents = ['DOMContentLoaded', 'hamburgerMenuNavMounted'];
 
-    Array.from(document.querySelectorAll('.js-accordion')).forEach(elem => {
-      let accordion = new Accordion(elem);
-      accordions.push(accordion);
-    });
+  // Initialize Accordion objects
+  initEvents.forEach(e => {
+    document.addEventListener(e, () => {
+      let accordions = [];
 
-    document.addEventListener('accordion:expand', (e) => {
-      accordions.forEach(accordion => {
-        if (accordion != e.detail) {
-          accordion.collapse();
-        }
+      Array.from(document.querySelectorAll('.js-accordion')).forEach(elem => {
+        accordions.push(new Accordion(elem));
+      });
+
+      document.addEventListener('accordion:expand', (e) => {
+        accordions.forEach(accordion => {
+          if (accordion != e.detail) {
+            accordion.collapse();
+          }
+        });
       });
     });
   });

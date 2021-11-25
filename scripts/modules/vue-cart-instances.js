@@ -1,5 +1,6 @@
 ((theme, Vue, $) => {
   let cart_flyout;
+  const megaMenu =  document.querySelector('.js-mega-menu');
 
   // A mixin to be shared by instances that use
   // the cart and its subtotal
@@ -22,13 +23,16 @@
       open(event) {
         if (!this.cart_flyout.open) {
           event.preventDefault();
+          if (megaMenu.classList.contains('is-open')) {
+            megaMenu.classList.remove('is-open')
+          }
           this.cart_flyout.open = true;
         }
       },
       close(event) {
         event.preventDefault();
         this.cart_flyout.open = false;
-      }
+      },
     }
   }
 

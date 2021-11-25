@@ -223,6 +223,9 @@ const collectionResults = {
       document.querySelectorAll('.collection-toolbar .collection-facet__input').forEach(input => {
         if (input.checked) input.click();
       })
+    },
+    handleNostoSliderLoad(loadedSlider) {
+      this.$refs[loadedSlider].classList.remove("is-hidden");
     }
   },
   watch: {
@@ -244,9 +247,30 @@ const collectionResults = {
   components: {
     NostoSlider,
   },
+  methods: {
+    handleNostoSliderLoad(loadedSlider) {
+      this.$refs[loadedSlider].classList.remove("is-hidden");
+    }
+  },
+}
+
+/**
+ * Creates a vue instance on the nosto pre-checkout page, to allow the use of vue components
+ */
+ const preCheckoutInstance = {
+  name: 'preCheckoutInstance',
+  components: {
+    NostoSlider,
+  },
+  methods: {
+    handleNostoSliderLoad(loadedSlider) {
+      this.$refs[loadedSlider].classList.remove("is-hidden");
+    }
+  },
 }
 
 load({
   collectionResults: () => Promise.resolve(collectionResults),
+  preCheckoutInstance: () => Promise.resolve(preCheckoutInstance),
   homepageInstance: () => Promise.resolve(homepageInstance)
 });
