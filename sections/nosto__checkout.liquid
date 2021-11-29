@@ -4,7 +4,7 @@
   </div>
   {%- for block in section.blocks -%}
     {%- if block.settings.placement_id != blank -%}
-      <section class="recommendations recommendations__pre-checkout is-hidden" ref="{{ block.settings.placement_id }}">
+      <section class="recommendations recommendations--white-background is-hidden" ref="{{ block.settings.placement_id }}">
         <nosto-slider
           placement-id="{{ block.settings.placement_id }}"
           v-cloak
@@ -13,14 +13,14 @@
         >
           <div class="recommendations__wrapper">
             {%- if block.settings.title != blank -%}
-              <h1 class="recommendations__center-title">{{ block.settings.title }}</h1>
+              <h1 class="recommendations__title--centered">{{ block.settings.title }}</h1>
             {%- else -%}
-              <h1 class="recommendations__center-title" v-text="title"></h1>
+              <h1 class="recommendations__title--centered" v-text="title"></h1>
             {%- endif -%}
             <div class="recommendations__slider">
               <div class="recommendations__arrows">
-                <div class="prev" ref="jsNostoCollectionPrev"></div>
-                <div class="next" ref="jsNostoCollectionNext"></div>
+                <div class="prev" ref="jsNostoCollectionPrev" aria-label="prev-arrow"></div>
+                <div class="next" ref="jsNostoCollectionNext" aria-label="next-arrow"></div>
               </div>
               <div class="recommendations__nosto-tile" ref="jsNostoCollection">
                 <product-nosto-tile

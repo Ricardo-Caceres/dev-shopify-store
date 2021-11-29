@@ -4,7 +4,7 @@
   padding: 1.65em 0;
   margin: 3.75em 0 2.5em;
 
-  &__pre-checkout {
+  &--white-background {
     background: $color-white
   }
 
@@ -54,17 +54,10 @@
       font-size: 1.625em;
       margin: 0 0 0.8em 0.685em;
     }
-  }
 
-  &__center-title {
-    text-align: center;
-    font-size: 1.25em;
-    margin-bottom: 0.8em;
-    text-transform: uppercase;
-    font-family: "Oswald", sans-serif;
-
-    @include mq($from: laptop) {
-      font-size: 1.625em;
+    &--centered {
+      text-align: center;
+      margin-bottom: 0.8em;
     }
   }
 
