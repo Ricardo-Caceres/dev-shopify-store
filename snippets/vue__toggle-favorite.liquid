@@ -3,7 +3,7 @@
     class="favorite-toggle"
     @click="toggle"
     :class="{ 'is-saved': on_wishlist }"
-    aria-label="add-to-favorites-btn"
+    aria-label="add to favorites button"
   >
     {%- include 'icon' with 'heart' -%}
     <span v-if="on_wishlist" v-cloak>{{ 'products.remove_favorite' | t }}</span>

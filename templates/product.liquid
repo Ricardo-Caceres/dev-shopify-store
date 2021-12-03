@@ -55,7 +55,7 @@ Objects Referenced:
             <a
               class="favorite-toggle"
               href="{{ request.path | url_encode | prepend: '?return_url=' | prepend: routes.account_login_url }}"
-              aria-label="add-to-favorites-btn"
+              aria-label="Login to add to favorites"
             >
               {%- include 'icon' with 'heart' -%}
               <span>{{ 'products.save_favorite' | t }}</span>
