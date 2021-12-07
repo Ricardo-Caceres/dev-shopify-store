@@ -73,7 +73,7 @@ const setFavorites = (favorites) => {
     content: favorites.join(','),
   };
   singleton.favorites = favorites;
-  return axios.post('/apps/wildfox/customer_metafield', data);
+  return axios.post('/apps/meat-me/customer_metafield', data);
 };
 
 /**
@@ -142,7 +142,7 @@ const setAcceptsMarketing = (subscription) => {
     formData.set(key, value);
     return formData;
   }, new FormData());
-  return axios.post('/apps/wildfox/sub_update', data);
+  return axios.post('/apps/meat-me/sub_update', data);
 };
 
 /**

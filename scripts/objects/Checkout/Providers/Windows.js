@@ -3,7 +3,7 @@ import Bugsnag from '@bugsnag/js';
 import mapLineItems from '../../../utilities/mapLineItems';
 import { shiftTime } from '../../../utilities/shiftTime';
 
-const apiEndpoint = '/apps/wildfox/available_windows';
+const apiEndpoint = '/apps/meat-me/available_windows';
 
 const normalizeData = (windowData, storeTimezone) => windowData.map((window) => {
   const fulfillmentTypeGround = window.fulfillment_type === 'ground';
@@ -68,14 +68,17 @@ export default ({
     lineItems: mapLineItems(lineItems),
     shippingAddress,
   };
-  const { stores } = window.theme;
-  const { time_zone: storeTimezone } = stores[storeId];
+
+  // const { stores } = window.theme;
+  // console.log('fulfillmentType', fulfillmentType);
+  // console.log('storeId', storeId);
+  // const { time_zone: storeTimezone } = stores[storeId];
 
   return axios.post(apiEndpoint, params)
     .then(({ data: { windows } }) => {
       Bugsnag.leaveBreadcrumb('Windows Response', { windows }, 'request');
       const newWindows = createWindows(
-        normalizeData(windows, storeTimezone),
+        normalizeData(windows, shippingAddress.originTimezone),
       );
       Bugsnag.leaveBreadcrumb('Providing Windows', { windows }, 'state');
       return newWindows;

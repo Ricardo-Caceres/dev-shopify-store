@@ -22,7 +22,7 @@ const findStore = ({ zip, radius }) => {
     zip_code: zip,
     distance: radius,
   };
-  return axios.get('/apps/wildfox/locate_store', { params })
+  return axios.get('/apps/meat-me/locate_store', { params })
     .then(({
       data: {
         store,
@@ -50,7 +50,7 @@ const findStores = ({ latitude, longitude, radius }) => {
     longitude,
     distance: radius,
   };
-  return axios.get('/apps/wildfox/stores', { params })
+  return axios.get('/apps/meat-me/stores', { params })
     .then(({ data: { stores } }) => stores.map((storeData) => storeFactory.create(storeData)))
     .catch((error) => {
       window.console.warn(error);
