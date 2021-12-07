@@ -122,6 +122,10 @@
 
   @include mq($from: laptop) {
     height: 100%;
+
+    &, &:hover, &:visited {
+      color: $color-white;
+    }
   }
 }
 

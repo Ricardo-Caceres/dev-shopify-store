@@ -201,9 +201,10 @@
 }
 
 .mega-nav__featured-nav-cta {
-  border: 1px solid $color-white;
+  border: none;
   display: inline-block;
   color: $color-white;
+  background-color: $color-accent;
   font-family: $font-heading;
   font-weight: 700;
   text-decoration: none;

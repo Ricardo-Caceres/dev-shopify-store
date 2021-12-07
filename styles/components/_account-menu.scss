@@ -21,9 +21,17 @@
     align-items: center;
     text-decoration: none;
     line-height: 1;
+    stroke: $color-primary;
+    fill: $color-primary;
 
     @include mq($from: laptop) {
       height: 40px;
+      stroke: $color-white;
+      fill: $color-white;
+
+      &, &:hover, &:visited {
+        color: $color-white;
+      }
     }
   }
 

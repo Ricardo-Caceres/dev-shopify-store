@@ -6,9 +6,9 @@
   position: sticky;
   z-index: 1000;
   top: 0;
-  background-color: $color-white;
   font-size: 0.875rem;
   width: 100%;
+  background-color: $color-accent;
 }
 
 .site-header__main {
@@ -46,6 +46,10 @@
   margin-left: 1.5rem;
   min-width: fit-content;
 
+  &, &:hover, &:visited {
+    color: $color-white;
+  }
+
   @include mq($from: laptop) {
     align-items: center;
     margin-left: 1rem;
@@ -54,6 +58,7 @@
   svg {
     height: 1.5625rem;
     width: 1.5625rem;
+    fill: $color-white;
 
     @include mq($from: laptop) {
       height: 1.875rem;

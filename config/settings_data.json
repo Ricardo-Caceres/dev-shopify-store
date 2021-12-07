@@ -31,13 +31,13 @@
     "oos_recommendations_to_show": 6,
     "oos_recommendations_fallback_title": "We couldn't find anything similar, but you may enjoy these customer favorites",
     "oos_recommendations_fallback": "customer-favorites",
-    "nosto_account_id": "shopify-25307762",
+    "nosto_account_id": "shopify-7857307737",
     "dev_algolia_prefix": "dev_",
-    "dev_algolia_id": "668RB43GD4",
-    "dev_algolia_key": "a5614ec56dacbabba45a05067fbbc1b2",
+    "dev_algolia_id": "BXPAJMX7R1",
+    "dev_algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",
     "prod_algolia_prefix": "shopify_",
-    "prod_algolia_id": "668RB43GD4",
-    "prod_algolia_key": "a5614ec56dacbabba45a05067fbbc1b2",
+    "prod_algolia_id": "BXPAJMX7R1",
+    "prod_algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",
     "klaviyo_company_id": "MDHB8a",
     "klaviyo_default_list_id": "L8XeLV",
     "klaviyo_trade_area_list_id": "J3YZWQ",
@@ -365,70 +365,26 @@
       "collection__filter-sort": {
         "type": "collection__filter-sort",
         "blocks": {
-          "1600821599894": {
+          "ae647543-0ba0-4043-9913-1240e58a6779": {
             "type": "meta",
             "settings": {
-              "title": "USDA Grade",
+              "title": "Categoría",
+              "namespace": "wildfox",
+              "key": "category"
+            }
+          },
+          "0ae0bfb5-e618-4289-a9ae-b019772a28f1": {
+            "type": "meta",
+            "settings": {
+              "title": "Grado USDA",
               "namespace": "wildfox",
               "key": "usda_grade"
-            }
-          },
-          "c459a4d7-6fc6-4201-887d-cd2691593241": {
-            "type": "meta",
-            "settings": {
-              "title": "Cuts",
-              "namespace": "wildfox",
-              "key": "sub_primal"
-            }
-          },
-          "162e3612-a1be-4bec-a7a2-cbd86f2fd006": {
-            "type": "meta",
-            "settings": {
-              "title": "Breed\/Species",
-              "namespace": "wildfox",
-              "key": "breed_species"
-            }
-          },
-          "bf3d1f2e-57f3-4591-9524-6d02ff918868": {
-            "type": "meta",
-            "settings": {
-              "title": "Diet & Nutrition",
-              "namespace": "wildfox",
-              "key": "diet"
-            }
-          },
-          "6f6d98b6-fdec-41d0-9e4c-e714065dd2f5": {
-            "type": "meta",
-            "settings": {
-              "title": "Serving Size",
-              "namespace": "wildfox",
-              "key": "meta"
-            }
-          },
-          "a9bbe6a8-ce7b-4bb2-b17a-cf8f0260b531": {
-            "type": "meta",
-            "settings": {
-              "title": "Cooking Method",
-              "namespace": "wildfox",
-              "key": "prep_method"
-            }
-          },
-          "1600821593958": {
-            "type": "type",
-            "disabled": true,
-            "settings": {
-              "title": "Type"
             }
           }
         },
         "block_order": [
-          "1600821599894",
-          "c459a4d7-6fc6-4201-887d-cd2691593241",
-          "162e3612-a1be-4bec-a7a2-cbd86f2fd006",
-          "bf3d1f2e-57f3-4591-9524-6d02ff918868",
-          "6f6d98b6-fdec-41d0-9e4c-e714065dd2f5",
-          "a9bbe6a8-ce7b-4bb2-b17a-cf8f0260b531",
-          "1600821593958"
+          "ae647543-0ba0-4043-9913-1240e58a6779",
+          "0ae0bfb5-e618-4289-a9ae-b019772a28f1"
         ],
         "settings": {
           "manual": false,
@@ -656,118 +612,57 @@
         "type": "shop_by",
         "blocks": {
           "1594923762659": {
-            "type": "subscription_button",
+            "type": "category",
             "settings": {
-              "title": "Try Wild Fork<br>Unlimited",
-              "title_short": "Try Wild Fork<br>Unlimited"
+              "title": "Res",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "angus-beef"
             }
           },
           "1577105075911": {
             "type": "category",
             "settings": {
-              "title": "Premium<br>Picks",
-              "title_short": "Premium<br> Picks",
-              "link": "shopify:\/\/collections\/premium-products",
-              "icon": "dish"
+              "title": "Pollo",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "chicken"
             }
           },
           "82357e1e-22e4-4071-9a19-aa7af944d90d": {
             "type": "category",
             "settings": {
-              "title": "Fall<br> Favorites",
-              "title_short": "Fall Favs",
-              "link": "shopify:\/\/collections\/fall-favorites-1",
-              "icon": "leaf"
+              "title": "Pescado",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "fish"
             }
           },
           "1566313667324": {
             "type": "category",
             "settings": {
-              "title": "Beef &<br>Steaks",
-              "title_short": "Beef",
-              "link": "shopify:\/\/collections\/beef-and-steaks",
-              "icon": "steak"
+              "title": "Cerdo",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "pork"
             }
           },
           "1566313766726": {
             "type": "category",
             "settings": {
-              "title": "Seafood",
-              "title_short": "Seafood",
-              "link": "shopify:\/\/collections\/fish-and-seafood",
-              "icon": "fish"
+              "title": "Hamburguesas",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
+              "icon": "hamburger"
             }
           },
           "1566313689489": {
             "type": "category",
             "settings": {
-              "title": "Chicken &<br>Poultry",
-              "title_short": "Chicken",
-              "link": "shopify:\/\/collections\/chicken-and-poultry",
-              "icon": "chicken"
-            }
-          },
-          "1566313703043": {
-            "type": "category",
-            "settings": {
-              "title": "Pork",
-              "title_short": "Pork",
-              "link": "shopify:\/\/collections\/pork",
-              "icon": "pork"
-            }
-          },
-          "1566313734886": {
-            "type": "category",
-            "settings": {
-              "title": "Lamb",
-              "title_short": "Lamb",
-              "link": "shopify:\/\/collections\/lamb-1",
-              "icon": "lamb"
-            }
-          },
-          "1566313744865": {
-            "type": "category",
-            "settings": {
-              "title": "Specialty<br>Meats",
-              "title_short": "Specialty",
-              "link": "shopify:\/\/collections\/specialty-meats",
-              "icon": "bison"
-            }
-          },
-          "1566313789964": {
-            "type": "category",
-            "settings": {
-              "title": "Sausages &<br>Burgers",
-              "title_short": "Sausages",
-              "link": "shopify:\/\/collections\/sausage-burgers-grinds",
-              "icon": "sausage"
-            }
-          },
-          "1566313810547": {
-            "type": "category",
-            "settings": {
-              "title": "Sauces &<br>Spices",
-              "title_short": "Sauces",
-              "link": "shopify:\/\/collections\/sauces-and-spices",
-              "icon": "sauce"
-            }
-          },
-          "1569540961514": {
-            "type": "category",
-            "settings": {
-              "title": "Fruits &<br>Vegetables",
-              "title_short": "Vegetables",
-              "link": "shopify:\/\/collections\/vegetables-fruits",
-              "icon": "vegetables"
-            }
-          },
-          "1568415177647": {
-            "type": "category",
-            "settings": {
-              "title": "Desserts &<br>Breads",
-              "title_short": "Desserts",
-              "link": "shopify:\/\/collections\/desserts-breads",
-              "icon": "cake"
+              "title": "Platillos Listos",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/platillos-listos-2",
+              "icon": "pots"
             }
           }
         },
@@ -777,14 +672,7 @@
           "82357e1e-22e4-4071-9a19-aa7af944d90d",
           "1566313667324",
           "1566313766726",
-          "1566313689489",
-          "1566313703043",
-          "1566313734886",
-          "1566313744865",
-          "1566313789964",
-          "1566313810547",
-          "1569540961514",
-          "1568415177647"
+          "1566313689489"
         ],
         "settings": {}
       },
@@ -844,7 +732,6 @@
           "1518624204752": {
             "type": "image",
             "settings": {
-              "image": "shopify:\/\/shop_images\/Blast_Freeze_ProcessV4_1.jpg",
               "image_size": 550,
               "lazy_load": true
             }
@@ -971,7 +858,6 @@
           "1564166295903"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/ws_The_Black_Wall_2560x1440_3d5fc8a8-a4c0-426f-828a-2e82d4a1ac5b.jpg",
           "background_size": "custom",
           "background_size_custom": 450,
           "slides_to_show": 1,
@@ -1174,8 +1060,6 @@
           "1635423521e5032c00-0": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Thanksgiving_Desktop.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Thanksgiving_Mobile_1.jpg",
               "background_color": "#ffffff",
               "light": true,
               "icon": "none",
@@ -1195,8 +1079,6 @@
           "1635423521e5032c00-2": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Mac_Cheese_Desktop_1.png",
-              "background_image_mb": "shopify:\/\/shop_images\/Mac_Cheese_Mobile_1.png",
               "background_color": "#ffffff",
               "light": true,
               "icon": "none",
@@ -1216,8 +1098,6 @@
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/MicrosoftTeams-image8c424f683b18aa75dd7a979f46e3a946200eb9c6163a80ea06577a5a13a7c837.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/MicrosoftTeams-image0312d791a1c9ca7ced844083e8b79e85387073f1fceaf3a332db5f6736bc3cea.jpg",
               "background_color": "#ffffff",
               "light": true,
               "icon": "none",
@@ -1249,6 +1129,12 @@
           "slider_dots": true,
           "autoplay": true,
           "autoplay_speed": 5
+        }
+      },
+      "header__logo": {
+        "type": "header__logo",
+        "settings": {
+          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-white.svg?575"
         }
       }
     },
