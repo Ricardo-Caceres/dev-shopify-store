@@ -17,6 +17,8 @@
 }
 
 .product__description__name {
+  @extend %clamped-title;
+
   font-family: $font-secondary;
   text-transform: uppercase;
   font-weight: $font-weight-bold;
