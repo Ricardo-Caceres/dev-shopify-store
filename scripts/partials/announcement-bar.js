@@ -15,6 +15,8 @@
     constructor(element) {
 
       if (!element) {
+        this.header = document.querySelector('.js-header');
+        this.header.classList.add('hide-announcement');
         return;
       }
 
@@ -133,7 +135,17 @@
       }
 
       window.addEventListener('resize', () => this.setHeightVar());
-      window.addEventListener('scroll', () => this.setHeightVar());
+      window.addEventListener('scroll', () => {
+        this.setHeightVar();
+
+        if (window.pageYOffset > this.announcementHeight) {
+          this.header.classList.add('hide-announcement');
+          document.body.style.setProperty('--announcement-padding', `${this.announcementHeight}px`);
+        } else {
+          this.header.classList.remove('hide-announcement');
+          document.body.style.setProperty('--announcement-padding', "0px");
+        }
+      });
     }
   }
 

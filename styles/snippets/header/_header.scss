@@ -1,6 +1,6 @@
 .site-header {
   background: $color-primary;
-  position: sticky;
+  position: relative;
   left: 0;
   right: 0;
   top: 0;
@@ -15,6 +15,14 @@
     "results"
   ;
 
+  &.hide-announcement {
+    position: sticky;
+
+    .site-header__announcement-bar {
+      display: none;
+    }
+  }
+
   .is-search-open {
     .header-menu-item--search {
       display: none;
@@ -23,6 +31,8 @@
 }
 
 .site-header__download-bar {
+  position: sticky;
+  top: 0;
   grid-area: download
 }
 
