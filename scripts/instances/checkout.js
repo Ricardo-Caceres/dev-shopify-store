@@ -99,6 +99,11 @@
   const created = function() {
     this.stepIndex = this.steps.findIndex(step => !step.completed);
     this.$on('go-to-step', (step) => this.onChangeStep(step));
+
+    const postalCode = document.querySelector('[data-address-field="zip"]');
+    const postalCodeInput = document.querySelector('.field__input--zip');
+    postalCode.classList.add('field--required');
+    postalCodeInput.setAttribute('required', '');
   };
 
   const methods = {
@@ -151,11 +156,6 @@
   document.querySelectorAll('[data-vue="checkout"]').forEach(el => {
     new Vue({ el, data, computed, watch, created, methods });
   });
-
-  const postalCode = document.querySelector('[data-address-field="zip"]');
-  const postalCodeInput = document.querySelector('.field__input--zip');
-  postalCode.classList.add('field--required');
-  postalCodeInput.setAttribute('required', '');
 
 
 })(window.theme);
