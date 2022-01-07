@@ -59,7 +59,7 @@
       "header__logo": {
         "type": "header__logo",
         "settings": {
-          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-navidad_2.svg?v=1637685684"
+          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/logo_blanco.png?v=1641223286"
         }
       },
       "section--header-menus": {
@@ -151,6 +151,7 @@
       },
       "1575394881504": {
         "type": "basic",
+        "disabled": true,
         "blocks": {
           "8b343426-ff24-4f7b-8e76-e9ca4bf66a23": {
             "type": "image",
@@ -467,7 +468,7 @@
             "type": "grid-layout",
             "settings": {
               "heading": "ENVÍOS GRATIS",
-              "text": "<p>Al afiliarte, recibe tus primeros 3 envíos gratis.<\/p>",
+              "text": "<p>Al afiliarte, recibe envíos gratis en compras mayores a $300<\/p>",
               "icon_size": 36,
               "icon_size_mobile": 36,
               "icon": "star"
@@ -800,11 +801,11 @@
         "settings": {
           "announcement_bar": false,
           "announcement_text_logged_in_right": "",
-          "announcement_text_logged_in_left": "<p>Por temas climáticos, los pedidos a domicilio pueden sufrir retrasos.<\/p>",
+          "announcement_text_logged_in_left": "<p>Aviso: el 31 de diciembre nuestras tiendas cierran a las 17:00. El sábado 1 de enero no hay servicio. ¡Anticipa tus compras! Te deseamos Feliz Año Nuevo<\/p>",
           "announcement_text_logged_out_right": "",
-          "announcement_text_logged_out_left": "<p>Por temas climáticos, los pedidos a domicilio pueden sufrir retrasos.<\/p>",
-          "announcement_text_color": "light",
-          "announcement_bg_color": "#333333",
+          "announcement_text_logged_out_left": "<p>Aviso: el 31 de diciembre nuestras tiendas cierran a las 17:00. El sábado 1 de enero no hay servicio. ¡Anticipa tus compras! Te deseamos Feliz Año Nuevo<\/p>",
+          "announcement_text_color": "dark",
+          "announcement_bg_color": "#eba80d",
           "hide_right_text": true,
           "hide_left_text": false
         }
@@ -939,7 +940,7 @@
           "user_height": true,
           "background_alignment": "center",
           "background_color": "#ffffff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
@@ -1483,21 +1484,21 @@
       "1633472140e71fd86b": {
         "type": "nosto__homepage",
         "settings": {
-          "title": "Prepara tus comidas de la semana",
+          "title": "Qué tal un asado",
           "placement_id": "frontpage-nosto-1"
         }
       },
       "1633472159ad118d80": {
         "type": "nosto__homepage",
         "settings": {
-          "title": "¿Antojo de pescados y mariscos?",
+          "title": "¿Poco tiempo para cocinar?",
           "placement_id": "frontpage-nosto-2"
         }
       },
       "16334721677aad9313": {
         "type": "nosto__homepage",
         "settings": {
-          "title": "¿Poco tiempo para cocinar?",
+          "title": "Salmón Fresco y Nutritivo",
           "placement_id": "frontpage-nosto-3"
         }
       },
@@ -1512,7 +1513,7 @@
       "16334721874997577d": {
         "type": "nosto__homepage",
         "settings": {
-          "title": "Pide el Pollo más fresco",
+          "title": "Prepara tus comidas de la semana",
           "placement_id": "frontpage-nosto-5"
         }
       },
@@ -1599,11 +1600,12 @@
       },
       "16361340083485f41a": {
         "type": "basic",
+        "disabled": true,
         "blocks": {
           "bf3acd32-44c0-40b3-864e-cbd4070d71df": {
             "type": "image",
             "settings": {
-              "image": "shopify:\/\/shop_images\/banner_cupon_7.png",
+              "image": "shopify:\/\/shop_images\/texto-banner-cupon_navideno_2.png",
               "image_size": 300
             }
           },
@@ -1621,6 +1623,8 @@
           "16361340083485f41a-2"
         ],
         "settings": {
+          "background_image": "shopify:\/\/shop_images\/fondo-banner-cupon_navideno_web_3.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/fondo-banner-cupon_navideno_mob.jpg",
           "section_height": 300,
           "user_height": false,
           "background_alignment": "center",
@@ -1633,6 +1637,7 @@
       },
       "16364809648ef3a620": {
         "type": "basic-for-test-ab-1",
+        "disabled": true,
         "blocks": {
           "16364809648ef3a620-0": {
             "type": "heading",
@@ -1690,12 +1695,76 @@
           "c35547b7-f4d8-4b58-9143-d97c65ac123b"
         ],
         "settings": {}
+      },
+      "banner-blog": {
+        "type": "banner-blog",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/Screenshot_1.png",
+          "background_image_mb": "shopify:\/\/shop_images\/Screenshot_1_d045235f-990b-4e02-8958-7cce34bcb0b1.png",
+          "heading": "La manera más fácil de saber cuánta carne comprar para el asado*",
+          "subtitle": ""
+        }
+      },
+      "16390694987bf9d7b7": {
+        "type": "basic",
+        "disabled": true,
+        "blocks": {
+          "743c38c3-6c57-459a-8ae4-00e16a018b46": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/texto_envio_gratis_web.png",
+              "image_size": 300
+            }
+          },
+          "16390694987bf9d7b7-2": {
+            "type": "button",
+            "settings": {
+              "button_text": "Comienza a comprar",
+              "button_link": "https:\/\/meatme.mx\/collections\/todo-para-tu-asado",
+              "button_style": ""
+            }
+          }
+        },
+        "block_order": [
+          "743c38c3-6c57-459a-8ae4-00e16a018b46",
+          "16390694987bf9d7b7-2"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/fondo_envio_gratis_desk.jpg",
+          "section_height": 300,
+          "user_height": false,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": false
+        }
+      },
+      "1639162072c10448b2": {
+        "type": "full-width-clickeable-image",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/0121_banner_main_desk_p2_8.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/0121_banner_main_mob_p2_8.jpg",
+          "cta": "https:\/\/meatme.mx\/collections\/precios-bajos"
+        }
+      },
+      "164147909419a91513": {
+        "type": "full-width-clickeable-image",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/banner_vales_desk_2.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banner_vales_mob_2.jpg",
+          "cta": ""
+        }
       }
     },
     "content_for_index": [
       "1607623063ef7c1d05",
+      "1639162072c10448b2",
       "1575394881504",
       "16334721677aad9313",
+      "164147909419a91513",
+      "16390694987bf9d7b7",
       "1633472140e71fd86b",
       "16364809648ef3a620",
       "1633472159ad118d80",

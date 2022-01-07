@@ -73,12 +73,4 @@ Objects Referenced:
   {%- include 'cart--flyout' -%}
   {% include 'shop__schema' %}
 </header>
-<script>
-  function initFreshChat() {
-    window.fcWidget.init({
-      token: "10ec94b6-6d72-4ae6-8529-a5b091eb5908",
-      host: "https://wchat.freshchat.com"
-    });
-  }
-  function initialize(i,t){var e;i.getElementById(t)?initFreshChat():((e=i.createElement("script")).id=t,e.async=!0,e.src="https://wchat.freshchat.com/js/widget.js",e.onload=initFreshChat,i.head.appendChild(e))}function initiateCall(){initialize(document,"Freshchat-js-sdk")}window.addEventListener?window.addEventListener("load",initiateCall,!1):window.attachEvent("load",initiateCall,!1);
-</script>
+<script> (function (d, w, c) { if(!d.getElementById("spd-busns-spt")) { var n = d.getElementsByTagName('script')[0], s = d.createElement('script'); var loaded = false; s.id = "spd-busns-spt"; s.async = "async"; s.setAttribute("data-self-init", "false"); s.setAttribute("data-init-type", "opt"); s.src = 'https://cdn.freshbots.ai/assets/share/js/freshbots.min.js'; s.setAttribute("data-client", "05464b935f5b6190ac4e7d6ecf95a5067fb5ea82"); s.setAttribute("data-bot-hash", "1c48accb8d6f992aebdd299b81a05876e6a6e8d4"); s.setAttribute("data-env", "prod"); s.setAttribute("data-region", "us"); if (c) { s.onreadystatechange = s.onload = function () { if (!loaded) { c(); } loaded = true; }; } n.parentNode.insertBefore(s, n); } }) (document, window, function () { Freshbots.initiateWidget({ autoInitChat: false, getClientParams: function () { return ; } }, function(successResponse) {var chat_container = document.getElementById('mobile-chat-container');chat_container.style.marginBottom = '90px';screen.width<576?chat_container.style.display='none':'';chat_container.style.width = '200px';chat_container.style.textAlign = 'left';chat_container.style.paddingBottom = '30px';chat_container.innerHTML = "<img src='https://cdn.shopify.com/s/files/1/0126/8504/9920/files/meatme-mercado-de-carnes-logo.png?v=1545842902?v=1518629138' style='width:40px; float:right;'><h1 style='font-size: 16px; font-weight: 700; '>&#128075 ¡Hola!</h1><p style='font-size: 16px; font-weight: 400;'>&iquest;Cómo te ayudamos?              &#129303;</p>"; }, function(errorResponse) { }); }); </script>
