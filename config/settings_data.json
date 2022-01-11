@@ -1744,8 +1744,8 @@
       "1639162072c10448b2": {
         "type": "full-width-clickeable-image",
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/0121_banner_main_desk_p2_8.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/0121_banner_main_mob_p2_8.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner_preciosinvencibles_desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banner_preciosinvencibles_mob_3.jpg",
           "cta": "https:\/\/meatme.mx\/collections\/precios-bajos"
         }
       },
