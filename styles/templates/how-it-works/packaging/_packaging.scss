@@ -1,6 +1,6 @@
 .how-it-works-packaging {
   padding: 50px 0 20px;
-  background-color: $color-white;
+  background-color: $color-quinary;
 
   @include mq($from: tablet-w) {
     padding-bottom: 80px;
@@ -43,7 +43,7 @@
     text-transform: uppercase;
     padding: 9px;
     font: 700 12px $font-heading;
-    background-color: $color-white;
+    background-color: $color-quinary;
     box-shadow: inset 0 1px 8px 0 rgba(0, 0, 0, 0.2);
     border: solid 1px rgba(198, 198, 198, 0.5);
     display: block;
@@ -55,10 +55,10 @@
   /* stylelint-disable selector-max-combinators, selector-max-specificity */
 
   &__method input[type="radio"]:checked + &__toggle {
-    color: $color-white;
+    color: $color-quinary;
     box-shadow: inset 0 1px 8px 0 rgba(0, 0, 0, 0);
-    border-color: $color-accent;
-    background-color: $color-accent;
+    border-color: $color-secondary;
+    background-color: $color-secondary;
   }
   /* stylelint-enable selector-max-combinators, selector-max-specificity */
 }

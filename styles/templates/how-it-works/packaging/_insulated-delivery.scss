@@ -48,13 +48,13 @@
   }
 
   &--bag {
-    background-color: $color-white;
-    border: 1px solid $color-secondary-lighter;
+    background-color: $color-quinary;
+    border: 1px solid lighten($color-tertiary, 20%);
   }
 
   &--system {
     background-color: #6085BC;
-    color: $color-white;
+    color: $color-quinary;
     position: relative;
     z-index: 1;
   }

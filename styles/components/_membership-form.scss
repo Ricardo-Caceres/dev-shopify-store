@@ -37,7 +37,7 @@
     @extend %h3;
     padding-top: 1rem;
     margin-bottom: 1rem;
-    border-top: 1px solid $color-grey-light;
+    border-top: 1px solid $color-secondary;
     width: 100%;
     font-size: 1rem;
   }
@@ -67,8 +67,8 @@
         right: 7%;
         top: 45%;
         display: block;
-        border-right: 1px solid $color-white;
-        border-bottom: 1px solid $color-white;
+        border-right: 1px solid $color-quinary;
+        border-bottom: 1px solid $color-quinary;
         width: 8px;
         height: 8px;
         transform: translate(-50%, -50%) rotate(45deg);
@@ -90,7 +90,7 @@
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background-color: $color-accent;
+      background-color: $color-secondary;
       margin-left: 0.5rem;
 
       @include mq($until: mobile-l) {
@@ -107,7 +107,7 @@
     font-weight: 400;
 
     &--disabled {
-      color: $color-tertiary-dark;
+      color: $color-quaternary;
       pointer-events: none;
     }
 
@@ -136,11 +136,11 @@
   }
 
   &__actions {
-    border-top: 1px solid $color-grey-light;
+    border-top: 1px solid $color-tertiary;
   }
 
   &__submit-btn {
-    background: linear-gradient(180deg, #A38C71 0%, #8F7B64 6.25%, #685642 100%);
+    background: $color-accent-prime;
     border: 1px solid #7E6A54;
     box-shadow: 0 4px 4px 0 #0000001a;
     margin: 1rem 0;
@@ -148,12 +148,17 @@
     width: 100%;
 
     &.disabled {
-      background: $color-secondary;
+      background: $color-tertiary;
+    }
+
+    &:hover {
+      background: darken($color-accent-prime, 5%);
+      border-color: darken($color-accent-prime, 5%);
     }
   }
 
   &__notice {
-    color: $color-text-accent;
+    color: $color-secondary;
     font-size: 0.85rem;
     margin: 0;
   }

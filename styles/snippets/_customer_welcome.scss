@@ -1,6 +1,6 @@
 .customer-welcome {
-  background: $color-background-dark;
-  color: $color-text-light;
+  background: $color-primary;
+  color: $color-quinary;
   padding: 3.125rem 0 4.375rem;
   text-align: center;
 }
@@ -13,7 +13,7 @@
 }
 
 .customer-welcome__icon {
-  background: $color-background-lightest;
+  background: $color-quinary;
   border-radius: 100%;
   display: block;
   height: 2rem;
@@ -60,16 +60,16 @@
   &,
   &:focus,
   &:hover {
-    color: $color-text-light;
+    color: $color-quinary;
   }
 
   &--active {
-    background: $color-background-lightest;
+    background: $color-quinary;
 
     &,
     &:focus,
     &:hover {
-      color: $color-text;
+      color: $color-primary;
     }
   }
 }
@@ -87,8 +87,8 @@
 }
 
 .customer-welcome__form {
-  background: $color-background-lightest;
-  color: $color-text;
+  background: $color-quinary;
+  color: $color-primary;
   padding: 4.375rem 1.25rem 1.875rem;
 
   @include mq($from: tablet-w) {

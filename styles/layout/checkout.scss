@@ -124,7 +124,7 @@
     }
 
     .link {
-      color: $color-text;
+      color: $color-primary;
       margin: .7142em 0;
       text-align: left;
       text-decoration: none;
@@ -162,7 +162,7 @@
   }
 
   .modal__header__title {
-    color: $color-white;
+    color: $color-quinary;
   }
 
   .modal__close {
@@ -170,7 +170,7 @@
   }
 
   .modal__close-button {
-    color: $color-white;
+    color: $color-quinary;
   }
 }
 
@@ -272,7 +272,7 @@
     font-size: 1rem;
 
     &[disabled] {
-      background-color: $color-text-dark;
+      background-color: $color-primary;
     }
   }
 }
@@ -286,6 +286,12 @@
     font-size: 0.875rem;
     font-weight: 700;
     font-family: $font-button;
+    border: 1px solid $color-secondary;
+    color: $color-secondary;
+
+    &:hover {
+      color: $color-quinary;
+    }
   }
 }
 

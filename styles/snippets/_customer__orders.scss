@@ -115,7 +115,7 @@
       transition: 0.5s ease-in-out;
 
       &.active {
-        background-color: $color-background-light;
+        background-color: lighten($color-tertiary, 20%);
         transition: 0.5s ease-in-out;
         transition-property: background-color;
 
@@ -172,7 +172,7 @@
 
         &--discounted {
           text-decoration: line-through;
-          color: $color-grey;
+          color: $color-quaternary;
         }
       }
     }
@@ -269,7 +269,7 @@
 
 .customer-orders__title {
   align-items: center;
-  border-top: 1px solid $color-secondary;
+  border-top: 1px solid $color-tertiary;
   font-size: .875rem;
   display: flex;
   justify-content: center;
@@ -316,7 +316,7 @@
 
   .shipping-price.price--discounted {
     text-decoration: line-through;
-    color: $color-grey;
+    color: $color-quaternary;
   }
 
   .latest-order__content {
@@ -386,11 +386,11 @@
       font-weight: 700;
       text-transform: uppercase;
       line-height: 1;
-      color: $color-white;
-      fill: $color-white;
+      color: $color-quinary;
+      fill: $color-quinary;
 
       &.delivery-pickup {
-        background-color: $color-accent;
+        background-color: $color-secondary;
         font-size: .6875rem;
 
         .icon {
@@ -422,7 +422,7 @@
           }
 
           &:not(:last-child) {
-            border-bottom: solid 1px $color-border;
+            border-bottom: solid 1px $color-primary;
           }
         }
       }

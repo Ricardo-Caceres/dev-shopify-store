@@ -14,7 +14,7 @@
     }
 
     &:disabled {
-      color: $color-text;
+      color: $color-primary;
     }
   }
 
@@ -26,7 +26,7 @@
 
     &.favorite--is-favorite {
       svg {
-        fill: $color-accent;
+        fill: $color-secondary;
       }
     }
   }

@@ -1,6 +1,6 @@
 <div class="quick-add">
   <template v-if="!quantityInCart">
-    <button v-if="!inStock && isServed" class="quick-add__atc--secondary" @click.prevent="showOOSRecommendations">
+    <button v-if="!inStock && isServed" class="action action--secondary quick-add__atc--secondary" @click.prevent="showOOSRecommendations">
       <span>{{ 'products.product.find_similar_products' | t }}</span>
     </button>
     <button v-else class="quick-add__atc" @click="addToCart" :disabled="!isServed">

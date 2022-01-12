@@ -61,7 +61,7 @@
       <button
       role="submit"
       @click.prevent="selectedPlan"
-      class="action action--tertiary membership-form__submit-btn"
+      class="action action--primary membership-form__submit-btn"
       :class="{ disabled: isWidgetDisabled }"
       >
         <template v-if="customer.is_legacy_member && isExpiringMember">

@@ -1,6 +1,6 @@
 @mixin how_it_works_title {
   font-size: 26px;
-  color: $color-white;
+  color: $color-quinary;
   text-shadow: 1px 0 10px rgba(0, 0, 0, 0.8);
   line-height: 1.15;
   padding: 0;
@@ -21,11 +21,11 @@
 }
 
 @mixin active_nav_item {
-  color: $color-accent;
+  color: $color-secondary;
 
   &::before {
-    background-color: $color-accent;
-    border-color: $color-accent;
+    background-color: $color-secondary;
+    border-color: $color-secondary;
   }
 }
 

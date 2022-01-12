@@ -38,8 +38,8 @@
   }
 
   .slider__arrow {
-    color: $color-black;
-    fill: $color-black;
+    color: $color-primary;
+    fill: $color-primary;
 
     &--prev {
       left: 5%;
@@ -119,8 +119,8 @@
 
 .slider__arrows--light {
   .slider__arrow {
-    color: $color-white;
-    fill: $color-white;
+    color: $color-quinary;
+    fill: $color-quinary;
   }
 }
 

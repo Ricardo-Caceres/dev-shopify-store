@@ -23,8 +23,8 @@
   }
 
   &--light {
-    color: $color-white;
-    fill: $color-white;
+    color: $color-quinary;
+    fill: $color-quinary;
   }
 }
 
@@ -47,8 +47,8 @@
   padding: 0;
   border: none;
   background-color: transparent;
-  color: $color-slider-arrow;
-  fill: $color-slider-arrow;
+  color: darken($color-tertiary, 34%);
+  fill: darken($color-tertiary, 34%);
   height: 1.875rem;
   min-width: 0;
   transform: translateY(-50%);
@@ -85,8 +85,8 @@
 }
 
 .slider__dot {
-  background-color: $color-tertiary;
-  border: solid 1px $color-white;
+  background-color: $color-quaternary;
+  border: solid 1px $color-quinary;
   border-radius: 50%;
   height: 1.4rem;
   margin: 0.5rem;
@@ -96,6 +96,6 @@
   width: 1.4rem;
 
   &.tns-nav-active {
-    background-color: $color-accent;
+    background-color: $color-secondary;
   }
 }

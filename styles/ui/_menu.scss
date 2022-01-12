@@ -1,7 +1,7 @@
 /* stylelint-disable */
 
 .top-view-menu {
-  background-color: $color-white;
+  background-color: $color-quinary;
   z-index: 1;
   min-height: 10.5rem;
 
@@ -26,7 +26,7 @@
       width: 2.5em;
       height: 3.438em;
       margin-right: 0.5em;
-      border-bottom: 1px solid $color-border-lighter;;
+      border-bottom: 1px solid $color-tertiary;
 
       > svg {
         height: 2.75rem;
@@ -74,7 +74,7 @@
           display: block;
           width: 2.5rem;
           height: 1px;
-          background-color: $color-border;
+          background-color: $color-primary;
         }
       }
     }
@@ -93,8 +93,8 @@
       align-items: center;
       width: 100%;
       min-height: 4.625rem;
-      border-top: 1px solid $color-grey-light;
-      border-bottom: 1px solid $color-grey-light;
+      border-top: 1px solid $color-tertiary;
+      border-bottom: 1px solid $color-tertiary;
 
       .menu-item {
         margin-left: 1.25em;

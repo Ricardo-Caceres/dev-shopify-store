@@ -8,7 +8,7 @@
   top: 0;
   font-size: 0.875rem;
   width: 100%;
-  background-color: $color-accent;
+  background-color: $color-secondary;
 }
 
 .site-header__main {
@@ -47,18 +47,18 @@
   min-width: fit-content;
 
   &, &:hover, &:visited {
-    color: $color-white;
+    color: $color-quinary;
   }
 
   @include mq($from: laptop) {
     align-items: center;
-    margin-left: 1rem;
+    margin-left: 0.5rem;
   }
 
   svg {
     height: 1.5625rem;
     width: 1.5625rem;
-    fill: $color-white;
+    fill: $color-quinary;
 
     @include mq($from: laptop) {
       height: 1.875rem;
@@ -102,20 +102,21 @@
       right: -1.125rem;
 
       svg {
-        fill: $color-red;
+        fill: darken($color-secondary, 20%);
         height: 2.3125rem;
         width: 2.3125rem;
       }
 
       &::before {
         content: attr(data-count);
-          color: $color-white;
+          color: $color-quinary;
+          font-weight: 400;
           font-size: 0.625rem;
           font-style: normal;
           left: 50%;
           position: absolute;
           text-align: center;
-          top: 50%;
+          top: 45%;
           transform: translateX(-50%) translateY(-50%);
       }
     }

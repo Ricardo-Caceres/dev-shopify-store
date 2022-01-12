@@ -64,7 +64,7 @@
     margin-bottom: 145px;
     padding: 45px 0 35px;
     text-align: center;
-    color: $color-white;
+    color: $color-quinary;
 
     @include mq($from: tablet-w) {
       width: auto;
@@ -76,7 +76,7 @@
   &__title {
     padding: 0;
     font-size: 26px;
-    text-shadow: 1px 0 10px rgba($color-black, 0.8);
+    text-shadow: 1px 0 10px rgba($color-primary, 0.8);
 
     @include mq($from: laptop) {
       font-size: 60px;
@@ -156,7 +156,7 @@
     width: 68px;
     height: 68px;
     border-radius: 50%;
-    background: $color-white;
+    background: $color-quinary;
     cursor: default;
 
     @include mq($from: tablet-w) {

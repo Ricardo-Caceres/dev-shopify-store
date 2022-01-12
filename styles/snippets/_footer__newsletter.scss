@@ -6,12 +6,12 @@
   }
 
   input {
-    border: 1px solid $color-border-light;
+    border: 1px solid $color-tertiary;
     border-radius: 2px;
     box-sizing: border-box;
     padding: 0 0 0 1rem;
     text-align: left;
-    color: $color-black;
+    color: $color-primary;
     font-family: $font-montserrat;
     font-size: 1rem;
     font-weight: 400;
@@ -57,17 +57,21 @@
       @include mq($until: laptop) {
         padding: 0 1rem;
       }
-    }        
+    }
   }
 
   &__icon {
     width: 4rem;
     height: 4rem;
     margin: 0 auto;
+
+    svg {
+      fill: $color-secondary
+    }
   }
 
   &__title {
-    color: $color-red;
+    color: $color-primary;
     font-size: 1.875rem;
 
     @include mq($from:tablet) {

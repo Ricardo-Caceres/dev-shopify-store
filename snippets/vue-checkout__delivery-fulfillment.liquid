@@ -14,14 +14,14 @@
         </div>
         <div class="checkout-fulfillment__addresses-button" v-if="loadedAddresses.length < addresses.length">
           <button
-            class="action action--primary action--primary--ghost"
+            class="action action--secondary action--secondary--ghost"
             type="button"
             @click="addressesToShow += 3"
           >Cargar más direcciones</button>
         </div>
         <div class="checkout-fulfillment__addresses-button">
           <button
-            class="action action--primary action--primary--ghost"
+            class="action action--secondary action--secondary--ghost"
             type="button"
             @click="showAddressForm = true"
           >Agregar nueva dirección</button>
@@ -138,7 +138,7 @@
               @click="saveAddress"
             >Ingresar dirección</button>
             <button
-              class="action action--cancel action--primary action--primary--ghost"
+              class="action action--cancel action--secondary action--secondary--ghost"
               type="button"
               v-if="customer.id"
               @click="showAddressForm = false"

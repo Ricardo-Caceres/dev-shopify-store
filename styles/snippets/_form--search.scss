@@ -1,6 +1,6 @@
 .form--search {
   @include inline-form;
-  background-color: $color-grey-input;
+  background-color: lighten($color-tertiary, 15%);
   flex-grow: 1;
   padding: 0 .3125rem;
 

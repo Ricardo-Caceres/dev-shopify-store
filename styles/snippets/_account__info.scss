@@ -41,8 +41,8 @@
   @include mq($until: tablet-w) {
     display: flex;
     flex-direction: column;
-    background: $color-background-sidebar;
-    color: $color-text-light;
+    background: $color-primary;
+    color: $color-quinary;
     border-top: 1px solid;
   }
 }
@@ -68,7 +68,7 @@
     display: block;
     width: 16px;
     height: 1px;
-    background: $color-white;
+    background: $color-quinary;
     transition: 0.3s ease-in-out;
     transition-property: transform;
 

@@ -11,6 +11,8 @@
   }
 
   &--desktop {
+    margin-left: 0.5rem;
+
     @include mq($until: laptop) {
       display: none;
     }
@@ -26,11 +28,11 @@
 
     @include mq($from: laptop) {
       height: 40px;
-      stroke: $color-white;
-      fill: $color-white;
+      stroke: $color-quinary;
+      fill: $color-quinary;
 
       &, &:hover, &:visited {
-        color: $color-white;
+        color: $color-quinary;
       }
     }
   }
@@ -44,9 +46,11 @@
     display: block;
     font-size: 12px;
     font-weight: 300;
+    color: $color-primary;
 
     @include mq($from: laptop) {
       font-size: 14px;
+      color: $color-quinary;
     }
   }
 
@@ -61,7 +65,7 @@
   }
 
   &__dropdown {
-    background: $color-white;
+    background: $color-quinary;
     padding: 0 20px;
     height: 0;
     overflow: hidden;
@@ -71,6 +75,7 @@
     transition-property: visibility, opacity, height;
 
     @include mq($from: laptop) {
+      background: $color-secondary;
       position: absolute;
       z-index: 5;
       top: 100%;
@@ -109,12 +114,26 @@
     }
 
     &--logout {
-      text-decoration: underline;
       margin-top: 20px;
+      color: $color-quinary;
     }
   }
 
   &__link {
     text-decoration: none;
+    color: $color-quinary;
+
+    &:hover, &:active {
+      text-decoration: underline;
+      color: $color-quinary;
+    }
+
+    @include mq($until: laptop) {
+      color: $color-primary;
+
+      &:hover, &:active {
+        color: $color-primary;
+      }
+    }
   }
 }

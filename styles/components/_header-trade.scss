@@ -1,7 +1,7 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
 
 .header-trade {
-  background-color: $color-white;
+  background-color: $color-quinary;
   border-bottom: 1px solid $color-primary;
   text-transform: none;
   overflow: hidden;
@@ -50,7 +50,7 @@
         display: block;
         width: 1px;
         height: 100%;
-        background-color: $color-secondary;
+        background-color: $color-tertiary;
       }
     }
   }

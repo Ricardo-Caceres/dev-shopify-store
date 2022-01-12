@@ -25,12 +25,12 @@
     width: 21px;
 
     path {
-      fill: $color-accent;
+      fill: $color-secondary;
     }
 
     &::after {
       content: attr(data-index);
-      color: $color-white;
+      color: $color-quinary;
       font-weight: 300;
       font-family: $font-heading;
       font-size: 0.75rem;
@@ -106,7 +106,7 @@
     }
 
     path {
-      stroke: $color-black;
+      stroke: $color-primary;
     }
   }
 
@@ -137,7 +137,7 @@
     }
 
     path {
-      stroke: $color-black;
+      stroke: $color-primary;
     }
 
     &--opened {

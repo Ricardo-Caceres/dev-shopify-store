@@ -18,7 +18,7 @@
   margin: 0;
   padding: 0;
   cursor: pointer;
-  color: $color-text-secondary;
+  color: $color-tertiary;
   font-size: 0.5625em;
   font-weight: 500;
   line-height: normal;
@@ -26,12 +26,12 @@
   transition: opacity 0.3s ease;
 
   &--current {
-    color: $color-text;
+    color: $color-primary;
     opacity: 1;
 
     &::before {
       content: '';
-      background-color: $color-accent;
+      background-color: $color-secondary;
     }
   }
 }
@@ -40,7 +40,7 @@
   width: 100%;
   margin: 0;
   padding: 0.444em 0 0;
-  border-top: solid $color-text-secondary;
+  border-top: solid $color-tertiary;
   border-width: 1em 0 0;
   font: inherit;
   line-height: normal;
@@ -48,7 +48,7 @@
   text-transform: inherit;
 
   .checkout-steps__step--current & {
-    border-top-color: $color-accent;
+    border-top-color: $color-secondary;
   }
 
   .checkout-steps__step--completed & {

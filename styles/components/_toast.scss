@@ -12,7 +12,7 @@
 }
 
 .toast {
-  background-color: $color-white;
+  background-color: $color-quinary;
 
   &__content {
     padding: 0.312rem 1.25rem 0.625rem;
@@ -47,7 +47,7 @@
     }
 
     &:hover {
-      color: $color-white;
+      color: $color-quinary;
     }
   }
 

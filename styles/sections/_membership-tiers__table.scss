@@ -3,7 +3,7 @@
   display: flex;
   justify-content: center;
   padding: 3.5rem 1.25rem;
-  background: $color-grey-input;
+  background: lighten($color-tertiary, 15%);
   flex-basis: 62%;
 
   &__wrapper {
@@ -73,9 +73,9 @@
     grid-template-columns: repeat(3, 1fr);
 
     .column--is-active {
-      background: $color-greyish-brown;
-      color: $color-white;
-      fill: $color-white;
+      background: $color-primary;
+      color: $color-quinary;
+      fill: $color-quinary;
       box-shadow: 0 18px 50px 0 rgba(0, 0, 0, 0.35);
       border-bottom: 1px solid #3D3933;
     }
@@ -83,7 +83,7 @@
 
   &__title {
     padding: 0.875rem 0.5rem;
-    border-bottom: 1px solid $color-black;
+    border-bottom: 1px solid $color-primary;
     line-height: 0.875rem;
     display: table;
     height: 100%;
@@ -104,7 +104,7 @@
 
     &--benefit {
       padding: 1rem 0;
-      border-bottom: 1px solid $color-black;
+      border-bottom: 1px solid $color-primary;
       display: table;
       height: 100%;
       width: 100%;
@@ -135,7 +135,7 @@
     font-weight: 400;
     text-align: center;
     padding: 1rem 0.5rem 0.75rem;
-    border-bottom: 1px solid $color-black;
+    border-bottom: 1px solid $color-primary;
     align-self: self-end;
     height: 100%;
 
@@ -150,7 +150,7 @@
       line-height: 1.5rem;
       font-family: $font_heading;
       text-transform: uppercase;
-      border-bottom: 1px solid $color-black;
+      border-bottom: 1px solid $color-primary;
       font-weight: 700;
 
       @include mq($until: laptop) {
@@ -184,7 +184,7 @@
   }
 
   .local-disabled {
-    color: $color-tertiary-dark;
+    color: $color-quaternary;
   }
 
   .column--local {

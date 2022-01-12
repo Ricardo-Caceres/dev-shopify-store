@@ -1,80 +1,24 @@
 // Basic colors
-$color-black: #000000;
-$color-grey: #9e9e9e;
+$color-white: #ffffff;
+$color-grey: #666666;
 $color-grey-medium: #c6c6c6;
 $color-greyish-brown: #3d3935;
-$color-greyish-brown-dark: #22201d;
-$color-grey-light: #e0e0e0;
-$color-grey-lighter: #fafafa;
-$color-red: #d14124;
-$color-white: #ffffff;
+$color-red: #d22630;
 $color-accent-prime: #7e6a54;
+$color-beige: #f3dab2;
 
 $color-primary: $color-greyish-brown;
-$color-secondary: $color-grey-light;
-$color-secondary-lighter: $color-grey-lighter;
-$color-tertiary: $color-grey;
-$color-tertiary-dark: #979797;
-$color-accent: $color-red;
-$color-grey-input: #f2f2f2;
-
-// Typography
-$color-text: $color-primary;
-$color-text-secondary: $color-tertiary;
-$color-text-dark: $color-greyish-brown-dark;
-$color-text-light: $color-white;
-$color-text-accent: $color-accent;
-
-// Backgrounds
-$color-background: $color-secondary;
-$color-background-grey-transparent: rgba(111,111,111,0.75);
-$color-background-dark: $color-primary;
-$color-background-light: $color-secondary-lighter;
-$color-background-lightest: $color-white;
-$color-background-sidebar: $color-greyish-brown;
-
-// Borders
-$color-border: $color-primary;
-$color-border-light: #dfdfdf;
-$color-border-lighter: #c6c6c6;
-$color-border-dark: darken($color-border, 20%);
-
-// States
-$color-active: $color-greyish-brown-dark;
-$color-focus: $color-greyish-brown-dark;
-$color-hover: $color-greyish-brown-dark;
-
-// Link colors
-$color-link: $color-primary;
-$color-link-hover: $color-greyish-brown-dark;
-$color-link-active: $color-greyish-brown-dark;
+$color-secondary: $color-red;
+$color-tertiary: $color-grey-medium;
+$color-quaternary: $color-grey;
+$color-quinary: $color-white;
+$color-senary: $color-beige;
 
 // Validation colors
-$color-error: #ff0000;
-$color-error-bg: #ffcccc;
-$color-error-border: #ff0000;
-
-$color-notice: #666600;
-$color-notice-bg: #ffffcc;
-$color-notice-border: #666600;
-
-$color-info: #000066;
-$color-info-bg: #ccccff;
-$color-info-border: #000066;
-
+$color-error: #660000;
 $color-success: #006600;
-$color-success-bg: #ccffcc;
-$color-success-border: #006600;
-
-// Sliders
-$color-slider-arrow: #6f6f6f;
 
 // Overlay
 $modal-overlay: rgba(0, 0, 0, 0.5);
 $modal-overlay-white: rgba(255, 255, 255, 0.5);
 $modal-overlay-prime: rgba(61, 57, 53, 0.6);
-
-// Gradients
-$gradient-button: linear-gradient(180deg, #A38C71 0%, #8F7B64 6.25%, #685642 100%);
-$gradient-button--dark: linear-gradient(180deg, #64615D 0%, #3D3935 6.25%, #181818 100%);
-$gradient-button--white: linear-gradient(180deg, #F5F5F5 0%, #FFFFFF 10.42%, #ECECEC 97.4%);

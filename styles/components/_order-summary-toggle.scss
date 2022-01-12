@@ -8,11 +8,11 @@
   &:hover,
   &:focus {
     .order-summary-toggle__text {
-      color: $color-accent;
+      color: $color-secondary;
     }
 
     .order-summary-toggle__dropdown {
-      fill: $color-accent;
+      fill: $color-secondary;
     }
   }
 }
@@ -21,12 +21,12 @@
   font-family: $font-heading;
   text-transform: uppercase;
   font-size: 0.875em;
-  color: $color-text;
+  color: $color-primary;
   font-weight: 700;
 }
 
 .order-summary-toggle__dropdown {
-  fill: $color-text;
+  fill: $color-primary;
   margin-left: 0.3125em;
 }
 

@@ -25,7 +25,7 @@
 }
 
 .customer-address {
-  border: 1px solid $color-secondary;
+  border: 1px solid $color-tertiary;
   display: flex;
   flex-direction: column;
   padding: 1.5rem;
@@ -47,7 +47,7 @@
 }
 
 .customer-address__type {
-  color: $color-accent;
+  color: $color-secondary;
   font-family: $font-heading;
   font-size: .875rem;
   font-weight: 700;

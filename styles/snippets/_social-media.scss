@@ -11,7 +11,6 @@
     @include mq($from: tablet) {
       width: 2rem;
       height: 2rem;
-      margin: 0 1.25rem;
     }
 
     &--desktop {
@@ -24,6 +23,7 @@
   }
 
   svg {
-    display: block
+    display: block;
+    fill: $color-secondary;
   }
 }

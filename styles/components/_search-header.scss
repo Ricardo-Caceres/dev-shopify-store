@@ -7,7 +7,7 @@
   z-index: 1;
   overflow: auto;
   width: 100%;
-  background: $color-white;
+  background: $color-quinary;
   text-align: center;
   height: auto;
   max-height: calc(var(--window-inner-height) - #{$headerMobileHeight});
@@ -62,7 +62,7 @@
   align-items: flex-end;
 
   @include mq($from: tablet) {
-    background-color: $color-background;
+    background-color: $color-secondary;
   }
 }
 

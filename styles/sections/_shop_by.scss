@@ -10,7 +10,7 @@
   text-align: center;
 
   // Hide scrollbar
-  scrollbar-width: none;  // Firefox  
+  scrollbar-width: none;  // Firefox
 
   &::-webkit-scrollbar {
     display: none;
@@ -72,7 +72,7 @@
   border-radius: 50%;
   box-sizing: content-box;
   display: inline-block;
-  fill: $color-text-light;
+  fill: $color-quinary;
   height: 2rem;
   margin: 0 0 0.6em;
   padding: 0.5em;
@@ -112,15 +112,15 @@
 .slider__arrows--shop_by {
   @include transition(0.2s, opacity);
 
-  .slider__arrow{
+  .slider__arrow {
     position: absolute;
     z-index: 1;
     top: 50%;
     padding: 0;
     border: none;
     background-color: $modal-overlay-white;
-    color: $color-slider-arrow;
-    fill: $color-slider-arrow;
+    color: darken($color-tertiary, 34%);
+    fill: darken($color-tertiary, 34%);
     height: 1.875rem;
     min-width: 0;
     transform: translateY(-50%);
@@ -139,15 +139,15 @@
 
   .slider__arrow--next {
     right: 0.5rem;
-  
+
     @include mq($from: tablet) {
       right: 1.25rem;
     }
   }
-  
+
   .slider__arrow--prev {
     left: 0.5rem;
-  
+
     @include mq($from: tablet) {
       left: 1.25rem;
     }
@@ -156,5 +156,5 @@
   .slider__arrow--next:disabled,
   .slider__arrow--prev:disabled{
     display: none;
-  }  
+  }
 }

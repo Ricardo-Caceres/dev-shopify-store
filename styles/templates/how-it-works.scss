@@ -37,7 +37,7 @@ $transition-slow: 0.5s ease;
 .hiw-button {
   @include buttonReset;
   background: $color-primary;
-  color: $color-white;
+  color: $color-quinary;
   font-family: $font-heading;
   font-size: 12px;
   font-weight: 700;
@@ -57,18 +57,18 @@ $transition-slow: 0.5s ease;
   &:focus,
   &:hover {
     background-color: darken($color-primary, 10%);
-    color: $color-white;
+    color: $color-quinary;
   }
 
   &--light-red {
     background-color: transparent;
-    border: 1px solid $color-white;
-    color: $color-accent;
+    border: 1px solid $color-quinary;
+    color: $color-secondary;
 
     &:focus,
     &:hover {
-      background-color: $color-white;
-      color: $color-accent;
+      background-color: $color-quinary;
+      color: $color-secondary;
     }
   }
 }

@@ -12,7 +12,7 @@
   }
 
   & + & {
-    border-top: 1px solid $color-grey-medium;
+    border-top: 1px solid $color-tertiary;
   }
 
   &__heading-icon {
@@ -110,12 +110,12 @@
     }
 
     svg {
-      fill: $color-black;
+      fill: $color-primary;
     }
 
     &-input {
       border: none;
-      border-bottom: 1px solid $color-black;
+      border-bottom: 1px solid $color-primary;
       padding: 0.313em 0.625em 0.313em 2.188em;
       width: 100%;
     }

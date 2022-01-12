@@ -54,7 +54,7 @@
 
 .product-tile__gallery {
   position: relative;
-  background: $color-background;
+  background: $color-tertiary;
 
   &-wrapper {
     overflow: hidden;
@@ -111,18 +111,18 @@
     width: 14px;
     height: 14px;
     padding: 0;
-    border: 1px solid $color-white;
+    border: 1px solid $color-quinary;
     border-radius: 100%;
     background-color: transparent;
     font-size: 0;
   }
 
   @at-root .product-tile--gallery:not(.product-tile--show-alt-image) & li:first-child button {
-    background-color: $color-accent;
+    background-color: $color-secondary;
   }
 
   @at-root .product-tile--gallery.product-tile--show-alt-image & li:last-child button {
-    background-color: $color-accent;
+    background-color: $color-secondary;
   }
 }
 

@@ -1,5 +1,5 @@
 .hiw-membership {
-  background: $color-white;
+  background: $color-quinary;
   box-sizing: border-box;
   padding: 50px 0 98px;
   text-align: center;
@@ -10,7 +10,7 @@
 
   @include mq($from: laptop) {
     position: relative;
-    background-color: $color-grey-light;
+    background-color: $color-secondary;
     padding: 125px 0 100px;
   }
 
@@ -33,7 +33,7 @@
       width: 566px;
       height: 566px;
       border-radius: 50%;
-      background-color: $color-text;
+      background-color: $color-primary;
 
       @include mq($from: laptop) {
         width: 630px;
@@ -71,7 +71,7 @@
   }
 
   &__middle-content {
-    color: $color-white;
+    color: $color-quinary;
     width: 100%;
     max-width: 320px;
   }
@@ -101,12 +101,12 @@
 
   &__cta {
     box-sizing: border-box;
-    background: linear-gradient(180deg, #A38C71 0%, #8F7B64 6.25%, #685642 100%);
+    background: $color-accent-prime;
     border: 1px solid $color-accent-prime;
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
     margin-top: 25px;
-    color: $color-white;
+    color: $color-quinary;
     font-size: 12px;
     font-weight: 500;
     text-transform: uppercase;
@@ -117,7 +117,7 @@
 
     &:hover,
     &:focus {
-      background: linear-gradient(180deg, #A38C71 0%, #8F7B64 6.25%, #685642 100%);
+      background: $color-accent-prime;
     }
 
     .hide-subscription & {

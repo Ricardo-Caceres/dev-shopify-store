@@ -3,8 +3,8 @@
   z-index: 11; // To be over the toast
   width: 100%;
   height: $announcementBarMobileHeight;
-  background-color: $color-red;
-  color: $color-white;
+  background-color: $color-secondary;
+  color: $color-quinary;
   font-family: $font-heading;
   font-size: 12px;
   line-height: 1;
@@ -26,7 +26,7 @@
 
   a {
     font-family: $font-body;
-    color: $color-white;
+    color: $color-quinary;
   }
 }
 
@@ -75,7 +75,7 @@
 
 .announcement-bar__info-icon {
   margin-right: 10px;
-  fill: $color-white;
+  fill: $color-quinary;
 }
 
 .announcement-bar__close {
@@ -84,6 +84,6 @@
   right: 1.25rem;
   flex-shrink: 0;
   cursor: pointer;
-  fill: $color-white;
+  fill: $color-quinary;
   transform: translateY(-50%);
 }

@@ -2,7 +2,7 @@
   <h2 class="membership-cta__title">{{ section.settings.cta_title }}</h2>
   {% for block in section.blocks %}
     {% if block.settings.url and block.settings.title %}
-      <a href="{{ block.settings.url }}" class="action action--tertiary">{{ block.settings.title }}</a>
+      <a href="{{ block.settings.url }}" class="action action--secondary">{{ block.settings.title }}</a>
     {% endif %}
   {% endfor %}
 </div>

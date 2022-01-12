@@ -1,13 +1,13 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
 
 .anchor-menu {
-  background-color: $color-grey-light;
+  background-color: $color-secondary;
   width: 100%;
 
   @include mq($from: tablet) {
     background-color: transparent;
-    border-top: 1px solid $color-grey-light;
-    border-bottom: 1px solid $color-grey-light;
+    border-top: 1px solid $color-secondary;
+    border-bottom: 1px solid $color-secondary;
     display: flex;
     justify-content: center;
     margin-top: 2.5em;
@@ -19,7 +19,7 @@
     width: calc(100% - 1.875rem);
     margin: 0 auto;
     padding: 1.250rem;
-    background-color: $color-white;
+    background-color: $color-quinary;
     list-style: none;
     transform: translateY(-1.250em);
 

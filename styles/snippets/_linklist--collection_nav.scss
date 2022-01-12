@@ -4,7 +4,7 @@
   top: 100%;
   left: 0;
   width: 100%;
-  background: $color-white;
+  background: $color-quinary;
 
   .collection__toolbar--nav-open & {
     z-index: 2;
@@ -17,7 +17,7 @@
 
   @include mq($from: tablet-w) {
     display: flex;
-    border-top: 1px solid $color-secondary;
+    border-top: 1px solid $color-tertiary;
     margin: 0 -10px;
     padding: 8px $page_gutter;
   }
@@ -28,7 +28,7 @@
   .collection-navigation__item:not(:last-child) .collection-navigation__link::after { /* stylelint-disable-line selector-max-combinators */ /* stylelint-disable-line selector-max-specificity */
     content: '';
     position: absolute;
-    background-color: $color-black;
+    background-color: $color-primary;
     top: 100%;
     left: 50%;
     height: 1px;
@@ -70,14 +70,14 @@
         left: 5px;
         height: 1px;
         width: calc(100% - 10px);
-        background: $color-red;
+        background: $color-secondary;
       }
     }
 
     &,
     &:hover,
     &:focus {
-      color: $color-red;
+      color: $color-secondary;
     }
   }
 }

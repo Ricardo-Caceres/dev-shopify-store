@@ -1,9 +1,9 @@
 input,
 select,
 textarea {
-  border: 0 solid $color-border;
+  border: 0 solid $color-primary;
   border-bottom-width: 2px;
-  color: $color-text;
+  color: $color-primary;
   display: block;
   font-family: inherit;
   font-size: .875rem;
@@ -22,8 +22,8 @@ textarea {
   }
 
   &[disabled] {
-    background: $color-grey-lighter;
-    color: $color-grey;
+    background: lighten($color-tertiary, 20%);
+    color: $color-quaternary;
   }
 }
 
@@ -31,7 +31,7 @@ input[type='checkbox'],
 input[type='radio'] {
   appearance: none;
   background-clip: content-box;
-  border: 1px solid $color-border;
+  border: 1px solid $color-primary;
   display: inline-block;
   font-size: 1rem;
   height: 1.5em;
@@ -81,7 +81,7 @@ textarea {
 }
 
 label {
-  color: $color-tertiary;
+  color: $color-quaternary;
   font-size: 1rem;
   line-height: 1.25;
 }
@@ -104,7 +104,7 @@ label {
 
     label {
       flex: 1 1 auto;
-      color: $color-text;
+      color: $color-primary;
       text-align: left;
     }
   }

@@ -30,15 +30,15 @@
   margin: 0 auto;
   height: 54px;
   width: 54px;
-  fill: $color-white;
+  fill: $color-quinary;
 }
 
 .blog-header__title {
-  color: $color-white;
+  color: $color-quinary;
   margin: 0;
   font-size: 30px;
   line-height: 1;
-  text-shadow: 10px 8px 18px $color-black;
+  text-shadow: 10px 8px 18px $color-primary;
 
   @include mq($from: tablet) {
     font-size: 60px;
