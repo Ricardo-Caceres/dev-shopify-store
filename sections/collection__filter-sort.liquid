@@ -19,6 +19,8 @@
                 assign facet = 'product_type'
               when 'meta'
                 assign facet = block.settings.key | prepend: '.' | prepend: block.settings.namespace | prepend: 'meta.'
+              when 'classfield'
+                assign facet = block.settings.key | prepend: 'named_tags.'
             endcase
           -%}
           {
@@ -121,6 +123,22 @@
             "type": "text",
             "label": "Filter Name",
             "id": "title"
+          }
+        ]
+      },
+      {
+        "type": "classfield",
+        "name": "Classfield",
+        "settings": [
+          {
+            "type": "text",
+            "label": "Filter Name",
+            "id": "title"
+          },
+          {
+            "type": "text",
+            "label": "Class Key",
+            "id": "key"
           }
         ]
       }

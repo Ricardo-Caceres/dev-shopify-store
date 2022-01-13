@@ -365,14 +365,6 @@
       "collection__filter-sort": {
         "type": "collection__filter-sort",
         "blocks": {
-          "ae647543-0ba0-4043-9913-1240e58a6779": {
-            "type": "meta",
-            "settings": {
-              "title": "Categoría",
-              "namespace": "wildfox",
-              "key": "category"
-            }
-          },
           "0ae0bfb5-e618-4289-a9ae-b019772a28f1": {
             "type": "meta",
             "settings": {
@@ -380,11 +372,25 @@
               "namespace": "wildfox",
               "key": "usda_grade"
             }
+          },
+          "f2357770-7ed3-43f2-b6b2-de121d19cfe6": {
+            "type": "type",
+            "settings": {
+              "title": "Categoría"
+            }
+          },
+          "e9460503-42a2-4120-b74f-702a9b1ba359": {
+            "type": "classfield",
+            "settings": {
+              "title": "Tipo",
+              "key": "class"
+            }
           }
         },
         "block_order": [
-          "ae647543-0ba0-4043-9913-1240e58a6779",
-          "0ae0bfb5-e618-4289-a9ae-b019772a28f1"
+          "0ae0bfb5-e618-4289-a9ae-b019772a28f1",
+          "f2357770-7ed3-43f2-b6b2-de121d19cfe6",
+          "e9460503-42a2-4120-b74f-702a9b1ba359"
         ],
         "settings": {
           "manual": false,
