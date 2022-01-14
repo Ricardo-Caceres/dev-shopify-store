@@ -19,20 +19,19 @@ const normalizeData = (results) => results.hits.map((product) => {
     meta: {
       wildfox: {
         alternate_img_url: altImage,
-        max_quantity: maxQuantity,
-        max_weight: maxWeight,
-        min_weight: minWeight,
         net_weight: netWeight,
         price_per_unit: unitPrice,
-        product_set: sets,
         product_sub: subtitle,
         quantity_units_pieces: pieces,
         weight_unit: weightUnit,
       } = {},
-      yotpo: {
-        reviews_average: reviewsAverage,
-        reviews_count: reviewsCount,
-      } = {},
+      // TODO: Once meatme moves forward with the new yotpo reviews config, we will expose
+      // these fields again
+      //
+      // yotpo: {
+      //   reviews_average: reviewsAverage,
+      //   reviews_count: reviewsCount,
+      // } = {},
     } = {},
     price,
     ...etc
@@ -49,36 +48,33 @@ const normalizeData = (results) => results.hits.map((product) => {
     images.push({ src: altImage });
   }
 
-  let productSet;
-  if (sets) {
-    try {
-      productSet = JSON.parse(sets).product_set;
-    } catch (error) {
-      window.console.warn('Could not parse product set:', error, sets);
-    }
-  }
+  // let productSet;
+  // if (sets) {
+  //   try {
+  //     productSet = JSON.parse(sets).product_set;
+  //   } catch (error) {
+  //     window.console.warn('Could not parse product set:', error, sets);
+  //   }
+  // }
 
   return {
     ...etc,
     images,
-    max_quantity: parseFloat(maxQuantity),
-    max_weight: parseFloat(maxWeight),
-    min_weight: parseFloat(minWeight),
     net_weight: parseFloat(netWeight),
     tags: tagsWithNamedTags,
     pieces,
     price_per_unit: Math.round(
-      parseFloat(unitPrice * 100) || (parseFloat(product.price / netWeight) * 100),
+      parseFloat(unitPrice) || (parseFloat(product.price / netWeight)),
     ),
-    product_set: productSet,
-    reviews_average: reviewsAverage,
-    reviews_count: reviewsCount,
+    // product_set: productSet,
+    // reviews_average: reviewsAverage,
+    // reviews_count: reviewsCount,
     subtitle,
     tracking_data: getTrackingData(results),
     variants: [{
       ...product,
-      price: Math.round(price * 100),
-      compare_at_price: Math.round(compareAtPrice * 100),
+      price: Math.round(price),
+      compare_at_price: Math.round(compareAtPrice),
       id: parseFloat(variantId),
       selected: true,
     }],
