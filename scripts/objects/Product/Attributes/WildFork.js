@@ -15,6 +15,7 @@ export default [
   ['max_weight', 0],
   ['min_weight', 0],
   ['net_weight', 0],
+  ['named_tags', ''],
   ['product_set', null],
   ['subtitle', ''],
   ['reviews_average', 0],

@@ -37,6 +37,7 @@ const productAttributes = [
   'title',
   'url',
   'published_at',
+  'named_tags',
 ];
 
 /** @constant {object} articleIndices - Algolia article indices */
