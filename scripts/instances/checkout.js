@@ -84,7 +84,7 @@
       return this.checkout.line_items.reduce((sum, item) => sum + this.getItemPrice(item) * item.quantity, 0);
     },
     totalPrice() {
-      return this.checkout.total_price - this.checkout.line_items_subtotal_price + this.subtotalPrice;
+      return (this.checkout.total_price - this.checkout.line_items_subtotal_price + this.subtotalPrice) - this.discountsTotal;
     },
     store() {
       return JSON.parse(this.checkout.attributes.store.replace(/&quot;/g,'"'));
