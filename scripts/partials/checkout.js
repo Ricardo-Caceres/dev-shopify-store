@@ -17,7 +17,7 @@ try {
 
 const isMembership = theme.checkout.attributes.is_membership_checkout;
 const isPaymentUpdatePage = theme.checkout.is_payment_update_page;
-const isPickup = !isMembership && theme.checkout.attributes.fulfillment_type === 'pickup';
+const isPickup = !isMembership && theme.checkout.attributes.fulfillment_type === 'in_store_pickup';
 const isLocal = !isMembership && theme.checkout.attributes.window_fulfillment_type === 'local';
 
 const requiredAttributes = [

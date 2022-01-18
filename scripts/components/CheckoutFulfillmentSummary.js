@@ -33,7 +33,7 @@ export default {
   },
   computed: {
     isPickup() {
-      return this.fulfillmentType === 'pickup';
+      return this.fulfillmentType === 'in_store_pickup';
     },
     date() {
       return this.startDate.toLocaleString('en-US', {

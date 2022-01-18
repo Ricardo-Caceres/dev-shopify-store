@@ -13,7 +13,7 @@
             <span v-text="method.title"></span>
           </template>
           <template #description>
-            <span v-if="method.type === 'pickup' && !customer.id">Free pick up in stores</span>
+            <span v-if="method.type === 'in_store_pickup' && !customer.id">Free pick up in stores</span>
             <template v-else-if="method.type === 'delivery'">
               <div v-if="!method.available" class="checkout-fulfillment-option__warning">
                 Add <span class="warning__currency" v-text="$options.filters.money(minOrder - subtotalForDelivery)"></span>

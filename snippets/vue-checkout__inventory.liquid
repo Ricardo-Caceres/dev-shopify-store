@@ -2,7 +2,7 @@
   <div class="inventory-problems">
     <div v-for="(items, reason) in itemProblems">
       <template v-if="reason === 'subscription_ineligible'">
-        <span v-if="fulfillmentType === 'pickup'">
+        <span v-if="fulfillmentType === 'in_store_pickup'">
           <h2 class="inventory-problems__heading">The following item is ineligible for pickup</h2>
           <p class="inventory-problems__description">Deliver your order instead for free!</p>
         </span>
@@ -11,7 +11,7 @@
         </span>
       </template>
       <template v-else>
-        <span v-if="fulfillmentType === 'pickup'">
+        <span v-if="fulfillmentType === 'in_store_pickup'">
           <h2 class="inventory-problems__heading">Choosing this pickup store will remove items from your order</h2>
           <p class="inventory-problems__description">The following items are note currently available for pickup at <strong v-text="shippingAddress.name"></strong>.</p>
         </span>
@@ -50,7 +50,7 @@
         class="action action--primary action--primary--ghost"
         @click="confirm"
       >
-        <span v-if="fulfillmentType === 'pickup'">Remove items and pick up at this store</span>
+        <span v-if="fulfillmentType === 'in_store_pickup'">Remove items and pick up at this store</span>
         <span v-else>Remove items and deliver to zip code <span v-text="shippingAddress.zip"></span></span>
       </button>
       <button
@@ -58,7 +58,7 @@
         class="action action--primary"
         @click="abort"
       >
-        <span v-if="fulfillmentType === 'pickup'">Choose a different store</span>
+        <span v-if="fulfillmentType === 'in_store_pickup'">Choose a different store</span>
         <span v-else>Use a different zip code</span>
       </button>
     </div>
