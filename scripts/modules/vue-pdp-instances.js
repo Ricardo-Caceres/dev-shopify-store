@@ -19,7 +19,7 @@
       name: 'product-form-instance',
       el: PDP_FORM_SELECTOR,
       data: {
-        product_bundle: product_bundle
+        product_bundle: product_bundle.product_set || product_bundle
       },
       mounted() {
         theme.productAtc(this.$el);
