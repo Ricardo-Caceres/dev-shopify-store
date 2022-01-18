@@ -8,9 +8,9 @@
   }
 
   &--error {
-    background-color: lighten($color-error, 20%);
-    border-color: $color-error;
-    color: $color-error;
+    background-color: lighten($color-secondary, 20%);
+    border-color: $color-secondary;
+    color: $color-secondary;
   }
 
   &--success {
