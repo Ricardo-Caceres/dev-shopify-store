@@ -24,6 +24,10 @@
     assign section_style = section.settings.section_height_custom | append: 'px;' | prepend: '--height:' | prepend: section_style
     assign section_style = '--transform: translateY(-50%);' | prepend: section_style
   endif
+  if section.settings.user_height
+    assign section_style = section.settings.section_height | append: 'px;' | prepend: '--height:' | prepend: section_style
+    assign section_style = '--transform: translateY(-50%);' | prepend: section_style
+  endif
 -%}
 <div class="{{ section_classes }}" style="{{ section_style }}">
   {%- if section.settings.background_image_mb -%}

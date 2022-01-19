@@ -1,0 +1,216 @@
+{% include 'section--basic' %}
+
+{% schema %}
+  {
+    "name": "How it works Header",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "checkbox",
+        "id": "critical",
+        "label": "Above the fold"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Desktop: Background Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image_mb",
+        "label": "Mobile: Background Image"
+      },
+      {
+        "type": "range",
+        "id": "section_height",
+        "min": 50,
+        "max": 750,
+        "step": 25,
+        "unit": "px",
+        "label": "Section Height",
+        "default": 300
+       },
+       {
+         "type": "checkbox",
+         "id": "user_height",
+         "label": "Use custom height",
+         "default": false
+       },
+      {
+        "type": "select",
+        "id": "background_alignment",
+        "label": "Background alignment",
+        "info": "Will usually only wield results only in mobile when using wide images",
+        "options": [
+          {
+            "value": "left",
+            "label": "Left"
+          },
+          {
+            "value": "center",
+            "label": "Center"
+          },
+          {
+            "value": "right",
+            "label": "Right"
+          }
+        ],
+        "default": "center"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#fff"
+      },
+      {
+        "type": "checkbox",
+        "id": "fade_in",
+        "label": "Fade in on scroll",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "popout",
+        "label": "Pop-out"
+      },
+      {
+        "type": "checkbox",
+        "id": "parallax",
+        "label": "Parallax",
+        "info": "Parallax will only work for popout sections."
+      },
+      {
+        "type": "checkbox",
+        "id": "light",
+        "label": "Light text",
+        "info": "Check this box to adjust text color for darker backgrounds."
+      }
+    ],
+    "max_blocks": 8,
+    "blocks": [
+      {
+        "type": "heading",
+        "name": "Heading",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "label": "Heading",
+            "default": "Heading"
+          },
+          {
+            "type": "select",
+            "id": "style",
+            "label": "Heading Style",
+            "options": [
+              {
+                "value": "default",
+                "label": "Title"
+              },
+              {
+                "value": "hero",
+                "label": "Hero Title"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "paragraph",
+        "name": "Paragraph",
+        "settings": [
+          {
+            "type": "textarea",
+            "id": "paragraph",
+            "label": "Text",
+            "default": "Paragraph text describing your section."
+          }
+        ]
+      },
+      {
+        "type": "search",
+        "name": "Search Bar",
+        "settings": [
+        ]
+      },
+      {
+        "type": "image",
+        "name": "Image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Desktop: Image"
+          },
+          {
+            "type": "range",
+            "id": "image_size",
+            "min": 100,
+            "max": 750,
+            "step": 25,
+            "unit": "px",
+            "label": "Image Size",
+            "default": 300
+           }
+        ]
+      },
+      {
+        "type": "button",
+        "name": "Button",
+        "settings": [
+          {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button Text",
+            "default": "Button Text"
+          },
+          {
+            "type": "url",
+            "id": "button_link",
+            "label": "Button Link"
+          },
+          {
+            "type": "select",
+            "id": "button_style",
+            "label": "Button Style",
+            "options": [
+              {
+                "value": "",
+                "label": "Primary Button"
+              },
+              {
+                "value": "secondary",
+                "label": "Secondary button"
+              },
+              {
+                "value": "tertiary",
+                "label": "Tertiary Button"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Basic",
+        "category": "Sections",
+        "blocks": [
+          {
+            "type": "heading"
+          },
+          {
+            "type": "paragraph"
+          },
+          {
+            "type": "button"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

@@ -1142,6 +1142,246 @@
         "settings": {
           "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-white.svg?575"
         }
+      },
+      "congelado-header": {
+        "type": "congelado-header",
+        "blocks": {
+          "bc3e8d77-a96c-448f-801c-dc10ecd0c449": {
+            "type": "heading",
+            "settings": {
+              "heading": "Olvida todo lo que creías saber sobre la comida congelada",
+              "style": "hero"
+            }
+          }
+        },
+        "block_order": [
+          "bc3e8d77-a96c-448f-801c-dc10ecd0c449"
+        ],
+        "settings": {
+          "critical": false,
+          "background_image": "shopify:\/\/shop_images\/01_SHOT_0038.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/01_SHOT_0038.jpg",
+          "section_height": 450,
+          "user_height": true,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
+      },
+      "congelado-content": {
+        "type": "congelado-content",
+        "blocks": {
+          "79f36f4e-e23a-4541-8c06-89cc56f88f60": {
+            "type": "basic-block",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/congelado_desk.png",
+              "background_image_mb": "shopify:\/\/shop_images\/congelado.png",
+              "background_alignment": "center",
+              "light": false,
+              "title": "",
+              "style": "default",
+              "button_text": "Button Text",
+              "button_link": "",
+              "section_height": 475,
+              "user_height": true
+            }
+          },
+          "bc201d93-49ba-4125-9f07-fff8b23846b2": {
+            "type": "map-block",
+            "settings": {
+              "title": "",
+              "background_color": "#f9f9f9",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/80559-filete-aplanado-de-pechuga-de-pollo-abf-crudo-opt_x2000.progressive_c24644f8-d087-44e3-9277-3ea129c5592a.jpg",
+              "map_side": "left",
+              "heading": "Congelamiento 10 veces más rápido",
+              "subtitle": "",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">Tenemos la misión de transformar la manera en la que compras y consumes proteína. Nuestro proceso es simple: de la granja al congelador y termina en la puerta de tu casa. Congelamos nuestros productos mucho más rápido que como lo harías desde tu hogar; así preservamos su sabor, para que recibas carne tan fresca como salida de la granja. ¡Prueba la diferencia! Al controlar cada paso de la cadena, desde la granja a tu mesa; ofrecemos una amplia selección de carne y comida de mar de la más alta calidad, a precios accesibles. Congelamos nuestros productos de manera inmediata, a -40 grados, así mantenemos la frescura, reducimos la cristalización y conservamos todas las vitaminas y minerales. Este proceso es 10 veces más rápido que un congelado común, asegurando el sabor y la suavidad de la carne en cada mordida.<\/span>",
+              "button_text": "",
+              "button_link": "",
+              "button_style": "none"
+            }
+          },
+          "957cf9ef-b87d-4540-8bdc-fbca6416d50a": {
+            "type": "map-block",
+            "settings": {
+              "title": "",
+              "background_color": "#f9f9f9",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/5RqCLLoA.jpg",
+              "map_side": "right",
+              "heading": "Prueba y comprueba por qué congelado es más fresco",
+              "subtitle": "",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\"> No hay nada más fresco que la carne que ha sido congelada de forma súbita, ¡a -40 grados! Esto es 10 veces más rápido que en el congelador de tu casa. Todos los nutrientes y vitaminas se conservan en perfecto estado, también su delicioso sabor. Esta técnica de congelamiento incrementa la duración en perfecto estado de nuestros productos y evita la molesta cristalización del congelador común. Congelado no solo es más fresco, también es más conveniente; solo cocina lo que necesitas al momento y el resto lo guardas para después, ¡no más desperdicio!<\/span>",
+              "button_text": "",
+              "button_link": "",
+              "button_style": "none"
+            }
+          },
+          "28f95904-8e45-4ba4-a277-ae9ac21d55c9": {
+            "type": "map-block",
+            "settings": {
+              "title": "",
+              "background_color": "#f9f9f9",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/pierna_cordero_rostizado.jpg",
+              "map_side": "left",
+              "heading": "Calidad",
+              "subtitle": "De la granja al congelador",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">En meatme®, seleccionamos cuidadosamente nuestra variedad de productos de alta calidad. Nuestra carne proviene de los mejores criaderos en Estados Unidos y México, donde el clima y los pastizales permiten producir uno de los mejores ganados en el mundo. Añejamos nuestra carne de res por 17 días para desarrollar un sabor incomparable. \n\nDespués de añejar nuestras proteínas, comienza el proceso de congelamiento, en el que gracias a sus características, entregamos carne con un sabor y suavidad inigualables. <\/span>",
+              "button_text": "",
+              "button_link": "",
+              "button_style": "none"
+            }
+          },
+          "63ec81b1-2660-4f73-8308-a1b9562c1405": {
+            "type": "map-block",
+            "settings": {
+              "title": "",
+              "background_color": "#ffffff",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/Fetuccini_con_albondigas_be3923b3-8127-4b7a-9838-c6e2ad138cfe.jpg",
+              "map_side": "right",
+              "heading": "Conveniencia",
+              "subtitle": "Más sabor, menos desperdicio",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">Nuestros productos son congelados al instante y empacados para reducir el desperdicio en un 50%. Los empaques sellados al vacío pueden ser descongelados en un tazón con agua fría en 30 minutos, justo a tiempo para la comida. Con los empaques IQF, Individual Quick Frozen o Congelación rápida individual, cocina solo lo que necesitas y guarda el resto para después. <\/span>",
+              "button_text": "",
+              "button_link": "",
+              "button_style": "none"
+            }
+          },
+          "a22a2bd2-fae9-4e12-98dd-36a2546ea647": {
+            "type": "map-block",
+            "settings": {
+              "title": "",
+              "background_color": "#f9f9f9",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/lechon_relleno_vegetales.jpg",
+              "map_side": "left",
+              "heading": "Variedad",
+              "subtitle": "Vas a necesitar un congelador más grande",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">En meatme® tenemos cortes que no encontrarás en ningún otro lado. Con más de 400 productos, nuestra variedad incluye carne de res, pescados y mariscos, aves, cerdo, proteínas exóticas para los más aventureros, salsas, especias; productos y accesorios para los amantes de la parrilla; e incluso platillos listos para calentarse y servir en pocos minutos. \n\nComo ves, hay muchas opciones por explorar en nuestro catálogo de proteínas. Desde productos orgánicos o libres de antibióticos, pesca de cultivo o salvaje, puedes contar con nuestra variedad, conveniencia y calidad en cada compra. \nLos colaboradores en tienda, chefs y recetas en línea están para guiarte en esta nueva experiencia gastronómica que estás por emprender. <\/span>",
+              "button_text": "",
+              "button_link": "",
+              "button_style": "none"
+            }
+          },
+          "8e84caa4-565b-450e-bc83-1846e1d898a9": {
+            "type": "basic-block",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/02_SHOT_0034.jpg",
+              "background_alignment": "center",
+              "light": false,
+              "title": "",
+              "style": "default",
+              "button_text": "Button Text",
+              "button_link": "",
+              "section_height": 750,
+              "user_height": true
+            }
+          }
+        },
+        "block_order": [
+          "79f36f4e-e23a-4541-8c06-89cc56f88f60",
+          "bc201d93-49ba-4125-9f07-fff8b23846b2",
+          "957cf9ef-b87d-4540-8bdc-fbca6416d50a",
+          "28f95904-8e45-4ba4-a277-ae9ac21d55c9",
+          "63ec81b1-2660-4f73-8308-a1b9562c1405",
+          "a22a2bd2-fae9-4e12-98dd-36a2546ea647",
+          "8e84caa4-565b-450e-bc83-1846e1d898a9"
+        ],
+        "settings": {
+          "enable_top_view_menu": false
+        }
+      },
+      "how-it-works-header": {
+        "type": "how-it-works-header",
+        "blocks": {
+          "b7d2a572-fd23-437b-83f0-a0959ba5fdc9": {
+            "type": "heading",
+            "settings": {
+              "heading": "¿Cómo comprar?",
+              "style": "hero"
+            }
+          }
+        },
+        "block_order": [
+          "b7d2a572-fd23-437b-83f0-a0959ba5fdc9"
+        ],
+        "settings": {
+          "critical": false,
+          "background_image": "shopify:\/\/shop_images\/banner_comocomprar_opt.jpg",
+          "section_height": 275,
+          "user_height": false,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
+      },
+      "how-it-works-content": {
+        "type": "how-it-works-content",
+        "blocks": {
+          "5246b0d3-3590-402c-842e-f20f2bbbea63": {
+            "type": "map-block",
+            "settings": {
+              "title": "¿Cómo comprar?",
+              "background_color": "#f0f0f0",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/bienvenido_a_meatme_ec974dc6-7b2e-4b92-b1ff-c604bfd27664.png",
+              "map_side": "right",
+              "heading": "¿Cómo comprar en meatme.mx?",
+              "subtitle": "",
+              "paragraph": "<span style=\"line-height:1.5em;\">¡No salgas de casa! Haz tu pedido desde nuestro sitio, aquí te decimos cómo hacerlo. <\/span>",
+              "button_text": "Ver video",
+              "button_link": "https:\/\/www.youtube.com\/watch?v=3ZPP5eXgEG8&feature=youtu.be",
+              "button_style": "primary--light"
+            }
+          },
+          "f9fb43b5-838c-4663-a5aa-98ce9d2f244c": {
+            "type": "map-block",
+            "settings": {
+              "title": "Regístrate en mymeatme®",
+              "background_color": "#ffffff",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/logo_rojo.png",
+              "map_side": "left",
+              "heading": "Disfruta de los beneficios de nuestro programa de lealtad",
+              "subtitle": "",
+              "paragraph": "Envíos gratis, historial de tus compras, contenido exclusivo y mucho más.",
+              "button_text": "Regístrate aquí",
+              "button_link": "shopify:\/\/pages\/mymeatme",
+              "button_style": "primary"
+            }
+          },
+          "6399bf6c-b02e-4fdf-97f2-a275a7ffa88a": {
+            "type": "basic-block",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/banner-parrillometro_opt.jpg",
+              "background_alignment": "center",
+              "light": true,
+              "title": "Comienza a comprar",
+              "style": "hero",
+              "button_text": "Prueba nuestra variedad",
+              "button_link": "shopify:\/\/collections",
+              "section_height": 300,
+              "user_height": false
+            }
+          }
+        },
+        "block_order": [
+          "5246b0d3-3590-402c-842e-f20f2bbbea63",
+          "f9fb43b5-838c-4663-a5aa-98ce9d2f244c",
+          "6399bf6c-b02e-4fdf-97f2-a275a7ffa88a"
+        ],
+        "settings": {
+          "enable_top_view_menu": false
+        }
       }
     },
     "content_for_index": [
