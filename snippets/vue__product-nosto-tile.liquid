@@ -37,7 +37,7 @@
 
     <div class="product-tile__details">
       <div class="product-tile__info">
-        <div class="product-weight" v-if="metafields.net_weight && !metafields.bundle_product_ids">
+        <div class="product-weight" v-if="metafields.net_weight && (!metafields.bundle_product_ids || !metafields.product_set)">
           <span>
             <span class="product-portion" v-if="metafields.quantity_units_pieces">
               <span v-text="pieces"></span>
@@ -76,7 +76,7 @@
         <input type="hidden" name="properties[_price_per_unit]" :value="metafields.price_per_unit || ''">
         <input type="hidden" name="properties[_display_price]" :value="metafields.display_price || ''">
         <input type="hidden" name="properties[_quantity_units_pieces]" :value="metafields.quantity_units_pieces || ''">
-        <input type="hidden" name="properties[_bundle_product_ids]" :value="bundle_product_ids_property || ''">
+        <input type="hidden" name="properties[_product_set]" :value="bundle_product_ids_property || ''">
         <input type="hidden" name="is_cart_flyout_off" :value="is_cart_flyout_off">
 
         <atc-button :product_bundle="product_bundle" :variant_id="variant_id" :product_id="product.id"></atc-button>
