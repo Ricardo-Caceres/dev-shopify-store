@@ -35,6 +35,7 @@
               }
 
               theme.product_inventory.getInventory(this.customer.store_id);
+
             })
             .fail(() => this.state = 'outside');
         },

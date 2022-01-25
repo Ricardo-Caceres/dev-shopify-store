@@ -231,7 +231,12 @@
       "cancel": "Cancelar",
       "continue_shopping": "Seguir comprando",
       "unlock": "Afíliate a mymeatme®",
-      "join_login": "Ingresa \/ Registrate"
+      "join_login": "Ingresa \/ Registrate",
+      "item_removed_title": "Un artículo ya no está disponible",
+      "items_removed_title": "artículos ya no están disponibles",
+      "item_removed_notice_html": "Ha sido eliminado del carrito.</br>Su subtotal ha sido actualizado",
+      "items_removed_notice_html": "Los productos han sido eliminados del carrito.</br>Su subtotal ha sido actualizado",
+      "item_removed": "Elemento eliminado"
     },
     "label": {
       "product": "Producto",
