@@ -1,5 +1,5 @@
 import '../../styles/templates/page.scss';
-import '../../styles/templates/page.personal-chef.scss';
+import '../../styles/templates/page.recipes.scss';
 
 if (document.querySelector('.js-rellax')) {
   import(/* webpackChunkName: "rellax" */ 'rellax')

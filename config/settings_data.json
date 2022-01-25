@@ -316,52 +316,6 @@
           "enable_top_view_menu": true
         }
       },
-      "how-it-works-hero": {
-        "type": "how-it-works-hero",
-        "settings": {
-          "heading": "SHOP OUR FROZEN PRODUCTS IN-STORE AND ONLINE",
-          "cta_title": "Shop Now",
-          "cta_url": "shopify:\/\/pages\/wild-fork-shopping-guide",
-          "shop_title": "Find a store near you",
-          "shop_url": "shopify:\/\/pages\/find-a-store",
-          "background_image": "shopify:\/\/shop_images\/how-it-works-2020-hero-background-2-x_74d0e104-1840-4669-9551-3f6d1e9ef511.jpg"
-        }
-      },
-      "how-it-works-delivery": {
-        "type": "how-it-works-delivery",
-        "settings": {
-          "delivery_image": "shopify:\/\/shop_images\/black-background-2_3x_bfe43a19-3388-4b09-9212-88eed1151ed5.jpg",
-          "local_delivery": "shopify:\/\/shop_images\/same-day_3x_bfa51612-515d-4eed-9b57-c142b0aa280b.jpg",
-          "ground_delivery": "shopify:\/\/shop_images\/group_3x_b5224765-c41b-4468-ab73-57b25f533c67.jpg",
-          "no_delivery": "shopify:\/\/shop_images\/miami-black-map_3x_1aba6704-a1db-469b-a006-f0c9f23d545c.jpg",
-          "pickup_minutes": "shopify:\/\/shop_images\/packing_3x_d7cf987d-0e93-4630-8ec1-11615c07e493.png",
-          "pickup_parking": "shopify:\/\/shop_images\/parking_3x_d03ce2aa-f5a9-4998-8b99-6ddf4a8d2d61.png",
-          "pickup_online": "shopify:\/\/shop_images\/pick-up_3x_e4011ff6-2ffe-4096-85f1-1e2a341d7412.png"
-        }
-      },
-      "how-it-works-shopper": {
-        "type": "how-it-works-shopper",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/shopper-bg.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/shopper-bg-mobile.jpg"
-        }
-      },
-      "how-it-works__insulated-delivery": {
-        "type": "how-it-works__insulated-delivery",
-        "settings": {
-          "bag_image": "shopify:\/\/shop_images\/WFF_Brown-bag_three-quarter-right.jpg",
-          "box_image": "shopify:\/\/shop_images\/group-34_3x_3bb626c5-c942-4e80-988f-d9273ac2d03b.png",
-          "box_bg_image": "shopify:\/\/shop_images\/nature-milky-way-galaxy-space-1585969_2x_05ab46bc-da64-4c45-92e7-c67740904e36.jpg"
-        }
-      },
-      "how-it-works__enjoy": {
-        "type": "how-it-works__enjoy",
-        "settings": {
-          "cook_bg": "shopify:\/\/shop_images\/cook.jpg",
-          "store_bg": "shopify:\/\/shop_images\/Image_from_iOS.jpg",
-          "enjoy_background_image_mb": "shopify:\/\/shop_images\/quality.jpg"
-        }
-      },
       "collection__filter-sort": {
         "type": "collection__filter-sort",
         "blocks": {
@@ -416,14 +370,14 @@
           "1601588132320": {
             "type": "heading",
             "settings": {
-              "heading": "Recipes",
+              "heading": "Recetas y tips",
               "style": "hero-title"
             }
           },
           "1601588137819": {
             "type": "heading",
             "settings": {
-              "heading": "Plan for every occasion",
+              "heading": "para cada ocasión",
               "style": "hero-subtitle"
             }
           }
@@ -434,11 +388,11 @@
           "1601588137819"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/Search_segment-1_2000x_0503de7d-bee7-4350-9a73-63c0051bbd4b.png",
-          "background_image_mb": "shopify:\/\/shop_images\/Search_segment-1_2000x_0503de7d-bee7-4350-9a73-63c0051bbd4b.png",
+          "background_image": "shopify:\/\/shop_images\/banner_recetas-y-tips_opt.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banner_recetas-y-tips_opt.jpg",
           "background_color": "#ffffff",
           "section_height": "custom",
-          "section_height_custom": 475,
+          "section_height_custom": 200,
           "fade_in": false,
           "popout": false,
           "parallax": false,
@@ -453,44 +407,31 @@
           "1601588174976": {
             "type": "blog",
             "settings": {
-              "handle": "recipes",
-              "number_of_articles": 6,
-              "menu_label": "Popular Recipes",
-              "heading": "Popular Recipes",
+              "handle": "recetas",
+              "number_of_articles": 3,
+              "menu_label": "Recetas",
+              "heading": "Recetas",
               "icon": "comment",
-              "cta_text": "See all recipes",
+              "cta_text": "Ver más recetas",
               "cta-link": ""
             }
           },
           "1601588237113": {
             "type": "blog",
             "settings": {
-              "handle": "tips-how-tos",
+              "handle": "tips",
               "number_of_articles": 3,
-              "menu_label": "Popular Tips & How-Tos",
-              "heading": "Popular Tips & How-To Guides",
+              "menu_label": "Tips",
+              "heading": "Tips",
               "icon": "help",
-              "cta_text": "View all Tips & How-Tos",
+              "cta_text": "Ver más tips",
               "cta-link": ""
-            }
-          },
-          "1601588282570": {
-            "type": "blog",
-            "settings": {
-              "handle": "",
-              "number_of_articles": 3,
-              "menu_label": "Ask an Expert",
-              "heading": "Need Meal Advice?<br>Nutrition Information?<br>Not sure what \"wagyu\" is?<br>",
-              "icon": "help",
-              "cta_text": "Ask expert",
-              "cta-link": "shopify:\/\/pages\/contact-us"
             }
           }
         },
         "block_order": [
           "1601588174976",
-          "1601588237113",
-          "1601588282570"
+          "1601588237113"
         ],
         "settings": {}
       },
@@ -1380,7 +1321,7 @@
           "6399bf6c-b02e-4fdf-97f2-a275a7ffa88a"
         ],
         "settings": {
-          "enable_top_view_menu": false
+          "enable_top_view_menu": true
         }
       }
     },

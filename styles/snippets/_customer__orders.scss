@@ -7,6 +7,7 @@
 
   .action {
     font-size: .75rem;
+    min-width: 13rem;
 
     @include mq($from: tablet) {
       font-size: .875rem;
@@ -80,7 +81,7 @@
     .flex-tr {
       margin-top: 20px;
       flex: 1 0 auto;
-      border: 1px solid $color-secondary;
+      border: 1px solid $color-tertiary;
       padding: 20px;
     }
 
@@ -135,7 +136,7 @@
     }
 
     .account__order-details--wrapper {
-      border: solid 1px $color-secondary;
+      border: solid 1px $color-tertiary;
       border-top: none;
     }
 
@@ -154,7 +155,7 @@
         width: calc(100% - 40px);
         height: 1px;
         transform: translateX(-50%);
-        background: $color-secondary;
+        background: $color-tertiary;
       }
 
       .shipping-information {
@@ -184,7 +185,7 @@
         margin: 0 10px;
 
         .flex-tr {
-          border-color: $color-secondary;
+          border-color: $color-tertiary;
           border-left: none;
           border-right: none;
           border-bottom: none;
@@ -321,7 +322,7 @@
 
   .latest-order__content {
     padding: .625rem;
-    background-color: $color-secondary;
+    background-color: $color-tertiary;
     font-size: .75rem;
 
     span {

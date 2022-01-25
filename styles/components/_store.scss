@@ -1,7 +1,7 @@
 @import '../common'; /* stylelint-disable scss/partial-no-import */
 
 .store {
-  border: 1px solid $color-secondary;
+  border: 1px solid $color-tertiary;
   display: grid;
   grid-template-columns: 4.375em 1fr;
   grid-column-gap: 1.250em;
@@ -13,7 +13,7 @@
   }
 
   &__pin {
-    border-right: 1px solid $color-secondary;
+    border-right: 1px solid $color-tertiary;
   }
 
   &__pin-icon {

@@ -448,6 +448,18 @@
       "change_date": "Ok, elige una fecha de entrega diferente",
       "change_zip": "Cambiar mi código postal"
     },
+    "pickup_unavailable_modal": {
+      "heading": "Si elige esta tienda de recogida, se eliminarán artículos de su pedido",
+      "subtitle": "Los siguientes artículos no están actualmente disponibles para recoger en ",
+      "remove_items": "Quitar artículos y recoger en esta tienda",
+      "change_store": "Elige otra tienda"
+    },
+    "delivery_unavailable_modal": {
+      "heading": "Algunos de sus artículos no se pueden enviar al código postal ",
+      "subtitle": "Los siguientes artículos no están actualmente disponibles para entrega a este código postal. Si desea continuar, eliminaremos estos artículos de su pedido.",
+      "remove_items": "Quitar artículos y entregar al código postal ",
+      "change_zip": "Usar un código postal diferente"
+    },
     "gift": {
       "title": "Opción de regalo",
       "label": "Este pedido es un regalo",
@@ -969,7 +981,7 @@
     "change_zip": "Cambiar Código Postal"
   },
   "favorite": {
-    "save": "Save to your favorites",
+    "save": "Guardar en tus favoritas",
     "saved": "¡Guardado!",
     "saving": "Guardando...",
     "remove": "Eliminar",
