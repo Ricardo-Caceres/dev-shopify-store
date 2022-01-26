@@ -115,6 +115,7 @@
       this.inventoryPromise.then(() => {
         const params = { attributes: { store_id: storeId } };
         if (this.inventoryProblems.length) {
+          console.log('i have a problem');
           params.updates = this.inventoryProblems.reduce((updates, item) => ({ ...updates, [item.key]: item.quantity }), {});
         }
         const update = $.post('/cart/update.js', params, null, 'json');
@@ -133,6 +134,7 @@
           store_id: storeId
         }
       }).then((data) => {
+
         const inventory = data.inventory.reduce((inventory, product) => ({ ...inventory, [product.product_id]: product }), {});
         this.inventoryProblems = this.checkout.line_items.filter(item => {
           const quantities = item.properties?._product_set ? JSON.parse(item.properties._product_set).map(item => ({ ...item, quantity: item.qty || item.quantity })) : [item];
