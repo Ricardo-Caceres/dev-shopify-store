@@ -36,7 +36,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="google-site-verification" content="cuI4pBT1pcP8cuk29b_ehYY4qMsHgngYre1MqCVVzVs" />
   <meta name="facebook-domain-verification" content="xv82hfxugelphpc5jcw63myr28vdew" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1.0">
   <meta name="theme-color" content="{{ settings.theme_color }}">
   {% include 'favicon' %}
   {% include 'meta__seo' %}
@@ -75,8 +75,8 @@ window.settings_timer=setTimeout('_vwo_code.finish()',settings_tolerance);var a=
 	window.VWO.push(['track.revenueConversion',"50"]);
 </script>
 
-  {{ content_for_header }}
-
+  {{ content_for_header }} 
+<meta name='Petal-Search-site-verification' content='fde0f4c248'/>
 </head>
 <body class="template-{{ template.name }}{%- if customer %} user-logged-in{%- endif -%}">
 

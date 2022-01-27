@@ -12,7 +12,7 @@
     <div class="faq__item">
       <div class="faq__question" data-faq-block="faq-{{ forloop.index }}-{{ block.id }}">
         <span class="faq__question-bullet" data-content="{{ forloop.index }}"></span>
-        <h3>{{ article.title }}</h3>
+        <h3 id="{{article.title|handleize}}">{{ article.title }}</h3>
         <div class="faq__chevron">{%- include 'icon' with 'left-arrow' -%}</div>
       </div>
       <div class="faq__answer" id="faq-{{ forloop.index }}-{{ block.id }}" hidden>

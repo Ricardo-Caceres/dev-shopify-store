@@ -888,7 +888,7 @@
       },
       "payment_gateway": {
         "credit_card_label": "Tarjeta de débito o crédito",
-        "cash_on_delivery_label": "Pago en efectivo"
+        "cash_on_delivery_label": "Pago en efectivo \/ Vales de despensa electrónicos (pago a la entrega)"
       },
       "thank_you": {
         "confirmed_description": "Hemos aceptado tu pedido y estamos preparándolo.",
