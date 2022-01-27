@@ -1,0 +1,163 @@
+<script
+			  src="https://code.jquery.com/jquery-3.6.0.min.js"
+			  integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4="
+			  crossorigin="anonymous"></script>
+<style>
+  .input-group{
+  	margin-top:4px;
+    margin-bottom:4px;
+  }
+  .button{
+  	border:#D22531 1px solid !important;
+  }
+  .button--secondary:hover{
+  color:white !important;
+  }
+     @media (max-width: 768px) {
+
+     .center-on-mobile{
+     	text-align:center !important;
+     }
+     
+    }
+</style>
+<div class="col-xs-12 col-sm-11 col-sm-offset-1">
+  <div class="account__form--container">
+    {% form 'create_customer' %}
+      <div class="input-group col-xs-12 col-sm-5">
+        <input type="text"
+          name="customer[first_name]"
+          id="first_name"
+          {% if template contains 'register' %}autofocus{% endif %}
+          class="text-input js-open-focus"
+          required />
+        <label for="first_name">{{ 'customer.register.first_name' | t }}</label>
+      </div>
+      <div class="input-group  col-xs-12 col-sm-5 col-sm-offset-1">
+        <input type="text"
+          name="customer[last_name]"
+          id="last_name"
+          class="text-input"
+          required />
+        <label for="last_name">{{ 'customer.register.last_name' | t }}</label>
+      </div>
+      <div class="input-group col-xs-12 col-sm-5">
+        <input type="text"
+          name="customer[note][zip]"
+          id="zip"
+          class="text-input"
+          maxlength="5"
+          pattern="[0-9]{5}"
+          required />
+        <label for="zip">{{ 'customer.register.zip' | t }}</label>
+      </div>
+      <div class="input-group col-xs-12 col-sm-5 col-sm-offset-1">
+        <input type="email"
+          name="customer[email]"
+          id="register_email"
+          class="text-input{% if form.errors contains 'email' and template contains 'register' %} input-error{% endif %}"
+          spellcheck="false"
+          autocomplete="off"
+          autocapitalize="off"
+          required />
+        <label for="register_email">{{ 'customer.register.email' | t }}</label>
+      </div>
+      <div class="input-group col-xs-12 col-sm-5">
+        <input type="password"
+          name="customer[password]"
+          id="register_password"
+          class="text-input{% if form.errors contains 'password' and template contains 'register' %} input-error{% endif %}"
+          minlength="6"
+          maxlength="50"
+          required />
+        <label for="register_password">{{ 'customer.register.password' | t }}</label>
+      </div>
+      <div class="input-group col-xs-12 col-sm-5  col-sm-offset-1">
+        <input type="password"
+          name="customer[password_confirmation]"
+          id="confirm_password"
+          class="text-input{% if form.errors contains 'password' and template contains 'register' %} input-error{% endif %}"
+          minlength="6"
+          maxlength="50"
+          required />
+        <label for="confirm_password">{{ 'customer.register.password_confirm' | t }}</label>
+      </div>
+      <input type="hidden" id="customer-language" name="customer[tags][]" value="lang_{{ lang_var }},registrosuperasadon">
+
+      <div class="col-xs-12" style="margin:18px 0;">
+        <input type="checkbox" id="policy" class="js-account-policy" required/>
+        <label class="account__form--policy-label" for="policy">
+          <span class="account__form--policy-copy" style="font-size:.8rem !important">{{ 'customer.register.policy_html' | t }}</span>
+        </label>
+      </div>
+
+      <div class=" col-xs-12" style="margin-bottom:18px;">
+        {% assign accepts_marketing = true %}
+        <input type="hidden" name="customer[accepts_marketing]" value="{% if accepts_marketing %}1{% else %}0{% endif %}">
+        <input type="checkbox" id="newsletter" class="js-accepts-marketing" {% if accepts_marketing %}checked{% endif%}/>
+        <label class="account__form--newsletter-label" for="newsletter">
+          <span style="font-size:.8rem !important" class="account__form--newsletter-copy">{{ 'customer.register.newsletter_html' | t }}</span>
+        </label>
+      </div>
+    <div class="col-xs-12" style=" margin-top:30px; margin-bottom: 150px;">
+	<div class="col-xs-7 col-sm-5 center-on-mobile" style="text-align:right;">
+             <a href="https://meatme.mx/pages/mecanica-el-super-asadon-meatme-2022" class="button button--secondary" >
+			Conoce la mecánica
+        </a>
+    </div>
+      <div class="col-xs-5 col-sm-offset-1 center-on-mobile" style="text-align:left;">
+      <input id="create-customer-100-kilos" type="submit" value="{{ 'customer.register.sign_up' | t }}" class="js-account-submit button button--primary"/>
+    </div>
+      </div>
+
+    {% endform %}
+  </div>
+</div>
+<script>
+var password = document.getElementById("register_password")
+  , confirm_password = document.getElementById("confirm_password");
+
+function validatePassword(){
+  if(password.value != confirm_password.value) {
+    confirm_password.setCustomValidity("Las contraseñas no coinciden");
+  } else {
+    confirm_password.setCustomValidity('');
+  }
+}
+
+password.onchange = validatePassword;
+confirm_password.onkeyup = validatePassword;
+  $(document).ready(function(){
+  $('#create-customer-100-kilos').on('click', function(event){
+    event.preventDefault();
+    if(document.getElementById("create_customer").reportValidity()){;
+    var postData = {
+      		'customer[first_name]':$('input[name="customer[first_name]"]').val(),
+            'customer[last_name]':$('input[name="customer[last_name]"]').val(),
+            'customer[note][zip]':$('input[name="customer[note][zip]"]').val(),
+            'customer[email]':$('input[name="customer[email]"]').val(),
+      		'customer[tags][]':$('#customer-language').val(),
+      		'customer[password]':$('input[name="customer[password]"]').val(),
+      		'customer[password_confirmation]':$('input[name="customer[password_confirmation]"]').val(),
+      		'customer[accepts_marketing]':$('input[name="customer[accepts_marketing]"]').val()  
+     };
+        $.ajax({
+            type: "POST",
+            url: '/account',
+            data: postData,
+            dataType: "json",
+            success: function(data) {
+            },
+   			error: function(data2) {
+                if(data2.responseText.search('https://meatme.mx/account/register')=='-1'){
+                 	location.href="https://meatme.mx/pages/nuevo-registro-superasadon";
+                }else{
+                	location.href="https://meatme.mx/pages/registrado-superasadon";
+                }
+
+            }
+        });
+	 }});
+    });
+</script>
+

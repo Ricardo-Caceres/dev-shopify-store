@@ -59,8 +59,9 @@
             <div class="tooltip-content">
               <span class="tooltip-title">{{ 'products.product.price_notice.title' | t }}</span>
               <p class="tooltip-body">{{ 'products.product.price_notice.text' | t }}</p>
+              {% assign product_reserve = product_price| divided_by:100  %}
               <div class="tooltip-footer">
-                {{ 'products.product.price_estimate' | t }}: ${ product_price }
+                {{ 'products.product.price_estimate' | t }}: ${product_price}
               </div>
             </div>
           </div>

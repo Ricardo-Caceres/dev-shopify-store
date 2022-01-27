@@ -1,0 +1,43 @@
+{% include 'section--benefits' %}
+
+{% schema %}
+  {
+    "name": "Benefits Section",
+    "max_blocks": 6,
+    "blocks": [
+      {
+        "type": "image",
+        "name": "Image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Desktop: Image"
+          },
+          {
+   			"type": "text",
+            "id": "heading",
+            "label": "Heading",
+            "default": "Heading"
+           },{
+			"type": "textarea",
+            "id": "paragraph",
+            "label": "Text",
+            "default": "Paragraph text describing your section."
+			}
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Benefits",
+        "category": "Sections",
+        "blocks": [
+          {
+            "type": "image"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}
