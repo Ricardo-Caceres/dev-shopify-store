@@ -662,38 +662,18 @@
       "1517274513025": {
         "type": "basic",
         "blocks": {
-          "1518624116596": {
-            "type": "icon",
-            "settings": {
-              "icon": "award",
-              "icon_size": 60
-            }
-          },
           "1517274513025-0": {
             "type": "heading",
             "settings": {
-              "heading": "Our <u>Frozen<\/u> is fresher.  <br> That's the Wild Fork way",
+              "heading": "Nuestra <u>congelada<\/u> es más fresca<br>Esa es la manera meatme",
               "style": "hero-title"
-            }
-          },
-          "1518624204752": {
-            "type": "image",
-            "settings": {
-              "image_size": 550,
-              "lazy_load": true
-            }
-          },
-          "1517274513025-1": {
-            "type": "paragraph",
-            "settings": {
-              "paragraph": "Exclusive sourcing, wide selection, <br> blast freezing, precise aging,<br>and convenient packaging."
             }
           },
           "1517275722048": {
             "type": "button",
             "settings": {
-              "button_text": "READ OUR STORY",
-              "button_link": "shopify:\/\/pages\/our-story",
+              "button_text": "lee nuestra historia",
+              "button_link": "shopify:\/\/pages\/por-que-congelado",
               "button_style": "primary",
               "button_inline": true,
               "button_icon": "none",
@@ -702,14 +682,13 @@
           }
         },
         "block_order": [
-          "1518624116596",
           "1517274513025-0",
-          "1518624204752",
-          "1517274513025-1",
           "1517275722048"
         ],
         "settings": {
           "critical": false,
+          "background_image": "shopify:\/\/shop_images\/17_Meat-Me-Dia-4--FALDA-DE-RES-EN-SALSA-TATEMADA.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/18_Meat-Me-Dia-4-ALAMBRE-DE-NEW-YORK.jpg",
           "background_color": "#ffffff",
           "section_height": "custom",
           "section_height_custom": 575,
@@ -805,6 +784,8 @@
           "1564166295903"
         ],
         "settings": {
+          "background_image": "shopify:\/\/shop_images\/fondo-rojo.png",
+          "background_image_mb": "shopify:\/\/shop_images\/fondo-rojo.png",
           "background_size": "custom",
           "background_size_custom": 450,
           "slides_to_show": 1,
@@ -1007,18 +988,19 @@
           "1635423521e5032c00-0": {
             "type": "slide",
             "settings": {
+              "background_image": "shopify:\/\/shop_images\/01_BISTECES-EN-SALSA-PASILLA.jpg",
               "background_color": "#ffffff",
               "light": true,
               "icon": "none",
               "icon_size": 36,
-              "heading": "Take Your Thanksgiving<br>Feast Further",
-              "heading_style": "title",
+              "heading": "Descubre la tienda con precios invencibles",
+              "heading_style": "hero-title",
               "subtitle": "",
               "subtitle_style": "hero-subtitle",
               "paragraph": "<br>",
               "paragraph_style": "paragraph",
-              "button_text": "Shop Thanksgiving",
-              "button_link": "shopify:\/\/collections\/thanksgiving-1",
+              "button_text": "Comprar ahora",
+              "button_link": "shopify:\/\/collections\/precios-bajos",
               "button_style": "primary",
               "button_icon": "none"
             }
@@ -1026,18 +1008,20 @@
           "1635423521e5032c00-2": {
             "type": "slide",
             "settings": {
+              "background_image": "shopify:\/\/shop_images\/0122banner_superasadon_y_kits_des.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/0122banner_superasadon_y_kits_mob.jpg",
               "background_color": "#ffffff",
               "light": true,
               "icon": "none",
               "icon_size": 36,
-              "heading": "Mac & Cheese,<br>Please!",
+              "heading": "",
               "heading_style": "title",
               "subtitle": "",
               "subtitle_style": "hero-subtitle",
-              "paragraph": "<br>",
+              "paragraph": "",
               "paragraph_style": "paragraph",
-              "button_text": "Shop New Products",
-              "button_link": "shopify:\/\/collections\/new-products",
+              "button_text": "",
+              "button_link": "",
               "button_style": "primary",
               "button_icon": "none"
             }
@@ -1045,17 +1029,19 @@
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
             "type": "slide",
             "settings": {
+              "background_image": "shopify:\/\/shop_images\/Mesa_de_trabajo_1.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/banner_vales_mob_2.jpg",
               "background_color": "#ffffff",
               "light": true,
               "icon": "none",
               "icon_size": 36,
-              "heading": "Unlimited Shipping. <br>Anytime. Anywhere. <br> $29\/yr",
+              "heading": "",
               "heading_style": "title",
               "subtitle": "",
               "subtitle_style": "title",
-              "paragraph": "<br>",
+              "paragraph": "",
               "paragraph_style": "paragraph",
-              "button_text": "become a member",
+              "button_text": "",
               "button_link": "shopify:\/\/pages\/membership-tiers",
               "button_style": "primary",
               "button_icon": "none"
@@ -1290,7 +1276,7 @@
               "title": "Regístrate en mymeatme®",
               "background_color": "#ffffff",
               "light": false,
-              "map_image": "shopify:\/\/shop_images\/logo_rojo.png",
+              "map_image": "shopify:\/\/shop_images\/mymeatme-como-comprar_5.jpg",
               "map_side": "left",
               "heading": "Disfruta de los beneficios de nuestro programa de lealtad",
               "subtitle": "",

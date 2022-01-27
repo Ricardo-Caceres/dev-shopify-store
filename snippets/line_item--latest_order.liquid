@@ -11,10 +11,10 @@ Objects Referenced:
 
 {%- liquid
   assign weight_unit = line_item.product.metafields.wildfox.weight_unit | default: 'KG'
-  assign actual_weight = line_item.id | prepend: 'actual_weight_'
-  assign actual_weight = order.attributes[actual_weight]
+  assign weight_attribute_key = line_item.id | prepend: 'actual_weight_' | plus: 0
+  assign actual_weight = order.attributes[weight_attribute_key]
 
-  if actual_weight == blank or actual_weight == '0.00'
+  if actual_weight == blank or actual_weight == 0
     assign min_weight = line_item.product.metafields.wildfox.min_weight
     assign max_weight = line_item.product.metafields.wildfox.max_weight
     assign net_weight = line_item.product.metafields.wildfox.net_weight
@@ -41,8 +41,8 @@ Objects Referenced:
       <br />{{ 'customer.order.quantity_mobile' | t }} {{ line_item.quantity }}
     </p>
     <div class="wrapper">
-      {%- assign actual_price = line_item.id | prepend: 'actual_price_' -%}
-      {%- assign actual_price = order.attributes[actual_price] -%}
+      {%- assign actual_price_key = line_item.id | prepend: 'actual_price_' -%}
+      {%- assign actual_price = order.attributes[actual_price_key] -%}
       {%- if actual_price -%}
         <span class="price">{{ actual_price | times: 100 | money }}</span>
       {%- else -%}

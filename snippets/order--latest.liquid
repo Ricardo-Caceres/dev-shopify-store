@@ -19,8 +19,8 @@ if captures.size > 0
   endfor
   assign order_subtotal_price = 0
   for line_item in order.line_items
-    assign actual_price = line_item.id | prepend: 'actual_price_'
-    assign order_subtotal_price = order.attributes[actual_price] | times: 100 | plus: order_subtotal_price
+    assign actual_price_key = line_item.id | prepend: 'actual_price_'
+    assign order_subtotal_price = order.attributes[actual_price_key] | times: 100 | plus: order_subtotal_price
   endfor
   assign order_tax_price = order_total_price | minus: order_subtotal_price | minus: order_shipping_price
 else
