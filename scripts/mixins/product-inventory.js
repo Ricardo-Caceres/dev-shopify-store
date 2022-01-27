@@ -43,7 +43,8 @@
             if (this.product_bundle.length) {
               inventories = this.product_bundle.map(item => {
                 const product = store[item.product_id];
-                return product ? Math.floor(product.quantity / item.qty) : 0;
+                const itemQty = item.qty || item.quantity;
+                return product ? Math.floor(product.quantity / itemQty) : 0;
               });
             }
 
