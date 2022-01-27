@@ -17,16 +17,18 @@
     watch: {
       storeId: {
         handler: function(val) {
-          this.getRemovedItems().then(oos_items => {
-            if(oos_items.length) {
-              this.removeOosItems(oos_items);
-            }
-          });
+          this.getRemovedItems();
         },
         immediate: true
       },
       isFlyoutOpen(isOpen) {
-        if (!isOpen && this.showOosMessaging) {
+        if (isOpen) {
+          this.getRemovedItems().then((oos_items) => {
+            if(oos_items.length) {
+              this.removeOosItems(oos_items);
+            }
+          })
+        } else {
           this.showOosMessaging = false;
         }
       }
