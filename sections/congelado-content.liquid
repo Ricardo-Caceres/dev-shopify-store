@@ -31,7 +31,7 @@
       {% elsif block.type == "map-block" %}
         {% include 'map-section-layout' with block.settings %}
       {% elsif block.type == "basic-block" %}
-        {% include 'basic-block-congelado' with block.settings %}
+        {% include 'basic-block' with block.settings %}
       {% endif %}
     </section>
   {% endfor %}
@@ -241,11 +241,7 @@
             {
               "value": "feature--light",
               "label": "Feature Button - Light"
-            },
-			{	
-			  "value":"none",
-			  "label":"No Button"
-			}
+            }
           ]
         }
       ]
