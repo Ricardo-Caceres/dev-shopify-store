@@ -23,8 +23,7 @@ function initOrders() {
       .done(store => {
         const inventoryDetails = store[product_id];
         let inventories = [inventoryDetails ? inventoryDetails.quantity : 0];
-
-        if (product_bundle) {
+        if (product_bundle.length) {
           inventories = product_bundle.map(item => {
             const product = store[item.product_id];
             const itemQty = item.qty || item.quantity;
