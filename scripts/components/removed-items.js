@@ -18,7 +18,9 @@
       storeId: {
         handler: function(val) {
           this.getRemovedItems().then(oos_items => {
-            this.removeOosItems(oos_items);
+            if(oos_items.length) {
+              this.removeOosItems(oos_items);
+            }
           });
         },
         immediate: true

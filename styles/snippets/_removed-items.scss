@@ -1,18 +1,18 @@
 .removed-items {
-  padding: 15px 10px 10px;
+  padding: 0.9375rem 0.625rem 0.625rem;
   background-color: $color-background-light;
   text-align: center;
-  margin: -0.375rem -10px 10px;
+  margin: -0.375rem -0.625rem 0.625rem;
 }
 
 .removed-items__title {
   font-size: 1rem;
   color: $color-accent;
-  margin: 0 0 10px;
+  margin: 0 0 0.625rem;
 }
 
 .removed-items__notice {
-  margin-bottom: 14px;
+  margin-bottom: 0.875rem;
 }
 
 .removed-items__item {
@@ -20,13 +20,13 @@
   grid-template-areas:
     "image title price"
     "image message .";
-  grid-template-columns: 94px 1fr auto;
+  grid-template-columns: 5.875rem 1fr auto;
   grid-template-rows: auto 1fr;
-  column-gap: 20px;
+  column-gap: 1.25rem;
   text-align: left;
 
   & + & {
-    margin-top: 10px;
+    margin-top: 0.625rem;
   }
 }
 
@@ -37,7 +37,7 @@
 .removed-items__item-title {
   grid-area: title;
   font-size: 1rem;
-  margin: 0 0 10px;
+  margin: 0 0 0.625rem;
 }
 
 .removed-items__message {

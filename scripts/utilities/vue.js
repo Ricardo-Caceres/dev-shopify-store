@@ -28,7 +28,6 @@ const { customer } = window.theme;
 // Bugsnag.getPlugin('vue').installVueErrorHandler(Vue);
 
 Vue.config.ignoredElements = ['model-viewer'];
-Vue.config.devtools = true;
 Vue.use(VueI18n);
 const i18n = new VueI18n({
   locale: window.theme.shop.locale,

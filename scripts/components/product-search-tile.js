@@ -220,7 +220,7 @@
         if (this.metafields.bundle_product_ids) {
           bundle = JSON.parse(this.metafields.bundle_product_ids);
         } else {
-          return [{
+          bundle = [{
             product_id: parseInt(this.hit.id),
             qty: 1
           }];
