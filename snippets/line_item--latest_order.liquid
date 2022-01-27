@@ -13,7 +13,7 @@
         {%- include 'product__line-item-properties', product: line_item.product -%}
         <input id="variant-{{ line_item.variant_id }}" type="hidden" name="id" value="{{ line_item.variant_id }}">
         <input type="hidden" name="quantity" value="{{ line_item.quantity }}">
-        <button data-product-id="{{ line_item.product_id }}" data-product-bundle='{{ bundle_product_ids }}' type="submit" class="product-tile__atc-button btn btn__primary js-product-atc" disabled>{{ 'products.add_to_cart' | prepend: lang_var | t }}</button>
+        <button data-product-id="{{ line_item.product_id }}" data-product-bundle='{{ bundle_product_ids }}' data-available="{{ line_item.variant.available | default: false }}" type="submit" class="product-tile__atc-button btn btn__primary js-product-atc" disabled>{{ 'products.add_to_cart' | prepend: lang_var | t }}</button>
       </form>
     </div>
   </div>
