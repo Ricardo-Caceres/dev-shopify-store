@@ -115,7 +115,6 @@
       this.inventoryPromise.then(() => {
         const params = { attributes: { store_id: storeId } };
         if (this.inventoryProblems.length) {
-          console.log('i have a problem');
           params.updates = this.inventoryProblems.reduce((updates, item) => ({ ...updates, [item.key]: item.quantity }), {});
         }
         const update = $.post('/cart/update.js', params, null, 'json');
