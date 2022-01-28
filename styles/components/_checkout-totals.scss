@@ -16,6 +16,7 @@
   }
 
   .total-line__name:not(.payment-due-label) {
+    width: 100%;
     font-family: $font-body;
     font-size: 0.875em;
     font-weight: 300;

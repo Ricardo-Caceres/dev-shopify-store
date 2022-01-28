@@ -3,27 +3,27 @@ import Vue from 'vue';
 const { locales } = window.theme;
 
 const DAYS = [
-  'Sunday',
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
+  'Domingo',
+  'Lunes',
+  'Martes',
+  'Miércoles',
+  'Jueves',
+  'Viernes',
+  'Sábado',
 ];
 const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
+  'Enero',
+  'Febrero',
+  'Marzo',
+  'Abril',
+  'Mayo',
+  'Junio',
+  'Julio',
+  'Agosto',
+  'Septiembre',
+  'Octubre',
+  'Noviembre',
+  'Diciembre',
 ];
 
 Vue.filter('formattedAddress', (address) => {
@@ -52,7 +52,7 @@ Vue.filter('formattedHours', (hours) => {
   };
 
   // Sunday pushed to the end of the array
-  if (hours[0].day === 'Sunday') {
+  if (hours[0].day === 'Domingo') {
     hours.push(hours.shift());
   }
 

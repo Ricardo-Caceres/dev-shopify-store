@@ -5,7 +5,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-start;
-  width: fit-content;
+  width: max-content;
 
   &__input {
     -moz-appearance: textfield; /* stylelint-disable-line property-no-vendor-prefix */

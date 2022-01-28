@@ -49,18 +49,18 @@ export default {
     const methods = [{
       available: this.subtotalForDelivery >= this.minOrder,
       type: 'delivery',
-      title: 'Delivery',
-      addressTitle: 'Deliver to',
-      addressLink: 'Change delivery address',
+      title: 'Entrega',
+      addressTitle: 'Entregar a',
+      addressLink: 'Cambiar dirección de entrega',
     }];
 
     if (store.shipping_types.indexOf('in_store_pickup') >= 0) {
       methods.unshift({
         available: true,
         type: 'in_store_pickup',
-        title: 'Pickup',
-        addressTitle: 'Your Pickup Store',
-        addressLink: 'Change Store',
+        title: 'Recoger',
+        addressTitle: 'Tu Tienda de Recogida',
+        addressLink: 'Cambiar Tienda',
       });
     }
 
