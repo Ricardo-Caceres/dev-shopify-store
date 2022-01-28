@@ -16,7 +16,9 @@
 
       if (!element) {
         this.header = document.querySelector('.js-header');
-        this.header.classList.add('hide-announcement');
+        if (this.header) {
+          this.header.classList.add('hide-announcement');
+        }
         return;
       }
 
