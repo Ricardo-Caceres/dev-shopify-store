@@ -51,7 +51,7 @@
         </div>
 
         <div class="product-price">
-          <span v-text="display_price"></span>
+         <span v-text="$options.filters.money(display_price, { cents: true })"></span>
           <div class="tooltip" v-if="metafields.variable_weight === 'true' && metafields.price_per_unit && metafields.net_weight">
             <span class="tooltip__icon-text tooltip__icon" v-tippy-tooltip>
               {% include 'icon' with 'help' %}
@@ -75,7 +75,7 @@
         <input type="hidden" name="properties[_variable_weight]" :value="metafields.variable_weight || ''">
         <input type="hidden" name="properties[_net_weight]" :value="metafields.net_weight || ''">
         <input type="hidden" name="properties[_price_per_unit]" :value="metafields.price_per_unit || ''">
-        <input type="hidden" name="properties[_display_price]" :value="metafields.display_price || ''">
+        <input type="hidden" name="properties[_display_price]" :value="display_price">
         <input type="hidden" name="properties[_quantity_units_pieces]" :value="metafields.quantity_units_pieces || ''">
         <input type="hidden" name="properties[_product_set]" :value="bundle_product_ids_property || ''">
         <input type="hidden" name="is_cart_flyout_off" :value="is_cart_flyout_off">

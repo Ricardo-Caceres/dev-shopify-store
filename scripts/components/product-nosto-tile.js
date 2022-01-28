@@ -38,8 +38,11 @@
         return Shopify.formatMoney(price);
       },
       display_price() {
-        let price = parseInt(this.metafields.display_price) || (this.product.price * 100);
-        return Shopify.formatMoney(price);
+        let price = parseInt(this.metafields.display_price) || (this.hit.price * 100);
+        if (this.metafields.product_set) {
+          price = JSON.parse(this.metafields.product_set).display_price;
+        }
+        return price;
       },
       price_per_unit() {
         return Shopify.formatMoney(this.metafields.price_per_unit);

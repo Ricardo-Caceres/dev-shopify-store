@@ -12,7 +12,7 @@
           &nbsp;<span v-text="price_per_unit"></span>/kg
         </span>
       </div>
-      <div class="product-price" v-text="display_price">
+      <div class="product-price" v-text="$options.filters.money(display_price, { cents: true })">
       </div>
     </div>
     <div class="product-tile__image">
