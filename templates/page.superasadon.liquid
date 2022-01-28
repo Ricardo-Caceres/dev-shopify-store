@@ -1,0 +1,54 @@
+<style>
+  @media (max-width: 768px) { 
+	.d-on-mobile{
+    	display:flex;
+    }
+    .d-on-desk{
+      display:none;
+    }
+}
+    @media (min-width: 768px) { 
+	.d-on-desk{
+    	display:flex;
+    }
+    .d-on-mobile{
+      display:none;
+    }
+}
+</style>
+<link rel="stylesheet" href="{{'bootstrap-grid.css'|asset_url}}">
+      <div class="col-md-12 d-on-desk text-center">
+    	<img src="{{'superasadon-desk.png'|asset_url}}" width="100%">
+    </div>
+        <div class="col-xs-12  d-on-mobile text-center">
+    	<img src="{{'superasadon-mob.png'|asset_url}}" width="100%">
+    </div>
+<div class="container" style="margin-top:42px;">
+
+  <div class="row">
+     <div class="col-xs-12 col-sm-11 col-sm-offset-1" style="margin-bottom:30px;">
+       <h1>
+       ¿Cómo participar?
+       </h1>
+       <ol>
+         <li>
+           Registrarte en mymeatme&reg;, si ya eres miembro ve al paso 2. 
+         </li>
+         <li>
+           Dale like a nuestra página de Facebook <a style="color:#D22531;" href="https://www.facebook.com/meatmemexico/">aquí</a>, si ya eres fan ve al paso 3. 
+         </li>
+         <li>
+           Comparte en tu muro de modo público la imagen fijada en nuestra página de Facebook, etiqueta a 3 amigos y cuéntanos por qué meatme&reg; siempre está presente en tus parrilladas. 
+         </li>
+         <li>
+           Realiza la compra de uno de los 4 combos de Super Asadón antes del 8 de febrero del 2022 y reserva tu ticket de compra, ya que te será solicitado como requisito para recoger el premio. <a style="color:#D22531;" href="https://meatme.mx/collections/kits-a-precio-especial">Consulta los combos participantes en meatme.mx aquí.</a>
+         </li>
+       </ol>
+       <p>
+         Nuestros Parrilleros Meatme&reg; elegirán 4 ganadores entre los participantes que cumplan los pasos correctamente; tomaremos en cuenta la creatividad y originalidad de tu repuesta, y se darán a conocer el 10 de febrero después de las 15:00 hrs.
+       </p>
+       
+    </div>
+     {% include 'superasadon-register' %}
+  </div>
+</div>

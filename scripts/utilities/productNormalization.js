@@ -42,14 +42,13 @@ const normalizeData = (productData) => productData.map((product) => {
   }
 
   // Turn the product set/bundle metafields into objects
-  const { bundle_product_ids: bundles } = metafields.wildfox;
-  if (bundles) {
-    metafields.wildfox.bundle_product_ids = JSON.parse(bundles);
-  }
+  const {
+    bundle_product_ids: bundles,
+    product_set: sets
+  } = metafields.wildfox;
 
-  const { product_set: sets } = metafields.wildfox;
-  if (sets) {
-    metafields.wildfox.product_set = JSON.parse(sets);
+  if (bundles || sets) {
+    metafields.wildfox.product_set = JSON.parse(sets || bundles);
   }
 
   return {

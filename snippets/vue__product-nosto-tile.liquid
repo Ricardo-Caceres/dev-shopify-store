@@ -37,7 +37,7 @@
 
     <div class="product-tile__details">
       <div class="product-tile__info">
-        <div class="product-weight" v-if="metafields.net_weight && !metafields.bundle_product_ids">
+        <div class="product-weight" v-if="metafields.net_weight && (!metafields.bundle_product_ids || !metafields.product_set)">
           <span>
             <span class="product-portion" v-if="metafields.quantity_units_pieces">
               <span v-text="pieces"></span>
@@ -51,7 +51,7 @@
         </div>
 
         <div class="product-price">
-          <span v-text="display_price"></span>
+         <span v-text="$options.filters.money(display_price, { cents: true })"></span>
           <div class="tooltip" v-if="metafields.variable_weight === 'true' && metafields.price_per_unit && metafields.net_weight">
             <span class="tooltip__icon-text tooltip__icon" v-tippy-tooltip>
               {% include 'icon' with 'help' %}
@@ -59,8 +59,9 @@
             <div class="tooltip-content">
               <span class="tooltip-title">{{ 'products.product.price_notice.title' | t }}</span>
               <p class="tooltip-body">{{ 'products.product.price_notice.text' | t }}</p>
+              {% assign product_reserve = product_price| divided_by:100  %}
               <div class="tooltip-footer">
-                {{ 'products.product.price_estimate' | t }}: ${ product_price }
+                {{ 'products.product.price_estimate' | t }}: ${product_price}
               </div>
             </div>
           </div>
@@ -74,9 +75,9 @@
         <input type="hidden" name="properties[_variable_weight]" :value="metafields.variable_weight || ''">
         <input type="hidden" name="properties[_net_weight]" :value="metafields.net_weight || ''">
         <input type="hidden" name="properties[_price_per_unit]" :value="metafields.price_per_unit || ''">
-        <input type="hidden" name="properties[_display_price]" :value="metafields.display_price || ''">
+        <input type="hidden" name="properties[_display_price]" :value="display_price">
         <input type="hidden" name="properties[_quantity_units_pieces]" :value="metafields.quantity_units_pieces || ''">
-        <input type="hidden" name="properties[_bundle_product_ids]" :value="bundle_product_ids_property || ''">
+        <input type="hidden" name="properties[_product_set]" :value="bundle_product_ids_property || ''">
         <input type="hidden" name="is_cart_flyout_off" :value="is_cart_flyout_off">
 
         <atc-button :product_bundle="product_bundle" :variant_id="variant_id" :product_id="product.id"></atc-button>

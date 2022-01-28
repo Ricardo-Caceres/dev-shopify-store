@@ -1,0 +1,53 @@
+
+<section class="blog__banner">
+  {% if section.settings.background_image %}
+  {% comment %}
+    Checks if mobile background is present so that if it is not, the desktop background is used for both.
+  {% endcomment %}
+    <div class="section__background{% if section.settings.background_image_mb %} section__background--desktop{% endif %}">
+      <img src="{{ section.settings.background_image | img_url: '1920x' }}" alt="" class="section__background-image">
+    </div>
+  {% endif %}
+
+  {% if section.settings.background_image_mb %}
+    <div class="section__background section__background--mobile">
+      <img src="{{ section.settings.background_image_mb | img_url: '960x' }}" alt="" class="section__background-image">
+    </div>
+  {% endif %}
+
+  <div class="blog__banner-content">
+    <h2 class="blog__banner-title section__title section__title--hero">{{ section.settings.heading }}</h2>
+    <p class="blog__banner-subtitle">{{ section.settings.subtitle }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Desktop: Background Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image_mb",
+      "label": "Mobile: Background Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+  
+  ]
+}
+{% endschema %}

@@ -59,7 +59,7 @@
       "header__logo": {
         "type": "header__logo",
         "settings": {
-          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-navidad_2.svg?v=1637685684"
+          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/logo_blanco.png?v=1641223286"
         }
       },
       "section--header-menus": {
@@ -151,6 +151,7 @@
       },
       "1575394881504": {
         "type": "basic",
+        "disabled": true,
         "blocks": {
           "8b343426-ff24-4f7b-8e76-e9ca4bf66a23": {
             "type": "image",
@@ -467,7 +468,7 @@
             "type": "grid-layout",
             "settings": {
               "heading": "ENVÍOS GRATIS",
-              "text": "<p>Al afiliarte, recibe tus primeros 3 envíos gratis.<\/p>",
+              "text": "<p>Al afiliarte, recibe envíos gratis en compras mayores a $300<\/p>",
               "icon_size": 36,
               "icon_size_mobile": 36,
               "icon": "star"
@@ -800,11 +801,11 @@
         "settings": {
           "announcement_bar": false,
           "announcement_text_logged_in_right": "",
-          "announcement_text_logged_in_left": "<p>Por temas climáticos, los pedidos a domicilio pueden sufrir retrasos.<\/p>",
+          "announcement_text_logged_in_left": "<p>Aviso: el 31 de diciembre nuestras tiendas cierran a las 17:00. El sábado 1 de enero no hay servicio. ¡Anticipa tus compras! Te deseamos Feliz Año Nuevo<\/p>",
           "announcement_text_logged_out_right": "",
-          "announcement_text_logged_out_left": "<p>Por temas climáticos, los pedidos a domicilio pueden sufrir retrasos.<\/p>",
-          "announcement_text_color": "light",
-          "announcement_bg_color": "#333333",
+          "announcement_text_logged_out_left": "<p>Aviso: el 31 de diciembre nuestras tiendas cierran a las 17:00. El sábado 1 de enero no hay servicio. ¡Anticipa tus compras! Te deseamos Feliz Año Nuevo<\/p>",
+          "announcement_text_color": "dark",
+          "announcement_bg_color": "#eba80d",
           "hide_right_text": true,
           "hide_left_text": false
         }
@@ -939,7 +940,7 @@
           "user_height": true,
           "background_alignment": "center",
           "background_color": "#ffffff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
@@ -1483,21 +1484,21 @@
       "1633472140e71fd86b": {
         "type": "nosto__homepage",
         "settings": {
-          "title": "Prepara tus comidas de la semana",
+          "title": "¿Qué tal un asado?",
           "placement_id": "frontpage-nosto-1"
         }
       },
       "1633472159ad118d80": {
         "type": "nosto__homepage",
         "settings": {
-          "title": "¿Antojo de pescados y mariscos?",
+          "title": "¿Poco tiempo para cocinar?",
           "placement_id": "frontpage-nosto-2"
         }
       },
       "16334721677aad9313": {
         "type": "nosto__homepage",
         "settings": {
-          "title": "¿Poco tiempo para cocinar?",
+          "title": "Botanas deliciosas para ver el gran juego",
           "placement_id": "frontpage-nosto-3"
         }
       },
@@ -1512,7 +1513,7 @@
       "16334721874997577d": {
         "type": "nosto__homepage",
         "settings": {
-          "title": "Pide el Pollo más fresco",
+          "title": "Prepara tus comidas de la semana",
           "placement_id": "frontpage-nosto-5"
         }
       },
@@ -1554,119 +1555,6 @@
           "enable_top_view_menu": false
         }
       },
-      "1634737419581d2a5d": {
-        "type": "basic",
-        "disabled": true,
-        "blocks": {
-          "1634737419581d2a5d-0": {
-            "type": "heading",
-            "settings": {
-              "heading": "Sube tus fotos a nuestras redes, participa y...",
-              "style": "hero"
-            }
-          },
-          "b5f195f4-03fd-4915-9037-adde771dc7d5": {
-            "type": "image",
-            "settings": {
-              "image": "shopify:\/\/shop_images\/logo-100kg_3.png",
-              "image_size": 300
-            }
-          },
-          "1634737419581d2a5d-2": {
-            "type": "button",
-            "settings": {
-              "button_text": "Conoce más",
-              "button_link": "shopify:\/\/pages\/100-kilos",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "1634737419581d2a5d-0",
-          "b5f195f4-03fd-4915-9037-adde771dc7d5",
-          "1634737419581d2a5d-2"
-        ],
-        "settings": {
-          "section_height": 300,
-          "user_height": false,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": true,
-          "popout": false,
-          "parallax": false,
-          "light": false
-        }
-      },
-      "16361340083485f41a": {
-        "type": "basic",
-        "blocks": {
-          "bf3acd32-44c0-40b3-864e-cbd4070d71df": {
-            "type": "image",
-            "settings": {
-              "image": "shopify:\/\/shop_images\/banner_cupon_7.png",
-              "image_size": 300
-            }
-          },
-          "16361340083485f41a-2": {
-            "type": "button",
-            "settings": {
-              "button_text": "Regístrate aquí",
-              "button_link": "shopify:\/\/pages\/crea-tu-cuenta",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "bf3acd32-44c0-40b3-864e-cbd4070d71df",
-          "16361340083485f41a-2"
-        ],
-        "settings": {
-          "section_height": 300,
-          "user_height": false,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": true,
-          "popout": false,
-          "parallax": false,
-          "light": false
-        }
-      },
-      "16364809648ef3a620": {
-        "type": "basic-for-test-ab-1",
-        "blocks": {
-          "16364809648ef3a620-0": {
-            "type": "heading",
-            "settings": {
-              "heading": "Festejos y comidas más fáciles y rápidas con nuestros paquetes",
-              "style": "hero"
-            }
-          },
-          "16364809648ef3a620-2": {
-            "type": "button",
-            "settings": {
-              "button_text": "Compra aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/paquetes-para-tu-semana?sort=shopify_products_recently_ordered_count_desc",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "16364809648ef3a620-0",
-          "16364809648ef3a620-2"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/navidad2_b2_desk.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/navidad2_b2__mob.jpg",
-          "section_height": 625,
-          "user_height": true,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": true,
-          "popout": false,
-          "parallax": false,
-          "light": true
-        }
-      },
       "nosto__checkout": {
         "type": "nosto__checkout",
         "blocks": {
@@ -1690,19 +1578,115 @@
           "c35547b7-f4d8-4b58-9143-d97c65ac123b"
         ],
         "settings": {}
+      },
+      "banner-blog": {
+        "type": "banner-blog",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/Screenshot_1.png",
+          "background_image_mb": "shopify:\/\/shop_images\/Screenshot_1_d045235f-990b-4e02-8958-7cce34bcb0b1.png",
+          "heading": "La manera más fácil de saber cuánta carne comprar para el asado*",
+          "subtitle": ""
+        }
+      },
+      "1639162072c10448b2": {
+        "type": "full-width-clickeable-image",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/banner_preciosinvencibles_desk_4.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banner_preciosinvencibles_mob_4.jpg",
+          "cta": "https:\/\/meatme.mx\/collections\/precios-bajos"
+        }
+      },
+      "164147909419a91513": {
+        "type": "full-width-clickeable-image",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/banner_ene22_nuevalinea_desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banner_ene22_nuevalinea_mob.jpg",
+          "cta": "https:\/\/meatme.mx\/collections\/lo-nuevo-platillos-listos"
+        }
+      },
+      "16420113015e753695": {
+        "type": "full-width-clickeable-image",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/0122banner_superasadon_y_kits_des.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/0122banner_superasadon_y_kits_mob.jpg",
+          "cta": "https:\/\/meatme.mx\/collections\/kits-a-precio-especial"
+        }
+      },
+      "1642109781b9e0e82e": {
+        "type": "benefits-banner",
+        "blocks": {
+          "1642109781b9e0e82e-0": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/2.png",
+              "heading": "Envios gratis",
+              "paragraph": "Recíbelos al crear tu cuenta"
+            }
+          },
+          "7226c2d3-7de4-4b5d-bbd6-8e82f9c2fd03": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/1.png",
+              "heading": "Recibe hoy",
+              "paragraph": "En pedidos antes de las 6pm"
+            }
+          },
+          "0691d9b4-5059-447c-82b8-a5aed8e65da4": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/3.png",
+              "heading": "Programa tu orden",
+              "paragraph": "Escoge día y hora de entrega"
+            }
+          },
+          "e2f9a747-ede8-469a-bfec-018cd95d677b": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/4.png",
+              "heading": "Recoge en tienda",
+              "paragraph": "Es completamente gratis"
+            }
+          },
+          "9fbb3caf-3b0b-4c55-923a-e60e4938e031": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/6.png",
+              "heading": "Opciones de pago",
+              "paragraph": "En línea con tarjeta de crédito o débito, PayPal, o efectivo contra entrega"
+            }
+          },
+          "c653da5b-410b-4469-ab72-a21c039efa16": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/5.png",
+              "heading": "Máxima frescura",
+              "paragraph": "El proceso de congelado meatme® garantiza productos más frescos"
+            }
+          }
+        },
+        "block_order": [
+          "1642109781b9e0e82e-0",
+          "7226c2d3-7de4-4b5d-bbd6-8e82f9c2fd03",
+          "0691d9b4-5059-447c-82b8-a5aed8e65da4",
+          "e2f9a747-ede8-469a-bfec-018cd95d677b",
+          "9fbb3caf-3b0b-4c55-923a-e60e4938e031",
+          "c653da5b-410b-4469-ab72-a21c039efa16"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": [
       "1607623063ef7c1d05",
+      "1639162072c10448b2",
+      "1642109781b9e0e82e",
       "1575394881504",
       "16334721677aad9313",
+      "16420113015e753695",
       "1633472140e71fd86b",
-      "16364809648ef3a620",
+      "164147909419a91513",
       "1633472159ad118d80",
       "16334721874997577d",
-      "16334721780259f610",
-      "16361340083485f41a",
-      "1634737419581d2a5d"
+      "16334721780259f610"
     ]
   }
 }

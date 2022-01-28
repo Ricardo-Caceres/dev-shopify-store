@@ -38,8 +38,11 @@
         return Shopify.formatMoney(price);
       },
       display_price() {
-        let price = parseInt(this.metafields.display_price) || (this.product.price * 100);
-        return Shopify.formatMoney(price);
+        let price = parseInt(this.metafields.display_price) || (this.hit.price * 100);
+        if (this.metafields.product_set) {
+          price = JSON.parse(this.metafields.product_set).display_price;
+        }
+        return price;
       },
       price_per_unit() {
         return Shopify.formatMoney(this.metafields.price_per_unit);
@@ -220,11 +223,13 @@
         return this.images.length > 1;
       },
       product_bundle() {
-        if (this.metafields.bundle_product_ids) {
-          return JSON.parse(this.metafields.bundle_product_ids);
-        } else {
-          return [];
+        let bundle = [];
+        if (this.metafields.product_set) {
+          bundle = JSON.parse(this.metafields.product_set).product_set;
+        } else if (this.metafields.bundle_product_ids) {
+          bundle = JSON.parse(this.metafields.bundle_product_ids);
         }
+        return bundle;
       },
       bundle_product_ids_property() {
         return JSON.stringify(this.product_bundle);
