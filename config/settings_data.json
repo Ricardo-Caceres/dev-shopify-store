@@ -1484,7 +1484,7 @@
       "1633472140e71fd86b": {
         "type": "nosto__homepage",
         "settings": {
-          "title": "Qué tal un asado",
+          "title": "¿Qué tal un asado?",
           "placement_id": "frontpage-nosto-1"
         }
       },
@@ -1599,9 +1599,9 @@
       "164147909419a91513": {
         "type": "full-width-clickeable-image",
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner_vales_desk_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banner_vales_mob_2.jpg",
-          "cta": ""
+          "background_image": "shopify:\/\/shop_images\/banner_ene22_nuevalinea_desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banner_ene22_nuevalinea_mob.jpg",
+          "cta": "https:\/\/meatme.mx\/collections\/lo-nuevo-platillos-listos"
         }
       },
       "16420113015e753695": {
