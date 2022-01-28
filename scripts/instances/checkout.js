@@ -102,8 +102,11 @@
 
     const postalCode = document.querySelector('[data-address-field="zip"]');
     const postalCodeInput = document.querySelector('.field__input--zip');
-    postalCode.classList.add('field--required');
-    postalCodeInput.setAttribute('required', '');
+
+    if (postalCode && postalCodeInput) {
+      postalCode.classList.add('field--required');
+      postalCodeInput.setAttribute('required', '');
+    }
   };
 
   const methods = {
