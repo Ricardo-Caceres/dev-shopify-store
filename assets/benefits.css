@@ -1,0 +1,16 @@
+@media (min-width: 992px) { 
+.border-for-benefits .col-6:not(:last-child){
+  	border-right:1px solid #ededed !important;
+  }
+}
+@media (max-width: 991px) and (min-width: 769px)  {
+  .border-for-benefits .col-6:not(:nth-child(3n)){
+  	border-right:1px solid #ededed !important;
+  }
+}
+@media (max-width: 768px)  {
+  .border-for-benefits .col-6:not(:nth-child(2n)){
+  	border-right:1px solid #ededed !important;
+  }
+}
+

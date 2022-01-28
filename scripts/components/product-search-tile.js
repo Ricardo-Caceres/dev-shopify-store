@@ -38,7 +38,10 @@
       },
       display_price() {
         let price = parseInt(this.metafields.display_price) || (this.hit.price * 100);
-        return Shopify.formatMoney(price);
+        if (this.metafields.product_set) {
+          price = JSON.parse(this.metafields.product_set).display_price;
+        }
+        return price;
       },
       subtitle() {
         return this.metafields.product_sub || '';

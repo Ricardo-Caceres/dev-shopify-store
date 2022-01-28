@@ -1,6 +1,13 @@
-<div class="section{% if block.settings.light %} section--light{% endif %} map-section"
+<style>
+  @media (min-width: 960px) {
+  .row-reverse{
+  	flex-direction:row-reverse;
+  }
+  }
+</style>
+<div class="{% if block.settings.map_side == 'right' %}row-reverse{% endif %} section{% if block.settings.light %} section--light{% endif %} map-section"
   {% if block.settings.map_side == 'right' or block.settings.background_color != blank %}
-    style="{% if block.settings.map_side == 'right' %}flex-direction:row-reverse;{% endif %}
+    style="
       {% if block.settings.background_color != blank %}background-color: {{ block.settings.background_color }};{% endif %}"
   {% endif %}
 >
@@ -12,8 +19,10 @@
       <h2 class="h1">{{ block.settings.heading }}</h2>
       <h3 class="subtitle">{{ block.settings.subtitle }}</h3>
       <p>{{ block.settings.paragraph }}</p>
+      {%if block.settings.button_style != 'none'%}
       <a href="{{ block.settings.button_link }}" class="button button__{{ block.settings.button_style }}">
         {{ block.settings.button_text }}
+        {%endif%}
       </a>
     </div>
   </div>
