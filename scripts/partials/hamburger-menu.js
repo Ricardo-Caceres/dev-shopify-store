@@ -1,4 +1,5 @@
 ((theme, $) => {
+  const SCROLL_LOCK = 'is-mega-menu-open';
   /**
    * A menu class represents a menu system with its flyout
    * and an optional parent
@@ -22,11 +23,13 @@
       if (this.parent) {
         this.parent.classList.toggle('is-child-open', open);
       }
-
       // This event is captured in the vue-trade-header component to close the trade menu popup on megamenu open
       if (this.flyout.classList.contains("is-open")) {
+        document.body.classList.add(SCROLL_LOCK)
         const event = new CustomEvent('close-trade-popup');
         document.dispatchEvent(event);
+      } else {
+        document.body.classList.remove(SCROLL_LOCK)
       }
     }
   }
@@ -46,8 +49,9 @@
      * @param {Node} container - The main container for the main hamburger menu
      */
     constructor(container) {
-      let actions = container.querySelectorAll('.js-menu-action');
-      let flyouts = container.querySelectorAll('.js-menu');
+      const actions = container.querySelectorAll('.js-menu-action');
+      const flyouts = container.querySelectorAll('.js-menu');
+      let currentWindowWidth = window.innerWidth;
 
       // Create the menus for each flyout
       this.menus = Array.from(flyouts).map(flyout => {
@@ -59,7 +63,6 @@
       // Bind all the actions
       actions.forEach(element => {
         const menu = element.closest('.js-menu-container');
-
         switch(element.dataset.menuAction) {
           case 'open':
             this.bindToggleAction(element, menu.menu, true);
@@ -81,8 +84,13 @@
           this.closeAll();
         }
       });
+
+      // TODO: Add debounce
       window.addEventListener('resize', () => {
-        this.closeAll()
+        if (window.innerWidth !== currentWindowWidth) { // only close if an actual resize occurred
+          this.closeAll()
+          currentWindowWidth = window.innerWidth
+        }
       });
     }
 

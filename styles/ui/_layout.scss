@@ -66,16 +66,10 @@ body {
   }
 
   --site-header-bottom: calc(var(--site-header-height) + var(--notification-height, 0rem));
-
-  & > .js-stuck,
-  & > .js-stuck + main,
-  &.user-logged-in.user-hidden-announcement {
-    --site-header-bottom: calc(var(--site-header-height));
-  }
 }
 
 main {
   flex-grow: 1;
-  margin-top: calc(var(--site-header-bottom) + var(--site-trade-height));
   position: relative;
+  padding-top: var(--announcement-padding);
 }

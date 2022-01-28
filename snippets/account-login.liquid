@@ -14,8 +14,7 @@
         class="text-input{% if form.errors contains 'email' and template contains 'login' %} input-error{% endif %} js-open-focus"
         spellcheck="false"
         autocomplete="on"
-        autocapitalize="off"
-        {% if template contains 'login' %}autofocus{% endif %} />
+        autocapitalize="off" />
       <label for="CustomerEmail">{{ 'customer.login.email' | t }}</label>
     </div>
     {% if form.password_needed %}

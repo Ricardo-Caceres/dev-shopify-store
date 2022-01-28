@@ -40,6 +40,7 @@
     }
 
     close() {
+      this.input.value = ""
       this.container.classList.remove('is-search-open');
       this.container.classList.remove('mobile-search-open');
     }

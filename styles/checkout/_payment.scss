@@ -5,6 +5,15 @@
     text-transform: capitalize;
     font-size: 0.95em;
     padding: 1em;
+
+    &.btn--loading .btn__spinner {
+      border-top: 2px solid $color-white;
+      border-right: 2px solid $color-white;
+      border-radius: 50%;
+      top: 45%;
+      width: 2.5rem;
+      height: 2.5rem;
+    }
   }
 
   .step__footer__previous-link {

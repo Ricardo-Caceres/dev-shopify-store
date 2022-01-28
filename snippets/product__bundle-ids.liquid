@@ -1,7 +1,4 @@
-{%- if product.metafields.wildfox.bundle_product_ids == blank -%}
-  {%- capture bundle_product_ids -%}
-    [{"product_id":{{ product.id }},"qty":1}]
-  {%- endcapture -%}
-{%- else -%}
+{%- assign bundle_product_ids = '[]' -%}
+{%- if product.metafields.wildfox.bundle_product_ids != blank -%}
   {%- assign bundle_product_ids = product.metafields.wildfox.bundle_product_ids | json -%}
 {%- endif -%}

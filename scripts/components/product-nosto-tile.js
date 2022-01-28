@@ -110,7 +110,7 @@
         let review_cta_text = '';
         let aria_label_text = '';
 
-        if (yotpoString.includes("Escribe una reseña")) {
+        if (yotpoString.includes("Escribe una reseña") || yotpoString.includes("Escriba una opinión")) {
           for (let i = 0; i < STARS_COUNT; i++) {
             stars_markup += `<span class="yotpo-icon yotpo-icon-empty-star rating-star pull-left"></span>`;
           }
@@ -187,6 +187,12 @@
   Vue.component('product-nosto-tile', {
     mixins: [search_result_mixin],
     delimiters: ['${', '}'],
+    props: {
+      is_cart_flyout_action_off: {
+        type: Boolean,
+        required: false
+      }
+    },
     data() {
       return {
         placeholder: theme.assets.product_placeholder_image,
@@ -217,14 +223,14 @@
         if (this.metafields.bundle_product_ids) {
           return JSON.parse(this.metafields.bundle_product_ids);
         } else {
-          return [{
-            product_id: parseInt(this.product.id),
-            qty: 1
-          }];
+          return [];
         }
       },
       bundle_product_ids_property() {
         return JSON.stringify(this.product_bundle);
+      },
+      is_cart_flyout_off() {
+        return this.is_cart_flyout_action_off;
       }
     },
     mounted() {

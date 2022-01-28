@@ -1,7 +1,8 @@
 <script type="text/x-template" id="order-summary-template">
   <div
-    :class="['order-summary', visible ? 'order-summary--is-expanded' : 'order-summary--is-collapsed']"
+    class="order-summary"
     :aria-expanded="String(visible)"
+    v-show="isDesktop || visible"
   >
     <slot></slot>
   </div>

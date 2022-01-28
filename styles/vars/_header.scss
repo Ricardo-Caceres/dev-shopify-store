@@ -24,7 +24,7 @@ $trade_bar: 3.4rem;
   background: $color-white;
 
   &.is-open {
-    @include mq($from: tablet-w, $until: laptop-l) {
+    @include mq($from: tablet-w, $until: laptop) {
       width: 26em;
     }
     transform: translateX(0);

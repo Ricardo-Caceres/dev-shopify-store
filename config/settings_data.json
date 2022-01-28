@@ -59,7 +59,7 @@
       "header__logo": {
         "type": "header__logo",
         "settings": {
-          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-white.svg?575"
+          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-navidad_2.svg?v=1637685684"
         }
       },
       "section--header-menus": {
@@ -87,7 +87,7 @@
           "1577988320961": {
             "type": "link",
             "settings": {
-              "title": "Cómo comprar",
+              "title": "Cómo<br>comprar",
               "subtitle": "",
               "url": "shopify:\/\/pages\/como-comprar",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Screen_Shot_2020-01-28_at_11.36.26_AM.png"
@@ -96,7 +96,7 @@
           "f74cd09c-fcae-4709-a156-8f69dcd0c2cb": {
             "type": "link",
             "settings": {
-              "title": "Por qué congelado",
+              "title": "Por qué<br>congelado",
               "subtitle": "",
               "url": "shopify:\/\/pages\/por-que-congelado",
               "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/frozen.png?v=1627919644"
@@ -149,65 +149,42 @@
           "guarantee_url": "shopify:\/\/pages\/terminos-y-condiciones"
         }
       },
-      "1575391948725": {
-        "type": "cards",
-        "blocks": {
-          "1575391960917": {
-            "type": "card",
-            "settings": {
-              "title": "Fresco y nutritivo",
-              "image": "shopify:\/\/shop_images\/filetes-de-tilapia-crudo-opt.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/pescados?sort=shopify_products_metaprice_asc",
-              "button_text": "Ver Pescado",
-              "button_style": ""
-            }
-          },
-          "1575392030637": {
-            "type": "card",
-            "settings": {
-              "title": "¿Postas, carpaccio o filete?",
-              "image": "shopify:\/\/shop_images\/80261-154-postas-trucha-salmonada-crudo-opt_x2000.progressive_db15c7ca-53e1-4316-a61c-036e0c23c3ac.jpg",
-              "link": "https:\/\/meatme.mx\/collections\/salmon?sort=shopify_products_recently_ordered_count_desc",
-              "button_text": "Ver Salmón",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "1575391960917",
-          "1575392030637"
-        ],
-        "settings": {
-          "fade_in": false
-        }
-      },
       "1575394881504": {
         "type": "basic",
         "blocks": {
+          "8b343426-ff24-4f7b-8e76-e9ca4bf66a23": {
+            "type": "image",
+            "disabled": true,
+            "settings": {
+              "image": "shopify:\/\/shop_images\/badge_choice_1b66dd72-0a13-481c-84d1-598a4fc34d16.png",
+              "image_size": 300
+            }
+          },
           "1602771122729": {
             "type": "heading",
             "settings": {
-              "heading": "Exquisitos cortes para el asado perfecto desde $175 \/ kg",
+              "heading": "Llegaron los productos navideños a meatme®️",
               "style": "hero"
             }
           },
           "1575394881504-2": {
             "type": "button",
             "settings": {
-              "button_text": "Pide aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/grandes-cortes-para-un-gran-asado?sort=shopify_products_metaprice_asc",
-              "button_style": ""
+              "button_text": "Conócelos aquí",
+              "button_link": "shopify:\/\/collections\/productos-navidenos",
+              "button_style": "secondary"
             }
           }
         },
         "block_order": [
+          "8b343426-ff24-4f7b-8e76-e9ca4bf66a23",
           "1602771122729",
           "1575394881504-2"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/res22mar_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/res22mar_2mob.jpg",
-          "section_height": 525,
+          "background_image": "shopify:\/\/shop_images\/navidad21_desk_opt_af88fbbc-b65e-4adb-8b20-947d73bdef74.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/navidad21_mob_opt_8ae85a17-066e-46b5-a75d-046b45149a6b.jpg",
+          "section_height": 650,
           "user_height": true,
           "background_alignment": "center",
           "background_color": "#ffffff",
@@ -215,23 +192,6 @@
           "popout": false,
           "parallax": false,
           "light": true
-        }
-      },
-      "1575395092740": {
-        "type": "featured-collection",
-        "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "Prueba nuestras deliciosas Costillas",
-          "featured_collection": "costillas",
-          "button_link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_metaprice_asc",
-          "button_text": "Ver opciones",
-          "button_style": "",
-          "product_limit": 8,
-          "slides_to_show": 4,
-          "autoplay_speed": 5
         }
       },
       "product--details": {
@@ -326,7 +286,7 @@
           "1595348841942"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/home-asadod-e-tira.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner_comocomprar_opt.jpg",
           "section_height": 275,
           "user_height": false,
           "background_alignment": "center",
@@ -381,7 +341,9 @@
               "title": "Comienza a comprar",
               "style": "hero",
               "button_text": "Prueba nuestra variedad",
-              "button_link": "shopify:\/\/collections\/all"
+              "button_link": "shopify:\/\/collections\/all",
+              "section_height": 300,
+              "user_height": false
             }
           }
         },
@@ -484,7 +446,7 @@
         ],
         "settings": {
           "enable_top_view_menu": false,
-          "background_image": "shopify:\/\/shop_images\/banner-res-asado.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner_recetas-y-tips_opt.jpg",
           "heading": "Recetas y tips",
           "subtitle": "para cada ocasión"
         }
@@ -688,7 +650,8 @@
           "light": true,
           "title": "Preguntas frecuentes",
           "style": "default",
-          "button_text": ""
+          "button_text": "",
+          "button_link": ""
         }
       },
       "block--faq_content": {
@@ -701,17 +664,30 @@
               "number_of_articles": 5,
               "title": "Entrega",
               "blog-text": "",
-              "cta_label": ""
+              "cta_label": "",
+              "cta_link": ""
             }
           },
-          "1585781366373": {
+          "6f2212b1-8b2a-4868-8dea-983ce438c8b8": {
             "type": "faq-block",
             "settings": {
-              "faq-blog": "problema-con-mi-pedido",
+              "faq-blog": "faq-formas-de-pago",
               "number_of_articles": 5,
-              "title": "Problema con mi pedido",
+              "title": "Pagos",
               "blog-text": "",
-              "cta_label": ""
+              "cta_label": "",
+              "cta_link": ""
+            }
+          },
+          "d55a509c-072d-4da7-96bc-5542d94c934e": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "faq-recoleccion-en-tienda",
+              "number_of_articles": 5,
+              "title": "Recolección en tienda",
+              "blog-text": "",
+              "cta_label": "",
+              "cta_link": ""
             }
           },
           "1572667f-4329-43a1-a25c-102738037815": {
@@ -721,7 +697,19 @@
               "number_of_articles": 5,
               "title": "Envíos",
               "blog-text": "",
-              "cta_label": ""
+              "cta_label": "",
+              "cta_link": ""
+            }
+          },
+          "1585781366373": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "problema-con-mi-pedido",
+              "number_of_articles": 5,
+              "title": "Problema con mi pedido",
+              "blog-text": "",
+              "cta_label": "",
+              "cta_link": ""
             }
           },
           "1585781372692": {
@@ -731,7 +719,8 @@
               "number_of_articles": 5,
               "title": "Tiendas",
               "blog-text": "",
-              "cta_label": ""
+              "cta_label": "",
+              "cta_link": ""
             }
           },
           "1585781378674": {
@@ -741,14 +730,17 @@
               "number_of_articles": 5,
               "title": "Otros",
               "blog-text": "",
-              "cta_label": ""
+              "cta_label": "",
+              "cta_link": ""
             }
           }
         },
         "block_order": [
           "1585780281386",
-          "1585781366373",
+          "6f2212b1-8b2a-4868-8dea-983ce438c8b8",
+          "d55a509c-072d-4da7-96bc-5542d94c934e",
           "1572667f-4329-43a1-a25c-102738037815",
+          "1585781366373",
           "1585781372692",
           "1585781378674"
         ],
@@ -806,13 +798,13 @@
       "announcement-bar": {
         "type": "announcement-bar",
         "settings": {
-          "announcement_bar": true,
+          "announcement_bar": false,
           "announcement_text_logged_in_right": "",
           "announcement_text_logged_in_left": "<p>Por temas climáticos, los pedidos a domicilio pueden sufrir retrasos.<\/p>",
           "announcement_text_logged_out_right": "",
           "announcement_text_logged_out_left": "<p>Por temas climáticos, los pedidos a domicilio pueden sufrir retrasos.<\/p>",
           "announcement_text_color": "light",
-          "announcement_bg_color": "#363636",
+          "announcement_bg_color": "#333333",
           "hide_right_text": true,
           "hide_left_text": false
         }
@@ -849,194 +841,9 @@
           "menu": "collection-navigation"
         }
       },
-      "1597412081240": {
-        "type": "basic",
-        "blocks": {
-          "1597412081240-0": {
-            "type": "heading",
-            "settings": {
-              "heading": "Res día a día a precios increíbles",
-              "style": "hero"
-            }
-          },
-          "1597412081240-2": {
-            "type": "button",
-            "settings": {
-              "button_text": "Ver todo",
-              "button_link": "https:\/\/meatme.mx\/collections\/res-dia-a-dia-1",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "1597412081240-0",
-          "1597412081240-2"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/res2_banner-desk_1.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/res2_banner-mob.jpg",
-          "section_height": 525,
-          "user_height": true,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": true
-        }
-      },
-      "1601568734154": {
-        "type": "basic",
-        "blocks": {
-          "1601568734154-0": {
-            "type": "heading",
-            "settings": {
-              "heading": "La solución perfecta cuando tienes poco tiempo para cocinar",
-              "style": "hero"
-            }
-          },
-          "1601568734154-2": {
-            "type": "button",
-            "settings": {
-              "button_text": "Ver Platillos Listos",
-              "button_link": "https:\/\/meatme.mx\/collections\/platillos-listos-2?sort=shopify_products_metaprice_desc",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "1601568734154-0",
-          "1601568734154-2"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/listos_banner-desk.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/listos_banner-mob_e1c6519a-6ae6-4927-8203-68a94321be4a.jpg",
-          "section_height": 525,
-          "user_height": true,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": true
-        }
-      },
-      "1605017905fce4681c": {
-        "type": "hero",
-        "disabled": true,
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/pavo-26nov_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/pavo-26nov-mob_2.jpg",
-          "background_alignment": "center",
-          "background_alignment_mb": "center",
-          "height": 625,
-          "light": true,
-          "title": "Los mejores pavos están<br> en meatme®",
-          "text": "Pídelos a domicilio para estas fiestas y paga en línea o en efectivo contra entrega",
-          "button_text": "Comprar",
-          "button_link": "https:\/\/meatme.mx\/collections\/pavo?sort=shopify_products_metaprice_asc",
-          "button_style": ""
-        }
-      },
-      "1606759540eadcb845": {
-        "type": "basic",
-        "disabled": true,
-        "blocks": {
-          "1606759540eadcb845-0": {
-            "type": "heading",
-            "settings": {
-              "heading": "¿Problemas para hacer tu pedido?",
-              "style": "default"
-            }
-          },
-          "1606759540eadcb845-1": {
-            "type": "paragraph",
-            "settings": {
-              "paragraph": "Escríbenos por WhatsApp al 55 3233 4880, con gusto te ayudamos."
-            }
-          },
-          "1606759540eadcb845-2": {
-            "type": "button",
-            "settings": {
-              "button_text": "O da click aquí",
-              "button_link": "http:\/\/wa.me\/5215532334880",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "1606759540eadcb845-0",
-          "1606759540eadcb845-1",
-          "1606759540eadcb845-2"
-        ],
-        "settings": {
-          "section_height": 300,
-          "user_height": false,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": false
-        }
-      },
       "1607623063ef7c1d05": {
         "type": "categories",
         "blocks": {
-          "683c95e3-52d4-48f1-96ce-446932c142f1": {
-            "type": "category",
-            "settings": {
-              "title": "Lanzamientos",
-              "title_short": "",
-              "link": "shopify:\/\/collections\/nuevos-lanzamientos",
-              "icon": "dish"
-            }
-          },
-          "85938ff5-fca5-4f81-bba3-f8eed691cffb": {
-            "type": "category",
-            "settings": {
-              "title": "Picañas",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/picanas-para-toda-ocasion?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "bbq"
-            }
-          },
-          "7495aaad-603f-4aa7-a727-fa4616a8f9c6": {
-            "type": "category",
-            "settings": {
-              "title": "Ribeye",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/ribeye-2",
-              "icon": "usda-prime"
-            }
-          },
-          "ba8cc2e1-1421-4f92-9bf7-4b9dfc6c6348": {
-            "type": "category",
-            "settings": {
-              "title": "Salmón",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/salmon",
-              "icon": "fish"
-            }
-          },
-          "775c9e04-bab4-4d7b-b100-48165f6f9bca": {
-            "type": "category",
-            "settings": {
-              "title": "Mariscos",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/mariscos",
-              "icon": "smoke"
-            }
-          },
-          "852db0f5-a814-43c0-b9f5-467ec68c3028": {
-            "type": "category",
-            "settings": {
-              "title": "Costillas",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/costillas",
-              "icon": "bbq"
-            }
-          },
           "90247d27-ecde-4a2a-957b-510c175061f6": {
             "type": "category",
             "settings": {
@@ -1051,7 +858,7 @@
             "settings": {
               "title": "Pollo",
               "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+              "link": "https:\/\/meatme.mx\/collections\/aves",
               "icon": "chicken"
             }
           },
@@ -1060,17 +867,35 @@
             "settings": {
               "title": "Pescados",
               "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
+              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos",
               "icon": "fish"
             }
           },
-          "616d99df-c70d-4997-9158-b785c22bfeb4": {
+          "1fa216d7-45fe-4c3c-b786-a0c0295523e3": {
+            "type": "category",
+            "settings": {
+              "title": "Cerdo",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "pork"
+            }
+          },
+          "e33c673e-b5d4-442f-bcfd-e761c1f09029": {
+            "type": "category",
+            "settings": {
+              "title": "Hamburguesas",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
+              "icon": "cooking-methods"
+            }
+          },
+          "f01c3d88-605c-40b5-b3c4-df9f939b5205": {
             "type": "category",
             "settings": {
               "title": "Acompañamientos",
               "title_short": "",
               "link": "https:\/\/meatme.mx\/collections\/acompanamientos",
-              "icon": "cooking-methods"
+              "icon": "sausage"
             }
           },
           "1616e905-fa55-41c9-9d3e-e72e21d70c3b": {
@@ -1081,76 +906,18 @@
               "link": "https:\/\/meatme.mx\/collections\/platillos-listos-2",
               "icon": "pots"
             }
-          },
-          "5d61099d-217a-48a4-bcdb-b84286f19c0f": {
-            "type": "category",
-            "settings": {
-              "title": "Cordero",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/cordero?sort=shopify_products_metaprice_asc",
-              "icon": "lamb"
-            }
-          },
-          "454307e5-08c3-4cd6-b36f-ff98b6e8ffa8": {
-            "type": "category",
-            "settings": {
-              "title": "Postres",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/postres",
-              "icon": "cake"
-            }
           }
         },
         "block_order": [
-          "683c95e3-52d4-48f1-96ce-446932c142f1",
-          "85938ff5-fca5-4f81-bba3-f8eed691cffb",
-          "7495aaad-603f-4aa7-a727-fa4616a8f9c6",
-          "ba8cc2e1-1421-4f92-9bf7-4b9dfc6c6348",
-          "775c9e04-bab4-4d7b-b100-48165f6f9bca",
-          "852db0f5-a814-43c0-b9f5-467ec68c3028",
           "90247d27-ecde-4a2a-957b-510c175061f6",
           "1fb4c3d4-21f9-46a5-8b64-9657b1120089",
           "3b1f60a5-2611-4401-8d9f-008cb72caf06",
-          "616d99df-c70d-4997-9158-b785c22bfeb4",
-          "1616e905-fa55-41c9-9d3e-e72e21d70c3b",
-          "5d61099d-217a-48a4-bcdb-b84286f19c0f",
-          "454307e5-08c3-4cd6-b36f-ff98b6e8ffa8"
+          "1fa216d7-45fe-4c3c-b786-a0c0295523e3",
+          "e33c673e-b5d4-442f-bcfd-e761c1f09029",
+          "f01c3d88-605c-40b5-b3c4-df9f939b5205",
+          "1616e905-fa55-41c9-9d3e-e72e21d70c3b"
         ],
         "settings": {}
-      },
-      "1612793802ecd774a8": {
-        "type": "featured-collection",
-        "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "Conoce nuestras Molidas y Deshebradas",
-          "featured_collection": "molidas-y-deshebradas",
-          "button_link": "https:\/\/meatme.mx\/collections\/molidas-y-deshebradas",
-          "button_text": "Compra aquí",
-          "button_style": "",
-          "product_limit": 8,
-          "slides_to_show": 4,
-          "autoplay_speed": 3
-        }
-      },
-      "1617633873ed302cad": {
-        "type": "featured-collection",
-        "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "Pollo al mejor precio",
-          "featured_collection": "carruselpollo",
-          "button_link": "https:\/\/meatme.mx\/collections\/aves",
-          "button_text": "Pide aquí",
-          "button_style": "",
-          "product_limit": 12,
-          "slides_to_show": 4,
-          "autoplay_speed": 0
-        }
       },
       "congelado-header": {
         "type": "congelado-header",
@@ -1191,19 +958,41 @@
               "title": "",
               "style": "default",
               "button_text": "",
+              "button_link": "",
               "section_height": 475,
               "user_height": true
             }
           },
-          "0d5431b8-87a3-47f1-bd9f-4a65b0712e6e": {
-            "type": "two-text-block",
+          "5af70fc9-cf5c-4143-a363-a3394ff9961e": {
+            "type": "map-block",
             "settings": {
-              "title": "Prueba y comprueba por qué congelado es más fresco",
+              "title": "",
+              "background_color": "#f9f9f9",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/80559-filete-aplanado-de-pechuga-de-pollo-abf-crudo-opt_x2000.progressive_c24644f8-d087-44e3-9277-3ea129c5592a.jpg",
+              "map_side": "left",
+              "heading": "Congelamiento 10 veces más rápido",
               "subtitle": "",
-              "blog-text": "<span style=\"font-size:18px;line-height:25px;\">No hay nada más fresco que la carne que ha sido congelada de forma súbita, ¡a -40 grados! Esto es 10 veces más rápido que en el congelador de tu casa. Todos los nutrientes y vitaminas se conservan en perfecto estado, también su delicioso sabor. \nEsta técnica de congelamiento incrementa la duración en perfecto estado de nuestros productos y evita la molesta cristalización del congelador común. \nCongelado no solo es más fresco, también es más conveniente; solo cocina lo que necesitas al momento y el resto lo guardas para después, ¡no más desperdicio! <\/span>",
-              "title-2": "Congelamiento 10 veces más rápido",
-              "subtitle-2": "",
-              "blog-text-2": "<span style=\"font-size:18px;line-height:25px;\">Tenemos la misión de transformar la manera en la que compras y consumes proteína. Nuestro proceso es simple: de la granja al congelador y termina en la puerta de tu casa. Congelamos nuestros productos mucho más rápido que como lo harías desde tu hogar; así preservamos su sabor, para que recibas carne tan fresca como salida de la granja. ¡Prueba la diferencia!\n\nAl controlar cada paso de la cadena, desde la granja a tu mesa; ofrecemos una amplia selección de carne y comida de mar de la más alta calidad, a precios accesibles. Congelamos nuestros productos de manera inmediata, a -40 grados, así mantenemos la frescura, reducimos la cristalización y conservamos todas las vitaminas y minerales. \n\nEste proceso es 10 veces más rápido que un congelado común, asegurando el sabor y la suavidad de la carne en cada mordida. <\/span>"
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">Tenemos la misión de transformar la manera en la que compras y consumes proteína. Nuestro proceso es simple: de la granja al congelador y termina en la puerta de tu casa. Congelamos nuestros productos mucho más rápido que como lo harías desde tu hogar; así preservamos su sabor, para que recibas carne tan fresca como salida de la granja. ¡Prueba la diferencia! Al controlar cada paso de la cadena, desde la granja a tu mesa; ofrecemos una amplia selección de carne y comida de mar de la más alta calidad, a precios accesibles. Congelamos nuestros productos de manera inmediata, a -40 grados, así mantenemos la frescura, reducimos la cristalización y conservamos todas las vitaminas y minerales. Este proceso es 10 veces más rápido que un congelado común, asegurando el sabor y la suavidad de la carne en cada mordida.<\/span>",
+              "button_text": "Bacon Ipsum",
+              "button_link": "",
+              "button_style": "none"
+            }
+          },
+          "bbefdf42-18c1-4c73-84ba-babcd30c8153": {
+            "type": "map-block",
+            "settings": {
+              "title": "",
+              "background_color": "#f9f9f9",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/5RqCLLoA.jpg",
+              "map_side": "right",
+              "heading": "Prueba y comprueba por qué congelado es más fresco",
+              "subtitle": "",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\"> No hay nada más fresco que la carne que ha sido congelada de forma súbita, ¡a -40 grados! Esto es 10 veces más rápido que en el congelador de tu casa. Todos los nutrientes y vitaminas se conservan en perfecto estado, también su delicioso sabor. Esta técnica de congelamiento incrementa la duración en perfecto estado de nuestros productos y evita la molesta cristalización del congelador común. Congelado no solo es más fresco, también es más conveniente; solo cocina lo que necesitas al momento y el resto lo guardas para después, ¡no más desperdicio!<\/span>",
+              "button_text": "",
+              "button_link": "",
+              "button_style": "none"
             }
           },
           "9d969372-a6e9-42d7-9bcc-9933bca57225": {
@@ -1212,13 +1001,14 @@
               "title": "",
               "background_color": "#f9f9f9",
               "light": false,
-              "map_image": "shopify:\/\/shop_images\/21_SHOT_0024.jpg",
+              "map_image": "shopify:\/\/shop_images\/pierna_cordero_rostizado.jpg",
               "map_side": "left",
               "heading": "Calidad",
               "subtitle": "De la granja al congelador",
-              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">En meatme, seleccionamos cuidadosamente nuestra variedad de productos de alta calidad. Nuestra carne proviene de los mejores criaderos en Estados Unidos y México, donde el clima y los pastizales permiten producir uno de los mejores ganados en el mundo. Añejamos nuestra carne de res por 17 días para desarrollar un sabor incomparable. \n\nDespués de añejar nuestras proteínas, comienza el proceso de congelamiento, en el que gracias a sus características, entregamos carne con un sabor y suavidad inigualables. <\/span>",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">En meatme®, seleccionamos cuidadosamente nuestra variedad de productos de alta calidad. Nuestra carne proviene de los mejores criaderos en Estados Unidos y México, donde el clima y los pastizales permiten producir uno de los mejores ganados en el mundo. Añejamos nuestra carne de res por 17 días para desarrollar un sabor incomparable. \n\nDespués de añejar nuestras proteínas, comienza el proceso de congelamiento, en el que gracias a sus características, entregamos carne con un sabor y suavidad inigualables. <\/span>",
               "button_text": "",
-              "button_style": "primary"
+              "button_link": "",
+              "button_style": "none"
             }
           },
           "b29f9925-d4e4-4be7-ac53-7f57f345266b": {
@@ -1227,13 +1017,14 @@
               "title": "",
               "background_color": "#ffffff",
               "light": false,
-              "map_image": "shopify:\/\/shop_images\/res22mar_2.jpg",
+              "map_image": "shopify:\/\/shop_images\/Fetuccini_con_albondigas_be3923b3-8127-4b7a-9838-c6e2ad138cfe.jpg",
               "map_side": "right",
               "heading": "Conveniencia",
               "subtitle": "Más sabor, menos desperdicio",
               "paragraph": "<span style=\"font-size:16px;line-height:24px;\">Nuestros productos son congelados al instante y empacados para reducir el desperdicio en un 50%. Los empaques sellados al vacío pueden ser descongelados en un tazón con agua fría en 30 minutos, justo a tiempo para la comida. Con los empaques IQF, Individual Quick Frozen o Congelación rápida individual, cocina solo lo que necesitas y guarda el resto para después. <\/span>",
               "button_text": "",
-              "button_style": "primary"
+              "button_link": "",
+              "button_style": "none"
             }
           },
           "c8a2a166-76b5-44fd-a305-a41e10cce8ef": {
@@ -1242,13 +1033,14 @@
               "title": "",
               "background_color": "#f9f9f9",
               "light": false,
-              "map_image": "shopify:\/\/shop_images\/04_SHOT_0085.jpg",
+              "map_image": "shopify:\/\/shop_images\/lechon_relleno_vegetales.jpg",
               "map_side": "left",
               "heading": "Variedad",
               "subtitle": "Vas a necesitar un congelador más grande",
-              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">En meatme tenemos cortes que no encontrarás en ningún otro lado. Con más de 400 productos, nuestra variedad incluye carne de res, pescados y mariscos, aves, cerdo, proteínas exóticas para los más aventureros, salsas, especias; productos y accesorios para los amantes de la parrilla; e incluso platillos listos para calentarse y servir en pocos minutos. \n\nComo ves, hay muchas opciones por explorar en nuestro catálogo de proteínas. Desde productos orgánicos o libres de antibióticos, pesca de cultivo o salvaje, puedes contar con nuestra variedad, conveniencia y calidad en cada compra. \nLos colaboradores en tienda, chefs y recetas en línea están para guiarte en esta nueva experiencia gastronómica que estás por emprender. <\/span>",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">En meatme® tenemos cortes que no encontrarás en ningún otro lado. Con más de 400 productos, nuestra variedad incluye carne de res, pescados y mariscos, aves, cerdo, proteínas exóticas para los más aventureros, salsas, especias; productos y accesorios para los amantes de la parrilla; e incluso platillos listos para calentarse y servir en pocos minutos. \n\nComo ves, hay muchas opciones por explorar en nuestro catálogo de proteínas. Desde productos orgánicos o libres de antibióticos, pesca de cultivo o salvaje, puedes contar con nuestra variedad, conveniencia y calidad en cada compra. \nLos colaboradores en tienda, chefs y recetas en línea están para guiarte en esta nueva experiencia gastronómica que estás por emprender. <\/span>",
               "button_text": "",
-              "button_style": "primary"
+              "button_link": "",
+              "button_style": "none"
             }
           },
           "b267800d-88d8-41f4-ba12-5bcef8977253": {
@@ -1260,6 +1052,7 @@
               "title": "",
               "style": "default",
               "button_text": "Button Text",
+              "button_link": "",
               "section_height": 750,
               "user_height": true
             }
@@ -1267,7 +1060,8 @@
         },
         "block_order": [
           "1d3eb62a-2290-4f7f-b7f0-a3f8489eb1c2",
-          "0d5431b8-87a3-47f1-bd9f-4a65b0712e6e",
+          "5af70fc9-cf5c-4143-a363-a3394ff9961e",
+          "bbefdf42-18c1-4c73-84ba-babcd30c8153",
           "9d969372-a6e9-42d7-9bcc-9933bca57225",
           "b29f9925-d4e4-4be7-ac53-7f57f345266b",
           "c8a2a166-76b5-44fd-a305-a41e10cce8ef",
@@ -1302,6 +1096,7 @@
           "light": false,
           "title": "No te olvides de ellos",
           "featured_collection": "acompanamientos-para-tu-asado",
+          "button_link": "",
           "button_text": "Button Text",
           "button_style": "",
           "product_limit": 12,
@@ -1315,7 +1110,7 @@
           "502514c4-6e08-46ac-9571-b50a64343a99": {
             "type": "heading",
             "settings": {
-              "heading": "meatme way",
+              "heading": "meatme® way",
               "style": "hero"
             }
           }
@@ -1324,12 +1119,11 @@
           "502514c4-6e08-46ac-9571-b50a64343a99"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/09_Tomahawk_RGB_banner-desk_9ff8aa88-940b-4382-8e09-cff9e4a4b501.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/09_Tomahawk_RGB_banner-desk_9ff8aa88-940b-4382-8e09-cff9e4a4b501.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner-meatmeway_opt.jpg",
           "section_height": 300,
           "user_height": false,
           "background_alignment": "center",
-          "background_color": "#fff",
+          "background_color": "#ffffff",
           "fade_in": true,
           "popout": false,
           "parallax": false,
@@ -1382,7 +1176,7 @@
           "38a67333-c20e-44a3-9cb8-eb6c8097e7d2"
         ],
         "settings": {
-          "enable_top_view_menu": true
+          "enable_top_view_menu": false
         }
       },
       "download-app-bar": {
@@ -1395,8 +1189,8 @@
           "04ac0e13-bed6-4bd1-985d-7da36ad9fdec": {
             "type": "custom_collection",
             "settings": {
-              "handle": "res",
-              "heading": "También podría interesarte",
+              "handle": "",
+              "title": "",
               "placement_id": "frontpage-nosto-1"
             }
           },
@@ -1404,7 +1198,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "aves",
-              "heading": "También podría interesarte",
+              "title": "",
               "placement_id": "frontpage-nosto-4"
             }
           },
@@ -1412,7 +1206,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "cerdo",
-              "heading": "También podría interesarte",
+              "title": "",
               "placement_id": "categorypage-nosto-1"
             }
           },
@@ -1420,7 +1214,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "pescados-y-mariscos",
-              "heading": "También podría interesarte",
+              "title": "",
               "placement_id": "cartpage-nosto-1"
             }
           },
@@ -1428,7 +1222,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "hamburguesas-1",
-              "heading": "También podría gustarte",
+              "title": "",
               "placement_id": "categorypage-nosto-2"
             }
           },
@@ -1436,7 +1230,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "platillos-listos-2",
-              "heading": "También podría gustarte",
+              "title": "",
               "placement_id": "frontpage-nosto-2"
             }
           },
@@ -1444,7 +1238,7 @@
             "type": "custom_collection",
             "settings": {
               "handle": "acompanamientos",
-              "heading": "También podría gustarte",
+              "title": "",
               "placement_id": "productpage-nosto-2"
             }
           }
@@ -1459,19 +1253,456 @@
           "1a67a318-402e-499f-bc74-a606acc91777"
         ],
         "settings": {}
+      },
+      "categories": {
+        "type": "categories",
+        "blocks": {
+          "57f1321b-b2c2-4297-8028-0224722a0100": {
+            "type": "category",
+            "settings": {
+              "title": "Res",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "angus-beef"
+            }
+          },
+          "65d42fca-b575-469a-bdf1-7a33feb4caa5": {
+            "type": "category",
+            "settings": {
+              "title": "Pollo",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "chicken"
+            }
+          },
+          "a4afba11-bae9-41d5-a89d-e127afe4e384": {
+            "type": "category",
+            "settings": {
+              "title": "Pescado",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "fish"
+            }
+          },
+          "662bc030-9c42-4400-bbf1-3704b62194db": {
+            "type": "category",
+            "settings": {
+              "title": "Cerdo",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "pork"
+            }
+          },
+          "3d1a193a-5f55-4956-9f33-43ef7c1d5320": {
+            "type": "category",
+            "settings": {
+              "title": "Hamburguesas",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
+              "icon": "cooking-methods"
+            }
+          },
+          "a6f7345f-37c7-4d82-b517-9c5de0dc503e": {
+            "type": "category",
+            "settings": {
+              "title": "Acompañamientos",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/acompanamientos",
+              "icon": "sausage"
+            }
+          },
+          "bf2a80ff-26a4-487f-8a10-ccae6ce3d435": {
+            "type": "category",
+            "settings": {
+              "title": "Platillos Listos",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/platillos-listos-2",
+              "icon": "pots"
+            }
+          }
+        },
+        "block_order": [
+          "57f1321b-b2c2-4297-8028-0224722a0100",
+          "65d42fca-b575-469a-bdf1-7a33feb4caa5",
+          "a4afba11-bae9-41d5-a89d-e127afe4e384",
+          "662bc030-9c42-4400-bbf1-3704b62194db",
+          "3d1a193a-5f55-4956-9f33-43ef7c1d5320",
+          "a6f7345f-37c7-4d82-b517-9c5de0dc503e",
+          "bf2a80ff-26a4-487f-8a10-ccae6ce3d435"
+        ],
+        "settings": {}
+      },
+      "basic-for-test-ab": {
+        "type": "basic-for-test-ab",
+        "blocks": {
+          "c1f6c9d8-0f69-491f-b62a-fded3ba1f72f": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/badge_choice_1b66dd72-0a13-481c-84d1-598a4fc34d16.png",
+              "image_size": 300
+            }
+          },
+          "78dbb75a-f8ab-4b61-b64f-e0ba3e777d62": {
+            "type": "heading",
+            "settings": {
+              "heading": "¿Ya probaste nuestros productos Choice en tu asado?",
+              "style": "hero"
+            }
+          },
+          "7e6d768f-fae5-4cf9-ba74-99f5ece9bad6": {
+            "type": "button",
+            "settings": {
+              "button_text": "Pídelos aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/choice?sort=shopify_products_metaprice_asc",
+              "button_style": ""
+            }
+          }
+        },
+        "block_order": [
+          "c1f6c9d8-0f69-491f-b62a-fded3ba1f72f",
+          "78dbb75a-f8ab-4b61-b64f-e0ba3e777d62",
+          "7e6d768f-fae5-4cf9-ba74-99f5ece9bad6"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_Ribeye_Crudo_0042_F1_desktop_opt.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_de_Asado_Argentino_Crudo_0042_F_mob_opt.jpg",
+          "section_height": 525,
+          "user_height": true,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
+      },
+      "featured-for-test-ab-1": {
+        "type": "featured-for-test-ab-1",
+        "settings": {
+          "background_color": "#ffffff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "light": false,
+          "title": "Prueba nuestra variedad de costillas",
+          "featured_collection": "costillas",
+          "button_link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_recently_ordered_count_desc",
+          "button_text": "Ver opciones",
+          "button_style": "",
+          "product_limit": 12,
+          "slides_to_show": 4,
+          "autoplay_speed": 5
+        }
+      },
+      "featured-for-test-ab-2": {
+        "type": "featured-for-test-ab-2",
+        "settings": {
+          "background_color": "#ffffff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "light": false,
+          "title": "Conoce lo nuevo que tenemos para ti",
+          "featured_collection": "lanzamientoscarrusel",
+          "button_link": "https:\/\/meatme.mx\/collections\/nuevos-lanzamientos",
+          "button_text": "Compra aquí",
+          "button_style": "",
+          "product_limit": 12,
+          "slides_to_show": 4,
+          "autoplay_speed": 5
+        }
+      },
+      "featured-for-test-ab-3": {
+        "type": "featured-for-test-ab-3",
+        "settings": {
+          "background_color": "#ffffff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "light": false,
+          "title": "Tu Salmón favorito a la puerta de tu casa",
+          "featured_collection": "salmon",
+          "button_link": "https:\/\/meatme.mx\/collections\/salmon",
+          "button_text": "Ordena aquí",
+          "button_style": "",
+          "product_limit": 12,
+          "slides_to_show": 4,
+          "autoplay_speed": 5
+        }
+      },
+      "featured-for-test-ab-4": {
+        "type": "featured-for-test-ab-4",
+        "settings": {
+          "background_color": "#ffffff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "light": false,
+          "title": "¿Tienes poco tiempo para cocinar?",
+          "featured_collection": "platillos-listos-mexicanos",
+          "button_link": "https:\/\/meatme.mx\/collections\/platillos-listos-2?sort=shopify_products_metaprice_desc",
+          "button_text": "Ver Platillos Listos",
+          "button_style": "",
+          "product_limit": 12,
+          "slides_to_show": 4,
+          "autoplay_speed": 5
+        }
+      },
+      "basic-for-test-ab-1": {
+        "type": "basic-for-test-ab-1",
+        "blocks": {
+          "650c8e9c-e195-4d64-8ce9-9f415a7b8d12": {
+            "type": "heading",
+            "settings": {
+              "heading": "¡Tlalpan Sur ya abrimos! Haz tu pedido en línea o visita nuestra tienda.",
+              "style": "hero"
+            }
+          },
+          "1a6f502b-3447-4be2-abc7-fdb3c59a4231": {
+            "type": "button",
+            "settings": {
+              "button_text": "Ubica tu tienda más cercana",
+              "button_link": "https:\/\/meatme.mx\/pages\/encuentra-tu-tienda",
+              "button_style": "secondary"
+            }
+          }
+        },
+        "block_order": [
+          "650c8e9c-e195-4d64-8ce9-9f415a7b8d12",
+          "1a6f502b-3447-4be2-abc7-fdb3c59a4231"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/tienda_1_2b1717fa-c6e5-4106-a21d-0f35c851bfb5.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/tienda_1_2b1717fa-c6e5-4106-a21d-0f35c851bfb5.jpg",
+          "section_height": 525,
+          "user_height": true,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
+      },
+      "1633472140e71fd86b": {
+        "type": "nosto__homepage",
+        "settings": {
+          "title": "Prepara tus comidas de la semana",
+          "placement_id": "frontpage-nosto-1"
+        }
+      },
+      "1633472159ad118d80": {
+        "type": "nosto__homepage",
+        "settings": {
+          "title": "¿Antojo de pescados y mariscos?",
+          "placement_id": "frontpage-nosto-2"
+        }
+      },
+      "16334721677aad9313": {
+        "type": "nosto__homepage",
+        "settings": {
+          "title": "¿Poco tiempo para cocinar?",
+          "placement_id": "frontpage-nosto-3"
+        }
+      },
+      "16334721780259f610": {
+        "type": "nosto__homepage",
+        "disabled": true,
+        "settings": {
+          "title": "Populares en tu zona",
+          "placement_id": "frontpage-nosto-4"
+        }
+      },
+      "16334721874997577d": {
+        "type": "nosto__homepage",
+        "settings": {
+          "title": "Pide el Pollo más fresco",
+          "placement_id": "frontpage-nosto-5"
+        }
+      },
+      "landing-res-header": {
+        "type": "landing-res-header",
+        "settings": {
+          "section_height": 300,
+          "user_height": false,
+          "background_alignment": "center",
+          "background_color": "#fff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": false
+        }
+      },
+      "landing-res-content": {
+        "type": "landing-res-content",
+        "settings": {
+          "enable_top_view_menu": false
+        }
+      },
+      "landing-qrvedimia-header": {
+        "type": "landing-qrvedimia-header",
+        "settings": {
+          "section_height": 300,
+          "user_height": false,
+          "background_alignment": "center",
+          "background_color": "#fff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": false
+        }
+      },
+      "landing-qrvedimia-content": {
+        "type": "landing-qrvedimia-content",
+        "settings": {
+          "enable_top_view_menu": false
+        }
+      },
+      "1634737419581d2a5d": {
+        "type": "basic",
+        "disabled": true,
+        "blocks": {
+          "1634737419581d2a5d-0": {
+            "type": "heading",
+            "settings": {
+              "heading": "Sube tus fotos a nuestras redes, participa y...",
+              "style": "hero"
+            }
+          },
+          "b5f195f4-03fd-4915-9037-adde771dc7d5": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/logo-100kg_3.png",
+              "image_size": 300
+            }
+          },
+          "1634737419581d2a5d-2": {
+            "type": "button",
+            "settings": {
+              "button_text": "Conoce más",
+              "button_link": "shopify:\/\/pages\/100-kilos",
+              "button_style": ""
+            }
+          }
+        },
+        "block_order": [
+          "1634737419581d2a5d-0",
+          "b5f195f4-03fd-4915-9037-adde771dc7d5",
+          "1634737419581d2a5d-2"
+        ],
+        "settings": {
+          "section_height": 300,
+          "user_height": false,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": false
+        }
+      },
+      "16361340083485f41a": {
+        "type": "basic",
+        "blocks": {
+          "bf3acd32-44c0-40b3-864e-cbd4070d71df": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/banner_cupon_7.png",
+              "image_size": 300
+            }
+          },
+          "16361340083485f41a-2": {
+            "type": "button",
+            "settings": {
+              "button_text": "Regístrate aquí",
+              "button_link": "shopify:\/\/pages\/crea-tu-cuenta",
+              "button_style": ""
+            }
+          }
+        },
+        "block_order": [
+          "bf3acd32-44c0-40b3-864e-cbd4070d71df",
+          "16361340083485f41a-2"
+        ],
+        "settings": {
+          "section_height": 300,
+          "user_height": false,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": false
+        }
+      },
+      "16364809648ef3a620": {
+        "type": "basic-for-test-ab-1",
+        "blocks": {
+          "16364809648ef3a620-0": {
+            "type": "heading",
+            "settings": {
+              "heading": "Festejos y comidas más fáciles y rápidas con nuestros paquetes",
+              "style": "hero"
+            }
+          },
+          "16364809648ef3a620-2": {
+            "type": "button",
+            "settings": {
+              "button_text": "Compra aquí",
+              "button_link": "https:\/\/meatme.mx\/collections\/paquetes-para-tu-semana?sort=shopify_products_recently_ordered_count_desc",
+              "button_style": ""
+            }
+          }
+        },
+        "block_order": [
+          "16364809648ef3a620-0",
+          "16364809648ef3a620-2"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/navidad2_b2_desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/navidad2_b2__mob.jpg",
+          "section_height": 625,
+          "user_height": true,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
+      },
+      "nosto__checkout": {
+        "type": "nosto__checkout",
+        "blocks": {
+          "c90480ab-612e-4172-94eb-0af943f184db": {
+            "type": "checkout_recommendations",
+            "settings": {
+              "title": "¿Se te olvida algo?",
+              "placement_id": "precheckout-1"
+            }
+          },
+          "c35547b7-f4d8-4b58-9143-d97c65ac123b": {
+            "type": "checkout_recommendations",
+            "settings": {
+              "title": "Qué tal un postre",
+              "placement_id": "precheckout-2"
+            }
+          }
+        },
+        "block_order": [
+          "c90480ab-612e-4172-94eb-0af943f184db",
+          "c35547b7-f4d8-4b58-9143-d97c65ac123b"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": [
       "1607623063ef7c1d05",
       "1575394881504",
-      "1575395092740",
-      "1605017905fce4681c",
-      "1597412081240",
-      "1612793802ecd774a8",
-      "1575391948725",
-      "1606759540eadcb845",
-      "1617633873ed302cad",
-      "1601568734154"
+      "16334721677aad9313",
+      "1633472140e71fd86b",
+      "16364809648ef3a620",
+      "1633472159ad118d80",
+      "16334721874997577d",
+      "16334721780259f610",
+      "16361340083485f41a",
+      "1634737419581d2a5d"
     ]
   }
 }

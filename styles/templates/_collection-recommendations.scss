@@ -1,14 +1,18 @@
-.collection__recommendations {
+.recommendations {
   position: relative;
   background: $nosto-carousel-bg;
   padding: 1.65em 0;
   margin: 3.75em 0 2.5em;
 
+  &--white-background {
+    background: $color-white
+  }
+
   @include mq($from: tablet) {
     padding: 3em 0 2.5em;
   }
 
-  &.loading {
+  &.is-hidden {
     display: none;
   }
 
@@ -40,7 +44,7 @@
     }
   }
 
-  &-title {
+  &__title {
     font-size: 1.25em;
     margin: 0 0 0.8em 0.35em;
     text-transform: uppercase;
@@ -50,109 +54,112 @@
       font-size: 1.625em;
       margin: 0 0 0.8em 0.685em;
     }
+
+    &--centered {
+      text-align: center;
+      margin-bottom: 0.8em;
+    }
   }
 
-  .recommendations {
-    &__arrows {
-      position: absolute;
-      right: 0;
-      left: 0;
-      display: flex;
-      justify-content: space-between;
-      top: 30%;
+  &__arrows {
+    position: absolute;
+    right: 0;
+    left: 0;
+    display: flex;
+    justify-content: space-between;
+    top: 30%;
 
-      @include mq($from: mobile-w) {
-        top: 35%;
+    @include mq($from: mobile-w) {
+      top: 35%;
+    }
+
+    @include mq($from: laptop) {
+      top: 40%;
+    }
+
+    .slick-arrow {
+      position: relative;
+      cursor: pointer;
+      width: 3em;
+      height: 3em;
+      background: $color-carousel-arrow-bg;
+
+      &.slick-disabled {
+        display: none !important;
       }
 
       @include mq($from: laptop) {
-        top: 40%;
+        height: 5em;
       }
+    }
 
-      .slick-arrow {
-        position: relative;
-        cursor: pointer;
-        width: 3em;
-        height: 3em;
-        background: $color-carousel-arrow-bg;
+    .prev,
+    .next {
+      z-index: 1;
 
-        &.slick-disabled {
-          display: none !important;
-        }
-
-        @include mq($from: laptop) {
-          height: 5em;
-        }
+      &::after {
+        position: absolute;
+        display: block;
+        content: '';
+        border: solid $color-black;
+        width: 1.5em;
+        height: 1.5em;
+        transform: rotate(45deg);
+        top: 25%;
       }
-
-      .prev,
-      .next {
-        z-index: 1;
-
+      @include mq($from: laptop) {
         &::after {
+          width: 1.75em;
+          width: 1.75em;
+        }
+        &::before {
           position: absolute;
           display: block;
           content: '';
           border: solid $color-black;
-          width: 1.5em;
-          height: 1.5em;
-          transform: rotate(45deg);
-          top: 25%;
-        }
-        @include mq($from: laptop) {
-          &::after {
-            width: 1.75em;
-            width: 1.75em;
-          }
-          &::before {
-            position: absolute;
-            display: block;
-            content: '';
-            border: solid $color-black;
-            width: 1.75em;
-            width: 1.75em;
-          }
+          width: 1.75em;
+          width: 1.75em;
         }
       }
-      .prev {
+    }
+    .prev {
+      &::after {
+        border-width: 0 0 1px 1px;
+        left: 40%;
+      }
+      @include mq($from: laptop) {
         &::after {
-          border-width: 0 0 1px 1px;
-          left: 40%;
+          top: 45%;
+          transform: rotate(60deg);
+          border-width: 0 0 1px 0;
         }
-        @include mq($from: laptop) {
-          &::after {
-            top: 45%;
-            transform: rotate(60deg);
-            border-width: 0 0 1px 0;
-          }
-          &::before {
-            transform: rotate(-60deg);
-            border-width: 1px 0 0 0;
-            left: 20%;
-            top: 36%;
-          }
+        &::before {
+          transform: rotate(-60deg);
+          border-width: 1px 0 0 0;
+          left: 20%;
+          top: 36%;
         }
       }
-      .next {
-        margin-left: auto;
+    }
+    .next {
+      margin-left: auto;
 
+      &::after {
+        border-width: 1px 1px 0 0;
+        right: 40%;
+      }
+      @include mq($from: laptop) {
         &::after {
-          border-width: 1px 1px 0 0;
-          right: 40%;
+          top: 60%;
+          right: 0;
+          transform: rotate(120deg);
+          border-width: 0 0 1px 0;
         }
-        @include mq($from: laptop) {
-          &::after {
-            top: 60%;
-            right: 0;
-            transform: rotate(120deg);
-            border-width: 0 0 1px 0;
-          }
-          &::before {
-            transform: rotate(-120deg);
-            border-width: 1px 0 0 0;
-            right: 20%;
-            top: 37%;
-          }
+        &::before {
+          transform: rotate(-120deg);
+          border-width: 1px 0 0 0;
+          right: 20%;
+          top: 37%;
         }
       }
     }

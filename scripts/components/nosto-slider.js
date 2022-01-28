@@ -69,18 +69,18 @@ export default {
         .then(({ products, title }) => {
           this.products = products;
           this.title = title;
-
-          this.$nextTick(() => {
-            this.initSlider();
-            this.showRecommendations();
-          })
+          if (products.length) {
+            this.$nextTick(() => {
+              this.initSlider();
+              this.$emit('slider-loaded', this.placementId);
+            })
+          }
         });
     },
     initSlider() {
       const $slider = $(this.$refs.jsNostoCollection);
       const $prevArrow = $(this.$refs.jsNostoCollectionPrev);
       const $nextArrow = $(this.$refs.jsNostoCollectionNext);
-
 
       $slider.slick({
         infinite: false,
@@ -94,22 +94,25 @@ export default {
         nextArrow: $nextArrow,
         responsive: [
           {
-            breakpoint: 720,
+            breakpoint: 640,
             settings: {
-              slidesToShow: 3,
+              slidesToShow: 2.5,
             }
           },
           {
-            breakpoint: 1200,
+            breakpoint: 960,
             settings: {
               slidesToShow: 4,
+            }
+          },
+          {
+            breakpoint: 1440,
+            settings: {
+              slidesToShow: 6,
             }
           }
         ]
       });
     },
-    showRecommendations() {
-      document.querySelectorAll('.collection__recommendations').forEach(el => el.classList.remove("loading"));
-    }
   },
 };
