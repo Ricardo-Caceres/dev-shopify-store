@@ -13,6 +13,10 @@
       type: Number,
       default: 0
     },
+    discountsTotal: {
+      type: Number,
+      default: 0
+    },
     shippingPrice: {
       type: Number,
       default: 0

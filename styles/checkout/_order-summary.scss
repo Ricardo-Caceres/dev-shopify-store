@@ -21,6 +21,14 @@
     }
   }
 
+  .order-summary__total-discount {
+    color: $color-accent;
+
+    &::before {
+      content: '-';
+    }
+  }
+
   @media (min-width: 1000px) {
     .order-summary__section--product-list .product-table {
       margin: 1.25em 0;

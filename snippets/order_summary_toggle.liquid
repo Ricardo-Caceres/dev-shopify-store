@@ -12,8 +12,8 @@
         </span>
         <span class="order-summary-toggle__total-recap total-recap" data-order-summary-section="toggle-total-recap">
           <span class="total-recap__final-price"
-            :data-checkout-payment-due-target="subtotalPrice"
-            v-text="$options.filters.money(subtotalPrice, { cents: true })"
+            :data-checkout-payment-due-target="totalPrice"
+            v-text="$options.filters.money(totalPrice, { cents: true })"
           ></span>
         </span>
       </span>
