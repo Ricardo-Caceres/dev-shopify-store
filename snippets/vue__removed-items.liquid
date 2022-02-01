@@ -1,13 +1,13 @@
 <script type="text/x-template" id="vue-removed-items">
   <div class="removed-items" v-if="showOosMessaging">
-    <h2 class="removed-items__title" v-if="oos_items.length == 1">{{ 'cart.general.item_removed_title' | t }}</h2>
-    <h2 class="removed-items__title" v-if="oos_items.length >= 2"><span v-text="oos_items.length"></span> {{ 'cart.general.items_removed_title' | t }}</h2>
+    <h2 class="removed-items__title" v-if="oosItems.length == 1">{{ 'cart.general.item_removed_title' | t }}</h2>
+    <h2 class="removed-items__title" v-if="oosItems.length >= 2"><span v-text="oosItems.length"></span> {{ 'cart.general.items_removed_title' | t }}</h2>
     <p class="removed-items__notice">
-      <span v-if="oos_items.length == 1">{{ 'cart.general.item_removed_notice_html' | t }}</span>
-      <span v-if="oos_items.length >= 2">{{ 'cart.general.items_removed_notice_html' | t }}</span>
+      <span v-if="oosItems.length == 1">{{ 'cart.general.item_removed_notice_html' | t }}</span>
+      <span v-if="oosItems.length >= 2">{{ 'cart.general.items_removed_notice_html' | t }}</span>
     </p>
     <div>
-      <div class="removed-items__item" v-for="lineItem in oos_items">
+      <div class="removed-items__item" v-for="lineItem in oosItems">
         <img :src="lineItem.image" class="removed-items__image">
         <h3 class="removed-items__item-title" v-text="lineItem.product_title"></h3>
         <div class="removed-items__message">

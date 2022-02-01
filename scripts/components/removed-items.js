@@ -1,6 +1,6 @@
-((theme, Vue, $) => {
+((theme, Vue) => {
   /**
-   * A vue component to represent a single line item
+   * A vue component to remove out of stock items when changing zip
    */
   Vue.component('removed-items', {
     props: {
@@ -10,7 +10,7 @@
     },
     data() {
       return {
-        oos_items: [],
+        oosItems: [],
         showOosMessaging: false,
       };
     },
@@ -23,9 +23,9 @@
       },
       isFlyoutOpen(isOpen) {
         if (isOpen) {
-          this.getRemovedItems().then((oos_items) => {
-            if(oos_items.length) {
-              this.removeOosItems(oos_items);
+          this.getRemovedItems().then((oosItems) => {
+            if(oosItems.length) {
+              this.removeOosItems(oosItems);
             }
           })
         } else {
@@ -37,12 +37,12 @@
       getRemovedItems() {
         return theme.product_inventory.getInventory(this.storeId).then(
           store => {
-            const cart_items = this.cartContent.items;
-            const removed_items = cart_items.filter(item => {
+            const cartItems = this.cartContent.items;
+            const removedItems = cartItems.filter(item => {
               return !store[item.product_id]?.quantity;
             });
-            this.oos_items = removed_items;
-            return removed_items;
+            this.oosItems = removedItems;
+            return removedItems;
           }
         );
       },
@@ -54,4 +54,4 @@
     },
     template: "#vue-removed-items"
   });
-})((window.theme = window.theme || {}), window.Vue, jQuery);
+})((window.theme = window.theme || {}), window.Vue);
