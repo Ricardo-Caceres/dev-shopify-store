@@ -4,10 +4,6 @@
   padding: 1.65em 0;
   margin: 3.75em 0 2.5em;
 
-  &--white-background {
-    background: $color-white
-  }
-
   @include mq($from: tablet) {
     padding: 3em 0 2.5em;
   }
@@ -54,11 +50,6 @@
       font-size: 1.625em;
       margin: 0 0 0.8em 0.685em;
     }
-
-    &--centered {
-      text-align: center;
-      margin-bottom: 0.8em;
-    }
   }
 
   &__arrows {
@@ -67,9 +58,11 @@
     left: 0;
     display: flex;
     justify-content: space-between;
-    top: 30%;
+    // screen width - padding / tile width / slider button height + top padding
+    top: calc((((100vw - 2rem) / 2) / 2) + 2.075rem);
 
-    @include mq($from: mobile-w) {
+    @include mq($from: 640px) {
+      // px value to match nosto-slider.js breakpoint
       top: 35%;
     }
 
