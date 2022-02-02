@@ -15,7 +15,7 @@ function initOrders() {
 
   $('.js-product-atc').each(function(index, element) {
     let inventory = null;
-    let store_id = theme.customer?.store?.id;
+    const store_id = theme.customer?.store?.id;
     const product_id = $(this).data('product-id');
     const product_bundle = $(this).data('product-bundle');
     const is_product_available = $(this).data('available');

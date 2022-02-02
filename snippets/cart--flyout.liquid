@@ -21,6 +21,11 @@
         </delivery-amount>
       </div>
       <div class="cart-flyout-items" v-if="cart.content.item_count > 0">
+        <removed-items
+          :cart-content="cart.content"
+          :store-id="customer.store.id"
+          :is-flyout-open="cart_flyout.open">
+        </removed-items>
         <cart-line-item v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
       </div>
       <div class="cart-flyout-footer" v-if="cart.content.item_count > 0">

@@ -115,7 +115,7 @@
         shippingAddress.email = this.customer.email;
       }
       this.loading = true;
-      Promise.all([this.loadWindows(this.fulfillmentType), this.getTimeZone(shippingAddress.shippingOrigin)])
+      Promise.all([this.loadWindows(this.fulfillmentType), this.getTimeZone(this.store.location)])
         .then(([windows, timeZone]) => {
           this.windows = windows;
           shippingAddress.originTimeZone = timeZone;
