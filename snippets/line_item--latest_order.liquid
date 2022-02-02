@@ -7,7 +7,19 @@
       {{ 'customer.latest_order.quantity' | t }}{{ line_item.quantity }}
     </p>
     <div class="wrapper">
-      <span class="price">{{ line_item.price | money }}</span>
+      {% assign actual_price_key = line_item.id | prepend: 'actual_price_' %}
+      {% assign actual_price = order.attributes[actual_price_key] %}
+      {% assign set_price = line_item.product.metafields.wildfox.product_set.display_price %}
+      {% assign display_price = line_item.product.metafields.wildfox.display_price %}
+      {% if actual_price %}
+        <p><span>{{ actual_price | times: 100 | money }}</span></p>
+      {% elsif set_price != blank %}
+        <p><span>{{ set_price | money }}</span></p>
+      {% elsif display_price != blank %}
+        <p><span>{{ display_price | money }}</span></p>
+      {% else %}
+        <p><span>{{ line_item.price | money }}</span></p>
+      {% endif %}
       <form id="product-form-{{ line_item.product_id }}" class="js-product-form" action="/cart/add" method="post">
         {%- include 'product__bundle-ids', product: line_item.product -%}
         {%- include 'product__line-item-properties', product: line_item.product -%}
