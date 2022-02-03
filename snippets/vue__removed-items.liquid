@@ -1,5 +1,5 @@
 <script type="text/x-template" id="vue-removed-items">
-  <div class="removed-items" v-if="showOosMessaging">
+  <div class="removed-items" v-if="isMessagingVisible">
     <h2 class="removed-items__title" v-if="oosItems.length == 1">{{ 'cart.general.item_removed_title' | t }}</h2>
     <h2 class="removed-items__title" v-if="oosItems.length >= 2"><span v-text="oosItems.length"></span> {{ 'cart.general.items_removed_title' | t }}</h2>
     <p class="removed-items__notice">
