@@ -316,63 +316,9 @@
           "enable_top_view_menu": true
         }
       },
-      "how-it-works-hero": {
-        "type": "how-it-works-hero",
-        "settings": {
-          "heading": "SHOP OUR FROZEN PRODUCTS IN-STORE AND ONLINE",
-          "cta_title": "Shop Now",
-          "cta_url": "shopify:\/\/pages\/wild-fork-shopping-guide",
-          "shop_title": "Find a store near you",
-          "shop_url": "shopify:\/\/pages\/find-a-store",
-          "background_image": "shopify:\/\/shop_images\/how-it-works-2020-hero-background-2-x_74d0e104-1840-4669-9551-3f6d1e9ef511.jpg"
-        }
-      },
-      "how-it-works-delivery": {
-        "type": "how-it-works-delivery",
-        "settings": {
-          "delivery_image": "shopify:\/\/shop_images\/black-background-2_3x_bfe43a19-3388-4b09-9212-88eed1151ed5.jpg",
-          "local_delivery": "shopify:\/\/shop_images\/same-day_3x_bfa51612-515d-4eed-9b57-c142b0aa280b.jpg",
-          "ground_delivery": "shopify:\/\/shop_images\/group_3x_b5224765-c41b-4468-ab73-57b25f533c67.jpg",
-          "no_delivery": "shopify:\/\/shop_images\/miami-black-map_3x_1aba6704-a1db-469b-a006-f0c9f23d545c.jpg",
-          "pickup_minutes": "shopify:\/\/shop_images\/packing_3x_d7cf987d-0e93-4630-8ec1-11615c07e493.png",
-          "pickup_parking": "shopify:\/\/shop_images\/parking_3x_d03ce2aa-f5a9-4998-8b99-6ddf4a8d2d61.png",
-          "pickup_online": "shopify:\/\/shop_images\/pick-up_3x_e4011ff6-2ffe-4096-85f1-1e2a341d7412.png"
-        }
-      },
-      "how-it-works-shopper": {
-        "type": "how-it-works-shopper",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/shopper-bg.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/shopper-bg-mobile.jpg"
-        }
-      },
-      "how-it-works__insulated-delivery": {
-        "type": "how-it-works__insulated-delivery",
-        "settings": {
-          "bag_image": "shopify:\/\/shop_images\/WFF_Brown-bag_three-quarter-right.jpg",
-          "box_image": "shopify:\/\/shop_images\/group-34_3x_3bb626c5-c942-4e80-988f-d9273ac2d03b.png",
-          "box_bg_image": "shopify:\/\/shop_images\/nature-milky-way-galaxy-space-1585969_2x_05ab46bc-da64-4c45-92e7-c67740904e36.jpg"
-        }
-      },
-      "how-it-works__enjoy": {
-        "type": "how-it-works__enjoy",
-        "settings": {
-          "cook_bg": "shopify:\/\/shop_images\/cook.jpg",
-          "store_bg": "shopify:\/\/shop_images\/Image_from_iOS.jpg",
-          "enjoy_background_image_mb": "shopify:\/\/shop_images\/quality.jpg"
-        }
-      },
       "collection__filter-sort": {
         "type": "collection__filter-sort",
         "blocks": {
-          "ae647543-0ba0-4043-9913-1240e58a6779": {
-            "type": "meta",
-            "settings": {
-              "title": "Categoría",
-              "namespace": "wildfox",
-              "key": "category"
-            }
-          },
           "0ae0bfb5-e618-4289-a9ae-b019772a28f1": {
             "type": "meta",
             "settings": {
@@ -380,11 +326,25 @@
               "namespace": "wildfox",
               "key": "usda_grade"
             }
+          },
+          "f2357770-7ed3-43f2-b6b2-de121d19cfe6": {
+            "type": "type",
+            "settings": {
+              "title": "Categoría"
+            }
+          },
+          "e9460503-42a2-4120-b74f-702a9b1ba359": {
+            "type": "classfield",
+            "settings": {
+              "title": "Tipo",
+              "key": "class"
+            }
           }
         },
         "block_order": [
-          "ae647543-0ba0-4043-9913-1240e58a6779",
-          "0ae0bfb5-e618-4289-a9ae-b019772a28f1"
+          "0ae0bfb5-e618-4289-a9ae-b019772a28f1",
+          "f2357770-7ed3-43f2-b6b2-de121d19cfe6",
+          "e9460503-42a2-4120-b74f-702a9b1ba359"
         ],
         "settings": {
           "manual": false,
@@ -410,14 +370,14 @@
           "1601588132320": {
             "type": "heading",
             "settings": {
-              "heading": "Recipes",
+              "heading": "Recetas y tips",
               "style": "hero-title"
             }
           },
           "1601588137819": {
             "type": "heading",
             "settings": {
-              "heading": "Plan for every occasion",
+              "heading": "para cada ocasión",
               "style": "hero-subtitle"
             }
           }
@@ -428,11 +388,11 @@
           "1601588137819"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/Search_segment-1_2000x_0503de7d-bee7-4350-9a73-63c0051bbd4b.png",
-          "background_image_mb": "shopify:\/\/shop_images\/Search_segment-1_2000x_0503de7d-bee7-4350-9a73-63c0051bbd4b.png",
+          "background_image": "shopify:\/\/shop_images\/banner_recetas-y-tips_opt.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banner_recetas-y-tips_opt.jpg",
           "background_color": "#ffffff",
           "section_height": "custom",
-          "section_height_custom": 475,
+          "section_height_custom": 200,
           "fade_in": false,
           "popout": false,
           "parallax": false,
@@ -447,44 +407,31 @@
           "1601588174976": {
             "type": "blog",
             "settings": {
-              "handle": "recipes",
-              "number_of_articles": 6,
-              "menu_label": "Popular Recipes",
-              "heading": "Popular Recipes",
+              "handle": "recetas",
+              "number_of_articles": 3,
+              "menu_label": "Recetas",
+              "heading": "Recetas",
               "icon": "comment",
-              "cta_text": "See all recipes",
+              "cta_text": "Ver más recetas",
               "cta-link": ""
             }
           },
           "1601588237113": {
             "type": "blog",
             "settings": {
-              "handle": "tips-how-tos",
+              "handle": "tips",
               "number_of_articles": 3,
-              "menu_label": "Popular Tips & How-Tos",
-              "heading": "Popular Tips & How-To Guides",
+              "menu_label": "Tips",
+              "heading": "Tips",
               "icon": "help",
-              "cta_text": "View all Tips & How-Tos",
+              "cta_text": "Ver más tips",
               "cta-link": ""
-            }
-          },
-          "1601588282570": {
-            "type": "blog",
-            "settings": {
-              "handle": "",
-              "number_of_articles": 3,
-              "menu_label": "Ask an Expert",
-              "heading": "Need Meal Advice?<br>Nutrition Information?<br>Not sure what \"wagyu\" is?<br>",
-              "icon": "help",
-              "cta_text": "Ask expert",
-              "cta-link": "shopify:\/\/pages\/contact-us"
             }
           }
         },
         "block_order": [
           "1601588174976",
-          "1601588237113",
-          "1601588282570"
+          "1601588237113"
         ],
         "settings": {}
       },
@@ -685,7 +632,7 @@
           "light": false,
           "icon": "leaf",
           "icon_size": 36,
-          "heading": "Savory Centerpieces",
+          "heading": "Centros de mesa salados",
           "featured_collection": "100-kilos-meatme®",
           "button_text": "Shop Centerpieces",
           "button_link": "shopify:\/\/collections\/holiday-centerpieces",
@@ -703,7 +650,7 @@
           "light": false,
           "icon": "chef",
           "icon_size": 36,
-          "heading": "Five Star Products",
+          "heading": "Productos de cinco estrellas",
           "featured_collection": "acompanamientos",
           "button_text": "Shop Five Star",
           "button_link": "shopify:\/\/collections\/five-star-rated-products",
@@ -715,38 +662,18 @@
       "1517274513025": {
         "type": "basic",
         "blocks": {
-          "1518624116596": {
-            "type": "icon",
-            "settings": {
-              "icon": "award",
-              "icon_size": 60
-            }
-          },
           "1517274513025-0": {
             "type": "heading",
             "settings": {
-              "heading": "Our <u>Frozen<\/u> is fresher.  <br> That's the Wild Fork way",
+              "heading": "Nuestra <u>congelada<\/u> es más fresca<br>Esa es la manera meatme",
               "style": "hero-title"
-            }
-          },
-          "1518624204752": {
-            "type": "image",
-            "settings": {
-              "image_size": 550,
-              "lazy_load": true
-            }
-          },
-          "1517274513025-1": {
-            "type": "paragraph",
-            "settings": {
-              "paragraph": "Exclusive sourcing, wide selection, <br> blast freezing, precise aging,<br>and convenient packaging."
             }
           },
           "1517275722048": {
             "type": "button",
             "settings": {
-              "button_text": "READ OUR STORY",
-              "button_link": "shopify:\/\/pages\/our-story",
+              "button_text": "lee nuestra historia",
+              "button_link": "shopify:\/\/pages\/por-que-congelado",
               "button_style": "primary",
               "button_inline": true,
               "button_icon": "none",
@@ -755,14 +682,13 @@
           }
         },
         "block_order": [
-          "1518624116596",
           "1517274513025-0",
-          "1518624204752",
-          "1517274513025-1",
           "1517275722048"
         ],
         "settings": {
           "critical": false,
+          "background_image": "shopify:\/\/shop_images\/17_Meat-Me-Dia-4--FALDA-DE-RES-EN-SALSA-TATEMADA.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/18_Meat-Me-Dia-4-ALAMBRE-DE-NEW-YORK.jpg",
           "background_color": "#ffffff",
           "section_height": "custom",
           "section_height_custom": 575,
@@ -858,6 +784,8 @@
           "1564166295903"
         ],
         "settings": {
+          "background_image": "shopify:\/\/shop_images\/fondo-rojo.png",
+          "background_image_mb": "shopify:\/\/shop_images\/fondo-rojo.png",
           "background_size": "custom",
           "background_size_custom": 450,
           "slides_to_show": 1,
@@ -1041,7 +969,7 @@
           "light": false,
           "icon": "cart",
           "icon_size": 36,
-          "heading": "New Products!",
+          "heading": "¡Nuevos productos!",
           "featured_collection": "brisket",
           "button_text": "Shop New Products",
           "button_link": "shopify:\/\/collections\/new-products",
@@ -1060,18 +988,19 @@
           "1635423521e5032c00-0": {
             "type": "slide",
             "settings": {
+              "background_image": "shopify:\/\/shop_images\/01_BISTECES-EN-SALSA-PASILLA.jpg",
               "background_color": "#ffffff",
               "light": true,
               "icon": "none",
               "icon_size": 36,
-              "heading": "Take Your Thanksgiving<br>Feast Further",
-              "heading_style": "title",
+              "heading": "Descubre la tienda con precios invencibles",
+              "heading_style": "hero-title",
               "subtitle": "",
               "subtitle_style": "hero-subtitle",
               "paragraph": "<br>",
               "paragraph_style": "paragraph",
-              "button_text": "Shop Thanksgiving",
-              "button_link": "shopify:\/\/collections\/thanksgiving-1",
+              "button_text": "Comprar ahora",
+              "button_link": "shopify:\/\/collections\/precios-bajos",
               "button_style": "primary",
               "button_icon": "none"
             }
@@ -1079,18 +1008,20 @@
           "1635423521e5032c00-2": {
             "type": "slide",
             "settings": {
+              "background_image": "shopify:\/\/shop_images\/0122banner_superasadon_y_kits_des.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/0122banner_superasadon_y_kits_mob.jpg",
               "background_color": "#ffffff",
               "light": true,
               "icon": "none",
               "icon_size": 36,
-              "heading": "Mac & Cheese,<br>Please!",
+              "heading": "",
               "heading_style": "title",
               "subtitle": "",
               "subtitle_style": "hero-subtitle",
-              "paragraph": "<br>",
+              "paragraph": "",
               "paragraph_style": "paragraph",
-              "button_text": "Shop New Products",
-              "button_link": "shopify:\/\/collections\/new-products",
+              "button_text": "",
+              "button_link": "",
               "button_style": "primary",
               "button_icon": "none"
             }
@@ -1098,17 +1029,19 @@
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
             "type": "slide",
             "settings": {
+              "background_image": "shopify:\/\/shop_images\/Mesa_de_trabajo_1.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/banner_vales_mob_2.jpg",
               "background_color": "#ffffff",
               "light": true,
               "icon": "none",
               "icon_size": 36,
-              "heading": "Unlimited Shipping. <br>Anytime. Anywhere. <br> $29\/yr",
+              "heading": "",
               "heading_style": "title",
               "subtitle": "",
               "subtitle_style": "title",
-              "paragraph": "<br>",
+              "paragraph": "",
               "paragraph_style": "paragraph",
-              "button_text": "become a member",
+              "button_text": "",
               "button_link": "shopify:\/\/pages\/membership-tiers",
               "button_style": "primary",
               "button_icon": "none"
@@ -1135,6 +1068,246 @@
         "type": "header__logo",
         "settings": {
           "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-white.svg?575"
+        }
+      },
+      "congelado-header": {
+        "type": "congelado-header",
+        "blocks": {
+          "bc3e8d77-a96c-448f-801c-dc10ecd0c449": {
+            "type": "heading",
+            "settings": {
+              "heading": "Olvida todo lo que creías saber sobre la comida congelada",
+              "style": "hero"
+            }
+          }
+        },
+        "block_order": [
+          "bc3e8d77-a96c-448f-801c-dc10ecd0c449"
+        ],
+        "settings": {
+          "critical": false,
+          "background_image": "shopify:\/\/shop_images\/01_SHOT_0038.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/01_SHOT_0038.jpg",
+          "section_height": 450,
+          "user_height": true,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
+      },
+      "congelado-content": {
+        "type": "congelado-content",
+        "blocks": {
+          "79f36f4e-e23a-4541-8c06-89cc56f88f60": {
+            "type": "basic-block",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/congelado_desk.png",
+              "background_image_mb": "shopify:\/\/shop_images\/congelado.png",
+              "background_alignment": "center",
+              "light": false,
+              "title": "",
+              "style": "default",
+              "button_text": "Button Text",
+              "button_link": "",
+              "section_height": 475,
+              "user_height": true
+            }
+          },
+          "bc201d93-49ba-4125-9f07-fff8b23846b2": {
+            "type": "map-block",
+            "settings": {
+              "title": "",
+              "background_color": "#f9f9f9",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/80559-filete-aplanado-de-pechuga-de-pollo-abf-crudo-opt_x2000.progressive_c24644f8-d087-44e3-9277-3ea129c5592a.jpg",
+              "map_side": "left",
+              "heading": "Congelamiento 10 veces más rápido",
+              "subtitle": "",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">Tenemos la misión de transformar la manera en la que compras y consumes proteína. Nuestro proceso es simple: de la granja al congelador y termina en la puerta de tu casa. Congelamos nuestros productos mucho más rápido que como lo harías desde tu hogar; así preservamos su sabor, para que recibas carne tan fresca como salida de la granja. ¡Prueba la diferencia! Al controlar cada paso de la cadena, desde la granja a tu mesa; ofrecemos una amplia selección de carne y comida de mar de la más alta calidad, a precios accesibles. Congelamos nuestros productos de manera inmediata, a -40 grados, así mantenemos la frescura, reducimos la cristalización y conservamos todas las vitaminas y minerales. Este proceso es 10 veces más rápido que un congelado común, asegurando el sabor y la suavidad de la carne en cada mordida.<\/span>",
+              "button_text": "",
+              "button_link": "",
+              "button_style": "none"
+            }
+          },
+          "957cf9ef-b87d-4540-8bdc-fbca6416d50a": {
+            "type": "map-block",
+            "settings": {
+              "title": "",
+              "background_color": "#f9f9f9",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/5RqCLLoA.jpg",
+              "map_side": "right",
+              "heading": "Prueba y comprueba por qué congelado es más fresco",
+              "subtitle": "",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\"> No hay nada más fresco que la carne que ha sido congelada de forma súbita, ¡a -40 grados! Esto es 10 veces más rápido que en el congelador de tu casa. Todos los nutrientes y vitaminas se conservan en perfecto estado, también su delicioso sabor. Esta técnica de congelamiento incrementa la duración en perfecto estado de nuestros productos y evita la molesta cristalización del congelador común. Congelado no solo es más fresco, también es más conveniente; solo cocina lo que necesitas al momento y el resto lo guardas para después, ¡no más desperdicio!<\/span>",
+              "button_text": "",
+              "button_link": "",
+              "button_style": "none"
+            }
+          },
+          "28f95904-8e45-4ba4-a277-ae9ac21d55c9": {
+            "type": "map-block",
+            "settings": {
+              "title": "",
+              "background_color": "#f9f9f9",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/pierna_cordero_rostizado.jpg",
+              "map_side": "left",
+              "heading": "Calidad",
+              "subtitle": "De la granja al congelador",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">En meatme®, seleccionamos cuidadosamente nuestra variedad de productos de alta calidad. Nuestra carne proviene de los mejores criaderos en Estados Unidos y México, donde el clima y los pastizales permiten producir uno de los mejores ganados en el mundo. Añejamos nuestra carne de res por 17 días para desarrollar un sabor incomparable. \n\nDespués de añejar nuestras proteínas, comienza el proceso de congelamiento, en el que gracias a sus características, entregamos carne con un sabor y suavidad inigualables. <\/span>",
+              "button_text": "",
+              "button_link": "",
+              "button_style": "none"
+            }
+          },
+          "63ec81b1-2660-4f73-8308-a1b9562c1405": {
+            "type": "map-block",
+            "settings": {
+              "title": "",
+              "background_color": "#ffffff",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/Fetuccini_con_albondigas_be3923b3-8127-4b7a-9838-c6e2ad138cfe.jpg",
+              "map_side": "right",
+              "heading": "Conveniencia",
+              "subtitle": "Más sabor, menos desperdicio",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">Nuestros productos son congelados al instante y empacados para reducir el desperdicio en un 50%. Los empaques sellados al vacío pueden ser descongelados en un tazón con agua fría en 30 minutos, justo a tiempo para la comida. Con los empaques IQF, Individual Quick Frozen o Congelación rápida individual, cocina solo lo que necesitas y guarda el resto para después. <\/span>",
+              "button_text": "",
+              "button_link": "",
+              "button_style": "none"
+            }
+          },
+          "a22a2bd2-fae9-4e12-98dd-36a2546ea647": {
+            "type": "map-block",
+            "settings": {
+              "title": "",
+              "background_color": "#f9f9f9",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/lechon_relleno_vegetales.jpg",
+              "map_side": "left",
+              "heading": "Variedad",
+              "subtitle": "Vas a necesitar un congelador más grande",
+              "paragraph": "<span style=\"font-size:16px;line-height:24px;\">En meatme® tenemos cortes que no encontrarás en ningún otro lado. Con más de 400 productos, nuestra variedad incluye carne de res, pescados y mariscos, aves, cerdo, proteínas exóticas para los más aventureros, salsas, especias; productos y accesorios para los amantes de la parrilla; e incluso platillos listos para calentarse y servir en pocos minutos. \n\nComo ves, hay muchas opciones por explorar en nuestro catálogo de proteínas. Desde productos orgánicos o libres de antibióticos, pesca de cultivo o salvaje, puedes contar con nuestra variedad, conveniencia y calidad en cada compra. \nLos colaboradores en tienda, chefs y recetas en línea están para guiarte en esta nueva experiencia gastronómica que estás por emprender. <\/span>",
+              "button_text": "",
+              "button_link": "",
+              "button_style": "none"
+            }
+          },
+          "8e84caa4-565b-450e-bc83-1846e1d898a9": {
+            "type": "basic-block",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/02_SHOT_0034.jpg",
+              "background_alignment": "center",
+              "light": false,
+              "title": "",
+              "style": "default",
+              "button_text": "Button Text",
+              "button_link": "",
+              "section_height": 750,
+              "user_height": true
+            }
+          }
+        },
+        "block_order": [
+          "79f36f4e-e23a-4541-8c06-89cc56f88f60",
+          "bc201d93-49ba-4125-9f07-fff8b23846b2",
+          "957cf9ef-b87d-4540-8bdc-fbca6416d50a",
+          "28f95904-8e45-4ba4-a277-ae9ac21d55c9",
+          "63ec81b1-2660-4f73-8308-a1b9562c1405",
+          "a22a2bd2-fae9-4e12-98dd-36a2546ea647",
+          "8e84caa4-565b-450e-bc83-1846e1d898a9"
+        ],
+        "settings": {
+          "enable_top_view_menu": false
+        }
+      },
+      "how-it-works-header": {
+        "type": "how-it-works-header",
+        "blocks": {
+          "b7d2a572-fd23-437b-83f0-a0959ba5fdc9": {
+            "type": "heading",
+            "settings": {
+              "heading": "¿Cómo comprar?",
+              "style": "hero"
+            }
+          }
+        },
+        "block_order": [
+          "b7d2a572-fd23-437b-83f0-a0959ba5fdc9"
+        ],
+        "settings": {
+          "critical": false,
+          "background_image": "shopify:\/\/shop_images\/banner_comocomprar_opt.jpg",
+          "section_height": 275,
+          "user_height": false,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
+      },
+      "how-it-works-content": {
+        "type": "how-it-works-content",
+        "blocks": {
+          "5246b0d3-3590-402c-842e-f20f2bbbea63": {
+            "type": "map-block",
+            "settings": {
+              "title": "¿Cómo comprar?",
+              "background_color": "#f0f0f0",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/bienvenido_a_meatme_ec974dc6-7b2e-4b92-b1ff-c604bfd27664.png",
+              "map_side": "right",
+              "heading": "¿Cómo comprar en meatme.mx?",
+              "subtitle": "",
+              "paragraph": "<span style=\"line-height:1.5em;\">¡No salgas de casa! Haz tu pedido desde nuestro sitio, aquí te decimos cómo hacerlo. <\/span>",
+              "button_text": "Ver video",
+              "button_link": "https:\/\/www.youtube.com\/watch?v=3ZPP5eXgEG8&feature=youtu.be",
+              "button_style": "primary--light"
+            }
+          },
+          "f9fb43b5-838c-4663-a5aa-98ce9d2f244c": {
+            "type": "map-block",
+            "settings": {
+              "title": "Regístrate en mymeatme®",
+              "background_color": "#ffffff",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/mymeatme-como-comprar_5.jpg",
+              "map_side": "left",
+              "heading": "Disfruta de los beneficios de nuestro programa de lealtad",
+              "subtitle": "",
+              "paragraph": "Envíos gratis, historial de tus compras, contenido exclusivo y mucho más.",
+              "button_text": "Regístrate aquí",
+              "button_link": "shopify:\/\/pages\/mymeatme",
+              "button_style": "primary"
+            }
+          },
+          "6399bf6c-b02e-4fdf-97f2-a275a7ffa88a": {
+            "type": "basic-block",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/banner-parrillometro_opt.jpg",
+              "background_alignment": "center",
+              "light": true,
+              "title": "Comienza a comprar",
+              "style": "hero",
+              "button_text": "Prueba nuestra variedad",
+              "button_link": "shopify:\/\/collections",
+              "section_height": 300,
+              "user_height": false
+            }
+          }
+        },
+        "block_order": [
+          "5246b0d3-3590-402c-842e-f20f2bbbea63",
+          "f9fb43b5-838c-4663-a5aa-98ce9d2f244c",
+          "6399bf6c-b02e-4fdf-97f2-a275a7ffa88a"
+        ],
+        "settings": {
+          "enable_top_view_menu": true
         }
       }
     },

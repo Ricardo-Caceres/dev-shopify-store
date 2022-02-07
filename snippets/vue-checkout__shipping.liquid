@@ -13,7 +13,7 @@
             <span v-text="method.title"></span>
           </template>
           <template #description>
-            <span v-if="method.type === 'pickup' && !customer.id">Free pick up in stores</span>
+            <span v-if="method.type === 'in_store_pickup' && !customer.id">{{ 'checkout.pick_up.pick_up_subtitle' | t }}</span>
             <template v-else-if="method.type === 'delivery'">
               <div v-if="!method.available" class="checkout-fulfillment-option__warning">
                 Add <span class="warning__currency" v-text="$options.filters.money(minOrder - subtotalForDelivery)"></span>
@@ -63,34 +63,34 @@
             ></component>
           </template>
           <template #fulfillment-customer v-if="isPickup">
-            <h3>Who's Picking Up This Order</h3>
+            <h3>{{ 'checkout.pick_up.who_is_picking_up' | t }}</h3>
             <div class="shipping-address-form">
               <div class="form form--pickup-address">
                 <form-input
                   v-if="!customer.id"
                   :type="'email'"
                   :id="'ShippingEmail'"
-                  :label="'Email'"
+                  :label="'Correo electrónico'"
                   :validation="$v.shippingAddress.email"
                   :messages="{ format: 'Email is not valid' }"
                   v-model.trim.lazy="$v.shippingAddress.email.$model"
                 />
                 <form-input
                   :id="'ShippingFirstName'"
-                  :label="'First Name'"
+                  :label="'Nombre'"
                   :validation="$v.shippingAddress.firstName"
                   v-model.trim.lazy="$v.shippingAddress.firstName.$model"
                 />
                 <form-input
                   :id="'ShippingLastName'"
-                  :label="'Last Name'"
+                  :label="'Apellido'"
                   :validation="$v.shippingAddress.lastName"
                   v-model.trim.lazy="$v.shippingAddress.lastName.$model"
                 />
                 <form-input
                   :type="'tel'"
                   :id="'ShippingPhone'"
-                  :label="'Phone'"
+                  :label="'Número telefónico'"
                   :validation="$v.shippingAddress.phone"
                   :messages="{ format: 'Phone is not valid' }"
                   :maxlength="12"
@@ -113,17 +113,17 @@
               v-show="!loading"
             >
               <template #date-title>
-                <h3 v-if="isPickup">Select Pickup Date</h3>
-                <h3 v-else>Select Delivery Date</h3>
+                <h3 v-if="isPickup">{{ 'checkout.pick_up.select_date' | t }}</h3>
+                <h3 v-else>{{ 'checkout.delivery.select_date' | t }}</h3>
               </template>
               <template #time-title>
-                <h3 v-if="isPickup">Select Pickup Time</h3>
-                <h3 v-else>Select Delivery Time</h3>
+                <h3 v-if="isPickup">{{ 'checkout.pick_up.select_time' | t }}</h3>
+                <h3 v-else>{{ 'checkout.delivery.select_time' | t }}</h3>
               </template>
             </window-picker>
             <div class="checkout-fulfillment__message" v-if="isPickup && selectedWindow">
-              <p>Your order will be ready and waiting for you in our freezer, but must be picked up within 7 days.</p>
-              <a href="/pages/how-it-works" target="_blank" class="link">Learn More</a>
+              <p>{{ 'checkout.pick_up.freezer_notice' | t }}</p>
+              <a href="/pages/how-it-works" target="_blank" class="link">{{ 'checkout.pick_up.learn_more' | t }}</a>
             </div>
             <textarea
               v-if="noteEnabled"
@@ -136,7 +136,7 @@
           </template>
           <template #fulfillment-extra>
             <div class="gift-option">
-              <h3 class="gift-option__title">Is this a Gift?</h3>
+              <h3 class="gift-option__title">{{ 'checkout.gift.title' | t }}</h3>
               <div class="gift-option__fieldset">
                 <input
                   type="checkbox"
@@ -145,7 +145,7 @@
                   class="gift-option__checkbox"
                   v-model="isGift"
                 >
-                <label for="GiftActive">This order is a gift</label>
+                <label for="GiftActive">{{ 'checkout.gift.label' | t }}</label>
                 <textarea
                   name="gift_message"
                   id="GiftMessage"

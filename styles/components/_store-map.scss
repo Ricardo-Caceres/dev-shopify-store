@@ -6,6 +6,10 @@
   @include mq($until: tablet-w) {
     order: 2;
   }
+
+  .gm-style-mtc button { /* stylelint-disable-line selector-max-combinators */
+    border-radius: 0;
+  }
 }
 
 .store-map__trigger {

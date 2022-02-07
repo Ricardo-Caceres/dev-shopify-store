@@ -22,7 +22,7 @@ Product pricing renderer.
       assign variable_weight = true
     endif
 
-    assign price_per_unit = product.metafields.wildfox.price_per_unit | times: 100
+    assign price_per_unit = product.metafields.wildfox.price_per_unit
     if product_weight > 0 and variable_weight == false
       assign price_per_unit = variant.price | divided_by: product_weight
     endif

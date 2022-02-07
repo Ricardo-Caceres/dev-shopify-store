@@ -14,10 +14,10 @@ textarea {
 
   &:invalid:focus,
   .input--error:not(:valid) {
-    border-color: $color-error;
+    border-color: $color-secondary;
 
     &::placeholder {
-      color: $color-error;
+      color: $color-secondary;
     }
   }
 

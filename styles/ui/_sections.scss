@@ -28,6 +28,35 @@
       margin: -2rem 2rem;
     }
   }
+
+  &__background-image {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center center;
+
+    .section--background-left--mb & {
+      object-position: left center;
+    }
+
+    .section--background-right--mb & {
+      object-position: right center;
+    }
+
+    @include mq($from: tablet) {
+      .section--background-left & {
+        object-position: left center;
+      }
+
+      .section--background-right & {
+        object-position: right center;
+      }
+
+      .section--background-center & {
+        object-position: center center;
+      }
+    }
+  }
 }
 
 .section__background {

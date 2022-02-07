@@ -385,6 +385,27 @@
   "checkout": {
     "unavailable": "No hay ventanas disponibles para entrega y recogida en la tienda, vuelva a consultar más tarde ya que se lanzan nuevas ventanas todos los días. ¡Gracias por su paciencia y apoyo!",
     "price_notice": "Tenga en cuenta que muchos de los productos que vendemos tienen un peso variable y su tarjeta se autorizará temporalmente por un monto superior al total de su carrito anterior. Una vez que seleccionemos los productos que se enviarán, su tarjeta de crédito solo se cargará por el peso correcto de los artículos recogidos.",
+    "login_title": "Inicia sesión en meatme",
+    "login_subtitle": "Inicie sesión para un pago más rápido.",
+    "register_title": "Registrarse",
+    "register_subtitle": "¡Obtén ofertas exclusivas, recetas y más!",
+    "guest_title": "Pagar como invitada",
+    "continue": "Seguir",
+    "back_to_cart": "Volver al Carrito",
+    "navigation": {
+      "customer": {
+        "header": "Inicia sesión / Crea tu cuenta",
+        "footer": "Inicia sesión / Crea tu cuenta"
+      },
+      "shipping": {
+        "header": "Tu pedido",
+        "footer": "Envíos"
+      },
+      "payment": {
+        "header": "Pago",
+        "footer": "Pago"
+      }
+    },
     "label": {
       "info": "Información",
       "shipping": "Envío",
@@ -393,6 +414,7 @@
     },
     "pick_up": {
       "pick_up": "Recoger",
+      "pick_up_subtitle": "Recogida gratuita en tiendas",
       "heading": "Recogida en tienda",
       "login": "Únete / Iniciar sesión",
       "join": "a meat me ilimitado y obtén beneficios",
@@ -404,7 +426,25 @@
       "time_question": "¿A qué hora?",
       "pickup_delay": "Tu pedido estará listo y esperándote en nuestro congelador, pero debes recogerlo dentro de los 7 días.",
       "why": "¿Porque?",
-      "confirm": "Confirmar recogida y continuar"
+      "choose_store": "Elige tu tienda de recogida",
+      "confirm": "Confirmar recogida y continuar",
+      "your_store_title": "Tu tienda de recogida",
+      "who_is_picking_up": "Quién está recogiendo este pedido",
+      "select_date": "Seleccionar fecha de recogida",
+      "select_time": "Seleccionar hora de recogida",
+      "freezer_notice": "Su pedido estará listo y esperándolo en nuestro congelador, pero debe recogerlo dentro de los 7 días.",
+      "learn_more": "Aprende más",
+      "load_more": "Carga más",
+      "pick_up_here": "Recoger aquí",
+      "closed_today": "Cerrado hoy.",
+      "open_today": "Abierta hoy"
+    },
+    "delivery": {
+      "title": "Entrega",
+      "deliver_to": "Entregar a",
+      "select_date": "Seleccionar fecha de entrega",
+      "select_time": "Seleccione el tiempo de entrega",
+      "select_address": "Cambiar dirección de entrega"
     },
     "product": {
       "quantity_unit": {
@@ -448,6 +488,18 @@
       "change_date": "Ok, elige una fecha de entrega diferente",
       "change_zip": "Cambiar mi código postal"
     },
+    "pickup_unavailable_modal": {
+      "heading": "Si elige esta tienda de recogida, se eliminarán artículos de su pedido",
+      "subtitle": "Los siguientes artículos no están actualmente disponibles para recoger en ",
+      "remove_items": "Quitar artículos y recoger en esta tienda",
+      "change_store": "Elige otra tienda"
+    },
+    "delivery_unavailable_modal": {
+      "heading": "Algunos de sus artículos no se pueden enviar al código postal ",
+      "subtitle": "Los siguientes artículos no están actualmente disponibles para entrega a este código postal. Si desea continuar, eliminaremos estos artículos de su pedido.",
+      "remove_items": "Quitar artículos y entregar al código postal ",
+      "change_zip": "Usar un código postal diferente"
+    },
     "gift": {
       "title": "Opción de regalo",
       "label": "Este pedido es un regalo",
@@ -469,6 +521,20 @@
         "subtext": "Se le cobrará el envío.",
         "action": "Continuar con cargo de envío"
       }
+    },
+    "summary": {
+      "heading": "Resumen del pedido",
+      "show_summary": "Mostrar resumen",
+      "hide_summary": "Ocultar resumen",
+      "caption": "Costo total",
+      "description": "Descripción",
+      "price": "Precio",
+      "calculated_later": "Calculado en el siguiente paso",
+      "taxes": "Impuestos",
+      "tip": "Propina",
+      "total": "Total",
+      "subtotal": "Total parcial",
+      "shipping": "Envío"
     }
   },
   "collections": {
@@ -669,7 +735,7 @@
     },
     "recover_password": {
       "title": "Recupera tu contraseña",
-      "email": "Correo Electrónico",
+      "email": "Correo electrónico",
       "submit": "Enviar",
       "cancel": "Cancelar",
       "subtext": "Te enviaremos un correo para que restablezcas tu contraseña.",
@@ -963,13 +1029,13 @@
         "fail_html": "Hubo un error y no pudimos agregar tu correo Para más información por favor <a href=\"\/pages\/contact-us\">contact us<\/a>."
       }
     },
-    "email": "Correo Electrónico",
+    "email": "Correo electrónico",
     "submit": "Enviar",
     "zipcode": "Código Postal",
     "change_zip": "Cambiar Código Postal"
   },
   "favorite": {
-    "save": "Save to your favorites",
+    "save": "Guardar en tus favoritas",
     "saved": "¡Guardado!",
     "saving": "Guardando...",
     "remove": "Eliminar",

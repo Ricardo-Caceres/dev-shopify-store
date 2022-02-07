@@ -10,22 +10,24 @@ Objects Referenced:
 {%- endcomment -%}
 
 {%- liquid
-assign weight_unit = line_item.product.metafields.wildfox.weight_unit
-assign actual_weight = line_item.id | prepend: 'actual_weight_'
-assign actual_weight = order.attributes[actual_weight]
+  assign weight_unit = line_item.product.metafields.wildfox.weight_unit | default: 'KG'
+  assign weight_attribute_key = line_item.id | prepend: 'actual_weight_' | plus: 0
+  assign actual_weight = order.attributes[weight_attribute_key]
 
-if actual_weight == blank
-  assign min_weight = line_item.product.metafields.wildfox.min_weight
-  assign max_weight = line_item.product.metafields.wildfox.max_weight
-  assign product_weights = '' | split: ''
-  if max_weight != blank
-    assign product_weights = max_weight | concat: product_weights
+  if actual_weight == blank or actual_weight == 0
+    assign min_weight = line_item.product.metafields.wildfox.min_weight
+    assign max_weight = line_item.product.metafields.wildfox.max_weight
+    assign net_weight = line_item.product.metafields.wildfox.net_weight
+    assign product_weights = '' | split: ''
+
+    if max_weight != blank and min_weight != blank
+      assign product_weights = max_weight | concat: product_weights
+      assign product_weights = min_weight | concat: product_weights
+      assign actual_weight = product_weights | join: ' - '
+    elsif net_weight != blank
+      assign actual_weight = net_weight
+    endif
   endif
-  if min_weight != blank
-    assign product_weights = min_weight | concat: product_weights
-  endif
-  assign actual_weight = product_weights | join: ' - '
-endif
 -%}
 
 <div class="flex-tr">
@@ -46,12 +48,12 @@ endif
     <p class="uppercase">{{ 'customer.order.quantity' | t }}: {{ line_item.quantity }}</p>
   </div>
   <div class="flex-td one-sixth">
-    {%- assign actual_price = line_item.id | prepend: 'actual_price_' -%}
-    {%- assign actual_price = order.attributes[actual_price] -%}
+    {%- assign actual_price_key = line_item.id | prepend: 'actual_price_' -%}
+    {%- assign actual_price = order.attributes[actual_price_key] -%}
     {%- if actual_price -%}
       <p><span>{{ actual_price | times: 100 | money }}</span></p>
     {%- else -%}
-      <p><span>{{ line_item.properties['_price'] | times: line_item.quantity | money }}</span></p>
+      <p><span>{{ line_item.properties['_display_price'] | times: line_item.quantity | money }}</span></p>
     {%- endif -%}
   </div>
   <div class="flex-td fill align-right">

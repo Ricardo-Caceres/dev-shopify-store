@@ -66,39 +66,41 @@ export default {
     OrderSummaryToggle,
     SubscriptionInfo,
   },
-  data: {
-    checkout,
-    customer,
-    deliveryCost,
-    showSummary: false,
-    inventoryModalOpen: false,
-    stepIndex: 0,
-    steps: [
-      {
-        key: 'customer',
-        header: 'Login / Sign Up',
-        footer: 'Login / Sign Up',
-        completed: Boolean(customer.id) || requestedStep > 0,
-        disabled: Boolean(customer.id) && customer.has_account,
-        action: null,
-      },
-      {
-        key: 'shipping',
-        header: 'Get your order',
-        footer: 'Shipping',
-        completed: ShopifyCheckout.page,
-        disabled: !(customer.id) || checkoutComplete,
-        action: null,
-      },
-      {
-        key: 'payment',
-        header: 'Payment',
-        footer: 'Payment',
-        completed: checkoutComplete,
-        disabled: !checkoutComplete,
-        action: null,
-      },
-    ],
+  data() {
+    return {
+      checkout,
+      customer,
+      deliveryCost,
+      showSummary: false,
+      inventoryModalOpen: false,
+      stepIndex: 0,
+      steps: [
+        {
+          key: 'customer',
+          header: this.$t('navigation.customer.header'),
+          footer: this.$t('navigation.customer.footer'),
+          completed: Boolean(customer.id) || requestedStep > 0,
+          disabled: Boolean(customer.id) && customer.has_account,
+          action: null,
+        },
+        {
+          key: 'shipping',
+          header: this.$t('navigation.shipping.header'),
+          footer: this.$t('navigation.shipping.footer'),
+          completed: ShopifyCheckout.page,
+          disabled: !(customer.id) || checkoutComplete,
+          action: null,
+        },
+        {
+          key: 'payment',
+          header: this.$t('navigation.payment.header'),
+          footer: this.$t('navigation.payment.footer'),
+          completed: checkoutComplete,
+          disabled: !checkoutComplete,
+          action: null,
+        },
+      ],
+    };
   },
   computed: {
     currentStep() {

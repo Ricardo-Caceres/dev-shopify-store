@@ -30,7 +30,7 @@
       <div class="checkout-fulfillment__addresses-new" v-show="showAddressForm">
         <div id="CheckoutNewAddress" class="form form--delivery-address">
           <form-input
-            v-if="!customer"
+            v-if="!customer.id"
             :type="'email'"
             :id="'ShippingEmail'"
             :label="'Correo electrónico'"

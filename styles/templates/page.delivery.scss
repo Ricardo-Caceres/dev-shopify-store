@@ -75,10 +75,10 @@
     resize: none;
 
     &.input--error { /* stylelint-disable-line selector-no-qualifying-type */
-      border-color: $color-error;
+      border-color: $color-secondary;
 
       &::placeholder {
-        color: $color-error;
+        color: $color-secondary;
       }
     }
 

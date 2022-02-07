@@ -10,10 +10,10 @@
             aria-controls="CustomerLogin"
             :aria-expanded="String(currentTab === 'login')"
             @click="selectTab('login')"
-            >Login to Wild Fork
+            >{{ 'checkout.login_title' | t }}
           </button>
         </h2>
-        <p>Login for a faster checkout.</p>
+        <p>{{ 'checkout.login_subtitle' | t }}</p>
       </div>
       <div id="CustomerLogin" class="checkout-tab__content" v-show="currentTab === 'login'">
         {% render 'checkout__login' %}
@@ -28,10 +28,10 @@
             aria-controls="CustomerRegistration"
             :aria-expanded="String(currentTab === 'register')"
             @click="selectTab('register')"
-            >Sign Up
+            >{{ 'checkout.register_title' | t }}
           </button>
         </h2>
-        <p>Get exclusive offers, recipes and more!</p>
+        <p>{{ 'checkout.register_subtitle' | t }}</p>
       </div>
       <div id="CustomerRegistration" class="checkout-tab__content" v-show="currentTab === 'register'">
         {% render 'checkout__register' %}
@@ -46,7 +46,7 @@
             aria-controls="GuestCheckout"
             :aria-expanded="String(currentTab === 'guest')"
             @click="selectTab('guest')"
-            >Checkout as guest
+            >{{ 'checkout.guest_title' | t }}
           </button>
         </h2>
       </div>
@@ -55,7 +55,7 @@
           type="button"
           class="action action--primary"
           @click="$emit('go-to-step', nextStep.key)"
-        >Continue</button>
+        >{{ 'checkout.continue' | t }}</button>
       </div>
     </div>
   </div>

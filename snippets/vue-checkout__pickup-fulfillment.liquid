@@ -1,6 +1,6 @@
 <script type="text/x-template" id="checkout-pickup-fulfillment">
   <div class="address-picker">
-    <h2>Choose your pickup store</h2>
+    <h2>{{ 'checkout.pick_up.choose_store' | t }}</h2>
     <div class="spinner" v-if="busy"></div>
     <div v-else>
       <div class="address-picker__map">
@@ -10,7 +10,7 @@
           type="button"
           @click="showMap = !showMap"
         >
-          <span v-text="showMap ? 'Hide Map' : 'Show Map'"></span>
+          <span v-text="showMap ? 'Ocultar mapa' : 'Mostrar mapa'"></span>
           <span class="icon">{%- render 'icons' with 'chevron-down' as icon -%}</span>
         </button>
         <div
@@ -36,7 +36,7 @@
           class="action action--secondary action--secondary--ghost"
           type="button"
           @click="storesToShow += 3"
-        >Load more</button>
+        >{{ 'checkout.pick_up.load_more' | t }}</button>
       </div>
     </div>
   </div>

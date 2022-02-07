@@ -1,15 +1,15 @@
 <script type="text/x-template" id="checkout-totals-template">
   <table class="total-line-table">
-    <caption class="visually-hidden">Cost summary</caption>
+    <caption class="visually-hidden">{{ 'checkout.summary.caption' | t }}</caption>
     <thead>
       <tr>
-        <th scope="col"><span class="visually-hidden">Description</span></th>
-        <th scope="col"><span class="visually-hidden">Price</span></th>
+        <th scope="col"><span class="visually-hidden">{{ 'checkout.summary.description' | t }}</span></th>
+        <th scope="col"><span class="visually-hidden">{{ 'checkout.summary.price' | t }}</span></th>
       </tr>
     </thead>
     <tbody class="total-line-table__tbody">
       <tr class="total-line total-line--subtotal">
-        <th class="total-line__name" scope="row">Subtotal</th>
+        <th class="total-line__name" scope="row">{{ 'checkout.summary.subtotal' | t }}</th>
         <td class="total-line__price">
           <span class="order-summary__emphasis"
             :data-checkout-subtotal-price-target="'subtotalPrice'"
@@ -19,7 +19,7 @@
       </tr>
       <tr class="total-line total-line--shipping">
         <th class="total-line__name" scope="row">
-          <span>Shipping</span>
+          <span>{{ 'checkout.summary.shipping' | t }}</span>
         </th>
         <td class="total-line__price">
           <span class="order-summary__emphasis"
@@ -33,13 +33,13 @@
           </span>
           <span class="order-summary__small-text"
             v-else
-          >Calculated at next step</span>
+          >{{ 'checkout.summary.calculated_later' | t }}</span>
         </td>
       </tr>
       <tr class="total-line total-line--taxes"
         :class="{ hidden: !taxPrice }"
         data-checkout-taxes="">
-        <th class="total-line__name" scope="row">Taxes</th>
+        <th class="total-line__name" scope="row">{{ 'checkout.summary.taxes' | t }}</th>
         <td class="total-line__price">
           <span class="order-summary__emphasis"
             :data-checkout-total-taxes-target="taxPrice"
@@ -49,7 +49,7 @@
         </td>
       </tr>
       <tr class="total-line" v-if="showTip">
-        <th class="total-line__name" scope="row">Tip</th>
+        <th class="total-line__name" scope="row">{{ 'checkout.summary.tip' | t }}</th>
         <td class="total-line__price">
           <span v-if="totalTip > 0" class="order-summary__emphasis"
             v-text="$options.filters.money(totalTip)"
@@ -61,7 +61,7 @@
     <tfoot class="total-line-table__footer">
       <tr class="total-line">
         <th class="total-line__name payment-due-label" scope="row">
-          <span class="payment-due-label__total">Total</span>
+          <span class="payment-due-label__total">{{ 'checkout.summary.total' | t }}</span>
         </th>
         <td class="total-line__price payment-due">
           <span class="payment-due__currency" v-text="currency"></span>
