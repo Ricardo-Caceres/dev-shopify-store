@@ -49,9 +49,9 @@ export default {
     const methods = [{
       available: this.subtotalForDelivery >= this.minOrder,
       type: 'delivery',
-      title: 'Entrega',
-      addressTitle: 'Entregar a',
-      addressLink: 'Cambiar dirección de entrega',
+      title: this.$t('delivery.title'),
+      addressTitle: this.$t('delivery.deliver_to'),
+      addressLink: this.$t('delivery.select_address'),
     }];
 
     if (store.shipping_types.indexOf('in_store_pickup') >= 0) {

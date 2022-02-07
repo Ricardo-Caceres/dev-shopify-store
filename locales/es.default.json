@@ -392,6 +392,20 @@
     "guest_title": "Pagar como invitada",
     "continue": "Seguir",
     "back_to_cart": "Volver al Carrito",
+    "navigation": {
+      "customer": {
+        "header": "Inicia sesión / Crea tu cuenta",
+        "footer": "Inicia sesión / Crea tu cuenta"
+      },
+      "shipping": {
+        "header": "Tu pedido",
+        "footer": "Envíos"
+      },
+      "payment": {
+        "header": "Pago",
+        "footer": "Pago"
+      }
+    },
     "label": {
       "info": "Información",
       "shipping": "Envío",
@@ -421,13 +435,16 @@
       "freezer_notice": "Su pedido estará listo y esperándolo en nuestro congelador, pero debe recogerlo dentro de los 7 días.",
       "learn_more": "Aprende más",
       "load_more": "Carga más",
-      "pick_up_here": "Recoger aquí"
+      "pick_up_here": "Recoger aquí",
+      "closed_today": "Cerrado hoy.",
+      "open_today": "Abierta hoy"
     },
     "delivery": {
+      "title": "Entrega",
       "deliver_to": "Entregar a",
       "select_date": "Seleccionar fecha de entrega",
-      "select_time": "Seleccione el tiempo de entrega"
-
+      "select_time": "Seleccione el tiempo de entrega",
+      "select_address": "Cambiar dirección de entrega"
     },
     "product": {
       "quantity_unit": {
