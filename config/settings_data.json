@@ -149,52 +149,6 @@
           "guarantee_url": "shopify:\/\/pages\/terminos-y-condiciones"
         }
       },
-      "1575394881504": {
-        "type": "basic",
-        "disabled": true,
-        "blocks": {
-          "8b343426-ff24-4f7b-8e76-e9ca4bf66a23": {
-            "type": "image",
-            "disabled": true,
-            "settings": {
-              "image": "shopify:\/\/shop_images\/badge_choice_1b66dd72-0a13-481c-84d1-598a4fc34d16.png",
-              "image_size": 300
-            }
-          },
-          "1602771122729": {
-            "type": "heading",
-            "settings": {
-              "heading": "Llegaron los productos navideños a meatme®️",
-              "style": "hero"
-            }
-          },
-          "1575394881504-2": {
-            "type": "button",
-            "settings": {
-              "button_text": "Conócelos aquí",
-              "button_link": "shopify:\/\/collections\/productos-navidenos",
-              "button_style": "secondary"
-            }
-          }
-        },
-        "block_order": [
-          "8b343426-ff24-4f7b-8e76-e9ca4bf66a23",
-          "1602771122729",
-          "1575394881504-2"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/navidad21_desk_opt_af88fbbc-b65e-4adb-8b20-947d73bdef74.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/navidad21_mob_opt_8ae85a17-066e-46b5-a75d-046b45149a6b.jpg",
-          "section_height": 650,
-          "user_height": true,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": true
-        }
-      },
       "product--details": {
         "type": "product--details",
         "settings": {}
@@ -1513,8 +1467,8 @@
       "16334721874997577d": {
         "type": "nosto__homepage",
         "settings": {
-          "title": "Prepara tus comidas de la semana",
-          "placement_id": "frontpage-nosto-5"
+          "title": "¿Poco tiempo para cocinar?",
+          "placement_id": "frontpage-nosto-2"
         }
       },
       "landing-res-header": {
@@ -1591,17 +1545,17 @@
       "1639162072c10448b2": {
         "type": "full-width-clickeable-image",
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner_preciosinvencibles_desk_4.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banner_preciosinvencibles_mob_4.jpg",
+          "background_image": "shopify:\/\/shop_images\/feb_Precios_increibles_2_desk.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/feb_Precios_increibles_2_mob.jpg",
           "cta": "https:\/\/meatme.mx\/collections\/precios-bajos"
         }
       },
       "164147909419a91513": {
         "type": "full-width-clickeable-image",
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner_ene22_nuevalinea_desk.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banner_ene22_nuevalinea_mob.jpg",
-          "cta": "https:\/\/meatme.mx\/collections\/lo-nuevo-platillos-listos"
+          "background_image": "shopify:\/\/shop_images\/banner_alitas_desk_2.png",
+          "background_image_mb": "shopify:\/\/shop_images\/banner_alitas_mob_2.png",
+          "cta": "https:\/\/meatme.mx\/collections\/alitas"
         }
       },
       "16420113015e753695": {
@@ -1677,15 +1631,14 @@
     },
     "content_for_index": [
       "1607623063ef7c1d05",
-      "1639162072c10448b2",
-      "1642109781b9e0e82e",
-      "1575394881504",
-      "16334721677aad9313",
       "16420113015e753695",
+      "1642109781b9e0e82e",
+      "16334721677aad9313",
       "1633472140e71fd86b",
-      "164147909419a91513",
       "1633472159ad118d80",
+      "1639162072c10448b2",
       "16334721874997577d",
+      "164147909419a91513",
       "16334721780259f610"
     ]
   }
