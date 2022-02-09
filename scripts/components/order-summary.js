@@ -1,4 +1,4 @@
-(function() {
+(function () {
 
   const id = 'order-summary';
 
@@ -8,6 +8,12 @@
     visible: Boolean
   };
 
-  Vue.component(id, { props, template });
+  const data = function () {
+    return {
+      isDesktop: window.matchMedia('(min-width: 1000px)').matches
+    }
+  }
+
+  Vue.component(id, { props, template, data });
 
 })();

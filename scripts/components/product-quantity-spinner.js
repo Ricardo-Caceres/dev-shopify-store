@@ -64,7 +64,7 @@
         }
       },
       product_bundle() {
-        return JSON.parse(this.item.properties._bundle_product_ids);
+        return JSON.parse(this.item.properties._product_set).product_set || JSON.parse(this.item.properties._product_set);
       },
       product_id() {
         return this.item.product_id;

@@ -1,7 +1,5 @@
 {%- assign menu = linklists[section.settings.menu] -%}
 
-{% assign currentCollection = false %}
-
 {%- if menu.links.size > 0 -%}
   {%- for link in menu.links -%}
     {%- if link.child_active or link.active -%}
@@ -10,9 +8,8 @@
   {%- endfor -%}
 {%- endif -%}
 
-
-{% unless currentCollection == false %}
-  <section class="collection-navigation">
+<section class="collection-navigation">
+  {%- if currentCollection.levels > 0 -%}
     <button class="collection-navigation__toggle" @click.prevent="toggleSubCollectionMenu" :class="{'is-open': subcollections_open}">
       <h1 class="collection-navigation__title">
         <span class="title">{{ collection.title }}</span>
@@ -20,8 +17,12 @@
       </h1>
     </button>
     {% include 'collection__navigation-links' with menu: currentCollection %}
-  </section>
-{% endunless %}
+  {%- else -%}
+    <h1 class="collection-navigation__title">
+      <span class="title">{{ collection.title }}</span>
+    </h1>
+  {%- endif -%}
+</section>
 
 {% schema %}
   {

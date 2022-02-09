@@ -99,6 +99,14 @@
   const created = function() {
     this.stepIndex = this.steps.findIndex(step => !step.completed);
     this.$on('go-to-step', (step) => this.onChangeStep(step));
+
+    const postalCode = document.querySelector('[data-address-field="zip"]');
+    const postalCodeInput = document.querySelector('.field__input--zip');
+
+    if (postalCode && postalCodeInput) {
+      postalCode.classList.add('field--required');
+      postalCodeInput.setAttribute('required', '');
+    }
   };
 
   const methods = {
@@ -135,7 +143,7 @@
       }).then((data) => {
         const inventory = data.inventory.reduce((inventory, product) => ({ ...inventory, [product.product_id]: product }), {});
         this.inventoryProblems = this.checkout.line_items.filter(item => {
-          const quantities = item.properties?._bundle_product_ids ? JSON.parse(item.properties._bundle_product_ids).map(item => ({ ...item, quantity: (item.qty || item.quantity) })) : [item];
+          const quantities = item.properties?._product_set ? JSON.parse(item.properties._product_set).map(item => ({ ...item, quantity: item.qty || item.quantity })) : [item];
           return quantities.some(({ product_id, quantity }) => !(product_id in inventory && quantity <= inventory[product_id].quantity));
         }).map(item => ({ ...item, quantity: item.product_id in inventory ? inventory[item.product_id].quantity : 0 }));
         if (!this.inventoryProblems.length) {

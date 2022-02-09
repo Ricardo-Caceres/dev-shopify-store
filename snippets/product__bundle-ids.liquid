@@ -1,4 +1,6 @@
 {%- assign bundle_product_ids = '[]' -%}
-{%- if product.metafields.wildfox.bundle_product_ids != blank -%}
+{%- if product.metafields.wildfox.product_set != blank -%}
+  {%- assign bundle_product_ids = product.metafields.wildfox.product_set.product_set | json -%}
+{%- elsif product.metafields.wildfox.bundle_product_ids != blank -%}
   {%- assign bundle_product_ids = product.metafields.wildfox.bundle_product_ids | json -%}
 {%- endif -%}

@@ -49,8 +49,9 @@
      * @param {Node} container - The main container for the main hamburger menu
      */
     constructor(container) {
-      let actions = container.querySelectorAll('.js-menu-action');
-      let flyouts = container.querySelectorAll('.js-menu');
+      const actions = container.querySelectorAll('.js-menu-action');
+      const flyouts = container.querySelectorAll('.js-menu');
+      let currentWindowWidth = window.innerWidth;
 
       // Create the menus for each flyout
       this.menus = Array.from(flyouts).map(flyout => {
@@ -62,7 +63,6 @@
       // Bind all the actions
       actions.forEach(element => {
         const menu = element.closest('.js-menu-container');
-
         switch(element.dataset.menuAction) {
           case 'open':
             this.bindToggleAction(element, menu.menu, true);
@@ -85,8 +85,12 @@
         }
       });
 
+      // TODO: Add debounce
       window.addEventListener('resize', () => {
-        this.closeAll()
+        if (window.innerWidth !== currentWindowWidth) { // only close if an actual resize occurred
+          this.closeAll()
+          currentWindowWidth = window.innerWidth
+        }
       });
     }
 

@@ -82,7 +82,6 @@ export default {
       const $prevArrow = $(this.$refs.jsNostoCollectionPrev);
       const $nextArrow = $(this.$refs.jsNostoCollectionNext);
 
-
       $slider.slick({
         infinite: false,
         centerMode: false,
@@ -95,15 +94,21 @@ export default {
         nextArrow: $nextArrow,
         responsive: [
           {
-            breakpoint: 720,
+            breakpoint: 640,
             settings: {
-              slidesToShow: 3,
+              slidesToShow: 2.5,
             }
           },
           {
-            breakpoint: 1200,
+            breakpoint: 960,
             settings: {
               slidesToShow: 4,
+            }
+          },
+          {
+            breakpoint: 1440,
+            settings: {
+              slidesToShow: 6,
             }
           }
         ]

@@ -16,6 +16,8 @@
     var $recoverOpen = $('.js-recover-open', $container);
     var $recoverClose = $('.js-recover-close', $container);
 
+    $loginFocus.focus();
+
     // Open the recovery form while closing the login form
     $recoverOpen.on('click', event => {
       event.preventDefault();

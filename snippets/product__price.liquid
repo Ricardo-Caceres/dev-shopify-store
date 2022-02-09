@@ -1,6 +1,8 @@
 <div class="product-price">
   {% if product.type == "Bundles" %}
     {{ product.price | money }}
+  {% elsif product.metafields.wildfox.product_set != blank %}
+    {{ product.metafields.wildfox.product_set.display_price | money }}
   {% else %}
     {{ product.metafields.wildfox.display_price | money }}
   {% endif %}

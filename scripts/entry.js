@@ -166,13 +166,13 @@ const collectionResults = {
       let applied_facets = this.facets.reduce((accumulated_facets, current_facet) => {
         let applied_refinements = current_facet.refinements.reduce((accumulated_refinements, current_refinement) => {
           if (current_refinement.refined) {
-            accumulated_refinements.push(encodeURIComponent(current_refinement.refinement));
+            accumulated_refinements.push((current_refinement.refinement));
           }
           return accumulated_refinements;
         }, []);
 
         if (applied_refinements.length > 0) {
-          accumulated_facets.push(`${encodeURIComponent(current_facet.facet)}=${applied_refinements.join(',')}`)
+          accumulated_facets.push(`${(current_facet.facet)}=${applied_refinements.join(',')}`)
         }
 
         return accumulated_facets;

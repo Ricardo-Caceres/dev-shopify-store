@@ -47,11 +47,19 @@ Objects Referenced:
           <div class="product__seperator"></div>
 
           {% section 'product-guarantee' %}
-
           {%- if customer -%}
             <div class="vue-pdp-favorites" data-product-handle="{{ product.handle }}">
               <toggle-favorite :product_handle="product_handle"></toggle-favorite>
             </div>
+          {%- else -%}
+            <a
+              class="favorite-toggle"
+              href="{{ request.path | url_encode | prepend: '?return_url=' | prepend: routes.account_login_url }}"
+              aria-label="Login to add to favorites"
+            >
+              {%- include 'icon' with 'heart' -%}
+              <span>{{ 'products.save_favorite' | t }}</span>
+            </a>
           {%- endif -%}
         </div>
       </div>
