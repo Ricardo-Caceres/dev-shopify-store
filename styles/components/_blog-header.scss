@@ -1,0 +1,46 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.blog-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 195px;
+  overflow: hidden;
+
+  @include mq($from: tablet-w) {
+    min-height: 495px;
+  }
+}
+
+.blog-header__background {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.blog-header__content {
+  z-index: 2;
+}
+
+.blog-header__icon {
+  margin: 0 auto;
+  height: 54px;
+  width: 54px;
+  fill: $color-white;
+}
+
+.blog-header__title {
+  color: $color-white;
+  margin: 0;
+  font-size: 30px;
+  line-height: 1;
+  text-shadow: 10px 8px 18px $color-black;
+
+  @include mq($from: tablet) {
+    font-size: 60px;
+  }
+}

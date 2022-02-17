@@ -1,0 +1,22 @@
+{%- comment -%}
+
+Product tile renderer.
+
+Objects Referenced:
+ • product https://help.shopify.com/en/themes/liquid/objects/product
+
+{%- endcomment -%}
+
+<article class="{% render 'product__classes' with product as product, base_class: 'product-tile' %}">
+  <a class="product-tile__link" href="{{ product.url | within: collection }}" title="{{ product.title }}">
+    {% if product.featured_image %}
+      {% render 'image--responsive' with product.featured_image as image, wrapper_class: 'product-tile__image', max_size: settings.product_tile_image_max %}
+    {% else %}
+      {{ product.id | modulo: 6 | plus: 1 | prepend: 'product-' | placeholder_svg_tag: 'product-tile__image' }}
+    {% endif %}
+  </a>
+  <h2 class="product-tile__title">
+    <a class="product-tile__link" href="{{ product.url | within: collection }}">{{ product.title }}</a>
+  </h2>
+  {% render 'product__pricing' with product as product %}
+</article>

@@ -1,0 +1,1396 @@
+{
+  "current": {
+    "theme_color": "#d14124",
+    "logo": "shopify:\/\/shop_images\/WF_Brandmark_FullColor_WF_Brandmark_FullColor_RGB.png",
+    "footer_logo": "shopify:\/\/shop_images\/icon.png",
+    "favicon": "shopify:\/\/shop_images\/icon_3x_7a62c4a8-3194-4f92-a168-5e127f2d365b.png",
+    "share_facebook": true,
+    "share_twitter": true,
+    "share_pinterest": true,
+    "social_twitter_link": "",
+    "social_facebook_link": "https:\/\/www.facebook.com\/WildForkFoods\/",
+    "social_pinterest_link": "",
+    "social_instagram_link": "https:\/\/www.instagram.com\/wildforkfoods\/",
+    "social_tumblr_link": "",
+    "social_snapchat_link": "",
+    "social_youtube_link": "",
+    "social_vimeo_link": "",
+    "product_gallery_image_max": 800,
+    "product_tile_image_max": 800,
+    "article_tile_image_max": 800,
+    "collection_tile_image_max": 800,
+    "line_item_image_max": 400,
+    "responsive_sizes": "360,420,480,540,600,720,840,960,1080,1200,1440,1680,1920",
+    "products_page_size": 28,
+    "results_page_size": 28,
+    "articles_page_size": 12,
+    "comments_page_size": 12,
+    "addresses_page_size": 12,
+    "orders_page_size": 12,
+    "collection_navigation": "collection-navigation",
+    "oos_recommendations_to_show": 6,
+    "oos_recommendations_fallback_title": "We couldn't find anything similar, but you may enjoy these customer favorites",
+    "oos_recommendations_fallback": "customer-favorites",
+    "nosto_account_id": "shopify-25307762",
+    "dev_algolia_prefix": "dev_",
+    "dev_algolia_id": "668RB43GD4",
+    "dev_algolia_key": "a5614ec56dacbabba45a05067fbbc1b2",
+    "prod_algolia_prefix": "shopify_",
+    "prod_algolia_id": "668RB43GD4",
+    "prod_algolia_key": "a5614ec56dacbabba45a05067fbbc1b2",
+    "klaviyo_company_id": "MDHB8a",
+    "klaviyo_default_list_id": "L8XeLV",
+    "klaviyo_trade_area_list_id": "J3YZWQ",
+    "yotpo_app_key": "YhsUbDm42GmrdheiV0hhSa7YWNORp6dhA7VJScUe",
+    "announcement_bar": true,
+    "announcement_text_logged_in_left": "<p><strong>Due to the winter storm, deliveries will be delayed in impacted areas. <\/strong><\/p>",
+    "announcement_text_logged_in_right": "",
+    "announcement_text_logged_out_left": "<p><strong>Due to the winter storm, deliveries will be delayed in impacted areas. <\/strong><\/p>",
+    "announcement_text_logged_out_right": "",
+    "announcement_bg_color": "#d14124",
+    "shipping_price": "9.95",
+    "min_order_local": 35,
+    "min_order_ground": 35,
+    "min_order_air": 50,
+    "google_map_api_key": "AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc",
+    "contact_url": "shopify:\/\/pages\/faq",
+    "subscription_product_monthly_prod": "wild-fork-unlimited-membership-monthly",
+    "subscription_product_yearly_prod": "wild-fork-unlimited-membership-1",
+    "subscription_page_prod": "membership-tiers",
+    "subscription_product_monthly_dev": "wild-fork-unlimited-membership-monthly",
+    "subscription_product_yearly_dev": "wild-fork-unlimited-membership-1",
+    "subscription_page_dev": "membership-tiers",
+    "subscription_announcement": "Unlimited shipping anytime.",
+    "subscription_announcement_link_text": "Join Now",
+    "storefront_api_access_token_prod": "cfe7af09ef0933b7f5321d22d6cfe238",
+    "storefront_api_access_token_dev": "911afe46fcb0484adcb4a61cbc371459",
+    "checkout_header_image": "",
+    "checkout_logo_image": "shopify:\/\/shop_images\/WF_Brandmark_FullColor_WF_Brandmark_FullColor_RGB.jpg",
+    "checkout_logo_position": "left",
+    "checkout_logo_size": "medium",
+    "checkout_body_background_image": "",
+    "checkout_body_background_color": "#ffffff",
+    "checkout_input_background_color_mode": "white",
+    "checkout_sidebar_background_image": "",
+    "checkout_sidebar_background_color": "#fafafa",
+    "checkout_heading_font": "Helvetica Neue",
+    "checkout_body_font": "Helvetica Neue",
+    "checkout_accent_color": "#d14124",
+    "checkout_button_color": "#3d3935",
+    "checkout_error_color": "#ff6d6d",
+    "subscription_product": "wild-fork-unlimited-local-membership",
+    "subscription_product_ground": "wild-fork-unlimited-ground-membership",
+    "min_order": 35,
+    "main_menu": "",
+    "twilio_api_url": "https:\/\/lookups.twilio.com\/v1\/PhoneNumbers\/",
+    "twilio_account_sid": "AC583047c1b191000244242dadfcfe8ea5",
+    "twilio_auth_token": "f9007e43d910af3a161ceb34de294c8c",
+    "sections": {
+      "cart_nosto": {
+        "type": "cart_nosto",
+        "settings": {
+          "enabled": true,
+          "title": "You may also like",
+          "placement_id": "cartpage-nosto-4-wff-2"
+        }
+      },
+      "collection_nosto": {
+        "type": "collection_nosto",
+        "blocks": {
+          "1586367980394": {
+            "type": "custom_collection",
+            "settings": {
+              "handle": "",
+              "heading": "Butcher's Picks",
+              "placement_id": "categorypage-nosto-1",
+              "featured_collection": ""
+            }
+          },
+          "1586377513803": {
+            "type": "custom_collection",
+            "settings": {
+              "handle": "",
+              "heading": "Top Selections",
+              "placement_id": "",
+              "featured_collection": ""
+            }
+          },
+          "1586377973626": {
+            "type": "custom_collection",
+            "settings": {
+              "handle": "",
+              "heading": "Butcher's Picks",
+              "placement_id": "",
+              "featured_collection": "grinds-sausages-and-meatballs-featured-collection"
+            }
+          },
+          "1586542628126": {
+            "type": "custom_collection",
+            "settings": {
+              "handle": "",
+              "heading": "Butcher's Picks",
+              "placement_id": "",
+              "featured_collection": ""
+            }
+          },
+          "1591040012501": {
+            "type": "custom_collection",
+            "settings": {
+              "handle": "",
+              "heading": "You May Also Like",
+              "placement_id": "",
+              "featured_collection": ""
+            }
+          },
+          "1591040035850": {
+            "type": "custom_collection",
+            "settings": {
+              "handle": "",
+              "heading": "Butcher's Pick",
+              "placement_id": "",
+              "featured_collection": "poultry-featured-items"
+            }
+          }
+        },
+        "block_order": [
+          "1586367980394",
+          "1586377513803",
+          "1586377973626",
+          "1586542628126",
+          "1591040012501",
+          "1591040035850"
+        ],
+        "settings": {}
+      },
+      "product_suggestions": {
+        "type": "product_suggestions",
+        "settings": {
+          "nosto_enabled": true,
+          "placement_id": "productpage-nosto-4-wff-2",
+          "suggestions_collection": "featured-collection",
+          "title": "You may also like",
+          "more_suggestions_text": "Looking for something different?",
+          "more_suggestions_url": "shopify:\/\/collections\/shop-all",
+          "more_suggestions_url_text": "Back to shop",
+          "icon": "account",
+          "icon_size": 36
+        }
+      },
+      "checkout_recommendations": {
+        "type": "checkout_recommendations",
+        "blocks": {
+          "5972ed6d-b0d5-494f-84c1-03f8e0495b03": {
+            "type": "nosto_div_id",
+            "settings": {
+              "placement_id": "cartpage-nosto-1-wff-2",
+              "title": "Did you forget"
+            }
+          },
+          "f8afd619-9dcd-4dde-a494-b3d2076905c1": {
+            "type": "nosto_div_id",
+            "settings": {
+              "placement_id": "cartpage-nosto-1",
+              "title": "Customers Who Bought These Also Bought"
+            }
+          },
+          "7fd5beb9-fb66-4343-8570-fcd4e8c00c44": {
+            "type": "nosto_div_id",
+            "settings": {
+              "placement_id": "cartpage-nosto-2",
+              "title": "Still Interested In These?"
+            }
+          }
+        },
+        "block_order": [
+          "5972ed6d-b0d5-494f-84c1-03f8e0495b03",
+          "f8afd619-9dcd-4dde-a494-b3d2076905c1",
+          "7fd5beb9-fb66-4343-8570-fcd4e8c00c44"
+        ],
+        "settings": {}
+      },
+      "faq_header": {
+        "type": "faq_header",
+        "blocks": {
+          "1537826613595": {
+            "type": "heading",
+            "settings": {
+              "heading": "FAQ",
+              "style": "hero-title"
+            }
+          }
+        },
+        "block_order": [
+          "1537826613595"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/WFF_Rib_Eye_Spice_PU_Shot_001.png",
+          "lazy_load": true,
+          "background_color": "#ffffff",
+          "section_height": "custom",
+          "section_height_custom": 300,
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "tall": false
+        }
+      },
+      "faq_content": {
+        "type": "faq_content",
+        "blocks": {
+          "1537826764423": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "product",
+              "number_of_articles": 5,
+              "title": "Products",
+              "icon": "angus-beef",
+              "blog-text": "",
+              "cta_label": ""
+            }
+          },
+          "1537826687375": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "stores",
+              "number_of_articles": 5,
+              "title": "Stores",
+              "icon": "location",
+              "blog-text": "",
+              "cta_label": ""
+            }
+          },
+          "1537825422065": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "shipping",
+              "number_of_articles": 10,
+              "title": "Shipping",
+              "icon": "truck",
+              "blog-text": "",
+              "cta_label": ""
+            }
+          },
+          "1537902835888": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "orders",
+              "number_of_articles": 5,
+              "title": "Orders",
+              "icon": "basket",
+              "blog-text": "",
+              "cta_label": ""
+            }
+          },
+          "1537826786724": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "refund-policy",
+              "number_of_articles": 5,
+              "title": "Refund Policy",
+              "icon": "help",
+              "blog-text": "",
+              "cta_label": ""
+            }
+          },
+          "1537903969877": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "account",
+              "number_of_articles": 5,
+              "title": "Account",
+              "icon": "account",
+              "blog-text": "",
+              "cta_label": ""
+            }
+          }
+        },
+        "block_order": [
+          "1537826764423",
+          "1537826687375",
+          "1537825422065",
+          "1537902835888",
+          "1537826786724",
+          "1537903969877"
+        ],
+        "settings": {
+          "enable_top_view_menu": true
+        }
+      },
+      "how-it-works-hero": {
+        "type": "how-it-works-hero",
+        "settings": {
+          "heading": "SHOP OUR FROZEN PRODUCTS IN-STORE AND ONLINE",
+          "cta_title": "Shop Now",
+          "cta_url": "shopify:\/\/pages\/wild-fork-shopping-guide",
+          "shop_title": "Find a store near you",
+          "shop_url": "shopify:\/\/pages\/find-a-store",
+          "background_image": "shopify:\/\/shop_images\/how-it-works-2020-hero-background-2-x_74d0e104-1840-4669-9551-3f6d1e9ef511.jpg"
+        }
+      },
+      "how-it-works-delivery": {
+        "type": "how-it-works-delivery",
+        "settings": {
+          "delivery_image": "shopify:\/\/shop_images\/black-background-2_3x_bfe43a19-3388-4b09-9212-88eed1151ed5.jpg",
+          "local_delivery": "shopify:\/\/shop_images\/same-day_3x_bfa51612-515d-4eed-9b57-c142b0aa280b.jpg",
+          "ground_delivery": "shopify:\/\/shop_images\/group_3x_b5224765-c41b-4468-ab73-57b25f533c67.jpg",
+          "no_delivery": "shopify:\/\/shop_images\/miami-black-map_3x_1aba6704-a1db-469b-a006-f0c9f23d545c.jpg",
+          "pickup_minutes": "shopify:\/\/shop_images\/packing_3x_d7cf987d-0e93-4630-8ec1-11615c07e493.png",
+          "pickup_parking": "shopify:\/\/shop_images\/parking_3x_d03ce2aa-f5a9-4998-8b99-6ddf4a8d2d61.png",
+          "pickup_online": "shopify:\/\/shop_images\/pick-up_3x_e4011ff6-2ffe-4096-85f1-1e2a341d7412.png"
+        }
+      },
+      "how-it-works-shopper": {
+        "type": "how-it-works-shopper",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/shopper-bg.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/shopper-bg-mobile.jpg"
+        }
+      },
+      "how-it-works__insulated-delivery": {
+        "type": "how-it-works__insulated-delivery",
+        "settings": {
+          "bag_image": "shopify:\/\/shop_images\/WFF_Brown-bag_three-quarter-right.jpg",
+          "box_image": "shopify:\/\/shop_images\/group-34_3x_3bb626c5-c942-4e80-988f-d9273ac2d03b.png",
+          "box_bg_image": "shopify:\/\/shop_images\/nature-milky-way-galaxy-space-1585969_2x_05ab46bc-da64-4c45-92e7-c67740904e36.jpg"
+        }
+      },
+      "how-it-works__enjoy": {
+        "type": "how-it-works__enjoy",
+        "settings": {
+          "cook_bg": "shopify:\/\/shop_images\/cook.jpg",
+          "store_bg": "shopify:\/\/shop_images\/Image_from_iOS.jpg",
+          "enjoy_background_image_mb": "shopify:\/\/shop_images\/quality.jpg"
+        }
+      },
+      "collection__filter-sort": {
+        "type": "collection__filter-sort",
+        "blocks": {
+          "1600821599894": {
+            "type": "meta",
+            "settings": {
+              "title": "USDA Grade",
+              "namespace": "wildfox",
+              "key": "usda_grade"
+            }
+          },
+          "c459a4d7-6fc6-4201-887d-cd2691593241": {
+            "type": "meta",
+            "settings": {
+              "title": "Cuts",
+              "namespace": "wildfox",
+              "key": "sub_primal"
+            }
+          },
+          "162e3612-a1be-4bec-a7a2-cbd86f2fd006": {
+            "type": "meta",
+            "settings": {
+              "title": "Breed\/Species",
+              "namespace": "wildfox",
+              "key": "breed_species"
+            }
+          },
+          "bf3d1f2e-57f3-4591-9524-6d02ff918868": {
+            "type": "meta",
+            "settings": {
+              "title": "Diet & Nutrition",
+              "namespace": "wildfox",
+              "key": "diet"
+            }
+          },
+          "6f6d98b6-fdec-41d0-9e4c-e714065dd2f5": {
+            "type": "meta",
+            "settings": {
+              "title": "Serving Size",
+              "namespace": "wildfox",
+              "key": "meta"
+            }
+          },
+          "a9bbe6a8-ce7b-4bb2-b17a-cf8f0260b531": {
+            "type": "meta",
+            "settings": {
+              "title": "Cooking Method",
+              "namespace": "wildfox",
+              "key": "prep_method"
+            }
+          },
+          "1600821593958": {
+            "type": "type",
+            "disabled": true,
+            "settings": {
+              "title": "Type"
+            }
+          }
+        },
+        "block_order": [
+          "1600821599894",
+          "c459a4d7-6fc6-4201-887d-cd2691593241",
+          "162e3612-a1be-4bec-a7a2-cbd86f2fd006",
+          "bf3d1f2e-57f3-4591-9524-6d02ff918868",
+          "6f6d98b6-fdec-41d0-9e4c-e714065dd2f5",
+          "a9bbe6a8-ce7b-4bb2-b17a-cf8f0260b531",
+          "1600821593958"
+        ],
+        "settings": {
+          "manual": false,
+          "best-selling": true,
+          "title-ascending": true,
+          "title-descending": true,
+          "price-ascending": true,
+          "price-descending": true,
+          "created-ascending": false,
+          "created-descending": false
+        }
+      },
+      "page__header--blog": {
+        "type": "page__header--blog",
+        "blocks": {
+          "1601588111525": {
+            "type": "icon",
+            "settings": {
+              "icon": "utensil",
+              "icon_size": 66
+            }
+          },
+          "1601588132320": {
+            "type": "heading",
+            "settings": {
+              "heading": "Recipes",
+              "style": "hero-title"
+            }
+          },
+          "1601588137819": {
+            "type": "heading",
+            "settings": {
+              "heading": "Plan for every occasion",
+              "style": "hero-subtitle"
+            }
+          }
+        },
+        "block_order": [
+          "1601588111525",
+          "1601588132320",
+          "1601588137819"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/Search_segment-1_2000x_0503de7d-bee7-4350-9a73-63c0051bbd4b.png",
+          "background_image_mb": "shopify:\/\/shop_images\/Search_segment-1_2000x_0503de7d-bee7-4350-9a73-63c0051bbd4b.png",
+          "background_color": "#ffffff",
+          "section_height": "custom",
+          "section_height_custom": 475,
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": true,
+          "tall": false,
+          "go-down-chevron": false
+        }
+      },
+      "page__content--blog": {
+        "type": "page__content--blog",
+        "blocks": {
+          "1601588174976": {
+            "type": "blog",
+            "settings": {
+              "handle": "recipes",
+              "number_of_articles": 6,
+              "menu_label": "Popular Recipes",
+              "heading": "Popular Recipes",
+              "icon": "comment",
+              "cta_text": "See all recipes",
+              "cta-link": ""
+            }
+          },
+          "1601588237113": {
+            "type": "blog",
+            "settings": {
+              "handle": "tips-how-tos",
+              "number_of_articles": 3,
+              "menu_label": "Popular Tips & How-Tos",
+              "heading": "Popular Tips & How-To Guides",
+              "icon": "help",
+              "cta_text": "View all Tips & How-Tos",
+              "cta-link": ""
+            }
+          },
+          "1601588282570": {
+            "type": "blog",
+            "settings": {
+              "handle": "",
+              "number_of_articles": 3,
+              "menu_label": "Ask an Expert",
+              "heading": "Need Meal Advice?<br>Nutrition Information?<br>Not sure what \"wagyu\" is?<br>",
+              "icon": "help",
+              "cta_text": "Ask expert",
+              "cta-link": "shopify:\/\/pages\/contact-us"
+            }
+          }
+        },
+        "block_order": [
+          "1601588174976",
+          "1601588237113",
+          "1601588282570"
+        ],
+        "settings": {}
+      },
+      "blog": {
+        "type": "blog",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/Search_segment-1_2000x_0503de7d-bee7-4350-9a73-63c0051bbd4b.png"
+        }
+      },
+      "featured-recipes": {
+        "type": "featured-recipes",
+        "settings": {
+          "recipe_blog_name": "recipes",
+          "more_recipes_text": "Inspiration at your fingertips",
+          "more_recipes_url": "shopify:\/\/blogs\/recipes",
+          "more_recipes_url_text": "Read More Recipes"
+        }
+      },
+      "our-story__header": {
+        "type": "our-story__header",
+        "settings": {
+          "section_height": "custom",
+          "section_height_custom": 475,
+          "popout": false,
+          "parallax": false
+        }
+      },
+      "our-story__content": {
+        "type": "our-story__content",
+        "blocks": {
+          "1524574110318": {
+            "type": "blog",
+            "settings": {
+              "title": "Wild Fork Way",
+              "icon": "knife",
+              "story-img": "shopify:\/\/shop_images\/WFF_Outside_Skirt_Steak_Choice_lbs_VSP_RAW_009_1.jpg",
+              "story-content": "<h2>Our Idea<\/h2><p>We set out to transform the way we shop for and consume meat.<\/p><p>By controlling every step of the process from farm to fork we ensure you get the highest quality, biggest selection and most consistent eating experience.\n<\/p><p>\n<\/p><h2>Our Promise<\/h2><p>We bring you the biggest selection of highest quality meats at the most affordable prices. It's at the core of everything we do.<\/p>\n<p><\/p><p> This is the Wild Fork Way.<\/p>",
+              "text-side": "left",
+              "read-story-link-text": "Read more"
+            }
+          },
+          "1521836841969": {
+            "type": "blog",
+            "settings": {
+              "title": "Quality",
+              "icon": "award",
+              "story-img": "shopify:\/\/shop_images\/Screen_Shot_2018-04-05_at_12.33.20_PM.png",
+              "story-content": "<h2>Sourcing<\/h2>\n<p>We source beef from the best slow feeders in Nebraska and Colorado. This region produces some of the top cattle in the world due to the cold climate and lush grasslands.\n<\/p>\n\n<h2>Aging<\/h2>\n<p>We age all of our beef in a climate controlled environment for 17 days, which enhances the flavor and tenderness. We age our pork for a minimum of 8 days – an industry first – best stuff.<\/p>\n<p><b>We believe consistency is key to keep our high quality standards, that's why we buy from the same suppliers throughout the year to bring you the best eating experience every time. <\/b><\/p>",
+              "text-side": "right",
+              "read-story-link-text": "Read more"
+            }
+          },
+          "1521835790509": {
+            "type": "blog",
+            "settings": {
+              "title": "Our Freezing Process",
+              "icon": "comment",
+              "story-img": "shopify:\/\/shop_images\/Blast_Freeze_ProcessV4_1.jpg",
+              "story-content": "<h2>Blast Freezing<\/h2>\n<p>Blast freezing reduces crystallization and maintains juiciness, preserving the flavor and tenderness.<\/p>\n\n<p>We blast freeze our meats at the peak of freshness and maintain them at frozen temperatures throughout the supply chain. We monitor and control the process at every step.<\/p>\n\n<p><b><\/b> Buying fresh isn’t as fresh as you might think. Most places carry meat that has been transported long distances at sometimes inconsistent temperatures.<\/p>\n\n<p><b>Frozen is Fresher. It’s how we ensure the consistent great taste of our meat.<\/b><\/p><b>\n<\/b>",
+              "text-side": "left",
+              "read-story-link-text": "Read more"
+            }
+          },
+          "1521836423481": {
+            "type": "blog",
+            "settings": {
+              "title": "Low Prices",
+              "icon": "thumbs-up",
+              "story-img": "shopify:\/\/shop_images\/WildForkWay.png",
+              "story-content": "<h2>Wild Fork to You<\/h2>\n<p>The food industry has traditionally had lots of stops from the farm to your fork. By taking out steps on that journey we can maintain total control of the product.\n<\/p>\n\n<p>By going direct from our sources to you, we can provide low prices WITHOUT any compromise in quality.<\/p>",
+              "text-side": "left",
+              "read-story-link-text": "Read more"
+            }
+          },
+          "1521836905939": {
+            "type": "blog",
+            "settings": {
+              "title": "Large Assortment",
+              "icon": "dish",
+              "story-img": "shopify:\/\/shop_images\/variety.jpg",
+              "mobile-story-img": "shopify:\/\/shop_images\/variety.jpg",
+              "story-content": "<h2>Variety<\/h2>\n<p>We source a wide range of products, all connected by our high standards of quality. <\/p>\n\n<p>Whether you are shopping for a special event, Monday night dinner or Monday Night Football we have mouthwatering products that will bring a smile to your face.<\/p>\n\n<h2>Unique Selection<\/h2>\n<p>Some of the cuts we carry may not be what you’ve heard of, or seen commonly, but we believe in carrying a variety of options for everyone. There is so much to explore, and we’re here to guide you.\n<\/p>",
+              "text-side": "right",
+              "read-story-link-text": "Read more"
+            }
+          },
+          "1527645239935": {
+            "type": "blog",
+            "settings": {
+              "title": "Convenience",
+              "icon": "truck",
+              "story-img": "shopify:\/\/shop_images\/sustainability.jpg",
+              "story-content": "<h2>Same Day Delivery<\/h2><p>Our promise is to make your shopping experience easy and convenient. That's why every product is carefully chosen and packed, like you were picking them yourself. Delicious cuts delivered to your door by dinner time if you order before 4:00 pm and shipping is FREE. <\/p><p>We also offer Ground Delivery and FREE Store Pick-Up. <\/p><h2>Convenient Packaging<\/h2><p> All of our cuts are tailored to your needs. That's why we offer three different types of packaging: Vacuum Sealed Packages, Saddle Packs and Individual Quick Frozen Packs (IQF).<\/p>",
+              "text-side": "left",
+              "read-story-link-text": ""
+            }
+          },
+          "1521836710888": {
+            "type": "blog",
+            "settings": {
+              "title": "Sustainability",
+              "icon": "leaf",
+              "story-img": "shopify:\/\/shop_images\/02_WFF_GIF_2_Chicken_Tenderloins_-_Square_-_1_1.gif",
+              "mobile-story-img": "shopify:\/\/shop_images\/02_WFF_GIF_2_Chicken_Tenderloins_-_Square_-_1_1.gif",
+              "story-content": "<h2>Waste<\/h2>\n<p>By purchasing food frozen at the peak of freshness you waste less and save more.  <\/p>\n\n<p>According to the NRDC 40% of all food produced in the U.S. is not eaten.   Research published in the British Food Journal states that 47% less food is wasted at home with frozen food when compared to non-frozen.<\/p>\n\n<h2>Packaging<\/h2>\n<p>Our convenient packaging allows you to prepare only what you need. Just take the amount you want to prepare for your meal and leave the rest in the freezer.<\/p>",
+              "text-side": "left",
+              "read-story-link-text": "Read more"
+            }
+          }
+        },
+        "block_order": [
+          "1524574110318",
+          "1521836841969",
+          "1521835790509",
+          "1521836423481",
+          "1521836905939",
+          "1527645239935",
+          "1521836710888"
+        ],
+        "settings": {
+          "enable_top_view_menu": true
+        }
+      },
+      "1566313659684": {
+        "type": "shop_by",
+        "blocks": {
+          "1594923762659": {
+            "type": "subscription_button",
+            "settings": {
+              "title": "Membership",
+              "title_short": "Membership"
+            }
+          },
+          "1577105075911": {
+            "type": "category",
+            "settings": {
+              "title": "Quick &<br>Easy",
+              "title_short": "Quick+Easy",
+              "link": "shopify:\/\/collections\/quick-easy",
+              "icon": "clock"
+            }
+          },
+          "1566313667324": {
+            "type": "category",
+            "settings": {
+              "title": "Beef &<br>Steaks",
+              "title_short": "Beef",
+              "link": "shopify:\/\/collections\/beef-and-steaks",
+              "icon": "steak"
+            }
+          },
+          "1566313766726": {
+            "type": "category",
+            "settings": {
+              "title": "Seafood",
+              "title_short": "Seafood",
+              "link": "shopify:\/\/collections\/fish-and-seafood",
+              "icon": "fish"
+            }
+          },
+          "1566313689489": {
+            "type": "category",
+            "settings": {
+              "title": "Chicken &<br>Poultry",
+              "title_short": "Chicken",
+              "link": "shopify:\/\/collections\/chicken-and-poultry",
+              "icon": "chicken"
+            }
+          },
+          "1566313744865": {
+            "type": "category",
+            "settings": {
+              "title": "Specialty<br>Meats",
+              "title_short": "Specialty",
+              "link": "shopify:\/\/collections\/specialty-meats",
+              "icon": "bison"
+            }
+          },
+          "1566313703043": {
+            "type": "category",
+            "settings": {
+              "title": "Pork",
+              "title_short": "Pork",
+              "link": "shopify:\/\/collections\/pork",
+              "icon": "pork"
+            }
+          },
+          "1566313734886": {
+            "type": "category",
+            "settings": {
+              "title": "Lamb",
+              "title_short": "Lamb",
+              "link": "shopify:\/\/collections\/lamb-1",
+              "icon": "lamb"
+            }
+          },
+          "1568415177647": {
+            "type": "category",
+            "settings": {
+              "title": "Desserts &<br>Breads",
+              "title_short": "Desserts",
+              "link": "shopify:\/\/collections\/desserts-breads",
+              "icon": "cake"
+            }
+          },
+          "1566313789964": {
+            "type": "category",
+            "settings": {
+              "title": "Sausages &<br>Burgers",
+              "title_short": "Sausages",
+              "link": "shopify:\/\/collections\/sausage-burgers-grinds",
+              "icon": "sausage"
+            }
+          },
+          "1569540961514": {
+            "type": "category",
+            "settings": {
+              "title": "Fruits &<br>Vegetables",
+              "title_short": "Vegetables",
+              "link": "shopify:\/\/collections\/vegetables-fruits",
+              "icon": "vegetables"
+            }
+          },
+          "1566313810547": {
+            "type": "category",
+            "settings": {
+              "title": "Sauces &<br>Spices",
+              "title_short": "Sauces",
+              "link": "shopify:\/\/collections\/sauces-and-spices",
+              "icon": "sauce"
+            }
+          }
+        },
+        "block_order": [
+          "1594923762659",
+          "1577105075911",
+          "1566313667324",
+          "1566313766726",
+          "1566313689489",
+          "1566313744865",
+          "1566313703043",
+          "1566313734886",
+          "1568415177647",
+          "1566313789964",
+          "1569540961514",
+          "1566313810547"
+        ],
+        "settings": {}
+      },
+      "1573248649503": {
+        "type": "featured_collection",
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "utensils",
+          "icon_size": 36,
+          "heading": "5-Star Rated",
+          "featured_collection": "five-star-carousel",
+          "button_text": "Shop Now",
+          "button_link": "shopify:\/\/collections\/five-star-rated-products",
+          "button_style": "primary",
+          "button_icon": "cart",
+          "product_limit": 8
+        }
+      },
+      "1599858266362": {
+        "type": "featured_collection",
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "chevron-down",
+          "icon_size": 36,
+          "heading": "Product Bundles",
+          "featured_collection": "bundles-carousel",
+          "button_text": "Shop All",
+          "button_link": "shopify:\/\/collections\/wild-fork-gifting",
+          "button_style": "primary",
+          "button_icon": "cart",
+          "product_limit": 8
+        }
+      },
+      "1517274513025": {
+        "type": "basic",
+        "blocks": {
+          "1518624116596": {
+            "type": "icon",
+            "settings": {
+              "icon": "award",
+              "icon_size": 60
+            }
+          },
+          "1517274513025-0": {
+            "type": "heading",
+            "settings": {
+              "heading": "Our <u>Frozen<\/u> is fresher.  <br> That's the Wild Fork way",
+              "style": "hero-title"
+            }
+          },
+          "1518624204752": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/Blast_Freeze_ProcessV4_1.jpg",
+              "image_size": 550,
+              "lazy_load": true
+            }
+          },
+          "1517274513025-1": {
+            "type": "paragraph",
+            "settings": {
+              "paragraph": "Exclusive sourcing, wide selection, <br> blast freezing, precise aging,<br>and convenient packaging."
+            }
+          },
+          "1517275722048": {
+            "type": "button",
+            "settings": {
+              "button_text": "READ OUR STORY",
+              "button_link": "shopify:\/\/pages\/our-story",
+              "button_style": "primary",
+              "button_inline": true,
+              "button_icon": "none",
+              "open-chat-box": false
+            }
+          }
+        },
+        "block_order": [
+          "1518624116596",
+          "1517274513025-0",
+          "1518624204752",
+          "1517274513025-1",
+          "1517275722048"
+        ],
+        "settings": {
+          "critical": false,
+          "background_color": "#ffffff",
+          "section_height": "custom",
+          "section_height_custom": 575,
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "tall": false,
+          "go-down-chevron": false
+        }
+      },
+      "1518625238550": {
+        "type": "testimonials",
+        "blocks": {
+          "1518625238550-0": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 30,
+              "paragraph": "What took me so long?\nI first tried yak burgers in Colorado, where people are raising yak all over the place. I was so impressed.<br>definitely as good as the best beef hamburger but with so many fewer bad consequences. How did low cholesterol ground meat get so delicious? – Madeleine B."
+            }
+          },
+          "1562775949482": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 36,
+              "paragraph": "We marinade the Boneless Thin Coppa Pork Steaks for a few hours- with lemon juice , orange juice- brown sugar, fish sauce, some garlic- red pepper flakes... and then followed the direcctions in this website- so good !!<br> – Maga"
+            }
+          },
+          "1537799739074": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 30,
+              "paragraph": "Used the Ground Beef Round 85% Lean 15% Fat for tacos. It tasted great! My husband is hard to impress and he kept saying “that’s good beef”! It’s actually better than “The Beef People”. <br>I can’t wait to order more for burgers on the grill. – Sandy T."
+            }
+          },
+          "1537799703605": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 30,
+              "paragraph": "This is the second time I’ve had the whole duck but it will not be my last. I did it on a big green egg grill and it was delicious. –Margaret O."
+            }
+          },
+          "1544106085670": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 30,
+              "paragraph": "Last night we had the skirt steak, to die for delicious. For sure I'll do all my meat shopping at Wild Fork.<br><br> Charles."
+            }
+          },
+          "1554994792642": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 30,
+              "paragraph": "Flash Frozen is the way to go and it gave us the ability to stock up on fresh meat -especially when there is a sale, without worrying about spoilage. <br>The food was DELICIOUS!! <br><br>\n–Rhonda."
+            }
+          },
+          "1564166295903": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 36,
+              "paragraph": "I've bought their meats within the past month and the ribeye steak that we had for dinner was one of the best steaks I’ve had in my life. <br> All the products I ordered were still frozen after I got home. <br>It comes well packaged and the prices are great. I’ve been recommending them to everyone I know!<br><br>\n–Kristina S.F."
+            }
+          }
+        },
+        "block_order": [
+          "1518625238550-0",
+          "1562775949482",
+          "1537799739074",
+          "1537799703605",
+          "1544106085670",
+          "1554994792642",
+          "1564166295903"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/ws_The_Black_Wall_2560x1440_3d5fc8a8-a4c0-426f-828a-2e82d4a1ac5b.jpg",
+          "background_size": "custom",
+          "background_size_custom": 450,
+          "slides_to_show": 1,
+          "slider_arrows": true,
+          "slider_dots": false,
+          "autoplay": false,
+          "autoplay_speed": 3
+        }
+      },
+      "product__accreditation": {
+        "type": "product__accreditation",
+        "settings": {}
+      },
+      "1610045624864fa348": {
+        "type": "product_suggestions",
+        "settings": {
+          "nosto_enabled": true,
+          "placement_id": "frontpage-nosto-2",
+          "suggestions_collection": "",
+          "title": "Buy It Again",
+          "more_suggestions_text": "",
+          "more_suggestions_url": "",
+          "more_suggestions_url_text": "",
+          "icon": "chevron-down",
+          "icon_size": 36
+        }
+      },
+      "16100456351f54b32a": {
+        "type": "product_suggestions",
+        "settings": {
+          "nosto_enabled": true,
+          "placement_id": "frontpage-nosto-1",
+          "suggestions_collection": "",
+          "title": "Popular near you",
+          "more_suggestions_text": "",
+          "more_suggestions_url": "",
+          "more_suggestions_url_text": "",
+          "icon": "chevron-down",
+          "icon_size": 36
+        }
+      },
+      "membership-tiers__intro": {
+        "type": "membership-tiers__intro",
+        "settings": {
+          "subtitle": "Wild Fork Unlimited Membership",
+          "title": "Free Shipping on All orders",
+          "description": "<p><strong>One Price. Anytime Shipping. <\/strong><\/p><p>When you combine our easy online shopping experience, convenient free delivery with Wild Fork Unlimited, and high-quality selection at unmatched prices, you’ll never look at grocery shopping as a chore again. Shop stress-free from the comfort of your home, and use the extra time any way you want – spend more time with the ones you love, check things off your to-do list, or just relax at home. Join today.<\/p><p><strong>Wild Fork Unlimited - $49\/year <\/strong><\/p><p>Unlimited shipping. Unlimited possibilities. Get your groceries delivered from Wild Fork as often as you want, or share the yum and ship to family or friends around the country.  <br\/><br\/><strong>Wild Fork Unlimited Local - $29\/year <\/strong><\/p><p>If you live near one of our stores or fulfillment centers, you qualify for our Wild Fork Unlimited Local option and can receive unlimited grocery delivery to your home with scheduled deliveries<\/p>"
+        }
+      },
+      "membership-tiers__table": {
+        "type": "membership-tiers__table",
+        "blocks": {
+          "104bd22e-3ca1-47b8-8545-ee06afa3dfec": {
+            "type": "benefit",
+            "settings": {
+              "benefit": "Membership Fees",
+              "guest_benefit": "$0\/year",
+              "guest_checkmark": false,
+              "member_benefit": "$29\/year <br> *taxes apply at checkout",
+              "member_checkmark": false
+            }
+          },
+          "c0254f94-4611-46f6-a056-c2f5b770bf36": {
+            "type": "benefit",
+            "settings": {
+              "benefit": "Same Day Delivery*",
+              "guest_benefit": "$4.95",
+              "guest_checkmark": false,
+              "member_benefit": "Free",
+              "member_checkmark": false
+            }
+          },
+          "e3b1a657-3bca-4821-8776-09510e7d2e7a": {
+            "type": "benefit",
+            "settings": {
+              "benefit": "National Shipping",
+              "guest_benefit": "$9.95 - $14.95",
+              "guest_checkmark": false,
+              "member_benefit": "Free",
+              "member_checkmark": false
+            }
+          }
+        },
+        "block_order": [
+          "104bd22e-3ca1-47b8-8545-ee06afa3dfec",
+          "c0254f94-4611-46f6-a056-c2f5b770bf36",
+          "e3b1a657-3bca-4821-8776-09510e7d2e7a"
+        ],
+        "settings": {
+          "table_title": "Membership Benefits",
+          "benefit_title": "Benefit",
+          "guest_title": "Non-Member",
+          "member_title": "Wild Fork Unlimited"
+        }
+      },
+      "membership-tiers__video": {
+        "type": "membership-tiers__video",
+        "settings": {
+          "video_id": "mSIE6cbOezY"
+        }
+      },
+      "membership-tiers__faq": {
+        "type": "membership-tiers__faq",
+        "blocks": {
+          "d8b22453-c78f-4432-acba-a206760a2b20": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "account",
+              "number_of_articles": 5,
+              "title": "",
+              "blog-text": ""
+            }
+          }
+        },
+        "block_order": [
+          "d8b22453-c78f-4432-acba-a206760a2b20"
+        ],
+        "settings": {
+          "faq_title": "FAQ"
+        }
+      },
+      "membership-tiers__cta": {
+        "type": "membership-tiers__cta",
+        "blocks": {
+          "10e6f5b2-b575-4fa6-b233-92674df30c30": {
+            "type": "membership-cta",
+            "settings": {
+              "title": "See our FAQ Page",
+              "url": "shopify:\/\/pages\/faq"
+            }
+          },
+          "7e1697a4-c7bb-4ff9-a828-3d8c9e642ee3": {
+            "type": "membership-cta",
+            "settings": {
+              "title": "Contact Us",
+              "url": "shopify:\/\/pages\/contact-us"
+            }
+          }
+        },
+        "block_order": [
+          "10e6f5b2-b575-4fa6-b233-92674df30c30",
+          "7e1697a4-c7bb-4ff9-a828-3d8c9e642ee3"
+        ],
+        "settings": {
+          "cta_title": "Still have Questions?"
+        }
+      },
+      "membership-tiers__image": {
+        "type": "membership-tiers__image",
+        "settings": {
+          "image": "shopify:\/\/shop_images\/WFU_ShippingMap.jpg"
+        }
+      },
+      "membership-tiers__hero": {
+        "type": "membership-tiers__hero",
+        "settings": {
+          "image": "shopify:\/\/shop_images\/Membership_HERO.jpg",
+          "background_overlay_color": "#7e6a54",
+          "background_position": "right",
+          "title": "GET FREE DELIVERY",
+          "subtitle": "on all orders with wild fork unlimited membership"
+        }
+      },
+      "membership-tiers__perks": {
+        "type": "membership-tiers__perks",
+        "settings": {
+          "title_1": "",
+          "text_1": "Free delivery on all online orders. Ship locally or across the U.S.",
+          "title_2": "",
+          "text_2": "Shop from anywhere. Fast shipping, save on shipping costs, and get more free time.    What are you waiting for?",
+          "title_3": "",
+          "text_3": "Call, email or chat with us anytime.  Get expert cooking tips and    recipes from our team of personal chefs."
+        }
+      },
+      "collection__promo-tiles": {
+        "type": "collection__promo-tiles",
+        "blocks": {
+          "02d86f50-033f-474e-96b9-ce5c1ce07144": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "beef-and-steaks",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 8,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/ChimiSteakReview_Desktop_1_Tile.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/ChimiSteakReview_Mobile_1_updated.jpg",
+              "tile_link": "shopify:\/\/products\/usda-choice-dry-rubbed-chimichurri-seasoned-beef-outside-skirt-steak"
+            }
+          },
+          "2a76857d-d9b4-47d3-ace2-24fc30f94022": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 1,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_link": ""
+            }
+          },
+          "b32fcace-c43f-4f0c-9b8f-a4ed1a8c6e6a": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "specialty-meats",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#FFFFFF",
+              "tile_position": 8,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Super_Bowl_Desktop_Promo_Tile.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Super_Bowl_Mobile_Promo_Tile.jpg",
+              "tile_link": "shopify:\/\/collections\/big-game"
+            }
+          },
+          "c0970362-d92d-470a-be3a-8b4526480ddb": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "beef-and-steaks",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#FFFFFF",
+              "tile_position": 13,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/PicanhaReview_Desktop_1_Tile.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/PicanhaReview_Mobile_1.jpg",
+              "tile_link": "shopify:\/\/collections\/picanha-tri-tip-flap-meat"
+            }
+          },
+          "7609d7c5-cbe5-4923-b7c3-c0593eff6f6e": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "chicken-and-poultry",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#FFFFFF",
+              "tile_position": 9,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Super_Bowl_Desktop_Promo_Tile.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Super_Bowl_Mobile_Promo_Tile.jpg",
+              "tile_link": "shopify:\/\/collections\/big-game"
+            }
+          }
+        },
+        "block_order": [
+          "02d86f50-033f-474e-96b9-ce5c1ce07144",
+          "2a76857d-d9b4-47d3-ace2-24fc30f94022",
+          "b32fcace-c43f-4f0c-9b8f-a4ed1a8c6e6a",
+          "c0970362-d92d-470a-be3a-8b4526480ddb",
+          "7609d7c5-cbe5-4923-b7c3-c0593eff6f6e"
+        ],
+        "settings": {}
+      },
+      "1635423521e5032c00": {
+        "type": "slideshow",
+        "blocks": {
+          "0f6e5953-24b1-4a6b-9f13-438ef5357416": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/5_star_desktop.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/5_star_mobile.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 54,
+              "horizontal_alignment_mb": 42,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Taste What Everyone's Raving About",
+              "heading_mb": "Taste What Everyone's Raving About",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "Shop 5-Star Rated",
+              "button_text_mb": "Shop 5-Star Rated",
+              "button_link": "shopify:\/\/collections\/five-star-rated-products",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Skillet_Desktop_Web_Banner.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Skillet_Mobile_Banner.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 33,
+              "horizontal_alignment_mb": 79,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Ready in Minutes",
+              "heading_mb": "Ready in Minutes",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "title",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "Shop Quick & Easy",
+              "button_text_mb": "Shop Quick & Easy",
+              "button_link": "shopify:\/\/collections\/quick-easy",
+              "button_color": "#fafafa",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "1635423521e5032c00-0": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Gifting_Desktop.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Gifting_Mobile_1.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "#3d3935",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 65,
+              "horizontal_alignment_mb": 84,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Unlimited Free Delivery For $29\/year",
+              "heading_mb": "Unlimited Free Delivery For $29\/year",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "title",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "title",
+              "button_text": "Become a Member",
+              "button_text_mb": "Become a Member",
+              "button_link": "shopify:\/\/pages\/membership-tiers",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          }
+        },
+        "block_order": [
+          "0f6e5953-24b1-4a6b-9f13-438ef5357416",
+          "e2c0ea9e-fff0-4137-8115-2a27dab77a55",
+          "1635423521e5032c00-0"
+        ],
+        "settings": {
+          "background_color": "#ffffff",
+          "background_size": "custom",
+          "background_size_custom": 425,
+          "slider_arrows": false,
+          "light_arrow": false,
+          "slider_dots": true,
+          "autoplay": true,
+          "autoplay_speed": 4
+        }
+      }
+    },
+    "content_for_index": [
+      "1566313659684",
+      "1635423521e5032c00",
+      "1573248649503",
+      "1599858266362",
+      "1610045624864fa348",
+      "16100456351f54b32a",
+      "1517274513025",
+      "1518625238550"
+    ]
+  }
+}

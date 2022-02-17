@@ -1,0 +1,48 @@
+.page--membership-tiers {
+    padding: 0;
+    max-width: unset;
+}
+
+.membership-tiers {
+  &__intro {
+    margin: 3.75rem auto;
+    max-width: 42.3125rem;
+  }
+
+/* stylelint-disable selector-max-combinators */
+
+  &__title,
+  &__subtitle,
+  &__description p { // p selector needed to override .page p from page.scss
+    text-align: center;
+    padding: 0 1rem;
+  }
+/* stylelint-enable selector-max-combinators */
+
+  &__title {
+    font-size: 1.625rem;
+    max-width: 31.75rem;
+    margin: 0 auto 1.5rem;
+    line-height: 1.16;
+
+    @include mq($from: tablet) {
+      font-size: 3.75rem;
+    }
+  }
+
+  &__subtitle {
+    font-size: 0.8125rem;
+    margin: 0 0 0.5rem;
+
+    @include mq($from: tablet) {
+      font-size: 1.875rem;
+    }
+  }
+
+  &__description {
+    @include mq($from: tablet) {
+      padding: 0 1rem;
+      font-size: 1.125rem;
+    }
+  }
+}

@@ -1,0 +1,45 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.product-rating {
+  align-items: center;
+  display: flex;
+  font-size: .875rem;
+}
+
+.product-rating__link {
+  text-decoration: none;
+}
+
+.product-rating__stars {
+  position: relative;
+  color: #fec600;
+  margin-right: .25rem;
+
+  &::before {
+    content: '★★★★★';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    overflow: hidden;
+    width: var(--width);
+  }
+
+  &::after {
+    content: '☆☆☆☆☆';
+  }
+}
+
+.product-rating__average {
+  @include visuallyhidden;
+}
+
+.product-rating__count {
+  &::before {
+    content: '(';
+  }
+
+  &::after {
+    content: ')';
+  }
+}

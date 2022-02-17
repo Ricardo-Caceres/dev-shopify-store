@@ -1,0 +1,52 @@
+{%- comment -%}
+
+Form status renderer.
+
+Objects Referenced:
+ • form https://help.shopify.com/en/themes/liquid/objects/form
+
+{%- endcomment -%}
+
+{% if form.posted_successfully? %}
+  <div class="form__status form__status--success">
+    <p class="form__message" tabindex="-1" data-form-status>{{ success_message | default: 'contact.form.post_success' | t }}</p>
+  </div>
+{% endif %}
+
+{%- comment -%} We need to add this so the errors are output in the right order {%- endcomment -%}
+{%- assign error_order = "author, email, body, password, form" | split: ", " -%}
+{% if form.errors %}
+  <div class="form__status form__status--error">
+    <p class="form__message" tabindex="-1">{{ 'contact.form.error_heading' | t }}</p>
+    <ul class="form__errors">
+      {% for error in error_order %}
+        {% for field in form.errors %}
+          {%- unless error == field -%}
+            {%- continue -%}
+          {%- endunless -%}
+          <li class="error">
+            {%- liquid
+              case field
+                when 'author'
+                  assign error_label = 'contact.form.name' | t
+                when 'body'
+                  assign error_label = 'contact.form.message' | t
+                else
+                  unless field == 'form'
+                    assign error_label = form.errors.translated_fields[field]
+                  endunless
+              endcase
+            -%}
+            {%- comment -%} the href should match the input's id {%- endcomment -%}
+            <a href="#{{ form_id }}-{{ field }}" class="error__link">
+              {% unless error_label == blank %}
+                <span class="error__label">{{ error_label | strip | capitalize }}</span>
+              {% endunless %}
+              <span class="error__message">{{ form.errors.messages[field] }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      {% endfor %}
+    </ul>
+  </div>
+{% endif %}

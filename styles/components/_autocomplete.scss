@@ -1,0 +1,50 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.autocomplete {
+  &-container {
+    position: relative;
+    width: 100%;
+    margin-left: 1rem;
+  }
+
+  &-search {
+    &__form {
+      height: 2rem !important;
+    }
+
+    &__label {
+      height: inherit;
+    }
+
+    &__panel {
+      @include mq($from: 680px) {
+        position: static !important;
+      }
+    }
+
+    &__item {
+      .aa-ItemIcon {
+        display: none;
+      }
+    }
+
+    &__icon {
+      display: flex;
+      align-items: center;
+
+      svg {
+        color: $color-primary !important;
+      }
+    }
+  }
+
+  &-results {
+    position: absolute;
+    z-index: 1;
+    width: 100%;
+  }
+
+  &__overlay {
+    inset: 0 !important;
+  }
+}

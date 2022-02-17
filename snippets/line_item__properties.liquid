@@ -1,0 +1,28 @@
+{%- comment -%}
+
+Line item property renderer.
+
+Objects Referenced:
+ • line_item.properties https://help.shopify.com/en/themes/liquid/objects/line_item#line_item-properties
+
+{%- endcomment -%}
+
+{%- if line_item.properties.size > 0 -%}
+  <ul class="line-item__properties">
+    {% for property in line_item.properties %}
+      {% if property.last == blank %}
+        {% continue %}
+      {% endif %}
+      <li class="property">
+        <span class="property__key">{{ property.first }}</span>
+        {% if property.last contains '/uploads/' %}
+          <a class="property__value property__value--upload" href="{{ property.last }}">
+            {{- property.last | split: '/' | last -}}
+          </a>
+        {% else %}
+          <span class="property__value">{{ property.last }}</span>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{%- endif -%}

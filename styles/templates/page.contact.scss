@@ -1,0 +1,292 @@
+@import '../common';
+@import '../ui/form';
+@import '../snippets/breadcrumbs';
+
+.page.page--contact {
+  background-color: $color-white;
+  padding-bottom: 1.875rem;
+
+  .hero {
+    /* stylelint-disable selector-max-combinators, selector-max-compound-selectors, selector-max-class, selector-max-specificity */
+
+    ~ .section {
+      border-top: solid 1px $color-grey-light;
+
+      .section__container {
+        padding: 0;
+      }
+    }
+    /* stylelint-enable selector-max-combinators, selector-max-compound-selectors, selector-max-class, selector-max-specificity */
+
+    /* stylelint-disable selector-max-combinators, selector-max-class, selector-max-specificity */
+
+    &.page--contact--image {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      width: 100%;
+      box-sizing: border-box;
+      height: 15.625rem;
+      overflow: hidden;
+      @include mq($until: tablet) {
+        height: auto;
+
+        .section__background-img{
+          display: none;
+        }
+      }
+
+      .page--contact-header {
+        top: 0;
+        width: 100%;
+        height: 100%;
+        @include mq($from: tablet) {
+          position: absolute;
+          padding: 0;
+          border: none;
+        }
+      }
+    }
+    /* stylelint-enable selector-max-combinators, selector-max-class, selector-max-specificity */
+  }
+
+
+}
+
+.page--contact-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  padding: $page_gutter_mobile;
+  @include mq($from: tablet) {
+    padding: $page_gutter;
+  }
+
+  .hero-title {
+    font-family: $font-heading;
+    font-size: 3.75rem;
+    font-weight: 700;
+    color: $color-white;
+    line-height: 1.17;
+    letter-spacing: 0.1px;
+    text-shadow: 0.625rem 0.5rem 1.125rem $color-black;
+    @include mq($until: tablet) {
+      color: $color-text;
+      font-size: 1rem;
+      letter-spacing: 0.2px;
+      text-shadow: none;
+    }
+  }
+}
+
+.page--contact-title {
+  text-align: center;
+  letter-spacing: 0.3px;
+  margin: 0;
+  @include mq($until: tablet) {
+    color: $color-text;
+    font-size: 1.6rem;
+    letter-spacing: 0.2px;
+    text-shadow: none;
+  }
+}
+
+.contact {
+  display: flex;
+  max-width: 75rem;
+  margin: auto;
+
+  a:hover{
+    color: white;
+    background-color: black;
+  }
+
+  .btn {
+    position: relative;
+  }
+
+  .btn__primary{
+    font-family: $font_heading;
+    text-transform: uppercase;
+    margin-top: 0;
+    margin-bottom: 2.125rem;
+    background: #3d3935;
+    color: #ffffff;
+    padding: 1.125rem 1rem;
+    display: inline-block;
+    font: $font-body;
+    font-weight: 700;
+    border: solid 1px $color-greyish-brown;
+    border-radius: 0;
+    text-align: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .icon {
+    position: absolute;
+    top: 0;
+    left: 0.75rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 100%;
+    background: #ffffff;
+    color: #3d3935;
+    transform: translateY(-50%);
+  }
+
+  @include mq($until: tablet) {
+    background-color: $color-grey-lighter;
+    display: block;
+  }
+
+  &__form, &__communicate {
+    display: flex;
+    flex-flow: column wrap;
+    align-items: center;
+    flex-basis: 50%;
+  }
+
+  &__communicate {
+    padding-bottom: 1.875rem;
+
+    .btn {
+      min-width: 12.5rem;
+      font-size: 0.75rem;
+    }
+
+    &__title {
+      padding-top: 2.5rem;
+      padding-bottom: 2.5rem;
+      font-size: 1rem;
+
+      @include mq($until: tablet) {
+        padding-top: 0;
+        flex-basis: 100%;
+        font-size: 1rem;
+        padding-bottom: 1.375rem;
+      }
+    }
+
+    &-chat-btn {
+
+      @include mq($from: tablet) {
+        margin-bottom: 2.65rem;
+        margin-top: 3.9rem;
+      }
+    }
+
+    &-address {
+      font-size: 0.685rem;
+      text-align: center;
+      line-height: normal;
+      margin-top: -0.625rem;
+      margin-bottom: 1.375rem;
+    }
+
+    &-service-btn {
+      margin-bottom: 0.625rem;
+
+      @include mq($until: tablet) {
+        margin-top: 2rem !important;
+      }
+    }
+
+    &-tollfree {
+      font-size: 1.1rem;
+    }
+  }
+
+  &__form {
+    background-color: $color-white;
+
+    @include mq($until: tablet) {
+      margin: 0 0.625rem;
+    }
+
+    form {
+      display: flex;
+      flex-flow: column wrap;
+      align-items: center;
+      width: 100%;
+      margin-bottom: 1.25rem;
+
+      @include mq($until: tablet) {
+        margin-bottom: 0;
+      }
+    }
+
+    .form__field {
+      width: 100%;
+      max-width: 21.875rem;
+    }
+
+    textarea {
+      border-width: 2px;
+
+      &::placeholder {
+        color: $color-text-secondary;
+        font-weight: 300;
+      }
+    }
+
+    &-title {
+      margin-top: 1.625rem;
+      font-size: 1rem;
+    }
+
+    &-message {
+      font-size: 0.6875rem;
+      text-align: center;
+      margin-top: 0.4375rem;
+      margin-bottom: 1.375rem;
+      max-width: 21.875rem;
+
+      @include mq($until: tablet) {
+        max-width: 11.6875rem;
+      }
+    }
+  }
+}
+
+.contact-form-input, .contact-form-textarea {
+  width: 100%;
+  font-weight: 300;
+}
+
+.contact-form-textarea {
+  border: solid 1px $color-primary;
+  padding: 1.25rem;
+  max-width: 21.875rem;
+  height: 15.125rem;
+  margin: 0 auto;
+  margin-top: 1.875rem;
+
+  @include mq($until: tablet) {
+    padding: 0.625rem 1.25rem;
+    max-width: 16.25rem;
+    margin-top: 0;
+  }
+
+  &::placeholder {
+    color: $color-text-secondary;
+  }
+}
+
+.contact-form-submit {
+  min-width: 9rem;
+}
+
+@include mq($from: tablet) {
+  .desktop--hidden {
+    display: none !important;
+  }
+}
+@include mq($until: tablet) {
+  .mobile--hidden {
+    display: none !important;
+  }
+}

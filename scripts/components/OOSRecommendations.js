@@ -1,0 +1,44 @@
+import '../../styles/snippets/_oos-recommendations.scss';
+import '../../styles/components/_flyout.scss';
+import ProductTile from './ProductTile';
+
+/**
+ * Header instance options
+ */
+export default {
+  components: {
+    ProductTile,
+  },
+  props: {
+    closeRecommendations: {
+      type: Function,
+      required: true,
+    },
+  },
+  data() {
+    return {
+      OOSRecommendations: [],
+      indexOfFallbackRecommendations: -1,
+    };
+  },
+  methods: {
+    openOOSRecommendations(e) {
+      e.preventDefault();
+      this.OOSRecommendations = e.detail.results;
+      this.indexOfFallbackRecommendations = this.getIndexOfFallbacks(this.OOSRecommendations);
+      const openOOSRecommendations = new CustomEvent('open-oos-recommendations');
+      window.dispatchEvent(openOOSRecommendations);
+    },
+    getIndexOfFallbacks(recommendations) {
+      // Index of first fallback recommendation, to know where to add a notice in the flyout
+      // (-1 is returned if no fallbacks)
+      return recommendations.findIndex((item) => item.fallback_recommendation);
+    },
+  },
+  mounted() {
+    window.addEventListener('get-oos-recommendations', this.openOOSRecommendations);
+  },
+  destroyed() {
+    window.removeEventListener('get-oos-recommendations', this.openOOSRecommendations);
+  },
+};

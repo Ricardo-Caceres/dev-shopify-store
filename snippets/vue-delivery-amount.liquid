@@ -1,0 +1,38 @@
+{%- comment -%}
+
+Cart shipping - distance form free delivery.
+
+{%- endcomment -%}
+
+<script type="text/x-template" id="vue-delivery-amount">
+  <div
+    v-if="minOrder > 0"
+    class="delivery-amount"
+    :class="{'delivery-amount--free': isFreeDelivery}"
+  >
+    <p
+      v-if="isFreeDelivery"
+      class="delivery-amount__message"
+    >
+      {{- 'cart.ship.free_delivery' | t -}}
+    </p>
+    <i18n
+      v-else
+      path="cart.general.delivery_amount"
+      class="delivery-amount__message"
+      tag="p"
+      v-slot
+    >
+      <span
+        class="delivery-amount__currency"
+        v-text="$options.filters.money(amountTillFreeDelivery)"
+      >
+      </span>
+      <span
+        class="delivery-amount__currency"
+        v-text="$options.filters.money(minOrder)"
+      >
+      </span>
+    </i18n>
+  </div>
+</script>

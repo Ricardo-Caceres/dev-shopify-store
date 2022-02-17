@@ -1,0 +1,13 @@
+<div class="section__button">
+  <a
+    class="action action--{{ button_style | default: 'primary' }}"
+    href="{{ button_link }}"
+  >
+    {%- if button_icon != 'none' %}
+      <span class="action__icon">
+        {%- render 'icons' with button_icon as icon -%}
+      </span>
+    {%- endif %}
+    {{- button_text -}}
+  </a>
+</div>

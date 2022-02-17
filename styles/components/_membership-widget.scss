@@ -1,0 +1,19 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.membership-widget {
+  display: flex;
+  flex-wrap: wrap;
+  flex-basis: 38%;
+  margin: 0;
+  text-align: initial;
+
+  &--stacked {
+    margin: 2rem 0 0;
+  }
+
+  &.disabled,
+  &.local-disabled {
+    color: $color-tertiary-dark;
+    pointer-events: none;
+  }
+}

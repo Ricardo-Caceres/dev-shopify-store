@@ -1,0 +1,78 @@
+@import '../common';
+
+@import '../snippets/article__tile';
+@import '../snippets/page__tile';
+@import '../snippets/paginate';
+@import '../snippets/pricing';
+@import '../snippets/product__availability';
+@import '../snippets/product__pricing';
+@import '../snippets/product__tile';
+@import '../components/blog';
+@import '../components/article-tile';
+
+
+.search {
+  @include wrapper;
+
+  &__title,
+  &__subtitle,
+  &__product-type,
+  &__query-count {
+    padding: 0 10px;
+    text-align: center;
+  }
+
+  &__title {
+    font-size: 18px;
+    margin: 20px 0 0;
+
+    @include mq($from: tablet) {
+      font-size: 30px;
+    }
+  }
+
+  &__subtitle {
+    font-size: 18px;
+    font-weight: 300;
+    margin: 0 0 30px;
+  }
+
+  &__product-type {
+    font-size: 16px;
+    margin: 0;
+
+    @include mq($from: tablet) {
+      font-size: 24px;
+    }
+  }
+
+  &__query-count {
+    display: block;
+    font-family: $font-oswald;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+
+    @include mq($from: tablet) {
+      font-size: 18px;
+    }
+  }
+
+  &__products {
+    @include grid;
+    @include wrapper_padded;
+
+    @include mq($from: tablet) {
+      margin-bottom: 76px;
+    }
+  }
+
+  &__empty {
+    @include wrapper_padded;
+    text-align: center;
+
+    @include mq($from: tablet) {
+      margin-bottom: 76px;
+    }
+  }
+}

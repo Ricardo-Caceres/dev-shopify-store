@@ -1,0 +1,267 @@
+.cart-flyout {
+  position: fixed;
+  z-index: 1003;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+
+  @include mq($from: tablet) {
+    top: 0;
+    max-width: 420px;
+  }
+
+  &__header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex: 0 0 $headerMobileHeight;
+    padding: 0 1rem;
+    border-bottom: solid 1px $color-grey-light;
+    background-color: $color-white;
+    order: 1;
+  }
+
+  @include mq($from: tablet) {
+    flex-basis: $headerDesktopHeight;
+  }
+
+  &__back {
+    display: flex;
+    align-items: center;
+    min-height: 100%;
+    margin-right: 0.3125rem;
+
+
+    &-button {
+      @include buttonReset;
+      display: inline-block;
+      height: 30px;
+      width: 30px;
+    }
+  }
+
+  &__title {
+    align-items: center;
+    display: flex;
+    flex: 1 0 auto;
+    justify-content: space-between;
+    font-size: 1.125rem;
+  }
+
+  &__basket {
+    position: relative;
+
+    &-icon {
+      display: inline-block;
+      height: 37px;
+      vertical-align: middle;
+      width: 37px;
+    }
+
+    &-flame {
+      position: absolute;
+      bottom: 2px;
+      font-style: normal;
+      right: -15px;
+      height: 37px;
+      width: 37px;
+
+      svg {
+        fill: $color-red
+      }
+
+      &::before {
+        content: attr(data-count);
+          color: $color-white;
+          font-size: 0.625rem;
+          left: 50%;
+          position: absolute;
+          text-align: center;
+          top: 50%;
+          transform: translateX(-50%) translateY(-50%);
+      }
+    }
+  }
+
+  &__subtotal {
+    > span {
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    &-label {
+      font-size: 0.6875rem;
+    }
+
+    &-value {
+      font-size: 1.125rem;
+    }
+  }
+
+  &__items {
+    position: relative;
+    flex: 1 0 200px;
+    overflow: hidden;
+    order: 2;
+  }
+
+  &__items-inner {
+    position: absolute;
+    display: block;
+    height: 100%;
+    padding: 1rem 1.25rem 0;
+    overflow-y: auto;
+    width: 100%;
+    -ms-overflow-style: -ms-autohiding-scrollbar;
+  }
+
+  &__content {
+    background-color: $color-white;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-height: 100%;
+    width: 100%;
+  }
+
+  .line-item {
+    display: grid;
+    grid-template-areas: 'info image';
+    grid-template-columns: 2fr 1fr;
+
+    &__image-block {
+      align-items: flex-end;
+      display: flex;
+      flex-direction: column;
+      grid-area: image;
+      margin: 0 0 1rem;
+      text-align: right;
+    }
+
+    &__image {
+      display: inline-block;
+      margin-right: 0;
+
+      @include mq($from: tablet) {
+        min-width: 124px;
+        width: 124px;
+      }
+    }
+
+    &__info {
+      grid-area: info;
+      display: grid;
+      grid-gap: 1rem;
+      grid-template-areas:
+        "info info"
+        "price quantity";
+    }
+
+    &__info--compact {
+      display: flex;
+      flex-direction: column;
+
+      .line-item__quantity { /* stylelint-disable-line selector-max-combinators */
+        margin: auto 0 0;
+
+        @include mq($from: tablet) {
+          margin: auto 0 1rem;
+        }
+      }
+    }
+
+    &__info-block {
+      grid-area: info;
+    }
+
+    &__price-block {
+      grid-area: price;
+    }
+
+    &__quantity {
+      grid-area: quantity;
+      margin-top: 0;
+    }
+  }
+
+  &__shipping {
+    order: 1;
+  }
+
+  &__footer {
+    background-color: $color-grey-lighter;
+    padding: 0.625rem 1.875rem 1.25rem;
+    order: 3;
+
+    &-button {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.8125rem 0.625rem;
+      width: 100%;
+
+      @include mq($from: tablet-w) {
+        font-size: 1rem;
+        padding: 1.125rem 0.9375rem
+      }
+
+      &:hover {
+        color: $color-white;
+      }
+    }
+  }
+
+  &__subscription-error {
+    margin: 1em 0;
+    text-align: center;
+  }
+
+  &__location-server-error {
+    margin: 1em 0;
+    text-align: center;
+  }
+
+  &__empty {
+    margin-top: 8rem;
+    order: 2;
+    text-align: center;
+  }
+
+  &__empty-message {
+    text-transform: capitalize;
+  }
+
+  &__empty-button {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.8125rem 0.625rem;
+
+    @include mq($from: tablet-w) {
+      font-size: 1rem;
+      padding: 1.125rem 0.9375rem
+    }
+
+    &:hover {
+      color: $color-white;
+    }
+  }
+
+  &--is-opened {
+    overflow: hidden;
+  }
+
+  .favorite__action--button {
+    padding: 0;
+  }
+
+  .favorite__icon {
+    height: 1rem;
+    margin-right: 0.25rem;
+    width: 1rem;
+  }
+
+  .favorite__text {
+    font-size: 0.75rem;
+    font-weight: 300;
+  }
+}

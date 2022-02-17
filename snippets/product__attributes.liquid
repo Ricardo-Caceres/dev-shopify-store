@@ -1,0 +1,42 @@
+{%- comment -%}
+
+Product attributes.
+
+Objects Referenced:
+ • product https://help.shopify.com/en/themes/liquid/objects/product
+
+{%- endcomment -%}
+
+{%- assign keys = 'calories,quantity,ingredients,enhancement,aging,thickness,allergens,diet,religion,country_of_origin,package_type,package_dimensions' | split: ',' -%}
+{%- capture nutrifacts -%}
+  {%- for key in keys -%}
+    {%- unless product.metafields.wildfox[key] == blank -%}
+      <tr class="attribute">
+        <th class="attribute__label">{{ key | prepend: 'products.product_details.nutrifacts.' | t }}</td>
+        <td class="attribute__value">{{ product.metafields.wildfox[key] }}</td>
+      </tr>
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<div class="product__attributes">
+  <table class="attributes">
+    <caption>{{ 'products.product_details.nutrifacts_title' | t }}</caption>
+    <tbody>
+      {{ nutrifacts }}
+    </tbody>
+    {%- assign nutritional_table = product.images | where: 'alt', 'nutritional table' | first -%}
+    {%- if nutritional_table -%}
+      <tfoot class="attributes__footer">
+        <tr>
+          <td colspan="3" class="attributes__footer-content">
+            <i class="attributes__icon">
+              {% render 'icons' with 'table' as icon %}
+            </i>
+            <a @click="isModalOpen = true" class="attributes__nutrition-modal-open">{{ 'products.product_details.nutrifacts.view_full_table' | t }}</a>
+          </td>
+        </tr>
+      </tfoot>
+    {%- endif -%}
+  </table>
+</div>

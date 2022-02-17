@@ -1,0 +1,144 @@
+{%- comment -%}
+
+Site header.
+
+Objects Referenced:
+ • linklists https://help.shopify.com/en/themes/liquid/objects#linklists
+
+{%- endcomment -%}
+
+{% if settings.announcement_bar %}
+  {% render 'announcement-bar' %}
+{% endif %}
+<div class="site-header">
+  <div class="site-header__main">
+    <div class="site-header__logo">
+      <a href="{{ routes.root_url }}" title="{{ shop.name }}">
+        <span class="site-header__logo-img">
+          {% render 'logo' %}
+        </span>
+      </a>
+    </div>
+
+    {% render 'linklist--main-nav' with linklists['new-main-menu'] as linklist %}
+
+    <div class="autocomplete-container">
+      <autocomplete inline-template>
+        <div id="autocomplete" class="autocomplete-search"></div>
+      </autocomplete>
+      <div class="autocomplete-results"></div>
+    </div>
+
+    <a href="/pages/find-a-store" class="site-header__main-item site-header__main-item--stores" title="Stores">
+      {% render 'icons' with 'pin' as icon %}
+      <span class="site-header__main-item-label">{{ 'layout.header.menu.stores.title' | t }}</span>
+    </a>
+
+    {% if customer %}
+      <div class="account-menu account-menu--desktop">
+        <a href="/account" class="account-menu__trigger" :class="{ 'is-active': isAccountMenuOpen }" @click.prevent="toggleAccountMenu">
+          <div class="account-menu__icon-member">
+            {% render 'icons' with 'account-member' as icon %}
+          </div>
+          <div class="account-menu__trigger-content">
+            <span class="account-menu__trigger-name">{{ customer.name }}</span>
+          </div>
+          <div class="account-menu__trigger-icon">
+            {% render 'icons' with 'chevron-down' as icon %}
+          </div>
+        </a>
+
+        <div class="account-menu__dropdown" :class="{ 'is-active': isAccountMenuOpen }" ref="desktopAccountMenuDropdown">
+          {% render 'header-account-menu' %}
+        </div>
+      </div>
+    {% else %}
+      <a href="{{ request.path | url_encode | prepend: '?return_url=' | prepend: routes.account_login_url }}" class="site-header__main-item site-header__main-item--account">
+        {% render 'icons' with 'account2' as icon %}
+
+        <div class="site-header__account-label">
+          <span class="site-header__main-item-label">{{ 'layout.header.account.title' | t }}</span>
+        </div>
+      </a>
+    {% endif %}
+
+    <a href="/cart" class="site-header__main-item site-header__main-item--cart" @click="openCart" ref="openCart">
+      <span
+        class="site-header__main-item-label"
+        v-if="cart.items.length"
+        v-text="$options.filters.money(cart.items_subtotal_price)"
+      ></span>
+      {% render 'icons' with 'cart' as icon %}
+      <i
+        class="site-header__main-item--cart-flame"
+        v-if="displayCartCount"
+        v-cloak
+        :data-count="displayCartCount"
+      >
+        {%- render 'icons' with 'flame' as icon -%}
+      </i>
+    </a>
+
+    <button class="site-header__main-item site-header__main-item--mobile-nav-trigger" @click.prevent="toggleMobileNav(true)">
+      {% render 'icons' with 'hamburger' as icon %}
+    </button>
+  </div>
+
+  <trade-area-header
+    :customer="customer"
+    :is-cart-open="isCartOpen"
+    :close-cart="closeCart"
+    inline-template
+    ref="tradeAreaHeader"
+  >
+    {% render 'vue-trade-area-header' %}
+  </trade-area-header>
+
+  <div class="site-header__backdrop" :class="{ 'site-header__backdrop--active': isMobileNavOpen }" @click="toggleMobileNav(false)"></div>
+
+  <toast inline-template>
+    {% render 'vue-toast' %}
+  </toast>
+</div>
+
+<transition name="flyout">
+  <cart-flyout
+    v-if="isCartOpen"
+    :cart-prop="cart"
+    :close-cart="closeCart"
+    v-cloak
+    ref="cartFlyout"
+    inline-template
+  >
+    {% render 'cart__flyout' %}
+  </cart-flyout>
+</transition>
+<transition name="flyout--overlay">
+  <div
+    class="flyout__overlay"
+    v-if="isCartOpen"
+    v-cloak
+  >
+  </div>
+</transition>
+
+<transition name="flyout">
+  <oos-recommendations
+    v-show="isOOSRecommendationsOpen"
+    :close-recommendations="closeRecommendations"
+    ref="oosFlyout"
+    v-cloak
+    inline-template
+  >
+    {% render 'vue-oos-recommendations' %}
+  </oos-recommendations>
+</transition>
+<transition name="flyout--overlay">
+  <div
+    class="flyout__overlay"
+    v-if="isOOSRecommendationsOpen"
+    v-cloak
+  >
+  </div>
+</transition>
+{% render 'shop__schema' %}

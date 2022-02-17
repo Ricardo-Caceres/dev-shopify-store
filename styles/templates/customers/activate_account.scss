@@ -1,0 +1,7 @@
+@import '../../common';
+
+@import '../../snippets/form--activate_customer_password';
+
+.customer-activate-account {
+  @include wrapper(50rem);
+}

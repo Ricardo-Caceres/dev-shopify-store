@@ -1,0 +1,18 @@
+{%- assign class_name = ' membership-widget' -%}
+{%- if modifier != blank -%}
+  {%- assign class_name = class_name | append: '--' | append: modifier | prepend: class_name -%}
+{%- endif -%}
+
+<div
+  class="{{- class_name | lstrip -}}"
+  :class="{ disabled: isWidgetDisabled }"
+>
+  <membership-form
+  inline-template
+  :selling-plan-options-with-values="sellingPlanOptionsWithValues"
+  :is-widget-disabled="isWidgetDisabled"
+  :are-prices-set="arePricesSet"
+  >
+    {% render 'form--membership', modifier: modifier %}
+  </membership-form>
+</div>

@@ -1,0 +1,12 @@
+.shopify-challenge__container {
+  @include wrapper;
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+.shopify-challenge__message,
+.shopify-challenge__button {
+  margin: 1em 0;
+}

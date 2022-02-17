@@ -1,0 +1,78 @@
+{%- comment -%}
+
+Product media.
+
+Objects Referenced:
+ • product https://help.shopify.com/en/themes/liquid/objects/product
+
+{%- endcomment -%}
+
+{%- assign count = product.media | where: 'alt', 'nutritional table' | size | times: -1 | plus: product.media.size -%}
+<div class="product__media">
+  <div v-if="$mq.tablet"
+    class="responsive-image media media--image"
+    style="
+      --aspect-ratio: {{- 100 | divided_by: product.featured_image.aspect_ratio -}}%;
+      --max-height: {{- product.featured_image.height -}}px;
+      --max-width: {{- product.featured_image.width -}}px;
+    ">
+    <img
+      class="responsive-image__image"
+      src="{{ product.featured_image | img_url: '360x' }}"
+      alt="{{ product.featured_image.alt | escape }}"
+    >
+  </div>
+  <div class="media-gallery"
+    :class="{ 'media-gallery--loading': !galleryReady }"
+    v-cloak>
+    <tiny-slider
+      :autoplay="false"
+      :controls="true"
+      :controls-container="'{{ '#arrows_' | append: product.id }}'"
+      :items="1"
+      :loop="true"
+      :nav="true"
+      :nav-container="'{{ '#dots_' | append: product.id }}'"
+      :gutter="10"
+      :responsive="{ 996: { edgePadding: 0, gutter: 0 } }"
+    >
+      {% if product.media.size > 0 %}
+        {% for media in product.media %}
+          {%- case media.media_type -%}
+            {%- when 'image' -%}
+              {% if media.alt == 'nutritional table' %}
+                {% continue %}
+              {% endif %}
+              <responsive-image
+                :image-data="product.media[{{ forloop.index0 }}]"
+                max-size="2048x"
+                @lazyloaded="galleryReady = true"
+                ></responsive-image>
+            {%- when 'external_video' -%}
+              <div class="media media--video" style="--aspect-ratio:{{- 100 | divided_by: media.aspect_ratio -}}%;">
+                {{- media | external_video_tag -}}
+              </div>
+            {%- when 'video' -%}
+              <div class="media media--video" style="--aspect-ratio:{{- 100 | divided_by: media.aspect_ratio -}}%;">
+                {%- assign poster_size = settings.product_gallery_image_max | append: 'x' -%}
+                {{- media | video_tag: image_size: poster_size, controls: '' -}}
+              </div>
+            {%- when 'model' -%}
+              <div class="media media--model" style="--aspect-ratio:{{- 100 | divided_by: media.preview_image.aspect_ratio -}}%;">
+              {%- assign poster_size = settings.product_gallery_image_max | append: 'x' -%}
+                {{- media | model_viewer_tag: image_size: poster_size -}}
+              </div>
+            {%- else -%}
+              <div class="media">
+                {{- media | media_tag -}}
+              </div>
+          {%- endcase -%}
+        {% endfor %}
+      {% else %}
+        <span>{{ 'product-1' | placeholder_svg_tag }}</span>
+      {% endif %}
+    </tiny-slider>
+    {% render 'slider__arrows', id: product.id %}
+    {% render 'slider__dots', id: product.id, count: count %}
+  </div>
+</div>

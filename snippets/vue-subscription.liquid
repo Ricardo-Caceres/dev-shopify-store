@@ -1,0 +1,32 @@
+
+<section class="subscription-modal modal-content">
+  <i class="subscription-modal__icon">
+    {% render 'icons' with 'delivery-prime-round' as icon %}
+  </i>
+  <h1 class="subscription-modal__title">
+    <span>{{ "membership_tiers.membership_modal.title" | t }}</span>
+
+    <small class="subscription-modal__subtitle">
+      <span>{{ "membership_tiers.membership_modal.subtitle" | t }}</span>
+    </small>
+  </h1>
+
+  <div class="subscription-modal__body">
+    <span>{{ "membership_tiers.membership_modal.description" | t }}</span>
+    <span v-text="customer.location"></span>
+  </div>
+
+  <div class="subscription-modal__footer">
+    <a href="/pages/membership-tiers" class="subscription-modal__learn">{{ "membership_tiers.membership_modal.learn_more" | t }}</a>
+    <p class="subscription-modal__footer-description">
+      <span>{{ "membership_tiers.membership_modal.footer" | t }}</span>
+    </p>
+    <button
+      type="button"
+      class="subscription-modal__close"
+      @click="closeModal"
+    >
+    {{ "membership_tiers.membership_modal.no_thanks" | t }}
+    </button>
+  </div>
+</section>

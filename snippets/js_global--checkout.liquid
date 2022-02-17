@@ -1,0 +1,184 @@
+<script>
+(function(theme) {
+
+  theme.shop = {
+    address: {{ shop.address | json }},
+    currency: {{ shop.currency | json }},
+    moneyFormat: {{ shop.money_format | json }},
+    moneyWithCurrencyFormat: {{ shop.money_with_currency_format | json }},
+    domain: {{ shop.domain | json }},
+    locale: {{ request.locale.iso_code | json }},
+    name: {{ shop.name | json }},
+    url: {{ shop.url | json }}
+  };
+
+  theme.locales = {
+    product: {
+      quantity_unit: {{ 'checkout.product.quantity_unit.one' | t | json }},
+      quantity_units: {{ 'checkout.product.quantity_unit.other' | t | json }},
+      approx_weight: {{ 'checkout.product.approx_weight' | t | json }}
+    },
+    {{ request.locale.iso_code | json }}: {
+      customer: {
+        register: {
+          password_mismatch: {{ 'customer.register.password_mismatch' | t | json }},
+        },
+      },
+      subscription_warning: {
+        charge: {
+          text: {{ 'checkout.subscription_warning.charge.text' | t | json }}
+        }
+      },
+    },
+  };
+
+  {%- assign is_payment_update_page = false -%}
+  {%- if checkout.attributes == blank and checkout.name == blank and template.name != 'page' -%}
+    {%- assign is_payment_update_page = true -%}
+  {%- endif -%}
+
+  theme.checkout = {
+    attributes: {{ checkout.attributes | default: cart.attributes | json }} || {},
+    buyer_accepts_marketing: {{ checkout.buyer_accepts_marketing | json }},
+    cart_level_discount_applications: {{ checkout.cart_level_discount_applications | default: cart.cart_level_discount_applications | json }},
+    currency: Shopify.Checkout ? Shopify.Checkout.currency : {{ cart.currency.iso_code | json }},
+    customer: null,
+    discount_applications: [],
+    discounts_amount: {{ checkout.discounts_amount | default: cart.total_discount | json }},
+    discounts_savings: {{ checkout.discounts_savings | json }},
+    email: {{ checkout.email | default: customer.email | json }},
+    line_items: [],
+    line_items_subtotal_price: {{ checkout.line_items_subtotal_price | default: cart.items_subtotal_price | json }},
+    note: {{ checkout.note | default: cart.note | json }},
+    requires_shipping: {{ checkout.requires_shipping | json }},
+    shipping_address: {{ checkout.shipping_address | json }},
+    shipping_method: {{ checkout.shipping_method | json }},
+    shipping_methods: {{ checkout.shipping_methods | json }},
+    shipping_price: {{ checkout.shipping_price | json }},
+    tax_lines: {{ checkout.tax_lines | json }},
+    tax_price: {{ checkout.tax_price | json }},
+    total_price: {{ checkout.total_price | default: cart.total_price | json }},
+    total_tip: {{ checkout.total_tip | json }},
+    is_payment_update_page: {{ is_payment_update_page }},
+  };
+  {% assign line_items = checkout.line_items | default: cart.items %}
+  {% for line_item in line_items %}
+    theme.checkout.line_items.push({
+      final_line_price: {{ line_item.final_line_price | json }},
+      final_price: {{ line_item.final_price | json }},
+      image: {{ line_item.image | json }},
+      key: {{ line_item.key | json }},
+      original_line_price: {{ line_item.original_line_price | json }},
+      original_price: {{ line_item.original_price | json }},
+      product: Object.assign({{ line_item.product | json }}, {
+        min_weight: {{ line_item.product.metafields.wildfox.min_weight | json }},
+        max_weight: {{ line_item.product.metafields.wildfox.max_weight | json }},
+        weight_unit: {{ line_item.product.metafields.wildfox.weight_unit | default: 'LB' | json }},
+        quantity_units_pieces: {{ line_item.product.metafields.wildfox.quantity_units_pieces | default: false | json }},
+        net_weight: {{ line_item.variant.metafields.wildfox.net_weight | json }}
+      }),
+      product_id: {{ line_item.product_id | json }},
+      properties: {
+        {%- for property in line_item.properties -%}
+          {{- property | first | json -}}: {{- property | last | replace: '&quot;', '"' | json -}}
+          {%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      },
+      quantity: {{ line_item.quantity | json }},
+      sku:  {{ line_item.sku | json }},
+      variant_id: {{ line_item.variant_id | json }}
+    });
+  {% endfor %}
+
+  {%- assign discount_applications = checkout.discount_applications | default: cart.discount_applications -%}
+  {%- for discount_application in discount_applications -%}
+    theme.checkout.discount_applications.push({
+      target_selection: {{ discount_application.target_selection | json }},
+      target_type: {{ discount_application.target_type | json }},
+      title: {{ discount_application.title | json }},
+      total_allocated_amount: {{ discount_application.total_allocated_amount | json }},
+      type: {{ discount_application.type | json }},
+      value: {{ discount_application.value | json }},
+      value_type: {{ discount_application.value_type | json }},
+    });
+  {%- endfor -%}
+
+  {% assign customer = checkout.customer | default: customer %}
+  theme.customer =
+  {% if customer %}
+    {
+      accepts_marketing: {{ customer.accepts_marketing | json }},
+      addresses: {{ customer.addresses | json }},
+      addresses_count: {{ customer.addresses_count | json }},
+      default_address: {{ customer.default_address | json }},
+      email: {{ customer.email | json }},
+      first_name: {{ customer.first_name | json }},
+      has_account: {{ customer.has_account | json }},
+      id: {{ customer.id | json }},
+      last_name: {{ customer.last_name | json }},
+      name: {{ customer.name | json }},
+      orders_count: {{ customer.orders.size | json }},
+      phone: {{ customer.phone | json }},
+      tags: {{ customer.tags | json }},
+      tax_exempt: {{ customer.tax_exempt | json }},
+      total_spent: {{ customer.total_spent | json }}
+    };
+  {% else %}
+    null;
+  {% endif %}
+
+  theme.stores = {{ shop.metafields.stores | json }};
+
+  theme.assets = {
+    pin: "{{ 'pin.svg' | asset_url }}",
+  };
+
+  theme.settings = {
+    gmapsApiKey: {{ settings.google_map_api_key | json }},
+    twilioApiUrl: {{ settings.twilio_api_url | json}},
+    twilioAccountSid: {{ settings.twilio_account_sid | json}},
+    twilioAuthToken: {{ settings.twilio_auth_token | json}},
+    min_order_local: {{ settings.min_order_local | times: 100 | json }},
+    min_order_ground: {{ settings.min_order_ground | times: 100 | json }},
+    min_order_air: {{ settings.min_order_air| times: 100 | json }},
+    shipping_price: {{ settings.shipping_price | times: 100 | json }},
+    {%- case shop.permanent_domain -%}
+      {%- when 'wildforkfoodsdev.myshopify.com' -%}
+        storefront_api_access_token: {{ settings.storefront_api_access_token_dev | json }},
+        subscription_product_monthly: {{ settings.subscription_product_monthly_dev | json }},
+        subscription_product_yearly: {{ settings.subscription_product_yearly_dev | json }},
+        subscriptionProducts: [
+          {{ settings.subscription_product_monthly_dev | json }},
+          {{ settings.subscription_product_yearly_dev | json }}
+        ],
+      {%- else -%}
+        storefront_api_access_token: {{ settings.storefront_api_access_token_prod | json }},
+        subscription_product_monthly: {{ settings.subscription_product_monthly_prod | json }},
+        subscription_product_yearly: {{ settings.subscription_product_yearly_prod | json }},
+        subscriptionProducts: [
+          {{ settings.subscription_product_monthly_prod | json }},
+          {{ settings.subscription_product_yearly_prod | json }}
+        ],
+    {%- endcase -%}
+  };
+
+  theme.routes = {
+    rootUrl: {{ routes.root_url | json }},
+    accountUrl: {{ routes.account_url | json }},
+    accountLoginUrl: {{ routes.account_login_url | json }},
+    accountLogoutUrl: {{ routes.account_logout_url | json }},
+    accountRegisterUrl: {{ routes.account_register_url | json }},
+    accountAddressesUrl: {{ routes.account_addresses_url | json }},
+    collectionsUrl: {{ routes.collections_url | json }},
+    allProductsCollectionUrl: {{ routes.all_products_collection_url | json }},
+    searchUrl: {{ routes.search_url | json }},
+    cartUrl: {{ routes.cart_url | json }},
+    cartAddUrl: {{ routes.cart_add_url | json }},
+    cartChangeUrl: {{ routes.cart_change_url | json }},
+    cartClearUrl: {{ routes.cart_clear_url | json }},
+    productRecommendationsUrl: {{ routes.product_recommendations_url | json }},
+    productsUrl: {{ routes.product_recommendations_url | replace_first: 'recommendations/', '' | json }},
+  };
+
+})(window.theme = window.theme || {});
+</script>

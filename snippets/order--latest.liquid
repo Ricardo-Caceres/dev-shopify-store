@@ -1,0 +1,122 @@
+{%- liquid
+assign order_subtotal_price = order.subtotal_price
+assign order_shipping_price = order.shipping_price
+assign order_tax_price = order.tax_price
+assign order_total_price = order.total_price
+assign order_total_tip = order.total_tip
+assign captures = order.transactions | where: 'kind', 'capture'
+for discount_application in order.discount_applications
+  if discount_application.target_type == 'shipping_line'
+    assign shipping_discount = discount_application.total_allocated_amount
+    break
+  endif
+endfor
+
+if captures.size > 0
+  assign order_total_price = 0
+  for transaction in captures
+    assign order_total_price = transaction.amount | plus: order_total_price
+  endfor
+  assign order_subtotal_price = 0
+  for line_item in order.line_items
+    assign actual_price = line_item.id | prepend: 'actual_price_'
+    assign order_subtotal_price = order.attributes[actual_price] | times: 100 | plus: order_subtotal_price
+  endfor
+  assign order_tax_price = order_total_price | minus: order_subtotal_price | minus: order_shipping_price
+else
+  assign order_subtotal_price = 0
+  for line_item in order.line_items
+    assign item_price = line_item.properties['_price'] | times: line_item.quantity
+    assign order_subtotal_price = order_subtotal_price | plus: item_price
+  endfor
+  assign order_total_price = order.total_price | minus: order.line_items_subtotal_price | plus: order_subtotal_price
+endif
+-%}
+
+{%- assign order_fulfilled = false -%}
+{%- if order.cancelled or order.attributes.order_state == 'Delivered' -%}
+  {%- assign order_fulfilled = true -%}
+{%- endif -%}
+{%- assign order_details_id = order.id | prepend: 'OrderDetails-' -%}
+<div class="latest-order js-order">
+  <div class="latest-order__content">
+    <div class="latest-order__info">
+      <p>
+        <span>{{ 'customer.order.title_mobile' | t }} {{ order.name }}</span>
+        <br>{{ 'customer.order.date_mobile' | t }} {{ order.created_at | date: "%b. %e, %Y" }}
+        <br>{{ 'customer.order.status_mobile' | t }} {% render 'order__status' with order as order %}
+      </p>
+      <p class="price">{{ order_total_price | money }}</p>
+    </div>
+    {%- unless order_fulfilled -%}
+      {%- if order.attributes.fulfillment_type == 'in_store_pickup' or order.attributes.fulfillment_type == 'pickup' -%}
+        <div class="latest-order__info--pickup">
+          <p>
+            <span>{{ 'customer.order.pickup_location' | t }}</span>
+            <br><span data-store-id="{{ order.attributes.store_id }}" class="js-store-address"></span>
+          </p>
+          <p>
+            <span>{{ 'customer.order.hours' | t }}</span>
+            <br>{{ 'customer.order.date' | t }}
+            <br>{{ 'customer.order.time' | t }}
+          </p>
+        </div>
+      {%- endif -%}
+    {%- endunless -%}
+  </div>
+  {% render 'order__fulfillment--latest' with order as order %}
+  <div class="wrapper desktop--hidden">
+    <button type="button"
+        class="action action--primary action--details"
+        :class="{ active: showDetails }"
+        @click="toggleDetails"
+      >
+      {{- 'customer.order.order_details' | t -}}
+      <span class="icon">{% render 'icons' with 'chevron-down' as icon %}</span>
+    </button>
+    <button class="action action--primary action--reorder" :disabled="orderItems.length === 0" @click="reOrderAll">
+      {{- 'customer.order.reorder' | t -}}
+    </button>
+  </div>
+  <div
+    class="latest-order__details"
+    :class="{ active: showDetails }"
+    v-show="showDetails"
+  >
+    <div class="latest-order__shipping-info">
+      {%- if order.attributes.fulfillment_type == 'in_store_pickup' or order.attributes.fulfillment_type == 'pickup' -%}
+        <span class="title">{{ 'customer.order.pickup_info' | t }}</span>
+      {%- else -%}
+        <span class="title">{{ 'customer.order.shipping_info' | t }}</span>
+      {%- endif -%}
+      <div class="latest-order__details-container">
+        <span class="subtitle">{{ 'customer.order.home_address' | t }}</span>
+        <span class="subtitle">{{ 'customer.order.order_details' | t }}</span>
+      </div>
+      <div class="latest-order__details-container">
+        <span class="latest-order__shipping-address">
+          {{ order.shipping_address | format_address }}
+          {{ order.shipping_address.phone }}
+        </span>
+        <span class="latest-order__order-details">
+          <p>
+            {{ 'customer.order.subtotal' | t }}: {{ order_subtotal_price | money }}
+            <br>{{ 'customer.order.shipping' | t }}:
+            {%- if shipping_discount -%}
+              <span class="shipping-price"> {{ order_shipping_price | minus: shipping_discount | money }}</span> <span class="shipping-price price--discounted">{{ order_shipping_price | money }}</span>
+            {%- else -%}
+              {{ order_shipping_price | money }}
+            {%- endif-%}
+            <br>{{ 'customer.order.tax' | t }}: {{ order_tax_price | money }}
+            {%- if order_total_tip > 0 -%}
+              <br>{{ 'customer.order.tip' | t }}: {{ order_total_tip | money }}
+            {%- endif -%}
+            <br><br>
+          </p>
+          <p class="price">{{ 'customer.order.total' | t }}: {{ order_total_price | money }}</p>
+        </span>
+      </div>
+    </div>
+    {% render 'line_item--latest_order' for order.line_items as line_item, order: order %}
+  </div>
+</div>

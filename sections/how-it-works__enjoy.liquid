@@ -1,0 +1,120 @@
+
+<section class="hiw-enjoy js-enjoy">
+
+  <h2 class="hiw-enjoy__title">{{ 'hiw.enjoy.title' | t }}</h2>
+
+  <div class="hiw-enjoy__navigation">
+    <div class="hiw-enjoy__navigation-inner">
+      <button class="hiw-enjoy__navigation-btn js-enjoy-trigger" data-tab="defrost">
+        {{ 'hiw.enjoy.mobile_nav.defrost' | t }}
+      </button>
+      <button class="hiw-enjoy__navigation-btn js-enjoy-trigger" data-tab="cook">
+        {{ 'hiw.enjoy.mobile_nav.cook' | t }}
+      </button>
+      <button class="hiw-enjoy__navigation-btn js-enjoy-trigger" data-tab="store">
+        {{ 'hiw.enjoy.mobile_nav.store' | t }}
+      </button>
+    </div>
+  </div>
+
+  <div class="hiw-enjoy__content js-enjoy-content">
+    <div class="hiw-enjoy__tab-image hiw-enjoy__tab-image--defrost js-enjoy-background js-enjoy-video js-enjoy-first-background" data-tab="defrost">
+      <video loop class="hiw-enjoy__tab-video" poster="{{ 'defrost.jpg' | file_url }}" muted="muted">
+        <source src="{{ '10_WFF_GIF_10_-_16_9.mp4' | file_url }}" type="video/mp4">
+      </video>
+    </div>
+    {% render 'image--responsive' with image: section.settings.cook_bg, image_class: "", wrapper_class: "section__background-img hiw-enjoy__tab-image hiw-enjoy__tab-image--cook js-enjoy-background" wrapper_attributes: "data-tab='cook'"%}
+    {% render 'image--responsive' with image: section.settings.store_bg, image_class: "", wrapper_class: "section__background-img hiw-enjoy__tab-image hiw-enjoy__tab-image--store js-enjoy-background" wrapper_attributes: "data-tab='store'"%}
+
+    <div class="hiw-enjoy__tab js-enjoy-tab" data-tab="defrost">
+      <div class="hiw-enjoy__tab-icon js-enjoy-trigger js-enjoy-hover" data-tab="defrost">
+        <img src="{{ 'snow.svg' | file_url }}" alt="{{ 'hiw.enjoy.defrost.title' | t | escape }}">
+      </div>
+      <div class="hiw-enjoy__tab-content">
+        <h2 class="hiw-enjoy__tab-title">
+          {{ 'hiw.enjoy.defrost.title' | t }}
+        </h2>
+        <span class="hiw-enjoy__tab-text">
+          {{ 'hiw.enjoy.defrost.text' | t }}
+        </span>
+        <a href="/blogs/tips-how-tos/number-3-understand-cuts-grades" class="hiw-enjoy__tab-link" title="{{ 'hiw.enjoy.defrost.link' | t | escape }}">
+          {{ 'hiw.enjoy.defrost.link' | t }}
+        </a>
+      </div>
+    </div>
+
+    <div class="hiw-enjoy__tab js-enjoy-tab" data-tab="cook">
+      <div class="hiw-enjoy__tab-icon js-enjoy-trigger js-enjoy-hover" data-tab="cook">
+        <img src="{{ 'dish.svg' | file_url }}" alt="{{ 'hiw.enjoy.cook.title' | t | escape }}">
+      </div>
+      <div class="hiw-enjoy__tab-content">
+        <h2 class="hiw-enjoy__tab-title">
+          {{ 'hiw.enjoy.cook.title' | t }}
+        </h2>
+        <span class="hiw-enjoy__tab-text">
+          {{ 'hiw.enjoy.cook.text' | t }}
+        </span>
+        <a href="/pages/recipes" class="hiw-enjoy__tab-link" title="{{ 'hiw.enjoy.cook.link' | t | escape }}">
+          {{ 'hiw.enjoy.cook.link' | t }}
+        </a>
+      </div>
+    </div>
+
+    <div class="hiw-enjoy__tab js-enjoy-tab" data-tab="store">
+      <div class="hiw-enjoy__tab-icon js-enjoy-trigger js-enjoy-hover" data-tab="store">
+        <img src="{{ 'fridge.svg' | file_url }}" alt="{{ 'hiw.enjoy.store.title' | t | escape }}">
+      </div>
+      <div class="hiw-enjoy__tab-content">
+        <h2 class="hiw-enjoy__tab-title">
+          {{ 'hiw.enjoy.store.title' | t }}
+        </h2>
+        <span class="hiw-enjoy__tab-text">
+          {{ 'hiw.enjoy.store.text' | t }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hiw-enjoy__quality-container">
+    {% render 'image--responsive' with image: section.settings.enjoy_background_image_mb, image_class: "hiw-quality__background-image", wrapper_class: "section__background-img section__background-img--mb hiw__background-img hiw-quality__background", crop: 'center' %}
+    <div class="hiw-enjoy__quality js-hiw-enjoy-aside">
+      <div class="hiw-enjoy__quality-content">
+        <div class="hiw-enjoy__quality-content-inner">
+          <div class="hiw-enjoy__quality-demi-circle"></div>
+          <span class="hiw-enjoy__quality-icon">
+            {% render 'icons' with 'award' as icon %}
+          </span>
+          <h3 class="hiw-enjoy__quality-title">
+            {{ 'hiw.enjoy.side_box.title' | t }}
+          </h3>
+          <p class="hiw-enjoy__quality-text">
+            {{ 'hiw.enjoy.side_box.text_html' | t }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "How it Works - Enjoy",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "cook_bg",
+        "label": "Cook Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "store_bg",
+        "label": "Store Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "enjoy_background_image_mb",
+        "label": "Mobile Quality Background"
+      }
+    ]
+  }
+{% endschema %}

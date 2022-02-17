@@ -1,0 +1,21 @@
+{%- comment -%}
+
+Collection tile renderer.
+
+Objects Referenced:
+ • collection https://help.shopify.com/en/themes/liquid/objects/collection
+
+{%- endcomment -%}
+
+<article class="collection-tile">
+  <a href="{{ collection.url }}" title="{{ collection.title }}">
+    {% if collection.image %}
+      {% render 'image--responsive' with collection.image as image, wrapper_class: 'collection-tile__image', max_size: settings.collection_tile_image_max %}
+    {% else %}
+      {{ collection.id | modulo: 6 | plus: 1 | prepend: 'collection-' | placeholder_svg_tag: 'collection-tile__image' }}
+    {% endif %}
+  </a>
+  <h2 class="collection-tile__title">
+    <a href="{{ collection.url }}">{{ collection.title }}</a>
+  </h2>
+</article>

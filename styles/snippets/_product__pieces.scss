@@ -1,0 +1,17 @@
+.product-pieces {
+  &__label-short {
+    display: none;
+  }
+
+  @include mq($until: tablet) {
+    &--range {
+      .product-pieces__label {
+        display: none;
+      }
+
+      .product-pieces__label-short {
+        display: inline;
+      }
+    }
+  }
+}

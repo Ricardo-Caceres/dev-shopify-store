@@ -1,0 +1,9 @@
+.skip-link {
+  @include visuallyhidden;
+  @include visuallyhidden--focusable;
+}
+
+[v-cloak],
+[data-aria-hidden='true'] {
+  @include hidden;
+}

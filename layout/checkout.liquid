@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="{{ request.locale.iso_code }}" dir="{{ direction }}"
+  class="{{ checkout_html_classes }} {% if template.suffix == 'delivery' %}js page--no-banner page--logo-main page--show page--show cors svg opacity csspointerevents placeholder displaytable display-table cssanimations boxshadow flexbox flexboxlegacy no-flexboxtweener anyflexbox floating-labels{% endif %}"
+>
+<head>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.theme_color }}">
+  {% render 'favicon' %}
+  {% render 'meta__seo' %}
+  {% render 'meta__social' %}
+  {{ content_for_header }}
+  {% if checkout_stylesheets != blank %}
+    {{ checkout_stylesheets }}
+  {% else %}
+    {{ 'css_shopify_checkout.css' | asset_url | stylesheet_tag }}
+  {% endif %}
+  {{ checkout_scripts }}
+  {% comment %} https://css-tricks.com/the-fastest-google-fonts/ {% endcomment %}
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Montserrat:300,500,700|Oswald:300,500,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,500,700|Oswald:300,500,700&display=swap" media="print" onload="this.media='all'" />
+  {%- render 'js_global--checkout' -%}
+  {%- render 'webpack-path' -%}
+  {%- render 'style-tags', layout: 'checkout' -%}
+  <script src="{{ 'lazysizes.min.js' | asset_url }}" async></script>
+
+  {% render 'shogun-head' %}
+</head>
+
+{%- if checkout.attributes.is_membership_checkout -%}
+  {%- assign is_membership_checkout = true -%}
+{%- endif -%}
+
+{%- if checkout.attributes == blank and checkout.name == blank and template.name != 'page' -%}
+  {%- assign is_payment_update_page = true -%}
+{%- endif -%}
+
+{% assign is_nav_hidden = false %}
+{% assign is_payment_summary_hidden = false %}
+{%- if is_membership_checkout or is_payment_update_page -%}
+  {%- assign is_nav_hidden = true -%}
+  {%- assign is_payment_summary_hidden = true -%}
+{%- endif -%}
+
+<body data-payment-update-page="{{is_payment_update_page}}" class="layout layout--checkout {% if is_membership_checkout %}membership-checkout{% endif %}">
+  <div {% unless checkout %}data-vue="checkout"{% endunless %}>
+    <header class="banner" data-header role="banner" {% if checkout %}data-vue="checkout"{% endif %}>
+      <div class="wrap">
+        {% comment %} {{ content_for_logo }} {% endcomment %}
+        {% render 'checkout__header', is_nav_hidden: is_nav_hidden %}
+      </div>
+    </header>
+
+    <div {% if checkout %}data-vue="checkout"{% endif %}>
+      {% comment %} {{ order_summary_toggle }} {% endcomment %}
+      {% render 'order_summary_toggle' %}
+    </div>
+    <div class="content" data-content>
+      <div class="wrap">
+        <div class="main{% if template.suffix == 'delivery' %} page--delivery{% else %} page--checkout{% endif %}">
+          <header class="main__header" role="banner" {% if checkout %}data-vue="checkout"{% endif %}>
+            {% comment %} {{ content_for_logo }} {% endcomment %}
+            {% comment %} {{ breadcrumb }} {% endcomment %}
+            {% comment %} {{ alternative_payment_methods }} {% endcomment %}
+            {% render 'checkout__header', is_nav_hidden: is_nav_hidden %}
+          </header>
+          <main class="main__content" role="main">
+            {{ content_for_layout }}
+            {% if checkout.order and checkout.order.cancelled == false %}
+              {%- unless is_membership_checkout or is_payment_update_page -%}
+                <div class="fulfillment-summary-wrapper" data-vue="checkout">
+                  <fulfillment-summary
+                    :fulfillment-type="checkout.attributes.fulfillment_type"
+                    :is-subscribed="subscriptionStatus"
+                    :store-id="Number(checkout.attributes.store_id)"
+                    :window-start="checkout.attributes.window_start_display_time"
+                    :window-end="checkout.attributes.window_end_display_time"
+                    :delivery-address="checkout.shipping_address"
+                  />
+                </div>
+              {%- endunless -%}
+              <div class="step__footer">
+                <a href="{{ shop.secure_url }}" class="step__footer__continue-btn btn">
+                  <span class="btn__content">Continue shopping</span>
+                </a>
+                <p class="step__footer__info">
+                  Need help? <a href="/pages/contact-us" target="_blank">Contact us</a>
+                </p>
+              </div>
+            {% endif %}
+          </main>
+          <footer class="main__footer" role="contentinfo">
+            {% if checkout %}
+              {{ content_for_footer }}
+            {% else %}
+              {% render 'checkout__footer' %}
+            {% endif %}
+          </footer>
+        </div>
+        {%- unless is_payment_update_page -%}
+          <aside class="sidebar" role="complementary">
+            <div class="sidebar__header">
+              {{ content_for_logo }}
+            </div>
+            <div class="sidebar__content" {% if checkout %}data-vue="checkout"{% endif %}>
+              {{ content_for_order_summary }}
+              {% render 'checkout__sidebar' %}
+              {% if checkout %}
+                {% render 'checkout__icons' %}
+              {% endif %}
+            </div>
+          </aside>
+        {%- endunless -%}
+      </div>
+      {% unless checkout %}
+        <modal
+          v-model="inventoryModalOpen"
+          :can-close="false"
+        >
+          <checkout-inventory
+            slot-scope="{ toggle }"
+            :toggle="toggle"
+          />
+        </modal>
+        <delivery-problems inline-template>
+          {%- render 'vue-checkout__delivery-problem' -%}
+        </delivery-problems>
+      {% endunless %}
+    </div>
+
+    {{ tracking_code }}
+
+    <!-- Checkout Templates -->
+    {% unless checkout %}
+      {% render 'vue-modal' %}
+      {% render 'vue-form__input' %}
+      {% render 'vue-form__select' %}
+      {% render 'vue-checkout__customer' %}
+      {% render 'vue-checkout__shipping' %}
+      {% render 'vue-checkout__inventory' %}
+      {% render 'vue-checkout__fulfillment' %}
+      {% render 'vue-checkout__fulfillment-option' %}
+      {% render 'vue-checkout__pickup-fulfillment' %}
+      {% render 'vue-checkout__pickup-address' %}
+      {% render 'vue-checkout__delivery-fulfillment' %}
+      {% render 'vue-checkout__delivery-address' %}
+      {% render 'vue-checkout__window-picker' %}
+    {%- else -%}
+      {%- render 'vue-checkout__tipping' -%}
+    {% endunless %}
+    {% render 'vue-checkout__nav' %}
+    {% render 'vue-checkout__order-summary-toggle' %}
+    {% render 'vue-checkout__order-summary' %}
+    {% render 'vue-checkout__items' %}
+    {% render 'vue-checkout__totals', is_membership_checkout: is_membership_checkout, is_payment_summary_hidden: is_payment_summary_hidden %}
+    {% render 'vue-checkout__fulfillment-summary' %}
+  </div>
+
+  {%- liquid
+    if customer.tags contains 'freeship'
+      assign isSubscribed = true
+    endif
+  -%}
+
+  {%- unless isSubscribed -%}
+    <div data-vue="subscription">
+      <modal
+        custom-class="subscription-modal"
+        v-cloak
+        v-model="isModalOpen"
+        v-if="isModalOpen"
+      >
+        {%- render 'vue-subscription' -%}
+      </modal>
+    </div>
+  {%- endunless -%}
+
+
+  {%- render 'script-tags', layout: 'checkout' -%}
+</body>
+</html>

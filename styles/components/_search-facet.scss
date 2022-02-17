@@ -1,0 +1,207 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.search-facet {
+  border-top: 1px solid $color-border-lighter;
+
+  @include mq($from: tablet-w) {
+    border: 0;
+    margin: 0 16px;
+  }
+}
+
+.search-facet__toggle {
+  @include buttonReset;
+  font-family: $font-button;
+  font-weight: 700;
+  line-height: 1.12;
+  padding: 10px 6px;
+  margin: 0 -6px 6px;
+  display: flex;
+  width: 100%;
+  box-sizing: content-box;
+  text-transform: uppercase;
+  transition: color $transition;
+
+  @include mq($from: tablet-w) {
+    margin: 0 -6px;
+    font-size: 0.875rem;
+  }
+
+  .search-facet--open &,
+  .search-facet--active & {
+    color: $color-red;
+  }
+}
+
+.search-facet__toggle-content {
+  margin-right: auto;
+}
+
+.search-facet__toggle-content--sort {
+  @include mq($until: tablet-w) {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-right: 10px;
+    font-weight: 300;
+    color: $color-red;
+  }
+}
+
+.search-facet__toggle-sort-icon {
+  flex-shrink: 0;
+
+  @include mq($from: tablet-w) {
+    display: none;
+  }
+}
+
+.search-facet__sort-title {
+  font-weight: 500;
+
+  @include mq($until: tablet-w) {
+    margin-left: 8px;
+    color: $color-primary;
+  }
+}
+
+.search-facet__active-sort {
+  margin-left: 5px;
+
+  @include mq($from: tablet-w) {
+    display: none;
+  }
+}
+
+.search-facet__toggle-icon {
+  transition: transform $transition;
+  flex-shrink: 0;
+
+  @include mq($from: tablet-w) {
+    margin-left: 10px;
+  }
+
+  svg {
+    display: block;
+  }
+
+  path {
+    transition: stroke $transition;
+  }
+
+  .search-facet--open & {
+    transform: rotateZ(180deg);
+
+    path { /* stylelint-disable-line selector-max-combinators */
+      stroke: $color-red;
+    }
+  }
+}
+
+.search-facet__dropdown {
+  @include mq($from: tablet-w) {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: $color-white;
+
+    .search-facet--open & { // Make opening dropdowns appear infront of closing ones
+      z-index: 2;
+    }
+  }
+}
+
+.search-facet__refinements {
+  padding: 0 5px 16px;
+
+  @include mq($from: tablet-w) {
+    @include wrapper;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-top: 1px solid $color-secondary;
+    padding: 16px $page_gutter 0;
+  }
+}
+
+.search-facet__refinement,
+.search-facet__sort {
+  position: relative;
+  display: block;
+  margin: 0 -8px 8px;
+  padding: 8px 32px;
+  cursor: pointer;
+
+  @include mq($from: tablet-w) {
+    padding-left: 35px;
+    padding-right: 11px;
+    margin: 0 11px 16px;
+  }
+}
+
+.search-facet__sort {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.search-facet__input {
+  @include visuallyhidden;
+}
+
+.search-facet__label {
+  font-family: $font-oswald;
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: $color-text;
+
+  @include mq($from: tablet-w) {
+    font-size: 0.875rem;
+  }
+
+  &::before {
+    content: '';
+    /* stylelint-disable-next-line function-url-scheme-whitelist */
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIHZpZXdCb3g9IjAgMCAxNiAxNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9IiNFMEUwRTAiLz48L3N2Zz4K");
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+
+    @include mq($from: tablet-w) {
+      left: 8px;
+    }
+  }
+}
+
+.search-facet__input:disabled + .search-facet__label {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.search-facet__input:checked + .search-facet__label {
+  &::before { /* stylelint-disable-line selector-max-specificity */
+    /* stylelint-disable-next-line function-url-scheme-whitelist */
+    background-image: url("data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTYiIGhlaWdodD0iMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0xNiAwSDB2MTZoMTZWMHpNMi4yMjQgOC45NjNsMi41NCAzLjEzLjY4Mi44NDEuNzg0LS43NDcgNy41MTctNy4xNjUtMS4zOC0xLjQ0OC02LjczMyA2LjQxOC0xLjg1Ny0yLjI4OS0xLjU1MyAxLjI2eiIgZmlsbD0iIzNEMzkzNSIvPjwvc3ZnPg==")
+  }
+}
+
+.search-facet__sort-label {
+  font-family: $font-oswald;
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 1.5;
+
+  @include mq($from: tablet-w) {
+    font-size: 0.875rem;
+  }
+}
+
+.search-facet__input:checked + .search-facet__sort-label {
+  font-weight: 500;
+  color: $color-red;
+}

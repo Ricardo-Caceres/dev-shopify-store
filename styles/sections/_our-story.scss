@@ -1,0 +1,342 @@
+.section {
+  padding: 0;
+
+  &__content-img {
+    display: none;
+    max-width: none;
+    max-height: none;
+
+    &--mb {
+      max-width: none;
+      max-height: none;
+    }
+
+    @include mq($from: tablet) {
+      display: block;
+
+      &--mb {
+        display: none;
+      }
+    }
+  }
+}
+
+.section__wrapper {
+  display: flex;
+  flex-flow: column wrap;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--min-height, 18.75rem);
+  width: 100%;
+}
+
+.story {
+  margin-bottom: 2.5rem;
+
+  @include mq($until: tablet) {
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  &__name {
+    font-family: $font-heading;
+    text-transform: uppercase;
+  }
+
+  &-section {
+    .section__container {
+      padding: 3.75rem 0;
+    }
+
+    &:first-of-type {
+      .section__container {
+        padding-top: 0;
+      }
+    }
+  }
+
+  .icon {
+      &--header {
+        margin: 0 auto;
+        height: 2.75rem;
+        width: 2.75rem;
+
+        @include mq($from: tablet) {
+          margin: 1rem auto 0;
+          height: 4rem;
+          width: 4rem;
+        }
+      }
+    }
+
+  .block_text {
+    width: 60%;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.33;
+    letter-spacing: 0.3px;
+    margin-bottom: 31px;
+
+    @include mq($from: tablet) {
+      font-size: 1.875rem;
+      margin-bottom: 3.75rem;
+    }
+  }
+
+  .story-title--desktop {
+    display: none;
+    margin-left: auto;
+    margin-right: auto;
+
+    @include mq($from: tablet) {
+      display: block;
+    }
+  }
+
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column-reverse;
+    max-width: 56.25rem;
+
+    @include mq($from: tablet) {
+      flex-direction: row;
+      width: 100%;
+
+      &.text-on-right {
+        flex-direction: row-reverse;
+      }
+    }
+  }
+}
+
+.story-text {
+  flex: 0 0 30%;
+  min-height: 18.75rem;
+  min-width: 20rem;
+  overflow: auto;
+  padding-left: 0.625rem;
+  padding-right: 0.625rem;
+
+  @include mq($until: tablet) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+
+    .btn {
+      margin-top: 1.75rem;
+    }
+
+    h2 {
+      font-size: 0.875rem;
+      padding-right: 0;
+      margin-bottom: 0.3125rem;
+    }
+  }
+
+  h2 {
+    font-size: 1.5rem;
+    line-height: 2;
+    margin-bottom: 1.125rem;
+  }
+
+  p {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    margin: 1.5rem auto;
+    width: 100%;
+    text-align: left;
+    font-weight: 300;
+
+    @include mq($from: tablet) {
+      font-size: 1rem;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-align: center;
+    padding-left: 0;
+  }
+}
+
+// In new mobile mockup the title is right before the story content.
+
+.story-title--mobile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 5.625rem;
+  margin-top: 1.875rem;
+
+  .icon {
+    margin-top: 0;
+  }
+
+  .block_text {
+    width: 100%;
+    font-size: 1.125rem;
+    margin-bottom: 1.75rem;
+  }
+
+  @include mq($from: tablet) {
+    display: none;
+  }
+}
+
+.story-link {
+  border-bottom: none;
+}
+
+.story-image {
+  width: auto;
+
+  @include mq($until: tablet) {
+    width: 100%;
+    height: auto;
+  }
+}
+
+.divider {
+  border-bottom: #c6c6c6 solid 1px;
+}
+
+.top-view-menu {
+  background-color: $color-white;
+  z-index: 1;
+
+  @include mq($until: laptop) {
+    .menu {
+      width: 100%;
+    }
+
+    .menu-item {
+      text-align: center;
+      width: 100%;
+    }
+
+    .icon {
+      display: none;
+    }
+
+    &:not(:last-child) a::after {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  }
+
+  @include mq($from: laptop) {
+    min-height: 10.5rem !important;
+
+    .menu {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      min-height: 4.625rem;
+      border-top: 1px solid $color-grey-light;
+      border-bottom: 1px solid $color-grey-light;
+    }
+
+    .menu-item {
+      margin-left: 0.5rem;
+      margin-right: 0.5rem;
+    }
+
+    .menu-link {
+      font-size: 1rem;
+    }
+  }
+
+  @include mq($from: laptop-l) {
+    .menu-item {
+      margin-left: 1.25rem;
+      margin-right: 1.25rem;
+    }
+
+    .menu-link {
+      font-size: 1.125rem;
+    }
+  }
+
+  &.section {
+    background-color: $color-white !important;
+  }
+
+  &.section--popout {
+    margin-bottom: 0.625rem;
+
+    @include mq($from: laptop) {
+      margin: 0;
+    }
+  }
+
+  .menu-item {
+    list-style: none;
+    position: relative;
+    text-align: center;
+    text-transform: uppercase;
+    box-sizing: border-box;
+    font-family: $font-heading;
+    font-weight: 700;
+    line-height: normal;
+
+    @include mq($until: laptop) {
+      flex: 0 0 20%;
+    }
+
+    /* stylelint-disable selector-max-combinators, selector-max-specificity */
+
+    a {
+      text-decoration: none;
+      border-bottom: none;
+    }
+
+    svg {
+      height: 2.75rem;
+      width: 2.75rem;
+      vertical-align: middle;
+      display: inline-block;
+
+      @include mq($until: laptop) {
+        display: none;
+      }
+    }
+
+    @include mq($until: laptop) {
+      padding: 0 $page_gutter_mobile;
+
+      a {
+        position: relative;
+        display: inline-block;
+        vertical-align: middle;
+        font-size: 0.875rem;
+        padding: 0.75rem 0;
+        margin: 0 0.75rem;
+      }
+
+      &:hover {
+        > a {
+          border-bottom: none;
+        }
+      }
+
+      &:not(:last-child) {
+        a::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          display: block;
+          background-color: $color-border;
+          height: 1px;
+          width: 2.5rem;
+        }
+      }
+    }
+    /* stylelint-enable selector-max-combinators, selector-max-specificity */
+  }
+}

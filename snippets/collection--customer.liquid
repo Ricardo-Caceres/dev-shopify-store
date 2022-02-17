@@ -1,0 +1,25 @@
+<div class="collection collection--customer">
+  <pagination
+    v-if="products.length"
+    v-model="page"
+    :content="products"
+    :items="productsCount"
+    :page-size="limit"
+    :load-more="$mq.phone"
+  >
+    <template v-slot="{ paginatedContent }">
+      <div class="collection__products">
+        <product-tile
+          v-for="product in paginatedContent"
+          :key="product.id"
+          :product="product"
+          :collection="collection"
+        ></product-tile>
+      </div>
+    </template>
+  </pagination>
+  <div class="collection__empty" v-else>
+    <p v-if="emptyMessage" v-text="emptyMessage"></p>
+    <p v-else>{{ 'collections.general.no_matches' | t }}</p>
+  </div>
+</div>

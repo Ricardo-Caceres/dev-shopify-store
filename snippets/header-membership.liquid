@@ -1,0 +1,10 @@
+<div
+  class="subscription-bar{% if customer == nil %} subscription-bar--logged-out{% endif %}"
+  :class="{ 'subscription-bar--hidden': isUnlimitedMember }"
+>
+  <p class="subscription-bar__text">{{ settings.subscription_announcement }}</p>
+  <a href="/pages/membership-tiers" class="subscription-bar__link subscription-bar--gap-left">{{ settings.subscription_announcement_link_text }}</a>
+  <button type="button" class="subscription-bar__close" @click="closeSubscriptionBox">
+    {% render 'icons' with 'x' as icon %}
+  </button>
+</div>

@@ -1,0 +1,60 @@
+{%- comment -%}
+
+Comment form.
+
+Documentation: https://help.shopify.com/en/themes/liquid/tags/theme-tags#customer_login
+
+Objects Referenced:
+ • form https://help.shopify.com/en/themes/liquid/objects/form
+
+{%- endcomment -%}
+
+{%- assign form_id = form_id | default: 'CustomerLogin' -%}
+{%- assign form_class = form_class | prepend: 'form form--customer-login ' -%}
+
+{% form 'customer_login', id: form_id, class: form_class, ref: 'loginForm' %}
+  {% render 'form__status' with form as form, form_id: form_id %}
+
+  <input type="hidden" name="return_to" value="/account?tab=membership" />
+
+  <div class="form__field form__field--text">
+    {% assign field_id = form_id | append: '-CustomerEmail' %}
+    <label for="{{ field_id }}">{{ 'customer.login.email' | t }}</label>
+    <input
+      type="email"
+      name="customer[email]"
+      id="{{ field_id }}"
+      class="input{% if form.errors contains 'email' %} input--error{% endif %}"
+      autocapitalize="off"
+      v-floating-label
+      ref="login"
+    >
+  </div>
+
+  {% if form.password_needed %}
+    <div class="form__field form__field--text form__field--password">
+      {% assign field_id = form_id | append: '-CustomerPassword' %}
+      <label for="{{ field_id }}">{{ 'customer.login.password' | t }}</label>
+      <input
+        type="password"
+        name="customer[password]"
+        id="{{ field_id }}"
+        class="input{% if form.errors contains 'password' %} input--error{% endif %}"
+        v-floating-label
+      >
+    </div>
+    <div class="form__link form__link--forgot-password">
+      <a
+        href="#recover"
+        id="RecoverPassword"
+        @click="showRecoveryForm = true"
+      >{{ 'customer.login.forgot_password' | t }}</a>
+    </div>
+  {% endif %}
+
+  <div class="form__actions">
+    <button type="submit" id="{{ form_id }}-Submit" class="action">
+      {{- 'customer.login.sign_in' | t -}}
+    </button>
+  </div>
+{% endform %}

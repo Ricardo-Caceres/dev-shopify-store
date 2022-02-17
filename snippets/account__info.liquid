@@ -1,0 +1,44 @@
+<div class="account-info">
+  <div class="account-info__header">
+    <div class="account-info__header-content">
+      <h1 class="account-info__title">
+        {{- 'customer.account.title' | t -}}
+      </h1>
+      <button class="membership-sidebar__icon">
+        <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"class="account__sidebar--title-icon js-open-modal" data-modal-target="#member-modal">
+          <path stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="32" stroke="#fff" fill="#fff" d="M44.273 356.092h935.455v133.636h-935.455z"></path>
+          <path fill="none" stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="32" stroke="#fff" d="M133.364 623.365h133.636v133.636h-133.636z"></path>
+          <path fill="none" stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="32" stroke="#fff" d="M111.091 155.637h801.818c49.202 0 89.091 39.889 89.091 89.091v0 534.545c0 49.202-39.889 89.091-89.091 89.091v0h-801.818c-49.202 0-89.091-39.889-89.091-89.091v0-534.545c0-49.202 39.889-89.091 89.091-89.091v0z"></path>
+        </svg>
+      </button>
+      <dl>
+        <p>{{- 'customer.account.welcome' | t: name: customer.name -}}</p>
+        <dt class="account-info__subtitle">
+          {{- 'customer.account.account_id' | t -}}
+        </dt>
+        <dd class="account-info__detail account-info__detail--email">
+          {{- customer.email -}}
+        </dd>
+      </dl>
+    </div>
+    <div v-if="!customer.is_member || isExpiringMember" class="account-info__header-actions">
+      <button class="action action--subscription" @click="navigateToMembership">
+          <span v-if="isExpiringMember">{{ "membership_tiers.general.renew" | t }}</span>
+          <span v-else>{{ "membership_tiers.general.subscribe" | t }}</span>
+      </button>
+    </div>
+  </div>
+  <div class="account-info__main">
+    <p @click="isCustomerDetailsOpen = !isCustomerDetailsOpen" :class="{ active: isCustomerDetailsOpen }" class="account-info__name">
+      {{- 'customer.account.welcome' | t: name: customer.name -}}
+    </p>
+    <slide-up-down tag="dl" class="account-info__details" :active="isCustomerDetailsOpen || !$mq.tablet">
+      <dt class="account-info__subtitle">
+        {{- 'customer.account.account_id' | t -}}
+      </dt>
+      <dd class="account-info__detail account-info__detail--email">
+        {{- customer.email -}}
+      </dd>
+    </slide-up-down>
+  </div>
+</div>

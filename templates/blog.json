@@ -1,0 +1,14 @@
+{
+  "name": "Blog",
+  "sections": {
+    "main": {
+      "type": "blog",
+      "settings": {
+        "background_image": "shopify:\/\/shop_images\/Search_segment-1.png"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

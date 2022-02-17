@@ -1,0 +1,139 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.toast-container {
+  position: absolute;
+  right: 0;
+  overflow: hidden;
+  width: 100%;
+
+  @include mq($from: tablet-w) {
+    width: 328px;
+  }
+}
+
+.toast {
+  background-color: $color-white;
+
+  &__content {
+    padding: 0.312rem 1.25rem 0.625rem;
+
+    @include mq($from: tablet-w) {
+      padding: 1rem;
+    }
+  }
+
+  &__title {
+    margin-bottom: 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 300;
+
+    @include mq($from: tablet-w) {
+      margin-bottom: 2rem;
+      text-align: center;
+      font-weight: 300;
+      font-size: 0.875rem;
+    }
+  }
+
+  &__cart-link {
+    width: 100%;
+    margin-top: 0.625rem;
+    padding: 0.3125rem 0.9375rem;
+    font-size: 0.75rem;
+    line-height: 2.5;
+
+    @include mq($from: tablet-w) {
+      margin-top: 2rem;
+    }
+
+    &:hover {
+      color: $color-white;
+    }
+  }
+
+  &__item {
+    display: flex;
+  }
+
+  &__image-wrapper {
+    position: relative;
+    width: 73px;
+
+    @include mq($from: tablet-w) {
+      width: 100px;
+      min-width: 100px;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  &__item-content {
+    padding-left: 0.75rem;
+  }
+
+  &__item-title {
+    margin: 0 0 0.1875rem;
+    padding: 0;
+    font-size: 1rem;
+  }
+
+  &__pricing {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__price-lb {
+    &::before {
+      content: '(';
+      display: inline;
+    }
+
+    &::after {
+      content: ')';
+      display: inline;
+    }
+  }
+
+  &__price-lb,
+  &__price-details {
+    display: none;
+
+    @include mq($from: tablet-w) {
+      display: inline;
+      font-size: 0.875rem;
+    }
+  }
+
+  &__item-piece {
+    font-size: 0.875rem;
+    font-style: italic;
+  }
+
+  &__price {
+    margin-top: 0.0625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    @include mq($from: tablet-w) {
+      margin-top: 0.4375rem;
+      font-size: 1.313rem;
+    }
+  }
+}
+
+.toast--animate-enter-active,
+.toast--animate-leave-active {
+  transform: translateY(0);
+  visibility: visible;
+
+  @include transition(0.4s ease, transform, visibility);
+}
+
+.toast--animate-enter,
+.toast--animate-leave-to {
+  transform: translateY(-100%);
+  visibility: hidden;
+}

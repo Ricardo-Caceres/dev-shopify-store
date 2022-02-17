@@ -1,0 +1,68 @@
+<nav class="account-nav">
+  <div @click="toggleDropdownNav" class="account-nav__dropdown">
+    <div :class="{'account-nav__dropdown--opened': isDropdownAccountNavOpen}">
+      <div class="account-nav__link--selected account-nav__link" v-if="activeSection == 'orders'">
+        <span class="account-nav__icon">{% render 'icons' with 'pin' as icon %}</span>
+        <span class="account-nav__label">{{ 'customer.navigation.orders' | t }}</span>
+      </div>
+
+      <div class="account-nav__link--selected account-nav__link" v-if="activeSection == 'addresses'">
+        <span class="account-nav__icon">{% render 'icons' with 'asterisk' as icon %}</span>
+        <span class="account-nav__label">{{ 'customer.navigation.addresses' | t }}</span>
+      </div>
+
+      <div class="account-nav__link--selected account-nav__link" v-if="activeSection == 'history'">
+        <span class="account-nav__icon">{% render 'icons' with 'previously-ordered' as icon %}</span>
+        <span class="account-nav__label">{{ 'customer.navigation.previously_ordered' | t }}</span>
+      </div>
+
+      <div class="account-nav__link--selected account-nav__link" v-if="activeSection == 'favorites'">
+        <span class="account-nav__icon">{% render 'icons' with 'heart-outline' as icon %}</span>
+        <span class="account-nav__label">{{ 'customer.navigation.favorites' | t }}</span>
+      </div>
+
+       <div class="account-nav__link--selected account-nav__link" v-if="activeSection == 'membership'">
+        <span class="account-nav__icon">{% render 'icons' with 'membership' as icon %}</span>
+        <span class="account-nav__label">{{ 'customer.navigation.membership' | t }}</span>
+       </div>
+
+       <div class="account-nav__link--selected account-nav__link" v-if="activeSection == 'communication'">
+        <span class="account-nav__icon">{% render 'icons' with 'envelope' as icon %}</span>
+        <span class="account-nav__label">{{ 'customer.navigation.communication' | t }}</span>
+       </div>
+    </div>
+    <i
+      class="account-nav__chevron"
+      :class="{'account-nav__chevron--opened': isDropdownAccountNavOpen}"
+    >
+      {% render 'icons' with 'chevron-down' as icon %}
+    </i>
+
+    <ul class="account-nav__list" v-if="isDropdownAccountNavOpen || !$mq.tablet">
+      <li is="account-link" section-id="orders" v-model="activeSection">
+        <span class="account-nav__icon">{% render 'icons' with 'pin' as icon %}</span>
+        <span class="account-nav__label">{{ 'customer.navigation.orders' | t }}</span>
+      </li>
+      <li is="account-link" section-id="addresses" v-model="activeSection">
+        <span class="account-nav__icon">{% render 'icons' with 'asterisk' as icon %}</span>
+        <span class="account-nav__label">{{ 'customer.navigation.addresses' | t }}</span>
+      </li>
+      <li is="account-link" section-id="history" v-model="activeSection">
+        <span class="account-nav__icon">{% render 'icons' with 'previously-ordered' as icon %}</span>
+        <span class="account-nav__label">{{ 'customer.navigation.previously_ordered' | t }}</span>
+      </li>
+      <li is="account-link" section-id="favorites" v-model="activeSection">
+        <span class="account-nav__icon">{% render 'icons' with 'heart-outline' as icon %}</span>
+        <span class="account-nav__label">{{ 'customer.navigation.favorites' | t }}</span>
+      </li>
+      <li is="account-link" section-id="membership" v-model="activeSection">
+        <span class="account-nav__icon">{% render 'icons' with 'membership' as icon %}</span>
+        <span class="account-nav__label">{{ 'customer.navigation.membership' | t }}</span>
+      </li>
+      <li is="account-link" section-id="communication" v-model="activeSection">
+        <span class="account-nav__icon">{% render 'icons' with 'envelope' as icon %}</span>
+        <span class="account-nav__label">{{ 'customer.navigation.communication' | t }}</span>
+      </li>
+    </ul>
+    </div>
+</nav>

@@ -1,0 +1,166 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+@import '../ui/slider'; /* stylelint-disable-line scss/partial-no-import */
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+    visibility: hidden;
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+  }
+}
+
+.window-picker {
+  animation: fade-in 0.5s ease forwards;
+}
+
+.window-picker__wrapper {
+  margin: 2em 0;
+
+  h3 {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    margin-bottom: 1em;
+  }
+
+  p {
+    padding: 0;
+  }
+}
+
+.window-picker__slider {
+  position: relative;
+  padding: 0 1.75em;
+
+  .slider__arrow--next {
+    right: -1rem;
+  }
+
+  .slider__arrow--prev {
+    left: -1rem;
+  }
+}
+
+.window-picker__slide {
+  .window-picker__slider--dates & {
+    width: 8.575em;
+  }
+
+  .window-picker__slider--times & {
+    width: 4.9em;
+  }
+}
+
+.window-picker__button {
+  background-color: $color-white;
+  border: solid 1px $color-grey-light;
+  font-family: $font-heading;
+  height: 100%;
+  min-width: auto;
+  padding: 0.25em 0;
+  text-transform: uppercase;
+  width: 100%;
+
+  &--selected {
+    background-color: $color-text;
+    color: $color-white;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+  }
+}
+
+.window-picker__spacer {
+  display: flex;
+	align-items: center;
+	justify-content: center;
+
+	.span {
+		flex-basis: 25%;
+
+		@include mq($until: mobile-w) {
+			flex-basis: 35%;
+		}
+  }
+
+  &::before,
+  &::after {
+    content: " ";
+    height: 0.125rem;
+    margin: 0 0.25rem;
+    flex: 1;
+    background: $color-text;
+    display: inline-block;
+
+    @include mq($from: tablet) {
+      width: 30%;
+    }
+
+    .window-picker__button--selected & {
+      background: $color-white;
+    }
+  }
+
+  @include mq($from: tablet) {
+		margin: 0 0.5rem;
+	}
+}
+
+.window-picker__unavailable {
+  animation: step-in 0.5s ease forwards;
+  font-weight: 700;
+  margin: 3.875em 0;
+  padding: 1em;
+  text-align: center;
+}
+
+.window-picker__day,
+.window-picker__month,
+.window-picker__date,
+.window-picker__time {
+  display: block;
+}
+
+.window-picker__day,
+.window-picker__month {
+  font-size: 0.875em;
+}
+
+.window-picker__month,
+.window-picker__date,
+.window-picker__time {
+  font-weight: 700;
+}
+
+.window-picker__date,
+.window-picker__time {
+  font-size: 1.375em;
+  line-height: normal;
+
+  span {
+    font-size: 0.7272em;
+    margin-left: 0.25em;
+  }
+}
+
+.window-picker .tns-visually-hidden {
+  // See WFF-1501, Fixes obscure animation bug in Chrome 84
+  @include visuallyhidden;
+}

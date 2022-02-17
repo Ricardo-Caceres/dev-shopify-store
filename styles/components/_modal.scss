@@ -1,0 +1,79 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.modal {
+  overflow-y: scroll;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  position: fixed;
+  z-index: 2000;
+
+  &__overlay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: $modal-overlay-white;
+    padding: 7.5rem 0;
+    min-height: 100%;
+    box-sizing: border-box;
+  }
+
+  &.featured-reviews {
+    .modal__content { /* stylelint-disable-line selector-max-class */
+      width: 90%;
+      max-width: unset;
+    }
+
+    @include mq($from: tablet-w) {
+      .modal__overlay { /* stylelint-disable-line selector-max-class */
+        padding: 7.5rem 2em;
+      }
+    }
+  }
+
+  &__close {
+    background-color: transparent;
+    cursor: pointer;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    height: 37px;
+    border: 0;
+    min-width: 0;
+    padding: 0.25rem;
+    width: 37px;
+
+    &:hover {
+      background-color: transparent;
+    }
+  }
+
+  &__content {
+    background-color: $color-white;
+    box-shadow: 0 2px 20px 10px $color-secondary;
+
+    @include mq($until: tablet-w) {
+      width: 90%;
+    }
+  }
+
+  &--open {
+    overflow: hidden;
+  }
+
+  &-enter,
+  &-leave-to {
+    opacity: 0;
+  }
+
+  &-enter-active,
+  &-leave-active {
+    @include transition(0.2s, opacity);
+  }
+
+  &-enter-to,
+  &-leave {
+    opacity: 1;
+  }
+}

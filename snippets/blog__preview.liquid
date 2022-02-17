@@ -1,0 +1,25 @@
+{% assign blog = blogs[settings.handle] %}
+{% assign ctaText = settings.cta | default: blog.title %}
+
+<div class="blog__content">
+  <span class="blog__heading-icon">
+    {% render 'icons' with settings.icon as icon %}
+  </span>
+  <h2 class="blog__heading">{{ settings.heading }}</h2>
+
+  {% if blog.articles_count != blank %}
+    <div class="blog__articles">
+      {% for article in blog.articles limit: settings.number_of_articles %}
+        {% render 'article__tile' with article as article %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <span class="blog__bottom-icon">
+    {% render 'icons' with settings.icon as icon %}
+  </span>
+
+  <a href="{{blog.url}}" class="blog__cta-link" title="{{ ctaText }}">
+    {{ settings.cta_text }}
+  </a>
+</div>

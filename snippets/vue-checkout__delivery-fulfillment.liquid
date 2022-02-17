@@ -1,0 +1,170 @@
+<script type="text/x-template" id="checkout-delivery-fulfillment">
+  <div class="address-picker">
+    <h2>Deliver To</h2>
+    <div class="spinner" v-if="busy"></div>
+    <div v-else>
+      <div class="checkout-fulfillment__addresses-customer" v-show="!showAddressForm">
+        <div class="checkout-fulfillment__addresses-list">
+          <delivery-address
+            v-for="address in loadedAddresses"
+            :key="address.id"
+            :address="address"
+            @select-address="pickAddress"
+          ></delivery-address>
+        </div>
+        <div class="checkout-fulfillment__addresses-button" v-if="loadedAddresses.length < addresses.length">
+          <button
+            class="action action--primary action--primary--ghost"
+            type="button"
+            @click="addressesToShow += 3"
+          >Load more</button>
+        </div>
+        <div class="checkout-fulfillment__addresses-button">
+          <button
+            class="action action--primary action--primary--ghost"
+            type="button"
+            @click="showAddressForm = true"
+          >Add new address +</button>
+        </div>
+      </div>
+      <div class="checkout-fulfillment__addresses-new" v-show="showAddressForm">
+        <div id="CheckoutNewAddress" class="form form--delivery-address">
+          <form-input
+            v-if="!customer.id"
+            :type="'email'"
+            :id="'ShippingEmail'"
+            :label="'Email'"
+            :validation="$v.address.email"
+            :messages="{ format: 'Email is not valid' }"
+            v-model.trim.lazy="$v.address.email.$model"
+          />
+          <form-input
+            :id="'ShippingFirstName'"
+            :label="'First Name'"
+            :validation="$v.address.firstName"
+            v-model.trim.lazy="$v.address.firstName.$model"
+          />
+          <form-input
+            :id="'ShippingLastName'"
+            :label="'Last Name'"
+            :validation="$v.address.lastName"
+            v-model.trim.lazy="$v.address.lastName.$model"
+          />
+          <form-input
+            :id="'ShippingAddress1'"
+            :label="'Address'"
+            :validation="$v.address.address1"
+            v-model.trim.lazy="$v.address.address1.$model"
+          />
+          <form-input
+            :id="'ShippingAddress2'"
+            :label="'Apartment'"
+            :validation="$v.address.address2"
+            v-model.trim.lazy="$v.address.address2.$model"
+          />
+          <form-input
+            :id="'ShippingCity'"
+            :label="'City'"
+            :validation="$v.address.city"
+            v-model.trim.lazy="$v.address.city.$model"
+          />
+          <form-select
+            :options="[{ label: 'United States', value: 'US' }]"
+            :id="'ShippingCountry'"
+            :label="'Country'"
+            :validation="$v.address.country"
+            v-model.trim.lazy="$v.address.country.$model"
+          />
+          <form-select
+            :options="[
+              { label: 'Alabama', value: 'AL' },
+              { label: 'Alaska', value: 'AK' },
+              { label: 'Arizona', value: 'AZ' },
+              { label: 'Arkansas', value: 'AR' },
+              { label: 'California', value: 'CA' },
+              { label: 'Colorado', value: 'CO' },
+              { label: 'Connecticut', value: 'CT' },
+              { label: 'Delaware', value: 'DE' },
+              { label: 'Washington DC', value: 'DC' },
+              { label: 'Florida', value: 'FL' },
+              { label: 'Georgia', value: 'GA' },
+              { label: 'Hawaii', value: 'HI' },
+              { label: 'Idaho', value: 'ID' },
+              { label: 'Illinois', value: 'IL' },
+              { label: 'Indiana', value: 'IN' },
+              { label: 'Iowa', value: 'IA' },
+              { label: 'Kansas', value: 'KS' },
+              { label: 'Kentucky', value: 'KY' },
+              { label: 'Louisiana', value: 'LA' },
+              { label: 'Maine', value: 'ME' },
+              { label: 'Maryland', value: 'MD' },
+              { label: 'Massachusetts', value: 'MA' },
+              { label: 'Michigan', value: 'MI' },
+              { label: 'Minnesota', value: 'MN' },
+              { label: 'Mississippi', value: 'MS' },
+              { label: 'Missouri', value: 'MO' },
+              { label: 'Montana', value: 'MT' },
+              { label: 'Nebraska', value: 'NE' },
+              { label: 'Nevada', value: 'NV' },
+              { label: 'New Hampshire', value: 'NH' },
+              { label: 'New Jersey', value: 'NJ' },
+              { label: 'New Mexico', value: 'NM' },
+              { label: 'New York', value: 'NY' },
+              { label: 'North Carolina', value: 'NC' },
+              { label: 'North Dakota', value: 'ND' },
+              { label: 'Ohio', value: 'OH' },
+              { label: 'Oklahoma', value: 'OK' },
+              { label: 'Oregon', value: 'OR' },
+              { label: 'Pennsylvania', value: 'PA' },
+              { label: 'Rhode Island', value: 'RI' },
+              { label: 'South Carolina', value: 'SC' },
+              { label: 'South Dakota', value: 'SD' },
+              { label: 'Tennessee', value: 'TN' },
+              { label: 'Texas', value: 'TX' },
+              { label: 'Utah', value: 'UT' },
+              { label: 'Vermont', value: 'VT' },
+              { label: 'Virginia', value: 'VA' },
+              { label: 'Washington', value: 'WA' },
+              { label: 'West Virginia', value: 'WV' },
+              { label: 'Wisconsin', value: 'WI' },
+              { label: 'Wyoming', value: 'WY' }
+            ]"
+            :id="'ShippingProvince'"
+            :label="'State'"
+            :validation="$v.address.province"
+            v-model.trim.lazy="$v.address.province.$model"
+          />
+          <form-input
+            :id="'ShippingZip'"
+            :label="'Zip Code'"
+            :validation="$v.address.zip"
+            :messages="{ format: 'Zip code is not valid' }"
+            v-model.trim.lazy="$v.address.zip.$model"
+          />
+          <form-input
+            :type="'tel'"
+            :id="'ShippingPhone'"
+            :label="'Phone'"
+            :validation="$v.address.phone"
+            :messages="{ format: 'Phone is not valid' }"
+            :maxlength="12"
+            v-model.trim.lazy="$v.address.phone.$model"
+          />
+          <div class="form__actions">
+            <button
+              class="action action--submit action--primary"
+              type="button"
+              @click="saveAddress"
+            >Enter Delivery Address</button>
+            <button
+              class="action action--cancel action--primary action--primary--ghost"
+              type="button"
+              v-if="customer.id"
+              @click="showAddressForm = false"
+            >Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</script>

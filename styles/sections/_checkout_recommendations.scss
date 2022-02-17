@@ -1,0 +1,117 @@
+.checkout-recommendations {
+  width: 100%;
+  padding: 20px 0;
+  background: $color-white;
+
+  &__inner {
+    margin: 0 auto;
+    min-height: calc(100vh - 40px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    @include mq($until: tablet) {
+      min-height: calc(100vh - 80px);
+      padding: 0 20px;
+    }
+  }
+
+  @include mq($until: tablet) {
+    padding: 40px 0;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  &__title {
+    font-size: 1rem;
+    font-family: $font-body;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.25;
+
+    @include mq($until: tablet) {
+      font-size: 1.125rem;
+      font-family: $font-heading;
+      line-height: 1.33;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+  }
+
+  &__subtitle {
+    margin-bottom: 10px;
+
+    @include mq($until: tablet) {
+      display: none;
+    }
+  }
+
+  &__copy {
+    max-width: 300px;
+    margin: 0 auto;
+    font-size: 0.875rem;
+    font-weight: 300;
+  }
+
+  &__footer {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    .action {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 240px;
+      font-size: 0.75rem;
+      padding-bottom: 0.75rem;
+      padding-top: 0.75rem;
+
+      @include mq($until: tablet) {
+        min-width: 153px;
+        padding: 0.5625rem;
+      }
+    }
+
+    @include mq($until: tablet) {
+      margin-top: 0;
+    }
+  }
+
+  .quick-add__atc,
+  .quick-add__atc--secondary,
+  .quick-add__lm {
+    @include mq($until: tablet) {
+      min-width: fit-content;
+    }
+  }
+}
+
+.section--slider {
+  position: relative;
+  min-height: auto;
+
+  .section__slider{
+    padding-bottom: 0.5rem;
+    padding-top: 0.5rem;
+  }
+
+  .slider__arrow {
+    top: 39%;
+  }
+
+  .product-tile__link {
+    font-size: 1rem;
+  }
+
+  @include mq($until: tablet) {
+    overflow: hidden;
+  }
+
+  + .section--slider {
+    padding-top: 2rem;
+  }
+}

@@ -1,0 +1,59 @@
+{%- assign form_id = form_id | default: 'TradeAreaNotificationForm' -%}
+{%- assign form_class = form_class | prepend: 'form form--newsletter ' -%}
+
+<form
+  id="{{ form_id }}"
+  class="{{ form_class }}"
+  action="//manage.kmail-lists.com/subscriptions/subscribe"
+  data-ajax-submit="//manage.kmail-lists.com/ajax/subscriptions/subscribe"
+  method="GET"
+  target="_blank"
+  ref="form"
+>
+  <div class="klaviyo_messages">
+    <div class="success_message form__status form__status--success" style="display:none;">
+      <p class="form__message">
+        {{- 'trade_area.outside.signup.success' | t  -}}
+      </p>
+    </div>
+    <div class="error_message form__status form__status--error" style="display:none;"></div>
+  </div>
+
+  <input type="hidden" name="g" value="{{ settings.klaviyo_trade_area_list_id }}">
+  <input type="hidden" name="$fields" value="$source,zip">
+  <input type="hidden" name="$source" value="ShopifyTradeAreaModal">
+
+  <div class="form__field form__field--text form__field--zip klaviyo_form_actions">
+    {% assign field_id = form_id | append: '-Zip' %}
+    <label for="{{ field_id }}">{{ 'trade_area.zip' | t }}</label>
+    <input
+      type="text"
+      name="zip"
+      id="{{ field_id }}"
+      autocapitalize="off"
+      required
+      :value="extraProperties.zip"
+      v-floating-label
+    >
+  </div>
+
+  <div class="form__field form__field--text form__field--email klaviyo_form_actions">
+    {% assign field_id = form_id | append: '-Email' %}
+    <label for="{{ field_id }}">{{ 'trade_area.email' | t }}</label>
+    <input
+      type="email"
+      name="email"
+      id="{{ field_id }}"
+      value="{% if customer %}{{ customer.email }}{% endif %}"
+      autocapitalize="off"
+      required
+      v-floating-label
+    >
+  </div>
+
+  <div class="form__actions klaviyo_form_actions">
+    <button class="action action--primary" type="submit">
+      {{- 'trade_area.submit' | t -}}
+    </button>
+  </div>
+</form>

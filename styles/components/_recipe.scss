@@ -1,0 +1,28 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.recipe {
+  position: relative;
+
+  &__background {
+    display: block;
+    width: 100%;
+  }
+
+  &__title {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    padding: 0 10px;
+    transform: translateY(-50%);
+    font-family: $font-heading;
+    font-size: 16px;
+    font-weight: 700;
+    color: $color-white;
+    text-shadow: 1px 0 10px rgba(0,0,0,0.8);
+
+    @include mq($from: tablet) {
+      font-size: 24px;
+    }
+  }
+}

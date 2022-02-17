@@ -1,0 +1,33 @@
+<div class="membership-cancel" v-if="showCancelBtn">
+  <button
+    class="membership-cancel__cta action action--info"
+    @click="openCancelModal"
+  >
+    {{ "membership_tiers.general.cancel" | t }}
+  </button>
+  <modal
+    v-if="isCancelModalOpen"
+    v-model="isCancelModalOpen"
+    :can-close="false"
+  >
+    <div class="membership-cancel__modal">
+      <div v-if="!cancelSuccessful && !cancelError">
+        <p class="membership-cancel__notice">{{ "membership_tiers.cancel.notice" | t }}</p>
+        <button @click="closeCancelModal" class="action membership-cancel__decline">{{ "membership_tiers.cancel.decline" | t }}</button>
+        <button @click="cancelMembership" class="action membership-cancel__confirm">
+          <span v-if="cancelInProgress">{{ "membership_tiers.cancel.loading" | t }}</span>
+          <span v-else>{{ "membership_tiers.cancel.confirm" | t }}</span>
+        </button>
+      </div>
+      <div v-if="cancelSuccessful">
+        <p class="membership-cancel__success">{{ "membership_tiers.cancel.success" | t }}</p>
+        <p class="membership-cancel__success-notice">{{ "membership_tiers.cancel.success_notice" | t }}</p>
+        <button @click="reloadPage" class="action membership-cancel__decline">{{ "membership_tiers.cancel.return" | t }}</button>
+      </div>
+      <div v-if="cancelError">
+        <p class="membership-cancel__error">{{ "membership_tiers.cancel.error" | t }}</p>
+        <button @click="closeCancelModal" class="action membership-cancel__decline">{{ "membership_tiers.cancel.return" | t }}</button>
+      </div>
+    </div>
+  </modal>
+</div>

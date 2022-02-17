@@ -1,0 +1,62 @@
+<script type="text/x-template" id="checkout-customer-template">
+  <div class="checkout-step checkout-step--customer">
+    <div :class="['checkout-tab', { 'checkout-tab--active': currentTab === 'login' }]">
+      <div class="checkout-tab__summary">
+        <h2 class="checkout-tab__title">
+          <button
+            class="checkout-tab__button"
+            tabindex="0"
+            role="button"
+            aria-controls="CustomerLogin"
+            :aria-expanded="String(currentTab === 'login')"
+            @click="selectTab('login')"
+            >Login to Wild Fork
+          </button>
+        </h2>
+        <p>Login for a faster checkout.</p>
+      </div>
+      <div id="CustomerLogin" class="checkout-tab__content" v-show="currentTab === 'login'">
+        {% render 'checkout__login' %}
+      </div>
+    </div>
+    <div :class="['checkout-tab checkout-tab--signup', { 'checkout-tab--active': currentTab === 'register' }]">
+      <div class="checkout-tab__summary">
+        <h2 class="checkout-tab__title">
+          <button
+            class="checkout-tab__button"
+            tabindex="1"
+            aria-controls="CustomerRegistration"
+            :aria-expanded="String(currentTab === 'register')"
+            @click="selectTab('register')"
+            >Sign Up
+          </button>
+        </h2>
+        <p>Get exclusive offers, recipes and more!</p>
+      </div>
+      <div id="CustomerRegistration" class="checkout-tab__content" v-show="currentTab === 'register'">
+        {% render 'checkout__register' %}
+      </div>
+    </div>
+    <div :class="['checkout-tab', { 'checkout-tab--active': currentTab === 'guest' }]">
+      <div class="checkout-tab__summary">
+        <h2 class="checkout-tab__title">
+          <button
+            class="checkout-tab__button"
+            tabindex="2"
+            aria-controls="GuestCheckout"
+            :aria-expanded="String(currentTab === 'guest')"
+            @click="selectTab('guest')"
+            >Checkout as guest
+          </button>
+        </h2>
+      </div>
+      <div id="GuestCheckout" class="checkout-tab__content" v-show="currentTab === 'guest'">
+        <button
+          type="button"
+          class="action action--primary"
+          @click="$emit('go-to-step', nextStep.key)"
+        >Continue</button>
+      </div>
+    </div>
+  </div>
+</script>

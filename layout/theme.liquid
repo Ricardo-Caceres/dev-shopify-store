@@ -1,0 +1,85 @@
+{%- comment -%}
+
+Default layout for all templates.
+
+Documentation: https://help.shopify.com/en/themes/development/layouts/theme-liquid
+
+Objects Referenced:
+ • content_for_header https://help.shopify.com/en/themes/liquid/objects#content_for_header
+ • content_for_layout https://help.shopify.com/en/themes/liquid/objects#content_for_layout
+ • request https://help.shopify.com/en/themes/liquid/objects/request
+ • settings https://help.shopify.com/en/themes/liquid/objects#settings
+ • template https://help.shopify.com/en/themes/liquid/objects#template
+
+{%- endcomment -%}
+
+<!DOCTYPE html>
+<html class="js-noscript" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.theme_color }}">
+  <meta name="facebook-domain-verification" content="km8kryqniykgc3brwwt9lmg3jm281y" />
+  {% render 'favicon' %}
+  {% render 'meta__seo' %}
+  {% render 'meta__social' %}
+  <script>(function(queue,delay){window.addEventListener('load',()=>{queue.forEach((func)=>setTimeout(func, delay))})})(window.asyncQueue = [], {{ settings.async_delay | json }});</script>
+  {%- capture shopify_head -%}{{ content_for_header }}{%- endcapture -%}
+  {%- liquid
+  assign shopify_head = shopify_head | replace: "window.addEventListener('load', asyncLoad, false);", "window.asyncQueue.push(asyncLoad);"
+  assign shopify_head = shopify_head | replace: "trekkie.load(", "window.trekkieLoad = trekkie.load.bind(trekkie,"
+  echo shopify_head
+  -%}
+  <script>if(window.trekkieLoad){window.asyncQueue.push(window.trekkieLoad)}</script>
+  {% comment %} https://css-tricks.com/the-fastest-google-fonts/ {% endcomment %}
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Montserrat:300,500,700|Oswald:300,500,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,500,700|Oswald:300,500,700&display=swap" media="print" onload="this.media='all'" />
+  {%- render 'js_global' -%}
+  {%- render 'webpack-path' -%}
+  {%- render 'style-tags', layout: 'theme' -%}
+  <script>document.documentElement.classList.remove('js-noscript');</script>
+  <script src="{{ 'lazysizes.min.js' | asset_url }}" async></script>
+
+  {% render 'shogun-head' %}
+  {% include 'bing_tag' %}
+</head>
+{%- liquid
+assign body_classes = 'layout' | split: ' '
+if request.page_type != blank
+  assign body_classes = request.page_type | split: '/' | concat: body_classes
+else
+  assign path = request.path | remove_first: '/' | split: '/' | first
+  case path
+  when 'challenge'
+    assign body_classes = path | concat: body_classes
+  when 'policies'
+    assign body_classes = request.path | remove_first: '/' | split: '/' | concat: body_classes
+  endcase
+endif
+if customer
+  assign body_classes = 'dismissed-announcement-bar' | concat: body_classes
+endif
+-%}
+<body class="{{ body_classes | reverse | join: ' layout--' }}">
+  <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+  <header class="layout__header" data-vue="header" ref="header">
+    {% render 'header' %}
+  </header>
+
+  <main id="MainContent" class="layout__main">
+    {{ content_for_layout }}
+  </main>
+  <footer class="layout__footer">
+    {% render 'footer' %}
+  </footer>
+
+  {%- comment -%} Trade area modal {%- endcomment -%}
+  {% render 'trade_area' %}
+
+  {%- comment -%} Templates {%- endcomment -%}
+  {% render 'vue-modal' %}
+  {% render 'vue-delivery-amount' %}
+  {%- render 'vue-quantity-selector' -%}
+  {%- render 'script-tags', layout: 'theme' -%}
+</body>
+</html>

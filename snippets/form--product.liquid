@@ -1,0 +1,35 @@
+{%- comment -%}
+
+Product form.
+
+Documentation: https://help.shopify.com/en/themes/liquid/tags/theme-tags#product
+
+Objects Referenced:
+ • product https://help.shopify.com/en/themes/liquid/objects/product
+ • variant https://help.shopify.com/en/themes/liquid/objects/variant
+
+{%- endcomment -%}
+
+{%- assign form_id = form_id | default: 'ProductForm' -%}
+{%- assign form_class = form_class | prepend: 'form form--product ' -%}
+{% form 'product', product, id: form_id, class: form_class, data-product-id: product.id, ref: 'productForm' %}
+  {%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign price = current_variant.price
+  unless product.metafields.wildfox.max_weight == blank
+    assign price = current_variant.metafields.wildfox.net_weight | times: product.metafields.wildfox.price_per_unit | times: 100 | round
+  endunless
+  -%}
+  <input type="hidden" name="properties[_price]" value="{{ price }}" v-model="properties._price">
+  <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+  {%- render 'product__bundle' with product.metafields.wildfox as product_meta -%}
+
+  <div class="form__actions">
+    <conversion-tracking :product="product" inline-template>
+      <quick-add :product="product" @product-added="trackConversion" inline-template>
+        {%- render 'vue-quick-add' -%}
+      </quick-add>
+    </conversion-tracking>
+  </div>
+{% endform %}

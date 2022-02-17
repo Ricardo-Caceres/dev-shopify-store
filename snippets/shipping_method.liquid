@@ -1,0 +1,16 @@
+{%- comment -%}
+
+Shipping method renderer.
+
+Objects Referenced:
+ • shipping_method https://help.shopify.com/en/themes/liquid/objects/shipping_method
+
+{%- endcomment -%}
+
+<div class="shipping-method">
+  <span class="shipping-method__label">
+    {{ 'customer.order.shipping' | t }}
+    <span class="shipping-method__title">{{ shipping_method.title }}</span>
+  </span>
+  <span class="shipping-method__price">{{ shipping_method.price | money }}</span>
+</div>

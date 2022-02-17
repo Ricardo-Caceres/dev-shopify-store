@@ -1,0 +1,30 @@
+<article class="product-tile product-tile--featured" :class="{
+    'availability--in-stock': product.available,
+    'availability--out-of-stock': !product.available,
+    'price--sale': product.compare_at_price_min > product.price_min,
+    'price--regular': product.compare_at_price_min <= product.price_min,
+    'price--varies': product.price_varies,
+    'price--same': !product.price_varies
+  }"
+  :data-insights-object-id="product.objectID"
+  :data-insights-position="index"
+  :data-insights-query-id="queryID"
+  :data-insights-index="algoliaIndexName"
+>
+  <div class="product-tile__gallery">
+    <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails">
+      <responsive-image
+        v-if="product.featured_image"
+        :image-data="{ ...product.featured_image, width: 2048 }"
+        max-size="500x500"
+        crop="center"
+      ></responsive-image>
+      <span v-else>
+        {{ 'product-1' | placeholder_svg_tag }}
+      </span>
+      <div v-if="newProduct" class="badge badge--new-product"><span class="badge__name">{{ 'products.product_details.badges.new' | t }}</span></div>
+      <div v-if="badge" class="badge" :class="`badge--${ $options.filters.handleize(badge) }`"><span class="badge__name" v-text="badge"></span></div>
+    </a>
+  </div>
+  {% render 'vue-product-tile__footer' %}
+</article>

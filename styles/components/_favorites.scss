@@ -1,0 +1,39 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.favorite {
+  &__action {
+    align-items: center;
+    display: inline-flex;
+    justify-content: center;
+    cursor: pointer;
+
+    &--button {
+      border: 0;
+      background: none;
+      padding: 0;
+    }
+
+    &:disabled {
+      color: $color-text;
+    }
+  }
+
+  &__icon {
+    display: inline-block;
+    height: 2rem;
+    width: 2rem;
+    margin-right: .5rem;
+
+    &.favorite--is-favorite {
+      svg {
+        fill: $color-accent;
+      }
+    }
+  }
+
+  &__text {
+    font-size: 1rem;
+    font-weight: 300;
+    text-decoration: underline;
+  }
+}

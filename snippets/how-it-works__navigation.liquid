@@ -1,0 +1,55 @@
+<aside class="how-it-works-navigation js-how-it-works-menu">
+  <button class="how-it-works-navigation__header js-how-it-works-header js-how-it-works-menu-toggle">
+    <ul class="how-it-works-navigation__items js-how-it-works-header-treadmill">
+      <li class="how-it-works-navigation__item" data-nav-item="shipping">{{ 'hiw.navigation.shipping' | t }}</li>
+      <li class="how-it-works-navigation__item" data-nav-item="delivery">{{ 'hiw.navigation.delivery' | t }}</li>
+      <li class="how-it-works-navigation__item" data-nav-item="enjoy">{{ 'hiw.navigation.enjoy' | t }}</li>
+      <li class="how-it-works-navigation__item" data-nav-item="membership">{{ 'hiw.navigation.membership' | t }}</li>
+    </ul>
+    <span class="how-it-works-navigation__toggle-open">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="33" viewBox="0 0 32 33">
+        <g fill="none" fill-rule="evenodd" stroke="#3D3935">
+          <path d="M20 15L12 22.805 20 31" transform="translate(0 .5) rotate(-90 16 23)"/>
+          <path d="M20 1L12 8.805 20 17" transform="translate(0 .5) matrix(0 1 1 0 7 -7)"/>
+        </g>
+      </svg>
+    </span>
+    <span class="how-it-works-navigation__toggle-close">
+      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="33" viewBox="0 0 32 33">
+        <g fill="none" fill-rule="evenodd" stroke="#3D3935" stroke-linecap="square">
+          <path d="M8.5 9.5L23.009 24.009" transform="translate(0 .5)"/>
+          <path d="M8.5 9.5L23.009 24.009" transform="translate(0 .5) matrix(-1 0 0 1 32 0)"/>
+        </g>
+      </svg>
+    </span>
+  </button>
+  <nav class="how-it-works-navigation__menu">
+    <ul class="how-it-works-navigation__items">
+      <li>
+        <a class="how-it-works-navigation__item how-it-works-navigation__item--hero js-nav-link" data-nav-item="hero" href="#hero" title="{{ 'hiw.navigation.get_started' | t | escape }}">
+          {{ 'hiw.navigation.get_started' | t }}
+        </a>
+      </li>
+      <li>
+        <a class="how-it-works-navigation__item js-nav-link" data-nav-item="shipping" href="#shipping" title="{{ 'hiw.navigation.shipping' | t escape }}">
+          {{ 'hiw.navigation.shipping' | t }}
+        </a>
+      </li>
+      <li>
+        <a class="how-it-works-navigation__item js-nav-link" data-nav-item="delivery" href="#delivery" title="{{ 'hiw.navigation.delivery' | t | escape }}">
+          {{ 'hiw.navigation.delivery' | t }}
+        </a>
+      </li>
+      <li>
+        <a class="how-it-works-navigation__item js-nav-link" data-nav-item="enjoy" href="#enjoy" title="{{ 'hiw.navigation.enjoy' | t | escape }}">
+          {{ 'hiw.navigation.enjoy' | t }}
+        </a>
+      </li>
+      <li>
+        <a class="how-it-works-navigation__item js-nav-link" data-nav-item="membership" href="#membership" title="{{ 'hiw.navigation.membership' | t | escape }}">
+          {{ 'hiw.navigation.membership' | t }}
+        </a>
+      </li>
+    </ul>
+  </nav>
+</aside>

@@ -1,0 +1,62 @@
+.section--basic {
+  padding: 3.75rem 1.25rem;
+}
+
+/*
+.search-bar {
+  position: relative;
+  box-sizing: border-box;
+  width: 90%;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px 20px 10px;
+  background-color: $color-white;
+
+  .search-box {
+    width: 100%;
+    margin: 0;
+    padding: 0 35px 8px;
+    border: none;
+    border-bottom: 1px solid $color-black;
+  }
+
+  .icon-search {
+    position: absolute;
+    bottom: 15px;
+    left: 23px;
+    font-size: 26px;
+    color: $color-black;
+  }
+}
+
+.hero {
+  background-size: cover;
+  background-position: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 74px;
+
+  @include mq-max($bp-md) {
+    margin-top: 100px;
+  }
+}
+
+.rellax-wrapper {
+  z-index: 10;
+  position: relative;
+}
+
+.section--testimonials {
+  p {
+    font-size: 1.6rem;
+
+    @include mq-min($bp-md) {
+      font-size: 2.4rem;
+    }
+  }
+
+  .tns-outer {
+    width: 100%;
+  }
+}
+*/

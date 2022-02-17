@@ -1,0 +1,87 @@
+{%- comment -%}
+
+Line item renderer.
+Must be included in a table.
+
+Objects Referenced:
+ • order https://help.shopify.com/en/themes/liquid/objects/order
+ • line_item https://help.shopify.com/en/themes/liquid/objects/line_item
+
+{%- endcomment -%}
+
+{%- liquid
+  assign weight_unit = line_item.product.metafields.wildfox.weight_unit
+  assign actual_weight = line_item.id | prepend: 'actual_weight_'
+  assign actual_weight = order.attributes[actual_weight]
+
+  if actual_weight == blank
+    assign min_weight = line_item.product.metafields.wildfox.min_weight
+    assign max_weight = line_item.product.metafields.wildfox.max_weight
+    assign product_weights = '' | split: ''
+    if max_weight != blank
+      assign product_weights = max_weight | concat: product_weights
+    endif
+    if min_weight != blank
+      assign product_weights = min_weight | concat: product_weights
+    endif
+    assign actual_weight = product_weights | join: ' - '
+  endif
+
+  assign legacy_local_membership = 'wild-fork-unlimited-local-membership'
+  assign legacy_ground_membership = 'wild-fork-unlimited-ground-membership'
+
+  capture membership_products
+    echo legacy_local_membership,
+    echo legacy_ground_membership,
+    echo settings.subscription_product_monthly_prod,
+    echo settings.subscription_product_yearly_prod,
+    echo settings.subscription_product_monthly_dev,
+    echo settings.subscription_product_yearly_dev,
+  endcapture
+
+  if membership_products contains line_item.product.handle
+    assign is_membership_product = true
+  endif
+-%}
+
+<div class="flex-tr">
+  <div class="flex-td">
+    <a href="{{ line_item.url }}" class="list-item-link" title="{{ line_item.title }}">
+      {{ line_item.image | img_url: '100x100', crop: 'center' | img_tag }}
+    </a>
+  </div>
+  <div class="flex-td">
+    <p>
+      <a href="{{ line_item.url }}" class="list-item-link">
+        <span class="title">{{ line_item.product.title | default: line_item.title }}</span>
+      </a>
+      {%- unless is_membership_product -%}
+        <br>{{ actual_weight | append: ' ' | append: weight_unit | downcase }}
+      {%- endunless -%}
+    </p>
+  </div>
+  {%- unless is_membership_product -%}
+    <div class="flex-td one-sixth">
+      <p class="uppercase">{{ 'customer.order.quantity' | t }}: {{ line_item.quantity }}</p>
+    </div>
+  {%- endunless -%}
+  <div class="flex-td one-sixth">
+    {%- assign actual_price = line_item.id | prepend: 'actual_price_' -%}
+    {%- assign actual_price = order.attributes[actual_price] -%}
+    {%- if actual_price -%}
+      <p><span>{{ actual_price | times: 100 | money }}</span></p>
+    {%- else -%}
+      <p><span v-text="getLatestItemPrice('{{ line_item.variant.id }}', '{{ line_item.variant.price }}')"></span></p>
+    {%- endif -%}
+  </div>
+  <div class="flex-td fill align-right">
+    {% render 'line_item--form' with line_item: line_item, is_membership_product: is_membership_product %}
+
+    {% comment %} TODO: Favorites
+    <button class="account__save-for-later" data-handle="{{ line_item.product.handle }}">
+      <span v-if="false">{{ 'favorite.saved' | t }}<span>
+      <span v-else>{{ 'favorite.save_for_later' | t }}</span>
+    </button>
+     {% endcomment %}
+  </div>
+</div>

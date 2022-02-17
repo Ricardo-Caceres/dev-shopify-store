@@ -1,0 +1,21 @@
+# This workflow will triage pull requests and apply a label based on the
+# branch names.
+#
+# For more information, see:
+# https://github.com/TimonVS/pr-labeler-action/blob/master/README.md
+
+name: PR Labeler
+on:
+  pull_request:
+    types: [opened]
+
+jobs:
+  pr-labeler:
+    runs-on: ubuntu-latest
+    if: ${{ github.actor != 'dependabot[bot]' }}
+    steps:
+      - uses: TimonVS/pr-labeler-action@v3
+        with:
+          configuration-path: .github/labeler.yml # .github/pr-labeler.yml is the default value
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

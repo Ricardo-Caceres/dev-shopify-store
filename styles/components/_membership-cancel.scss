@@ -1,0 +1,60 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.membership-cancel {
+  &__modal {
+    padding: 3rem;
+  }
+
+  &__notice,
+  &__success,
+  &__error {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  &__notice,
+  &__success-notice {
+    color: $color-accent-prime;
+  }
+
+  &__success {
+    color: $color-success;
+    margin-bottom: 1rem;
+  }
+
+  &__success-notice {
+    margin: 0;
+    font-weight: 400;
+    font-size: 1rem;
+  }
+
+  &__error {
+    color: $color-error;
+  }
+
+  &__confirm,
+  &__decline {
+    width: 12rem;
+    font-size: 0.875rem;
+    border-radius: 5px;
+    margin-top: 3rem;
+  }
+
+  &__confirm {
+    background: $color-greyish-brown-dark;
+
+    &:hover {
+      background: lighten($color-greyish-brown-dark, 20%);
+    }
+  }
+
+  &__decline {
+    background: $color-accent-prime;
+    border-color: $color-accent-prime;
+    margin-bottom: 0.5rem;
+
+    &:hover {
+      background: darken($color-accent-prime, 10%);
+    }
+  }
+}

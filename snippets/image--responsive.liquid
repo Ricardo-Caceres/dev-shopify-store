@@ -1,0 +1,90 @@
+{%- comment -%}
+    It creates a style tag and it restricts an image from growing larger than its max resolution.
+
+    Dependencies:
+    - Lazysizes plugin (https://github.com/aFarkas/lazysizes) which enable responsive image with faster load time and better performance.
+    - Lazysizes Responsive Images as a Service (https://github.com/aFarkas/lazysizes/tree/gh-pages/plugins/rias) To load the correct image size with our CDN
+    - Lazysizes Bgset (https://github.com/aFarkas/lazysizes/tree/gh-pages/plugins/bgset) To use responsive images on background-image (CSS)
+
+    Accepts:
+    - image: {Object} image object
+    - alt_text: {String} image alt text, default image.alt
+    - image_class: {String} class name of the <img />
+    - image_attributes: {String} additional HTML attributes of the <img />
+    - wrapper_class: {String} class name of the <div> wrapper
+    - wrapper_attributes: {String} additional HTML attributes of the <div> wrapper
+    - max_size: {String} width x height maximum image dimensions
+    - crop: {String} area to crop
+    - sizes: {String} comma-separated list of sizes, default settings.responsive_sizes
+    - lqip: {Boolean} whether to display a low quality image placeholder, default true
+    - lqip_size: {String} width x height low quality image placeholder dimensions, default 420x
+    - modern: {Boolean} whether to use the modern transparent srcset pattern, default true
+
+    Usage:
+    In your liquid template file, copy the following line
+    - {% render 'responsive-image' with featured_image as image, image_class: 'css-class', wrapper_class: 'wrapper-css-class' %}
+{%- endcomment -%}
+
+{%- liquid
+if crop != blank
+  assign img_url = image | img_url: '1x1', crop: crop | replace: '_1x1_crop', '_{width}x{height}_crop'
+else
+  assign img_url = image | img_url: '1x1' | replace: '_1x1.', '_{width}x{height}.'
+endif
+assign img_alt = alt_text | default: image.alt
+assign aspect_ratio = image.aspect_ratio
+
+assign max_sizes = max_size | split: 'x'
+assign max_width = max_sizes[0] | default: image.width | times: 1.0
+assign max_height = max_sizes[1] | default: image.height | times: 1.0
+assign object_position = crop | default: 'left'
+assign object_fit = 'contain'
+if crop != blank and max_sizes[0] != blank and max_sizes[1] != blank
+  assign aspect_ratio = max_width | divided_by: max_height
+  assign object_fit = 'cover'
+endif
+
+assign responsive_sizes = sizes | default: settings.responsive_sizes | split: ','
+assign image_widths = max_width | split: ','
+for width in responsive_sizes reversed
+  assign width_num = width | plus: 0 | round
+  if max_width < width_num
+    continue
+  endif
+  assign image_widths = width_num | concat: image_widths
+endfor
+
+assign lqip_size = lqip_size | default: '360x'
+assign lqip = lqip | default: true, allow_false: true
+assign modern = modern | default: true, allow_false: true
+assign transparent_pixel = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
+-%}
+<div class="responsive-image {{ wrapper_class }}"
+  style="
+    --aspect-ratio: {{- 100 | divided_by: aspect_ratio -}}%;
+    --max-height: {{- max_height -}}px;
+    --max-width: {{- max_width -}}px;
+    --object-fit: {{- object_fit -}};
+    --object-position: {{- object_position -}};
+  "
+  {{ wrapper_attributes }}
+>
+  <img
+    class="responsive-image__image lazyload {{ image_class }}"
+    {% if lqip -%}
+      src="{{ image | img_url: lqip_size }}"
+      {% if modern -%}
+        srcset="{{ transparent_pixel }}"
+      {%- endif %}
+    {%- else -%}
+      src="{{ transparent_pixel }}"
+    {%- endif %}
+    data-src="{{ img_url }}"
+    data-widths="[{{ image_widths | join: ',' }}]"
+    data-aspectratio="{{ aspect_ratio }}"
+    data-sizes="auto"
+    tabindex="-1"
+    alt="{{ img_alt | escape }}"
+    {{ image_attributes }}
+  >
+</div>

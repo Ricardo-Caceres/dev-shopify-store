@@ -1,0 +1,16 @@
+<script type="x-template" id="account-section">
+  <section
+    class="account-section"
+    :class="`account-section--${sectionId}`"
+    :id="sectionId"
+  >
+    <header class="account-section__header">
+      <h1 class="account-section__title">
+        <slot name="title"></slot>
+      </h1>
+    </header>
+    <main class="account-section__main">
+      <slot></slot>
+    </main>
+  </section>
+</script>

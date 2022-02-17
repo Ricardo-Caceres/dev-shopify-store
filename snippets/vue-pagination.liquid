@@ -1,0 +1,69 @@
+<script type="text/x-template" id="vue-pagination">
+  <div class="paginate">
+    <slot :paginatedContent="paginatedContent" :currentOffset="currentOffset"></slot>
+    <div class="paginate__actions" v-if="loadMore">
+      <button
+        type="button"
+        class="action action--secondary action--load-more"
+        v-show="!isLastPage"
+        @click="next"
+      >
+        {{- 'general.pagination.load_more' | t -}}
+      </button>
+    </div>
+    <div v-else>
+      <div class="pagination" v-if="pages > 1" ref="infiniteThreshold">
+        <button
+          class="pagination__mode"
+          v-if="infiniteEnabled"
+          v-show="isInfinite"
+          @click="infinite = false"
+        >
+          {{- 'general.pagination.paginate' | t -}}
+        </button>
+        <button
+          class="pagination__mode"
+          v-if="infiniteEnabled"
+          v-show="!isInfinite"
+          @click="infinite = true"
+        >
+          {{- 'general.pagination.view_all' | t -}}
+        </button>
+        <span class="pagination__menu" v-show="!isInfinite">
+          <button class="pagination__chevron pagination__chevron--prev"
+            @click="previous"
+            :disabled="isFirstPage"
+          >
+            {%- render 'icons' with 'chevron-left' as icon -%}
+            <span class="pagination__chevron-copy">
+              {{- 'general.pagination.previous' | t -}}
+            </span>
+          </button>
+          <span class="pagination__text">
+            {{- 'general.pagination.page' | t -}}
+          </span>
+          <span class="pagination__dropdown-wrapper">
+            <select
+              class="pagination__dropdown"
+              :value="currentPage"
+              @change="setPage($event.target.value)"
+            >
+              <option v-for="i in pages" :value="i" v-text="i"></option>
+            </select>
+          </span>
+          <span class="pagination__text">
+            {{ 'general.pagination.of' | t }}
+            <span v-text="pages"></span>
+          </span>
+          <button class="pagination__chevron pagination__chevron--next"
+            @click="next"
+            :disabled="isLastPage"
+          >
+            {%- render 'icons' with 'chevron-right' as icon -%}
+            <span class="pagination__chevron-copy">{{ 'general.pagination.next' | t }}</span>
+          </button>
+        </span>
+      </div>
+    </div>
+  </div>
+</script>

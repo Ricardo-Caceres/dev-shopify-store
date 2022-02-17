@@ -1,0 +1,74 @@
+html {
+  box-sizing: border-box;
+}
+
+* {
+  &,
+  &::before,
+  &::after {
+    box-sizing: inherit;
+  }
+}
+
+.layout {
+  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+
+  &--no-scroll {
+    overflow: hidden;
+  }
+}
+
+.layout__footer {
+  background: $color-background;
+}
+
+.layout__main {
+  flex-grow: 1;
+  min-height: 80vh;
+
+  @include mq($from: tablet-w) {
+    min-height: 50vh;
+  }
+}
+
+.layout--sidebar {
+  .layout__grid {
+    @include mq($from: tablet-w) {
+      display: grid;
+      grid-template:
+      'sidebar main' 1fr
+      'sidebar footer'
+      / 22.125em auto;
+    }
+  }
+
+  .layout__sidebar {
+    grid-area: sidebar;
+
+    @include mq($from: tablet-w) {
+      background: $color-background-sidebar;
+      color: $color-text-light;
+      padding: 3rem 1.25rem;
+    }
+  }
+
+  .layout__main {
+    grid-area: main;
+  }
+
+  .layout__footer {
+    grid-area: footer;
+  }
+
+  .account {
+    display: contents;
+  }
+}
+
+.no-scroll {
+  overflow: hidden;
+}

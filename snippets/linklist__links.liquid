@@ -1,0 +1,18 @@
+{%- comment -%}
+
+Default link list level renderer.
+Initially called by a link list, it is also used by each link with levels.
+
+Objects Referenced:
+ • link https://help.shopify.com/en/themes/liquid/objects/link
+ • linklist https://help.shopify.com/en/themes/liquid/objects/linklist
+
+{%- endcomment -%}
+
+{%- assign level = level | plus: 1 -%}
+
+<ul class="linklist__links linklist__links--level{{ level }}">
+  {% render 'link' for links as link, level: level %}
+</ul>
+
+{%- assign level = level | minus: 1 -%}

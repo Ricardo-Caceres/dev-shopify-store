@@ -1,0 +1,66 @@
+/* stylelint-disable selector-max-class */
+/* stylelint-disable selector-max-combinators */
+
+.price {
+  font-weight: 500;
+
+  &--regular {
+    .price--compare-at,
+    .price__label--sale {
+      display: none;
+    }
+  }
+
+  &--sale {
+    .price__label--regular {
+      display: none;
+    }
+  }
+}
+
+.price__label {
+  @include visuallyhidden;
+}
+
+.price__value {
+  display: block;
+  font-size: 1.3125rem;
+
+  .price--sale .price--final & {
+    color: $color-accent;
+  }
+
+  .price--compare-at & {
+    text-decoration: line-through;
+  }
+
+  .price--per-unit & {
+    font-size: 1rem;
+
+    @include mq($from: tablet-w) {
+      display: inline;
+    }
+
+    &::before {
+      content: '(';
+    }
+
+    &::after {
+      content: ')';
+    }
+  }
+}
+
+.price__units {
+  display: block;
+
+  .price--per-unit & {
+    @include mq($from: tablet-w) {
+      display: inline;
+
+      &::after {
+        content: ' | ';
+      }
+    }
+  }
+}

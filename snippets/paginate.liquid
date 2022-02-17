@@ -1,0 +1,33 @@
+{%- comment -%}
+
+Default pagination.
+
+Objects Referenced:
+ • paginate https://help.shopify.com/en/themes/liquid/objects/paginate
+ • part     https://help.shopify.com/en/themes/liquid/objects/part
+
+{%- endcomment -%}
+
+{% if paginate.pages > 1 %}
+  <div class="pagination">
+    {% if paginate.previous %}
+      <span class="part part--previous">
+        <a class="part__link" href="{{ paginate.previous.url }}">{{ 'general.pagination.previous' | t }}</a>
+      </span>
+    {% endif %}
+    {% for part in paginate.parts %}
+      <span class="part {% if part.title == paginate.current_page %}part--current{% endif %}">
+        {% if part.is_link %}
+          <a class="part__link" href="{{ part.url }}">{{ part.title }}</a>
+        {% else %}
+          <span class="part__decoration">{{ part.title }}</span>
+        {% endif %}
+      </span>
+    {% endfor %}
+    {% if paginate.next %}
+      <span class="part part--next">
+        <a class="part__link" href="{{ paginate.next.url }}">{{ 'general.pagination.next' | t }}</a>
+      </span>
+    {% endif %}
+  </div>
+{% endif %}

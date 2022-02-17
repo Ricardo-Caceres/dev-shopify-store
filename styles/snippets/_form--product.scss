@@ -1,0 +1,33 @@
+$atc-height: 44px;
+
+.form--product {
+  .form__field {
+    margin: 0;
+  }
+
+  .form__actions {
+    margin-top: auto;
+  }
+
+  .quick-add__atc {
+    min-height: $atc-height;
+  }
+
+  .quantity-selector__input {
+    height: $atc-height;
+    width: 46px;
+  }
+
+  .quantity-selector {
+    justify-content: center;
+  }
+
+  .quantity-selector__button {
+    width: 43px;
+    height: $atc-height;
+  }
+
+  .action--primary {
+    width: 100%;
+  }
+}

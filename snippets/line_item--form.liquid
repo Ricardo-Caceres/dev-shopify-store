@@ -1,0 +1,51 @@
+{%- comment -%}
+
+Line item form renderer.
+
+Objects Referenced:
+ • line_item https://help.shopify.com/en/themes/liquid/objects/line_item
+
+{%- endcomment -%}
+<form id="product-form-{{ line_item.product_id }}" action="/cart/add" method="post" @submit.prevent="reOrderItem"{% if line_item.variant.available %} class="js-can-order"{% endif %}>
+  {%- liquid
+  assign product_meta = line_item.product.metafields.wildfox
+  assign variant_meta = line_item.variant.metafields.wildfox
+
+  assign display_price = line_item.variant.price
+  if product_meta.product_set.display_price != blank
+    assign display_price = product_meta.product_set.display_price
+  elsif product_meta.max_weight != blank
+    assign price_per_unit_cents = product_meta.price_per_unit | times: 100
+    assign display_price = variant_meta.net_weight | times: price_per_unit_cents | round
+  endif
+
+  assign bundle_ids = product_meta.product_set.product_set
+  assign max_quantity = product_meta.max_quantity
+  -%}
+  <input type="hidden" name="id" value="{{ line_item.variant_id }}">
+  <input type="hidden" name="properties[_price]" value="{{ display_price }}">
+  <input type="hidden" name="handle" value="{{ line_item.product.handle }}">
+  <input type="hidden" name="quantity" value="{{ line_item.quantity }}">
+  {% if max_quantity != blank %}
+    <input type="hidden" name="properties[_max_quantity]" value="{{ max_quantity }}">
+  {% endif %}
+  {%- if bundle_ids != blank -%}
+    <input type="hidden" name="properties[_product_set]" value='{{ bundle_ids | json }}'>
+  {%- endif -%}
+
+  {% if membership_products contains line_item.product.handle %}
+    <a :href="membershipPageUrl" class="action action--info">
+        {{ 'products.product.membership_button' | t }}
+    </a>
+  {% else %}
+    <button type="submit" class="action action--primary" {% unless line_item.variant.available %} disabled{% endunless %}>
+      {% if line_item.variant.available %}
+        {{- 'products.product.add_to_cart' | t -}}
+      {% else %}
+        {{- 'products.product.back_soon' | t -}}
+      {% endif %}
+    </button>
+  {% endif %}
+
+</form>
+

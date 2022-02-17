@@ -1,0 +1,189 @@
+{%- comment -%}
+  The Design Styles page is designed to test site wide styles and to act as a resource for developers
+  to browse available stylized components. This page should be updated with site specific styles that
+  are created and populated with other design priorities.
+{%- endcomment -%}
+
+<style>
+pre { overflow: auto; }
+</style>
+
+{%- capture text -%}
+<p>Bacon ipsum dolor amet cupim alcatra tri-tip strip steak pork chop pastrami pig cow. Frankfurter pork loin spare ribs meatloaf, jowl bacon boudin beef capicola. Pork chop meatloaf salami picanha spare ribs chicken ground round strip steak landjaeger burgdoggen turducken tenderloin pastrami rump ham. Burgdoggen swine capicola drumstick cupim shoulder. Sausage corned beef swine beef meatloaf biltong andouille short ribs tail t-bone flank. Cow pork loin alcatra, fatback strip steak flank doner salami. T-bone meatloaf venison cupim tri-tip ribeye jerky.</p>
+{%- endcapture -%}
+
+{%- capture heading1 -%}
+<h1>h1. Heading 1</h1>
+{%- endcapture -%}
+{%- capture heading2 -%}
+<h2>h2. Heading 2</h2>
+{%- endcapture -%}
+{%- capture heading3 -%}
+<h3>h3. Heading 3</h3>
+{%- endcapture -%}
+{%- capture heading4 -%}
+<h4>h4. Heading 4</h4>
+{%- endcapture -%}
+{%- capture heading5 -%}
+<h5>h5. Heading 5</h5>
+{%- endcapture -%}
+{%- capture heading6 -%}
+<h6>h6. Heading 6</h6>
+{%- endcapture -%}
+
+{%- capture form -%}
+<form action="" method="get" class="form">
+  <div class="form__field">
+    <label for="example-text-input">Text Input</label>
+    <input id="example-text-input" type="text" placeholder="Text Here"/>
+  </div>
+  <div class="form__field">
+    <label for="example-email-input">Email Input</label>
+    <input id="example-email-input" type="email" placeholder="Email Here">
+  </div>
+  <div class="form__field">
+    <label for="example-password-input">Password Input</label>
+    <input id="example-password-input" type="password" placeholder="Password Here">
+  </div>
+  <div class="form__field">
+    <label for="example-form-control-select">Select</label>
+    <select id="example-form-control-select">
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option>5</option>
+    </select>
+  </div>
+  <div class="form__field">
+    <label for="example-form-control-textarea1">Example textarea</label>
+    <textarea id="example-form-control-textarea1" rows="3"></textarea>
+  </div>
+  <div class="form__field">
+    <label>
+      <input type="checkbox" value="">
+      Check this out! Example checkbox
+    </label>
+  </div>
+  <div class="form__field">
+    <label>
+      <input type="radio" name="exampleRadios" id="example-radios1" value="option1" checked>
+      Example Radio Button 1
+    </label>
+    <label>
+      <input type="radio" name="exampleRadios" id="example-radios2" value="option2">
+      Example Radio Button 2
+    </label>
+  </div>
+</form>
+{%- endcapture -%}
+
+{%- capture button -%}
+<a href="#" role="button">Link</a>
+<button type="submit">Button</button>
+<input type="button" value="Input">
+<input type="submit" value="Submit">
+<input type="reset" value="Reset">
+{%- endcapture -%}
+
+<article class="page">
+  <h1 class="page__title">{{ page.title }}</h1>
+
+  <nav>
+    <ol>
+      <li><a href="#brand">Brand</a></li>
+      <li><a href="#typography">Typography</a>
+        <ol>
+          <li><a href="#body-text">Body Text</a></li>
+          <li><a href="#typography-colours">Colours</a></li>
+          <li><a href="#headings">Headings</a></li>
+        </ol>
+      </li>
+      <li><a href="#colours">Colour Palette</a></li>
+      <li><a href="#forms">Forms</a>
+        <ol>
+          <li><a href="#form-controls">Form Controls</a></li>
+          <li><a href="#form-validation">Validation States</a></li>
+        </ol>
+      </li>
+      <li><a href="#buttons">Buttons</a></li>
+      <li><a href="#components">Components</a></li>
+      <li><a href="#spacing">Spacing</a></li>
+      <li><a href="#iconography">Iconography</a></li>
+      <li><a href="#imagery">Imagery</a></li>
+      <li><a href="#dos-and-donts">Dos and Don'ts</a></li>
+    </ol>
+  </nav>
+
+  <section>
+    <h2 id="brand">1. Brand</h2>
+  </section>
+
+  <section>
+    <h2 id="typography">2. Typography</h2>
+    <h3 id="body-text">2.1 Body Text</h3>
+    {{ text }}
+    <pre><code>{{ text | escape }}</code></pre>
+    <h3 id="typography-colours">2.2 Colours</h3>
+    <h3 id="headings">2.3 Headings</h3>
+    <section>
+      {{ heading1 }}
+      <pre><code>{{ heading1 | escape }}</code></pre>
+      {{ heading2 }}
+      <pre><code>{{ heading2 | escape }}</code></pre>
+      {{ heading3 }}
+      <pre><code>{{ heading3 | escape }}</code></pre>
+      {{ heading4 }}
+      <pre><code>{{ heading4 | escape }}</code></pre>
+      {{ heading5 }}
+      <pre><code>{{ heading5 | escape }}</code></pre>
+      {{ heading6 }}
+      <pre><code>{{ heading6 | escape }}</code></pre>
+    </section>
+  </section>
+
+  <section>
+    <h2 id="colours">3. Colour Palette</h2>
+  </section>
+
+  <section>
+    <h2 id="forms">4. Forms</h2>
+    <h3 id="form-controls">4.1 Form Controls</h3>
+    {{ form }}
+    <pre><code>{{ form | escape }}</code></pre>
+    <h3 id="form-validation">4.2 Validation States</h3>
+  </section>
+
+  <section>
+    <h2 id="buttons">5. Buttons</h2>
+    {{ button }}
+    <pre><code>{{ button | escape }}</code></pre>
+  </section>
+
+  <section>
+    <h2><a id="components">6. Components</a></h2>
+  </section>
+
+  <section>
+    <h2><a id="spacing">7. Spacing</a></h2>
+  </section>
+
+  <section>
+    <h2><a id="iconography">8. Iconography</a></h2>
+  </section>
+
+  <section>
+    <h2><a id="imagery">9. Imagery</a></h2>
+    {% assign image = collections['all-products'].image %}
+
+    <h3>Static</h3>
+    <img src="{{ image | img_url }}" alt="{{ image.alt }}">
+
+    <h3>Lazy Loaded with srcset</h3>
+    {% render 'image--responsive' with image as image %}
+  </section>
+
+  <section>
+    <h2><a id="dos-and-donts">10. Dos and Don'ts</a></h2>
+  </section>
+</article>

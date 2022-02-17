@@ -1,0 +1,30 @@
+{%- liquid
+  assign window_start_time = order.attributes.window_start_display_time | date: '%l%P'
+  assign window_end_time = order.attributes.window_end_display_time | date: '%l%P'
+-%}
+
+<div class="order__fulfillment">
+  {%- if order.attributes.fulfillment_type == 'in_store_pickup' or order.attributes.fulfillment_type == 'pickup' -%}
+    <span class="icon">{%- render 'icons' with 'pin' as icon -%}</span>
+    <span>{{ 'customer.order.pickup_fulfillment' | t }}</span>
+  {%- else -%}
+    <span class="icon">{%- render 'icons' with 'truck' as icon -%}</span>
+    <span>{{ 'customer.order.delivery_fulfillment' | t }}</span>
+  {%- endif -%}
+  <br>{{ order.attributes.window_start_display_time | date: '%A, %B %-d' }}
+  {%- unless order.attributes.fulfillment_type == 'ground' -%}
+    <br>{{ 'customer.order.delivery_window' | t: window_start: window_start_time, window_end: window_end_time }}
+  {%- endunless -%}
+  {%- liquid
+  assign fulfillments = order.line_items | map: 'fulfillment'
+  assign tracking_numbers = '' | split: ''
+  for fulfillment in fulfillments
+    unless tracking_numbers contains fulfillment.tracking_number
+      assign tracking_numbers = fulfillment.tracking_number | concat: tracking_numbers
+      unless fulfillment.tracking_company == 'Other'
+        render 'fulfillment' with fulfillment as fulfillment
+      endunless
+    endunless
+  endfor
+  -%}
+</div>

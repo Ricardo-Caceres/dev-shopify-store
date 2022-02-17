@@ -1,0 +1,194 @@
+{%- comment -%}
+
+Customer address form.
+
+Documentation: https://help.shopify.com/en/themes/liquid/tags/theme-tags#customer_address
+
+Objects Referenced:
+ • form https://help.shopify.com/en/themes/liquid/objects/form
+
+{%- endcomment -%}
+
+{%- assign form_address = customer.new_address -%}
+{%- assign form_id = form_id | default: 'CustomerAddressForm' -%}
+{%- assign form_class = form_class | prepend: 'form form--customer-address ' -%}
+
+{% form 'customer_address', form_address, id: form_id, class: form_class, ref: 'addressForm' %}
+
+  <h2 class="customer-addresses__subtitle">
+    <span v-if="address.id">
+      {{- 'customer.addresses.edit_address' | t -}}
+    </span>
+    <span v-else>
+      {{- 'customer.addresses.add_new' | t -}}
+    </span>
+  </h2>
+
+  <div data-address="root" ref="addressFields">
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressFirstName' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.first_name' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[first_name]"
+        :value="address.first_name"
+        required
+        v-floating-label
+      >
+    </div>
+
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressLastName' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.last_name' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[last_name]"
+        :value="address.last_name"
+        required
+        v-floating-label
+      >
+    </div>
+
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressCompany' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.company' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[company]"
+        :value="address.company"
+        v-floating-label
+      >
+    </div>
+
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressAddress1' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.address1' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[address1]"
+        :value="address.address1"
+        v-floating-label
+        required
+      >
+    </div>
+
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressAddress2' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.address2' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[address2]"
+        :value="address.address2"
+        v-floating-label
+      >
+    </div>
+
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressCity' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.city' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[city]"
+        :value="address.city"
+        v-floating-label
+        required
+      >
+    </div>
+
+    <div class="form__field form__field--select">
+      {% assign field_id = form_id | append: '-AddressCountry' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.country' | t }}</label>
+      <select
+        id="{{ field_id }}"
+        name="address[country]"
+        class="address-country-option"
+        :data-default="address.country_code"
+        :value="address.country_code"
+        v-floating-label
+        required
+      >
+      </select>
+    </div>
+
+    <div class="form__field form__field--select" id="{{ form_id | append: '-AddressProvinceContainer' }}">
+      {% assign field_id = form_id | append: '-AddressProvince' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.province' | t }}</label>
+      <select
+        id="{{ field_id }}"
+        name="address[province]"
+        :data-default="address.province_code"
+        :value="address.province_code"
+        v-floating-label
+        required
+      >
+      </select>
+    </div>
+
+    <div class="form__field form__field--text">
+      {% assign field_id = form_id | append: '-AddressZip' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.zip' | t }}</label>
+      <input
+        type="text"
+        id="{{ field_id }}"
+        name="address[zip]"
+        autocapitalize="characters"
+        :value="address.zip"
+        v-floating-label
+        maxlength="5"
+        pattern="[0-9]{5}"
+        required
+      >
+    </div>
+
+    <div class="form__field form__field--text form__field--tel">
+      {% assign field_id = form_id | append: '-AddressPhone' %}
+      <label for="{{ field_id }}">{{ 'customer.addresses.phone' | t }}</label>
+      <input
+        type="tel"
+        id="{{ field_id }}"
+        name="address[phone]"
+        :value="address.phone"
+        v-floating-label
+        required
+      >
+    </div>
+  </div>
+
+  <div class="form__field form__field--checkbox">
+    {% assign field_id = form_id | append: '-Default' %}
+    <input
+      type="checkbox"
+      id="{{ field_id }}"
+      name="address[default]"
+      value="1"
+      :value="address.default"
+    >
+    <label for="{{ field_id }}">{{ 'customer.addresses.set_default' | t }}</label>
+  </div>
+
+  <div class="form__actions">
+    <button type="submit" id="{{ form_id }}-Submit" class="action">
+      <span v-if="address.id">
+        {{- 'customer.addresses.update' | t -}}
+      </span>
+      <span v-else>
+        {{- 'customer.addresses.add' | t -}}
+      </span>
+    </button>
+    <p>
+      <a
+        href="{{ routes.account_addresses_url }}"
+        @click.prevent="$emit('cancel')"
+      >
+        {{- 'customer.addresses.cancel' | t -}}
+      </a>
+    </p>
+  </div>
+
+{% endform %}

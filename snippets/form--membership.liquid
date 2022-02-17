@@ -1,0 +1,78 @@
+{%- liquid
+  assign class_name = ' membership-form'
+  if modifier != blank
+    assign class_name = class_name | append: '--' | append: modifier | prepend: class_name
+  endif
+-%}
+
+{%- assign class_name = ' membership-form' -%}
+{%- if modifier != blank -%}
+  {%- assign class_name = class_name | append: '--' | append: modifier | prepend: class_name -%}
+{%- endif -%}
+
+<form class="{{- class_name | lstrip -}}">
+  {%- assign zip_position = '' -%}
+  {%- if modifier == 'stacked' -%}
+    {%- assign zip_position = 'centered' -%}
+  {%- endif -%}
+  <customer-zip-picker inline-template :is-widget-disabled="isWidgetDisabled">
+    {%- render 'customer__zip-picker', modifier: zip_position -%}
+  </customer-zip-picker>
+
+ <fieldset v-show="arePricesSet" class="membership-form__group">
+    <legend class="membership-form__heading">{{ "membership_tiers.form.payment_group_title" | t }}</legend>
+    <div class="membership-form__anchor">
+      <button
+      role="navigation"
+      aria-labelledby="See Benefits"
+      class="membership-form__anchor-btn"
+      @click.prevent="navigateToBenefits"
+      >
+        {{ "membership_tiers.form.see_benefits" | t }}
+        <div class="membership-form__anchor-icon"></div>
+      </button>
+    </div>
+    <div v-for="option in sellingPlanOptionsWithValues" class="membership-form__value">
+      <div class="membership-form__field" :class="{ 'membership-form__field--disabled': option.disabled }">
+        <input
+          :id="option.name"
+          class="membership-form__radio"
+          type="radio"
+          :value="option.name"
+          :name="option.name"
+          v-model="planSelection"
+          :disabled="option.disabled"
+        >
+        <label :for="option.name" v-text="option.displayName"></label>
+      </div>
+      <div>
+        <p class="membership-form__field-info" v-text="option.info"></p>
+      </div>
+    </div>
+    <p
+    v-if="customer.is_legacy_member && isExpiringMember"
+    class="membership-form__notice"
+    >
+      {{ "membership_tiers.form.expiration_notice_prefix" | t }}<span v-text="$options.filters.toFormattedDate(customer.membership_expiration_date)"></span>
+    </p>
+  </fieldset>
+
+  <div class="membership-form__actions">
+      <button
+      role="submit"
+      @click.prevent="selectedPlan"
+      class="action action--tertiary membership-form__submit-btn"
+      :class="{ disabled: isWidgetDisabled }"
+      >
+        <template v-if="customer.is_legacy_member && isExpiringMember">
+          {{ "membership_tiers.form.renew" | t }}
+        </template>
+        <template v-else>
+          {% unless customer %}
+            {{ "membership_tiers.form.subscribe_login_prefix" | t }}
+          {% endunless %}
+          {{ "membership_tiers.form.subscribe" | t }}
+        </template>
+      </button>
+  </div>
+</form>

@@ -1,0 +1,28 @@
+{%- comment -%}
+
+Article tile renderer.
+
+Objects Referenced:
+ • article https://help.shopify.com/en/themes/liquid/objects/article
+
+{%- endcomment -%}
+
+<article class="article-tile">
+  <a href="{{ article.url }}" class="article-tile__img-link">
+    {% render 'image--responsive' with article.image as image, wrapper_class: 'article-tile__img' %}
+  </a>
+
+  {% if article.metafields.category.rubric != blank %}
+    <p class="article-tile__rubric">{{ article.metafields.category.rubric | append: ':' }}</p>
+  {% endif %}
+
+  <h3 class="article-tile__title">
+    <a href="{{ article.url }}">
+      {{ article.title }}
+    </a>
+  </h3>
+
+  <a href="{{ article.url }}" class="action">
+    {{ 'blogs.article.read_more' | t }}
+  </a>
+</article>

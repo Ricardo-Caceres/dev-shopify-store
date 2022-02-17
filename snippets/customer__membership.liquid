@@ -1,0 +1,54 @@
+<div class="account-section__membership-level">
+  <membership-summary inline-template>
+    {%- render 'membership-summary' -%}
+  </membership-summary>
+</div>
+<hr class="customer-membership__spacer"/>
+<div class="customer-membership">
+  <h2>{{ "membership_tiers.general.membership_id_title" | t }}</h2>
+  <div class="customer-membership__details">
+    <div class="customer-membership__qr-code">
+      <qr-code value="{{ customer.metafields.wildfox.qr_mapping_id }}"></qr-code>
+      <div class="customer-membership__qr-message">{{ 'customer.membership.qr_message' | t }}</div>
+    </div>
+    <div class="customer-membership__wallet">
+      {% if customer.metafields.wildfox.google_wallet_pass %}
+        <div class="customer-membership__card customer-membership__card--google">
+          <a
+            href="https://pay.google.com/gp/v/save/{{ customer.metafields.wildfox.google_wallet_pass }}"
+            class="customer-membership__paylink customer-membership__paylink--google"
+            target="_blank"
+          >
+            <img src="{{ 'google-pay.png' | asset_url }}" alt="Google Pay">
+          </a>
+        </div>
+      {% endif %}
+
+      {% if customer.metafields.wildfox.apple_wallet_pass %}
+        <div class="customer-membership__card customer-membership__card--google">
+          <a
+            href="{{ customer.metafields.wildfox.apple_wallet_pass }}"
+            class="customer-membership__paylink customer-membership__paylink--apple"
+            target="_blank"
+          >
+            <img src="{{ 'apple-wallet.svg' | asset_url }}" alt="Apple Wallet">
+          </a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<hr class="customer-membership__spacer">
+
+<div class="customer-membership__tiers" id="membershipwidget">
+  <membership-widget inline-template>
+    {% render 'membership-tiers__widget' %}
+  </membership-widget>
+  {% section 'membership-tiers__table' %}
+</div>
+
+<h2 class="customer-membership__questions">
+  {{- 'customer.membership.have_questions' | t -}}
+</h2>
+<a href="/pages/membership-tiers" class="action action--tertiary">{{ 'customer.membership.learn_more' | t }}</a>

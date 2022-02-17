@@ -1,0 +1,24 @@
+{%- comment -%}
+
+Default cart template.
+
+Documentation: https://help.shopify.com/en/themes/development/templates/cart-liquid
+
+Objects Referenced:
+ • cart https://help.shopify.com/en/themes/liquid/objects/cart
+
+{%- endcomment -%}
+
+<article class="{% render 'cart__classes' %}" data-vue="cart">
+  <h1 class="cart__title{% if cart.item_count == 0 %} cart--center-title{% endif %}">{{ 'cart.general.title' | t }}</h1>
+  <div v-if="cart.item_count > 0" {% if cart.item_count == 0 %}v-cloak{% endif %}>
+    <cart-form :cart="cart" inline-template>
+      {% render 'cart__form' %}
+    </cart-form>
+  </div>
+  <div class="cart__empty" v-else {% if cart.item_count > 0 %}v-cloak{% endif %}>
+    <p class="cart__empty-message">{{ 'cart.general.empty' | t }}</p>
+    <a class="cart__empty-button action action--secondary" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
+  </div>
+  {%- section 'cart_nosto' -%}
+</article>

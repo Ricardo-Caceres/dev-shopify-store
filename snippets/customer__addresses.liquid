@@ -1,0 +1,85 @@
+<div class="customer-addresses">
+  <div class="customer-addresses__list">
+    <div class="customer-address"
+      v-for="address in sortedAddresses"
+    >
+      <div class="customer-address__title">
+        <span v-if="address.default">
+          {{- 'customer.addresses.home_title' | t -}}
+        </span>
+        <span v-else>
+          {{- 'customer.addresses.work_title' | t -}}
+        </span>
+      </div>
+      <div class="customer-address__name">
+        {{ 'customer.addresses.for' | t }}
+        <span class="customer-address__firstname" v-text="address.first_name"></span>
+        <span class="customer-address__lastname" v-text="address.last_name"></span>
+      </div>
+      <div class="customer-address__type" v-if="address.default">
+        {{ 'customer.addresses.default'| t }}
+      </div>
+      <div class="customer-address__address">
+        <p class="address">
+          <span class="address__address1" v-text="address.address1"></span>
+          <br>
+          <span class="address__address2" v-if="address.address2" v-text="address.address2"></span>
+          <br v-if="address.address2">
+          <span class="address__city" v-text="address.city"></span>
+          <span class="address__province" v-text="address.province"></span>
+          <span class="address__zip" v-text="address.zip"></span>
+          <br>
+          <span class="address__country" v-text="address.country_name"></span>
+          <span class="address__phone" v-text="address.phone"></span>
+        </p>
+      </div>
+      <div class="customer-address__actions">
+        <button
+          type="button"
+          class="action action--edit action--primary"
+          @click="addressToEdit = address"
+        >
+          {{ 'customer.addresses.edit'| t }}
+        </button>
+        <button
+          type="button"
+          class="action action--delete action--feature"
+          @click="deleteAddress(address.id)"
+        >
+          {{ 'customer.addresses.delete'| t }}
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="customer-addresses__actions">
+    <button
+      type="button"
+      class="action action--primary"
+      v-if="customer.addresses_count > allAddresses.length"
+      @click="loadMoreAddresses"
+    >
+      {{ 'customer.addresses.load_more'| t }}
+    </button>
+    <button
+      type="button"
+      class="action action--primary"
+      @click="addressToEdit = {}"
+    >
+      {{ 'customer.addresses.add'| t }}
+    </button>
+    <modal
+      v-model="showAddressForm"
+      :can-close="false"
+      v-cloak
+    >
+      <customer-address-form
+        :address="addressToEdit"
+        :locale="locale"
+        @cancel="showAddressForm = false"
+        inline-template
+      >
+        {% render 'vue-form--customer_address' %}
+      </customer-address-form>
+    </modal>
+  </div>
+</div>

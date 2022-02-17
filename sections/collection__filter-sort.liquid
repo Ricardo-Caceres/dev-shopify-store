@@ -1,0 +1,129 @@
+<script>
+  (function(theme) {
+    theme.collection_search_config = {
+      sort_options: [
+        {%- for setting in section.settings -%}
+          {%- if section.settings[setting] -%}
+            {
+              name: {{ setting | prepend: 'collections.sorting.' | t | json }},
+              value: {{ setting  | json }},
+            },
+          {%- endif -%}
+        {%- endfor -%}
+      ],
+      all_facets: [
+        {%- for block in section.blocks -%}
+          {%- liquid
+          case block.type
+          when 'type'
+            assign facet = 'product_type'
+          when 'meta'
+            assign facet = block.settings.key | prepend: '.' | prepend: block.settings.namespace | prepend: 'meta.'
+          endcase
+          -%}
+          {
+            name: {{ facet | json }},
+            position: {{ forloop.index0 | json }},
+            title: {{ block.settings.title | json }},
+            values: {{ block.settings.value | split: ',' | json }},
+          },
+        {%- endfor -%}
+      ]
+    };
+  })(window.theme = window.theme || {});
+</script>
+
+{% schema %}
+  {
+    "name": "Filters",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Sorting"
+      },
+      {
+        "id": "manual",
+        "type": "checkbox",
+        "label": "Featured",
+        "default": true
+      },
+      {
+        "id": "best-selling",
+        "type": "checkbox",
+        "label": "Best selling",
+        "default": true
+      },
+      {
+        "id": "title-ascending",
+        "type": "checkbox",
+        "label": "Alphabetically, A-Z",
+        "default": true
+      },
+      {
+        "id": "title-descending",
+        "type": "checkbox",
+        "label": "Alphabetically, Z-A",
+        "default": true
+      },
+      {
+        "id": "price-ascending",
+        "type": "checkbox",
+        "label": "Price, low to high",
+        "default": false
+      },
+      {
+        "id": "price-descending",
+        "type": "checkbox",
+        "label": "Price, high to low",
+        "default": true
+      },
+      {
+        "id": "created-ascending",
+        "type": "checkbox",
+        "label": "Date, old to new<",
+        "default": false
+      },
+      {
+        "id": "created-descending",
+        "type": "checkbox",
+        "label": "Date, new to old",
+        "default": false
+      }
+    ],
+    "blocks": [
+      {
+        "type": "meta",
+        "name": "Metafield",
+        "settings": [
+          {
+            "type": "text",
+            "label": "Filter Name",
+            "id": "title"
+          },
+          {
+            "type": "text",
+            "label": "Metafield Namespace",
+            "id": "namespace"
+          },
+          {
+            "type": "text",
+            "label": "Metafield Key",
+            "id": "key"
+          }
+        ]
+      },
+      {
+        "type": "type",
+        "name": "Type",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "label": "Filter Name",
+            "id": "title"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

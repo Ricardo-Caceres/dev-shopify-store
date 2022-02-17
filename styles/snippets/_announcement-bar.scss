@@ -1,0 +1,89 @@
+.announcement-bar {
+  position: relative;
+  z-index: 11; // To be over the toast
+  width: 100%;
+  height: $announcementBarMobileHeight;
+  background-color: $color-red;
+  color: $color-white;
+  font-family: $font-heading;
+  font-size: 12px;
+  line-height: 1;
+  text-transform: uppercase;
+
+  @include mq($from: laptop) {
+    z-index: 1002; // To show the subscription arrow
+    height: $announcementBarDesktopHeight;
+    font-size: 14px;
+  }
+
+  .layout--dismissed-announcement-bar & {
+    display: none;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    font-family: $font-body;
+    color: $color-white;
+  }
+}
+
+.announcement-bar__content {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 1480px;
+  height: 100%;
+  width: 100%;
+  padding: 0 10px;
+
+  @include mq($from: laptop) {
+    padding: 0;
+  }
+}
+
+.announcement-bar__left,
+.announcement-bar__right {
+  display: flex;
+  align-items: center;
+}
+
+.announcement-bar__left {
+  @include mq($from: laptop) {
+    padding-left: 20px;
+  }
+}
+
+.announcement-bar__right {
+  justify-content: flex-end;
+  text-align: right;
+
+  @include mq($until: laptop) {
+    display: none;
+  }
+
+  @include mq($from: laptop) {
+    padding-right: 20px;
+  }
+
+  &--subscription {
+    padding-right: 0;
+  }
+}
+
+.announcement-bar__info-icon {
+  margin-right: 10px;
+  fill: $color-white;
+}
+
+.announcement-bar__close {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  fill: $color-white;
+  transform: translateY(-50%);
+}

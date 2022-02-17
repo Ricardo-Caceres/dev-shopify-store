@@ -1,0 +1,360 @@
+
+{%- liquid
+  if customer.tags contains 'freeship'
+    assign isSubscribed = true
+  endif
+-%}
+
+<div class="shop-by">  
+  <div class="shop-by__links">
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'category' -%}
+        <a class="shop-by__link" href="{{ block.settings.link }}">
+          <span class="shop-by__icon">
+            {%- render 'icons' with block.settings.icon as icon -%}
+          </span>
+          <span class="shop-by__label">
+            {{- block.settings.title -}}
+          </span>
+          <span class="shop-by__label shop-by__label--short">
+            {{- block.settings.title_short -}}
+          </span>
+        </a>
+      {% elsif block.type == 'subscription_button' %}
+        {%- unless isSubscribed -%}
+          <a href="/pages/membership-tiers" class="shop-by__link shop-by__link--subscription">
+            <span class="shop-by__icon">
+              {%- render 'icons' with 'delivery-prime' as icon -%}
+            </span>
+            <span class="shop-by__label">
+              {{- block.settings.title -}}
+            </span>
+            <span class="shop-by__label shop-by__label--short">
+              {{- block.settings.title_short -}}
+            </span>
+          </a>
+        {%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+</div>
+{%- render 'slider__arrows', shop_by: true, disabled_prev: true, disabled_next: false  -%}
+
+{% schema %}
+  {
+    "name": "Shop by Category",
+    "blocks": [
+      {
+        "type": "category",
+        "name": "Category",
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Label"
+          },
+          {
+            "type": "text",
+            "id": "title_short",
+            "label": "Label (Mobile)"
+          },
+          {
+            "type": "url",
+            "id": "link",
+            "label": "Link"
+          },
+          {
+            "type": "select",
+            "id": "icon",
+            "label": "Icon",
+            "options": [
+              {
+                "label": "None",
+                "value": "none"
+              },
+              {
+                "label": "Account",
+                "value": "account"
+              },
+              {
+                "label": "Angus Beef",
+                "value": "angus-beef"
+              },
+              {
+                "label": "Arrow Left",
+                "value": "arrow-left"
+              },
+              {
+                "label": "Arrow Right",
+                "value": "arrow-right"
+              },
+              {
+                "label": "Award",
+                "value": "award"
+              },
+              {
+                "label": "Barbecue",
+                "value": "barbecue"
+              },
+              {
+                "label": "Basket",
+                "value": "basket"
+              },
+              {
+                "label": "Bison",
+                "value": "bison"
+              },
+              {
+                "label": "Book",
+                "value": "book"
+              },
+              {
+                "label": "Cake",
+                "value": "cake"
+              },
+              {
+                "label": "Calories",
+                "value": "calories"
+              },
+              {
+                "label": "Cart",
+                "value": "cart"
+              },
+              {
+                "label": "Chef",
+                "value": "chef"
+              },
+              {
+                "label": "Chevron Down",
+                "value": "chevron-down"
+              },
+              {
+                "label": "Chevron Left",
+                "value": "chevron-left"
+              },
+              {
+                "label": "Chevron Right",
+                "value": "chevron-right"
+              },
+              {
+                "label": "Chevron Up",
+                "value": "chevron-up"
+              },
+              {
+                "label": "Chicken",
+                "value": "chicken"
+              },
+              {
+                "label": "Clock",
+                "value": "clock"
+              },
+              {
+                "label": "Comment",
+                "value": "comment"
+              },
+              {
+                "label": "Dish",
+                "value": "dish"
+              },
+              {
+                "label": "Emu",
+                "value": "emu"
+              },
+              {
+                "label": "Envelope",
+                "value": "envelope"
+              },
+              {
+                "label": "Facebook",
+                "value": "facebook"
+              },
+              {
+                "label": "Filters",
+                "value": "filters"
+              },
+              {
+                "label": "Fish",
+                "value": "fish"
+              },
+              {
+                "label": "Flame Outline",
+                "value": "flame-outline"
+              },
+              {
+                "label": "Flame",
+                "value": "flame"
+              },
+              {
+                "label": "Fruits and Vegetables",
+                "value": "vegetables"
+              },
+              {
+                "label": "Grass",
+                "value": "grass"
+              },
+              {
+                "label": "Hamburger",
+                "value": "hamburger"
+              },
+              {
+                "label": "Heart Outline",
+                "value": "heart-outline"
+              },
+              {
+                "label": "Heart",
+                "value": "heart"
+              },
+              {
+                "label": "Help",
+                "value": "help"
+              },
+              {
+                "label": "Instagram",
+                "value": "instagram"
+              },
+              {
+                "label": "Knife",
+                "value": "knife"
+              },
+              {
+                "label": "Lamb",
+                "value": "lamb"
+              },
+              {
+                "label": "Leaf",
+                "value": "leaf"
+              },
+              {
+                "label": "Location",
+                "value": "location"
+              },
+              {
+                "label": "Mic",
+                "value": "mic"
+              },
+              {
+                "label": "Network",
+                "value": "network"
+              },
+              {
+                "label": "Pin",
+                "value": "pin"
+              },
+              {
+                "label": "Pinterest",
+                "value": "pinterest"
+              },
+              {
+                "label": "Pork",
+                "value": "pork"
+              },
+              {
+                "label": "Pots",
+                "value": "pots"
+              },
+              {
+                "label": "Quote Outline",
+                "value": "quote-outline"
+              },
+              {
+                "label": "Quote",
+                "value": "quote"
+              },
+              {
+                "label": "Sauce",
+                "value": "sauce"
+              },
+              {
+                "label": "Sausage",
+                "value": "sausage"
+              },
+              {
+                "label": "Search",
+                "value": "search"
+              },
+              {
+                "label": "Share",
+                "value": "share"
+              },
+              {
+                "label": "Smoke",
+                "value": "smoke"
+              },
+              {
+                "label": "Steak",
+                "value": "steak"
+              },
+              {
+                "label": "Stove",
+                "value": "stove"
+              },
+              {
+                "label": "Table",
+                "value": "table"
+              },
+              {
+                "label": "Target",
+                "value": "target"
+              },
+              {
+                "label": "Thumbs Up",
+                "value": "thumbs-up"
+              },
+              {
+                "label": "Truck",
+                "value": "truck"
+              },
+              {
+                "label": "Twitter",
+                "value": "twitter"
+              },
+              {
+                "label": "Usda Prime",
+                "value": "usda-prime"
+              },
+              {
+                "label": "Utensils",
+                "value": "utensils"
+              },
+              {
+                "label": "Video",
+                "value": "video"
+              },
+              {
+                "label": "X",
+                "value": "x"
+              },
+              {
+                "label": "Youtube",
+                "value": "youtube"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "subscription_button",
+        "name": "Subscription Button",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Label"
+          },
+          {
+            "type": "text",
+            "id": "title_short",
+            "label": "Label (Mobile)"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Shop by Category",
+        "category": "Sections"
+      }
+    ]
+  }
+{% endschema %}

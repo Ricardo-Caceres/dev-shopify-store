@@ -1,0 +1,195 @@
+.layout__header {
+  display: contents;
+}
+
+.site-header {
+  position: sticky;
+  z-index: 1000;
+  top: 0;
+  background-color: $color-white;
+  font-size: 0.875rem;
+  width: 100%;
+}
+
+.site-header__main {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: $baseMobileHeaderHeight;
+  padding: 1rem 1rem 1em .625rem;
+
+  @include mq($from: laptop) {
+    max-width: 1480px;
+    height: $baseDesktopHeaderHeight;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+}
+
+.site-header__logo {
+
+  @include mq($until: laptop) {
+    margin-right: auto;
+  }
+
+  @include mq($from: laptop) {
+    flex-basis: 9.375rem;
+    min-width: fit-content;
+  }
+}
+
+.site-header__main-item {
+  display: flex;
+  align-items: flex-end;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  min-width: fit-content;
+
+  @include mq($from: laptop) {
+    align-items: center;
+    margin-left: 1rem;
+  }
+
+  svg {
+    height: 1.5625rem;
+    width: 1.5625rem;
+
+    @include mq($from: laptop) {
+      height: 1.875rem;
+      width: 1.875rem;
+    }
+  }
+
+  &--search-trigger {
+    border: 0;
+    background: transparent;
+    padding: 0 .1875rem;
+
+    @include mq($from: laptop) {
+      display: none;
+    }
+  }
+
+  &--search {
+    @include mq($until: laptop) {
+      margin-left: 0;
+    }
+
+    @include mq($from: laptop) {
+      flex-grow: 1;
+    }
+  }
+
+  &--stores {
+    @include mq($until: laptop) {
+      display: none;
+    }
+  }
+
+  &--cart {
+    position: relative;
+
+    &-flame {
+      position: absolute;
+      bottom: -0.4375rem;
+      font-style: normal;
+      right: -1.125rem;
+
+      svg {
+        fill: $color-red;
+        height: 2.3125rem;
+        width: 2.3125rem;
+      }
+
+      &::before {
+        content: attr(data-count);
+          color: $color-white;
+          font-size: 0.625rem;
+          font-style: normal;
+          left: 50%;
+          position: absolute;
+          text-align: center;
+          top: 50%;
+          transform: translateX(-50%) translateY(-50%);
+      }
+    }
+  }
+
+  &--account {
+    @include mq($until: laptop) {
+      display: none;
+    }
+  }
+
+  &--mobile-nav-trigger {
+    @include buttonReset;
+    min-width: fit-content;
+    display: grid;
+    height: 1.5625rem;
+    width: 1.5625rem;
+
+    @include mq($from: laptop) {
+      display: none;
+    }
+  }
+}
+
+.site-header__main-item-label {
+  display: none;
+  line-height: 1.25rem;
+
+  @include mq($from: laptop) {
+    display: inline-block;
+    font-weight: 300;
+    line-height: 1;
+  }
+
+  .site-header__main-item--cart & { // todo CR flag, better solution than overriding this way while keeping code generic?
+    display: inline-block;
+  }
+}
+
+.site-header__account-label {
+  display: flex;
+  flex-direction: column;
+}
+
+.site-header__backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 1001;
+  transition: $transition opacity, $transition visibility;
+
+  &--active {
+    opacity: 1;
+    visibility: visible;
+
+    @include mq($from: laptop) {
+      display: none;
+    }
+  }
+}
+
+.site-header__icon {
+  width: 1.5625rem;
+  height: 1.5625rem;
+}
+
+.site-header__search-fade {
+  &-enter-active,
+  &-leave-active {
+    transition: opacity $transition;
+  }
+
+  &-enter,
+  &-leave-to {
+    opacity: 0;
+  }
+}
