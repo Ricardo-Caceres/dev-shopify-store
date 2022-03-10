@@ -38,7 +38,7 @@
 
     <div class="product-tile__details">
       <div class="product-tile__info">
-        <div class="product-weight" v-if="metafields.net_weight && (!metafields.bundle_product_ids || !metafields.product_set)">
+        <div class="product-weight" v-if="metafields.net_weight && (!metafields.bundle_product_ids && !metafields.product_set)">
           <span>
             <span class="product-portion" v-if="metafields.quantity_units_pieces">
               <span v-text="pieces"></span>
