@@ -1,16 +1,14 @@
-<div>
-  {% include 'account-sidebar' %}
-
-  <div class="account__banner text__medium uppercase js-account-banner is-hidden">{{ 'customer.account.announcement_bar' | prepend: lang_var | t: first_name: customer.first_name }}<span class="account__banner--close js-account-banner-close"></span></div>
-
-  <div class="account__main">
-    <div class="account__main-container">
-      <!-- Membership Tab -->
-      <section id="membership">
-        {% section 'account__benefits' %}
-        {% section 'account__coming-soon' %}
-        {% section 'account__summary' %}
-      </section>
-    </div>
+<div class="vue-account account-container">
+  <div class="account-banner">
+    {% include 'account-banner' %}
   </div>
+  <div class="account-sidebar">
+    {% include 'account-sidebar' %}
+  </div>
+  <div class="account-main">
+    <section id="membership">
+      {% section 'account__benefits' %}
+      {% section 'account__coming-soon' %}
+      {% section 'account__summary' %}
+    </section>
 </div>
