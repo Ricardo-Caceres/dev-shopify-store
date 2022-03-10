@@ -25,13 +25,10 @@ const normalizeData = (results) => results.hits.map((product) => {
         quantity_units_pieces: pieces,
         weight_unit: weightUnit,
       } = {},
-      // TODO: Once meatme moves forward with the new yotpo reviews config, we will expose
-      // these fields again
-      //
-      // yotpo: {
-      //   reviews_average: reviewsAverage,
-      //   reviews_count: reviewsCount,
-      // } = {},
+      yotpo: {
+        reviews_average: reviewsAverage,
+        reviews_count: reviewsCount,
+      } = {},
     } = {},
     price,
     ...etc
@@ -67,8 +64,8 @@ const normalizeData = (results) => results.hits.map((product) => {
       parseFloat(unitPrice) || (parseFloat(product.price / netWeight)),
     ),
     // product_set: productSet,
-    // reviews_average: reviewsAverage,
-    // reviews_count: reviewsCount,
+    reviews_average: reviewsAverage,
+    reviews_count: reviewsCount,
     subtitle,
     tracking_data: getTrackingData(results),
     variants: [{
