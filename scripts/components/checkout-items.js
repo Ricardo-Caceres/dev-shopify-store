@@ -10,7 +10,7 @@
 
   const methods = {
     isWeightVisible(item) {
-      return item.properties?._net_weight && !JSON.parse(item.properties?._product_set).length
+      return item.properties?._net_weight && !(JSON.parse(item.properties?._product_set).length > 1);
     },
     productPrice(item) {
       return item.properties._display_price || item.final_price;
