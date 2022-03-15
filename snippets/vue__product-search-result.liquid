@@ -45,7 +45,7 @@
             </span>
             <span class="product-weight__label" v-if="metafields.variable_weight === 'true'">{{ "products.product.approximative_short" | t }} </span>
             <span class="product-weight__value" v-text="metafields.net_weight"></span>&nbsp;<span class="product-weight__unit">kg</span>
-          </span v-if="metafields.price_per_unit">
+          </span>
           <span v-if="metafields.variable_weight === 'true'" class="product-weight__price-per-unit">
             <span v-text="price_per_unit"></span>/kg
           </span>
