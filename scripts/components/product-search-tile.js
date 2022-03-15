@@ -220,13 +220,10 @@
       },
       product_bundle() {
         let bundle = [];
-        if (this.metafields.bundle_product_ids) {
+        if (this.metafields.product_set) {
+          bundle = JSON.parse(this.metafields.product_set).product_set;
+        } else if (this.metafields.bundle_product_ids) {
           bundle = JSON.parse(this.metafields.bundle_product_ids);
-        } else {
-          bundle = [{
-            product_id: parseInt(this.hit.id),
-            qty: 1
-          }];
         }
         return bundle;
       },
