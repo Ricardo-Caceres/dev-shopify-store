@@ -176,6 +176,23 @@ function changeActiveTab($tab, $tabMarker) {
       const country = element.querySelector('[name="address[country]"');
       const province = element.querySelector('[name="address[province]"');
       new Shopify.CountryProvinceSelector(country.id, province.id, {});
+
+      /**
+       * Temporary fix for MEAT-983
+       *
+       * We clear shipping address saved in session storage whenever we make any
+       * edits to addresses from account page. Ensures that shipping address is
+       * up to date when going through checkout
+       */
+      element.addEventListener("submit", () => {
+        if (sessionStorage.getItem('checkout_data_shippingAddress')) {
+          try {
+            sessionStorage.removeItem('checkout_data_shippingAddress');
+          } catch(err) {
+            console.warn(err);
+          }
+        }
+      });
     });
   })
 })(jQuery, window.theme = window.theme || {});
