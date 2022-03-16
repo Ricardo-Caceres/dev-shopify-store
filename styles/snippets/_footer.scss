@@ -1,7 +1,8 @@
 .footer {
   background-color: $color-neutral3;
 
-  .template-account & {
+  .template-account &,
+  .template-page--my-membership & {
     @include mq($from: tablet-w) {
       padding-left: $membershipSideSizeTablet;
     }

@@ -79,6 +79,10 @@
 
     &--title {
       margin-top: 0.5rem;
+
+      @include mq($from: tablet, $until: tablet-w) {
+        font-size: 1rem;
+      }
     }
 
     svg {
