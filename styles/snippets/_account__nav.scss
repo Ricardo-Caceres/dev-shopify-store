@@ -13,16 +13,14 @@
   }
 }
 
-.account-nav__dropdown{
+.account-nav__dropdown {
   @include ul--discrete;
 
-  @include mq($until: tablet-w){
+  @include mq($until: tablet-w) {
     &--opened {
       padding-bottom: 1rem;
     }
   }
-
-
 }
 
 .account-nav__chevron {
@@ -34,17 +32,17 @@
   width: 30px;
   transition: transform $transition;
 
-  &--opened{
+  &--opened {
     transform: translateY(0%) rotate(180deg);
   }
 
   svg {
     fill: $color-white;
   }
+
   @include mq($from: tablet-w) {
     visibility: hidden;
   }
-
 }
 
 .account-nav__list {
@@ -53,7 +51,7 @@
 
 .account-nav__item {
   &:nth-child(n + 2) {
-    margin-top: .75rem;
+    margin-top: 0.75rem;
   }
 }
 
@@ -62,10 +60,10 @@
   color: $color-text-light;
   display: flex;
   font-family: $font-heading;
-  font-size: .875rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.875rem;
-  padding-bottom: .625rem;
+  padding-bottom: 0.625rem;
   text-decoration: none;
   text-transform: uppercase;
 
@@ -73,8 +71,7 @@
     font-size: 1.125rem;
   }
 
-  @include mq($from: tablet-w)
-  {
+  @include mq($from: tablet-w) {
     &:focus,
     &:hover,
     &--active {
@@ -82,7 +79,7 @@
     }
   }
 
-  &--selected{
+  &--selected {
     color: $color-text-accent;
     padding: 0.25rem 0;
 
@@ -91,11 +88,10 @@
     }
 
     .account-nav__label {
-      &::after{
+      &::after {
         display: none;
       }
     }
-
   }
 }
 
@@ -103,7 +99,7 @@
   display: inline-block;
   fill: $color-text-light;
   height: 1.875rem;
-  margin-right: .625rem;
+  margin-right: 0.625rem;
   stroke: $color-text-light;
   width: 1.875rem;
 }
@@ -115,7 +111,7 @@
   &::after {
     content: '';
     position: absolute;
-    bottom: -.625rem;
+    bottom: -0.625rem;
     left: 0;
     width: 2.5rem;
     height: 1px;

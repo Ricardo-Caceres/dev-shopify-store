@@ -4,7 +4,7 @@
   padding: 2.188rem 0.938em;
 
   @include mq($from: tablet) {
-    padding: 4.375rem 1.250rem;
+    padding: 4.375rem 1.25rem;
   }
 
   &--single {
@@ -38,7 +38,7 @@
     @include mq($from: tablet) {
       font-size: 1.875rem;
       line-height: 1.39;
-      margin-bottom: 3.750rem;
+      margin-bottom: 3.75rem;
     }
 
     &--no-banner {
@@ -62,7 +62,7 @@
 
     @include mq($from: tablet) {
       grid-template-columns: repeat(2, 1fr);
-      margin-bottom: 6.25rem
+      margin-bottom: 6.25rem;
     }
 
     @include mq($from: laptop) {
@@ -83,7 +83,7 @@
   }
 
   &__cta-link {
-    margin-top: 1.250rem;
+    margin-top: 1.25rem;
     font-size: 0.75rem;
 
     @include mq($from: tablet) {

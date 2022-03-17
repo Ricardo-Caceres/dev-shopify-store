@@ -178,7 +178,8 @@
   &__map-title {
     font-size: 16px;
 
-    strong, &--highlight {
+    strong,
+    &--highlight {
       font-family: $font-heading;
       font-weight: 700;
       text-transform: uppercase;
@@ -336,7 +337,6 @@
   }
 
   &__accordion-detail {
-
     &--map {
       position: relative;
     }
@@ -677,7 +677,6 @@
       &:focus { /* stylelint-disable-line selector-max-specificity */
         background: none;
       }
-
     }
 
     /* stylelint-enable selector-max-combinators */

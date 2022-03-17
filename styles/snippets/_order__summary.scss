@@ -1,31 +1,23 @@
-.order { /* stylelint-disable-line block-no-empty */
-  &--row { /* stylelint-disable-line block-no-empty */
-  }
+.order {
+  &--row {} /* stylelint-disable-line block-no-empty */
 }
 
-.order__name { /* stylelint-disable-line block-no-empty */
+.order__name {} /* stylelint-disable-line block-no-empty */
+
+.order__link {} /* stylelint-disable-line block-no-empty */
+
+.order__date {
+  &--created {} /* stylelint-disable-line block-no-empty */
 }
 
-.order__link { /* stylelint-disable-line block-no-empty */
+.order__status {
+  &--payment {} /* stylelint-disable-line block-no-empty */
+
+  &--fulfillment {} /* stylelint-disable-line block-no-empty */
 }
 
-.order__date { /* stylelint-disable-line block-no-empty */
-
-  &--created { /* stylelint-disable-line block-no-empty */
-  }
-}
-
-.order__status { /* stylelint-disable-line block-no-empty */
-  &--payment { /* stylelint-disable-line block-no-empty */
-  }
-
-  &--fulfillment { /* stylelint-disable-line block-no-empty */
-  }
-}
-
-.order__total { /* stylelint-disable-line block-no-empty */
+.order__total {
   text-align: right;
 
-  &--grand-total { /* stylelint-disable-line block-no-empty */
-  }
+  &--grand-total {} /* stylelint-disable-line block-no-empty */
 }

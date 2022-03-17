@@ -176,7 +176,7 @@
     <div class="section__content" data-vue="slideshow">
       <div class="slider"
         is="tiny-slider"
-        :autoplay="false"
+        :autoplay="true"
         :autoplay-timeout="{{ section.settings.autoplay_speed | times: 1000 }}"
         :controls="{{ section.settings.slider_arrows }}"
         {% if section.settings.slider_arrows -%}

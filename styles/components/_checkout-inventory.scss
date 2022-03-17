@@ -37,9 +37,9 @@
   .item {
     display: grid;
     grid-template:
-        "image title"
-        "image details"
-        "image details";
+      'image title'
+      'image details'
+      'image details';
     grid-gap: 0 0.625em;
     margin: 1em auto;
     max-width: 18.75em;

@@ -79,7 +79,8 @@
   max-width: 25em;
   text-align: center;
 
-  a, p {
+  a,
+  p {
     font-size: inherit;
     text-align: inherit;
   }
@@ -210,7 +211,7 @@
     margin-left: 0.5em;
   }
 
-  .layout--checkout & input[type="checkbox"] { /* stylelint-disable-line selector-max-combinators, selector-max-specificity  */
+  .layout--checkout & input[type='checkbox'] { /* stylelint-disable-line selector-max-combinators, selector-max-specificity  */
     border-color: $color-primary;
   }
 }

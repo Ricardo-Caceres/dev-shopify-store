@@ -1,5 +1,5 @@
 import '../utilities/webpack-path';
-import { disableBodyScroll, clearAllBodyScrollLocks } from 'body-scroll-lock';
+import { disableBodyScroll, clearAllBodyScrollLocks, enableBodyScroll } from 'body-scroll-lock';
 import CartRepository from '../objects/Cart/Repository';
 import CustomerRepository from '../objects/Customer/Repository';
 import TradeAreaHeader from '../components/TradeAreaHeader';
@@ -63,6 +63,13 @@ export default {
         this.$refs.desktopAccountMenuDropdown.style.height = isShown ? `${this.$refs.desktopAccountMenuDropdown.scrollHeight}px` : 0;
       } else {
         this.$refs.mobileAccountMenuDropdown.style.height = isShown ? `${this.$refs.mobileAccountMenuDropdown.scrollHeight}px` : 0;
+      }
+
+      const { accountMenuList } = this.$refs;
+      if (isShown) {
+        disableBodyScroll(accountMenuList);
+      } else {
+        enableBodyScroll(accountMenuList);
       }
     },
     isAnnouncementBarDismissed(isDismissed) {

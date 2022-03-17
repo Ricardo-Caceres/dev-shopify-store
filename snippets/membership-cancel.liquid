@@ -14,9 +14,12 @@
       <div v-if="!cancelSuccessful && !cancelError">
         <p class="membership-cancel__notice">{{ "membership_tiers.cancel.notice" | t }}</p>
         <button @click="closeCancelModal" class="action membership-cancel__decline">{{ "membership_tiers.cancel.decline" | t }}</button>
-        <button @click="cancelMembership" class="action membership-cancel__confirm">
-          <span v-if="cancelInProgress">{{ "membership_tiers.cancel.loading" | t }}</span>
-          <span v-else>{{ "membership_tiers.cancel.confirm" | t }}</span>
+        <button
+          @click="cancelMembership"
+          class="action membership-cancel__confirm loadable"
+          :class="{ 'is-loading': cancelInProgress }"
+         >
+          {{ "membership_tiers.cancel.confirm" | t }}
         </button>
       </div>
       <div v-if="cancelSuccessful">

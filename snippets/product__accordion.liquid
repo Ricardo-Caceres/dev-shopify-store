@@ -1,0 +1,203 @@
+{%- liquid
+assign wildfox_product_fields = product.metafields.wildfox
+assign variant = product.selected_or_first_available_variant
+assign net_weight = variant.metafields.wildfox.net_weight
+assign weight_unit = wildfox_product_fields.weight_unit | default: 'LB'
+assign max_weight = wildfox_product_fields.max_weight
+assign product_weight = net_weight | default: max_weight | minus: 0
+
+assign variable_weight = false
+if max_weight != blank
+  assign variable_weight = true
+endif
+
+assign price_per_unit = wildfox_product_fields.price_per_unit | times: 100
+if product_weight > 0 and variable_weight == false
+  assign price_per_unit = variant.price | divided_by: product_weight
+endif
+
+assign price = product.price
+if product_weight > 0 and variable_weight
+  assign price = net_weight | times: price_per_unit
+endif
+
+assign nutritional_table = product.images | where: 'alt', 'nutritional table' | first
+assign nutritional_alt = product.title | append: ' nutritional facts'
+assign description_title = 'products.product.accordion.description_title' | t
+assign weight_title = 'products.product.accordion.weight_title' | t
+assign nutrition_title = 'products.product.accordion.nutrition_title' | t
+assign recipes_title = 'products.product.accordion.recipes_title' | t
+-%}
+
+{%- capture description_content -%}
+  {%- assign badges = product.metafields.wildfox['product_badges'] | split: ',' -%}
+  {%- assign badge_amount = 0 -%}
+  {%- unless badges == blank -%}
+    <div class="product-badges">
+      {%- for badge in badges -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+          assign badge_title = block.settings.name
+          assign badge_display = false
+          if badge_title != blank or block.settings.badge != blank
+            assign badge_display = true
+          endif
+          -%}
+
+          {%- if block.type == 'badge' and badge == block.settings.metafield and badge_display == true and badge_amount < 3 -%}
+            <div class="product-badge">
+              <div class="product-badge__icon">
+                {%- render 'image--responsive' with block.settings.badge as image, max_size: '96x', alt_text: block.settings.badge.alt -%}
+              </div>
+              <div class="product-badge__name">
+                {{ block.settings.name }}
+              </div>
+            </div>
+            {%- assign badge_amount = badge_amount | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    </div>
+  {%- endunless -%}
+  {{ product.description }}
+{%- endcapture -%}
+
+{%- capture weight_content -%}
+  {{ 'products.product.accordion.weight_description_html' | t }} {{ price | money }} = ({{ price_per_unit | money | append: '/' | append: weight_unit }} X {{ product_weight | append: '&nbsp;' | append: weight_unit }})
+{%- endcapture -%}
+
+{%- capture nutrition_content -%}
+  <span class="product-accordion__subtitle">{{ 'products.product.accordion.nutrition_subtitle' | t }}</span>
+  {{ wildfox_product_fields['ingredients'] }}
+  {%- if nutritional_table -%}
+    <button @click="openNutritionModal" class="product-accordion__nutrition-modal-open" tabindex="0"><i class="attributes__icon">
+      {% render 'icons' with 'table' as icon %}
+    </i>{{ 'products.product.accordion.view_table' | t }}</button>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture recipes_content -%}
+    <div class="product-recipes" data-meta-recipes="{{ product.metafields.wildfox['product_recipes'] }}">
+      <recipes-slider
+        blog-handle="{{ section.settings.recipe_blog_name }}"
+        product-handle="{{ product.handle }}"
+        inline-template
+      >
+        <div class="product-recipes__slider"
+          v-if="blog.articles.length"
+          is="tiny-slider"
+          :controls="true"
+          :controls-container="'{{ section.id | prepend: '#arrows_' }}'"
+          :loop="false"
+          :nav="false"
+          :gutter="16"
+          :touch="true"
+          :responsive="{
+            300: { items: 1.5 },
+            500: { items: 2.5 },
+            600: { items: 2.75 },
+            768: { items: 3 },
+            960: { items: 2 },
+            1000: { items: 2.25 },
+            1100: { items: 2.75 },
+            1200: { items: 3.15 }
+          }"
+        >
+          <recipe
+            v-for="recipe in blog.articles"
+            :key="recipe.handle"
+            :recipe="recipe"
+            :blog="blog"
+          >
+          </recipe>
+        </div>
+      </recipes-slider>
+      {%- render 'slider__arrows', id: section.id -%}
+    </div>
+  {%- assign tips = product.metafields.wildfox['cooking_methods'] | split: ',' -%}
+  {%- capture product_tips -%}
+    {%- for tip in tips -%}
+      {%- assign tip_label = tip | split: ' -' -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'icon' -%}
+          {%- if tip_label[0] == block.settings.icon_value -%}
+            <div class="cooking-method">
+              <div class="cooking-method__icon">
+                {% render 'image--responsive' with block.settings.icon as image, max_size: '24x', alt_text: '', image_attributes: 'role="presentation" aria-hidden="true"' %}
+              </div>
+              <div class="cooking-method__time">
+                {{ tip }}
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- unless product_tips == blank -%}
+    <div class="cooking-methods">
+      <div class="cooking-methods__subtitle">
+        {{ 'products.product.accordion.recipes_subtitle' | t }}
+      </div>
+      {{ product_tips }}
+    </div>
+  {%- endunless -%}
+  {%- assign video_url = product.metafields.wildfox['product_video'] -%}
+  {%- if video_url contains '?' and video_url != blank -%}
+    {%- assign video_url = video_url | append: '&rel=0' -%}
+  {%- elsif video_url != blank -%}
+    {%- assign video_url = video_url | append: '?rel=0' -%}
+  {%- endif -%}
+  <div class="recipe-buttons">
+    <a href="{{ blogs.recipes.url }}" class="product-recipe__button">{%- render 'icons' with 'cook-book' as icon -%} {{ 'products.product.accordion.all_recipes' | t }}</a>
+    {%- unless video_url == blank -%}
+      <button @click="openVideoModal" class="action action--tertiary product-video__button">
+        {%- render 'icons' with 'play' as icon -%} {{ 'products.product.accordion.recipes_video_button' | t }}
+      </button>
+    {%- endunless -%}
+  </div>
+{%- endcapture -%}
+
+
+{% if product.description %}
+  {%- render 'product__accordion-item', accordion_title: description_title, accordion_content: description_content, accordion_class: 'accordion_description', accordion_ref: 'accordion_description' -%}
+{% endif %}
+
+{% if variable_weight == true %}
+  {%- render 'product__accordion-item', accordion_title: weight_title, accordion_content: weight_content, accordion_class: 'accordion_variable_weight', accordion_ref: 'accordion_variable_weight' -%}
+{% endif %}
+
+{% if wildfox_product_fields['ingredients'] != blank %}
+  {%- render 'product__accordion-item', accordion_title: nutrition_title, accordion_content: nutrition_content -%}
+{% endif %}
+
+{% if recipes_content != blank %}
+  {%- render 'product__accordion-item', accordion_title: recipes_title, accordion_content: recipes_content -%}
+{% endif %}
+
+<modal
+:can-close="true"
+:bg-close="true"
+v-cloak
+v-model="isNutritionModalOpen"
+>
+  {% render 'image--responsive' with nutritional_table as image, max_size: '400x', alt_text: nutritional_alt %}
+</modal>
+
+{%- unless video_url == blank -%}
+  <modal
+    :can-close="true"
+    :bg-close="true"
+    v-cloak
+    class="product-video__container"
+    v-model="isVideoModalOpen"
+  >
+    <div class="product-video__modal">
+      <iframe src="https://www.youtube.com/embed/{{ video_url }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" class="product-video" title="Cooking Tip" allowfullscreen></iframe>
+    </div>
+  </modal>
+{%- endunless -%}
+
+<script type="text/x-template" id="recipe-tile">
+  {% render 'vue-recipe' %}
+</script>

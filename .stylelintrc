@@ -1,17 +1,9 @@
 {
-  "extends": ["stylelint-config-shopify/prettier"],
+  "extends": ["@shopify/stylelint-plugin"],
   "rules": {
-    "prettier/prettier": null,
     "selector-class-pattern": null,
     "color-no-hex": null,
     "declaration-no-important": null,
-    "order/order": ["custom-properties", "declarations"],
-    "rule-empty-line-before": [
-      "always",
-      {
-        "ignore": ["first-nested"]
-      }
-    ],
     "selector-no-qualifying-type": [
       true,
       {
@@ -21,7 +13,7 @@
     "selector-type-no-unknown": [
       true,
       {
-        ignoreTypes: ["model-viewer"]
+        "ignoreTypes": ["model-viewer"]
       }
     ],
     "max-nesting-depth": [
@@ -32,6 +24,6 @@
       }
     ],
     "scss/selector-no-union-class-name": null,
-    "scss/at-import-no-partial-leading-underscore": null,
+    "scss/at-import-no-partial-leading-underscore": null
   }
 }

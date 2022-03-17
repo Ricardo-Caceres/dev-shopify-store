@@ -161,8 +161,7 @@
         "closest": "Your Closest Store is",
         "open": "Open today: ",
         "store_details": "Store details",
-        "note": "7 locations in South Florida",
-        "find_store": "Find a store",
+        "see_locations": "See our locations",
         "how_pickup_works": "See how pickup works",
         "how_pickup_works_button_mobile": "How pickup works",
         "slides": {
@@ -179,13 +178,16 @@
         "next_day_title": "Next Day Delivery",
         "two_days_title": "Two Day Delivery",
         "free_delivery": "Free delivery",
-        "for_members": "for Wild Fork Unlimited Members",
+        "for_members": "on all orders over $35 for Wild Fork Unlimited Members.*",
         "local_price": "$4.95",
         "one_day_price": "$9.95",
-        "other_price": "$14.95",
-        "for_others": "for guests \/ non-members",
+        "other_price": "$14.95 - $19.95",
+        "for_others": "for non-members ($35 order minimum).",
         "minimum_order_price": "$35 local\/ $50 national",
         "mimimum_order": "minimum order",
+        "first_time_customers": "First-time customers",
+        "first_time_customers_free_shipping": " get FREE SHIPPING on their first order. No code needed; free shipping will be applied automatically at checkout.",
+        "membership_note_air_delivery": "*Membership is not available for air delivery customers.",
         "order_by": "Order by",
         "get_it": "Get it",
         "schedule": "Scheduled delivery 7 days a week, 4 time slots per day",
@@ -204,10 +206,10 @@
           "order_by": "Order by 5 PM to get it",
           "next_day": "next day",
           "two_days": "in two days",
-          "availability": "Delivery available Tuesday to Saturday.*.",
+          "availability": "Delivery available Tuesday to Saturday.**",
           "availability_other": "Or when it’s most convenient",
           "availability_shedule": "Scheduled delivery 7 days a week, 4 time slots per day",
-          "availability_saturday": "*Saturday delivery subject to availability by area.",
+          "availability_saturday": "**Saturday delivery subject to availability by area.",
           "availability_same_day": "Same day delivery available in certain locations"
         },
         "map_button": {
@@ -219,9 +221,9 @@
           "zone": "Delivery zone map"
         },
         "map": {
-          "title": "Free for Wild Fork Unlimited Members",
-          "membership_member": "Membership is $29",
-          "membership_non_member": "*9.95 for guests\/non-members",
+          "title": "Free shipping on all orders over $35 with Wild Fork Unlimited",
+          "membership_member": "Membership is $29*",
+          "membership_non_member": "$9.95 - $19.95 for non-members",
           "button": "Join for Free"
         }
       },
@@ -303,8 +305,8 @@
     },
     "membership": {
       "pre_title": "Wild fork unlimited",
-      "title": "Free shipping on all orders",
-      "text_html": "From $2.50 per month, get unlimited free delivery all year.<br>Plus get exclusive recipes, promos and more.",
+      "title": "Free Shipping on All Orders Over $35",
+      "text_html": "From $2.50 per month, get unlimited free delivery on orders over $35 all year.<br>Plus get exclusive recipes, promos and more.",
       "button": "Learn More",
       "button_link": "\/pages\/membership-tiers"
     },
@@ -366,19 +368,10 @@
       "description": "Free Unlimited Delivery"
     },
     "validation": {
-      "unavailable": {
-        "one": "1 item is no longer available",
-        "other": "{n} items are no longer available"
-      },
-      "removed": {
-        "one": "It has been removed from the basket.",
-        "other": "They have been removed from the basket."
-      },
+      "unavailable": "Oh no! Looks like this item is temporarily out of stock | Oh no! Looks like these items are temporarily out of stock",
+      "removed": "It has been removed from the basket. | They have been removed from the basket.",
       "updated": "Your subtotal has been updated",
-      "item_removed": {
-        "one": "Item Removed",
-        "other": "{n} Items Removed"
-      }
+      "item_removed": "Item Removed | {n} Items Removed"
     }
   },
   "checkout": {
@@ -467,6 +460,22 @@
         "text": "This Zipcode ({zip}) is outside of the shipping range, and doesn’t qualify for free shipping",
         "subtext": "You will be charged for Shipping.",
         "action": "Continue with Shipping Charge"
+      }
+    },
+    "validation": {
+      "unavailable": "Oh no! Looks like this item is temporarily out of stock | Oh no! Looks like these items are temporarily out of stock",
+      "removal": "If you want to continue, we will remove these items from your order.",
+      "pickup": {
+        "ineligible": "The following item is ineligible for pickup",
+        "deliver": "Deliver your order instead for free!",
+        "warning": "Choosing this pickup store will remove items from your order",
+        "remove": "Remove items and pick up at this store",
+        "store": "Choose a different store"
+      },
+      "delivery": {
+        "ineligible": "Zip code {zipcode} is not eligible for Wild Fork Unlimited",
+        "remove": "Remove items and deliver to zip code {zipcode}",
+        "zipcode": "Use a different zip code"
       }
     }
   },
@@ -883,6 +892,20 @@
         "zero": "",
         "one": "{{ quantity }} piece",
         "other": "{{ quantity }} pieces"
+      },
+      "variable_weight_call_out": "The final price of individual products may vary based on weight.",
+      "accordion": {
+        "description_title": "Description",
+        "weight_title": "Variable Weight",
+        "weight_description_html": "The price of individual products may vary based on weight. However, your credit card will only be charged for the actual weight of the product.<br>Price estimate:",
+        "nutrition_title": "Nutrition Info",
+        "nutrition_subtitle": "Ingredients",
+        "view_table": "View Full Table",
+        "all_recipes": "See all recipes",
+        "recipes_title": "Recipes",
+        "recipes_subtitle": "Cooking methods",
+        "recipes_blog": "recipes",
+        "recipes_video_button": "Watch cooking tips"
       }
     },
     "product_details": {

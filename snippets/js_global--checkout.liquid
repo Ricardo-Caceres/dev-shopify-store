@@ -29,6 +29,24 @@
           text: {{ 'checkout.subscription_warning.charge.text' | t | json }}
         }
       },
+      checkout: {
+        validation: {
+          unavailable: "{{ 'checkout.validation.unavailable' | t }}",
+          removal: {{ 'checkout.validation.removal' | t | json }},
+          pickup: {
+            ineligible: {{ 'checkout.validation.pickup.ineligible' | t | json }},
+            deliver: {{ 'checkout.validation.pickup.deliver' | t | json }},
+            warning: {{ 'checkout.validation.pickup.warning' | t | json }},
+            remove: {{ 'checkout.validation.pickup.remove' | t | json }},
+            store: {{ 'checkout.validation.pickup.store' | t | json }}
+          },
+          delivery: {
+            ineligible: {{ 'checkout.validation.delivery.ineligible' | t | json }},
+            remove: {{ 'checkout.validation.delivery.remove' | t | json }},
+            zipcode: {{ 'checkout.validation.delivery.zipcode' | t | json }}
+          }
+        }
+      },
     },
   };
 

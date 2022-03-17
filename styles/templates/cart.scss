@@ -1,5 +1,4 @@
 @import '../common';
-
 @import '../ui/sections';
 @import '../snippets/cart__form';
 @import '../snippets/cart__totals';
@@ -86,7 +85,7 @@
 
     @include mq($from: tablet-w) {
       font-size: 1rem;
-      padding: 1.125rem 0.9375rem
+      padding: 1.125rem 0.9375rem;
     }
 
     &:hover {

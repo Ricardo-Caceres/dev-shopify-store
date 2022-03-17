@@ -1,39 +1,39 @@
 <div class="checkout-recommendations__inner" data-vue="nostoCheckout">
-  <modal
-    v-if="isReviewsShown"
-    v-model="isReviewsShown"
-    :bg-close="true"
-    v-cloak
-    class="featured-reviews"
-  >
-    <product-reviews :product="product"></product-reviews>
-  </modal>
-  <transition name="flyout">
-    <oos-recommendations
-      v-show="isOOSRecommendationsOpen"
-      :close-recommendations="closeRecommendations"
-      ref="oosFlyout"
+    <modal
+      v-if="isReviewsShown"
+      v-model="isReviewsShown"
+      :bg-close="true"
       v-cloak
-      inline-template
+      class="featured-reviews"
     >
-      {% render 'vue-oos-recommendations' %}
-    </oos-recommendations>
-  </transition>
-  <transition name="flyout--overlay">
-    <div
-      class="flyout__overlay"
-      v-if="isOOSRecommendationsOpen"
-      v-cloak
-    >
+      <product-reviews :product="product"></product-reviews>
+    </modal>
+    <transition name="flyout">
+      <oos-recommendations
+        v-show="isOOSRecommendationsOpen"
+        :close-recommendations="closeRecommendations"
+        ref="oosFlyout"
+        v-cloak
+        inline-template
+      >
+        {% render 'vue-oos-recommendations' %}
+      </oos-recommendations>
+    </transition>
+    <transition name="flyout--overlay">
+      <div
+        class="flyout__overlay"
+        v-if="isOOSRecommendationsOpen"
+        v-cloak
+      >
+      </div>
+    </transition>
+    <div class="checkout-recommendations__footer">
+      <a class="checkout-recommendations__btn action action--feature" href="/pages/checkout">{{ 'cart.recommendations.continue' | t }}</a>
     </div>
-  </transition>
-  <div class="checkout-recommendations__footer">
-    <a class="checkout-recommendations__btn action action--feature" href="/pages/checkout">{{ 'cart.recommendations.continue' | t }}</a>
-  </div>
 
   {%- for block in section.blocks -%}
     {%- if block.settings.placement_id -%}
-    {%- assign checkout_slider = block.settings.placement_id -%}
+      {%- assign checkout_slider = block.settings.placement_id -%}
       <div class="section section--slider">
         <div class="section__content">
           <nosto-slider
@@ -50,7 +50,6 @@
 
               <div class="slider"
                 is="tiny-slider"
-                v-if="products.length > 0"
                 :autoplay="false"
                 :controls="true"
                 :controls-container="'{{ checkout_slider | prepend: '#arrows_' }}'"
@@ -76,7 +75,6 @@
       </div>
     {%- endif -%}
   {%- endfor -%}
-</div>
 
 {% render 'vue-quantity-selector' %}
 

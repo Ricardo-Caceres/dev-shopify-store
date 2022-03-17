@@ -4,12 +4,12 @@
   border: 1px solid $color-secondary;
   display: grid;
   grid-template-columns: 4.375em 1fr;
-  grid-column-gap: 1.250em;
-  padding: 1.250em 0;
+  grid-column-gap: 1.25em;
+  padding: 1.25em 0;
   text-align: center;
 
   & + & {
-    margin-top: 1.250em;
+    margin-top: 1.25em;
   }
 
   &__pin {
@@ -44,13 +44,13 @@
   }
 
   &__pin-text {
-    font-size: 0.750em;
+    font-size: 0.75em;
     text-align: center;
   }
 
   &__content {
-    font-size: 0.750em;
-    padding-right: 1.250em;
+    font-size: 0.75em;
+    padding-right: 1.25em;
   }
 
   &__title {
@@ -62,7 +62,7 @@
 
   &__today,
   &__curbside {
-    margin-bottom: 1.250em;
+    margin-bottom: 1.25em;
   }
 
   &__buttons {
@@ -132,8 +132,8 @@
 
     svg {
       margin-left: 0.417em;
-      height: 1.250em;
-      width: 1.250em;
+      height: 1.25em;
+      width: 1.25em;
     }
 
     path {

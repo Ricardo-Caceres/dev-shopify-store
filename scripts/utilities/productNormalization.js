@@ -21,6 +21,7 @@ const normalizeData = (results) => results.hits.map((product) => {
         min_weight: minWeight,
         net_weight: netWeight,
         price_per_unit: unitPrice,
+        bundle: bundleName,
         product_set: sets,
         product_sub: subtitle,
         quantity_units_pieces: pieces,
@@ -55,6 +56,8 @@ const normalizeData = (results) => results.hits.map((product) => {
     }
   }
 
+  const isBundle = !!bundleName;
+
   return {
     ...etc,
     images,
@@ -66,6 +69,7 @@ const normalizeData = (results) => results.hits.map((product) => {
     price_per_unit: Math.round(
       parseFloat(unitPrice * 100) || (parseFloat(product.price / netWeight) * 100),
     ),
+    is_bundle: isBundle,
     product_set: productSet,
     reviews_average: reviewsAverage,
     reviews_count: reviewsCount,

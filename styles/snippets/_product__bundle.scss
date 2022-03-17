@@ -1,14 +1,18 @@
 .product-bundle {
-  margin-bottom: 1.5rem;
-
   ul {
     margin: 0;
+    padding: 0;
+    list-style-position: inside;
   }
 }
 
 .product-bundle__heading {
   margin: 0;
-  padding-bottom: 1rem;
+  padding-bottom: 0.5rem;
+
+  @include mq($from: laptop) {
+    padding-bottom: 1rem;
+  }
 }
 
 .product-bundle__copy {
@@ -22,10 +26,7 @@
   align-items: center;
   font-weight: 700;
   text-transform: uppercase;
-
-  @include mq($from: tablet-w) {
-    margin: 0 auto;
-  }
+  margin: 0;
 }
 
 .product-bundle__chevron {

@@ -101,7 +101,7 @@
 
   &__cta {
     box-sizing: border-box;
-    background: linear-gradient(180deg, #A38C71 0%, #8F7B64 6.25%, #685642 100%);
+    background: linear-gradient(180deg, #a38c71 0%, #8f7b64 6.25%, #685642 100%);
     border: 1px solid $color-accent-prime;
     box-shadow: 0 4px 4px rgba(0, 0, 0, 0.1);
     border-radius: 4px;
@@ -117,7 +117,7 @@
 
     &:hover,
     &:focus {
-      background: linear-gradient(180deg, #A38C71 0%, #8F7B64 6.25%, #685642 100%);
+      background: linear-gradient(180deg, #a38c71 0%, #8f7b64 6.25%, #685642 100%);
     }
 
     .hide-subscription & {

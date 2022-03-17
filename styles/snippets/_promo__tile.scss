@@ -39,6 +39,7 @@
 
     &--desktop {
       display: none;
+
       @include mq($from: laptop) {
         display: block;
       }
@@ -46,6 +47,7 @@
 
     &--tablet {
       display: none;
+
       @include mq($from: tablet, $until: laptop) {
         display: block;
       }
@@ -85,8 +87,7 @@
 
   /* tablet */
 
-  @include mq($from: tablet){
-
+  @include mq($from: tablet) {
     &.one_third {
       grid-column: span 1;
     }
@@ -100,8 +101,7 @@
     }
   }
 
-  @include mq($from: laptop){
-
+  @include mq($from: laptop) {
     &.one_quarter {
       grid-column: span 1;
     }

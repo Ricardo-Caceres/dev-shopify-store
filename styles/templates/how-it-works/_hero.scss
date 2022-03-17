@@ -22,6 +22,7 @@
     background-size: cover;
     background-position: center center;
     transform-origin: center center;
+
     @include transition($transition-slow, opacity);
 
     @include mq($from: tablet-w) {

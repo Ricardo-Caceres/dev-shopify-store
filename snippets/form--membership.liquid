@@ -61,8 +61,8 @@
       <button
       role="submit"
       @click.prevent="selectedPlan"
-      class="action action--tertiary membership-form__submit-btn"
-      :class="{ disabled: isWidgetDisabled }"
+      class="action action--tertiary membership-form__submit-btn loadable"
+      :class="[{ disabled: isWidgetDisabled }, { 'is-loading': loadingCheckout }]"
       >
         <template v-if="customer.is_legacy_member && isExpiringMember">
           {{ "membership_tiers.form.renew" | t }}

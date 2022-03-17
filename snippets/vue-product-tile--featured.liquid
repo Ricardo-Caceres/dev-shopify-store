@@ -12,7 +12,7 @@
   :data-insights-index="algoliaIndexName"
 >
   <div class="product-tile__gallery">
-    <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails">
+    <a :aria-label="algoliaTrackingUrl" class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails">
       <responsive-image
         v-if="product.featured_image"
         :image-data="{ ...product.featured_image, width: 2048 }"

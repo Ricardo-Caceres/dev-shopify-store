@@ -113,10 +113,10 @@
           delivery_amount: {{ 'cart.general.min_delivery_html' | t | json }}
         },
         validation: {
-          unavailable: "{{ 'cart.validation.unavailable.one' | t }} | {{ 'cart.validation.unavailable.other' | t }}",
-          removed: "{{ 'cart.validation.removed.one' | t }} | {{ 'cart.validation.removed.other' | t }}",
+          unavailable: "{{ 'cart.validation.unavailable' | t }}",
+          removed: "{{ 'cart.validation.removed' | t }}",
           updated: {{ 'cart.validation.updated' | t | json }},
-          item_removed: "{{ 'cart.validation.item_removed.one' | t }} | {{ 'cart.validation.item_removed.other' | t }}",
+          item_removed: "{{ 'cart.validation.item_removed' | t }}",
         }
       },
       locator: {
@@ -177,20 +177,28 @@
 
   // 6. Current Object
   theme.product = {{ product | json }};
-  {% if product %}
+  {%- if product -%}
     theme.product.collections = {{ product.collections | json }};
     theme.product.options = {{ product.options_with_values | json }};
-    {% if product.metafields.wildfox.max_quantity %}
+    {%- if product.metafields.wildfox.max_quantity -%}
       theme.product.max_quantity = {{ product.metafields.wildfox.max_quantity | plus: 0 | json }};
-    {% endif %}
+    {%- endif -%}
     theme.product.max_weight = {{ product.metafields.wildfox.max_weight | plus: 0 | json }};
     theme.product.min_weight = {{ product.metafields.wildfox.min_weight | plus: 0 | json }};
-    theme.product.net_weight = {{ product.selected_or_first_available_variant.metafields.wildfox.net_weight | plus: 0 | json }};
+    {%- assign net_weight = product.selected_or_first_available_variant.metafields.wildfox.net_weight | plus: 0 -%}
+    {%- if net_weight == 0 -%}
+      {%- assign net_weight = net_weight | plus: 1.0 -%}
+    {%- endif -%}
+    theme.product.net_weight = {{ net_weight | json }};
     theme.product.pieces = {{ product.metafields.wildfox.quantity_units_pieces | json }};
-    theme.product.price_per_unit = {{ product.metafields.wildfox.price_per_unit | plus: 0.0 | times: 100 | json }};
+    {%- if product.metafields.wildfox.price_per_unit == blank -%}
+      theme.product.price_per_unit = {{ product.price | divided_by: net_weight | json }};
+    {%- else -%}
+      theme.product.price_per_unit = {{ product.metafields.wildfox.price_per_unit | plus: 0.0 | times: 100 | json }};
+    {%- endif -%}
     theme.product.product_set = {{ product.metafields.wildfox.product_set.product_set | json }};
     // If product is a set, we must overwrite the default price field with the price set in wildfox
-    {% if product.metafields.wildfox.product_set.display_price %}
+    {% if product.metafields.wildfox.product_set.display_price and product.metafields.wildfox.bundle == blank %}
       theme.product.price = {{ product.metafields.wildfox.product_set.display_price }}
     {% endif %}
     theme.product.reviews_average = {{ product.metafields.yotpo.reviews_average | plus: 0.0 | json }};

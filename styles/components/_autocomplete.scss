@@ -3,13 +3,26 @@
 .autocomplete {
   &-container {
     position: relative;
-    width: 100%;
+    width: auto;
     margin-left: 1rem;
+
+    @include mq($from: 681px) {
+      width: 100%;
+    }
   }
 
   &-search {
     &__form {
       height: 2rem !important;
+
+      @include mq($until: 680px) {
+        width: auto !important; // overwrite autocomplete default
+        border: none !important; // overwrite autocomplete default
+
+        .aa-DetachedSearchButtonPlaceholder {
+          display: none;
+        }
+      }
     }
 
     &__label {
@@ -32,6 +45,10 @@
       display: flex;
       align-items: center;
 
+      @include mq($until: 680px) {
+        width: 1.25rem !important; // overwrite autocomplete default
+      }
+
       svg {
         color: $color-primary !important;
       }
@@ -48,3 +65,18 @@
     inset: 0 !important;
   }
 }
+
+/* stylelint-disable selector-max-combinators, selector-max-class */
+
+.aa-Detached {
+  .autocomplete-container {
+    width: 100%;
+  }
+
+  .aa-DetachedOverlay {
+    .autocomplete-search__icon {
+      width: 2.25rem !important; // overwrite autocomplete default
+    }
+  }
+}
+/* stylelint-enable selector-max-combinators, selector-max-class */

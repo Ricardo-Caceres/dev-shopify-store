@@ -78,13 +78,9 @@
 }
 
 .line-item__actions--logged-in {
-  display: block;
-
-  @include mq($from: tablet-w) {
-    align-items: center;
-    display: flex;
-    justify-content: space-between;
-  }
+  align-items: center;
+  display: flex;
+  gap: 0.625rem;
 
   .favorite__action--button {
     flex-direction: row-reverse;
@@ -107,7 +103,7 @@
   }
 
   .favorite__text {
-    font-size: .75rem;
+    font-size: 0.75rem;
     font-weight: 300;
   }
 }

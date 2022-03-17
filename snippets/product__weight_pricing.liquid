@@ -9,6 +9,10 @@ Product pricing renderer.
     assign is_product_set = true
   endif
 
+  if product.metafields.wildfox.bundle != blank
+    assign is_product_bundle = true
+  endif
+
   unless is_product_set
     assign variant = product.selected_or_first_available_variant
     assign net_weight = variant.metafields.wildfox.net_weight
@@ -29,34 +33,19 @@ Product pricing renderer.
   endunless
 
   assign price = product.price
-  if product_weight > 0 and variable_weight
-    assign price = net_weight | times: price_per_unit
-  elsif is_product_set
-    assign price = product.metafields.wildfox.product_set.display_price
-  endif
+
+  unless is_product_bundle
+    if product_weight > 0 and variable_weight
+      assign price = net_weight | times: price_per_unit
+    elsif is_product_set
+      assign price = product.metafields.wildfox.product_set.display_price
+    endif
+  endunless
 -%}
 
 <div class="pricing">
   <span class="pricing__label pricing__label--varies">{{ 'products.product.starting_at' | t }}</span>
   <span class="pricing__values">
-    <span class="price price--per-unit">
-      <span class="price__label">
-        {{- 'products.product.unit_price' | t: unit: weight_unit -}}
-      </span>
-      {%- if product_weight > 0 -%}
-        <span class="price__units price__units--weight">
-          {%- if variable_weight -%}
-            {{- 'products.product.approx' | t -}}
-          {%- endif %}
-          {{ product_weight | append: '&nbsp;' | append: weight_unit -}}
-        </span>
-      {%- endif -%}
-      {%- if price_per_unit != blank -%}
-        <span class="price__value">
-          {{- price_per_unit | money | append: '/' | append: weight_unit -}}
-        </span>
-      {%- endif -%}
-    </span>
     <span class="price price--compare-at">
       <span class="price__label">
         {{- 'products.product.compare_at_price' | t -}}
@@ -65,7 +54,7 @@ Product pricing renderer.
         {{- product.compare_at_price_min | money -}}
       </span>
     </span>
-    <span class="price price--final">
+    <span class="price price--bold price--final">
         <span class="price__label price__label--sale">
           {{- 'products.product.sale_price' | t -}}
         </span>
@@ -74,24 +63,6 @@ Product pricing renderer.
         </span>
       <span class="price__value">
         {{- price | money -}}
-      </span>
-    </span>
-    <span class="tooltip">
-      <i class="icon icon-help js-tooltip"></i>
-      <span class="tooltip-content">
-        <span class="tooltip-title">
-          {{- 'products.product.price_notice_title' | t -}}
-        </span>
-        <p class="tooltip-body">
-          {{- 'products.product.price_notice_body' | t -}}
-        </p>
-        <span class="price-estimate">
-          {%- liquid
-          assign money_price = price | money
-          assign money_unit_price = price_per_unit | money
-          -%}
-          {{- 'products.product.price_estimate' | t: price: money_price, price_per_unit: money_unit_price, unit: weight_unit, weight: product_weight -}}
-        </span>
       </span>
     </span>
   </span>

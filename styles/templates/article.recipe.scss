@@ -1,6 +1,6 @@
 @import '../common';
-
 @import '../ui/slider';
+@import '../ui/sections';
 
 /* stylelint-disable selector-max-specificity, selector-max-compound-selectors, max-nesting-depth, selector-max-combinators, selector-max-type, selector-max-class */
 
@@ -47,13 +47,13 @@
     margin-bottom: 10px;
 
     @include mq($from: tablet, $until: tablet-w) {
-       font-size: 1.5rem;
-     }
-
-     @include mq($from: tablet-w, $until: laptop) {
-        font-size: 2.5rem;
-      }
+      font-size: 1.5rem;
     }
+
+    @include mq($from: tablet-w, $until: laptop) {
+      font-size: 2.5rem;
+    }
+  }
 
   &-stats {
     font-weight: 500;
@@ -166,6 +166,7 @@
       }
     }
   }
+
   @include mq($until: laptop) {
     &-content {
       max-width: none;
@@ -188,7 +189,7 @@
     display: block;
 
     &-title {
-      font-size: .875rem;
+      font-size: 0.875rem;
       margin-bottom: 23px;
     }
   }
@@ -219,7 +220,7 @@
 
     &-list {
       max-width: none;
-      padding: 0 .625rem;
+      padding: 0 0.625rem;
     }
   }
 }
@@ -234,14 +235,14 @@
     }
   }
 
-  input[type="radio"] {
+  input[type='radio'] {
     &:checked + label,
     &:not(:checked) + label {
       + label {
         display: inline-block;
-    margin: 0;
-    padding: 0;
-    font-size: 1.25rem;
+        margin: 0;
+        padding: 0;
+        font-size: 1.25rem;
 
         &::before,
         &::after {
@@ -289,7 +290,7 @@
   &-weight {
     padding: 0;
     margin: 0;
-    font-size: .875rem;
+    font-size: 0.875rem;
     font-weight: 300;
     font-family: $font-body;
     line-height: normal;
@@ -302,7 +303,8 @@
     text-align: right;
   }
 
-  &-upper, &-lower {
+  &-upper,
+  &-lower {
     display: flex;
     justify-content: space-between;
   }
@@ -316,7 +318,7 @@
   }
 
   &-atc {
-    font-size: .75rem;
+    font-size: 0.75rem;
     min-width: auto;
     padding: 5px 8px;
   }
@@ -372,7 +374,7 @@
         top: -9px;
         line-height: 3rem;
         width: 3.125rem;
-        font-size: .875rem;
+        font-size: 0.875rem;
         color: $color-white;
         text-align: center;
         font-family: $font-heading;
@@ -398,7 +400,7 @@
     &::after {
       content: attr(data-content);
       font-weight: 400;
-      font-size: .875rem;
+      font-size: 0.875rem;
       position: absolute;
       transform: translateY(-50%) translateX(-50%);
       top: 20px;
@@ -423,11 +425,11 @@
       max-width: none;
       padding-left: 50px;
       padding-right: 15px;
-      font-size: .875rem;
+      font-size: 0.875rem;
       margin-top: 30px;
 
       > li:not(:first-child) {
-        margin-top: .875rem;
+        margin-top: 0.875rem;
       }
     }
   }
@@ -440,7 +442,7 @@
   border-bottom: solid 1px $color-secondary;
 
   &-btn {
-    font-size: .75rem;
+    font-size: 0.75rem;
     position: relative;
     padding: 15px;
     padding-right: 33px;
@@ -488,7 +490,7 @@
     width: 100%;
     height: 100%;
     text-align: center;
-    background-color: rgba(0,0,0,0.5);
+    background-color: rgba(0, 0, 0, 0.5);
     cursor: pointer;
   }
 
@@ -499,7 +501,7 @@
   }
 
   p {
-    font-size: .875rem;
+    font-size: 0.875rem;
     text-align: left;
   }
 }
@@ -517,7 +519,7 @@
   }
 
   p {
-    font-size: .875rem;
+    font-size: 0.875rem;
     text-align: left;
   }
 }
@@ -526,7 +528,7 @@
   border-top: solid 1px $color-secondary;
 
   p {
-    font-size: .875rem;
+    font-size: 0.875rem;
   }
 
   .newsletter-signup {
@@ -536,7 +538,9 @@
   }
 }
 
-.article__howto, .article__howtolower, .article__howtoemail {
+.article__howto,
+.article__howtolower,
+.article__howtoemail {
   h2 {
     text-align: center;
   }
@@ -598,7 +602,6 @@
     background-color: rgba($color-slider-arrow, 0.75);
     margin: 1rem;
   }
-
 }
 
 .product-image {
@@ -633,7 +636,7 @@
   line-height: 1.33;
 
   @include mq($until: tablet) {
-    padding: 1.25rem .625rem;
+    padding: 1.25rem 0.625rem;
     padding-bottom: 40px;
   }
 

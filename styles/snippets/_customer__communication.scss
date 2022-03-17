@@ -26,7 +26,7 @@
   .form__field--checkbox {
     label { /* stylelint-disable selector-max-combinators */
       font-family: $font-heading;
-      font-size: .75rem;
+      font-size: 0.75rem;
       font-weight: 300;
       line-height: 1.33333;
       text-transform: uppercase;
@@ -34,6 +34,6 @@
   }
 
   .action {
-    margin: 0 .625rem 1.25rem;
+    margin: 0 0.625rem 1.25rem;
   }
 }

@@ -9,7 +9,7 @@
 .customer-welcome__main,
 .customer-welcome__footer {
   @include wrapper(75rem);
-  padding: 1.25rem .625rem;
+  padding: 1.25rem 0.625rem;
 }
 
 .customer-welcome__icon {
@@ -24,12 +24,12 @@
 .customer-welcome__title {
   font-size: 1.875rem;
   line-height: 1.33333;
-  margin: .33333em;
+  margin: 0.33333em;
 }
 
 .customer-welcome__subtitle {
   max-width: 30rem;
-  margin: 2em auto .75em;
+  margin: 2em auto 0.75em;
 }
 
 .customer-welcome__tabs {
@@ -49,10 +49,10 @@
   justify-content: center;
   flex: 0 1 50%;
   font-family: $font-button;
-  font-size: .875rem;
+  font-size: 0.875rem;
   font-weight: 700;
   line-height: 2;
-  padding: .625rem;
+  padding: 0.625rem;
   text-decoration: none;
   text-transform: uppercase;
 
@@ -101,7 +101,7 @@
   }
 
   .form__link {
-    font-size: .75rem;
+    font-size: 0.75rem;
   }
 
   .form__actions {
@@ -111,7 +111,7 @@
 
 .customer-welcome__footer {
   .action {
-    font-size: .875rem;
+    font-size: 0.875rem;
     margin-top: 1.875rem;
   }
 }

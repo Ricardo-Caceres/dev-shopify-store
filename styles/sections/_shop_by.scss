@@ -10,14 +10,14 @@
   text-align: center;
 
   // Hide scrollbar
-  scrollbar-width: none;  // Firefox  
+  scrollbar-width: none;  // Firefox
 
   &::-webkit-scrollbar {
     display: none;
   }
 
   @include mq($from: tablet) {
-    padding: .75rem 3rem;
+    padding: 0.75rem 3rem;
   }
 }
 
@@ -112,7 +112,7 @@
 .slider__arrows--shop_by {
   @include transition(0.2s, opacity);
 
-  .slider__arrow{
+  .slider__arrow {
     position: absolute;
     z-index: 1;
     top: 50%;
@@ -139,22 +139,22 @@
 
   .slider__arrow--next {
     right: 0.5rem;
-  
+
     @include mq($from: tablet) {
       right: 1.25rem;
     }
   }
-  
+
   .slider__arrow--prev {
     left: 0.5rem;
-  
+
     @include mq($from: tablet) {
       left: 1.25rem;
     }
   }
 
   .slider__arrow--next:disabled,
-  .slider__arrow--prev:disabled{
+  .slider__arrow--prev:disabled {
     display: none;
-  }  
+  }
 }

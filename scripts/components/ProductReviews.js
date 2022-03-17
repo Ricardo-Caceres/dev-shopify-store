@@ -1,4 +1,5 @@
 import Yotpo from '../utilities/yotpo';
+import '../../styles/vendors/yotpo.scss';
 
 const { shop: { currency, url: shopUrl }, settings: { yotpoAppKey } } = window.theme;
 

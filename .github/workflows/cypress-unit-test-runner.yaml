@@ -1,0 +1,84 @@
+name: Cypress Unit Tests
+
+on:
+  pull_request:
+    types: [opened, labeled]
+
+jobs:
+  get-preview-theme-url:
+    if: "github.event.label.name == 'needs-unit-testing' || github.event.pull_request.base.ref == 'master'"
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Wait for Preview Theme workflow
+        uses: tomchv/wait-my-workflow@v1.1.0
+        id: wait-theme
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          checkName: Create Preview Theme
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          intervalSeconds: 20
+          timeoutSeconds: 180
+
+      - name: Wait failure check
+        if: steps.wait-theme.outputs.conclusion == 'failure'
+        run: echo "Error occured waiting for [Preview Theme] workflow" && false
+
+      - name: Wait timeout check
+        if: steps.wait-theme.outputs.conclusion == 'timed_out'
+        run: echo "Timeout occured" && false
+
+      - name: Check out Git repository
+        uses: actions/checkout@v2
+
+      - name: Get URL from matching PR comment
+        id: pr-comment-url
+        uses: ./.github/actions/get-theme-url-from-pr-comment
+        with:
+          pull-request-number: ${{ github.event.pull_request.number }}
+
+    outputs:
+      url: ${{ steps.pr-comment-url.outputs.url }}
+
+  cypress-install:
+    needs:
+      - get-preview-theme-url
+
+    runs-on: ubuntu-latest
+    container: cypress/browsers:node12.18.3-chrome87-ff82
+
+    steps:
+      - name: Checkout Cypress E2E test
+        uses: actions/checkout@v2
+
+      - name: Cypress install
+        uses: cypress-io/github-action@v2
+        with:
+          runTests: false
+
+  chrome-unit-tests:
+    timeout-minutes: 10
+    runs-on: ubuntu-latest
+    container: cypress/browsers:node14.17.0-chrome88-ff89
+    needs: [ cypress-install, get-preview-theme-url ]
+    strategy:
+      fail-fast: false
+      matrix:
+        containers: [ 1, 2, 3 ]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - name: "Unit Tests - Chrome"
+        uses: cypress-io/github-action@v2
+        with:
+          config: "baseUrl=${{ needs.get-preview-theme-url.outputs.url }}"
+          browser: chrome
+          record: true
+          parallel: true
+          group: "Unit Test - Chrome"
+          spec: "cypress/integration/unit_tests/**/*"
+        env:
+          CYPRESS_RECORD_KEY: ${{ secrets.CYPRESS_RECORD_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

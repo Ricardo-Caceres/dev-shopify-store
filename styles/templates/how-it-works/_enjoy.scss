@@ -22,7 +22,7 @@
     }
 
     &-inner {
-      background-color: $color-white;;
+      background-color: $color-white;
       box-shadow: inset 0 1px 8px 0 rgba(0, 0, 0, 0.2);
       border: solid 1px rgba(198, 198, 198, 0.5);
       display: flex;
@@ -39,6 +39,7 @@
       padding: 9px;
       text-align: center;
       text-transform: uppercase;
+
       @include transition($transition-slow, background-color, border-color, box-shadow, color);
 
       &.js-active {
@@ -81,6 +82,7 @@
     background-position: center center;
     opacity: 0;
     transform-origin: center center;
+
     @include transition($transition-slow, opacity);
 
     .responsive-image__image {
@@ -171,6 +173,7 @@
     padding: 152px 30px 20px;
     color: $color-white;
     text-align: center;
+
     @include transition($transition-slow, opacity, visibility);
 
     @include mq($until: tablet-w) {
@@ -471,6 +474,7 @@
   background-size: cover;
   background-position: center center;
   transform-origin: center center;
+
   @include transition($transition-slow, opacity);
 
   .responsive-image__image {

@@ -1,0 +1,30 @@
+<div class="thumbnail-slider">
+  <tiny-slider
+    ref="thumbnailSlider"
+    v-bind="options"
+    :axis="'vertical'"
+    :items="4"
+    :nav="false"
+    :controls="false"
+    :mouse-drag="true"
+    :touch="true"
+    :loop="false"
+  >
+    <a
+      href="#"
+      v-for="(image, index) in imagesArray"
+      @click.prevent="changeGallerySlide(index)"
+      class="thumbnail-slider__wrapper"
+      :class="{ selected: isThumbnailSelected(index) }"
+    >
+      <responsive-image
+        class="thumbnail-slider__media"
+        aria-label-text="Thumbnail Image"
+        :image-data="image"
+        :altText="image.alt"
+        :max-size='"200x200"'
+      >
+      </responsive-image>
+    </a>
+  </tiny-slider>
+</div>

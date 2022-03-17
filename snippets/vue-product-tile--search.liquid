@@ -12,7 +12,7 @@
   :data-insights-index="algoliaIndexName"
 >
   <div class="product-tile__gallery">
-    <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails">
+    <a :aria-label="algoliaTrackingUrl" class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails">
       <responsive-image
         v-if="product.featured_image"
         :image-data="{ ...product.featured_image, width: 2048 }"
@@ -28,7 +28,7 @@
   </div>
   <div class="product-tile__content">
     <h2 class="product-tile__title">
-      <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails" v-text="product.title"></a>
+      <a :aria-label="algoliaTrackingUrl" class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails" v-text="product.title"></a>
     </h2>
     <p class="product-pieces"
       v-if="pieces"
@@ -43,7 +43,9 @@
         {% render 'product__pricing' %}
       </product-pricing>
       <span v-if="product.variable_weight" class="product-tile__price-estimate">
-        <button type="button"
+        <button
+          type="button"
+          aria-label="price estimate trigger button"
           class="product-tile__price-estimate-trigger"
           @click="isPriceEstimateShown = true"
           ref="priceEstimateTrigger"

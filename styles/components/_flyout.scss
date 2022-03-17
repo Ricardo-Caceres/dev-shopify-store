@@ -1,7 +1,6 @@
 @import '../common'; /* stylelint-disable scss/partial-no-import */
 
 .flyout {
-
   &__overlay {
     background-color: $modal-overlay;
     position: fixed;

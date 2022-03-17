@@ -9,7 +9,7 @@
   }
 
   .modal__overlay {
-    background-color: $modal-overlay-prime
+    background-color: $modal-overlay-prime;
   }
 
   .modal__content {
@@ -44,7 +44,7 @@
   &__subtitle {
     display: block;
     font-size: 1rem;
-    margin-top: 15px;;
+    margin-top: 15px;
   }
 
   &__body {

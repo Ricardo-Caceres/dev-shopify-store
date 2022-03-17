@@ -27,7 +27,7 @@ $color-text-accent: $color-accent;
 
 // Backgrounds
 $color-background: $color-secondary;
-$color-background-grey-transparent: rgba(111,111,111,0.75);
+$color-background-grey-transparent: rgba(111, 111, 111, 0.75);
 $color-background-dark: $color-primary;
 $color-background-light: $color-secondary-lighter;
 $color-background-lightest: $color-white;
@@ -68,6 +68,7 @@ $color-success-border: #006600;
 
 // Sliders
 $color-slider-arrow: #6f6f6f;
+$color-slider-arrow-overlay: rgba(255, 255, 255, 0.7);
 
 // Overlay
 $modal-overlay: rgba(0, 0, 0, 0.5);
@@ -75,6 +76,6 @@ $modal-overlay-white: rgba(255, 255, 255, 0.5);
 $modal-overlay-prime: rgba(61, 57, 53, 0.6);
 
 // Gradients
-$gradient-button: linear-gradient(180deg, #A38C71 0%, #8F7B64 6.25%, #685642 100%);
-$gradient-button--dark: linear-gradient(180deg, #64615D 0%, #3D3935 6.25%, #181818 100%);
-$gradient-button--white: linear-gradient(180deg, #F5F5F5 0%, #FFFFFF 10.42%, #ECECEC 97.4%);
+$gradient-button: linear-gradient(180deg, #a38c71 0%, #8f7b64 6.25%, #685642 100%);
+$gradient-button--dark: linear-gradient(180deg, #64615d 0%, #3d3935 6.25%, #181818 100%);
+$gradient-button--white: linear-gradient(180deg, #f5f5f5 0%, #ffffff 10.42%, #ececec 97.4%);

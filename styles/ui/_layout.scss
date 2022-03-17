@@ -40,9 +40,9 @@ html {
     @include mq($from: tablet-w) {
       display: grid;
       grid-template:
-      'sidebar main' 1fr
-      'sidebar footer'
-      / 22.125em auto;
+        'sidebar main' 1fr
+        'sidebar footer'
+        / 22.125em auto;
     }
   }
 

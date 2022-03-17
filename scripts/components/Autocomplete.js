@@ -5,6 +5,7 @@ import AlgoliaSearch from 'algoliasearch';
 import '../../styles/components/_autocomplete.scss';
 
 import '@algolia/autocomplete-theme-classic/dist/theme.css';
+import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 
 const {
   settings: { algolia_config: { id: appId, key: apiKey, query_suggestions_index: indexName } },
@@ -60,6 +61,17 @@ export default {
         submitButton: 'autocomplete-search__icon',
       },
       plugins: [querySuggestionsPlugin],
+      onStateChange: ({ state: { isOpen } }) => this.toggleSearchMenu(isOpen),
     });
+  },
+  methods: {
+    toggleSearchMenu(isOpenState) {
+      const autocompleteResults = document.querySelector('.autocomplete-results');
+      if (isOpenState) {
+        disableBodyScroll(autocompleteResults);
+      } else {
+        enableBodyScroll(autocompleteResults);
+      }
+    },
   },
 };

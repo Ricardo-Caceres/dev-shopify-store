@@ -6,6 +6,7 @@
     display: inline-flex;
     justify-content: center;
     cursor: pointer;
+    text-decoration: none;
 
     &--button {
       border: 0;
@@ -22,7 +23,7 @@
     display: inline-block;
     height: 2rem;
     width: 2rem;
-    margin-right: .5rem;
+    margin-right: 0.5rem;
 
     &.favorite--is-favorite {
       svg {

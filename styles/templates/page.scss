@@ -8,13 +8,17 @@
 
   max-width: 43.75rem;
   margin: auto;
-
 }
 
 .page--generic {
   // TODO: These styles should not be included in this manner as they increase specificity and require overrides. Adding a modifier as a temporary fix to prevent pages currently using it from breaking.
 
-  h1, h2, h3, h4, h5, h6 {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
     padding: 0;
   }
 
@@ -28,7 +32,8 @@
 
   /* stylelint-enable selector-max-combinators, selector-max-type */
 
-  ol, ul {
+  ol,
+  ul {
     padding: 0;
     margin: 0;
   }
@@ -81,7 +86,7 @@
 
   table {
     border-collapse: collapse;
-     /* stylelint-disable selector-max-combinators, selector-max-type */
+    /* stylelint-disable selector-max-combinators, selector-max-type */
 
     tbody {
       vertical-align: baseline;
@@ -91,15 +96,16 @@
       border-bottom: solid 1px #e0e0e0;
     }
 
-    td, th {
-      padding: 10px
+    td,
+    th {
+      padding: 10px;
     }
 
     td {
       font-weight: 100;
     }
     /* stylelint-enable selector-max-combinators, selector-max-type */
-}
+  }
 
   @include mq($until: tablet) {
     padding: $page_gutter;

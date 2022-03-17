@@ -5,7 +5,7 @@
   text-align: center;
   width: 100%;
 
-  &__img-link  {
+  &__img-link {
     display: inline-block;
     margin-bottom: 0.625rem;
     width: 100%;
@@ -36,7 +36,7 @@
     }
   }
 
-  &--search  {
+  &--search {
     position: relative;
     display: flex;
     flex-direction: row;
@@ -62,15 +62,15 @@
       }
     }
 
-    .search-header__location--products + .search-header__location--articles & { /* stylelint-disable-line selector-max-combinators */
+    .search-header__location--products + .search-header__location--articles & { /* stylelint-disable-line selector-max-combinators, selector-max-class */
       @include mq($from: tablet-w) {
         width: 25%;
 
-        &:nth-child(-n + 3) { /* stylelint-disable-line selector-max-combinators *//* stylelint-disable-line selector-max-class *//* stylelint-disable-line selector-max-specificity */
+        &:nth-child(-n + 3) { /* stylelint-disable-line selector-max-combinators, selector-max-class, selector-max-specificity */
           border-right: 1px solid $color-secondary;
         }
 
-        &:nth-child(-n + 2)::after { /* stylelint-disable-line selector-max-combinators *//* stylelint-disable-line selector-max-class *//* stylelint-disable-line selector-max-specificity */
+        &:nth-child(-n + 2)::after { /* stylelint-disable-line selector-max-combinators, selector-max-class, selector-max-specificity */
           content: none;
         }
       }
@@ -95,11 +95,11 @@
     .article-tile__title {
       font-size: 1rem;
       line-height: 1.33333;
-      margin: 0 0 .625rem;
+      margin: 0 0 0.625rem;
     }
 
     .article-tile__excerpt {
-      font-size: .75rem;
+      font-size: 0.75rem;
       margin: 0;
     }
   }

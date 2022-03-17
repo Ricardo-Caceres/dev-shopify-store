@@ -53,6 +53,10 @@ export default {
      */
     altText: String,
     /**
+     * Image alt text
+     */
+    ariaLabelText: String,
+    /**
      * Additional HTML attributes for the wrapper
      */
     wrapperAttributes: Array,
@@ -190,6 +194,7 @@ export default {
         :data-aspectratio="aspectRatio"
         :data-sizes="'auto'"
         :alt="imgAlt"
+        :aria-label="ariaLabelText"
         v-bind="imageAttributes"
         @lazyloaded="$emit('lazyloaded', $event)"
       >

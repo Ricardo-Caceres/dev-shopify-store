@@ -89,12 +89,12 @@
     display: flex;
     justify-content: space-between;
   }
-  display: none
+  display: none;
 }
 
 .facets-menu__view {
   @include button;
-  background: linear-gradient(180deg, #64615D 0%, $color-primary 6.25%, #181818 100%);
+  background: linear-gradient(180deg, #64615d 0%, $color-primary 6.25%, #181818 100%);
   border: 1px solid $color-black;
   box-shadow: 0 4px 4px rgba($color-black, 0.1);
   border-radius: 4px;

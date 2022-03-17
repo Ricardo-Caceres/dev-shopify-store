@@ -2,10 +2,10 @@
   @include inline-form;
   background-color: $color-grey-input;
   flex-grow: 1;
-  padding: 0 .3125rem;
+  padding: 0 0.3125rem;
 
   @include mq($from: laptop) {
-    margin: .75rem 0;
+    margin: 0.75rem 0;
   }
 
   @include mq($until: laptop) {

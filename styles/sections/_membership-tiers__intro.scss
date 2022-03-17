@@ -1,6 +1,6 @@
 .page--membership-tiers {
-    padding: 0;
-    max-width: unset;
+  padding: 0;
+  max-width: unset;
 }
 
 .membership-tiers {
@@ -9,15 +9,12 @@
     max-width: 42.3125rem;
   }
 
-/* stylelint-disable selector-max-combinators */
-
   &__title,
   &__subtitle,
   &__description p { // p selector needed to override .page p from page.scss
     text-align: center;
     padding: 0 1rem;
   }
-/* stylelint-enable selector-max-combinators */
 
   &__title {
     font-size: 1.625rem;

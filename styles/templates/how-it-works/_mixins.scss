@@ -31,6 +31,7 @@
 
 @mixin transition($transitions, $properties...) {
   $unfoldedTransitions: ();
+
   @each $property in $properties {
     $unfoldedTransitions: append($unfoldedTransitions, append($property, $transitions), comma);
   }

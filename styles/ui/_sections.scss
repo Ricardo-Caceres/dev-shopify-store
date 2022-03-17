@@ -61,9 +61,8 @@
 }
 
 .section__slider {
-
   .slider__arrow {
-    background-color: $modal-overlay-white;
+    background-color: $color-slider-arrow-overlay;
     top: 45%;
     z-index: 1;
   }
@@ -107,6 +106,38 @@
     padding-right: 0;
     padding-left: 0;
   }
+
+  /* stylelint-disable selector-max-combinators, selector-max-class */
+
+  .tns-nav {
+    position: relative;
+    left: unset;
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -2.5rem;
+    margin-bottom: 2.5rem;
+
+    > button {
+      width: 0.6rem;
+      height: 0.6rem;
+      padding: 0;
+      margin: 0 0.3rem;
+      border-radius: 50%;
+      background: $color-grey-light;
+      border: 0;
+    }
+
+    > .tns-nav-active {
+      background: $color-grey;
+    }
+
+    @include mq($until: tablet) {
+      justify-content: center;
+      margin-top: 0;
+      margin-bottom: 2.5rem;
+    }
+  }
+  /* stylelint-enable selector-max-combinators, selector-max-class */
 }
 
 .section__content {
@@ -120,11 +151,12 @@
 .section__heading {
   font-size: 1.5rem;
   line-height: 1.5;
-  margin: 0 0 1rem;
+  margin: 0 0 1.875rem;
 
   @include mq($from: tablet) {
     font-size: 1.875rem;
     line-height: 1.33333;
+    margin: 0 0 2.5rem;
   }
 
   &--hero-title {
@@ -187,12 +219,11 @@
 
     @include mq($from: tablet-w) {
       display: none;
-
     }
   }
 }
 
-.section__flex-wrapper{
+.section__flex-wrapper {
   display: flex;
   justify-content: space-between;
 
@@ -258,10 +289,10 @@
   margin-bottom: 2.5rem;
 
   > button {
-    width: .6rem;
-    height: .6rem;
+    width: 0.6rem;
+    height: 0.6rem;
     padding: 0;
-    margin: 0 .3rem;
+    margin: 0 0.3rem;
     border-radius: 50%;
     background: $color-grey-light;
     border: 0;

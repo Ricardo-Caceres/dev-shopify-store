@@ -12,6 +12,7 @@ Objects Referenced:
   <div v-if="$mq.tablet"
     class="responsive-image media media--image"
     style="
+
       --aspect-ratio: {{- 100 | divided_by: product.featured_image.aspect_ratio -}}%;
       --max-height: {{- product.featured_image.height -}}px;
       --max-width: {{- product.featured_image.width -}}px;
@@ -43,11 +44,18 @@ Objects Referenced:
               {% if media.alt == 'nutritional table' %}
                 {% continue %}
               {% endif %}
-              <responsive-image
-                :image-data="product.media[{{ forloop.index0 }}]"
-                max-size="2048x"
-                @lazyloaded="galleryReady = true"
-                ></responsive-image>
+              <div>
+                {% if forloop.index == 1 %}
+                  <div class="product-badge">
+                    {% render 'badges' %}
+                  </div>
+                {% endif %}
+                <responsive-image
+                  :image-data="product.media[{{ forloop.index0 }}]"
+                  max-size="2048x"
+                  @lazyloaded="galleryReady = true"
+                  ></responsive-image>
+              </div>
             {%- when 'external_video' -%}
               <div class="media media--video" style="--aspect-ratio:{{- 100 | divided_by: media.aspect_ratio -}}%;">
                 {{- media | external_video_tag -}}

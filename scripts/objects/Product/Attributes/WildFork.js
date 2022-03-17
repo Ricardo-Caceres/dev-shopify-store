@@ -17,6 +17,7 @@ export default [
   ['min_weight', 0],
   ['net_weight', 0],
   ['product_set', null],
+  ['is_bundle', false],
   ['subtitle', ''],
   ['reviews_average', 0],
   ['reviews_count', 0],
@@ -33,7 +34,10 @@ export default [
     variable_weight: variableWeight,
     product_set: productSet,
     selected_or_first_available_variant: variant,
+    is_bundle: isBundle,
   }) => {
+    if (isBundle) return price;
+
     if (productSet && variant.meta?.wildfox?.product_set) {
       const productSetInfo = JSON.parse(variant.meta.wildfox.product_set);
       return productSetInfo.display_price;

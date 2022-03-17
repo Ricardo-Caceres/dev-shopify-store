@@ -1,5 +1,4 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
-
 @import '../ui/slider'; /* stylelint-disable-line scss/partial-no-import */
 
 @keyframes fade-in {
@@ -89,20 +88,20 @@
 
 .window-picker__spacer {
   display: flex;
-	align-items: center;
-	justify-content: center;
+  align-items: center;
+  justify-content: center;
 
-	.span {
-		flex-basis: 25%;
+  .span {
+    flex-basis: 25%;
 
-		@include mq($until: mobile-w) {
-			flex-basis: 35%;
-		}
+    @include mq($until: mobile-w) {
+      flex-basis: 35%;
+    }
   }
 
   &::before,
   &::after {
-    content: " ";
+    content: ' ';
     height: 0.125rem;
     margin: 0 0.25rem;
     flex: 1;
@@ -119,8 +118,8 @@
   }
 
   @include mq($from: tablet) {
-		margin: 0 0.5rem;
-	}
+    margin: 0 0.5rem;
+  }
 }
 
 .window-picker__unavailable {

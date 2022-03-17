@@ -57,18 +57,18 @@
   }
 
   .icon {
-      &--header {
-        margin: 0 auto;
-        height: 2.75rem;
-        width: 2.75rem;
+    &--header {
+      margin: 0 auto;
+      height: 2.75rem;
+      width: 2.75rem;
 
-        @include mq($from: tablet) {
-          margin: 1rem auto 0;
-          height: 4rem;
-          width: 4rem;
-        }
+      @include mq($from: tablet) {
+        margin: 1rem auto 0;
+        height: 4rem;
+        width: 4rem;
       }
     }
+  }
 
   .block_text {
     width: 60%;

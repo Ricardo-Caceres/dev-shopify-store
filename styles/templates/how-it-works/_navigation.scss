@@ -22,8 +22,8 @@
     transform: translateY(-50%);
     pointer-events: none;
 
-    &[data-current="shipping"],
-    &[data-current="enjoy"] {
+    &[data-current='shipping'],
+    &[data-current='enjoy'] {
       color: $color-white;
     }
   }
@@ -95,8 +95,8 @@
       color: $color-primary;
       font-size: 24px;
 
-      [data-current="shipping"] &,
-      [data-current="enjoy"] & {
+      [data-current='shipping'] &,
+      [data-current='enjoy'] & {
         color: $color-white;
       }
     }
@@ -134,7 +134,6 @@
         border-color: $color-accent;
         height: 1.25rem;
       }
-
     }
   }
 
@@ -178,7 +177,8 @@
       padding-left: 30px;
       background: transparent;
 
-      .is-menu-open &, & {
+      .is-menu-open &,
+      & {
         visibility: visible;
         opacity: 1;
         transform: none;

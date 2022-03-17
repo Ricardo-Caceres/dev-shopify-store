@@ -1,5 +1,5 @@
 <h2 class="product-tile__title">
-  <a class="product-tile__link" :href="algoliaTrackingUrl" v-text="product.title"></a>
+  <a :aria-label="algoliaTrackingUrl" class="product-tile__link" :href="algoliaTrackingUrl" v-text="product.title"></a>
   <small v-if="product.subtitle" class="product-tile__subtitle" v-text="product.subtitle"></small>
 </h2>
 <div class="product-tile__rating">
@@ -28,7 +28,9 @@
       {% render 'product__pricing' %}
     </product-pricing>
     <span v-if="product.variable_weight" class="product-tile__price-estimate">
-      <button type="button"
+      <button
+        type="button"
+        aria-label="price estimate trigger button"
         class="product-tile__price-estimate-trigger"
         @click="isPriceEstimateShown = true"
         ref="priceEstimateTrigger"

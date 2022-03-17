@@ -4,6 +4,7 @@
       class="modal"
       :class="customClass"
       v-show="isOpen"
+      ref="modalContainer"
     >
       <div class="modal__overlay" @click.self="bgClose ? close() : null">
         <div class="modal__content">
@@ -12,6 +13,7 @@
             type="button"
             class="modal__close"
             @click="close"
+            aria-label="Close modal"
           >
             {%- render 'icons' with 'x' as icon -%}
           </button>

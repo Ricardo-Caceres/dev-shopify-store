@@ -56,9 +56,8 @@
         </div>
         <div class="how-it-works-delivery__note how-it-works-delivery--desktop">
           {% comment %}should this be changed to something not so florida-y{% endcomment %}
-          <p>{{ 'hiw.delivery.pickup.note' | t }}</p>
-          <a href="/pages/find-a-store" class="how-it-works-delivery__small-link" title="{{ 'hiw.delivery.pickup.find_store' | t | escap }}">
-            {{ 'hiw.delivery.pickup.find_store' | t }}
+          <a href="/pages/find-a-store" class="how-it-works-delivery__small-link" title="{{ 'hiw.delivery.pickup.see_locations' | t }}">
+            {{ 'hiw.delivery.pickup.see_locations' | t }}
           </a>
         </div>
         <button class="how-it-works-delivery__button how-it-works-delivery__button--pickup how-it-works-delivery--desktop" @click="isPickupOpen = !isPickupOpen" :class="{ active: isPickupOpen }">
@@ -105,7 +104,7 @@
             <strong v-else-if="fastestAvailableShipping === 'one_day'">{{ 'hiw.delivery.shipping.one_day_price' | t }}</strong>
             <strong v-else>{{ 'hiw.delivery.shipping.other_price' | t }}</strong>
             {{ 'hiw.delivery.shipping.for_others' | t }}<br>
-            <strong>{{ 'hiw.delivery.shipping.minimum_order_price' | t }}</strong> {{ 'hiw.delivery.shipping.mimimum_order' | t }}<br>
+            <strong>{{ 'hiw.delivery.shipping.first_time_customers' | t }}</strong>{{ 'hiw.delivery.shipping.first_time_customers_free_shipping' | t }}
           </p>
         </div>
         <div v-if="fastestAvailableShipping == 'local'" class="how-it-works-delivery__details">
@@ -143,12 +142,14 @@
           <h4>{{ 'hiw.delivery.shipping.same_day.availability' | t }}</h4>
           <span class="how-it-works-delivery__small-link how-it-works-delivery__small-link--underline">{{ 'hiw.delivery.shipping.same_day.availability_options' | t }}</span>
         </div>
-        <div v-if="fastestAvailableShipping == 'one_day' || fastestAvailableShipping =='two_day'" class="how-it-works-delivery__note">
-          {{ 'hiw.delivery.shipping.other_days.availability_saturday' | t }}
-          <br><br>
-          <span class="how-it-works-delivery__small-link how-it-works-delivery__small-link--underline">{{ 'hiw.delivery.shipping.other_days.availability_same_day' | t }}</span>
+        <div class="how-it-works-delivery__note">
+          {{ 'hiw.delivery.shipping.membership_note_air_delivery' | t }}
+          <div v-if="fastestAvailableShipping == 'ground'">
+            {{ 'hiw.delivery.shipping.other_days.availability_saturday' | t }}
+            <br><br>
+            <span class="how-it-works-delivery__small-link how-it-works-delivery__small-link--underline">{{ 'hiw.delivery.shipping.other_days.availability_same_day' | t }}</span>
+          </div>
         </div>
-
         <button @click="isMapOpen = !isMapOpen"
           v-if="!onlyDelivery"
           class="how-it-works-delivery__button how-it-works-delivery__button--delivery how-it-works-delivery--desktop"
@@ -187,7 +188,8 @@
           <p class="how-it-works-delivery__map-title">
             <strong>{{ 'hiw.delivery.shipping.map.title' | t }}</strong><br>
             <span class="how-it-works-delivery__map-title--highlight">{{ 'hiw.delivery.shipping.map.membership_member' | t }}</span>
-            {{ 'hiw.delivery.shipping.map.membership_non_member' | t }}
+            {{ 'hiw.delivery.shipping.map.membership_non_member' | t }}<br><br>
+            {{ 'hiw.delivery.shipping.membership_note_air_delivery' | t }}
           </p>
           <a href="/account" class="hiw-button hiw-button--light-red">{{ 'hiw.delivery.shipping.map.button' | t }}</a>
         </div>

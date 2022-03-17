@@ -43,9 +43,9 @@
     "klaviyo_trade_area_list_id": "J3YZWQ",
     "yotpo_app_key": "YhsUbDm42GmrdheiV0hhSa7YWNORp6dhA7VJScUe",
     "announcement_bar": true,
-    "announcement_text_logged_in_left": "<p><strong>Due to the winter storm, deliveries will be delayed in impacted areas. <\/strong><\/p>",
+    "announcement_text_logged_in_left": "",
     "announcement_text_logged_in_right": "",
-    "announcement_text_logged_out_left": "<p><strong>Due to the winter storm, deliveries will be delayed in impacted areas. <\/strong><\/p>",
+    "announcement_text_logged_out_left": "",
     "announcement_text_logged_out_right": "",
     "announcement_bg_color": "#d14124",
     "shipping_price": "9.95",
@@ -805,10 +805,10 @@
           "light": false,
           "icon": "chevron-down",
           "icon_size": 36,
-          "heading": "Product Bundles",
-          "featured_collection": "bundles-carousel",
-          "button_text": "Shop All",
-          "button_link": "shopify:\/\/collections\/wild-fork-gifting",
+          "heading": "Ready In Minutes",
+          "featured_collection": "skillet-meals",
+          "button_text": "Shop Ready Meals",
+          "button_link": "shopify:\/\/collections\/entrees",
           "button_style": "primary",
           "button_icon": "cart",
           "product_limit": 8
@@ -1144,7 +1144,7 @@
             "settings": {
               "collection": "beef-and-steaks",
               "desktop_tile_span": "one_quarter",
-              "tablet_tile_span": "one_third",
+              "tablet_tile_span": "no_third",
               "mobile_tile_span": "one_half",
               "tile_background": "#000000",
               "alpha": 0,
@@ -1177,36 +1177,16 @@
               "tile_link": ""
             }
           },
-          "b32fcace-c43f-4f0c-9b8f-a4ed1a8c6e6a": {
-            "type": "promo_tile",
-            "settings": {
-              "collection": "specialty-meats",
-              "desktop_tile_span": "one_quarter",
-              "tablet_tile_span": "one_third",
-              "mobile_tile_span": "one_half",
-              "tile_background": "#000000",
-              "alpha": 0,
-              "text_color": "#FFFFFF",
-              "tile_position": 8,
-              "tile_title": "",
-              "tile_body": "",
-              "text_alignment": "center",
-              "vertical_alignment": "center",
-              "tile_desktop_image": "shopify:\/\/shop_images\/Super_Bowl_Desktop_Promo_Tile.jpg",
-              "tile_mobile_image": "shopify:\/\/shop_images\/Super_Bowl_Mobile_Promo_Tile.jpg",
-              "tile_link": "shopify:\/\/collections\/big-game"
-            }
-          },
           "c0970362-d92d-470a-be3a-8b4526480ddb": {
             "type": "promo_tile",
             "settings": {
               "collection": "beef-and-steaks",
               "desktop_tile_span": "one_quarter",
-              "tablet_tile_span": "one_third",
+              "tablet_tile_span": "no_third",
               "mobile_tile_span": "one_half",
               "tile_background": "#000000",
               "alpha": 0,
-              "text_color": "#FFFFFF",
+              "text_color": "#ffffff",
               "tile_position": 13,
               "tile_title": "",
               "tile_body": "",
@@ -1217,33 +1197,98 @@
               "tile_link": "shopify:\/\/collections\/picanha-tri-tip-flap-meat"
             }
           },
-          "7609d7c5-cbe5-4923-b7c3-c0593eff6f6e": {
+          "a3507f74-93c8-49b5-9f71-b3647e925122": {
             "type": "promo_tile",
             "settings": {
-              "collection": "chicken-and-poultry",
+              "collection": "overstock-prices",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "no_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 1,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Overstock_Desktop_Promo_Tile.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Overstock_Mobile_Promo_Tile_00000002.png",
+              "tile_link": ""
+            }
+          },
+          "dc7d2cc5-4309-4228-846a-8236298db1c4": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "beef-and-steaks",
               "desktop_tile_span": "one_quarter",
               "tablet_tile_span": "one_third",
               "mobile_tile_span": "one_half",
               "tile_background": "#000000",
               "alpha": 0,
-              "text_color": "#FFFFFF",
-              "tile_position": 9,
+              "text_color": "#ffffff",
+              "tile_position": 24,
               "tile_title": "",
               "tile_body": "",
               "text_alignment": "center",
               "vertical_alignment": "center",
-              "tile_desktop_image": "shopify:\/\/shop_images\/Super_Bowl_Desktop_Promo_Tile.jpg",
-              "tile_mobile_image": "shopify:\/\/shop_images\/Super_Bowl_Mobile_Promo_Tile.jpg",
-              "tile_link": "shopify:\/\/collections\/big-game"
+              "tile_desktop_image": "shopify:\/\/shop_images\/A5_Promo.png",
+              "tile_tablet_image": "shopify:\/\/shop_images\/A5_Promo.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/A5_Promo.png",
+              "tile_link": "shopify:\/\/products\/a5-wagyu-ny-strip"
+            }
+          },
+          "8dc39825-ad98-4985-9f6a-b68e7ee2decd": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "beef-and-steaks",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 29,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Florentine_Promo.png",
+              "tile_tablet_image": "shopify:\/\/shop_images\/Florentine_Promo.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Florentine_Promo.png",
+              "tile_link": "shopify:\/\/products\/usda-choice-black-angus-bone-in-beef-florentine-steak"
+            }
+          },
+          "0494e400-a2dc-4dc1-bc61-e40152eeafe2": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "wagyu",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 4,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/A5_Promo.png",
+              "tile_tablet_image": "shopify:\/\/shop_images\/A5_Promo.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/A5_Promo.png",
+              "tile_link": "shopify:\/\/products\/a5-wagyu-ny-strip"
             }
           }
         },
         "block_order": [
           "02d86f50-033f-474e-96b9-ce5c1ce07144",
           "2a76857d-d9b4-47d3-ace2-24fc30f94022",
-          "b32fcace-c43f-4f0c-9b8f-a4ed1a8c6e6a",
           "c0970362-d92d-470a-be3a-8b4526480ddb",
-          "7609d7c5-cbe5-4923-b7c3-c0593eff6f6e"
+          "a3507f74-93c8-49b5-9f71-b3647e925122",
+          "dc7d2cc5-4309-4228-846a-8236298db1c4",
+          "8dc39825-ad98-4985-9f6a-b68e7ee2decd",
+          "0494e400-a2dc-4dc1-bc61-e40152eeafe2"
         ],
         "settings": {}
       },
@@ -1263,7 +1308,7 @@
               "horizontal_position": "center",
               "horizontal_position_mb": "center",
               "horizontal_alignment": 54,
-              "horizontal_alignment_mb": 42,
+              "horizontal_alignment_mb": 68,
               "vertical_alignment": "center",
               "vertical_alignment_mb": "center",
               "icon": "none",
@@ -1280,6 +1325,44 @@
               "button_text": "Shop 5-Star Rated",
               "button_text_mb": "Shop 5-Star Rated",
               "button_link": "shopify:\/\/collections\/five-star-rated-products",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "87dcfee1-1516-4b81-b163-c7b40de762cf": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/FEFO_Desktop_Web_Banner.png",
+              "background_image_mb": "shopify:\/\/shop_images\/FEFO_Mobile_Banner.png",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 42,
+              "horizontal_alignment_mb": 51,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Oops! We Made Too Much",
+              "heading_mb": "Oops! We Made Too Much",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "Shop Overstock Prices",
+              "button_text_mb": "Shop Overstock Prices",
+              "button_link": "shopify:\/\/collections\/overstock-prices",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "",
@@ -1367,6 +1450,7 @@
         },
         "block_order": [
           "0f6e5953-24b1-4a6b-9f13-438ef5357416",
+          "87dcfee1-1516-4b81-b163-c7b40de762cf",
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55",
           "1635423521e5032c00-0"
         ],
@@ -1385,8 +1469,8 @@
     "content_for_index": [
       "1566313659684",
       "1635423521e5032c00",
-      "1573248649503",
       "1599858266362",
+      "1573248649503",
       "1610045624864fa348",
       "16100456351f54b32a",
       "1517274513025",

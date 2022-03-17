@@ -1,0 +1,87 @@
+<div class="product__nosto" ref="productNosto">
+  <div v-if="showNosto" v-cloak>
+    <div class="product-recommendations__inner">
+      <modal
+        v-if="isReviewsShown"
+        v-model="isReviewsShown"
+        :bg-close="true"
+        v-cloak
+        class="featured-reviews"
+      >
+        <product-reviews :product="product"></product-reviews>
+      </modal>
+      {%- for block in section.blocks -%}
+        {%- if block.settings.placement_id != blank -%}
+        {%- assign pdp_slider = block.settings.placement_id -%}
+          <nosto-slider
+            placement-id="{{ block.settings.placement_id }}"
+            page-type="product"
+            v-cloak
+            inline-template
+          >
+          <div class="section section--slider" v-if="products.length > 0">
+            <div class="section__content">
+            <div class="section__slider">
+              {%- render 'slider__arrows' with id: pdp_slider -%}
+              {%- if block.settings.title != blank -%}
+                <h2 class="section__heading">{{ block.settings.title }}</h2>
+              {%- else -%}
+                <h2 class="section__heading" v-text="title"></h2>
+              {%- endif -%}
+              <div class="slider nosto__slider"
+                is="tiny-slider"
+                :autoplay="false"
+                :controls="true"
+                :controls-container="'{{ pdp_slider | prepend: '#arrows_' }}'"
+                :items="2"
+                :loop="true"
+                :nav="false"
+                :gutter="16"
+                :touch="true"
+                :responsive="{ 640: { items: 3 }, 960: { items: 4 }, 1440: { items: 6 } }"
+            >
+                <product-tile
+                  v-for="product in products"
+                  :key="product.id"
+                  :product="product"
+                  inline-template
+                >
+                  {% render 'vue-product-tile' %}
+                </product-tile>
+              </div>
+            </div>
+            </div>
+          </div>
+          </nosto-slider>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Nosto Suggestions",
+  "class": "product-recommendations",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "nosto_div_id",
+      "name": "Nosto ID",
+      "settings": [
+        {
+          "type": "text",
+          "label": "Nosto div ID",
+          "id": "placement_id",
+          "info": "The Nosto recommendation ID"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

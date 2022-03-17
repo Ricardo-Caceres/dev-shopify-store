@@ -1,3 +1,4 @@
+
 .product-tile {
   display: flex;
   flex-direction: column;
@@ -9,6 +10,7 @@
   .section--slider .slider &.tns-item {
     display: flex; // Override TinySlider's default display property
   }
+
   /* stylelint-enable */
 
   .badge {
@@ -47,10 +49,13 @@
     width: 75rem !important; // override the yotpo 100% to avoid varying widths based on content
     max-width: 90vw;
   }
+
+  &[aria-hidden='true'] {
+    visibility: hidden;
+  }
 }
 
-.product-tile__link { /* stylelint-disable-line block-no-empty */
-}
+.product-tile__link {} /* stylelint-disable-line block-no-empty */
 
 .product-tile__gallery {
   position: relative;
@@ -106,7 +111,7 @@
     margin: 0 0.3125rem;
   }
 
-  button[type="button"] {
+  button[type='button'] {
     display: block;
     width: 0.875rem;
     height: 0.875rem;
@@ -131,7 +136,6 @@
   /* stylelint-disable-next-line value-no-vendor-prefix */
   display: -webkit-box;
   -webkit-line-clamp: 2;
-  /* stylelint-disable-next-line property-no-vendor-prefix */
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -209,6 +213,7 @@
 
 .product-tile__price-per-unit {
   font-weight: 700;
+
   @include mq($from: laptop) {
     grid-area: price-per-unit;
   }
@@ -343,6 +348,7 @@
     @include mq($from: tablet-w) {
       width: 25%;
 
+      /* stylelint-disable-next-line selector-max-specificity */
       &:nth-child(-n + 3) {
         border-right: 1px solid $color-secondary;
       }

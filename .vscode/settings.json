@@ -1,6 +1,6 @@
 {
   "css.validate": false,
-  "scss.lint.emptyRules": "ignore",
+  "scss.validate": false,
   "[scss]": {
     "editor.formatOnSave": true,
     "editor.defaultFormatter": "stylelint.vscode-stylelint"
@@ -23,5 +23,6 @@
     "javascript",
     "vue"
   ],
+  "stylelint.validate": ["css", "scss", "vue"],
   "javascript.validate.enable": false
 }

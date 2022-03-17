@@ -1,4 +1,5 @@
 import '../../styles/components/_modal.scss';
+import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 
 /**
  * Modal component definition
@@ -47,12 +48,22 @@ export default {
 
   watch: {
     /**
-     * Check when modal close remove class from body
-     *
-     * @param {boolean} isOpen - new open state
+     * Toggle body scroll lock based on state of isOpen variable
+     * 'immediate' condition and 'nextTick' function are safety fallbacks if modal does not
+     * already exist on page load (when created via v-if for example)
      */
-    isOpen(isOpen) {
-      document.body.classList.toggle('modal--open', isOpen);
+    isOpen: {
+      handler(isOpen) {
+        this.$nextTick(() => {
+          const { modalContainer } = this.$refs;
+          if (isOpen) {
+            disableBodyScroll(modalContainer);
+          } else {
+            enableBodyScroll(modalContainer);
+          }
+        });
+      },
+      immediate: true,
     },
   },
 
@@ -78,19 +89,12 @@ export default {
   },
 
   /**
-   * Check when modal opens add class from body
+   * Removal of body scroll lock if modal is destroyed rather than made invisible
+   * via isOpen variable
    */
-  mounted() {
-    if (this.isOpen) {
-      document.body.classList.add('modal--open');
-    }
-  },
-
-  /**
-   * Remove class when destroyed
-   */
-  destroyed() {
-    document.body.classList.remove('modal--open');
+  beforeDestroy() {
+    const { modalContainer } = this.$refs;
+    enableBodyScroll(modalContainer);
   },
 
   /**

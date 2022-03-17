@@ -1,7 +1,6 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
 
 .layout--checkout {
-
   .price-notice {
     color: $color-accent;
     font-size: 0.75em;
@@ -24,7 +23,7 @@
     letter-spacing: 0.3px;
     text-align: left;
     color: $color-text;
-    width:100%
+    width: 100%;
   }
 
   .total-line__price-compare {

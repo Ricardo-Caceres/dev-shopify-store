@@ -212,6 +212,7 @@
     text-align: center;
     visibility: hidden;
     opacity: 0;
+
     @include transition($transition-slow, visibility, opacity);
 
     .hiw-shopper__icon:hover & {

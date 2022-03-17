@@ -1,5 +1,6 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
 @import '../ui/heading'; /* stylelint-disable-line scss/partial-no-import */
+@import '../ui/loader'; /* stylelint-disable-line scss/partial-no-import */
 
 .membership-form {
   width: 100%;
@@ -116,7 +117,7 @@
   &__radio {
     color: inherit;
 
-    &:checked + label{
+    &:checked + label {
       font-weight: 700;
     }
 
@@ -136,8 +137,8 @@
   }
 
   &__submit-btn {
-    background: linear-gradient(180deg, #A38C71 0%, #8F7B64 6.25%, #685642 100%);
-    border: 1px solid #7E6A54;
+    background: linear-gradient(180deg, #a38c71 0%, #8f7b64 6.25%, #685642 100%);
+    border: 1px solid #7e6a54;
     box-shadow: 0 4px 4px 0 #0000001a;
     margin: 1rem 0;
     padding: unset;

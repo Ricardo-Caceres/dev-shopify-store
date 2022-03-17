@@ -21,9 +21,11 @@ export default {
   },
   template: `
     <div class="product-rating">
-      <a class="product-rating__link"
+      <a
+        class="product-rating__link"
         :href="product.url + '#reviews'"
         @click.prevent="$emit('show-reviews')"
+        :aria-label="product.url + '#reviews'"
       >
         <span class="product-rating__stars"
           :style="{ '--width': starRatingPercent + '%' }"
