@@ -45,7 +45,7 @@ export default {
         this.cart = null;
       }, this.keepAlive);
 
-      Klaviyo(klaviyoId).then(({ track }) => track(['track', 'Added to Cart', product.id]));
+      Klaviyo(klaviyoId).then(({ track }) => track(['Added to Cart', { ProductID: this.product.id }]));
     },
   },
   computed: {

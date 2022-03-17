@@ -1,19 +1,24 @@
 import axios from 'axios';
 import Bugsnag from '@bugsnag/js';
 import mapLineItems from '../../../utilities/mapLineItems';
-import { shiftTime } from '../../../utilities/shiftTime';
+import { shiftTime, unshiftTime } from '../../../utilities/shiftTime';
 
 const apiEndpoint = '/apps/meat-me/available_windows';
 
 const normalizeData = (windowData, storeTimezone) => windowData.map((window) => {
   const fulfillmentTypeGround = window.fulfillment_type === 'ground';
   /**
-   * Pickup and local fulfillment types use the real time for their windows,
-   * taking into account the timezone that the window originates from.
-   * Ground air fulfilmment types use a time that is only correct when
-   * formatted in the 'America/New_York' timezone
+   * We capture the timezone of the order's destination address
+   *
+   * We do not store the timezone for ground orders, because there are no time-based
+   * availability windows. Ground orders are delivered at any time within an entire day
    */
   const renderTimezone = fulfillmentTypeGround ? undefined : storeTimezone;
+
+  /**
+   * We normalize the delivery/pickup window times shown in checkout if necessary, using
+   * the timezones captured in the previous step
+   */
 
   const startTime = shiftTime(window.start_time * 1000, renderTimezone);
   const endTime = shiftTime(window.end_time * 1000, renderTimezone);
@@ -29,11 +34,9 @@ const normalizeData = (windowData, storeTimezone) => windowData.map((window) => 
     original_end_time: window.end_time,
     start_time: startTime,
     end_time: endTime,
-
     expiration: shiftTime(window.expiration * 1000, renderTimezone),
-
-    start_timestamp: startTime.getTime() / 1000,
-    end_timestamp: endTime.getTime() / 1000,
+    start_timestamp: renderTimezone ? unshiftTime(startTime).getTime() / 1000 : window.start_time,
+    end_timestamp: renderTimezone ? unshiftTime(endTime).getTime() / 1000 : window.end_time,
   };
 });
 
@@ -69,16 +72,11 @@ export default ({
     shippingAddress,
   };
 
-  // const { stores } = window.theme;
-  // console.log('fulfillmentType', fulfillmentType);
-  // console.log('storeId', storeId);
-  // const { time_zone: storeTimezone } = stores[storeId];
-
   return axios.post(apiEndpoint, params)
     .then(({ data: { windows } }) => {
       Bugsnag.leaveBreadcrumb('Windows Response', { windows }, 'request');
       const newWindows = createWindows(
-        normalizeData(windows, shippingAddress.originTimezone),
+        normalizeData(windows, 'America/Mexico_City'), // TODO: Use timezone provided by SI
       );
       Bugsnag.leaveBreadcrumb('Providing Windows', { windows }, 'state');
       return newWindows;

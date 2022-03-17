@@ -24,16 +24,36 @@
     }
   }
 
-  .slider__slide-wrapper {
-    margin: auto;
 
-    @include mq($from: tablet) {
-      max-width: 75%;
+  .slider__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: var(--slideshow-horizontal-position-mb);
+    height: 100%;
+
+    @include mq($from: tablet-w) {
+      align-items: var(--slideshow-horizontal-position);
     }
 
-    @include mq($from: laptop) {
-      max-width: 50%;
-      padding: 2em 1.25em;
+  }
+
+  .slider__slide-wrapper {
+    color: var(--slideshow-font-color-mb);
+    justify-content: var(--slideshow-vertical-alignment-mb);
+    width: var(--slideshow-horizontal-alignment-mb);
+    text-align: var(--slideshow-text-alignment-mb);
+    margin: 0;
+    padding: 2.1875rem 0;
+    min-width: 7.5rem;
+
+    @include mq($from: tablet-w) {
+      color: var(--slideshow-font-color);
+      justify-content: var(--slideshow-vertical-alignment);
+      width: var(--slideshow-horizontal-alignment);
+      text-align: var(--slideshow-text-alignment);
+      min-width: 8.5rem;
+      padding: 2.8125rem 0;
     }
   }
 
@@ -106,8 +126,25 @@
     display: none;
   }
 
+  .action--custom {
+    background-color: var(--slideshow-button-color-mb);
+    color: var(--slideshow-btn-text-color-mb);
+
   @include mq($from: tablet-w) {
-    .video-mobile {
+      background-color: var(--slideshow-button-color);
+      color: var(--slideshow-btn-text-color);
+    }
+  }
+
+  @include mq($until: tablet-w) {
+    .btn-mobile--hidden {
+      display: none;
+    }
+  }
+
+  @include mq($from: tablet-w) {
+    .video-mobile,
+    .btn-desktop--hidden {
       display: none;
     }
 

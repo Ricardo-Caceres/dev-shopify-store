@@ -15,132 +15,193 @@
 
 -%}
 {% for block in section.blocks %}
-  {%- unless section.settings.background_image -%}
-    {% if block.settings.background_image %}
-      {% assign img = block.settings.background_image | img_url: 'master' %}
-    {% endif %}
-    <style>
-      @media screen and (min-width: 960px) {
-        #block--{{ block.id }} {
-          background-image: url({{ img }});
-          background-position: center;
-          background-size: cover;
-          background-color: {{ block.settings.background_color }};
-        }
-      }
-    </style>
-  {%- endunless -%}
-  {%- unless section.settings.background_image_mb -%}
-    {% if block.settings.background_image_mb %}
-      {% assign img = block.settings.background_image_mb | img_url: 'master' %}
-    {% endif %}
-    <style>
-      @media screen and (max-width: 960px) {
-        #block--{{ block.id }} {
-          background-image: url({{ img }});
-          background-position: center;
-          background-size: cover;
-          background-color: {{ block.settings.background_color }};
-        }
-      }
-    </style>
-  {%- endunless -%}
-  {% assign img = '' %}
+  {% comment %} TODO: downsize master {% endcomment %}
+  {% if section.settings.background_image == blank and block.settings.background_image != blank or block.settings.background_image_mb != blank or block.settings.background_color != blank %}
+    {%- liquid
+      assign desktop_background = block.settings.background_image | default: false
+      assign mobile_background = block.settings.background_image_mb | default: false
+      assign background_images = '' | split: ''
+      assign background_images = mobile_background | concat: background_images
+      assign background_images = desktop_background | concat: background_images
+      assign media_queries = 'min-width: 960px, max-width: 960px' | split: ','
+      assign show_button = false
+
+      if block.settings.button_text != blank or block.settings.button_text_mb != blank
+        assign show_button = true
+        if block.settings.button_text == blank
+          assign hidden_at_bp = 'btn-desktop--hidden'
+        elsif block.settings.button_text_mb == blank
+          assign hidden_at_bp = 'btn-mobile--hidden'
+        endif
+      endif
+    -%}
+
+    {% style %}
+      {% for i in media_queries %}
+        {%- if background_images[forloop.index0] -%}
+          @media screen and ({{ media_queries[forloop.index0] }}) {
+            #block--{{ block.id }} {
+              {% assign img = background_images[forloop.index0] | img_url: 'master' %}
+              background-image: url({{ img }});
+              background-position: center;
+              background-size: cover;
+            }
+          }
+        {% else %}
+          {% assign background_color = block.settings.background_color %}
+          #block--{{ block.id }} {
+            background-color: {{ background_color }};
+          }
+        {%- endif -%}
+      {% endfor %}
+    {% endstyle %}
+  {% endif %}
+
+  {% assign horizontal_alignment = block.settings.horizontal_alignment %}
+
+  {% comment %} Mobile style settings {% endcomment %}
+  {% assign horizontal_alignment_mb = block.settings.horizontal_alignment_mb %}
+
+  {% capture button_styles %}
+    {%- if block.settings.button_style == 'custom' -%}
+      --slideshow-button-color: {{ block.settings.button_bg_color }};
+      --slideshow-button-color-mb: {{ block.settings.button_bg_color_mb }};
+      --slideshow-btn-text-color: {{ block.settings.button_color }};
+      --slideshow-btn-text-color-mb: {{ block.settings.button_color_mb }};
+    {%- endif -%}
+  {% endcapture %}
+
+  {% capture slideshow_content %}
+    {{ slideshow_content }}
+    {%- case block.type -%}
+      {%- when 'slide' -%}
+        <div class="slider__slide slider__slide--adjustable" id="block--{{ block.id }}">
+          <div class="slider__inner"
+              style="
+                --slideshow-font-color: {{ block.settings.text_font_color | default: 'inherit' }};
+                --slideshow-font-color-mb: {{ block.settings.text_font_color_mb | default: 'inherit' }};
+                --slideshow-vertical-alignment: {{ block.settings.vertical_alignment }};
+                --slideshow-vertical-alignment-mb: {{ block.settings.vertical_alignment_mb }};
+                --slideshow-horizontal-position: {{ block.settings.horizontal_position }};
+                --slideshow-horizontal-position-mb: {{ block.settings.horizontal_position_mb }};
+                --slideshow-horizontal-alignment: {{ horizontal_alignment | append: '%' }};
+                --slideshow-horizontal-alignment-mb: {{ horizontal_alignment_mb | append: '%' }};
+                --slideshow-text-alignment: {{ block.settings.text_alignment }};
+                --slideshow-text-alignment-mb: {{ block.settings.text_alignment_mb }};
+                {{ button_styles }}"
+          >
+            <div class="slider__slide-wrapper"
+            >
+              {%- unless block.settings.icon == 'none' -%}
+                <div class="section__icon" style="--icon-size: {{ block.settings.icon_size }}px;">
+                  {%- render 'icons' with block.settings.icon as icon -%}
+                </div>
+              {%- endunless -%}
+              {%- unless block.settings.heading == blank and block.settings.heading_mb == blank  -%}
+                <h2 class="section__heading section__heading--{{ block.settings.heading_style }}">
+                  <span class="section__title">{{ block.settings.heading }}</span>
+                  <span class="section__title section__title--mobile">{{ block.settings.heading_mb }}</span>
+                </h2>
+              {%- endunless -%}
+              {%- unless block.settings.subtitle == blank and block.settings.subtitle_mb == blank -%}
+                <h3 class="section__heading section__heading--{{ block.settings.subtitle_style }}">
+                  <span class="section__subtitle">{{ block.settings.subtitle }}</span>
+                  <span class="section__subtitle section__subtitle--mobile">{{ block.settings.subtitle_mb }}</span>
+                </h3>
+              {%- endunless -%}
+              {%- unless block.settings.paragraph == blank and block.settings.paragraph_mb == blank -%}
+                <p class="section__heading section__heading--{{ block.settings.paragraph_style }}">
+                  <span class="section__copy">{{ block.settings.paragraph }}</span>
+                  <span class="section__copy section__copy--mobile">{{ block.settings.paragraph_mb }}</span>
+                </p>
+              {%- endunless -%}
+              {%- if show_button -%}
+                <a href="{{ block.settings.button_link }}" class="action action--{{ block.settings.button_style }} {{ hidden_at_bp }}{% unless block.settings.button_icon == 'none'%} btn--icon{% endunless %}">
+                  <span class="section__cta">{{ block.settings.button_text }}</span>
+                  <span class="section__cta section__cta--mobile">{{ block.settings.button_text_mb }}</span>
+                  {%- unless block.settings.button_icon == 'none' %}
+                    <i class="section__btn-icon">
+                      {% render 'icons' with block.settings.button_icon as icon %}
+                    </i>
+                  {%- endunless %}
+                </a>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- when 'video' -%}
+        {%- if block.settings.video != blank -%}
+          {%- assign desktop_video = true -%}
+        {%- endif -%}
+        {%- if block.settings.video_mobile != blank -%}
+          {%- assign mobile_video = true -%}
+        {%- endif -%}
+
+        {%- if desktop_video or mobile_video -%}
+          {%- if desktop_video and mobile_video -%}
+            <div class="slider__slide slider__slide--video">
+              <video class="js-video video video-desktop" playsinline loop autoplay muted>
+                <source src="{{ block.settings.video }}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+              <video class="js-video video video-mobile" playsinline loop autoplay muted>
+                <source src="{{ block.settings.video_mobile }}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          {%- else -%}
+            <div class="slider__slide slider__slide--video">
+              <video class="js-video video" playsinline loop autoplay muted>
+                <source src="{% if desktop_video %}{{ block.settings.video }}{% else %}{{ block.settings.video_mobile }}{% endif %}" type="video/mp4">
+                Your browser does not support the video tag.
+              </video>
+            </div>
+          {%- endif -%}
+        {%- endif -%}
+    {%- endcase -%}
+  {% endcapture %}
 {% endfor %}
+
 <div class="{{ section_classes }}" style="{{ section_style }}">
-  {%- if section.settings.background_image_mb -%}
+  {%- if section.settings.background_image_mb != blank -%}
+    {% comment %} TODO: add alt {% endcomment %}
     {% render 'image--responsive' with section.settings.background_image_mb as image, wrapper_class: 'section__background section__background--mobile' %}
   {%- endif -%}
-  {%- if section.settings.background_image -%}
+  {%- if section.settings.background_image != blank -%}
+    {% comment %} TODO: add alt {% endcomment %}
     {% render 'image--responsive' with section.settings.background_image as image, wrapper_class: 'section__background' %}
   {%- endif -%}
-  <div class="section__content" data-vue="slideshow">
-    <div class="slider"
-      is="tiny-slider"
-      :autoplay="{{ section.settings.autoplay }}"
-      :autoplay-timeout="{{ section.settings.autoplay_speed | times: 1000 }}"
-      :controls="{{ section.settings.slider_arrows }}"
-      {% if section.settings.slider_arrows -%}
-        :controls-container="'{{ section.id | prepend: '#arrows_' }}'"
-      {%- endif %}
-      :items="1"
-      :loop="true"
-      :nav="{{ section.settings.slider_dots }}"
-      {% if section.settings.slider_dots -%}
-        :nav-container="'{{ section.id | prepend: '#dots_' }}'"
-      {%- endif %}
-    >
-      {% for block in section.blocks %}
-        {%- case block.type -%}
-          {%- when 'slide' -%}
-            <div class="slider__slide{% if block.settings.light %} slider__slide--light{% endif %}" id="block--{{ block.id }}">
-              <div class="slider__slide-wrapper">
-                {%- unless block.settings.icon == 'none' -%}
-                  <div class="section__icon" style="--icon-size: {{ block.settings.icon_size }}px;">
-                    {%- render 'icons' with block.settings.icon as icon -%}
-                  </div>
-                {%- endunless -%}
-                {%- unless block.settings.heading == blank -%}
-                <h2 class="section__heading section__heading--{{ block.settings.heading_style }}">{{ block.settings.heading }}</h2>
-                {%- endunless -%}
-                {%- unless block.settings.subtitle == blank -%}
-                  <h3 class="section__heading section__heading--{{ block.settings.subtitle_style }}">{{ block.settings.subtitle }}</h3>
-                {%- endunless -%}
-                {%- unless block.settings.paragraph == blank -%}
-                  <p class="section__heading section__heading--{{ block.settings.paragraph_style }}">{{ block.settings.paragraph }}</p>
-                {%- endunless -%}
-                {%- unless block.settings.button_text == blank -%}
-                  <a href="{{ block.settings.button_link }}" class="action action--{{ block.settings.button_style }}{% unless block.settings.button_icon == 'none'%} btn--icon{% endunless %}">
-                    {{ block.settings.button_text }}
-                    {%- unless block.settings.button_icon == 'none' %}
-                      <i class="section__btn-icon">
-                        {% render 'icons' with block.settings.button_icon as icon %}
-                      </i>
-                    {%- endunless %}
-                  </a>
-                {%- endunless -%}
-              </div>
-            </div>
-          {%- when 'video' -%}
-            {%- if block.settings.video != blank -%}
-              {%- assign desktop_video = true -%}
-            {%- endif -%}
-            {%- if block.settings.video_mobile != blank -%}
-              {%- assign mobile_video = true -%}
-            {%- endif -%}
 
-            {%- if desktop_video or mobile_video -%}
-              {%- if desktop_video and mobile_video -%}
-                <div class="slider__slide slider__slide--video{% if block.settings.light %} slider__slide--light{% endif %}">
-                  <video class="js-video video video-desktop" playsinline loop autoplay muted>
-                    <source src="{{ block.settings.video }}" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-                  <video class="js-video video video-mobile" playsinline loop autoplay muted>
-                    <source src="{{ block.settings.video_mobile }}" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-              {%- else -%}
-                <div class="slider__slide slider__slide--video{% if block.settings.light %} slider__slide--light{% endif %}">
-                  <video class="js-video video" playsinline loop autoplay muted>
-                    <source src="{% if desktop_video %}{{ block.settings.video }}{% else %}{{ block.settings.video_mobile }}{% endif %}" type="video/mp4">
-                    Your browser does not support the video tag.
-                  </video>
-                </div>
-              {%- endif -%}
-            {%- endif -%}
-        {%- endcase -%}
-      {% endfor %}
+  {% if section.settings.background_image == blank and section.settings.background_image_mb == blank %}
+    <div class="section__content" data-vue="slideshow">
+      <div class="slider"
+        is="tiny-slider"
+        :autoplay="false"
+        :autoplay-timeout="{{ section.settings.autoplay_speed | times: 1000 }}"
+        :controls="{{ section.settings.slider_arrows }}"
+        {% if section.settings.slider_arrows -%}
+          :controls-container="'{{ section.id | prepend: '#arrows_' }}'"
+        {%- endif %}
+        :items="1"
+        :loop="true"
+        :nav="{{ section.settings.slider_dots }}"
+        {% if section.settings.slider_dots -%}
+          :nav-container="'{{ section.id | prepend: '#dots_' }}'"
+        {%- endif %}
+      >
+        {{ slideshow_content }}
+      </div>
     </div>
-  </div>
-  {%- if section.settings.slider_arrows -%}
-    {%- render 'slider__arrows', id: section.id, light: section.settings.light_arrow -%}
-  {%- endif -%}
-  {%- if section.settings.slider_dots -%}
-    {%- render 'slider__dots', id: section.id, count: section.blocks.size -%}
-  {%- endif -%}
+    {%- if section.settings.slider_arrows -%}
+      {%- render 'slider__arrows', id: section.id, light: section.settings.light_arrow -%}
+    {%- endif -%}
+    {%- if section.settings.slider_dots -%}
+      {%- render 'slider__dots', id: section.id, count: section.blocks.size -%}
+    {%- endif -%}
+  {% endif %}
 </div>
+
+
 
 {% schema %}
   {
@@ -264,14 +325,158 @@
             "info": "Only shows if no image is set."
           },
           {
-            "type": "header",
-            "content": "Content"
+            "type": "color",
+            "id": "text_font_color",
+            "label": "Text color."
           },
           {
-            "type": "checkbox",
-            "id": "light",
-            "label": "Light text",
-            "info": "Check this box to adjust text color for darker backgrounds."
+            "type": "color",
+            "id": "text_font_color_mb",
+            "label": "Text color mobile"
+          },
+          {
+            "type": "select",
+            "id": "text_alignment",
+            "label": "Text alignment",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "default": "center"
+          },
+          {
+            "type": "select",
+            "id": "text_alignment_mb",
+            "label": "Text alignment mobile",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "left",
+                "label": "Left"
+              },
+              {
+                "value": "right",
+                "label": "Right"
+              }
+            ],
+            "default": "center"
+          },
+          {
+            "type": "select",
+            "id": "horizontal_position",
+            "label": "Horizontal position",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "flex-start",
+                "label": "Left"
+              },
+              {
+                "value": "flex-end",
+                "label": "Right"
+              }
+            ],
+            "default": "center"
+          },
+          {
+            "type": "select",
+            "id": "horizontal_position_mb",
+            "label": "Horizontal position mobile",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "flex-start",
+                "label": "Left"
+              },
+              {
+                "value": "flex-end",
+                "label": "Right"
+              }
+            ],
+            "default": "center"
+          },
+          {
+            "type": "range",
+            "id": "horizontal_alignment",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "label": "Text container width desktop",
+            "default": 0
+          },
+          {
+            "type": "range",
+            "id": "horizontal_alignment_mb",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "unit": "%",
+            "label": "Text container width mobile",
+            "default": 0
+          },
+          {
+            "type": "select",
+            "id": "vertical_alignment",
+            "label": "Vertical alignment",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "flex-start",
+                "label": "Top"
+              },
+              {
+                "value": "flex-end",
+                "label": "Bottom"
+              }
+            ],
+            "default": "center"
+          },
+          {
+            "type": "select",
+            "id": "vertical_alignment_mb",
+            "label": "Vertical alignment mobile",
+            "options": [
+              {
+                "value": "center",
+                "label": "Center"
+              },
+              {
+                "value": "flex-start",
+                "label": "Top"
+              },
+              {
+                "value": "flex-end",
+                "label": "Bottom"
+              }
+            ],
+            "default": "center"
+          },
+          {
+            "type": "header",
+            "content": "Content"
           },
           {
             "type": "select",
@@ -545,6 +750,12 @@
             "default": "Bacon Ipsum"
           },
           {
+            "type": "text",
+            "id": "heading_mb",
+            "label": "Heading mobile",
+            "default": "Bacon Ipsum"
+          },
+          {
             "type": "select",
             "id": "heading_style",
             "label": "Heading Style",
@@ -574,6 +785,12 @@
             "default": "Bacon Ipsum"
           },
           {
+            "type": "text",
+            "id": "subtitle_mb",
+            "label": "Subtitle mobile",
+            "default": "Bacon Ipsum"
+          },
+          {
             "type": "select",
             "id": "subtitle_style",
             "label": "Subtitle Style",
@@ -599,7 +816,13 @@
           {
             "type": "textarea",
             "id": "paragraph",
-            "label": "Text",
+            "label": "Paragraph",
+            "default": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork."
+          },
+          {
+            "type": "textarea",
+            "id": "paragraph_mb",
+            "label": "Paragraph mobile",
             "default": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork."
           },
           {
@@ -636,15 +859,49 @@
             "default": "Bacon Ipsum"
           },
           {
+            "type": "text",
+            "id": "button_text_mb",
+            "label": "Button mobile text",
+            "default": "Bacon Ipsum"
+          },
+          {
             "type": "url",
             "id": "button_link",
             "label": "Button Link"
           },
           {
+            "type": "color",
+            "id": "button_color",
+            "label": "Button text color.",
+            "info": "Enabled when button preset styles set to Custom."
+          },
+          {
+            "type": "color",
+            "id": "button_color_mb",
+            "label": "Button mobile text color.",
+            "info": "Enabled when button preset styles set to Custom."
+          },
+          {
+            "type": "color",
+            "id": "button_bg_color",
+            "label": "Button background color.",
+            "info": "Enabled when button preset styles set to Custom."
+          },
+          {
+            "type": "color",
+            "id": "button_bg_color_mb",
+            "label": "Button mobile background color.",
+            "info": "Enabled when button preset styles set to Custom."
+          },
+          {
             "type": "select",
             "id": "button_style",
-            "label": "Button Style",
+            "label": "Button preset Styles",
             "options": [
+              {
+                "value": "custom",
+                "label": "Custom"
+              },
               {
                 "value": "primary",
                 "label": "Primary Button"

@@ -36,12 +36,12 @@ export default {
       return this.fulfillmentType === 'in_store_pickup';
     },
     date() {
-      return this.startDate.toLocaleString('en-US', {
+      return this.startDate.toLocaleString('es-MX', {
         weekday: 'long',
         month: 'long',
         day: 'numeric',
         year: 'numeric',
-        timeZone: 'America/New_York',
+        timeZone: 'America/Mexico_City',
       });
     },
     time() {
@@ -49,9 +49,9 @@ export default {
       const endTime = this.endDate.toLocaleString('en-US', fulfillmentTimeOptions);
       let time = `<strong>${startTime}</strong>`;
       if (this.isPickup) {
-        time = `after ${time}`;
+        time = `${this.$t('thank_you.before')} ${time}`;
       } else {
-        time = `between ${time} and <strong>${endTime}</strong>`;
+        time = `${this.$t('thank_you.between')} ${time} ${this.$t('thank_you.and')} <strong>${endTime}</strong>`;
       }
       return time;
     },

@@ -68,11 +68,11 @@
         "other": "Resultados de la búsqueda"
       },
       "all_results": "Todos los resultados de búsqueda",
-      "results_for_query": "Resultados de la búsqueda de \"{{ consulta }}\"",
+      "results_for_query": "Resultados de la búsqueda de \"{{ query }}\"",
       "articles": "Recetas y recursos",
       "favorites": "Favoritos",
       "products": "Productos",
-      "results_for": "{ count } resultados para \"{ consulta }\"",
+      "results_for": "{ count } resultados para \"{ query }\"",
       "load_more": "Cargar más"
     },
     "newsletter_form": {
@@ -391,7 +391,10 @@
     "register_subtitle": "¡Obtén ofertas exclusivas, recetas y más!",
     "guest_title": "Pagar como invitada",
     "continue": "Seguir",
+    "continue_shopping": "Seguir comprando",
     "back_to_cart": "Volver al Carrito",
+    "help": "¿Necesitas ayuda? ",
+    "contact": "Contacta con nosotras",
     "navigation": {
       "customer": {
         "header": "Inicia sesión / Crea tu cuenta",
@@ -444,7 +447,11 @@
       "deliver_to": "Entregar a",
       "select_date": "Seleccionar fecha de entrega",
       "select_time": "Seleccione el tiempo de entrega",
-      "select_address": "Cambiar dirección de entrega"
+      "select_address": "Cambiar dirección de entrega",
+      "add": "Agrega ",
+      "minimum_notice": " para alcanzar el pedido mínimo de ",
+      "free_delivery": "Entrega gratis",
+      "free_delivery_notice": "Obtenga entrega gratuita en todos los pedidos con Membresía ilimitada."
     },
     "product": {
       "quantity_unit": {
@@ -535,6 +542,18 @@
       "total": "Total",
       "subtotal": "Total parcial",
       "shipping": "Envío"
+    },
+    "thank_you": {
+      "delivery": "Entregar a",
+      "delivery_heading": "Información de entrega",
+      "pickup_heading": "Información de recoger",
+      "delivery_content": "Su pedido está programado para entrega el",
+      "pickup_content": "Su pedido está programado para ser recogido el",
+      "store_hours": "Horario de la tienda",
+      "store_details": "Detalles de la tienda",
+      "before": "después",
+      "between": "entre",
+      "and": "y"
     }
   },
   "collections": {

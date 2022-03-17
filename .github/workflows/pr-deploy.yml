@@ -1,24 +1,17 @@
+# This workflow will look for the "preview: production" and "preview: development"
+# labels in the PR and create the appropriate preview themes.
 name: Create PR Preview Theme
 
-on: pull_request
+on:
+  pull_request:
+    types: [ labeled, synchronize ]
 
 jobs:
   theme:
     name: Create Preview Theme
+    if: "github.event.label.name == 'preview: production' || github.event.label.name == 'preview: development' || github.event.action == 'synchronize'"
     runs-on: ubuntu-latest
-    if: github.actor != 'dependabot[bot]' || github.actor != 'dependabot-preview[bot]'
     steps:
-      - name: Notify Deploy Start
-        id: comment_deploy_start
-        uses: octokit/request-action@v2.x
-        with:
-          route: POST /repos/{repo}/issues/{issue_number}/comments
-          repo: ${{ github.repository }}
-          issue_number: ${{ github.event.pull_request.number }}
-          body: |
-            'Creating Preview Theme... 🚀'
-        env:
-          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
       - name: Check out Git repository
         uses: actions/checkout@v2
 
@@ -29,57 +22,106 @@ jobs:
 
       - name: Install Node.js dependencies
         run: npm ci
+
+      - name: Notify Deploy Start Dev
+        if: "github.event.label.name == 'preview: development' || (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'preview: development'))"
+        id: comment_deploy_start_dev
+        uses: octokit/request-action@v2.x
+        with:
+          route: POST /repos/{repo}/issues/{issue_number}/comments
+          repo: ${{ github.repository }}
+          issue_number: ${{ github.event.pull_request.number }}
+          body: |
+            'Creating Dev Preview Theme... 🚀'
+        env:
+          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Notify Deploy Start Prod
+        if: "github.event.label.name == 'preview: production' || (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'preview: production'))"
+        id: comment_deploy_start_prod
+        uses: octokit/request-action@v2.x
+        with:
+          route: POST /repos/{repo}/issues/{issue_number}/comments
+          repo: ${{ github.repository }}
+          issue_number: ${{ github.event.pull_request.number }}
+          body: |
+            'Creating Prod Preview Theme... 🚀'
+        env:
+          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+
       - name: Set Development Stage
-        if: "!contains(github.event.pull_request.labels.*.name, 'production preview')"
+        if: "github.event.label.name == 'preview: development' || (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'preview: development'))"
         run: |
           echo "deploy_password=${{ secrets.DEPLOY_PASSWORD }}" >> $GITHUB_ENV
           echo "deploy_store=${{ secrets.DEPLOY_STORE }}" >> $GITHUB_ENV
           echo "deploy_key=${{ secrets.DEPLOY_KEY }}" >> $GITHUB_ENV
-      - name: Set Production Stage
-        if: "contains(github.event.pull_request.labels.*.name, 'production preview')"
-        run: |
-          echo "deploy_password=${{ secrets.DEPLOY_PASSWORD_PROD }}" >> $GITHUB_ENV
-          echo "deploy_store=${{ secrets.DEPLOY_STORE_PROD }}" >> $GITHUB_ENV
-          echo "deploy_key=${{ secrets.DEPLOY_KEY_PROD }}" >> $GITHUB_ENV
-      - name: Create and Deploy Preview Theme
-        id: preview_theme
+
+      - name: Create and Deploy Dev Preview Theme
+        if: "github.event.label.name == 'preview: development' || (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'preview: development'))"
+        id: preview_theme_dev
         run: npm run preview-theme -- -password=${{ env.deploy_password }} -store=${{ env.deploy_store }} -name=\[DIFF\]\ Code\ Review\ PR#${{ github.event.pull_request.number }} -key=${{ env.deploy_key }}
-      - name: Notify Prod PR Link
-        if: "contains(github.event.pull_request.labels.*.name, 'production preview')"
-        uses: octokit/request-action@v2.x
-        with:
-          route: POST /repos/{repo}/issues/comments/{comment_id}
-          repo: ${{ github.repository }}
-          comment_id: ${{ fromJson(steps.comment_deploy_start.outputs.data).id }}
-          body: |
-            '[Preview Prod Theme](https://${{ env.deploy_store }}?preview_theme_id=${{ steps.preview_theme.outputs.theme_id }}) 🎉
 
-
-            [Customizer](https://${{ env.deploy_store }}/admin/themes/${{ steps.preview_theme.outputs.theme_id }}/editor) 📝'
-        env:
-          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
       - name: Notify Dev PR Link
-        if: "!contains(github.event.pull_request.labels.*.name, 'production preview')"
+        if: "github.event.label.name == 'preview: development' || (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'preview: development'))"
         uses: octokit/request-action@v2.x
         with:
           route: POST /repos/{repo}/issues/comments/{comment_id}
           repo: ${{ github.repository }}
-          comment_id: ${{ fromJson(steps.comment_deploy_start.outputs.data).id }}
+          comment_id: ${{ fromJson(steps.comment_deploy_start_dev.outputs.data).id }}
           body: |
-            '[Preview Dev Theme](https://${{ env.deploy_store }}?preview_theme_id=${{ steps.preview_theme.outputs.theme_id }}) 🎉
+            '[Preview Dev Theme](https://${{ env.deploy_store }}?preview_theme_id=${{ steps.preview_theme_dev.outputs.theme_id }}) 🎉
 
 
-            [Customizer](https://${{ env.deploy_store }}/admin/themes/${{ steps.preview_theme.outputs.theme_id }}/editor) 📝'
+            [Customizer](https://${{ env.deploy_store }}/admin/themes/${{ steps.preview_theme_dev.outputs.theme_id }}/editor) 📝'
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
-      - name: Update On Failure
+
+      - name: Update On Dev Failure
         uses: octokit/request-action@v2.x
         if: failure()
         with:
           route: POST /repos/{repo}/issues/comments/{comment_id}
           repo: ${{ github.repository }}
-          comment_id: ${{ fromJson(steps.comment_deploy_start.outputs.data).id }}
+          comment_id: ${{ fromJson(steps.comment_deploy_start_dev.outputs.data).id }}
           body: |
-            'Preview Theme Failed 🚫 see action for details'
+            'Dev Preview Theme Failed 🚫 see action for details'
+        env:
+          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Set Production Stage
+        if: "github.event.label.name == 'preview: production' || (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'preview: production'))"
+        run: |
+          echo "deploy_password=${{ secrets.DEPLOY_PASSWORD_PROD }}" >> $GITHUB_ENV
+          echo "deploy_store=${{ secrets.DEPLOY_STORE_PROD }}" >> $GITHUB_ENV
+          echo "deploy_key=${{ secrets.DEPLOY_KEY_PROD }}" >> $GITHUB_ENV
+      - name: Create and Deploy Prod Preview Theme
+        if: "github.event.label.name == 'preview: production' || (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'preview: production'))"
+        id: preview_theme_prod
+        run: npm run preview-theme -- -password=${{ env.deploy_password }} -store=${{ env.deploy_store }} -name=\[DIFF\]\ Code\ Review\ PR#${{ github.event.pull_request.number }} -key=${{ env.deploy_key }}
+
+      - name: Notify Prod PR Link
+        if: "github.event.label.name == 'preview: production' || (github.event.action == 'synchronize' && contains(github.event.pull_request.labels.*.name, 'preview: production'))"
+        uses: octokit/request-action@v2.x
+        with:
+          route: POST /repos/{repo}/issues/comments/{comment_id}
+          repo: ${{ github.repository }}
+          comment_id: ${{ fromJson(steps.comment_deploy_start_prod.outputs.data).id }}
+          body: |
+            '[Preview Prod Theme](https://${{ env.deploy_store }}?preview_theme_id=${{ steps.preview_theme_prod.outputs.theme_id }}) 🎉
+
+
+            [Customizer](https://${{ env.deploy_store }}/admin/themes/${{ steps.preview_theme_prod.outputs.theme_id }}/editor) 📝'
+        env:
+          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+
+      - name: Update On Prod Failure
+        uses: octokit/request-action@v2.x
+        if: failure()
+        with:
+          route: POST /repos/{repo}/issues/comments/{comment_id}
+          repo: ${{ github.repository }}
+          comment_id: ${{ fromJson(steps.comment_deploy_start_prod.outputs.data).id }}
+          body: |
+            'Prod Preview Theme Failed 🚫 see action for details'
         env:
           GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"

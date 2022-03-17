@@ -98,7 +98,11 @@ export default {
       if (this.lineItem) {
         this.lineItem.quantity = quantity;
       }
-      CartRepository.updateItems([{ id: this.variant.id, quantity }]);
+      CartRepository.change({
+        id: `${this.variant.id}`,
+        quantity: `${quantity}`,
+        properties: this.properties,
+      });
     },
     getCategoryTag(tags) {
       return tags.filter((tag) => tag.includes('category_'))[0];

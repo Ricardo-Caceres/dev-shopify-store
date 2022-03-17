@@ -10,6 +10,9 @@ const locationCache = new Storage(window.localStorage, 'user_location');
 /** @constant {Storage} storeCache - User store cache storage */
 const storeCache = new Storage(window.localStorage, 'user_store');
 
+/** @constant {Storage} storeCache - User store cache storage */
+const emailCache = new Storage(window.localStorage, 'user_email');
+
 /**
  * Loads customer data from storage
  *
@@ -19,6 +22,7 @@ const loadFromStorage = () => {
   const cache = {
     location: locationCache.getJSON(),
     store: null,
+    email: emailCache.getJSON(),
   };
 
   const store = storeCache.getJSON();
@@ -32,12 +36,12 @@ const loadFromStorage = () => {
 };
 
 /**
- * Save customer data to storage
+ * Save customer location and assigned store data to storage
  *
  * @param {object} data - Customer data to store
  * @returns {object} Stored customer data
  */
-const saveToStorage = (data) => {
+const saveLocationDetailsToStorage = (data) => {
   const { location, store } = data;
 
   location ? locationCache.setJSON(location) : locationCache.remove();
@@ -46,8 +50,16 @@ const saveToStorage = (data) => {
   return data;
 };
 
+const saveCustomerDetailsToStorage = ({ email }) => {
+  email ? emailCache.setJSON(email) : emailCache.remove();
+};
+
 /** @constant {object} customerData - Customer data from Liquid */
 const { customer: customerData = {} } = window.theme;
+
+if (customerData) {
+  saveCustomerDetailsToStorage(customerData);
+}
 
 /** @constant {object} singleton - Customer singleton */
 const singleton = customerFactory.create({ ...customerData, ...loadFromStorage() });
@@ -73,7 +85,7 @@ const setFavorites = (favorites) => {
     content: favorites.join(','),
   };
   singleton.favorites = favorites;
-  return axios.post('/apps/meat-me/customer_metafield', data);
+  return axios.post('/apps/wildfox/customer_metafield', data);
 };
 
 /**
@@ -94,7 +106,7 @@ const setLocation = (location) => {
   });
 
   promise.then(({ location: userLocation, store }) => {
-    saveToStorage({ location: userLocation, store });
+    saveLocationDetailsToStorage({ location: userLocation, store });
   });
 
   return promise;
@@ -142,7 +154,7 @@ const setAcceptsMarketing = (subscription) => {
     formData.set(key, value);
     return formData;
   }, new FormData());
-  return axios.post('/apps/meat-me/sub_update', data);
+  return axios.post('/apps/wildfox/sub_update', data);
 };
 
 /**
@@ -159,6 +171,25 @@ const sendPaymentUpdateEmail = () => {
 };
 
 /**
+ * Cancel membership
+ *
+ * @returns {Promise} Update payment email request
+ */
+const cancelMembership = () => {
+  if (!singleton.id) return Promise.reject(new Error('Customer id not defined.'));
+  if (!singleton.active_membership_id) return Promise.reject(new Error('Customer is not a member.'));
+
+  return axios.get('/apps/wildfox/cancel_membership',
+    {
+      params: {
+        customer_id: singleton.id,
+        subscription_contract_id: singleton.active_membership_id,
+      },
+    })
+    .catch((err) => window.console.warn(err));
+};
+
+/**
  * Customer repository API
  *
  * @type {object}
@@ -170,4 +201,5 @@ export default {
   setLocation,
   sendPaymentUpdateEmail,
   setMembershipDetails,
+  cancelMembership,
 };

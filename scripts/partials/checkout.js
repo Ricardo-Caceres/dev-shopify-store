@@ -115,7 +115,7 @@ const updateMap = () => {
     mapMarkerData = mapMarkerData.map((data) => {
       if (data.type === 'shipping') {
         data.title = 'Pickup address';
-        data.label = `Wild Fork - ${store.name}`;
+        data.label = `MeatMe - ${store.name}`;
         data.position.lat = store.location.latitude;
         data.position.lng = store.location.longitude;
       }

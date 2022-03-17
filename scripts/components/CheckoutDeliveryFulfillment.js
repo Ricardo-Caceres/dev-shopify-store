@@ -55,14 +55,18 @@ export default {
     },
   },
   watch: {
-    showAddressForm(show) {
-      if (show && this.address.id !== null) {
-        Object.keys(this.autofillMapping).forEach((key) => {
-          this.address[key] = null;
-        });
-        this.address.phone = null;
-        this.address.country = 'US';
-      }
+    showAddressForm: {
+      handler(show) {
+        if (show && this.address.id !== null) {
+          Object.keys(this.autofillMapping).forEach((key) => {
+            this.address[key] = null;
+          });
+          this.address.phone = null;
+          this.address.country = 'US';
+        }
+        this.triggerAsyncValidation();
+      },
+      immediate: true,
     },
   },
   created() {
@@ -72,6 +76,9 @@ export default {
     GoogleRepository.getMapsApi().then(this.initAutocomplete);
   },
   methods: {
+    triggerAsyncValidation() {
+      return this.$v.$invalid;
+    },
     /**
      * Save the currently filled address as the shipping address
      */

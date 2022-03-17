@@ -113,8 +113,8 @@ export default {
   },
   methods: {
     trackProductView() {
-      Klaviyo(klaviyoId).then(({ track }) => {
-        track(['track', 'Viewed Product', {
+      Klaviyo(klaviyoId).then(({ track, viewedItem }) => {
+        track(['Viewed Product', {
           Name: this.product.title,
           ProductID: this.product.id,
           Categories: this.product.collections.map(({ title }) => title),
@@ -124,7 +124,7 @@ export default {
           Price: this.$options.filters.money(this.product.price),
           CompareAtPrice: this.$options.filters.money(this.product.compare_at_price),
         }]);
-        track(['trackViewedItem', {
+        viewedItem({
           Title: this.product.title,
           ItemId: this.product.id,
           Categories: this.product.collections.map(({ title }) => title),
@@ -135,7 +135,7 @@ export default {
             Price: this.$options.filters.money(this.product.price),
             CompareAtPrice: this.$options.filters.money(this.product.compare_at_price),
           },
-        }]);
+        });
       });
     },
     /**

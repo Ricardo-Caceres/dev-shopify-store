@@ -13,7 +13,9 @@ import '../partials/applabb';
 
 import '../../styles/layout/critical.theme.scss';
 import '../../styles/layout/theme.scss';
+import '../../styles/layout/vendors.scss';
 
+const { settings: { klaviyoId } } = window.theme;
 /**
  * Capture root element to initialize js-dependent css variables below
  */
@@ -39,6 +41,14 @@ onFirstInteraction.then(() => {
   inputs(document.body);
   customTriggers(document.body);
   import(/* webpackChunkName: "fresh-chat" */ '../partials/freshChat');
+  // Identify the user for Klaviyo analytics
+  if (customer.email) {
+    import(/* webpackChunkName: "klaviyo" */ '../utilities/klaviyo').then(({ default: Klaviyo }) => {
+      Klaviyo(klaviyoId).then(({ identify }) => {
+        identify();
+      });
+    });
+  }
 });
 
 load({

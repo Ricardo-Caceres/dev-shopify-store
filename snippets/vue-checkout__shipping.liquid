@@ -16,28 +16,20 @@
             <span v-if="method.type === 'in_store_pickup' && !customer.id">{{ 'checkout.pick_up.pick_up_subtitle' | t }}</span>
             <template v-else-if="method.type === 'delivery'">
               <div v-if="!method.available" class="checkout-fulfillment-option__warning">
-                Add <span class="warning__currency" v-text="$options.filters.money(minOrder - subtotalForDelivery)"></span>
-                to reach the order minimum of <span class="warning__currency" v-text="$options.filters.money(minOrder)"></span>
+                {{- 'checkout.delivery.add' | t -}}<span class="warning__currency" v-text="$options.filters.money(minOrder - subtotalForDelivery)"></span>
+                {{- 'checkout.delivery.minimum_notice' | t -}}<span class="warning__currency" v-text="$options.filters.money(minOrder)"></span>
               </div>
-              <span v-else-if="customer.id && !subscriptionStatus">Get free delivery on all orders with Unlimited Membership.</span>
-              <span v-else-if="customer.id">Free delivery</span>
+              <span v-else-if="customer.id && !subscriptionStatus">{{- 'checkout.delivery.free_delivery_notice' | t -}}</span>
+              <span v-else-if="customer.id">{{- 'checkout.delivery.free_delivery' | t -}}</span>
             </template>
           </template>
         </fulfillment-option>
-        <button
-          v-if="method.type === 'delivery' && customer.id && !customer.is_member && subscriptionServed"
-          type="button"
-          class="subscribe-button"
-          v-custom-trigger="'open-subscription-modal'"
-        >
-          Upgrade to Wild Fork Unlimited
-        </button>
         <div v-if="method.type === 'delivery' && !method.available" class="checkout-shipping-warning">
           <div class="checkout-shipping-warning__message">
-            Add <span class="warning__currency" v-text="$options.filters.money(minOrder - subtotalForDelivery)"></span>
-            to reach the order minimum of <span class="warning__currency" v-text="$options.filters.money(minOrder)"></span>
+            {{- 'checkout.delivery.add' | t -}}<span class="warning__currency" v-text="$options.filters.money(minOrder - subtotalForDelivery)"></span>
+            {{- 'checkout.delivery.minimum_notice' | t -}}<span class="warning__currency" v-text="$options.filters.money(minOrder)"></span>
           </div>
-          <a href="/">Continue Shopping</a>
+          <a href="/">{{- 'checkout.continue_shopping' | t -}}</a>
         </div>
       </div>
       <div class="checkout-tab__content" v-if="method.type === fulfillmentType">

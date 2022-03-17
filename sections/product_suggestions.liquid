@@ -3,15 +3,7 @@
 -%}
 
 <div class="section section--slider" style="{{ section_style }}" {%- if template.name == 'index' %} data-vue="featuredSuggestions" {%- endif -%}>
-  <modal
-    v-if="isReviewsShown"
-    v-model="isReviewsShown"
-    :bg-close="true"
-    v-cloak
-    class="featured-reviews"
-  >
-    <product-reviews :product="product"></product-reviews>
-  </modal>
+
   <div class="section__content">
     {%- if section.settings.placement_id != blank -%}
       <nosto-slider

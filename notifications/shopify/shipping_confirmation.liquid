@@ -1025,11 +1025,6 @@
 						{%- endif -%}
 					{% else %}
 						{%- assign item_weight = actual_weight | minus: 0 -%}
-
-						{% comment %} Divide variable weight items by their quantity {% endcomment %}
-						{%- if product_max_weight != blank -%}
-							{%- assign item_weight = item_weight | divided_by: unfulfilledQty -%}
-						{%- endif -%}
 					{% endif %}
 
 					<tr class="order-summary-table__row">
@@ -1040,10 +1035,10 @@
 						</td>
 						<td class="order-row__info">
 							<div class="order-row__info__title">
-								<a href="{{ shop.url }}/{{ line.product.url }}">{{ line.product.title }} {{ unfulfilledQty }}</a>
+								<a href="{{ shop.url }}/{{ line.product.url }}">{{ line.product.title }}</a>
 							</div>
 							<p class="order-row__info__details">
-								{{ item_weight | times: unfulfilledQty | append: weight_unit }}
+								{{ item_weight | round: 2 | append: weight_unit }}
 							</p>
 							<p class="order-row__info__qty">QTY: {{ unfulfilledQty }}</p>
 							<div class="link-block"><a href="{{ shop.url }}/{{ line.product.url }}#recipes">See Recipes</a></div><div class="link-block"><a href="{{ shop.url }}/{{ line.product.url }}#reviews">Leave a Review</a></div>
@@ -1113,11 +1108,6 @@
 					{%- endif -%}
 				{% else %}
 					{%- assign item_weight = actual_weight | minus: 0 -%}
-
-					{% comment %} Divide variable weight items by their quantity {% endcomment %}
-					{%- if product_max_weight != blank -%}
-						{%- assign item_weight = item_weight | divided_by: line.successfully_fulfilled_quantity -%}
-					{%- endif -%}
 				{% endif %}
 
 				<tr class="order-summary-table__row">
@@ -1128,10 +1118,10 @@
 					</td>
 					<td class="order-row__info">
 						<div class="order-row__info__title">
-							<a href="{{ shop.url }}/{{ line.product.url }}">{{ line.product.title }} {{ line.successfully_fulfilled_quantity }}</a>
+							<a href="{{ shop.url }}/{{ line.product.url }}">{{ line.product.title }}</a>
 						</div>
 						<p class="order-row__info__details">
-							{{ item_weight | times: line.successfully_fulfilled_quantity | append: weight_unit }}
+							{{ item_weight | round: 2 | append: weight_unit }}
 						</p>
 						<p class="order-row__info__qty">QTY: {{ line.successfully_fulfilled_quantity }}</p>
 						<div class="link-block"><a href="{{ shop.url }}/{{ line.product.url }}#recipes">See Recipes</a></div><div class="link-block"><a href="{{ shop.url }}/{{ line.product.url }}#reviews">Leave a Review</a></div>

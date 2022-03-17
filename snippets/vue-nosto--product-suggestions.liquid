@@ -7,9 +7,11 @@
 <div class="section__slider" :class="{ 'section__slider--nosto': {{nosto_enabled}} }">
   <div class="section__header">
     {%- render 'slider__arrows', id: slide_id -%}
-    <i class="section__icon">
-      {%- render 'icons' icon: section_icon -%}
-    </i>
+    {% if section_icon != 'none' %}
+      <i class="section__icon">
+        {%- render 'icons' icon: section_icon -%}
+      </i>
+    {% endif %}
     <div class="section__flex-wrapper">
       {%- if nosto_enabled -%}
         <h2 class="section__heading" v-if="title" v-text="title"></h2>

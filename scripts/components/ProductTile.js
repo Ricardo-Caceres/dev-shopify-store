@@ -4,6 +4,7 @@ import ProductPricing from './ProductPricing';
 import ProductRating from './ProductRating';
 import ConversionTracking from './ConversionTracking';
 import { persistTrackingData } from '../utilities/algoliaTracking';
+import Favorites from './Favorites';
 
 import '../../styles/components/_product-tile.scss';
 
@@ -19,6 +20,7 @@ export default {
     'product-reviews': () => import(/* webpackChunkName: "product-reviews" */ '../components/ProductReviews'),
     ConversionTracking,
     tippy: () => import(/* webpackChunkName: "tippy" */ 'vue-tippy').then(({ TippyComponent }) => TippyComponent),
+    Favorites,
   },
   props: {
     /**
@@ -108,6 +110,9 @@ export default {
     },
     isProductBundle() {
       return this.product.product_set;
+    },
+    isProductFavorite() {
+      return this.collection?.handle === 'favorites';
     },
   },
   methods: {

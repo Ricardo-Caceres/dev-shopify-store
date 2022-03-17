@@ -41,6 +41,8 @@ const instance = {
     showRegisterForm: templateName === registerTemplate,
   },
   mounted() {
+    this.$nextTick(() => this.$refs.login.focus());
+
     if (this.$refs.loginForm && this.$refs.recoverForm) {
       const successMessage = this.$refs.recoverForm.querySelector('.form__status--success');
       if (successMessage) {

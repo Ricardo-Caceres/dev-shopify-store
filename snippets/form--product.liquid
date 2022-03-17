@@ -25,24 +25,6 @@ Objects Referenced:
 
   {%- render 'product__bundle' with product.metafields.wildfox as product_meta -%}
 
-  {% for selling_plan_group in product.selling_plan_groups %}
-    <fieldset>
-      <legend>{{ selling_plan_group.name }}</legend>
-      {% for selling_plan in selling_plan_group %}
-        <input id="{{ selling_plan.id }}" type="radio" value="{{ selling_plan.id }}" name="{{ selling_plan_group.id }}">
-        <label for="{{ selling_plan.id }}">{{ selling_plan.name }}</label>
-      {% endfor %}
-    </fieldset>
-  {% endfor %}
-
-  <div
-    class="form__status"
-    :class="{'form__status--error': errorState === true, 'form__status--success': errorState === false }"
-    v-if="message"
-  >
-    <p class="form__message" tabindex="-1" data-form-status v-text="message"></p>
-  </div>
-
   <div class="form__actions">
     <conversion-tracking :product="product" inline-template>
       <quick-add :product="product" @product-added="trackConversion" inline-template>

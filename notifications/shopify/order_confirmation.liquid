@@ -13,7 +13,6 @@
 	for line in line_items
 		if line.selling_plan_allocation != blank
 			assign has_subscription = true
-			break
 		endif
 	endfor
 
@@ -1054,27 +1053,33 @@
 			<caption class="order-summary-table__title h3">Order Summary</caption>
 			<tbody>
 				{% for line in line_items %}
-					{%- assign isTaxItem = line.properties['_is_tax'] -%}
-					{%- if isTaxItem != blank -%}
-						{% continue %}
-					{%- endif -%}
+					{%- liquid
+						assign isTaxItem = line.properties['_is_tax']
+						if isTaxItem != blank
+							continue
+						endif
 
-					{%- assign item_product = line.product -%}
-					{%- assign product_net_weight = item_product.selected_or_first_available_variant.metafields.wildfox.net_weight -%}
-					{%- assign product_max_weight = item_product.metafields.wildfox.max_weight -%}
-					{%- assign weight_unit = item_product.metafields.wildfox.weight_unit | default: 'LB' -%}
+						if line.properties['_product_set'] != blank
+							assign is_product_set = true
+						endif
 
-					{%- if product_max_weight != blank -%}
-						{%- if product_net_weight == blank -%}
-							{%- assign item_weight = product_max_weight | minus: 0 -%}
-						{%- else -%}
-							{%- assign item_weight = product_net_weight | minus: 0 -%}
-						{%- endif -%}
-					{%- elsif product_net_weight != blank -%}
-						{%- assign item_weight = product_net_weight | minus: 0 -%}
-					{% else %}
-						{%- assign item_weight = 0 -%}
-					{%- endif -%}
+						assign item_product = line.product
+						assign product_net_weight = item_product.selected_or_first_available_variant.metafields.wildfox.net_weight
+						assign product_max_weight = item_product.metafields.wildfox.max_weight
+						assign weight_unit = item_product.metafields.wildfox.weight_unit | default: 'LB'
+
+						if product_max_weight != blank
+							if product_net_weight == blank
+								assign item_weight = product_max_weight | minus: 0
+							else
+								assign item_weight = product_net_weight | minus: 0
+							endif
+						elsif product_net_weight != blank
+							assign item_weight = product_net_weight | minus: 0
+						else
+							assign item_weight = 0
+						endif
+					-%}
 
 					<tr class="order-summary-table__row">
 						<td class="order-row__img-container">

@@ -40,9 +40,9 @@ const setCart = (cart) => {
       items: cart.items.map((lineItem) => ({
         name: lineItem.product_title,
         price_currency_code: cart.currency,
-        product_id: lineItem.product_id,
+        product_id: `${lineItem.product_id}`,
         quantity: lineItem.quantity,
-        sku_id: lineItem.variant_id,
+        sku_id: `${lineItem.variant_id}`,
         unit_price: lineItem.final_price / 100,
       })),
     });

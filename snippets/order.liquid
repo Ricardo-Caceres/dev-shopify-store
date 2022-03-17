@@ -26,7 +26,7 @@ if captures.size > 0
 else
   assign order_subtotal_price = 0
   for line_item in order.line_items
-    assign item_price = line_item.properties['_display_price'] | times: line_item.quantity
+    assign item_price = line_item.properties['_price'] | times: line_item.quantity
     assign order_subtotal_price = order_subtotal_price | plus: item_price
   endfor
   assign order_total_price = order.total_price | minus: order.line_items_subtotal_price | plus: order_subtotal_price
