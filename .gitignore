@@ -10,5 +10,12 @@ stats.json
 /assets/runtime.js
 /assets/*.chunk.*.js
 /assets/*.chunk.*.css
+/assets/*.js
+/assets/*.css.liquid
+/assets/*.css
 /snippets/script-tags.liquid
 /snippets/style-tags.liquid
+cypress/results/
+cypress/screenshots/
+cypress/videos/
+

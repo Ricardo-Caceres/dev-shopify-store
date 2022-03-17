@@ -20,6 +20,7 @@ const runAsync = promisify(compiler.run);
 const runWebpack = () => runAsync.call(compiler);
 const argv = minimist(process.argv.slice(2));
 const themekitEnv = argv.env || argv.e || 'development';
+const cypress = require('cypress')
 
 // Color coded logging
 const log = (string) => { console.log(string); };
@@ -155,6 +156,33 @@ const watchErrors = (err, stats) => {
                 logOk('Pa11y report saved!');
               });
           });
+        break;
+      case 'cypress-unit-test':
+        logNotice(`Running Cypress unit tests with preview URL: ${previewUrl}`);
+
+        cypress.run({
+          reporter: 'junit',
+          browser: 'chrome',
+          config: {
+            baseUrl: `${previewUrl}`
+          },
+          env: {
+            cart_url: '/cart',
+          },
+        })
+        .then(result => {
+          if(result.failures) {
+            logError("Could not run tests");
+            logError(result.error)
+            process.exit(result.failures)
+          }
+
+          process.exit(result.totalFailed)
+        })
+        .catch(err => {
+          logError(err.message);
+          process.exit(1);
+        })
         break;
       default:
         logError('command not given');

@@ -86,8 +86,7 @@ label {
   line-height: 1.25;
 }
 
-.form {  /* stylelint-disable-line block-no-empty */
-}
+.form {} /* stylelint-disable-line block-no-empty */
 
 .form__field {
   margin-bottom: 1em;
@@ -132,7 +131,7 @@ label {
 
     &.form__field--empty {
       label {
-        font-size: .875rem;
+        font-size: 0.875rem;
         transform: translateY(100%);
       }
     }
@@ -152,7 +151,7 @@ label {
   &--newsletter,
   &--unlimited {
     label {
-      font-size: .75rem;
+      font-size: 0.75rem;
     }
   }
 

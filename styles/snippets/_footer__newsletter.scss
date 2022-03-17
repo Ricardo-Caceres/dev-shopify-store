@@ -1,6 +1,5 @@
 .newsletter {
-
-  form{
+  form {
     max-width: 31rem;
     margin: auto;
   }
@@ -32,10 +31,10 @@
     font-size: 1rem;
     font-weight: 700;
     min-width: 6em;
-    margin-left: .5rem;
+    margin-left: 0.5rem;
 
     @include mq($until: tablet) {
-      margin-left: .3rem;
+      margin-left: 0.3rem;
     }
 
     @include mq($until: laptop) {

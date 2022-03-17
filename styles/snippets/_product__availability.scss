@@ -1,22 +1,17 @@
 .availability {
+  &--in-stock {} /* stylelint-disable-line block-no-empty */
 
-  &--in-stock { /* stylelint-disable-line block-no-empty */
-  }
-
-  &--out-of-stock { /* stylelint-disable-line block-no-empty */
-  }
+  &--out-of-stock {} /* stylelint-disable-line block-no-empty */
 }
 
 .availability__label {
-  &--in-stock { /* stylelint-disable-line block-no-empty */
-
+  &--in-stock {
     .availability--out-of-stock & {
       display: none;
     }
   }
 
   &--out-of-stock {
-
     .availability--in-stock & {
       display: none;
     }

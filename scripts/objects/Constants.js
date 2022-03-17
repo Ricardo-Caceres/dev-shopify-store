@@ -19,6 +19,22 @@ export const LEGACY_LOCAL_SHIP_TAG = 'freeshiplocal';
 /** @constant {string} LEGACY_GROUND_SHIP_TAG - Legacy free ground shipping customer tags */
 export const LEGACY_GROUND_SHIP_TAG = 'freeshipground';
 
+/** @constant {string} LEGACY_LOCAL_MEMBERSHIP_HANDLE - Legacy local membership handle */
+export const LEGACY_LOCAL_MEMBERSHIP_HANDLE = 'wild-fork-unlimited-local-membership';
+
+/** @constant {string} LEGACY_GROUND_MEMBERSHIP_HANDLE - Legacy ground membership handle */
+export const LEGACY_GROUND_MEMBERSHIP_HANDLE = 'wild-fork-unlimited-ground-membership';
+
+/** @constant {Array} MEMBERSHIP_HANDLEs - All membership handles */
+export const MEMBERSHIP_HANDLES = [
+  LEGACY_GROUND_MEMBERSHIP_HANDLE,
+  LEGACY_LOCAL_MEMBERSHIP_HANDLE,
+  ...window.theme.settings.subscriptionProducts,
+];
+
+/** @constant {string} MEMBERSHIP_PAGE - page for subscription */
+export const MEMBERSHIP_PAGE_URL = `/pages/${window.theme.settings.subscription_page}`;
+
 /** @constant {string} FREE_SHIP_MONTHLY_TAG - Monthly free shipping customer tag */
 export const FREE_SHIP_MONTHLY_TAG = 'monthly_member';
 

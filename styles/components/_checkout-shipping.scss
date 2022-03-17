@@ -16,7 +16,7 @@
   @include mq($until: tablet) {
     display: grid;
     grid-gap: 1em;
-    grid-template: ". ." "content content" / 1fr 1fr;
+    grid-template: '. .' 'content content' / 1fr 1fr;
   }
 
   .checkout-tab {

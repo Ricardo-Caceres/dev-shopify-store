@@ -1,35 +1,23 @@
-.linklist { /* stylelint-disable-line block-no-empty */
+.linklist {} /* stylelint-disable-line block-no-empty */
+
+.linklist__links {
+  &--level1 {} /* stylelint-disable-line block-no-empty */
+
+  &--level2 {} /* stylelint-disable-line block-no-empty */
+
+  &--level3 {} /* stylelint-disable-line block-no-empty */
 }
 
-.linklist__links { /* stylelint-disable-line block-no-empty */
+.link {
+  &--active {} /* stylelint-disable-line block-no-empty */
 
-  &--level1 { /* stylelint-disable-line block-no-empty */
-  }
+  &--child-active {} /* stylelint-disable-line block-no-empty */
 
-  &--level2 { /* stylelint-disable-line block-no-empty */
-  }
+  &--current {} /* stylelint-disable-line block-no-empty */
 
-  &--level3 { /* stylelint-disable-line block-no-empty */
-  }
+  &--child-current {} /* stylelint-disable-line block-no-empty */
+
+  &--has-children {} /* stylelint-disable-line block-no-empty */
 }
 
-.link { /* stylelint-disable-line block-no-empty */
-
-  &--active { /* stylelint-disable-line block-no-empty */
-  }
-
-  &--child-active { /* stylelint-disable-line block-no-empty */
-  }
-
-  &--current { /* stylelint-disable-line block-no-empty */
-  }
-
-  &--child-current { /* stylelint-disable-line block-no-empty */
-  }
-
-  &--has-children { /* stylelint-disable-line block-no-empty */
-  }
-}
-
-.link__anchor { /* stylelint-disable-line block-no-empty */
-}
+.link__anchor {} /* stylelint-disable-line block-no-empty */

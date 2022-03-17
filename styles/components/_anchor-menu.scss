@@ -16,10 +16,10 @@
     z-index: 1;
     width: calc(100% - 1.875rem);
     margin: 0 auto;
-    padding: 1.250rem;
+    padding: 1.25rem;
     background-color: $color-quinary;
     list-style: none;
-    transform: translateY(-1.250em);
+    transform: translateY(-1.25em);
 
     @include mq($from: tablet) {
       display: flex;

@@ -67,4 +67,12 @@
       display: block;
     }
   }
+
+  &__tiers {
+    display: flex;
+
+    @include mq($until: 1250px) {
+      flex-direction: column;
+    }
+  }
 }

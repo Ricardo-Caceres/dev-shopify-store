@@ -19,7 +19,6 @@ const normalizeData = (windowData, storeTimezone) => windowData.map((window) => 
    * We normalize the delivery/pickup window times shown in checkout if necessary, using
    * the timezones captured in the previous step
    */
-
   const startTime = shiftTime(window.start_time * 1000, renderTimezone);
   const endTime = shiftTime(window.end_time * 1000, renderTimezone);
 

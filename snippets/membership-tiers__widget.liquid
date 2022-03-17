@@ -15,11 +15,4 @@
   >
     {% render 'form--membership', modifier: modifier %}
   </membership-form>
-  <membership-table
-  inline-template
-  :is-widget-disabled="isWidgetDisabled"
-  class-modifier="{{- modifier -}}"
-  >
-    {% section 'membership-tiers__table' %}
-  </membership-table>
 </div>

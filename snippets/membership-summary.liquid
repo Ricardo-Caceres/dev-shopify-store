@@ -29,6 +29,9 @@
       <p v-if="customer.is_unlimited_monthly" class="membership-summary__subscription-highlight">{{ "membership_tiers.summary.tiers.monthly" | t }}</p>
       <p v-else class="membership-summary__subscription-highlight">{{ "membership_tiers.summary.tiers.yearly" | t }}</p>
       <p v-if="arePricesSet" v-text="currentMembershipPrice"></p>
+      <membership-cancel inline-template>
+        {%- render 'membership-cancel' -%}
+      </membership-cancel>
     </div>
     <div class="membership-summary__dashboard-category">
       <h3>{{ "membership_tiers.summary.renewal.title" | t }}</h3>

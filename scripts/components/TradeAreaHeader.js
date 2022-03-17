@@ -1,4 +1,5 @@
 import SlideUpDown from 'vue-slide-up-down';
+import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
 /**
  * Trade area header component definition
  * This component manages the data necessary for <trade-area-header />
@@ -75,7 +76,16 @@ export default {
       return false;
     },
   },
-
+  watch: {
+    isLocationSelectorOpen(isLocationSelectorOpen) {
+      const { headerTradeContent } = this.$refs;
+      if (isLocationSelectorOpen) {
+        disableBodyScroll(headerTradeContent);
+      } else {
+        enableBodyScroll(headerTradeContent);
+      }
+    },
+  },
   methods: {
     /**
      * Open trade modal and set open status

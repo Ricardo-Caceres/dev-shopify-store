@@ -1,55 +1,11 @@
-{% assign class_name = 'membership-table__wrapper' %}
-<div
-  :class="`{{- class_name -}}--${classModifier}`"
-  class="{{- class_name -}}"
-  id="membership-table"
+<membership-table
+  inline-template
+  {% if template == "page.membership" %}
+    :class-modifier="'stacked'"
+  {% endif %}
 >
-  <h2 class="membership-table__heading">{{ section.settings.table_title }}</h2>
-  <div class="membership-table__grid">
-    <div class="membership-table__title--benefit">
-      <h4>{{ section.settings.benefit_title }}</h4>
-    </div>
-    <div class="membership-table__title">
-      <h4>{{ section.settings.guest_title }}</h4>
-    </div>
-    <div :class="['membership-table__title', {'column--is-active' : !isWidgetDisabled }]">
-      <h4>{{ section.settings.member_title }}</h4>
-    </div>
-    {% for block in section.blocks %}
-      <div class="membership-table__benefit--type">
-        {% if block.settings.benefit %}
-          <p class="the-benefit">{{ block.settings.benefit }}</p>
-        {% endif %}
-      </div>
-      <div class="membership-table__benefit">
-        <div>
-          {% if block.settings.guest_benefit %}
-            {{ block.settings.guest_benefit }}
-          {% endif %}
-          {% if block.settings.guest_checkmark == true %}
-            {% render 'icons' with 'checkmark' as icon %}
-          {% endif %}
-        </div>
-      </div>
-      <div :class="['membership-table__benefit', {'column--is-active' : !isWidgetDisabled }]">
-        <div>
-          {% if block.settings.member_benefit %}
-            {{ block.settings.member_benefit }}
-          {% endif %}
-          {% if block.settings.member_checkmark == true %}
-            {% render 'icons' with 'checkmark' as icon %}
-          {% endif %}
-        </div>
-      </div>
-    {% endfor %}
-      <div class="membership-table__match-container"></div>
-      <div class="membership-table__match-container"></div>
-      <div :class="['membership-table__match-container', {'column--is-active' : !isWidgetDisabled }]">
-        <div class="membership-table__match-message">
-        </div>
-      </div>
-  </div>
-</div>
+  {% render 'membership-tiers__table' %}
+</membership-table>
 
 {% schema %}
   {

@@ -1,6 +1,16 @@
 @import '../common';
 @import '../ui/slider';
 @import '../sections/product-suggestions';
+@import '../snippets/product__sticky_atc';
+@import '../snippets/breadcrumbs';
+@import '../snippets/badge';
+@import '../snippets/pricing';
+@import '../snippets/product__info';
+@import '../snippets/product__attributes';
+@import '../snippets/product__media';
+@import '../snippets/product__pricing';
+@import '../snippets/product__bundle';
+@import '../snippets/product__gallery';
 
 .product__suggestions {
   padding-bottom: 1.875rem;
@@ -89,4 +99,12 @@
   z-index: 1;
   right: 1px;
   top: 1px;
+}
+
+.product__placeholder {
+  grid-area: gallery;
+  display: block;
+  margin: auto;
+  max-width: 25rem;
+  width: 100%;
 }

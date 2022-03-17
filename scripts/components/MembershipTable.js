@@ -1,14 +1,14 @@
 import CustomerRepository from '../objects/Customer/Repository';
+import MembershipData from '../mixins/MembershipData';
 
 export default {
+  name: 'MembershipTable',
+  mixins: [MembershipData],
   props: {
-    isWidgetDisabled: {
-      type: Boolean,
-      required: true,
-    },
     classModifier: {
       type: String,
       required: false,
+      default: '',
     },
   },
   data() {

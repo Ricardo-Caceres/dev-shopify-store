@@ -1,0 +1,76 @@
+<div class="how-it-works-hero__image">
+  {% render 'image--responsive' with image: section.settings.background_image, image_class: "", wrapper_class: "section__background-img hiw__background-img how-it-works-hero__background" %}
+  <div class="how-it-works-hero__content">
+    {%- if section.settings.heading != blank -%}
+      <h1 class="how-it-works-hero__heading">{{ section.settings.heading }}</h1>
+    {%- endif -%}
+    {%- if section.settings.cta_title != blank and section.settings.cta_url != blank -%}
+      <a href="{{ section.settings.cta_url }}" class="how-it-works-hero__button hiw-button">{{ section.settings.cta_title }}</a>
+    {%- endif -%}
+    {%- if section.settings.shop_title != blank and section.settings.shop_url != blank -%}
+      <a href="{{ section.settings.shop_url }}" class="how-it-works-hero__button hiw-button">{{ section.settings.shop_title }}</a>
+    {%- endif -%}
+
+    <ul class="how-it-works-navigation how-it-works-navigation--hero">
+      <li>
+        <a class="how-it-works-navigation__item js-nav-link" href="#shipping" title="{{ 'hiw.navigation.shipping' | t | escape }}">
+          {{ 'hiw.navigation.shipping' | t }}
+        </a>
+      </li>
+      <li>
+        <a class="how-it-works-navigation__item js-nav-link" href="#delivery" title="{{ 'hiw.navigation.delivery' | t | escape }}">
+          {{ 'hiw.navigation.delivery' | t }}
+        </a>
+      </li>
+      <li>
+        <a class="how-it-works-navigation__item js-nav-link" href="#enjoy" title="{{ 'hiw.navigation.enjoy' | t | escape }}">
+          {{ 'hiw.navigation.enjoy' | t }}
+        </a>
+      </li>
+      <li>
+        <a class="how-it-works-navigation__item js-nav-link" href="#membership" title="{{ 'hiw.navigation.membership' | t | escape }}">
+          {{ 'hiw.navigation.membership' | t }}
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "How it Works - Hero",
+    "class": "how-it-works-hero",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading"
+      },
+      {
+        "type": "text",
+        "id": "cta_title",
+        "label": "CTA Title"
+      },
+      {
+        "type": "url",
+        "id": "cta_url",
+        "label": "CTA Link"
+      },
+      {
+        "type": "text",
+        "id": "shop_title",
+        "label": "Shop Title"
+      },
+      {
+        "type": "url",
+        "id": "shop_url",
+        "label": "Shop Link"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Hero Image"
+      }
+    ]
+  }
+{% endschema %}

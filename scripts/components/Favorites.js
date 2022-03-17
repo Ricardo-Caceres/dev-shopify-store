@@ -1,8 +1,5 @@
 import CustomerRepository from '../objects/Customer/Repository';
 import '../../styles/components/_favorites.scss';
-
-const customer = CustomerRepository.getCustomer();
-
 /**
  * Favourite component definition
  * This component manages the data necessary for <favorites />
@@ -18,32 +15,40 @@ export default {
       type: String,
       required: true,
     },
+    btnOnly: {
+      type: Boolean,
+      required: false,
+    },
   },
-
   data() {
     return {
-      isFavorite: customer.favorites.includes(this.handle),
+      customer: CustomerRepository.getCustomer(),
       loading: false,
     };
   },
+  computed: {
+    customerFavorites() {
+      return this.customer.favorites;
+    },
+    isFavorite() {
+      return this.customerFavorites.includes(this.handle);
+    },
+  },
+  methods: {
+    toggle() {
+      let newFavorites = this.customerFavorites;
 
-  watch: {
-    isFavorite(isFavorite) {
-      const favorites = isFavorite
-        ? customer.favorites.concat(this.handle)
-        : customer.favorites.filter((handle) => handle !== this.handle);
+      if (this.isFavorite) {
+        newFavorites = this.customerFavorites.filter((handle) => handle !== this.handle);
+      } else {
+        newFavorites.push(this.handle);
+      }
 
       this.loading = true;
-      CustomerRepository.setFavorites(favorites)
+      CustomerRepository.setFavorites(newFavorites)
         .finally(() => {
           this.loading = false;
         });
-    },
-  },
-
-  methods: {
-    toggle() {
-      this.isFavorite = !this.isFavorite;
     },
   },
 };

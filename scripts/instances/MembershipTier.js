@@ -1,9 +1,11 @@
+import MembershipTable from '../components/MembershipTable';
 import MembershipWidget from '../components/MembershipWidget';
 import CustomerRepository from '../objects/Customer/Repository';
 
 export default {
   name: 'MembershipTier',
   components: {
+    MembershipTable,
     MembershipWidget,
   },
   mounted() {

@@ -4,7 +4,11 @@ import {
   email, maxLength, minLength, numeric, required,
 } from 'vuelidate/lib/validators';
 
+import axios from 'axios';
+
 Vue.use(Vuelidate);
+
+const { settings } = window.theme;
 
 const zipRegex = /^[0-9]{5}(?:-[0-9]{4})?$/; // US zip code
 const phoneRegex = /^(\+1[\s-]?)?((\(\d{3}\))|\d{3})[\s-]?\d{3}[\s-]?\d{4}$/; // 10 digit number or null

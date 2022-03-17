@@ -82,7 +82,8 @@
   }
 
   .quick-add__atc,
-  .quick-add__atc--secondary {
+  .quick-add__atc--secondary,
+  .quick-add__lm {
     @include mq($until: tablet) {
       min-width: fit-content;
     }
@@ -93,7 +94,7 @@
   position: relative;
   min-height: auto;
 
-  .section__slider{
+  .section__slider {
     padding-bottom: 0.5rem;
     padding-top: 0.5rem;
   }

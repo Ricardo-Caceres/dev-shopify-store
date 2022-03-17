@@ -106,7 +106,7 @@
     margin: 0 0.3125rem;
   }
 
-  button[type="button"] {
+  button[type='button'] {
     display: block;
     width: 0.875rem;
     height: 0.875rem;
@@ -131,7 +131,6 @@
   /* stylelint-disable-next-line value-no-vendor-prefix */
   display: -webkit-box;
   -webkit-line-clamp: 2;
-  /* stylelint-disable-next-line property-no-vendor-prefix */
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -343,6 +342,7 @@
     @include mq($from: tablet-w) {
       width: 25%;
 
+      /* stylelint-disable-next-line selector-max-specificity */
       &:nth-child(-n + 3) {
         border-right: 1px solid $color-secondary;
       }

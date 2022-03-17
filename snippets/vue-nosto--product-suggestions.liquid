@@ -4,7 +4,7 @@
   endif
 -%}
 
-<div class="section__slider" :class="{ 'section__slider--nosto': {{nosto_enabled}} }">
+<div v-if="products.length > 0" class="section__slider" :class="{ 'section__slider--nosto': {{nosto_enabled}} }">
   <div class="section__header">
     {%- render 'slider__arrows', id: slide_id -%}
     {% if section_icon != 'none' %}
@@ -32,7 +32,6 @@
   </div>
   <div class="slider"
     is="tiny-slider"
-    v-if="products.length > 0"
     :autoplay="false"
     :autoplay-timeout="{{ section.settings.autoplay_speed | times: 1000 }}"
     :controls="true"

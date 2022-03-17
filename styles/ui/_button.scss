@@ -1,8 +1,8 @@
 button,
 input {
-  &[type="button"],
-  &[type="submit"],
-  &[type="reset"] {
+  &[type='button'],
+  &[type='submit'],
+  &[type='reset'] {
     &:not([class]) {
       @include button;
     }
@@ -178,6 +178,6 @@ input {
   }
 }
 
-.visually-hidden{
+.visually-hidden {
   display: none;
 }

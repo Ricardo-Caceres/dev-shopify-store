@@ -154,15 +154,15 @@
       display: grid;
       grid-gap: 1rem;
       grid-template-areas:
-        "info info"
-        "price quantity";
+        'info info'
+        'price quantity';
     }
 
     &__info--compact {
       display: flex;
       flex-direction: column;
 
-      .line-item__quantity { /* stylelint-disable-line selector-max-combinators */
+      .line-item__quantity { /* stylelint-disable-line selector-max-combinators, selector-max-class */
         margin: auto 0 0;
 
         @include mq($from: tablet) {

@@ -1,14 +1,12 @@
-import MembershipTable from './MembershipTable';
 import MembershipForm from './MembershipForm';
 import MembershipData from '../mixins/MembershipData';
 import productFactory from '../objects/Product/Factory';
-
 import '../../styles/components/_membership-widget.scss';
 
 export default {
+  name: 'MembershipWidget',
   mixins: [MembershipData],
   components: {
-    MembershipTable,
     MembershipForm,
   },
   data() {

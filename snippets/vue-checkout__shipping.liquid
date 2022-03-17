@@ -24,6 +24,16 @@
             </template>
           </template>
         </fulfillment-option>
+        {% comment %} TODO: Uncomment with membership implementation.
+        <button
+          v-if="method.type === 'delivery' && customer.id && !customer.is_member && subscriptionServed"
+          type="button"
+          class="subscribe-button"
+          v-custom-trigger="'open-subscription-modal'"
+        >
+          Upgrade to Wild Fork Unlimited
+        </button>
+        {% endcomment %}
         <div v-if="method.type === 'delivery' && !method.available" class="checkout-shipping-warning">
           <div class="checkout-shipping-warning__message">
             {{- 'checkout.delivery.add' | t -}}<span class="warning__currency" v-text="$options.filters.money(minOrder - subtotalForDelivery)"></span>

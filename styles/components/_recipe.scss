@@ -25,4 +25,8 @@
       font-size: 24px;
     }
   }
+
+  &[aria-hidden='true'] {
+    visibility: hidden;
+  }
 }

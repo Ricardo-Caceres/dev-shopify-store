@@ -11,6 +11,10 @@
     }
   }
 
+  &--bold {
+    font-weight: 700;
+  }
+
   &--sale {
     .price__label--regular {
       display: none;

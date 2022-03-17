@@ -13,6 +13,7 @@
           ></delivery-address>
         </div>
         <div class="checkout-fulfillment__addresses-button" v-if="loadedAddresses.length < addresses.length">
+          {% comment %} Add to locales {% endcomment %}
           <button
             class="action action--secondary action--secondary--ghost"
             type="button"

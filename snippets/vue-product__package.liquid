@@ -1,0 +1,20 @@
+<div
+  class="product-info__packaging-wrapper"
+  :class="{ 'product-info__packaging-wrapper--bundle': isProductBundle }">
+  <div class="product-info__packaging-info" v-if="!isProductBundle">
+    <div class="product-info__packaging-pieces">
+      <span v-if="pieces" class="product-pieces" :class="{ 'product-pieces--range': Number.isNaN(piecesCount) }">
+        <span v-text="pieces"></span>
+        <span v-text="$tc('product.pieces', piecesCount || 2)"></span>
+        <span v-if="Number.isNaN(piecesCount)" v-text="$t('product.pieces_short')"></span> |
+      </span>
+      <span v-if="product.net_weight"
+        v-text="productNetWeight"></span>
+    </div>
+    <div class="product-info__unit-price" v-if="product.price_per_unit"
+      v-text="`${ $options.filters.money(product.price_per_unit) } / ${ product.weight_unit }`"></div>
+  </div>
+  <div class="product-info__pricing  product-info__pricing--left-aligned">
+    {%- render 'product__weight_pricing' -%}
+  </div>
+</div>

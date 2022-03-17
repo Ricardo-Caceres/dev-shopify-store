@@ -3,21 +3,21 @@
     <div v-for="(items, reason) in itemProblems">
       <template v-if="reason === 'subscription_ineligible'">
         <span v-if="fulfillmentType === 'in_store_pickup'">
-          <h2 class="inventory-problems__heading">The following item is ineligible for pickup</h2>
-          <p class="inventory-problems__description">Deliver your order instead for free!</p>
+          <h2 class="inventory-problems__heading" v-text="$t('checkout.validation.pickup.ineligible')"></h2>
+          <p class="inventory-problems__description" v-text="$t('checkout.validation.pickup.deliver')"></p>
         </span>
         <span v-else>
-          <h2 class="inventory-problems__heading">Zip code <span v-text="shippingAddress.zip"></span> is not eligible for Wild Fork Unlimited</h2>
+          <h2 class="inventory-problems__heading" v-text="$t('checkout.validation.delivery.ineligible', {zipcode: shippingAddress.zip})"></h2>
         </span>
       </template>
       <template v-else>
         <span v-if="fulfillmentType === 'in_store_pickup'">
-          <h2 class="inventory-problems__heading">{{ 'checkout.pickup_unavailable_modal.heading' | t }}</h2>
-          <p class="inventory-problems__description">{{ 'checkout.pickup_unavailable_modal.subtitle' | t }}<strong v-text="shippingAddress.name"></strong>.</p>
+          <h2 class="inventory-problems__heading" v-text="$t('checkout.validation.pickup.warning')"></h2>
+          <p class="inventory-problems__description" v-text="$t('checkout.validation.removal')"></p>
         </span>
         <span v-else>
-          <h2 class="inventory-problems__heading">{{ 'checkout.delivery_unavailable_modal.heading' | t }}<span v-text="shippingAddress.zip"></span></h2>
-          <p>{{ 'checkout.delivery_unavailable_modal.subtitle' | t }}</p>
+          <h2 class="inventory-problems__heading" v-text="$tc('checkout.validation.unavailable', problems.length)"></h2>
+          <p v-text="$t('checkout.validation.removal')"></p>
         </span>
       </template>
       <div class="inventory-problems__items">
@@ -47,19 +47,20 @@
     <div class="inventory-problems__controls">
       <button
         type="button"
-        class="action action--primary"
+        class="action action--primary action--primary--ghost"
         @click="confirm"
       >
-        <span v-if="fulfillmentType === 'in_store_pickup'">{{ 'checkout.pickup_unavailable_modal.remove_items' | t }}</span>
-        <span v-else>{{ 'checkout.delivery_unavailable_modal.remove_items' | t }}<span v-text="shippingAddress.zip"></span></span>
+        <span v-if="fulfillmentType === 'in_store_pickup'" v-text="$t('checkout.validation.pickup.remove')"></span>
+        <span v-else v-text="$t('checkout.validation.delivery.remove', { zipcode: shippingAddress.zip })"></span>
+
       </button>
       <button
         type="button"
-        class="action action--secondary"
+        class="action action--primary"
         @click="abort"
       >
-        <span v-if="fulfillmentType === 'in_store_pickup'">{{ 'checkout.pickup_unavailable_modal.change_store' | t }}</span>
-        <span v-else>{{ 'checkout.delivery_unavailable_modal.change_zip' | t }}</span>
+        <span v-if="fulfillmentType === 'in_store_pickup'" v-text="$t('checkout.validation.pickup.store')"></span>
+        <span v-else v-text="$t('checkout.validation.delivery.zipcode')"></span>
       </button>
     </div>
   </div>

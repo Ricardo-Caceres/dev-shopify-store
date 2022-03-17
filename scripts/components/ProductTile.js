@@ -114,6 +114,9 @@ export default {
     isProductFavorite() {
       return this.collection?.handle === 'favorites';
     },
+    isMembershipProduct() {
+      return this.product.is_membership;
+    },
   },
   methods: {
     preserveAlgoliaDetails(e) {

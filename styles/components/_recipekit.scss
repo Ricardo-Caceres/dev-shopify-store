@@ -2,12 +2,12 @@
 
 /* Ingredients List */
 
-.article__ingredients-list{
+.article__ingredients-list {
   li {
     position: relative;
     padding: 0.62rem 0;
 
-    &:not(:last-child){
+    &:not(:last-child) {
       border-bottom: 0.06rem solid $color-secondary;
     }
   }
@@ -52,7 +52,7 @@
 }
 
 .rk_atc_btn,
-.rk_rfc_btn{
+.rk_rfc_btn {
   position: relative;
   top: 0;
   vertical-align: bottom;
@@ -133,8 +133,8 @@
       height: 1.75rem;
     }
   }
-
 }
+
 // Checkout btn
 
 .checkout_div {
@@ -228,7 +228,7 @@
   transition: 550ms ease;
 
   &::before {
-    content: "";
+    content: '';
     position: absolute;
     z-index: 8;
     bottom: 1.75rem;

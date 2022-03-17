@@ -79,7 +79,8 @@
   max-width: 25em;
   text-align: center;
 
-  a, p {
+  a,
+  p {
     font-size: inherit;
     text-align: inherit;
   }
@@ -114,6 +115,7 @@
     @include mq($from: tablet) {
       height: 3.334em;
       min-width: 12em;
+      padding: 0;
     }
   }
 }
@@ -122,6 +124,7 @@
   margin-top: 1em;
 
   .action {
+    background: $color-white;
     min-width: 12em;
   }
 }
@@ -148,6 +151,13 @@
 
   @include mq($from: tablet) {
     padding-top: 1em;
+  }
+}
+
+.address-picker__map {
+  button {
+    min-height: 0 !important;
+    min-width: 0 !important;
   }
 }
 
@@ -201,7 +211,7 @@
     margin-left: 0.5em;
   }
 
-  .layout--checkout & input[type="checkbox"] { /* stylelint-disable-line selector-max-combinators, selector-max-specificity  */
+  .layout--checkout & input[type='checkbox'] { /* stylelint-disable-line selector-max-combinators, selector-max-specificity  */
     border-color: $color-primary;
   }
 }

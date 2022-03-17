@@ -54,7 +54,6 @@
         </span>
       </a>
     </div>
-    {%- if customer -%}
       <favorites
         :handle="lineItem.handle"
         inline-template
@@ -62,14 +61,5 @@
       >
         {% render 'vue-favorites' %}
       </favorites>
-    {%- else -%}
-      <a
-        class="line-item__favourites"
-        href="/account/login"
-        v-cloak
-      >
-        {{ 'favorite.save' | t }}
-      </a>
-    {%- endif -%}
   </div>
 </div>

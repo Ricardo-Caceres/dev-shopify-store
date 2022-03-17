@@ -1,4 +1,3 @@
-import SlideUpDown from 'vue-slide-up-down';
 import ConversionTracking from './ConversionTracking';
 import createLineItemProperties from '../utilities/productLineItemProperties';
 import QuickAdd from './ProductQuickAdd';
@@ -15,7 +14,6 @@ export default {
   components: {
     ConversionTracking,
     QuickAdd,
-    SlideUpDown,
   },
   props: {
     /**

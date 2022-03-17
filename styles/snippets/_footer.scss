@@ -24,8 +24,7 @@
 
     @include mq($from: tablet) {
       grid-template-columns: repeat(2, 1fr);
-      grid-template-areas:
-        'newsletter store';
+      grid-template-areas: 'newsletter store';
       grid-gap: 2px;
     }
   }

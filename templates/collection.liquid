@@ -32,12 +32,12 @@ Objects Referenced:
           {% for product in collection.products %}
             <article class="product-tile">
               <div class="product-tile__gallery">
-                <a class="product-tile__link" href="{{ product.url | within: collection }}">
+                <a aria-label="{{ product.url | within: collection }}" class="product-tile__link" href="{{ product.url | within: collection }}">
                   {% render 'image--responsive' with product.featured_image as image, wrapper_class: 'product-tile__gallery-image' %}
                 </a>
               </div>
               <h2 class="product-tile__title">
-                <a class="product-tile__link" href="{{ product.url | within: collection }}">
+                <a aria-label="{{ product.url | within: collection }}" class="product-tile__link" href="{{ product.url | within: collection }}">
                   {{- product.title -}}
                 </a>
               </h2>
@@ -52,7 +52,7 @@ Objects Referenced:
         :content="content"
         :items="productsCount"
         :page-size="limit"
-        :load-more="$mq.phone"
+        :infinite-mode="true"
       >
         <template v-slot="{ paginatedContent, currentOffset }">
           <div class="collection__products">

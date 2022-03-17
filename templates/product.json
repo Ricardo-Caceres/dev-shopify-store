@@ -1,0 +1,24 @@
+{
+  "name": "Product",
+  "wrapper": "div[data-vue='pdp']",
+  "sections": {
+    "main": {
+      "type": "product"
+    },
+    "nosto": {
+      "type": "product_nosto"
+    },
+    "suggestions": {
+      "type": "product_suggestions"
+    },
+    "reviews": {
+      "type": "product_reviews"
+    }
+  },
+  "order": [
+    "main",
+    "nosto",
+    "suggestions",
+    "reviews"
+  ]
+}

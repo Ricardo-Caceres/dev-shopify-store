@@ -458,10 +458,6 @@
         &:first-child {
           margin-right: .3125rem;
         }
-
-        &:last-child {
-          margin-left: .3125rem;
-        }
       }
     }
 
@@ -469,7 +465,6 @@
       display: flex;
       align-items: flex-start;
       padding: 15px 0;
-      height: 115px;
 
       &:last-child {
         padding-bottom: 0;
@@ -500,6 +495,7 @@
       .line-item-details {
         flex: 1 1 auto;
         font-size: .875rem;
+        margin: 0;
         margin-bottom: .625rem;
       }
 
@@ -513,6 +509,7 @@
 
         & > * {
           flex: 0 0 auto;
+          margin-right: 0.3125rem;
         }
       }
 

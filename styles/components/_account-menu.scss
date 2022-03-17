@@ -46,21 +46,15 @@
     display: block;
     font-size: 12px;
     font-weight: 300;
-    color: $color-primary;
 
     @include mq($from: laptop) {
       font-size: 14px;
       color: $color-quinary;
     }
-  }
-
-  &__trigger-icon {
-    position: relative;
-    width: 20px;
     height: 20px;
 
     .is-active & {
-      transform: rotate(180deg)
+      transform: rotate(180deg);
     }
   }
 

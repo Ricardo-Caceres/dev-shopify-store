@@ -4,6 +4,10 @@ import QuantitySelector from './QuantitySelector';
 import createLineItemProperties from '../utilities/productLineItemProperties';
 import { oosSearchFactory as searchFactory } from '../objects/Search/Factory';
 
+import {
+  MEMBERSHIP_PAGE_URL,
+} from '../objects/Constants';
+
 import '../../styles/components/_quick-add.scss';
 
 /**
@@ -27,6 +31,7 @@ export default {
       cart: null,
       customer: CustomerRepository.getCustomer(),
       properties: createLineItemProperties(this.product),
+      membershipPageUrl: MEMBERSHIP_PAGE_URL,
     };
   },
   computed: {

@@ -23,6 +23,7 @@ export default {
   data() {
     return {
       planSelection: 'monthly',
+      loadingCheckout: false,
     };
   },
   props: {
@@ -48,13 +49,35 @@ export default {
   methods: {
     selectedPlan() {
       const planProduct = this.membershipHandles[`${this.planSelection}`];
+      this.loadingCheckout = true;
 
-      MembershipRepository.buyMembership(planProduct).then((checkoutUrl) => {
-        window.location.href = this.isCustomerLoggedIn ? checkoutUrl : accountLoginUrl;
-      });
+      if (this.isCustomerLoggedIn) {
+        MembershipRepository.buyMembership(planProduct)
+          .then((checkoutUrl) => {
+            window.location.href = checkoutUrl;
+          })
+          .catch((err) => {
+            window.console.warn(err);
+            this.loadingCheckout = false;
+          });
+      } else {
+        window.location.href = accountLoginUrl;
+      }
     },
     navigateToBenefits() {
       scrollTo('.membership-table');
     },
+  },
+  mounted() {
+    /**
+     * Clears loading indicator when returning to membership account page
+     * from membership checkout using browser back button on Safari
+     *
+     * For some reason, Safari caches the membership account page and therefore
+     * does not run the Vue code to re-initialize the loadingCheckout attribute
+     */
+    window.addEventListener('beforeunload', () => {
+      this.loadingCheckout = false;
+    });
   },
 };

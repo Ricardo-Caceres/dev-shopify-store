@@ -3,6 +3,7 @@
  * @typedef {Function|*} AttributeDefault - Attribute default value
  * @typedef {Array.<AttributeName, AttributeDefault>} Attribute - Attribute definition
  */
+import { MEMBERSHIP_HANDLES } from '../../Constants';
 
 /**
  * Custom product attributes
@@ -17,6 +18,7 @@ export default [
   ['net_weight', 0],
   ['named_tags', ''],
   ['product_set', null],
+  ['is_bundle', false],
   ['subtitle', ''],
   ['reviews_average', 0],
   ['reviews_count', 0],
@@ -30,9 +32,13 @@ export default [
     net_weight: netWeight,
     price,
     price_per_unit: unitPrice,
+    variable_weight: variableWeight,
     product_set: productSet,
     selected_or_first_available_variant: variant,
+    is_bundle: isBundle,
   }) => {
+    if (isBundle) return price;
+
     if (productSet && variant.meta?.wildfox?.product_set) {
       const productSetInfo = JSON.parse(variant.meta.wildfox.product_set);
       return productSetInfo.display_price;
@@ -40,4 +46,5 @@ export default [
     return Math.round(netWeight * unitPrice) || price;
   }],
   ['tracking_data', null],
+  ['is_membership', ({ handle }) => (MEMBERSHIP_HANDLES.includes(handle))],
 ];

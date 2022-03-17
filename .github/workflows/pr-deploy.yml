@@ -69,7 +69,7 @@ jobs:
           repo: ${{ github.repository }}
           comment_id: ${{ fromJson(steps.comment_deploy_start_dev.outputs.data).id }}
           body: |
-            '[Preview Dev Theme](https://${{ env.deploy_store }}?preview_theme_id=${{ steps.preview_theme_dev.outputs.theme_id }}) 🎉
+            '[Preview Theme - Dev](https://${{ env.deploy_store }}?preview_theme_id=${{ steps.preview_theme_dev.outputs.theme_id }}) 🎉
 
 
             [Customizer](https://${{ env.deploy_store }}/admin/themes/${{ steps.preview_theme_dev.outputs.theme_id }}/editor) 📝'
@@ -107,7 +107,7 @@ jobs:
           repo: ${{ github.repository }}
           comment_id: ${{ fromJson(steps.comment_deploy_start_prod.outputs.data).id }}
           body: |
-            '[Preview Prod Theme](https://${{ env.deploy_store }}?preview_theme_id=${{ steps.preview_theme_prod.outputs.theme_id }}) 🎉
+            '[Preview Theme - Prod](https://${{ env.deploy_store }}?preview_theme_id=${{ steps.preview_theme_prod.outputs.theme_id }}) 🎉
 
 
             [Customizer](https://${{ env.deploy_store }}/admin/themes/${{ steps.preview_theme_prod.outputs.theme_id }}/editor) 📝'

@@ -7,6 +7,7 @@ import Storage from '../../utilities/storage';
  * @constant {object} subscriptionProductHandle - Subscription product handle
  */
 const {
+  routes: { searchUrl },
   settings: { subscriptionProducts },
 } = window.theme;
 

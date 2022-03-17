@@ -1,0 +1,68 @@
+name: "Get preview URL from PR"
+description: "Obtain the theme url from the latest deployment message for a given PR"
+
+input:
+  pull-request-number:
+    required: true
+    description: "The PR number to search through"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Validate inputs
+      shell: bash
+      run: |
+        if [ -z ${{ inputs.pull-request-number }} ]; then
+          msg="PR number cannot be empty!!"
+          echo "::error ::$msg"
+          exit 1
+        fi
+    - name: Find matching PR comment
+      uses: peter-evans/find-comment@v1
+      id: fc
+      with:
+        issue-number: ${{ inputs.pull-request-number }}
+        body-includes: "Preview Theme"
+        direction: last
+
+    - name: Validate PR comment matching
+      shell: bash
+      run: |
+        if [ -z "${{ steps.fc.outputs.comment-body }}" ]; then
+          msg="No matching PR comments!"
+          echo "::error ::$msg"
+          exit 1
+        fi
+    - name: Get Preview Theme URL from PR comment
+      uses: actions-ecosystem/action-regex-match@v2
+      id: regex-match
+      with:
+        text: "${{ steps.fc.outputs.comment-body }}"
+        regex: '(\[(Preview Theme - (Dev|Prod))\])(\((.*?)\))(.*)'
+
+    - name: Set Preview Theme URL
+      id: get-theme-url
+      shell: bash
+      run: |
+        urlEnv=${{ steps.regex-match.outputs.group3 }}
+        url=${{ steps.regex-match.outputs.group5 }}
+        if [ -z "$urlEnv" ]; then
+          msg="Could not find Theme URL Env!"
+          echo "::error ::$msg"
+          exit 1
+        fi
+        if [ -z "$url" ]; then
+          msg="Could not find Preview Theme URL!"
+          echo "::error ::$msg"
+          exit 1
+        fi
+        echo "::set-output name=urlEnv::${urlEnv}"
+        echo "::set-output name=url::${url}"
+outputs:
+  urlEnv:
+    description: "Env of the theme url"
+    value: ${{ steps.get-theme-url.outputs.urlEnv }}
+
+  url:
+    description: "Theme URL"
+    value: ${{ steps.get-theme-url.outputs.url }}

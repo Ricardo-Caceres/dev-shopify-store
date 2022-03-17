@@ -17,7 +17,7 @@
   align-items: center;
   width: 100%;
   height: $baseMobileHeaderHeight;
-  padding: 1rem 1rem 1em .625rem;
+  padding: 1rem 1rem 1em 0.625rem;
 
   @include mq($from: laptop) {
     max-width: 1480px;
@@ -28,9 +28,14 @@
 }
 
 .site-header__logo {
+  min-width: 6.5rem;
 
   @include mq($until: laptop) {
     margin-right: auto;
+  }
+
+  @include mq($from: mobile-w) {
+    min-width: 8.5rem;
   }
 
   @include mq($from: laptop) {
@@ -69,7 +74,7 @@
   &--search-trigger {
     border: 0;
     background: transparent;
-    padding: 0 .1875rem;
+    padding: 0 0.1875rem;
 
     @include mq($from: laptop) {
       display: none;

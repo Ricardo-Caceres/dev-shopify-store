@@ -48,7 +48,7 @@
     @include mq($from: tablet-w) {
       grid-column: 1 / -1;
 
-      .search-header__location--favorites + &{
+      .search-header__location--favorites + & {
         grid-column: -1 / -3;
       }
     }

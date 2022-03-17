@@ -1,0 +1,11 @@
+{
+  "name": "Article Recipe",
+  "sections": {
+    "main": {
+      "type": "article_recipe"
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

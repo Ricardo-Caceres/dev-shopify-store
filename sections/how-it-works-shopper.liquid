@@ -1,0 +1,109 @@
+<div class="hiw-shopper__container">
+  {% render 'image--responsive' with image: section.settings.background_image, image_class: "hiw-shopper__background-image hiw-shopper__background-image--desktop", wrapper_class: "section__background-img section__background-img hiw__background-img hiw__background-img--alt js-personal-shopper-background-desktop hiw-shopper__background-image--desktop" %}
+
+  {% render 'image--responsive' with image: section.settings.background_image_mb, image_class: "hiw-shopper__background-image hiw-shopper__background-image", wrapper_class: "section__background-img section__background-img--mb hiw__background-img hiw__background-img--alt js-personal-shopper-background-mobile hiw-shopper__background-image--mobile" %}
+
+  <div class="hiw-shopper js-personal-shopper">
+    <h2 class="hiw-shopper__main-title">
+      {{ 'hiw.shopper.top_title' | t }}
+    </h2>
+
+    <div class="hiw-shopper__header">
+      <span class="hiw-shopper__pre-title js-personal-shopper-pre">
+        {{ 'hiw.shopper.pre_big_title' | t }}
+      </span>
+      <span class="hiw-shopper__post-title js-personal-shopper-post">
+        {{ 'hiw.shopper.sub_big_title' | t }}
+      </span>
+      <h2 class="hiw-shopper__title">
+        {{ 'hiw.shopper.big_title' | t }}
+      </h2>
+    </div>
+
+    <div class="hiw-shopper__content">
+      <div class="hiw-shopper__qualities">
+        <div class="hiw-shopper__quality">
+          <div class="hiw-shopper__icon">
+            <img src="{{ 'packaging.svg' | file_url }}" alt="{{ 'hiw.shopper.first_quality.title' | t | escape }}" class="hiw-shopper__icon-img">
+
+            <div class="hiw-shopper__tooltip">
+              <img src="{{ 'packaging.svg' | file_url }}" alt="{{ 'hiw.shopper.first_quality.title' | t | escape }}" class="hiw-shopper__tooltip-icon">
+              <span class="hiw-shopper__tooltip-title">
+                {{ 'hiw.shopper.first_quality.title' | t }}
+              </span>
+              <div class="hiw-shopper__tooltip-text">
+                {{ 'hiw.shopper.first_quality.text' | t }}
+              </div>
+            </div>
+          </div>
+          <span class="hiw-shopper__icon-title">
+            {{ 'hiw.shopper.first_quality.title' | t }}
+          </span>
+        </div>
+
+        <div class="hiw-shopper__quality">
+          <div class="hiw-shopper__icon">
+            <img src="{{ 'quality.svg' | file_url }}" alt="{{ 'hiw.shopper.second_quality.title' | t | escape }}" class="hiw-shopper__icon-img">
+
+            <div class="hiw-shopper__tooltip">
+              <img src="{{ 'quality.svg' | file_url }}" alt="{{ 'hiw.shopper.second_quality.title' | t | escape }}" class="hiw-shopper__tooltip-icon">
+              <span class="hiw-shopper__tooltip-title">
+                {{ 'hiw.shopper.second_quality.title' | t }}
+              </span>
+              <div class="hiw-shopper__tooltip-text">
+                {{ 'hiw.shopper.second_quality.text' | t }}
+              </div>
+            </div>
+          </div>
+          <span class="hiw-shopper__icon-title">
+            {{ 'hiw.shopper.second_quality.title' | t }}
+          </span>
+        </div>
+
+        <div class="hiw-shopper__quality">
+          <div class="hiw-shopper__icon">
+            <img src="{{ 'weight.svg' | file_url }}" alt="{{ 'hiw.shopper.third_quality.title' | t | escape }}" class="hiw-shopper__icon-img">
+
+            <div class="hiw-shopper__tooltip">
+              <img src="{{ 'weight.svg' | file_url }}" alt="{{ 'hiw.shopper.third_quality.title' | t | escape }}" class="hiw-shopper__tooltip-icon">
+              <span class="hiw-shopper__tooltip-title">
+                {{ 'hiw.shopper.third_quality.title' | t }}
+              </span>
+              <div class="hiw-shopper__tooltip-text">
+                {{ 'hiw.shopper.third_quality.text' | t }}
+              </div>
+            </div>
+          </div>
+          <span class="hiw-shopper__icon-title">
+            {{ 'hiw.shopper.third_quality.title' | t }}
+          </span>
+        </div>
+      </div>
+      <p class="hiw-shopper__description hiw-shopper__description--mobile">
+        {{ 'hiw.shopper.bottom_text_mobile' | t }}
+      </p>
+      <p class="hiw-shopper__description hiw-shopper__description--desktop">
+        {{ 'hiw.shopper.bottom_text_desktop' | t }}
+      </p>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "How it Works - Shopper",
+    "class": "how-it-works-hero",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Background Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image_mb",
+        "label": "Background Image Mobile"
+      }
+    ]
+  }
+{% endschema %}

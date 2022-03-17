@@ -1,4 +1,6 @@
 <div class="trade-bar">
+
+  <!-- User hasn't entered location -->
   <div
     v-if="locationServed === null"
     @click="toggleLocationSelector"
@@ -10,6 +12,7 @@
     <p class="trade-bar__find-store-message">{{- 'layout.header.store_locator.find_store' | t -}}</p>
   </div>
 
+  <!-- Location entered isn't served -->
   <div
     v-else-if="!locationServed"
     @click="toggleLocationSelector"
@@ -41,6 +44,7 @@
      </i>
   </div>
 
+  <!-- Location entered is served -->
   <div
     v-else
     @click="toggleLocationSelector"
@@ -81,6 +85,7 @@
     </i>
   </div>
 
+  <!-- User has entered location -->
   <slide-up-down
     v-if="locationServed !== null"
     tag="div"

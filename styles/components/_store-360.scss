@@ -22,7 +22,7 @@
     width: 100%;
 
     @include mq($from: tablet-w) {
-      font-size: 1.5rem
+      font-size: 1.5rem;
     }
   }
 

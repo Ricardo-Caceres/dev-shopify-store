@@ -1,0 +1,33 @@
+<div class="media-slider js-media-gallery">
+  <tiny-slider
+    ref="gallerySlider"
+    v-bind="options"
+    class="js-media-wrapper"
+    :nav="true"
+    :nav-position="'bottom'"
+    :controls="true"
+    :controls-container="'{{ '#arrows_' | append: product.id }}'"
+    :responsive="{ 320: { controls: false }, 720: { controls: true } }"
+    :mouse-drag="true"
+    :touch="true"
+    :loop="imagesArray.length > 2"
+  >
+    <div
+      v-for="(media, index) in imagesArray"
+      class="media-slider__wrapper"
+    >
+      <responsive-image
+        class="media-slider__media js-media"
+        :image-data="media"
+        :altText="media.alt"
+        :max-size='"900x900"'
+        >
+      </responsive-image>
+      <div class="media-slider__mobile-zoom" @click="onProductZoom"></div>
+      <div class="media-slider__zoom" @click="onProductZoom">
+        {% render 'icons' with 'zoom' as icon %}
+      </div>
+    </div>
+  </tiny-slider>
+  {% render 'slider__arrows', id: product.id %}
+</div>

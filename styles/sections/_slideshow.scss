@@ -35,7 +35,6 @@
     @include mq($from: tablet-w) {
       align-items: var(--slideshow-horizontal-position);
     }
-
   }
 
   .slider__slide-wrapper {
@@ -76,8 +75,8 @@
 
   // Removes slideshow autoplay controls
 
-  button[data-action="start"],
-  button[data-action="stop"] {
+  button[data-action='start'],
+  button[data-action='stop'] {
     display: none;
   }
 
@@ -130,7 +129,7 @@
     background-color: var(--slideshow-button-color-mb);
     color: var(--slideshow-btn-text-color-mb);
 
-  @include mq($from: tablet-w) {
+    @include mq($from: tablet-w) {
       background-color: var(--slideshow-button-color);
       color: var(--slideshow-btn-text-color);
     }

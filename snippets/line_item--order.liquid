@@ -53,7 +53,7 @@ Objects Referenced:
     {%- if actual_price -%}
       <p><span>{{ actual_price | times: 100 | money }}</span></p>
     {%- else -%}
-      <p><span>{{ line_item.properties['_price'] | times: line_item.quantity | money }}</span></p>
+      <p><span v-text="getLatestItemPrice('{{ line_item.variant.id }}', '{{ line_item.variant.price }}')"></span></p>
     {%- endif -%}
   </div>
   <div class="flex-td fill align-right">

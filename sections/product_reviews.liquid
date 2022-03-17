@@ -1,0 +1,12 @@
+<modal
+  v-if="isReviewsShown"
+  v-model="isReviewsShown"
+  :bg-close="true"
+  v-cloak
+  class="featured-reviews"
+>
+  <product-reviews :product="reviewsProduct"></product-reviews>
+</modal>
+<div class="product__reviews sticky-atc__target" id="reviews" ref="productReviews" data-intersect-element>
+  <product-reviews v-if="showReviews" :product="product"></product-reviews>
+</div>

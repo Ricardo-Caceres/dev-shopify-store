@@ -1091,9 +1091,13 @@
 							<div class="order-row__info__title">
 								<a href="{{ shop.url }}/{{ line.product.url }}">{{ line.product.title }}</a>
 							</div>
-							<p class="order-row__info__details">{{ item_weight | append: weight_unit }}</p>
-							<p class="order-row__info__qty">QTY: {{ line.quantity }}</p>
-							<div class="link-block"><a href="{{ shop.url }}/{{ line.product.url }}#recipes">See Recipes</a></div><div class="link-block"><a href="{{ shop.url }}/{{ line.product.url }}#reviews">Leave a Review</a></div>
+							{%- unless is_membership -%}
+								{%- unless is_product_set -%}
+									<p class="order-row__info__details">{{ item_weight | append: weight_unit }}</p>
+								{%- endunless -%}
+								<p class="order-row__info__qty">QTY: {{ line.quantity }}</p>
+								<div class="link-block"><a href="{{ shop.url }}/{{ line.product.url }}#recipes">See Recipes</a></div><div class="link-block"><a href="{{ shop.url }}/{{ line.product.url }}#reviews">Leave a Review</a></div>
+							{%- endunless -%}
 						</td>
 						<td align="right" class="order-row__prices">
 							<div class="order-row__prices__price">
@@ -1109,16 +1113,17 @@
 								</strong>
 
 								<br />
+								{%- unless is_membership or is_product_set -%}
+									{% comment %} Price per weight calculation {% endcomment %}
+									({%- if product_max_weight == blank -%}
+										{%- assign price_per_unit = line.price | money_without_currency | divided_by: item_weight -%}
+										{{- price_per_unit | times: 100 | money -}}
+									{%- else -%}
+										{{- item_product.metafields.wildfox.price_per_unit | times: 100 | money -}}
+									{%- endif -%}
 
-								{% comment %} Price per weight calculation {% endcomment %}
-								({%- if product_max_weight == blank -%}
-									{%- assign price_per_unit = line.price | money_without_currency | divided_by: item_weight -%}
-									{{- price_per_unit | times: 100 | money -}}
-								{%- else -%}
-									{{- item_product.metafields.wildfox.price_per_unit | times: 100 | money -}}
-								{%- endif -%}
-
-								{{- '/' | append: weight_unit -}})
+									{{- '/' | append: weight_unit -}})
+								{%- endunless -%}
 							</div>
 						</td>
 					</tr>

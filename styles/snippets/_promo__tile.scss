@@ -85,8 +85,7 @@
 
   /* tablet */
 
-  @include mq($from: tablet){
-
+  @include mq($from: tablet) {
     &.one_third {
       grid-column: span 1;
     }
@@ -100,8 +99,7 @@
     }
   }
 
-  @include mq($from: laptop){
-
+  @include mq($from: laptop) {
     &.one_quarter {
       grid-column: span 1;
     }

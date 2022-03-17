@@ -10,9 +10,11 @@ import CustomerRepository from '../objects/Customer/Repository';
 import FacetedCollection from '../components/FacetedCollection';
 import QrCode from '../components/QrCode';
 import Modal from '../components/Modal';
+import MembershipTable from '../components/MembershipTable';
 import MembershipWidget from '../components/MembershipWidget';
 import scrollTo from '../utilities/scrollTo';
 import MembershipSummary from '../components/MembershipSummary';
+import MembershipCancel from '../components/MembershipCancel';
 import isDateExpired from '../utilities/isDateExpired';
 
 import '../../styles/templates/customers/account.scss';
@@ -30,8 +32,10 @@ const instance = {
     QrCode,
     Modal,
     SlideUpDown,
+    MembershipTable,
     MembershipWidget,
     MembershipSummary,
+    MembershipCancel,
   },
   data: {
     activeSection: null,

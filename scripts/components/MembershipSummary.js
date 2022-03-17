@@ -1,4 +1,5 @@
 import MembershipData from '../mixins/MembershipData';
+import MembershipCancel from './MembershipCancel';
 import scrollTo from '../utilities/scrollTo';
 import productFactory from '../objects/Product/Factory';
 import CustomerRepository from '../objects/Customer/Repository';
@@ -7,6 +8,9 @@ import '../../styles/components/_membership-summary.scss';
 export default {
   name: 'MembershipSummary',
   mixins: [MembershipData],
+  components: {
+    MembershipCancel,
+  },
   data() {
     return {
       currentMembershipPrice: '',

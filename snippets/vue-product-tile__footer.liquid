@@ -1,5 +1,5 @@
 <h2 class="product-tile__title">
-  <a class="product-tile__link" :href="algoliaTrackingUrl" v-text="product.title"></a>
+  <a :aria-label="algoliaTrackingUrl" class="product-tile__link" :href="algoliaTrackingUrl" v-text="product.title"></a>
   <small v-if="product.subtitle" class="product-tile__subtitle" v-text="product.subtitle"></small>
 </h2>
 <div class="product-tile__rating">
@@ -14,7 +14,7 @@
   </modal>
 </div>
 <div class="product-tile__footer">
-  <div class="product-tile__packaging" v-if="!isProductBundle">
+  <div class="product-tile__packaging" v-if="!isProductBundle && !isMembershipProduct">
     <span class="product-pieces" v-if="pieces" :class="{ 'product-pieces--range': Number.isNaN(piecesCount) }">
       <span v-text="pieces"></span>
       <span class="product-pieces__label" v-text="$tc('product.pieces', piecesCount || 2)"></span>
@@ -22,13 +22,15 @@
     </span>
     <span v-if="product.net_weight" v-text="`${ product.variable_weight ? $t('product.approx') : ''} ${ product.net_weight } ${ product.weight_unit }`"></span>
   </div>
-  <div class="product-tile__price-per-unit" v-if="product.price_per_unit && !isProductBundle" v-text="pricePerUnit"></div>
+  <div class="product-tile__price-per-unit" v-if="product.price_per_unit && !isProductBundle && !isMembershipProduct" v-text="pricePerUnit"></div>
   <div class="product-tile__pricing">
     <product-pricing :product="product" inline-template>
       {% render 'product__pricing' %}
     </product-pricing>
     <span v-if="product.variable_weight" class="product-tile__price-estimate">
-      <button type="button"
+      <button
+        type="button"
+        aria-label="price estimate trigger button"
         class="product-tile__price-estimate-trigger"
         @click="isPriceEstimateShown = true"
         ref="priceEstimateTrigger"
@@ -65,5 +67,10 @@
         {%- render 'vue-quick-add' -%}
       </quick-add>
     </conversion-tracking>
+  </div>
+  <div class="product-tile__favorite" v-if="isProductFavorite">
+    <favorites :handle="product.handle" v-cloak inline-template>
+      {% render 'vue-favorites' %}
+    </favorites>
   </div>
 </div>

@@ -21,11 +21,11 @@
           is="tiny-slider"
           :controls="true"
           :controls-container="'{{ section.id | prepend: '#arrows_' }}'"
-          :items="1.5"
+          :items="2"
           :loop="true"
           :nav="false"
           :gutter="10"
-          :responsive="{ 800: { items: 2.5, gutter: 25 } }"
+          :responsive="{ 800: { items: 3, gutter: 25 } }"
         >
           <recipe
             v-for="recipe in blog.articles"

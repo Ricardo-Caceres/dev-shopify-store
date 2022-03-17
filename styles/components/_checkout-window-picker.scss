@@ -1,5 +1,4 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
-
 @import '../ui/slider'; /* stylelint-disable-line scss/partial-no-import */
 
 @keyframes fade-in {
@@ -102,11 +101,11 @@
 
   &::before,
   &::after {
-    content: " ";
+    content: ' ';
     height: 0.125rem;
     margin: 0 0.25rem;
     flex: 1;
-    background: $color-primary;
+    background: $color-primary;;
     display: inline-block;
 
     @include mq($from: tablet) {
@@ -119,8 +118,8 @@
   }
 
   @include mq($from: tablet) {
-		margin: 0 0.5rem;
-	}
+    margin: 0 0.5rem;
+  }
 }
 
 .window-picker__unavailable {

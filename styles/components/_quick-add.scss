@@ -1,6 +1,8 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
 
-.quick-add__atc, .quick-add__atc--secondary {
+.quick-add__atc,
+.quick-add__atc--secondary,
+.quick-add__lm {
   @include button;
   background: $color-secondary;
   border: 1px solid $color-secondary;
@@ -20,7 +22,8 @@
   }
 }
 
-.quick-add__atc--secondary {
+.quick-add__atc--secondary,
+.quick-add__lm {
   background: $color-quinary;
   border: 1px solid $color-secondary;
   color: $color-secondary;
@@ -37,4 +40,10 @@
     width: 11rem;
     max-width: fit-content;
   }
+}
+
+.quick-add__lm {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
 }

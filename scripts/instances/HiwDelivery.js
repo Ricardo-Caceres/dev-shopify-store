@@ -22,7 +22,9 @@ export default {
     sliderControls: ['<svg width="1024" height="1024" viewBox="0 0 1024 1024"><path d="M649.92 827.52l-314.88-307.2 331.52-323.84 22.4 23.040-308.16 300.8 291.52 284.16-22.4 23.040z"></path></svg>', '<svg width="1024" height="1024" viewBox="0 0 1024 1024"><path d="M374.080 196.48l314.88 307.2-331.52 323.84-22.4-23.040 308.16-300.8-291.52-284.16 22.4-23.040z"></path></svg>'],
   },
   computed: {
-
+    fastestAvailableShipping() {
+      return this.customer.store ? this.customer.store.fastest_shipping : '';
+    },
     // for single tile/map layout
     onlyPickup() {
       return this.customer.store

@@ -73,8 +73,10 @@
   Styleguide: Utilities - hide-number-spinner
 */
 @mixin hide-number-spinner {
+  appearance: textfield; /* For FireFox */
+
   &::-webkit-inner-spin-button,
-  &::-webkit-outer-spin-button {
+  &::-webkit-outer-spin-button { /* For Webkits like Chrome and Safari */
     appearance: none;
     margin: 0;
   }
@@ -223,8 +225,9 @@
 
   &::before,
   &::after {
-    content: " ";
-    display: table; /* stylelint-disable-line declaration-property-value-blacklist */
+    content: ' ';
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list */
+    display: table;
   }
 
   &::after {
@@ -253,6 +256,7 @@
   &:focus {
     color: $color-primary;
     background-color: transparent;
+    border-color: transparent;
   }
 }
 

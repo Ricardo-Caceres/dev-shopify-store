@@ -1,5 +1,4 @@
-.product__media { /* stylelint-disable-line block-no-empty */
-}
+.product__media {} /* stylelint-disable-line block-no-empty */
 
 .product--membership {
   .media {
@@ -16,12 +15,11 @@
       'title'
       'details'
       'rating'
-      'form'
+      'form';
   }
 
   .product__description {
     margin-bottom: 0.5rem;
-    
     @include mq($until: tablet-w) {
       grid-area: details;
       padding: 0 0 0.5rem;
@@ -34,6 +32,10 @@
     font-weight: 600;
     font-size: 1.5rem;
   }
+}
+
+.product-badge {
+  position: relative;
 }
 
 .media {

@@ -87,8 +87,9 @@ const normalizeData = (productData) => productData.map((data) => {
       'wildfox-product_sub': subtitle,
       'wildfox-quantity_units_pieces': pieces,
       'wildfox-weight_unit': weightUnit,
-      'yotpo-richsnippetshtml': yotpoHtml = '',
     },
+    rating_value: reviewsAverage,
+    review_count: reviewsCount,
     date_published: datePublished,
     description,
     image_url: featuredImageUrl,
@@ -111,8 +112,6 @@ const normalizeData = (productData) => productData.map((data) => {
     }
     return variantData;
   });
-
-  const [reviewsCount, reviewsAverage = ''] = yotpoHtml.split('Reviews');
 
   let productSet;
   let productSetPrice;
@@ -143,8 +142,8 @@ const normalizeData = (productData) => productData.map((data) => {
       || (parseFloat(price / netWeight))),
     product_set: productSet,
     published_at: new Date(datePublished),
-    reviews_average: Number(reviewsAverage.replace(/\D/g, '')),
-    reviews_count: Number(reviewsCount.replace(/\D/g, '')),
+    reviews_average: reviewsAverage,
+    reviews_count: reviewsCount,
     subtitle,
     tags,
     title,

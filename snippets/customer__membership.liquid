@@ -3,8 +3,7 @@
     {%- render 'membership-summary' -%}
   </membership-summary>
 </div>
-<hr class="customer-membership__spacer">
-<div>
+<hr class="customer-membership__spacer"/>
 <div class="customer-membership">
   <h2>{{ "membership_tiers.general.membership_id_title" | t }}</h2>
   <div class="customer-membership__details">
@@ -42,10 +41,11 @@
 
 <hr class="customer-membership__spacer">
 
-<div id="membershipwidget">
+<div class="customer-membership__tiers" id="membershipwidget">
   <membership-widget inline-template>
     {% render 'membership-tiers__widget' %}
   </membership-widget>
+  {% section 'membership-tiers__table' %}
 </div>
 
 <h2 class="customer-membership__questions">

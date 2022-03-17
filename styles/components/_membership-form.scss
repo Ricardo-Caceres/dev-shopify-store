@@ -1,8 +1,9 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
 @import '../ui/heading'; /* stylelint-disable-line scss/partial-no-import */
+@import '../ui/loader'; /* stylelint-disable-line scss/partial-no-import */
 
 .membership-form {
-  flex-basis: 38%;
+  width: 100%;
   padding: 2.5rem 1.25rem 5rem;
 
   .account-section & {
@@ -61,24 +62,6 @@
         flex-direction: column;
       }
 
-      &::after {
-        content: '';
-        position: absolute;
-        right: 7%;
-        top: 45%;
-        display: block;
-        border-right: 1px solid $color-quinary;
-        border-bottom: 1px solid $color-quinary;
-        width: 8px;
-        height: 8px;
-        transform: translate(-50%, -50%) rotate(45deg);
-
-        @include mq($until: mobile-l) {
-          right: 40%;
-          top: 70%;
-        }
-      }
-
       .account-section & {
         @include mq($from: laptop) {
           display: none;
@@ -96,6 +79,19 @@
       @include mq($until: mobile-l) {
         margin-left: 0;
         margin-top: 0.25rem;
+      }
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        display: block;
+        border-right: 1px solid $color-white;
+        border-bottom: 1px solid $color-white;
+        width: 8px;
+        height: 8px;
+        transform: translate(-50%, -75%) rotate(45deg);
       }
     }
   }
@@ -120,7 +116,7 @@
   &__radio {
     color: inherit;
 
-    &:checked + label{
+    &:checked + label {
       font-weight: 700;
     }
 

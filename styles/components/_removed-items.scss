@@ -20,8 +20,8 @@
 .removed-items__item {
   display: grid;
   grid-template-areas:
-    "image title price"
-    "image message .";
+    'image title price'
+    'image message .';
   grid-template-columns: 94px 1fr auto;
   grid-template-rows: auto 1fr;
   column-gap: 20px;

@@ -28,10 +28,11 @@
       box-sizing: border-box;
       height: 15.625rem;
       overflow: hidden;
+
       @include mq($until: tablet) {
         height: auto;
 
-        .section__background-img{
+        .section__background-img {
           display: none;
         }
       }
@@ -49,8 +50,6 @@
     }
     /* stylelint-enable selector-max-combinators, selector-max-class, selector-max-specificity */
   }
-
-
 }
 
 .page--contact-header {
@@ -97,7 +96,7 @@
   max-width: 75rem;
   margin: auto;
 
-  a:hover{
+  a:hover {
     color: white;
     background-color: black;
   }
@@ -106,7 +105,7 @@
     position: relative;
   }
 
-  .btn__primary{
+  .btn__primary {
     font-family: $font_heading;
     text-transform: uppercase;
     margin-top: 0;
@@ -172,7 +171,6 @@
     }
 
     &-chat-btn {
-
       @include mq($from: tablet) {
         margin-bottom: 2.65rem;
         margin-top: 3.9rem;
@@ -252,7 +250,8 @@
   }
 }
 
-.contact-form-input, .contact-form-textarea {
+.contact-form-input,
+.contact-form-textarea {
   width: 100%;
   font-weight: 300;
 }
