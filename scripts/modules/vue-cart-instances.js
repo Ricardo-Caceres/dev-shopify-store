@@ -34,6 +34,66 @@
         this.cart_flyout.open = false;
       },
     }
+  };
+
+
+  const oos_mixin = {
+    data() {
+      return {
+        oosItems: [],
+        cart: theme.cart,
+        customer: theme.customer,
+        cart_flyout,
+      };
+    },
+    computed: {
+      storeId() {
+        return this.customer.store_id;
+      },
+      isFlyoutOpen() {
+        return cart_flyout.open;
+      }
+    },
+    methods: {
+      getOosItems() {
+        return theme.product_inventory.getInventory(this.storeId).then(
+          store => {
+            const cartItems = this.cart.content.items;
+            const removedItems = cartItems.filter(item => {
+              const inventoryDetails = store[item.product_id];
+
+              if (inventoryDetails) return !inventoryDetails.quantity;
+
+              // Since inventoryDetails was falsy, item is most likely a product set
+              const { properties: { _product_set: productSetStr } } = item;
+              let productMustBeRemoved = false;
+
+              const productSet = JSON.parse(productSetStr);
+
+              if (productSet.length > 1) {
+                productMustBeRemoved = productSet.some((setItem) => !store[setItem.product_id].quantity);
+              }
+
+              return productMustBeRemoved;
+            });
+
+            this.oosItems = removedItems;
+            return removedItems;
+          }
+        );
+      },
+      removeOosItems(items) {
+        return theme.cart.remove(items);
+      }
+    },
+    watch: {
+      isFlyoutOpen() {
+        this.getOosItems().then((items) => {
+          this.oosItems = items;
+          this.removeOosItems(items)
+        });
+      }
+    },
   }
 
   const fulfillment_mixin = {
@@ -59,7 +119,7 @@
       new Vue({
         el: '.vue-cart-flyout',
         name: 'flyout-cart',
-        mixins: [cart_mixin, fulfillment_mixin]
+        mixins: [cart_mixin, fulfillment_mixin, oos_mixin]
       });
     }
 
