@@ -39,8 +39,26 @@
           store => {
             const cartItems = this.cartContent.items;
             const removedItems = cartItems.filter(item => {
-              return !store[item.product_id]?.quantity;
+              const inventoryDetails = store[item.product_id];
+
+              if (inventoryDetails) return !inventoryDetails.quantity;
+
+              // Since inventoryDetails was falsy, item is most likely a product set
+              const { properties: { _product_set: productSetStr } } = item;
+              let productMustBeRemoved = false;
+
+              if (productSetStr) {
+                const productSet = JSON.parse(productSetStr);
+
+                if (productSet.length > 1) {
+                  productMustBeRemoved = productSet.some((setItem) => !store[setItem.product_id].quantity);
+                } else {
+                  productMustBeRemoved = !store[productSet[0].product_id].quantity;
+                }
+              }
+              return productMustBeRemoved;
             });
+
             this.oosItems = removedItems;
             return removedItems;
           }

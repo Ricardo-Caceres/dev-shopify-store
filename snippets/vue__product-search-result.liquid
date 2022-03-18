@@ -38,14 +38,14 @@
 
     <div class="product-tile__details">
       <div class="product-tile__info">
-        <div class="product-weight" v-if="metafields.net_weight && (!metafields.bundle_product_ids || !metafields.product_set)">
+        <div class="product-weight" v-if="metafields.net_weight && (!metafields.bundle_product_ids && !metafields.product_set)">
           <span>
             <span class="product-portion" v-if="metafields.quantity_units_pieces">
               <span v-text="pieces"></span>
             </span>
             <span class="product-weight__label" v-if="metafields.variable_weight === 'true'">{{ "products.product.approximative_short" | t }} </span>
             <span class="product-weight__value" v-text="metafields.net_weight"></span>&nbsp;<span class="product-weight__unit">kg</span>
-          </span v-if="metafields.price_per_unit">
+          </span>
           <span v-if="metafields.variable_weight === 'true'" class="product-weight__price-per-unit">
             <span v-text="price_per_unit"></span>/kg
           </span>

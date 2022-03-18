@@ -27,7 +27,7 @@
         return `${unit_pieces} ${theme.locales.product.pieces[pieces_plurality]}`;
       },
       is_weight_set() {
-        return this.item.properties?._net_weight && !JSON.parse(this.item.properties?._product_set).length
+        return this.item.properties?._net_weight && !(JSON.parse(this.item.properties?._product_set).length > 1)
       }
     },
     methods: {
