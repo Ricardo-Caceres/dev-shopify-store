@@ -373,7 +373,7 @@
       width: 2.125rem;
       margin-right: 20px;
       padding: 5px;
-      border: 1px solid $color-border-light;
+      border: 1px solid $color-tertiary;
     }
 
     svg {
@@ -481,7 +481,7 @@
   right: 0;
   background: lighten($color-tertiary, 20%);;
 
-  @include     mq($until: hiw-width) {
+  @include       mq($until: hiw-width) {
     margin-top: 20px;
   }
 
