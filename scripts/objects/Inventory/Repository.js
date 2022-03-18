@@ -3,11 +3,9 @@ import InventoryItem from '../../utilities/inventoryItem';
 import Storage from '../../utilities/storage';
 
 /**
- * @constant {string} searchUrl - Base search URL
  * @constant {object} subscriptionProductHandle - Subscription product handle
  */
 const {
-  routes: { searchUrl },
   settings: { subscriptionProducts },
 } = window.theme;
 

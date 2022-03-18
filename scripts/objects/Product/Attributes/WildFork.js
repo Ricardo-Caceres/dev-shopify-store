@@ -32,7 +32,6 @@ export default [
     net_weight: netWeight,
     price,
     price_per_unit: unitPrice,
-    variable_weight: variableWeight,
     product_set: productSet,
     selected_or_first_available_variant: variant,
     is_bundle: isBundle,
