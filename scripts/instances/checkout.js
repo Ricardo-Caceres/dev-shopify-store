@@ -77,11 +77,14 @@
     shippingPrice() {
       return this.deliveryCost;
     },
+    discountsTotal() {
+      return this.checkout.discounts_amount;
+    },
     subtotalPrice() {
       return this.checkout.line_items.reduce((sum, item) => sum + this.getItemPrice(item) * item.quantity, 0);
     },
     totalPrice() {
-      return this.checkout.total_price - this.checkout.line_items_subtotal_price + this.subtotalPrice;
+      return (this.checkout.total_price - this.checkout.line_items_subtotal_price + this.subtotalPrice) - this.discountsTotal;
     },
     store() {
       return JSON.parse(this.checkout.attributes.store.replace(/&quot;/g,'"'));
@@ -141,9 +144,12 @@
           store_id: storeId
         }
       }).then((data) => {
+
         const inventory = data.inventory.reduce((inventory, product) => ({ ...inventory, [product.product_id]: product }), {});
         this.inventoryProblems = this.checkout.line_items.filter(item => {
-          const quantities = item.properties?._product_set ? JSON.parse(item.properties._product_set).map(item => ({ ...item, quantity: item.qty || item.quantity })) : [item];
+          const productSet = item.properties?._product_set ? JSON.parse(item.properties._product_set) : [];
+          const isProductSet = productSet.length;
+          const quantities = isProductSet ? productSet.map(item => ({ ...item, quantity: item.qty || item.quantity })) : [item];
           return quantities.some(({ product_id, quantity }) => !(product_id in inventory && quantity <= inventory[product_id].quantity));
         }).map(item => ({ ...item, quantity: item.product_id in inventory ? inventory[item.product_id].quantity : 0 }));
         if (!this.inventoryProblems.length) {

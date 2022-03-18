@@ -17,6 +17,17 @@
             ></span>
           </td>
         </tr>
+        <tr v-if="discountsTotal"
+         class="total-line total-line--subtotal"
+        >
+          <th class="total-line__name" scope="row">Descuentos totales</th>
+          <td class="total-line__price">
+            <span class="order-summary__emphasis order-summary__total-discount"
+              :data-checkout-subtotal-price-target="'discountsTotal'"
+              v-text="$options.filters.money(discountsTotal, { cents: true })"
+            ></span>
+          </td>
+        </tr>
         <tr class="total-line total-line--shipping">
           <th class="total-line__name" scope="row">
             <span>Envío</span>

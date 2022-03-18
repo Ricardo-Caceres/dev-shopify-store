@@ -20,20 +20,24 @@
         >
         </delivery-amount>
       </div>
-      <div class="cart-flyout-items" v-if="cart.content.item_count > 0">
-        <cart-line-item v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
+      <div class="cart-flyout-items">
+        <removed-items
+          :oos-items="oosItems"
+          :cart-flyout="cart_flyout">
+        </removed-items>
+        <cart-line-item v-if="cart.content.item_count > 0" v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
+        <div class="cart-flyout-empty" v-if="cart.content.item_count == 0">
+          <p>{{ 'cart.general.empty' | t }}</p>
+          <button class="cart-flyout-empty__continue">
+            <a href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
+          </button>
+        </div>
       </div>
       <div class="cart-flyout-footer" v-if="cart.content.item_count > 0">
         <div class="cart-flyout-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
           <a href="/pages/pre-checkout" class="cart-flyout-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
         </div>
         <button class="cart-flyout-footer__continue">
-          <a href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
-        </button>
-      </div>
-      <div class="cart-flyout-empty" v-if="cart.content.item_count == 0">
-        <p>{{ 'cart.general.empty' | t }}</p>
-        <button class="cart-flyout-empty__continue">
           <a href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
         </button>
       </div>

@@ -34,6 +34,30 @@
       font-size: 1.5rem;
       text-transform: capitalize;
     }
+
+    [data-reduction-form] {
+      @include mq($until: mobile-w) {
+        .field__input-btn-wrapper {
+          flex-direction: column;
+        }
+        .field__input-btn {
+          margin: 1rem 0 0 0;
+        }
+      }
+
+      svg {
+        display: none;
+      }
+
+      .btn--disabled {
+        background: #d22630;
+        opacity: 0.5;
+      }
+
+      .btn__content.visually-hidden-on-mobile {
+        position: initial;
+      }
+    }
   }
 
   .modal__close-button {

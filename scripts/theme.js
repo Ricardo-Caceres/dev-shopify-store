@@ -28,6 +28,7 @@
 //=require components/toggle-favorite.js
 //=require components/communication-preferences.js
 //=require components/delivery-amount.js
+//=require components/removed-items.js
 
 // ------------------------------
 // MODULES

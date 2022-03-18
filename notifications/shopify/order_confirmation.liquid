@@ -545,6 +545,10 @@
         }
       }
 
+      .order-subtotal__discount {
+        color: #d22630;
+      }
+
       .order-delivery {
         border-bottom: 1px solid #e0e0e0;
       }
@@ -1107,12 +1111,13 @@
                 {% comment %} Price calculation {% endcomment %}
                 <strong>
                   {% if line.properties._display_price != blank %}
-                    {{- line.properties._display_price | money -}}
-                    {%- assign cart_total = line.properties._display_price | times: line.quantity | plus: cart_total -%}
+                    {%- assign line_price = line.properties._display_price -%}
                   {% else %}
-                    {{- line.price | money -}}
-                    {%- assign cart_total = line.price | times: line.quantity | plus: cart_total -%}
+                    {%- assign line_price = line.price -%}
                   {% endif %}
+
+                  {{- line_price | money -}}
+                  {%- assign cart_total = line_price | times: line.quantity | plus: cart_total -%}
                 </strong>
 
                 <br />
@@ -1148,7 +1153,7 @@
         {% if discounts %}
           <tr>
             <td align="left" class="order-subtotal__title">Descuento</td>
-            <td align="right" class="order-subtotal__price">{{ discounts_savings | money }}</td>
+            <td align="right" class="order-subtotal__price order-subtotal__discount">{{ discounts_savings | money }}</td>
           </tr>
         {% endif %}
         <tr class="order-subtotal">

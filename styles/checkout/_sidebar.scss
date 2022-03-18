@@ -39,6 +39,14 @@
   }
 
   .section--reductions {
-    display: none;
+    display: none !important;
+    // TODO: Enable commented code once Discounts are enabled to go live.
+    // display: block;
+
+    // &.hidden-on-desktop {
+    //   // We always want to show and use the mobile
+    //   // form for WFF's discount input
+    //   display: block !important;
+    // }
   }
 }
