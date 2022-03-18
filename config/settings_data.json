@@ -149,52 +149,6 @@
           "guarantee_url": "shopify:\/\/pages\/terminos-y-condiciones"
         }
       },
-      "1575394881504": {
-        "type": "basic",
-        "disabled": true,
-        "blocks": {
-          "8b343426-ff24-4f7b-8e76-e9ca4bf66a23": {
-            "type": "image",
-            "disabled": true,
-            "settings": {
-              "image": "shopify:\/\/shop_images\/badge_choice_1b66dd72-0a13-481c-84d1-598a4fc34d16.png",
-              "image_size": 300
-            }
-          },
-          "1602771122729": {
-            "type": "heading",
-            "settings": {
-              "heading": "Llegaron los productos navideños a meatme®️",
-              "style": "hero"
-            }
-          },
-          "1575394881504-2": {
-            "type": "button",
-            "settings": {
-              "button_text": "Conócelos aquí",
-              "button_link": "shopify:\/\/collections\/productos-navidenos",
-              "button_style": "secondary"
-            }
-          }
-        },
-        "block_order": [
-          "8b343426-ff24-4f7b-8e76-e9ca4bf66a23",
-          "1602771122729",
-          "1575394881504-2"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/navidad21_desk_opt_af88fbbc-b65e-4adb-8b20-947d73bdef74.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/navidad21_mob_opt_8ae85a17-066e-46b5-a75d-046b45149a6b.jpg",
-          "section_height": 650,
-          "user_height": true,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": true
-        }
-      },
       "product--details": {
         "type": "product--details",
         "settings": {}
@@ -1186,73 +1140,6 @@
       },
       "collection__nosto": {
         "type": "collection__nosto",
-        "blocks": {
-          "04ac0e13-bed6-4bd1-985d-7da36ad9fdec": {
-            "type": "custom_collection",
-            "settings": {
-              "handle": "",
-              "title": "",
-              "placement_id": "frontpage-nosto-1"
-            }
-          },
-          "e5777815-cf86-4f86-844b-84d611860bbc": {
-            "type": "custom_collection",
-            "settings": {
-              "handle": "aves",
-              "title": "",
-              "placement_id": "frontpage-nosto-4"
-            }
-          },
-          "5cf51b24-ab33-4365-87b7-6689f163e1a1": {
-            "type": "custom_collection",
-            "settings": {
-              "handle": "cerdo",
-              "title": "",
-              "placement_id": "categorypage-nosto-1"
-            }
-          },
-          "fcd23a55-c539-41a4-8d73-9225b05c64e8": {
-            "type": "custom_collection",
-            "settings": {
-              "handle": "pescados-y-mariscos",
-              "title": "",
-              "placement_id": "cartpage-nosto-1"
-            }
-          },
-          "d3727ba6-5694-4514-9f88-a6ee9a332cbb": {
-            "type": "custom_collection",
-            "settings": {
-              "handle": "hamburguesas-1",
-              "title": "",
-              "placement_id": "categorypage-nosto-2"
-            }
-          },
-          "d92d1c78-7df3-46ab-9507-86835ac4e2a2": {
-            "type": "custom_collection",
-            "settings": {
-              "handle": "platillos-listos-2",
-              "title": "",
-              "placement_id": "frontpage-nosto-2"
-            }
-          },
-          "1a67a318-402e-499f-bc74-a606acc91777": {
-            "type": "custom_collection",
-            "settings": {
-              "handle": "acompanamientos",
-              "title": "",
-              "placement_id": "productpage-nosto-2"
-            }
-          }
-        },
-        "block_order": [
-          "04ac0e13-bed6-4bd1-985d-7da36ad9fdec",
-          "e5777815-cf86-4f86-844b-84d611860bbc",
-          "5cf51b24-ab33-4365-87b7-6689f163e1a1",
-          "fcd23a55-c539-41a4-8d73-9225b05c64e8",
-          "d3727ba6-5694-4514-9f88-a6ee9a332cbb",
-          "d92d1c78-7df3-46ab-9507-86835ac4e2a2",
-          "1a67a318-402e-499f-bc74-a606acc91777"
-        ],
         "settings": {}
       },
       "categories": {
@@ -1483,38 +1370,26 @@
       },
       "1633472140e71fd86b": {
         "type": "nosto__homepage",
+        "disabled": true,
         "settings": {
-          "title": "¿Qué tal un asado?",
+          "title": "Los favoritos de res para tus comidas",
           "placement_id": "frontpage-nosto-1"
-        }
-      },
-      "1633472159ad118d80": {
-        "type": "nosto__homepage",
-        "settings": {
-          "title": "¿Poco tiempo para cocinar?",
-          "placement_id": "frontpage-nosto-2"
         }
       },
       "16334721677aad9313": {
         "type": "nosto__homepage",
-        "settings": {
-          "title": "Botanas deliciosas para ver el gran juego",
-          "placement_id": "frontpage-nosto-3"
-        }
-      },
-      "16334721780259f610": {
-        "type": "nosto__homepage",
         "disabled": true,
         "settings": {
-          "title": "Populares en tu zona",
-          "placement_id": "frontpage-nosto-4"
+          "title": "Lo mejor de la cuaresma",
+          "placement_id": "frontpage-nosto-3"
         }
       },
       "16334721874997577d": {
         "type": "nosto__homepage",
+        "disabled": true,
         "settings": {
-          "title": "Prepara tus comidas de la semana",
-          "placement_id": "frontpage-nosto-5"
+          "title": "Nuevos productos que te van a encantar",
+          "placement_id": "frontpage-nosto-2"
         }
       },
       "landing-res-header": {
@@ -1590,26 +1465,27 @@
       },
       "1639162072c10448b2": {
         "type": "full-width-clickeable-image",
+        "disabled": true,
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner_preciosinvencibles_desk_4.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banner_preciosinvencibles_mob_4.jpg",
+          "background_image": "shopify:\/\/shop_images\/feb_Precios_increibles_desk_8.png",
+          "background_image_mb": "shopify:\/\/shop_images\/feb_Precios_increibles_bannermail_8.png",
           "cta": "https:\/\/meatme.mx\/collections\/precios-bajos"
         }
       },
       "164147909419a91513": {
         "type": "full-width-clickeable-image",
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner_ene22_nuevalinea_desk.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banner_ene22_nuevalinea_mob.jpg",
-          "cta": "https:\/\/meatme.mx\/collections\/lo-nuevo-platillos-listos"
+          "background_image": "shopify:\/\/shop_images\/banners-2da_mar22_asado_desk_2_copia.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banners-2da_mar22_asado_mob_copia.png",
+          "cta": "https:\/\/meatme.mx\/collections\/grandes-cortes-para-un-gran-asado"
         }
       },
       "16420113015e753695": {
         "type": "full-width-clickeable-image",
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/0122banner_superasadon_y_kits_des.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/0122banner_superasadon_y_kits_mob.jpg",
-          "cta": "https:\/\/meatme.mx\/collections\/kits-a-precio-especial"
+          "background_image": "shopify:\/\/shop_images\/p2_desk-sin_pleca.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/p2_mob-sin_pleca.jpg",
+          "cta": "https:\/\/meatme.mx\/collections\/precios-bajos"
         }
       },
       "1642109781b9e0e82e": {
@@ -1620,7 +1496,7 @@
             "settings": {
               "image": "shopify:\/\/shop_images\/2.png",
               "heading": "Envios gratis",
-              "paragraph": "Recíbelos al crear tu cuenta"
+              "paragraph": "Regístrate y recibe sin costo"
             }
           },
           "7226c2d3-7de4-4b5d-bbd6-8e82f9c2fd03": {
@@ -1628,7 +1504,7 @@
             "settings": {
               "image": "shopify:\/\/shop_images\/1.png",
               "heading": "Recibe hoy",
-              "paragraph": "En pedidos antes de las 6pm"
+              "paragraph": "Elige el horario de entrega"
             }
           },
           "0691d9b4-5059-447c-82b8-a5aed8e65da4": {
@@ -1636,15 +1512,15 @@
             "settings": {
               "image": "shopify:\/\/shop_images\/3.png",
               "heading": "Programa tu orden",
-              "paragraph": "Escoge día y hora de entrega"
+              "paragraph": "Elige el día que tu quieras"
             }
           },
           "e2f9a747-ede8-469a-bfec-018cd95d677b": {
             "type": "image",
             "settings": {
               "image": "shopify:\/\/shop_images\/4.png",
-              "heading": "Recoge en tienda",
-              "paragraph": "Es completamente gratis"
+              "heading": "Cobertura",
+              "paragraph": "Entregamos en toda la CDMX"
             }
           },
           "9fbb3caf-3b0b-4c55-923a-e60e4938e031": {
@@ -1652,7 +1528,7 @@
             "settings": {
               "image": "shopify:\/\/shop_images\/6.png",
               "heading": "Opciones de pago",
-              "paragraph": "En línea con tarjeta de crédito o débito, PayPal, o efectivo contra entrega"
+              "paragraph": "Tarjeta, efectivo, Vales o PayPal, tú decides"
             }
           },
           "c653da5b-410b-4469-ab72-a21c039efa16": {
@@ -1660,7 +1536,7 @@
             "settings": {
               "image": "shopify:\/\/shop_images\/5.png",
               "heading": "Máxima frescura",
-              "paragraph": "El proceso de congelado meatme® garantiza productos más frescos"
+              "paragraph": "Congelado es más freso"
             }
           }
         },
@@ -1673,20 +1549,122 @@
           "c653da5b-410b-4469-ab72-a21c039efa16"
         ],
         "settings": {}
+      },
+      "164451883020f34ec7": {
+        "type": "nosto__homepage",
+        "disabled": true,
+        "settings": {
+          "title": "El pollo más fresco",
+          "placement_id": "frontpage-nosto-4"
+        }
+      },
+      "basic-equivalencias": {
+        "type": "basic-equivalencias",
+        "blocks": {
+          "f51fb451-13c4-43fa-bcf0-608580769dc6": {
+            "type": "image",
+            "settings": {
+              "image": "shopify:\/\/shop_images\/carne.png",
+              "image_size": 300
+            }
+          },
+          "9298a3e7-956e-498f-bf7f-66301559b0f6": {
+            "type": "heading",
+            "settings": {
+              "heading": "¿Cómo se llama tu corte favorito?",
+              "style": "hero"
+            }
+          }
+        },
+        "block_order": [
+          "f51fb451-13c4-43fa-bcf0-608580769dc6",
+          "9298a3e7-956e-498f-bf7f-66301559b0f6"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/Rectangle_3_62315871-b5df-4131-89d0-5330969380ad.png",
+          "section_height": 275,
+          "user_height": true,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": true
+        }
+      },
+      "featured-collection-equivalencias": {
+        "type": "featured-collection-equivalencias",
+        "settings": {
+          "background_color": "#ffffff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "light": false,
+          "title": "Acompañamientos para tu asado",
+          "featured_collection": "acompanamientos-para-tu-asado",
+          "button_link": "",
+          "button_text": "Button Text",
+          "button_style": "",
+          "product_limit": 12,
+          "slides_to_show": 4,
+          "autoplay_speed": 0
+        }
+      },
+      "16464206006ec02c3e": {
+        "type": "full-width-clickeable-image",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/banners-2da_mar22_cuaresma_desk_2_copia_2.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banners-2da_mar22_cuaresma_mob_2_copia_2.jpg",
+          "cta": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos"
+        }
+      },
+      "1646420752816a09aa": {
+        "type": "full-width-clickeable-image",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/banners-2da_mar22_pollo_desk_2_copia.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banners-2da_mar22_pollo_mob.png",
+          "cta": "https:\/\/meatme.mx\/collections\/aves"
+        }
+      },
+      "1646420804cdeb2781": {
+        "type": "full-width-clickeable-image",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/banners-2da_mar22_diadia_desk_2_copia.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banners-2da_mar22_diadia_mob_copia.png",
+          "cta": "https:\/\/meatme.mx\/collections\/res-dia-a-dia-1"
+        }
+      },
+      "16464208878e67be3d": {
+        "type": "full-width-clickeable-image",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/banners-2da_mar22_listos_desk_2_copia.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banners-2da_mar22_listos_mob_copia.png",
+          "cta": "https:\/\/meatme.mx\/collections\/platillos-listos-cuaresma"
+        }
+      },
+      "1646861404e34141b0": {
+        "type": "full-width-clickeable-image",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/banner_vales_desk_2.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banner_vales_mob_2.jpg",
+          "cta": ""
+        }
       }
     },
     "content_for_index": [
       "1607623063ef7c1d05",
+      "16420113015e753695",
       "1639162072c10448b2",
       "1642109781b9e0e82e",
-      "1575394881504",
-      "16334721677aad9313",
-      "16420113015e753695",
-      "1633472140e71fd86b",
       "164147909419a91513",
-      "1633472159ad118d80",
+      "1646420752816a09aa",
+      "16464206006ec02c3e",
+      "1646420804cdeb2781",
+      "16464208878e67be3d",
+      "16334721677aad9313",
+      "164451883020f34ec7",
+      "1633472140e71fd86b",
       "16334721874997577d",
-      "16334721780259f610"
+      "1646861404e34141b0"
     ]
   }
 }
