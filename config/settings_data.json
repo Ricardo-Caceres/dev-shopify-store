@@ -1,36 +1,36 @@
 {
   "current": {
-    "theme_color": "#ff0000",
-    "logo": "",
-    "favicon": "shopify:\/\/shop_images\/icon.png",
-    "klaviyo_company_id": "JbYAVp",
-    "klaviyo_newsletter_id": "LXDULg",
-    "share_image": "",
+    "theme_color": "#d14124",
+    "logo": "shopify:\/\/shop_images\/WF_Brandmark_FullColor_WF_Brandmark_FullColor_RGB.png",
+    "footer_logo": "shopify:\/\/shop_images\/icon.png",
+    "favicon": "shopify:\/\/shop_images\/icon_3x_7a62c4a8-3194-4f92-a168-5e127f2d365b.png",
     "share_facebook": true,
     "share_twitter": true,
     "share_pinterest": true,
-    "social_twitter_link": "",
-    "social_facebook_link": "",
+    "social_twitter_link": "https:\/\/twitter.com\/meatmemx",
+    "social_facebook_link": "https:\/\/www.facebook.com\/meatmemexico\/",
     "social_pinterest_link": "",
-    "social_instagram_link": "",
+    "social_instagram_link": "https:\/\/www.instagram.com\/meatme.mx\/",
     "social_tumblr_link": "",
     "social_snapchat_link": "",
-    "social_youtube_link": "",
+    "social_youtube_link": "https:\/\/www.youtube.com\/channel\/UCltcUGw-6HqWzQX-rwlm1zQ",
     "social_vimeo_link": "",
+    "product_gallery_image_max": 800,
     "product_tile_image_max": 800,
     "article_tile_image_max": 800,
     "collection_tile_image_max": 800,
     "line_item_image_max": 400,
-    "responsive_sizes": "360,540,720,900,1080,1440,2160,3240",
-    "products_page_size": 48,
-    "results_page_size": 48,
-    "articles_page_size": 21,
+    "responsive_sizes": "360,420,480,540,600,720,840,960,1080,1200,1440,1680,1920",
+    "products_page_size": 28,
+    "results_page_size": 28,
+    "articles_page_size": 12,
     "comments_page_size": 12,
     "addresses_page_size": 12,
     "orders_page_size": 12,
-    "out_of_trade_id": "KjwUH9",
-    "delivery_threshold": "5000",
-    "delivery_charge": "995",
+    "collection_navigation": "collection-navigation",
+    "oos_recommendations_to_show": 6,
+    "oos_recommendations_fallback_title": "We couldn't find anything similar, but you may enjoy these customer favorites",
+    "oos_recommendations_fallback": "customer-favorites",
     "nosto_account_id": "shopify-7857307737",
     "dev_algolia_prefix": "dev_",
     "dev_algolia_id": "BXPAJMX7R1",
@@ -38,162 +38,288 @@
     "prod_algolia_prefix": "shopify_",
     "prod_algolia_id": "BXPAJMX7R1",
     "prod_algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",
+    "klaviyo_company_id": "MDHB8a",
+    "klaviyo_default_list_id": "L8XeLV",
+    "klaviyo_trade_area_list_id": "J3YZWQ",
+    "yotpo_app_key": "YhsUbDm42GmrdheiV0hhSa7YWNORp6dhA7VJScUe",
+    "announcement_bar": true,
+    "announcement_text_logged_in_left": "",
+    "announcement_text_logged_in_right": "",
+    "announcement_text_logged_out_left": "<p>Our team is growing.  <a href=\"https:\/\/wildforkfoods.com\/pages\/careers\" title=\"https:\/\/wildforkfoods.com\/pages\/careers\">Join Us<\/a><\/p>",
+    "announcement_text_logged_out_right": "",
+    "announcement_bg_color": "#d14124",
+    "shipping_price": "9.95",
+    "min_order_local": 35,
+    "min_order_ground": 50,
+    "min_order_air": 50,
+    "google_map_api_key": "AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc",
     "contact_url": "shopify:\/\/pages\/faq",
-    "google_pay": false,
-    "apple_wallet": true,
+    "subscription_product_monthly_prod": "wild-fork-unlimited-membership-monthly",
+    "subscription_product_yearly_prod": "wild-fork-unlimited-membership-1",
+    "subscription_page_prod": "membership-tiers",
+    "subscription_product_monthly_dev": "wild-fork-unlimited-membership-monthly",
+    "subscription_product_yearly_dev": "wild-fork-unlimited-membership-1",
+    "subscription_page_dev": "membership-tiers",
+    "subscription_announcement": "Unlimited shipping anytime.",
+    "subscription_announcement_link_text": "Join Now",
+    "storefront_api_access_token_prod": "cfe7af09ef0933b7f5321d22d6cfe238",
+    "storefront_api_access_token_dev": "911afe46fcb0484adcb4a61cbc371459",
     "checkout_header_image": "",
-    "checkout_logo_image": "shopify:\/\/shop_images\/mm_logorojo.png",
-    "checkout_logo_position": "center",
+    "checkout_logo_image": "shopify:\/\/shop_images\/WF_Brandmark_FullColor_WF_Brandmark_FullColor_RGB.jpg",
+    "checkout_logo_position": "left",
     "checkout_logo_size": "medium",
     "checkout_body_background_image": "",
-    "checkout_body_background_color": "#fff",
+    "checkout_body_background_color": "#ffffff",
     "checkout_input_background_color_mode": "white",
     "checkout_sidebar_background_image": "",
     "checkout_sidebar_background_color": "#fafafa",
-    "checkout_heading_font": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
-    "checkout_body_font": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'",
-    "checkout_accent_color": "#d22630",
-    "checkout_button_color": "#197bbd",
-    "checkout_error_color": "#e32c2b",
+    "checkout_heading_font": "Helvetica Neue",
+    "checkout_body_font": "Helvetica Neue",
+    "checkout_accent_color": "#d14124",
+    "checkout_button_color": "#3d3935",
+    "checkout_error_color": "#ff6d6d",
+    "subscription_product": "wild-fork-unlimited-local-membership",
+    "subscription_product_ground": "wild-fork-unlimited-ground-membership",
+    "min_order": 35,
+    "main_menu": "",
+    "twilio_api_url": "https:\/\/lookups.twilio.com\/v1\/PhoneNumbers\/",
+    "twilio_account_sid": "AC583047c1b191000244242dadfcfe8ea5",
+    "twilio_auth_token": "f9007e43d910af3a161ceb34de294c8c",
     "sections": {
-      "header__logo": {
-        "type": "header__logo",
+      "cart_nosto": {
+        "type": "cart_nosto",
         "settings": {
-          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/logo_blanco.png?v=1641223286"
+          "enabled": true,
+          "title": "You may also like",
+          "placement_id": "cartpage-nosto-4-wff-2"
         }
       },
-      "section--header-menus": {
-        "type": "section--header-menus",
+      "collection_nosto": {
+        "type": "collection_nosto",
         "blocks": {
-          "1570206738601": {
-            "type": "menu",
+          "1586367980394": {
+            "type": "custom_collection",
             "settings": {
-              "title": "Productos",
-              "subtitle": "",
-              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/basket-for-button.svg?1607",
-              "featured": "mega-menu-featured",
-              "main": "mega-menu-main"
+              "handle": "",
+              "heading": "Butcher's Picks",
+              "placement_id": "categorypage-nosto-1",
+              "featured_collection": ""
             }
           },
-          "1570206902941": {
-            "type": "link",
+          "1586377513803": {
+            "type": "custom_collection",
             "settings": {
-              "title": "Tiendas",
-              "subtitle": "",
-              "url": "shopify:\/\/pages\/encuentra-tu-tienda",
-              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/directions.svg?1607"
+              "handle": "",
+              "heading": "Top Selections",
+              "placement_id": "",
+              "featured_collection": ""
             }
           },
-          "1577988320961": {
-            "type": "link",
+          "1586377973626": {
+            "type": "custom_collection",
             "settings": {
-              "title": "Cómo<br>comprar",
-              "subtitle": "",
-              "url": "shopify:\/\/pages\/como-comprar",
-              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Screen_Shot_2020-01-28_at_11.36.26_AM.png"
+              "handle": "",
+              "heading": "Butcher's Picks",
+              "placement_id": "",
+              "featured_collection": "grinds-sausages-and-meatballs-featured-collection"
             }
           },
-          "f74cd09c-fcae-4709-a156-8f69dcd0c2cb": {
-            "type": "link",
+          "1586542628126": {
+            "type": "custom_collection",
             "settings": {
-              "title": "Por qué<br>congelado",
-              "subtitle": "",
-              "url": "shopify:\/\/pages\/por-que-congelado",
-              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/frozen.png?v=1627919644"
+              "handle": "",
+              "heading": "Butcher's Picks",
+              "placement_id": "",
+              "featured_collection": ""
             }
           },
-          "1597177315399": {
-            "type": "link",
+          "1591040012501": {
+            "type": "custom_collection",
             "settings": {
-              "title": "Recetas",
-              "subtitle": "",
-              "url": "shopify:\/\/pages\/recetas",
-              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Captura_de_Pantalla_2020-08-11_a_la_s_15.23.21.png?v=1597177414"
+              "handle": "",
+              "heading": "You May Also Like",
+              "placement_id": "",
+              "featured_collection": ""
             }
           },
-          "be3b5e9f-d68c-4cfe-8df2-47e6c0da8758": {
-            "type": "link",
+          "1591040035850": {
+            "type": "custom_collection",
             "settings": {
-              "title": "Parrillómetro",
-              "subtitle": "",
-              "url": "https:\/\/meatme.mx\/pages\/parrillometro",
-              "icon": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/grill.png?v=1627919382"
+              "handle": "",
+              "heading": "Butcher's Pick",
+              "placement_id": "",
+              "featured_collection": "poultry-featured-items"
             }
           }
         },
         "block_order": [
-          "1570206738601",
-          "1570206902941",
-          "1577988320961",
-          "f74cd09c-fcae-4709-a156-8f69dcd0c2cb",
-          "1597177315399",
-          "be3b5e9f-d68c-4cfe-8df2-47e6c0da8758"
+          "1586367980394",
+          "1586377513803",
+          "1586377973626",
+          "1586542628126",
+          "1591040012501",
+          "1591040035850"
         ],
         "settings": {}
       },
-      "footer": {
-        "type": "footer",
+      "product_suggestions": {
+        "type": "product_suggestions",
         "settings": {
-          "facebook-link": "https:\/\/www.facebook.com\/meatmemexico\/",
-          "instagram-link": "https:\/\/www.instagram.com\/meatme.mx\/",
-          "youtube-link": "https:\/\/www.youtube.com\/channel\/UCltcUGw-6HqWzQX-rwlm1zQ",
-          "twitter-link": "https:\/\/twitter.com\/meatmemx",
-          "store-link": "shopify:\/\/pages\/encuentra-tu-tienda",
-          "menu": "footer",
-          "copyright-logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-red.svg?798"
+          "nosto_enabled": true,
+          "placement_id": "productpage-nosto-4-wff-2",
+          "suggestions_collection": "featured-collection",
+          "title": "You may also like",
+          "more_suggestions_text": "Looking for something different?",
+          "more_suggestions_url": "shopify:\/\/collections\/shop-all",
+          "more_suggestions_url_text": "Back to shop",
+          "icon": "account",
+          "icon_size": 36
         }
       },
-      "product-guarantee": {
-        "type": "product-guarantee",
-        "settings": {
-          "guarantee_url": "shopify:\/\/pages\/terminos-y-condiciones"
-        }
-      },
-      "product--details": {
-        "type": "product--details",
+      "checkout_recommendations": {
+        "type": "checkout_recommendations",
+        "blocks": {
+          "5972ed6d-b0d5-494f-84c1-03f8e0495b03": {
+            "type": "nosto_div_id",
+            "settings": {
+              "placement_id": "cartpage-nosto-1-wff-2",
+              "title": "Did you forget"
+            }
+          },
+          "f8afd619-9dcd-4dde-a494-b3d2076905c1": {
+            "type": "nosto_div_id",
+            "settings": {
+              "placement_id": "cartpage-nosto-1",
+              "title": "Customers Who Bought These Also Bought"
+            }
+          },
+          "7fd5beb9-fb66-4343-8570-fcd4e8c00c44": {
+            "type": "nosto_div_id",
+            "settings": {
+              "placement_id": "cartpage-nosto-2",
+              "title": "Still Interested In These?"
+            }
+          }
+        },
+        "block_order": [
+          "5972ed6d-b0d5-494f-84c1-03f8e0495b03",
+          "f8afd619-9dcd-4dde-a494-b3d2076905c1",
+          "7fd5beb9-fb66-4343-8570-fcd4e8c00c44"
+        ],
         "settings": {}
       },
-      "product--hero": {
-        "type": "product--hero",
+      "faq_header": {
+        "type": "faq_header",
+        "blocks": {
+          "1537826613595": {
+            "type": "heading",
+            "settings": {
+              "heading": "FAQ",
+              "style": "hero-title"
+            }
+          }
+        },
+        "block_order": [
+          "1537826613595"
+        ],
         "settings": {
-          "background_color": "#d22630",
-          "title": "",
-          "button_text": "",
-          "button_style": "inverted"
+          "background_image": "shopify:\/\/shop_images\/WFF_Rib_Eye_Spice_PU_Shot_001.png",
+          "lazy_load": true,
+          "background_color": "#ffffff",
+          "section_height": "custom",
+          "section_height_custom": 300,
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "tall": false
         }
       },
-      "notification-bar": {
-        "type": "notification-bar",
+      "faq_content": {
+        "type": "faq_content",
+        "blocks": {
+          "1537826764423": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "product",
+              "number_of_articles": 5,
+              "title": "Products",
+              "icon": "angus-beef",
+              "blog-text": "",
+              "cta_label": ""
+            }
+          },
+          "1537826687375": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "stores",
+              "number_of_articles": 5,
+              "title": "Stores",
+              "icon": "location",
+              "blog-text": "",
+              "cta_label": ""
+            }
+          },
+          "1537825422065": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "shipping",
+              "number_of_articles": 10,
+              "title": "Shipping",
+              "icon": "truck",
+              "blog-text": "",
+              "cta_label": ""
+            }
+          },
+          "1537902835888": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "orders",
+              "number_of_articles": 5,
+              "title": "Orders",
+              "icon": "basket",
+              "blog-text": "",
+              "cta_label": ""
+            }
+          },
+          "1537826786724": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "refund-policy",
+              "number_of_articles": 5,
+              "title": "Refund Policy",
+              "icon": "help",
+              "blog-text": "",
+              "cta_label": ""
+            }
+          },
+          "1537903969877": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "account",
+              "number_of_articles": 5,
+              "title": "Account",
+              "icon": "account",
+              "blog-text": "",
+              "cta_label": ""
+            }
+          }
+        },
+        "block_order": [
+          "1537826764423",
+          "1537826687375",
+          "1537825422065",
+          "1537902835888",
+          "1537826786724",
+          "1537903969877"
+        ],
         "settings": {
-          "notification_text": ""
+          "enable_top_view_menu": true
         }
       },
       "collection__filter-sort": {
         "type": "collection__filter-sort",
         "blocks": {
-          "1576854590623": {
-            "type": "type",
-            "settings": {
-              "title": "Categoría"
-            }
-          },
-          "1576854525693": {
-            "type": "meta",
-            "settings": {
-              "title": "Clase",
-              "namespace": "wildfox",
-              "key": "class"
-            }
-          },
-          "1576854563620": {
-            "type": "meta",
-            "settings": {
-              "title": "Categoría",
-              "namespace": "wildfox",
-              "key": "category"
-            }
-          },
-          "1584640969125": {
+          "0ae0bfb5-e618-4289-a9ae-b019772a28f1": {
             "type": "meta",
             "settings": {
               "title": "Grado USDA",
@@ -201,7 +327,13 @@
               "key": "usda_grade"
             }
           },
-          "89758239-ed56-4b79-9bf8-7acdfe4db602": {
+          "f2357770-7ed3-43f2-b6b2-de121d19cfe6": {
+            "type": "type",
+            "settings": {
+              "title": "Categoría"
+            }
+          },
+          "e9460503-42a2-4120-b74f-702a9b1ba359": {
             "type": "classfield",
             "settings": {
               "title": "Tipo",
@@ -210,596 +342,223 @@
           }
         },
         "block_order": [
-          "1576854590623",
-          "1576854525693",
-          "1576854563620",
-          "1584640969125",
-          "89758239-ed56-4b79-9bf8-7acdfe4db602"
+          "0ae0bfb5-e618-4289-a9ae-b019772a28f1",
+          "f2357770-7ed3-43f2-b6b2-de121d19cfe6",
+          "e9460503-42a2-4120-b74f-702a9b1ba359"
         ],
         "settings": {
-          "recently_ordered_count_desc": true,
-          "price_asc": true,
-          "price_desc": true,
-          "published_at_desc": false,
-          "published_at_asc": false,
-          "title_asc": true,
-          "title_desc": true
+          "manual": false,
+          "best-selling": true,
+          "title-ascending": true,
+          "title-descending": true,
+          "price-ascending": true,
+          "price-descending": true,
+          "created-ascending": false,
+          "created-descending": false
         }
       },
-      "how-it-works-header": {
-        "type": "how-it-works-header",
+      "page__header--blog": {
+        "type": "page__header--blog",
         "blocks": {
-          "1595348841942": {
+          "1601588111525": {
+            "type": "icon",
+            "settings": {
+              "icon": "utensil",
+              "icon_size": 66
+            }
+          },
+          "1601588132320": {
             "type": "heading",
             "settings": {
-              "heading": "¿Cómo comprar?",
-              "style": "hero"
+              "heading": "Recetas y tips",
+              "style": "hero-title"
+            }
+          },
+          "1601588137819": {
+            "type": "heading",
+            "settings": {
+              "heading": "para cada ocasión",
+              "style": "hero-subtitle"
             }
           }
         },
         "block_order": [
-          "1595348841942"
+          "1601588111525",
+          "1601588132320",
+          "1601588137819"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner_comocomprar_opt.jpg",
-          "section_height": 275,
-          "user_height": false,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": true
-        }
-      },
-      "how-it-works-content": {
-        "type": "how-it-works-content",
-        "blocks": {
-          "1576857065123": {
-            "type": "map-block",
-            "settings": {
-              "title": "¿Cómo comprar?",
-              "background_color": "#f0f0f0",
-              "light": false,
-              "map_image": "shopify:\/\/shop_images\/como-comprar-video-still.jpg",
-              "map_side": "right",
-              "heading": "¿Cómo comprar en meatme.mx?",
-              "subtitle": "",
-              "paragraph": "<span style=\"line-height:1.5em;\">¡No salgas de casa! Haz tu pedido desde nuestro sitio, aquí te decimos cómo hacerlo. <\/span>",
-              "button_text": "Ver video",
-              "button_link": "https:\/\/www.youtube.com\/watch?v=3ZPP5eXgEG8&feature=youtu.be",
-              "button_style": "primary--light"
-            }
-          },
-          "64ff8f82-0fbc-456d-a288-5a9aeb2b2e48": {
-            "type": "map-block",
-            "settings": {
-              "title": "Regístrate en mymeatme®",
-              "background_color": "#ffffff",
-              "light": false,
-              "map_image": "shopify:\/\/shop_images\/mymeatme-como-comprar_5.jpg",
-              "map_side": "left",
-              "heading": "Disfruta de los beneficios de nuestro programa de lealtad",
-              "subtitle": "",
-              "paragraph": "Envíos gratis, historial de tus compras, contenido exclusivo y mucho más.",
-              "button_text": "Regístrate aquí",
-              "button_link": "shopify:\/\/pages\/mymeatme",
-              "button_style": "primary"
-            }
-          },
-          "1576857313458": {
-            "type": "basic-block",
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/banner-comienza-a-comprar.jpg",
-              "background_alignment": "center",
-              "light": true,
-              "title": "Comienza a comprar",
-              "style": "hero",
-              "button_text": "Prueba nuestra variedad",
-              "button_link": "shopify:\/\/collections\/all",
-              "section_height": 300,
-              "user_height": false
-            }
-          }
-        },
-        "block_order": [
-          "1576857065123",
-          "64ff8f82-0fbc-456d-a288-5a9aeb2b2e48",
-          "1576857313458"
-        ],
-        "settings": {
-          "enable_top_view_menu": true
-        }
-      },
-      "our-story-header": {
-        "type": "our-story-header",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner-meatmeway.jpg",
-          "section_height": 300,
-          "user_height": false,
-          "background_alignment": "center",
-          "background_alignment_mb": "center",
-          "background_color": "#ffffff",
-          "fade_in": true,
-          "popout": false,
-          "parallax": false,
-          "light": false
-        }
-      },
-      "our-story-content": {
-        "type": "our-story-content",
-        "blocks": {
-          "1578437149279": {
-            "type": "blog",
-            "settings": {
-              "title": "La experiencia meatme®",
-              "story-img": "shopify:\/\/shop_images\/icono-nosotros_2.png",
-              "story-content": "<p> Nuestros productos se congelan instantáneamente en su punto máximo de frescura y los mantenemos a temperaturas óptimas durante toda la cadena de suministro, garantizando su frescura y sabor.<\/p>\n\n<h2>CUIDADO DESDE EL ORIGEN<\/h2>\n<p>Todos nuestros productos son seleccionados cuidadosamente por nuestros expertos.<\/p>",
-              "text-side": "right",
-              "read-story-link-text": "Lee mas"
-            }
-          },
-          "1578437523079": {
-            "type": "blog",
-            "settings": {
-              "title": "Variedad y congelación",
-              "story-img": "shopify:\/\/shop_images\/icono-nosotros_3.png",
-              "story-content": "<h2>MÁS DE 400 PRODUCTOS<\/h2><p>\nNuestra gran variedad de cortes en carne, pollo, pescado, mariscos, fruta y vegetales te brindan la mejor opción para cada ocasión.<\/p>\n<h2>TÉCNICA DE CONGELACIÓN MEATME<\/h2>\n<p> Nuestra tecnología especializada de congelación preserva todos los nutrientes, sabor y textura de forma excepcional.<\/p>",
-              "text-side": "left",
-              "read-story-link-text": "Lee mas"
-            }
-          },
-          "1578437715627": {
-            "type": "blog",
-            "settings": {
-              "title": "Nuestra calidad",
-              "story-img": "shopify:\/\/shop_images\/icono-nosotros_4.png",
-              "story-content": "<h2>MANEJO IMPECABLE<\/h2>\n<p> Desde el origen hasta la tienda, mantenemos la cadena de congelación de nuestros productos para que disfrutes de una experiencia única de compra, siempre con la misma calidad.<\/p>\n\n<h2>ESPECIALISTAS EN CARNE<\/h2><p> Somos un equipo entrenado por chefs y especialistas en carne, siempre listos para recomendarte el producto y receta ideal para ti.<\/p>\n\n<h2>BUEN PROVECHO<\/h2>\n<p>Lleva a tu mesa productos deliciosos, nutritivos y fáciles de preparar a un precio bajo.<\/p>",
-              "text-side": "right",
-              "read-story-link-text": "Lee mas"
-            }
-          }
-        },
-        "block_order": [
-          "1578437149279",
-          "1578437523079",
-          "1578437715627"
-        ],
-        "settings": {
-          "enable_top_view_menu": true
-        }
-      },
-      "search-redirects": {
-        "type": "search-redirects",
-        "settings": {}
-      },
-      "blog-listing": {
-        "type": "blog-listing",
-        "blocks": {
-          "1579128174721": {
-            "type": "blog",
-            "settings": {
-              "blog_handle": "recetas",
-              "number_of_articles": 4,
-              "heading": "Recetas",
-              "cta_text": "Ver más recetas"
-            }
-          },
-          "1595905935021": {
-            "type": "blog",
-            "settings": {
-              "blog_handle": "tips",
-              "number_of_articles": 4,
-              "heading": "Tips",
-              "cta_text": "Ver más tips"
-            }
-          }
-        },
-        "block_order": [
-          "1579128174721",
-          "1595905935021"
-        ],
-        "settings": {
-          "enable_top_view_menu": false,
           "background_image": "shopify:\/\/shop_images\/banner_recetas-y-tips_opt.jpg",
-          "heading": "Recetas y tips",
-          "subtitle": "para cada ocasión"
-        }
-      },
-      "recipes-ideas": {
-        "type": "recipes-ideas",
-        "settings": {
-          "recipe_blog_name": "recetas",
-          "slider_min": 9,
-          "slider_max": 9,
-          "autoplay_speed": 5
-        }
-      },
-      "account__benefits": {
-        "type": "account__benefits",
-        "blocks": {
-          "1583949117469": {
-            "type": "grid-layout",
-            "settings": {
-              "heading": "ENVÍOS GRATIS",
-              "text": "<p>Al afiliarte, recibe envíos gratis en compras mayores a $300<\/p>",
-              "icon_size": 36,
-              "icon_size_mobile": 36,
-              "icon": "star"
-            }
-          },
-          "1583949169324": {
-            "type": "grid-layout",
-            "settings": {
-              "heading": "ACCESO A EVENTOS ESPECIALES",
-              "text": "<p>Como miembro de mymeatme&reg; tendr&aacute;s acceso gratuito a una serie de eventos.<\/p>",
-              "icon_size": 36,
-              "icon_size_mobile": 36,
-              "icon": "history"
-            }
-          },
-          "1583949197016": {
-            "type": "grid-layout",
-            "settings": {
-              "heading": "HISTORIAL DE COMPRAS",
-              "text": "<p>Podr&aacute;s consultar que productos compraste en l&iacute;nea para que reordenar te sea m&aacute;s f&aacute;cil.<\/p>",
-              "icon_size": 36,
-              "icon_size_mobile": 36,
-              "icon": "prev-order"
-            }
-          },
-          "1583949227111": {
-            "type": "grid-layout",
-            "settings": {
-              "heading": "CONTENIDO EXCLUSIVO Y MÁS",
-              "text": "<p>Ser&aacute;s de los primeros en conocer nuestros nuevos productos, nuevas tiendas, nuevas recetas y mucho m&aacute;s.<\/p>",
-              "icon_size": 36,
-              "icon_size_mobile": 36,
-              "icon": "check"
-            }
-          }
-        },
-        "block_order": [
-          "1583949117469",
-          "1583949169324",
-          "1583949197016",
-          "1583949227111"
-        ],
-        "settings": {
-          "section_title": "Beneficios de mymeatme®",
-          "section_subtitle": "<p>Ahora puedes obtener grandes beneficios con nuestro programa de lealtad mymeatme®. ¡Sin costo! ¡<a href=\"\/account\" title=\"\/account\">Afíliate<\/a>!<\/p>",
-          "icon": "account",
-          "show_section": true,
-          "button_text": "Button Text",
-          "button_link": "",
-          "button_style": "primary",
-          "button_inline": true,
-          "open-chat-box": false
-        }
-      },
-      "account__coming-soon": {
-        "type": "account__coming-soon",
-        "blocks": {
-          "1583949426787": {
-            "type": "grid-layout",
-            "settings": {
-              "heading": "REGALOS Y MUESTRAS",
-              "text": "<p>Te sorprenderemos con regalos y muestras exclusivas.<\/p>",
-              "icon_size": 36,
-              "icon_size_mobile": 36,
-              "icon": "prev-order"
-            }
-          },
-          "1583949457468": {
-            "type": "grid-layout",
-            "settings": {
-              "heading": "CLASES CULINARIAS",
-              "text": "<p>Nuestros Chefs compartir&aacute;n contigo experiencias culinarias perfectas.<\/p>",
-              "icon_size": 36,
-              "icon_size_mobile": 36,
-              "icon": "star"
-            }
-          },
-          "1583949496295": {
-            "type": "grid-layout",
-            "settings": {
-              "heading": "COLECCIONES SOLO PARA MIEMBROS",
-              "text": "<p>Edici&oacute;n limitada sorpresa<\/p>",
-              "icon_size": 36,
-              "icon_size_mobile": 36,
-              "icon": "lock"
-            }
-          }
-        },
-        "block_order": [
-          "1583949426787",
-          "1583949457468",
-          "1583949496295"
-        ],
-        "settings": {
-          "section_title": "PRÓXIMAMENTE",
-          "section_subtitle": "",
-          "icon": "none",
-          "show_section": true,
-          "button_text": "Button Text",
-          "button_link": "",
-          "button_style": "primary",
-          "button_inline": true,
-          "open-chat-box": false
-        }
-      },
-      "account__summary": {
-        "type": "account__summary",
-        "blocks": {
-          "1583949588547": {
-            "type": "summary-list",
-            "settings": {
-              "heading": "SIN TARIFAS DE MEMBRESÍA",
-              "description": ""
-            }
-          },
-          "1583949594314": {
-            "type": "summary-list",
-            "settings": {
-              "heading": "Envíos gratis",
-              "description": ""
-            }
-          },
-          "1583949610206": {
-            "type": "summary-list",
-            "settings": {
-              "heading": "ACCESO A EVENTOS ESPECIALES",
-              "description": ""
-            }
-          },
-          "1583949626584": {
-            "type": "summary-list",
-            "settings": {
-              "heading": "CONTENIDO EXCLUSIVO",
-              "description": ""
-            }
-          },
-          "1583949634425": {
-            "type": "summary-list",
-            "settings": {
-              "heading": "REGALOS Y MUESTRAS",
-              "description": "próximamente"
-            }
-          },
-          "1583949666002": {
-            "type": "summary-list",
-            "settings": {
-              "heading": "CLASES CULINARIAS",
-              "description": "próximamente"
-            }
-          },
-          "1583949677215": {
-            "type": "summary-list",
-            "settings": {
-              "heading": "COLECCIONES SOLO PARA MIEMBROS",
-              "description": "próximamente"
-            }
-          }
-        },
-        "block_order": [
-          "1583949588547",
-          "1583949594314",
-          "1583949610206",
-          "1583949626584",
-          "1583949634425",
-          "1583949666002",
-          "1583949677215"
-        ],
-        "settings": {
-          "section_title": "RESUMEN DEL PROGRAMA",
-          "section_content": "",
-          "section_caption": "BENEFICIO",
-          "show_section": true
-        }
-      },
-      "faq-header": {
-        "type": "faq-header",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/snapper_nuoc_chom_0011.jpg",
-          "background_alignment": "center",
-          "light": true,
-          "title": "Preguntas frecuentes",
-          "style": "default",
-          "button_text": "",
-          "button_link": ""
-        }
-      },
-      "block--faq_content": {
-        "type": "block--faq_content",
-        "blocks": {
-          "1585780281386": {
-            "type": "faq-block",
-            "settings": {
-              "faq-blog": "faq-entrega",
-              "number_of_articles": 5,
-              "title": "Entrega",
-              "blog-text": "",
-              "cta_label": "",
-              "cta_link": ""
-            }
-          },
-          "6f2212b1-8b2a-4868-8dea-983ce438c8b8": {
-            "type": "faq-block",
-            "settings": {
-              "faq-blog": "faq-formas-de-pago",
-              "number_of_articles": 5,
-              "title": "Pagos",
-              "blog-text": "",
-              "cta_label": "",
-              "cta_link": ""
-            }
-          },
-          "d55a509c-072d-4da7-96bc-5542d94c934e": {
-            "type": "faq-block",
-            "settings": {
-              "faq-blog": "faq-recoleccion-en-tienda",
-              "number_of_articles": 5,
-              "title": "Recolección en tienda",
-              "blog-text": "",
-              "cta_label": "",
-              "cta_link": ""
-            }
-          },
-          "1572667f-4329-43a1-a25c-102738037815": {
-            "type": "faq-block",
-            "settings": {
-              "faq-blog": "faq-envios",
-              "number_of_articles": 5,
-              "title": "Envíos",
-              "blog-text": "",
-              "cta_label": "",
-              "cta_link": ""
-            }
-          },
-          "1585781366373": {
-            "type": "faq-block",
-            "settings": {
-              "faq-blog": "problema-con-mi-pedido",
-              "number_of_articles": 5,
-              "title": "Problema con mi pedido",
-              "blog-text": "",
-              "cta_label": "",
-              "cta_link": ""
-            }
-          },
-          "1585781372692": {
-            "type": "faq-block",
-            "settings": {
-              "faq-blog": "tiendas",
-              "number_of_articles": 5,
-              "title": "Tiendas",
-              "blog-text": "",
-              "cta_label": "",
-              "cta_link": ""
-            }
-          },
-          "1585781378674": {
-            "type": "faq-block",
-            "settings": {
-              "faq-blog": "otros",
-              "number_of_articles": 5,
-              "title": "Otros",
-              "blog-text": "",
-              "cta_label": "",
-              "cta_link": ""
-            }
-          }
-        },
-        "block_order": [
-          "1585780281386",
-          "6f2212b1-8b2a-4868-8dea-983ce438c8b8",
-          "d55a509c-072d-4da7-96bc-5542d94c934e",
-          "1572667f-4329-43a1-a25c-102738037815",
-          "1585781366373",
-          "1585781372692",
-          "1585781378674"
-        ],
-        "settings": {
-          "enable_top_view_menu": true
-        }
-      },
-      "membership-sidebar": {
-        "type": "membership-sidebar",
-        "settings": {
-          "section_title": "Afíliate hoy",
-          "section_subtitle": "Disfruta de los beneficios exclusivos de nuestro programa de lealtad sin costo.",
-          "button_text": "Únete ahora",
-          "button_link": "\/account\/register",
-          "button_style": "primary",
-          "button_inline": true,
-          "open-chat-box": false
-        }
-      },
-      "account-header": {
-        "type": "account-header",
-        "settings": {
-          "icon": "",
-          "account_header_title": "Bienvenido a mymeatme®",
-          "account_header_body": "<p>Disfruta de los beneficios exclusivos de nuestro programa de lealtad sin costo.<\/p>"
-        }
-      },
-      "basic": {
-        "type": "basic",
-        "blocks": {
-          "514fdb36-8e4a-463f-9a67-1569a398cb4e": {
-            "type": "heading",
-            "settings": {
-              "heading": "La manera más fácil de saber cuánta carne comprar para el asado<small>*<\/small>",
-              "style": "hero"
-            }
-          }
-        },
-        "block_order": [
-          "514fdb36-8e4a-463f-9a67-1569a398cb4e"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/asado-28ene.png",
-          "background_image_mb": "shopify:\/\/shop_images\/09_Tomahawk_RGB_banner-desk.jpg",
-          "section_height": 300,
-          "user_height": false,
-          "background_alignment": "center",
+          "background_image_mb": "shopify:\/\/shop_images\/banner_recetas-y-tips_opt.jpg",
           "background_color": "#ffffff",
+          "section_height": "custom",
+          "section_height_custom": 200,
           "fade_in": false,
           "popout": false,
           "parallax": false,
-          "light": false
+          "light": true,
+          "tall": false,
+          "go-down-chevron": false
         }
       },
-      "announcement-bar": {
-        "type": "announcement-bar",
-        "settings": {
-          "announcement_bar": false,
-          "announcement_text_logged_in_right": "",
-          "announcement_text_logged_in_left": "<p>Aviso: el 31 de diciembre nuestras tiendas cierran a las 17:00. El sábado 1 de enero no hay servicio. ¡Anticipa tus compras! Te deseamos Feliz Año Nuevo<\/p>",
-          "announcement_text_logged_out_right": "",
-          "announcement_text_logged_out_left": "<p>Aviso: el 31 de diciembre nuestras tiendas cierran a las 17:00. El sábado 1 de enero no hay servicio. ¡Anticipa tus compras! Te deseamos Feliz Año Nuevo<\/p>",
-          "announcement_text_color": "dark",
-          "announcement_bg_color": "#eba80d",
-          "hide_right_text": true,
-          "hide_left_text": false
-        }
-      },
-      "customized-blog-layout": {
-        "type": "customized-blog-layout",
+      "page__content--blog": {
+        "type": "page__content--blog",
         "blocks": {
-          "1586794122037": {
-            "type": "image-and-text-below",
+          "1601588174976": {
+            "type": "blog",
             "settings": {
               "handle": "recetas",
-              "banner_img": "shopify:\/\/shop_images\/snapper_nuoc_chom_0011.jpg",
-              "mobile_banner_img": ""
+              "number_of_articles": 3,
+              "menu_label": "Recetas",
+              "heading": "Recetas",
+              "icon": "comment",
+              "cta_text": "Ver más recetas",
+              "cta-link": ""
             }
           },
-          "1595907338702": {
-            "type": "image-and-text-below",
+          "1601588237113": {
+            "type": "blog",
             "settings": {
               "handle": "tips",
-              "banner_img": "shopify:\/\/shop_images\/banner-17jul-picana.jpg",
-              "mobile_banner_img": ""
+              "number_of_articles": 3,
+              "menu_label": "Tips",
+              "heading": "Tips",
+              "icon": "help",
+              "cta_text": "Ver más tips",
+              "cta-link": ""
             }
           }
         },
         "block_order": [
-          "1586794122037",
-          "1595907338702"
+          "1601588174976",
+          "1601588237113"
         ],
         "settings": {}
       },
-      "collection__navigation": {
-        "type": "collection__navigation",
+      "blog": {
+        "type": "blog",
         "settings": {
-          "menu": "collection-navigation"
+          "background_image": "shopify:\/\/shop_images\/Search_segment-1_2000x_0503de7d-bee7-4350-9a73-63c0051bbd4b.png"
         }
       },
-      "1607623063ef7c1d05": {
-        "type": "categories",
+      "featured-recipes": {
+        "type": "featured-recipes",
+        "settings": {
+          "recipe_blog_name": "recipes",
+          "more_recipes_text": "Inspiration at your fingertips",
+          "more_recipes_url": "shopify:\/\/blogs\/recipes",
+          "more_recipes_url_text": "Read More Recipes"
+        }
+      },
+      "our-story__header": {
+        "type": "our-story__header",
+        "settings": {
+          "section_height": "custom",
+          "section_height_custom": 475,
+          "popout": false,
+          "parallax": false
+        }
+      },
+      "our-story__content": {
+        "type": "our-story__content",
         "blocks": {
-          "90247d27-ecde-4a2a-957b-510c175061f6": {
+          "1524574110318": {
+            "type": "blog",
+            "settings": {
+              "title": "Wild Fork Way",
+              "icon": "knife",
+              "story-img": "shopify:\/\/shop_images\/WFF_Outside_Skirt_Steak_Choice_lbs_VSP_RAW_009_1.jpg",
+              "story-content": "<h2>Our Idea<\/h2><p>We set out to transform the way we shop for and consume meat.<\/p><p>By controlling every step of the process from farm to fork we ensure you get the highest quality, biggest selection and most consistent eating experience.\n<\/p><p>\n<\/p><h2>Our Promise<\/h2><p>We bring you the biggest selection of highest quality meats at the most affordable prices. It's at the core of everything we do.<\/p>\n<p><\/p><p> This is the Wild Fork Way.<\/p>",
+              "text-side": "left",
+              "read-story-link-text": "Read more"
+            }
+          },
+          "1521836841969": {
+            "type": "blog",
+            "settings": {
+              "title": "Quality",
+              "icon": "award",
+              "story-img": "shopify:\/\/shop_images\/Screen_Shot_2018-04-05_at_12.33.20_PM.png",
+              "story-content": "<h2>Sourcing<\/h2>\n<p>We source beef from the best slow feeders in Nebraska and Colorado. This region produces some of the top cattle in the world due to the cold climate and lush grasslands.\n<\/p>\n\n<h2>Aging<\/h2>\n<p>We age all of our beef in a climate controlled environment for 17 days, which enhances the flavor and tenderness. We age our pork for a minimum of 8 days – an industry first – best stuff.<\/p>\n<p><b>We believe consistency is key to keep our high quality standards, that's why we buy from the same suppliers throughout the year to bring you the best eating experience every time. <\/b><\/p>",
+              "text-side": "right",
+              "read-story-link-text": "Read more"
+            }
+          },
+          "1521835790509": {
+            "type": "blog",
+            "settings": {
+              "title": "Our Freezing Process",
+              "icon": "comment",
+              "story-img": "shopify:\/\/shop_images\/Blast_Freeze_ProcessV4_1.jpg",
+              "story-content": "<h2>Blast Freezing<\/h2>\n<p>Blast freezing reduces crystallization and maintains juiciness, preserving the flavor and tenderness.<\/p>\n\n<p>We blast freeze our meats at the peak of freshness and maintain them at frozen temperatures throughout the supply chain. We monitor and control the process at every step.<\/p>\n\n<p><b><\/b> Buying fresh isn’t as fresh as you might think. Most places carry meat that has been transported long distances at sometimes inconsistent temperatures.<\/p>\n\n<p><b>Frozen is Fresher. It’s how we ensure the consistent great taste of our meat.<\/b><\/p><b>\n<\/b>",
+              "text-side": "left",
+              "read-story-link-text": "Read more"
+            }
+          },
+          "1521836423481": {
+            "type": "blog",
+            "settings": {
+              "title": "Low Prices",
+              "icon": "thumbs-up",
+              "story-img": "shopify:\/\/shop_images\/WildForkWay.png",
+              "story-content": "<h2>Wild Fork to You<\/h2>\n<p>The food industry has traditionally had lots of stops from the farm to your fork. By taking out steps on that journey we can maintain total control of the product.\n<\/p>\n\n<p>By going direct from our sources to you, we can provide low prices WITHOUT any compromise in quality.<\/p>",
+              "text-side": "left",
+              "read-story-link-text": "Read more"
+            }
+          },
+          "1521836905939": {
+            "type": "blog",
+            "settings": {
+              "title": "Large Assortment",
+              "icon": "dish",
+              "story-img": "shopify:\/\/shop_images\/variety.jpg",
+              "mobile-story-img": "shopify:\/\/shop_images\/variety.jpg",
+              "story-content": "<h2>Variety<\/h2>\n<p>We source a wide range of products, all connected by our high standards of quality. <\/p>\n\n<p>Whether you are shopping for a special event, Monday night dinner or Monday Night Football we have mouthwatering products that will bring a smile to your face.<\/p>\n\n<h2>Unique Selection<\/h2>\n<p>Some of the cuts we carry may not be what you’ve heard of, or seen commonly, but we believe in carrying a variety of options for everyone. There is so much to explore, and we’re here to guide you.\n<\/p>",
+              "text-side": "right",
+              "read-story-link-text": "Read more"
+            }
+          },
+          "1527645239935": {
+            "type": "blog",
+            "settings": {
+              "title": "Convenience",
+              "icon": "truck",
+              "story-img": "shopify:\/\/shop_images\/sustainability.jpg",
+              "story-content": "<h2>Same Day Delivery<\/h2><p>Our promise is to make your shopping experience easy and convenient. That's why every product is carefully chosen and packed, like you were picking them yourself. Delicious cuts delivered to your door by dinner time if you order before 4:00 pm and shipping is FREE. <\/p><p>We also offer Ground Delivery and FREE Store Pick-Up. <\/p><h2>Convenient Packaging<\/h2><p> All of our cuts are tailored to your needs. That's why we offer three different types of packaging: Vacuum Sealed Packages, Saddle Packs and Individual Quick Frozen Packs (IQF).<\/p>",
+              "text-side": "left",
+              "read-story-link-text": ""
+            }
+          },
+          "1521836710888": {
+            "type": "blog",
+            "settings": {
+              "title": "Sustainability",
+              "icon": "leaf",
+              "story-img": "shopify:\/\/shop_images\/02_WFF_GIF_2_Chicken_Tenderloins_-_Square_-_1_1.gif",
+              "mobile-story-img": "shopify:\/\/shop_images\/02_WFF_GIF_2_Chicken_Tenderloins_-_Square_-_1_1.gif",
+              "story-content": "<h2>Waste<\/h2>\n<p>By purchasing food frozen at the peak of freshness you waste less and save more.  <\/p>\n\n<p>According to the NRDC 40% of all food produced in the U.S. is not eaten.   Research published in the British Food Journal states that 47% less food is wasted at home with frozen food when compared to non-frozen.<\/p>\n\n<h2>Packaging<\/h2>\n<p>Our convenient packaging allows you to prepare only what you need. Just take the amount you want to prepare for your meal and leave the rest in the freezer.<\/p>",
+              "text-side": "left",
+              "read-story-link-text": "Read more"
+            }
+          }
+        },
+        "block_order": [
+          "1524574110318",
+          "1521836841969",
+          "1521835790509",
+          "1521836423481",
+          "1521836905939",
+          "1527645239935",
+          "1521836710888"
+        ],
+        "settings": {
+          "enable_top_view_menu": true
+        }
+      },
+      "1566313659684": {
+        "type": "shop_by",
+        "blocks": {
+          "1594923762659": {
             "type": "category",
             "settings": {
               "title": "Res",
@@ -808,25 +567,25 @@
               "icon": "angus-beef"
             }
           },
-          "1fb4c3d4-21f9-46a5-8b64-9657b1120089": {
+          "1577105075911": {
             "type": "category",
             "settings": {
               "title": "Pollo",
               "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/aves",
+              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
               "icon": "chicken"
             }
           },
-          "3b1f60a5-2611-4401-8d9f-008cb72caf06": {
+          "82357e1e-22e4-4071-9a19-aa7af944d90d": {
             "type": "category",
             "settings": {
-              "title": "Pescados",
+              "title": "Pescado",
               "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos",
+              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
               "icon": "fish"
             }
           },
-          "1fa216d7-45fe-4c3c-b786-a0c0295523e3": {
+          "1566313667324": {
             "type": "category",
             "settings": {
               "title": "Cerdo",
@@ -835,25 +594,16 @@
               "icon": "pork"
             }
           },
-          "e33c673e-b5d4-442f-bcfd-e761c1f09029": {
+          "1566313766726": {
             "type": "category",
             "settings": {
               "title": "Hamburguesas",
               "title_short": "",
               "link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
-              "icon": "cooking-methods"
+              "icon": "hamburger"
             }
           },
-          "f01c3d88-605c-40b5-b3c4-df9f939b5205": {
-            "type": "category",
-            "settings": {
-              "title": "Acompañamientos",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/acompanamientos",
-              "icon": "sausage"
-            }
-          },
-          "1616e905-fa55-41c9-9d3e-e72e21d70c3b": {
+          "1566313689489": {
             "type": "category",
             "settings": {
               "title": "Platillos Listos",
@@ -864,20 +614,463 @@
           }
         },
         "block_order": [
-          "90247d27-ecde-4a2a-957b-510c175061f6",
-          "1fb4c3d4-21f9-46a5-8b64-9657b1120089",
-          "3b1f60a5-2611-4401-8d9f-008cb72caf06",
-          "1fa216d7-45fe-4c3c-b786-a0c0295523e3",
-          "e33c673e-b5d4-442f-bcfd-e761c1f09029",
-          "f01c3d88-605c-40b5-b3c4-df9f939b5205",
-          "1616e905-fa55-41c9-9d3e-e72e21d70c3b"
+          "1594923762659",
+          "1577105075911",
+          "82357e1e-22e4-4071-9a19-aa7af944d90d",
+          "1566313667324",
+          "1566313766726",
+          "1566313689489"
         ],
         "settings": {}
+      },
+      "1573248649503": {
+        "type": "featured_collection",
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "leaf",
+          "icon_size": 36,
+          "heading": "Centros de mesa salados",
+          "featured_collection": "100-kilos-meatme®",
+          "button_text": "Shop Centerpieces",
+          "button_link": "shopify:\/\/collections\/holiday-centerpieces",
+          "button_style": "secondary",
+          "button_icon": "leaf",
+          "product_limit": 12
+        }
+      },
+      "1599858266362": {
+        "type": "featured_collection",
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "chef",
+          "icon_size": 36,
+          "heading": "Productos de cinco estrellas",
+          "featured_collection": "acompanamientos",
+          "button_text": "Shop Five Star",
+          "button_link": "shopify:\/\/collections\/five-star-rated-products",
+          "button_style": "secondary",
+          "button_icon": "chef",
+          "product_limit": 15
+        }
+      },
+      "1517274513025": {
+        "type": "basic",
+        "blocks": {
+          "1517274513025-0": {
+            "type": "heading",
+            "settings": {
+              "heading": "Nuestra <u>congelada<\/u> es más fresca<br>Esa es la manera meatme",
+              "style": "hero-title"
+            }
+          },
+          "1517275722048": {
+            "type": "button",
+            "settings": {
+              "button_text": "lee nuestra historia",
+              "button_link": "shopify:\/\/pages\/por-que-congelado",
+              "button_style": "primary",
+              "button_inline": true,
+              "button_icon": "none",
+              "open-chat-box": false
+            }
+          }
+        },
+        "block_order": [
+          "1517274513025-0",
+          "1517275722048"
+        ],
+        "settings": {
+          "critical": false,
+          "background_image": "shopify:\/\/shop_images\/17_Meat-Me-Dia-4--FALDA-DE-RES-EN-SALSA-TATEMADA.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/18_Meat-Me-Dia-4-ALAMBRE-DE-NEW-YORK.jpg",
+          "background_color": "#ffffff",
+          "section_height": "custom",
+          "section_height_custom": 575,
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "tall": false,
+          "go-down-chevron": false
+        }
+      },
+      "1518625238550": {
+        "type": "testimonials",
+        "blocks": {
+          "1518625238550-0": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 30,
+              "paragraph": "What took me so long?\nI first tried yak burgers in Colorado, where people are raising yak all over the place. I was so impressed.<br>definitely as good as the best beef hamburger but with so many fewer bad consequences. How did low cholesterol ground meat get so delicious? – Madeleine B."
+            }
+          },
+          "1562775949482": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 36,
+              "paragraph": "We marinade the Boneless Thin Coppa Pork Steaks for a few hours- with lemon juice , orange juice- brown sugar, fish sauce, some garlic- red pepper flakes... and then followed the direcctions in this website- so good !!<br> – Maga"
+            }
+          },
+          "1537799739074": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 30,
+              "paragraph": "Used the Ground Beef Round 85% Lean 15% Fat for tacos. It tasted great! My husband is hard to impress and he kept saying “that’s good beef”! It’s actually better than “The Beef People”. <br>I can’t wait to order more for burgers on the grill. – Sandy T."
+            }
+          },
+          "1537799703605": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 30,
+              "paragraph": "This is the second time I’ve had the whole duck but it will not be my last. I did it on a big green egg grill and it was delicious. –Margaret O."
+            }
+          },
+          "1544106085670": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 30,
+              "paragraph": "Last night we had the skirt steak, to die for delicious. For sure I'll do all my meat shopping at Wild Fork.<br><br> Charles."
+            }
+          },
+          "1554994792642": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 30,
+              "paragraph": "Flash Frozen is the way to go and it gave us the ability to stock up on fresh meat -especially when there is a sale, without worrying about spoilage. <br>The food was DELICIOUS!! <br><br>\n–Rhonda."
+            }
+          },
+          "1564166295903": {
+            "type": "slide",
+            "settings": {
+              "background_color": "rgba(0,0,0,0)",
+              "light": true,
+              "icon": "quote-outline",
+              "icon_size": 36,
+              "paragraph": "I've bought their meats within the past month and the ribeye steak that we had for dinner was one of the best steaks I’ve had in my life. <br> All the products I ordered were still frozen after I got home. <br>It comes well packaged and the prices are great. I’ve been recommending them to everyone I know!<br><br>\n–Kristina S.F."
+            }
+          }
+        },
+        "block_order": [
+          "1518625238550-0",
+          "1562775949482",
+          "1537799739074",
+          "1537799703605",
+          "1544106085670",
+          "1554994792642",
+          "1564166295903"
+        ],
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/fondo-rojo.png",
+          "background_image_mb": "shopify:\/\/shop_images\/fondo-rojo.png",
+          "background_size": "custom",
+          "background_size_custom": 450,
+          "slides_to_show": 1,
+          "slider_arrows": true,
+          "slider_dots": false,
+          "autoplay": false,
+          "autoplay_speed": 3
+        }
+      },
+      "product__accreditation": {
+        "type": "product__accreditation",
+        "settings": {}
+      },
+      "1610045624864fa348": {
+        "type": "product_suggestions",
+        "settings": {
+          "nosto_enabled": true,
+          "placement_id": "frontpage-nosto-2",
+          "suggestions_collection": "",
+          "title": "Buy It Again",
+          "more_suggestions_text": "",
+          "more_suggestions_url": "",
+          "more_suggestions_url_text": "",
+          "icon": "account",
+          "icon_size": 36
+        }
+      },
+      "16100456351f54b32a": {
+        "type": "product_suggestions",
+        "settings": {
+          "nosto_enabled": true,
+          "placement_id": "frontpage-nosto-1",
+          "suggestions_collection": "",
+          "title": "Popular near you",
+          "more_suggestions_text": "",
+          "more_suggestions_url": "",
+          "more_suggestions_url_text": "",
+          "icon": "account",
+          "icon_size": 36
+        }
+      },
+      "membership-tiers__intro": {
+        "type": "membership-tiers__intro",
+        "settings": {
+          "subtitle": "Wild Fork Unlimited Membership",
+          "title": "Free Shipping on All orders",
+          "description": "<p><strong>One Price. Anytime Shipping. <\/strong><\/p><p>When you combine our easy online shopping experience, convenient free delivery with Wild Fork Unlimited, and high-quality selection at unmatched prices, you’ll never look at grocery shopping as a chore again. Shop stress-free from the comfort of your home, and use the extra time any way you want – spend more time with the ones you love, check things off your to-do list, or just relax at home. Join today.<\/p><p><strong>Wild Fork Unlimited - $49\/year <\/strong><\/p><p>Unlimited shipping. Unlimited possibilities. Get your groceries delivered from Wild Fork as often as you want, or share the yum and ship to family or friends around the country.  <br\/><br\/><strong>Wild Fork Unlimited Local - $29\/year <\/strong><\/p><p>If you live near one of our stores or fulfillment centers, you qualify for our Wild Fork Unlimited Local option and can receive unlimited grocery delivery to your home with scheduled deliveries<\/p>"
+        }
+      },
+      "membership-tiers__table": {
+        "type": "membership-tiers__table",
+        "blocks": {
+          "104bd22e-3ca1-47b8-8545-ee06afa3dfec": {
+            "type": "benefit",
+            "settings": {
+              "benefit": "Membership Fees",
+              "guest_benefit": "$0\/year",
+              "guest_checkmark": false,
+              "member_benefit": "$29\/year <br> *taxes apply at checkout",
+              "member_checkmark": false
+            }
+          },
+          "c0254f94-4611-46f6-a056-c2f5b770bf36": {
+            "type": "benefit",
+            "settings": {
+              "benefit": "Same Day Delivery*",
+              "guest_benefit": "$4.95",
+              "guest_checkmark": false,
+              "member_benefit": "Free",
+              "member_checkmark": false
+            }
+          },
+          "e3b1a657-3bca-4821-8776-09510e7d2e7a": {
+            "type": "benefit",
+            "settings": {
+              "benefit": "National Shipping",
+              "guest_benefit": "$9.95 - $14.95",
+              "guest_checkmark": false,
+              "member_benefit": "Free",
+              "member_checkmark": false
+            }
+          }
+        },
+        "block_order": [
+          "104bd22e-3ca1-47b8-8545-ee06afa3dfec",
+          "c0254f94-4611-46f6-a056-c2f5b770bf36",
+          "e3b1a657-3bca-4821-8776-09510e7d2e7a"
+        ],
+        "settings": {
+          "table_title": "Membership Benefits",
+          "benefit_title": "Benefit",
+          "guest_title": "Non-Member",
+          "member_title": "Wild Fork Unlimited"
+        }
+      },
+      "membership-tiers__video": {
+        "type": "membership-tiers__video",
+        "settings": {
+          "video_id": "mSIE6cbOezY"
+        }
+      },
+      "membership-tiers__faq": {
+        "type": "membership-tiers__faq",
+        "blocks": {
+          "d8b22453-c78f-4432-acba-a206760a2b20": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "account",
+              "number_of_articles": 5,
+              "title": "",
+              "blog-text": ""
+            }
+          }
+        },
+        "block_order": [
+          "d8b22453-c78f-4432-acba-a206760a2b20"
+        ],
+        "settings": {
+          "faq_title": "FAQ"
+        }
+      },
+      "membership-tiers__cta": {
+        "type": "membership-tiers__cta",
+        "blocks": {
+          "10e6f5b2-b575-4fa6-b233-92674df30c30": {
+            "type": "membership-cta",
+            "settings": {
+              "title": "See our FAQ Page",
+              "url": "shopify:\/\/pages\/faq"
+            }
+          },
+          "7e1697a4-c7bb-4ff9-a828-3d8c9e642ee3": {
+            "type": "membership-cta",
+            "settings": {
+              "title": "Contact Us",
+              "url": "shopify:\/\/pages\/contact-us"
+            }
+          }
+        },
+        "block_order": [
+          "10e6f5b2-b575-4fa6-b233-92674df30c30",
+          "7e1697a4-c7bb-4ff9-a828-3d8c9e642ee3"
+        ],
+        "settings": {
+          "cta_title": "Still have Questions?"
+        }
+      },
+      "membership-tiers__image": {
+        "type": "membership-tiers__image",
+        "settings": {
+          "image": "shopify:\/\/shop_images\/WFU_ShippingMap.jpg"
+        }
+      },
+      "membership-tiers__hero": {
+        "type": "membership-tiers__hero",
+        "settings": {
+          "image": "shopify:\/\/shop_images\/Membership_HERO.jpg",
+          "background_overlay_color": "#7e6a54",
+          "background_position": "right",
+          "title": "GET FREE DELIVERY",
+          "subtitle": "on all orders with wild fork unlimited membership"
+        }
+      },
+      "membership-tiers__perks": {
+        "type": "membership-tiers__perks",
+        "settings": {
+          "title_1": "",
+          "text_1": "Free delivery on all online orders. Ship locally or across the U.S.",
+          "title_2": "",
+          "text_2": "Shop from anywhere. Fast shipping, save on shipping costs, and get more free time.    What are you waiting for?",
+          "title_3": "",
+          "text_3": "Call, email or chat with us anytime.  Get expert cooking tips and    recipes from our team of personal chefs."
+        }
+      },
+      "1623340090d510617f": {
+        "type": "featured_collection",
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "cart",
+          "icon_size": 36,
+          "heading": "¡Nuevos productos!",
+          "featured_collection": "brisket",
+          "button_text": "Shop New Products",
+          "button_link": "shopify:\/\/collections\/new-products",
+          "button_style": "secondary",
+          "button_icon": "account",
+          "product_limit": 12
+        }
+      },
+      "collection__promo-tiles": {
+        "type": "collection__promo-tiles",
+        "settings": {}
+      },
+      "1635423521e5032c00": {
+        "type": "slideshow",
+        "blocks": {
+          "1635423521e5032c00-0": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/01_BISTECES-EN-SALSA-PASILLA.jpg",
+              "background_color": "#ffffff",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Descubre la tienda con precios invencibles",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "<br>",
+              "paragraph_style": "paragraph",
+              "button_text": "Comprar ahora",
+              "button_link": "shopify:\/\/collections\/precios-bajos",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "1635423521e5032c00-2": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/0122banner_superasadon_y_kits_des.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/0122banner_superasadon_y_kits_mob.jpg",
+              "background_color": "#ffffff",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_style": "title",
+              "subtitle": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_style": "paragraph",
+              "button_text": "",
+              "button_link": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Mesa_de_trabajo_1.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/banner_vales_mob_2.jpg",
+              "background_color": "#ffffff",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_style": "title",
+              "subtitle": "",
+              "subtitle_style": "title",
+              "paragraph": "",
+              "paragraph_style": "paragraph",
+              "button_text": "",
+              "button_link": "shopify:\/\/pages\/membership-tiers",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          }
+        },
+        "block_order": [
+          "1635423521e5032c00-0",
+          "1635423521e5032c00-2",
+          "e2c0ea9e-fff0-4137-8115-2a27dab77a55"
+        ],
+        "settings": {
+          "background_color": "#ffffff",
+          "background_size": "custom",
+          "background_size_custom": 425,
+          "slider_arrows": false,
+          "light_arrow": false,
+          "slider_dots": true,
+          "autoplay": true,
+          "autoplay_speed": 5
+        }
+      },
+      "header__logo": {
+        "type": "header__logo",
+        "settings": {
+          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0126\/8504\/9920\/files\/logo-white.svg?575"
+        }
       },
       "congelado-header": {
         "type": "congelado-header",
         "blocks": {
-          "48d694ed-d73b-472b-a18f-c727197ba2aa": {
+          "bc3e8d77-a96c-448f-801c-dc10ecd0c449": {
             "type": "heading",
             "settings": {
               "heading": "Olvida todo lo que creías saber sobre la comida congelada",
@@ -886,15 +1079,17 @@
           }
         },
         "block_order": [
-          "48d694ed-d73b-472b-a18f-c727197ba2aa"
+          "bc3e8d77-a96c-448f-801c-dc10ecd0c449"
         ],
         "settings": {
+          "critical": false,
           "background_image": "shopify:\/\/shop_images\/01_SHOT_0038.jpg",
-          "section_height": 650,
+          "background_image_mb": "shopify:\/\/shop_images\/01_SHOT_0038.jpg",
+          "section_height": 450,
           "user_height": true,
           "background_alignment": "center",
           "background_color": "#ffffff",
-          "fade_in": false,
+          "fade_in": true,
           "popout": false,
           "parallax": false,
           "light": true
@@ -903,22 +1098,22 @@
       "congelado-content": {
         "type": "congelado-content",
         "blocks": {
-          "1d3eb62a-2290-4f7f-b7f0-a3f8489eb1c2": {
+          "79f36f4e-e23a-4541-8c06-89cc56f88f60": {
             "type": "basic-block",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Caballete-Congelados-Nuevo.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/congelado-meatme_mob.jpg",
+              "background_image": "shopify:\/\/shop_images\/congelado_desk.png",
+              "background_image_mb": "shopify:\/\/shop_images\/congelado.png",
               "background_alignment": "center",
               "light": false,
               "title": "",
               "style": "default",
-              "button_text": "",
+              "button_text": "Button Text",
               "button_link": "",
               "section_height": 475,
               "user_height": true
             }
           },
-          "5af70fc9-cf5c-4143-a363-a3394ff9961e": {
+          "bc201d93-49ba-4125-9f07-fff8b23846b2": {
             "type": "map-block",
             "settings": {
               "title": "",
@@ -929,12 +1124,12 @@
               "heading": "Congelamiento 10 veces más rápido",
               "subtitle": "",
               "paragraph": "<span style=\"font-size:16px;line-height:24px;\">Tenemos la misión de transformar la manera en la que compras y consumes proteína. Nuestro proceso es simple: de la granja al congelador y termina en la puerta de tu casa. Congelamos nuestros productos mucho más rápido que como lo harías desde tu hogar; así preservamos su sabor, para que recibas carne tan fresca como salida de la granja. ¡Prueba la diferencia! Al controlar cada paso de la cadena, desde la granja a tu mesa; ofrecemos una amplia selección de carne y comida de mar de la más alta calidad, a precios accesibles. Congelamos nuestros productos de manera inmediata, a -40 grados, así mantenemos la frescura, reducimos la cristalización y conservamos todas las vitaminas y minerales. Este proceso es 10 veces más rápido que un congelado común, asegurando el sabor y la suavidad de la carne en cada mordida.<\/span>",
-              "button_text": "Bacon Ipsum",
+              "button_text": "",
               "button_link": "",
               "button_style": "none"
             }
           },
-          "bbefdf42-18c1-4c73-84ba-babcd30c8153": {
+          "957cf9ef-b87d-4540-8bdc-fbca6416d50a": {
             "type": "map-block",
             "settings": {
               "title": "",
@@ -950,7 +1145,7 @@
               "button_style": "none"
             }
           },
-          "9d969372-a6e9-42d7-9bcc-9933bca57225": {
+          "28f95904-8e45-4ba4-a277-ae9ac21d55c9": {
             "type": "map-block",
             "settings": {
               "title": "",
@@ -966,7 +1161,7 @@
               "button_style": "none"
             }
           },
-          "b29f9925-d4e4-4be7-ac53-7f57f345266b": {
+          "63ec81b1-2660-4f73-8308-a1b9562c1405": {
             "type": "map-block",
             "settings": {
               "title": "",
@@ -982,7 +1177,7 @@
               "button_style": "none"
             }
           },
-          "c8a2a166-76b5-44fd-a305-a41e10cce8ef": {
+          "a22a2bd2-fae9-4e12-98dd-36a2546ea647": {
             "type": "map-block",
             "settings": {
               "title": "",
@@ -998,7 +1193,7 @@
               "button_style": "none"
             }
           },
-          "b267800d-88d8-41f4-ba12-5bcef8977253": {
+          "8e84caa4-565b-450e-bc83-1846e1d898a9": {
             "type": "basic-block",
             "settings": {
               "background_image": "shopify:\/\/shop_images\/02_SHOT_0034.jpg",
@@ -1014,657 +1209,115 @@
           }
         },
         "block_order": [
-          "1d3eb62a-2290-4f7f-b7f0-a3f8489eb1c2",
-          "5af70fc9-cf5c-4143-a363-a3394ff9961e",
-          "bbefdf42-18c1-4c73-84ba-babcd30c8153",
-          "9d969372-a6e9-42d7-9bcc-9933bca57225",
-          "b29f9925-d4e4-4be7-ac53-7f57f345266b",
-          "c8a2a166-76b5-44fd-a305-a41e10cce8ef",
-          "b267800d-88d8-41f4-ba12-5bcef8977253"
+          "79f36f4e-e23a-4541-8c06-89cc56f88f60",
+          "bc201d93-49ba-4125-9f07-fff8b23846b2",
+          "957cf9ef-b87d-4540-8bdc-fbca6416d50a",
+          "28f95904-8e45-4ba4-a277-ae9ac21d55c9",
+          "63ec81b1-2660-4f73-8308-a1b9562c1405",
+          "a22a2bd2-fae9-4e12-98dd-36a2546ea647",
+          "8e84caa4-565b-450e-bc83-1846e1d898a9"
         ],
         "settings": {
           "enable_top_view_menu": false
         }
       },
-      "featured-collection": {
-        "type": "featured-collection",
-        "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "¡Ahora elige tus cortes!",
-          "featured_collection": "sugerencias-para-tu-asado",
-          "button_text": "Button Text",
-          "button_style": "",
-          "product_limit": 12,
-          "slides_to_show": 4,
-          "autoplay_speed": 0
-        }
-      },
-      "featured-collection-2": {
-        "type": "featured-collection-2",
-        "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "No te olvides de ellos",
-          "featured_collection": "acompanamientos-para-tu-asado",
-          "button_link": "",
-          "button_text": "Button Text",
-          "button_style": "",
-          "product_limit": 12,
-          "slides_to_show": 4,
-          "autoplay_speed": 0
-        }
-      },
-      "about-meat-me-header": {
-        "type": "about-meat-me-header",
+      "how-it-works-header": {
+        "type": "how-it-works-header",
         "blocks": {
-          "502514c4-6e08-46ac-9571-b50a64343a99": {
+          "b7d2a572-fd23-437b-83f0-a0959ba5fdc9": {
             "type": "heading",
             "settings": {
-              "heading": "meatme® way",
+              "heading": "¿Cómo comprar?",
               "style": "hero"
             }
           }
         },
         "block_order": [
-          "502514c4-6e08-46ac-9571-b50a64343a99"
+          "b7d2a572-fd23-437b-83f0-a0959ba5fdc9"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner-meatmeway_opt.jpg",
-          "section_height": 300,
-          "user_height": false,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": true,
-          "popout": false,
-          "parallax": false,
-          "light": true
-        }
-      },
-      "about-meat-me-content": {
-        "type": "about-meat-me-content",
-        "blocks": {
-          "b836ac86-fe0e-4489-85ec-a1d69d3ac556": {
-            "type": "image-and-text",
-            "settings": {
-              "title": "La experiencia meatme®",
-              "story-img": "shopify:\/\/shop_images\/nosotros-1.png",
-              "mobile-story-img": "shopify:\/\/shop_images\/nosotros-1.png",
-              "story-content": "<p> Nuestros productos se congelan instantáneamente en su punto máximo de frescura y los mantenemos a temperaturas óptimas durante toda la cadena de suministro, garantizando su frescura y sabor.<\/p>\n\n<h2>CUIDADO DESDE EL ORIGEN<\/h2>\n<p>Todos nuestros productos son seleccionados cuidadosamente por nuestros expertos.<\/p>",
-              "text-side": "right",
-              "read-story-link": "",
-              "read-story-link-text": ""
-            }
-          },
-          "b4fde461-b035-49c7-9f81-8a7cb4ffe7c9": {
-            "type": "image-and-text",
-            "settings": {
-              "title": "Variedad y congelación",
-              "story-img": "shopify:\/\/shop_images\/nosotros-2.png",
-              "mobile-story-img": "shopify:\/\/shop_images\/nosotros-2.png",
-              "story-content": "<h2>MÁS DE 400 PRODUCTOS<\/h2><p>\nNuestra gran variedad de cortes en carne, pollo, pescado, mariscos, fruta y vegetales te brindan la mejor opción para cada ocasión.<\/p>\n<h2>TÉCNICA DE CONGELACIÓN MEATME<\/h2>\n<p> Nuestra tecnología especializada de congelación preserva todos los nutrientes, sabor y textura de forma excepcional.<\/p>",
-              "text-side": "left",
-              "read-story-link": "",
-              "read-story-link-text": ""
-            }
-          },
-          "38a67333-c20e-44a3-9cb8-eb6c8097e7d2": {
-            "type": "image-and-text",
-            "settings": {
-              "title": "Nuestra calidad",
-              "story-img": "shopify:\/\/shop_images\/nosotros-3.png",
-              "mobile-story-img": "shopify:\/\/shop_images\/nosotros-3.png",
-              "story-content": "<h2>MANEJO IMPECABLE<\/h2>\n<p> Desde el origen hasta la tienda, mantenemos la cadena de congelación de nuestros productos para que disfrutes de una experiencia única de compra, siempre con la misma calidad.<\/p>\n\n<h2>ESPECIALISTAS EN CARNE<\/h2><p> Somos un equipo entrenado por chefs y especialistas en carne, siempre listos para recomendarte el producto y receta ideal para ti.<\/p>\n\n<h2>BUEN PROVECHO<\/h2>\n<p>Lleva a tu mesa productos deliciosos, nutritivos y fáciles de preparar a un precio bajo.<\/p>",
-              "text-side": "right",
-              "read-story-link": "",
-              "read-story-link-text": ""
-            }
-          }
-        },
-        "block_order": [
-          "b836ac86-fe0e-4489-85ec-a1d69d3ac556",
-          "b4fde461-b035-49c7-9f81-8a7cb4ffe7c9",
-          "38a67333-c20e-44a3-9cb8-eb6c8097e7d2"
-        ],
-        "settings": {
-          "enable_top_view_menu": false
-        }
-      },
-      "download-app-bar": {
-        "type": "download-app-bar",
-        "settings": {}
-      },
-      "collection__nosto": {
-        "type": "collection__nosto",
-        "settings": {}
-      },
-      "categories": {
-        "type": "categories",
-        "blocks": {
-          "57f1321b-b2c2-4297-8028-0224722a0100": {
-            "type": "category",
-            "settings": {
-              "title": "Res",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "angus-beef"
-            }
-          },
-          "65d42fca-b575-469a-bdf1-7a33feb4caa5": {
-            "type": "category",
-            "settings": {
-              "title": "Pollo",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "chicken"
-            }
-          },
-          "a4afba11-bae9-41d5-a89d-e127afe4e384": {
-            "type": "category",
-            "settings": {
-              "title": "Pescado",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "fish"
-            }
-          },
-          "662bc030-9c42-4400-bbf1-3704b62194db": {
-            "type": "category",
-            "settings": {
-              "title": "Cerdo",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "pork"
-            }
-          },
-          "3d1a193a-5f55-4956-9f33-43ef7c1d5320": {
-            "type": "category",
-            "settings": {
-              "title": "Hamburguesas",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
-              "icon": "cooking-methods"
-            }
-          },
-          "a6f7345f-37c7-4d82-b517-9c5de0dc503e": {
-            "type": "category",
-            "settings": {
-              "title": "Acompañamientos",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/acompanamientos",
-              "icon": "sausage"
-            }
-          },
-          "bf2a80ff-26a4-487f-8a10-ccae6ce3d435": {
-            "type": "category",
-            "settings": {
-              "title": "Platillos Listos",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/platillos-listos-2",
-              "icon": "pots"
-            }
-          }
-        },
-        "block_order": [
-          "57f1321b-b2c2-4297-8028-0224722a0100",
-          "65d42fca-b575-469a-bdf1-7a33feb4caa5",
-          "a4afba11-bae9-41d5-a89d-e127afe4e384",
-          "662bc030-9c42-4400-bbf1-3704b62194db",
-          "3d1a193a-5f55-4956-9f33-43ef7c1d5320",
-          "a6f7345f-37c7-4d82-b517-9c5de0dc503e",
-          "bf2a80ff-26a4-487f-8a10-ccae6ce3d435"
-        ],
-        "settings": {}
-      },
-      "basic-for-test-ab": {
-        "type": "basic-for-test-ab",
-        "blocks": {
-          "c1f6c9d8-0f69-491f-b62a-fded3ba1f72f": {
-            "type": "image",
-            "settings": {
-              "image": "shopify:\/\/shop_images\/badge_choice_1b66dd72-0a13-481c-84d1-598a4fc34d16.png",
-              "image_size": 300
-            }
-          },
-          "78dbb75a-f8ab-4b61-b64f-e0ba3e777d62": {
-            "type": "heading",
-            "settings": {
-              "heading": "¿Ya probaste nuestros productos Choice en tu asado?",
-              "style": "hero"
-            }
-          },
-          "7e6d768f-fae5-4cf9-ba74-99f5ece9bad6": {
-            "type": "button",
-            "settings": {
-              "button_text": "Pídelos aquí",
-              "button_link": "https:\/\/meatme.mx\/collections\/choice?sort=shopify_products_metaprice_asc",
-              "button_style": ""
-            }
-          }
-        },
-        "block_order": [
-          "c1f6c9d8-0f69-491f-b62a-fded3ba1f72f",
-          "78dbb75a-f8ab-4b61-b64f-e0ba3e777d62",
-          "7e6d768f-fae5-4cf9-ba74-99f5ece9bad6"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_Ribeye_Crudo_0042_F1_desktop_opt.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_de_Asado_Argentino_Crudo_0042_F_mob_opt.jpg",
-          "section_height": 525,
-          "user_height": true,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": true
-        }
-      },
-      "featured-for-test-ab-1": {
-        "type": "featured-for-test-ab-1",
-        "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "Prueba nuestra variedad de costillas",
-          "featured_collection": "costillas",
-          "button_link": "https:\/\/meatme.mx\/collections\/costillas?sort=shopify_products_recently_ordered_count_desc",
-          "button_text": "Ver opciones",
-          "button_style": "",
-          "product_limit": 12,
-          "slides_to_show": 4,
-          "autoplay_speed": 5
-        }
-      },
-      "featured-for-test-ab-2": {
-        "type": "featured-for-test-ab-2",
-        "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "Conoce lo nuevo que tenemos para ti",
-          "featured_collection": "lanzamientoscarrusel",
-          "button_link": "https:\/\/meatme.mx\/collections\/nuevos-lanzamientos",
-          "button_text": "Compra aquí",
-          "button_style": "",
-          "product_limit": 12,
-          "slides_to_show": 4,
-          "autoplay_speed": 5
-        }
-      },
-      "featured-for-test-ab-3": {
-        "type": "featured-for-test-ab-3",
-        "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "Tu Salmón favorito a la puerta de tu casa",
-          "featured_collection": "salmon",
-          "button_link": "https:\/\/meatme.mx\/collections\/salmon",
-          "button_text": "Ordena aquí",
-          "button_style": "",
-          "product_limit": 12,
-          "slides_to_show": 4,
-          "autoplay_speed": 5
-        }
-      },
-      "featured-for-test-ab-4": {
-        "type": "featured-for-test-ab-4",
-        "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "¿Tienes poco tiempo para cocinar?",
-          "featured_collection": "platillos-listos-mexicanos",
-          "button_link": "https:\/\/meatme.mx\/collections\/platillos-listos-2?sort=shopify_products_metaprice_desc",
-          "button_text": "Ver Platillos Listos",
-          "button_style": "",
-          "product_limit": 12,
-          "slides_to_show": 4,
-          "autoplay_speed": 5
-        }
-      },
-      "basic-for-test-ab-1": {
-        "type": "basic-for-test-ab-1",
-        "blocks": {
-          "650c8e9c-e195-4d64-8ce9-9f415a7b8d12": {
-            "type": "heading",
-            "settings": {
-              "heading": "¡Tlalpan Sur ya abrimos! Haz tu pedido en línea o visita nuestra tienda.",
-              "style": "hero"
-            }
-          },
-          "1a6f502b-3447-4be2-abc7-fdb3c59a4231": {
-            "type": "button",
-            "settings": {
-              "button_text": "Ubica tu tienda más cercana",
-              "button_link": "https:\/\/meatme.mx\/pages\/encuentra-tu-tienda",
-              "button_style": "secondary"
-            }
-          }
-        },
-        "block_order": [
-          "650c8e9c-e195-4d64-8ce9-9f415a7b8d12",
-          "1a6f502b-3447-4be2-abc7-fdb3c59a4231"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/tienda_1_2b1717fa-c6e5-4106-a21d-0f35c851bfb5.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/tienda_1_2b1717fa-c6e5-4106-a21d-0f35c851bfb5.jpg",
-          "section_height": 525,
-          "user_height": true,
-          "background_alignment": "center",
-          "background_color": "#ffffff",
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": true
-        }
-      },
-      "1633472140e71fd86b": {
-        "type": "nosto__homepage",
-        "disabled": true,
-        "settings": {
-          "title": "Los favoritos de res para tus comidas",
-          "placement_id": "frontpage-nosto-1"
-        }
-      },
-      "16334721677aad9313": {
-        "type": "nosto__homepage",
-        "disabled": true,
-        "settings": {
-          "title": "Lo mejor de la cuaresma",
-          "placement_id": "frontpage-nosto-3"
-        }
-      },
-      "16334721874997577d": {
-        "type": "nosto__homepage",
-        "disabled": true,
-        "settings": {
-          "title": "Nuevos productos que te van a encantar",
-          "placement_id": "frontpage-nosto-2"
-        }
-      },
-      "landing-res-header": {
-        "type": "landing-res-header",
-        "settings": {
-          "section_height": 300,
-          "user_height": false,
-          "background_alignment": "center",
-          "background_color": "#fff",
-          "fade_in": true,
-          "popout": false,
-          "parallax": false,
-          "light": false
-        }
-      },
-      "landing-res-content": {
-        "type": "landing-res-content",
-        "settings": {
-          "enable_top_view_menu": false
-        }
-      },
-      "landing-qrvedimia-header": {
-        "type": "landing-qrvedimia-header",
-        "settings": {
-          "section_height": 300,
-          "user_height": false,
-          "background_alignment": "center",
-          "background_color": "#fff",
-          "fade_in": true,
-          "popout": false,
-          "parallax": false,
-          "light": false
-        }
-      },
-      "landing-qrvedimia-content": {
-        "type": "landing-qrvedimia-content",
-        "settings": {
-          "enable_top_view_menu": false
-        }
-      },
-      "nosto__checkout": {
-        "type": "nosto__checkout",
-        "blocks": {
-          "c90480ab-612e-4172-94eb-0af943f184db": {
-            "type": "checkout_recommendations",
-            "settings": {
-              "title": "¿Se te olvida algo?",
-              "placement_id": "precheckout-1"
-            }
-          },
-          "c35547b7-f4d8-4b58-9143-d97c65ac123b": {
-            "type": "checkout_recommendations",
-            "settings": {
-              "title": "Qué tal un postre",
-              "placement_id": "precheckout-2"
-            }
-          }
-        },
-        "block_order": [
-          "c90480ab-612e-4172-94eb-0af943f184db",
-          "c35547b7-f4d8-4b58-9143-d97c65ac123b"
-        ],
-        "settings": {}
-      },
-      "banner-blog": {
-        "type": "banner-blog",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/Screenshot_1.png",
-          "background_image_mb": "shopify:\/\/shop_images\/Screenshot_1_d045235f-990b-4e02-8958-7cce34bcb0b1.png",
-          "heading": "La manera más fácil de saber cuánta carne comprar para el asado*",
-          "subtitle": ""
-        }
-      },
-      "1639162072c10448b2": {
-        "type": "full-width-clickeable-image",
-        "disabled": true,
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/feb_Precios_increibles_desk_8.png",
-          "background_image_mb": "shopify:\/\/shop_images\/feb_Precios_increibles_bannermail_8.png",
-          "cta": "https:\/\/meatme.mx\/collections\/precios-bajos"
-        }
-      },
-      "164147909419a91513": {
-        "type": "full-width-clickeable-image",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/banners-2da_mar22_asado_desk_2_copia.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banners-2da_mar22_asado_mob_copia.png",
-          "cta": "https:\/\/meatme.mx\/collections\/grandes-cortes-para-un-gran-asado"
-        }
-      },
-      "16420113015e753695": {
-        "type": "full-width-clickeable-image",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/p2_desk-sin_pleca.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/p2_mob-sin_pleca.jpg",
-          "cta": "https:\/\/meatme.mx\/collections\/precios-bajos"
-        }
-      },
-      "1642109781b9e0e82e": {
-        "type": "benefits-banner",
-        "blocks": {
-          "1642109781b9e0e82e-0": {
-            "type": "image",
-            "settings": {
-              "image": "shopify:\/\/shop_images\/2.png",
-              "heading": "Envios gratis",
-              "paragraph": "Regístrate y recibe sin costo"
-            }
-          },
-          "7226c2d3-7de4-4b5d-bbd6-8e82f9c2fd03": {
-            "type": "image",
-            "settings": {
-              "image": "shopify:\/\/shop_images\/1.png",
-              "heading": "Recibe hoy",
-              "paragraph": "Elige el horario de entrega"
-            }
-          },
-          "0691d9b4-5059-447c-82b8-a5aed8e65da4": {
-            "type": "image",
-            "settings": {
-              "image": "shopify:\/\/shop_images\/3.png",
-              "heading": "Programa tu orden",
-              "paragraph": "Elige el día que tu quieras"
-            }
-          },
-          "e2f9a747-ede8-469a-bfec-018cd95d677b": {
-            "type": "image",
-            "settings": {
-              "image": "shopify:\/\/shop_images\/4.png",
-              "heading": "Cobertura",
-              "paragraph": "Entregamos en toda la CDMX"
-            }
-          },
-          "9fbb3caf-3b0b-4c55-923a-e60e4938e031": {
-            "type": "image",
-            "settings": {
-              "image": "shopify:\/\/shop_images\/6.png",
-              "heading": "Opciones de pago",
-              "paragraph": "Tarjeta, efectivo, Vales o PayPal, tú decides"
-            }
-          },
-          "c653da5b-410b-4469-ab72-a21c039efa16": {
-            "type": "image",
-            "settings": {
-              "image": "shopify:\/\/shop_images\/5.png",
-              "heading": "Máxima frescura",
-              "paragraph": "Congelado es más freso"
-            }
-          }
-        },
-        "block_order": [
-          "1642109781b9e0e82e-0",
-          "7226c2d3-7de4-4b5d-bbd6-8e82f9c2fd03",
-          "0691d9b4-5059-447c-82b8-a5aed8e65da4",
-          "e2f9a747-ede8-469a-bfec-018cd95d677b",
-          "9fbb3caf-3b0b-4c55-923a-e60e4938e031",
-          "c653da5b-410b-4469-ab72-a21c039efa16"
-        ],
-        "settings": {}
-      },
-      "164451883020f34ec7": {
-        "type": "nosto__homepage",
-        "disabled": true,
-        "settings": {
-          "title": "El pollo más fresco",
-          "placement_id": "frontpage-nosto-4"
-        }
-      },
-      "basic-equivalencias": {
-        "type": "basic-equivalencias",
-        "blocks": {
-          "f51fb451-13c4-43fa-bcf0-608580769dc6": {
-            "type": "image",
-            "settings": {
-              "image": "shopify:\/\/shop_images\/carne.png",
-              "image_size": 300
-            }
-          },
-          "9298a3e7-956e-498f-bf7f-66301559b0f6": {
-            "type": "heading",
-            "settings": {
-              "heading": "¿Cómo se llama tu corte favorito?",
-              "style": "hero"
-            }
-          }
-        },
-        "block_order": [
-          "f51fb451-13c4-43fa-bcf0-608580769dc6",
-          "9298a3e7-956e-498f-bf7f-66301559b0f6"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/Rectangle_3_62315871-b5df-4131-89d0-5330969380ad.png",
+          "critical": false,
+          "background_image": "shopify:\/\/shop_images\/banner_comocomprar_opt.jpg",
           "section_height": 275,
-          "user_height": true,
+          "user_height": false,
           "background_alignment": "center",
           "background_color": "#ffffff",
-          "fade_in": true,
+          "fade_in": false,
           "popout": false,
           "parallax": false,
           "light": true
         }
       },
-      "featured-collection-equivalencias": {
-        "type": "featured-collection-equivalencias",
+      "how-it-works-content": {
+        "type": "how-it-works-content",
+        "blocks": {
+          "5246b0d3-3590-402c-842e-f20f2bbbea63": {
+            "type": "map-block",
+            "settings": {
+              "title": "¿Cómo comprar?",
+              "background_color": "#f0f0f0",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/bienvenido_a_meatme_ec974dc6-7b2e-4b92-b1ff-c604bfd27664.png",
+              "map_side": "right",
+              "heading": "¿Cómo comprar en meatme.mx?",
+              "subtitle": "",
+              "paragraph": "<span style=\"line-height:1.5em;\">¡No salgas de casa! Haz tu pedido desde nuestro sitio, aquí te decimos cómo hacerlo. <\/span>",
+              "button_text": "Ver video",
+              "button_link": "https:\/\/www.youtube.com\/watch?v=3ZPP5eXgEG8&feature=youtu.be",
+              "button_style": "primary--light"
+            }
+          },
+          "f9fb43b5-838c-4663-a5aa-98ce9d2f244c": {
+            "type": "map-block",
+            "settings": {
+              "title": "Regístrate en mymeatme®",
+              "background_color": "#ffffff",
+              "light": false,
+              "map_image": "shopify:\/\/shop_images\/mymeatme-como-comprar_5.jpg",
+              "map_side": "left",
+              "heading": "Disfruta de los beneficios de nuestro programa de lealtad",
+              "subtitle": "",
+              "paragraph": "Envíos gratis, historial de tus compras, contenido exclusivo y mucho más.",
+              "button_text": "Regístrate aquí",
+              "button_link": "shopify:\/\/pages\/mymeatme",
+              "button_style": "primary"
+            }
+          },
+          "6399bf6c-b02e-4fdf-97f2-a275a7ffa88a": {
+            "type": "basic-block",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/banner-parrillometro_opt.jpg",
+              "background_alignment": "center",
+              "light": true,
+              "title": "Comienza a comprar",
+              "style": "hero",
+              "button_text": "Prueba nuestra variedad",
+              "button_link": "shopify:\/\/collections",
+              "section_height": 300,
+              "user_height": false
+            }
+          }
+        },
+        "block_order": [
+          "5246b0d3-3590-402c-842e-f20f2bbbea63",
+          "f9fb43b5-838c-4663-a5aa-98ce9d2f244c",
+          "6399bf6c-b02e-4fdf-97f2-a275a7ffa88a"
+        ],
         "settings": {
-          "background_color": "#ffffff",
-          "background_size": "fit_content",
-          "background_size_custom": 300,
-          "light": false,
-          "title": "Acompañamientos para tu asado",
-          "featured_collection": "acompanamientos-para-tu-asado",
-          "button_link": "",
-          "button_text": "Button Text",
-          "button_style": "",
-          "product_limit": 12,
-          "slides_to_show": 4,
-          "autoplay_speed": 0
-        }
-      },
-      "16464206006ec02c3e": {
-        "type": "full-width-clickeable-image",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/banners-2da_mar22_cuaresma_desk_2_copia_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banners-2da_mar22_cuaresma_mob_2_copia_2.jpg",
-          "cta": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos"
-        }
-      },
-      "1646420752816a09aa": {
-        "type": "full-width-clickeable-image",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/banners-2da_mar22_pollo_desk_2_copia.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banners-2da_mar22_pollo_mob.png",
-          "cta": "https:\/\/meatme.mx\/collections\/aves"
-        }
-      },
-      "1646420804cdeb2781": {
-        "type": "full-width-clickeable-image",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/banners-2da_mar22_diadia_desk_2_copia.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banners-2da_mar22_diadia_mob_copia.png",
-          "cta": "https:\/\/meatme.mx\/collections\/res-dia-a-dia-1"
-        }
-      },
-      "16464208878e67be3d": {
-        "type": "full-width-clickeable-image",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/banners-2da_mar22_listos_desk_2_copia.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banners-2da_mar22_listos_mob_copia.png",
-          "cta": "https:\/\/meatme.mx\/collections\/platillos-listos-cuaresma"
-        }
-      },
-      "1646861404e34141b0": {
-        "type": "full-width-clickeable-image",
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/banner_vales_desk_2.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banner_vales_mob_2.jpg",
-          "cta": ""
+          "enable_top_view_menu": true
         }
       }
     },
     "content_for_index": [
-      "1607623063ef7c1d05",
-      "16420113015e753695",
-      "1639162072c10448b2",
-      "1642109781b9e0e82e",
-      "164147909419a91513",
-      "1646420752816a09aa",
-      "16464206006ec02c3e",
-      "1646420804cdeb2781",
-      "16464208878e67be3d",
-      "16334721677aad9313",
-      "164451883020f34ec7",
-      "1633472140e71fd86b",
-      "16334721874997577d",
-      "1646861404e34141b0"
+      "1566313659684",
+      "1635423521e5032c00",
+      "1573248649503",
+      "1610045624864fa348",
+      "1623340090d510617f",
+      "16100456351f54b32a",
+      "1599858266362",
+      "1517274513025",
+      "1518625238550"
     ]
   }
 }
