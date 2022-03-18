@@ -62,7 +62,7 @@
 
     @include mq($from: tablet) {
       grid-template-columns: repeat(2, 1fr);
-      margin-bottom: 6.25rem
+      margin-bottom: 6.25rem;
     }
 
     @include mq($from: laptop) {

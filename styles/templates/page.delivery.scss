@@ -69,9 +69,9 @@
     background-color: $color-quinary;
     border: 1px solid #dfdfdf;
     box-sizing: border-box;
-    font: 300 .875rem/1.25rem $font-body;
+    font: 300 0.875rem/1.25rem $font-body;
     height: 3.125rem;
-    padding: 1.25rem .625rem .5rem;
+    padding: 1.25rem 0.625rem 0.5rem;
     resize: none;
 
     &.input--error { /* stylelint-disable-line selector-no-qualifying-type */
@@ -242,9 +242,9 @@
 .spinner {
   position: relative;
   margin: 60px auto;
-  border-top: 1.1em solid rgba($color-primary, .2);
-  border-right: 1.1em solid rgba($color-primary, .2);
-  border-bottom: 1.1em solid rgba($color-primary, .2);
+  border-top: 1.1em solid rgba($color-primary, 0.2);
+  border-right: 1.1em solid rgba($color-primary, 0.2);
+  border-bottom: 1.1em solid rgba($color-primary, 0.2);
   border-left: 1.1em solid $color-secondary;
   font-size: 3px;
   text-indent: -9999em;

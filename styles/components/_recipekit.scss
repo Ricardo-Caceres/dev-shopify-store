@@ -221,6 +221,7 @@
     margin-bottom: 0.18rem;
   }
 }
+
 // Pricing Tooltip
 
 [data-tip] {
@@ -262,7 +263,7 @@
     $color-quinary-space: nowrap;
   }
 
-  &:hover{
+  &:hover {
     &::after {
       display: block;
       transition: 550ms ease;

@@ -138,6 +138,7 @@
     padding-bottom: 0.5em;
     word-break: break-all;
   }
+
   @include mq($until: tablet-w) {
     grid-column: -1 / -2;
     margin-left: 1em;

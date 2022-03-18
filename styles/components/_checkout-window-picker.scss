@@ -88,15 +88,15 @@
 
 .window-picker__spacer {
   display: flex;
-	align-items: center;
-	justify-content: center;
+  align-items: center;
+  justify-content: center;
 
-	.span {
-		flex-basis: 25%;
+  .span {
+    flex-basis: 25%;
 
-		@include mq($until: mobile-w) {
-			flex-basis: 35%;
-		}
+    @include mq($until: mobile-w) {
+      flex-basis: 35%;
+    }
   }
 
   &::before,
@@ -105,7 +105,7 @@
     height: 0.125rem;
     margin: 0 0.25rem;
     flex: 1;
-    background: $color-primary;;
+    background: $color-primary;
     display: inline-block;
 
     @include mq($from: tablet) {

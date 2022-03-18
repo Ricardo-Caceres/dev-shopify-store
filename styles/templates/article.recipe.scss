@@ -166,6 +166,7 @@
       }
     }
   }
+
   @include mq($until: laptop) {
     &-content {
       max-width: none;
@@ -601,7 +602,6 @@
     background-color: rgba(darken($color-tertiary, 34%), 0.75);
     margin: 1rem;
   }
-
 }
 
 .product-image {

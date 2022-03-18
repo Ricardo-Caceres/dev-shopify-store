@@ -25,7 +25,7 @@
     }
 
     &--active {
-      .checkout-tab__summary { /* stylelint-disable-line  selector-max-combinators */
+      .checkout-tab__summary { /* stylelint-disable-line  selector-max-combinators, selector-max-class */
         @include mq($until: tablet) {
           box-shadow: 0 0 0 3px inset $color-primary;
         }

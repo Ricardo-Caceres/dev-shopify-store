@@ -16,6 +16,7 @@
   &__target {
     height: 30px;
     width: 30px;
+
     @include animation('fadeout 1s ease alternate infinite');
 
     svg {
@@ -40,6 +41,7 @@
       &::after {
         content: '';
         position: absolute;
+
         @include animation('ellipsis 2s linear infinite');
       }
     }

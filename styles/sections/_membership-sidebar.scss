@@ -33,7 +33,7 @@
         stroke: $color-quinary;
       }
 
-      &:not([fill="none"]) {
+      &:not([fill='none']) {
         fill: $color-primary;
 
         @include mq($from: tablet-w) {

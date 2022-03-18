@@ -51,7 +51,9 @@
   margin-left: 1.5rem;
   min-width: fit-content;
 
-  &, &:hover, &:visited {
+  &,
+  &:hover,
+  &:visited {
     color: $color-quinary;
   }
 
@@ -114,15 +116,15 @@
 
       &::before {
         content: attr(data-count);
-          color: $color-quinary;
-          font-weight: 400;
-          font-size: 0.625rem;
-          font-style: normal;
-          left: 50%;
-          position: absolute;
-          text-align: center;
-          top: 45%;
-          transform: translateX(-50%) translateY(-50%);
+        color: $color-quinary;
+        font-weight: 400;
+        font-size: 0.625rem;
+        font-style: normal;
+        left: 50%;
+        position: absolute;
+        text-align: center;
+        top: 45%;
+        transform: translateX(-50%) translateY(-50%);
       }
     }
   }

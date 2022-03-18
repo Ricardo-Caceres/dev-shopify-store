@@ -102,7 +102,7 @@
 
     &:hover {
       color: $color-primary;
-      background: lighten($color-tertiary, 20%);;
+      background: lighten($color-tertiary, 20%);
       border-color: $color-white;
     }
   }
@@ -479,9 +479,9 @@
 
 .how-it-works-delivery__section--delivery {
   right: 0;
-  background: lighten($color-tertiary, 20%);;
+  background: lighten($color-tertiary, 20%);
 
-  @include       mq($until: hiw-width) {
+  @include mq($until: hiw-width) {
     margin-top: 20px;
   }
 
@@ -490,7 +490,7 @@
     color: $color-primary;
 
     &-border {
-      background: lighten($color-tertiary, 20%);;
+      background: lighten($color-tertiary, 20%);
     }
   }
 

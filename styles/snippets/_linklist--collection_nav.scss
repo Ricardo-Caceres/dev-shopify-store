@@ -25,7 +25,7 @@
 
 // Show a spacer bar between elements on mobile
 @include mq($until: tablet-w) {
-  .collection-navigation__item:not(:last-child) .collection-navigation__link::after { /* stylelint-disable-line selector-max-combinators */ /* stylelint-disable-line selector-max-specificity */
+  .collection-navigation__item:not(:last-child) .collection-navigation__link::after { /* stylelint-disable-line selector-max-specificity */
     content: '';
     position: absolute;
     background-color: $color-primary;

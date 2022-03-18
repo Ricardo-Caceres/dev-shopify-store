@@ -39,10 +39,10 @@
   svg {
     fill: $color-quinary;
   }
+
   @include mq($from: tablet-w) {
     visibility: hidden;
   }
-
 }
 
 .account-nav__list {
@@ -71,8 +71,7 @@
     font-size: 1.125rem;
   }
 
-  @include mq($from: tablet-w)
-  {
+  @include mq($from: tablet-w) {
     &:focus,
     &:hover,
     &--active {
@@ -80,7 +79,7 @@
     }
   }
 
-  &--selected{
+  &--selected {
     color: $color-secondary;
     padding: 0.25rem 0;
 
@@ -100,7 +99,7 @@
   display: inline-block;
   fill: $color-quinary;
   height: 1.875rem;
-  margin-right: .625rem;
+  margin-right: 0.625rem;
   stroke: $color-quinary;
   width: 1.875rem;
 }

@@ -79,7 +79,8 @@
     }
   }
 
-  &-header, &-actions {
+  &-header,
+  &-actions {
     width: calc(100% - 74px);
     float: right;
     border-left: 1px solid $color-tertiary;

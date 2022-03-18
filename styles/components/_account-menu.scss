@@ -31,7 +31,9 @@
       stroke: $color-quinary;
       fill: $color-quinary;
 
-      &, &:hover, &:visited {
+      &,
+      &:hover,
+      &:visited {
         color: $color-quinary;
       }
     }
@@ -127,7 +129,8 @@
     @include mq($until: laptop) {
       color: $color-primary;
 
-      &:hover, &:active {
+      &:hover,
+      &:active {
         color: $color-primary;
       }
     }

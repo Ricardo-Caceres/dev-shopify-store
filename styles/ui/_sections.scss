@@ -61,7 +61,6 @@
 }
 
 .section__slider {
-
   .slider__arrow {
     background-color: $modal-overlay-white;
     top: 45%;
@@ -289,10 +288,10 @@
   margin-bottom: 2.5rem;
 
   > button {
-    width: .6rem;
-    height: .6rem;
+    width: 0.6rem;
+    height: 0.6rem;
     padding: 0;
-    margin: 0 .3rem;
+    margin: 0 0.3rem;
     border-radius: 50%;
     background: $color-tertiary;
     border: 0;

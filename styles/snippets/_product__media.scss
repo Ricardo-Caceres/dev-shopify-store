@@ -5,6 +5,7 @@
     @include mq($until: tablet-w) {
       margin: 0 auto;
     }
+
     @include mq($from: tablet-w) {
       min-height: 30rem;
     }
@@ -20,6 +21,7 @@
 
   .product__description {
     margin-bottom: 0.5rem;
+
     @include mq($until: tablet-w) {
       grid-area: details;
       padding: 0 0 0.5rem;

@@ -73,13 +73,13 @@
 
       &::before {
         content: attr(data-count);
-          color: $color-quinary;
-          font-size: 0.625rem;
-          left: 50%;
-          position: absolute;
-          text-align: center;
-          top: 50%;
-          transform: translateX(-50%) translateY(-50%);
+        color: $color-quinary;
+        font-size: 0.625rem;
+        left: 50%;
+        position: absolute;
+        text-align: center;
+        top: 50%;
+        transform: translateX(-50%) translateY(-50%);
       }
     }
   }
@@ -202,7 +202,7 @@
 
       @include mq($from: tablet-w) {
         font-size: 1rem;
-        padding: 1.125rem 0.9375rem
+        padding: 1.125rem 0.9375rem;
       }
 
       &:hover {
@@ -238,7 +238,7 @@
 
     @include mq($from: tablet-w) {
       font-size: 1rem;
-      padding: 1.125rem 0.9375rem
+      padding: 1.125rem 0.9375rem;
     }
 
     &:hover {
