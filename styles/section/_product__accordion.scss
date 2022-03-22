@@ -10,7 +10,7 @@
   &__item {
     position: relative;
     padding: 1.375rem 0;
-    border-bottom: 1px solid $color-secondary;
+    border-bottom: 1px solid $color-tertiary;
 
     &:not(.active) {
       .product-accordion__icon-vertical {
@@ -237,13 +237,15 @@
 
   svg {
     margin-right: 0.25rem;
+    fill: $color-quinary;
+    stroke: none;
   }
 }
 
 .product-recipe__button {
   width: fit-content;
   background: $color-secondary;
-  color: $color-greyish-brown;
+  color: $color-quinary;
   border: 1px solid $color-secondary;
   border-radius: 0.25rem;
   font-family: $font-button;
@@ -252,9 +254,16 @@
   text-transform: uppercase;
   text-decoration: none;
   margin-right: 0.625rem;
+  transition: background-color 200ms, border-color 200ms;
 
   @include mq($from: tablet-w) {
     margin-right: 1rem;
+  }
+
+  &:hover {
+    background-color: darken($color-secondary, 10%);
+    border-color: darken($color-secondary, 10%);
+    color: $color-quinary;
   }
 }
 

@@ -189,9 +189,8 @@
   cursor: pointer;
   height: 2.75rem;
   width: 2.75rem;
-  background: $color-secondary;
-  border: 1px solid $color-secondary;
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.06);
+  background: transparent;
+  border: 1px solid $color-primary;
   border-radius: 4px;
 
   &__icon {

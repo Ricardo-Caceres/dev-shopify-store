@@ -17,7 +17,10 @@ export default [
   ['min_weight', 0],
   ['net_weight', 0],
   ['named_tags', ''],
-  ['product_set', null],
+  ['product_set', ({ selected_or_first_available_variant: { meta: { wildfox: { bundle_product_ids: productSet } } } }) => {
+    if (productSet) return JSON.parse(productSet);
+    return null;
+  }],
   ['is_bundle', false],
   ['subtitle', ''],
   ['reviews_average', 0],

@@ -967,6 +967,22 @@
         "zero": "",
         "one": "{{ quantity }} pieza",
         "other": "{{ quantity }} piezas"
+      },
+      "info": "Información",
+      "reviews": "Reseñas",
+      "variable_weight_call_out": "El precio final de los productos individuales puede variar en función del peso.",
+      "accordion": {
+        "description_title": "Descripción",
+        "weight_title": "Peso Variable",
+        "weight_description_html": "El precio de los productos individuales puede variar según el peso. Sin embargo, solo se cargará en su tarjeta de crédito el peso real del producto.<br>Precio estimado:",
+        "nutrition_title": "Información Nutricional",
+        "nutrition_subtitle": "Ingredientes",
+        "view_table": "Ver Tabla Completa",
+        "all_recipes": "Ver todas las recetas",
+        "recipes_title": "Recetas",
+        "recipes_subtitle": "Métodos de cocina",
+        "recipes_blog": "recetas",
+        "recipes_video_button": "Ver consejos de cocina"
       }
     },
     "product_details": {
