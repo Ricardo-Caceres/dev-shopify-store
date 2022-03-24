@@ -66,8 +66,8 @@
   input,
   select,
   textarea {
-    background-color: $color-quinary;
-    border: 1px solid #dfdfdf;
+    background-color: $color-secondary;
+    border: 1px solid $color-tertiary;
     box-sizing: border-box;
     font: 300 0.875rem/1.25rem $font-body;
     height: 3.125rem;
@@ -148,7 +148,7 @@
   margin: 1.5em 0;
 
   @include mq($from: tablet) {
-    box-shadow: 0 0 0 1px $color-quaternary;
+    box-shadow: 0 0 0 1px $color-tertiary;
     margin: 1px;
   }
 }
@@ -245,7 +245,7 @@
   border-top: 1.1em solid rgba($color-primary, 0.2);
   border-right: 1.1em solid rgba($color-primary, 0.2);
   border-bottom: 1.1em solid rgba($color-primary, 0.2);
-  border-left: 1.1em solid $color-secondary;
+  border-left: 1.1em solid $color-quaternary;
   font-size: 3px;
   text-indent: -9999em;
   transform: translateZ(0);

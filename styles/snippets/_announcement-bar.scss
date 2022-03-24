@@ -4,7 +4,7 @@
   width: 100%;
   height: $announcementBarMobileHeight;
   background-color: $color-secondary;
-  color: $color-quinary;
+  color: $color-secondary;
   font-family: $font-heading;
   font-size: 12px;
   line-height: 1;
@@ -26,7 +26,7 @@
 
   a {
     font-family: $font-body;
-    color: $color-quinary;
+    color: $color-secondary;
   }
 }
 
@@ -75,7 +75,7 @@
 
 .announcement-bar__info-icon {
   margin-right: 10px;
-  fill: $color-quinary;
+  fill: $color-secondary;
 }
 
 .announcement-bar__close {
@@ -84,6 +84,6 @@
   right: 1.25rem;
   flex-shrink: 0;
   cursor: pointer;
-  fill: $color-quinary;
+  fill: $color-secondary;
   transform: translateY(-50%);
 }

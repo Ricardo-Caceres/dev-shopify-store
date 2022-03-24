@@ -134,6 +134,8 @@
   }
 
   .quantity-selector__button {
+    background: transparent;
+
     @include mq($from: tablet-w) {
       height: 2rem;
       width: 2rem;

@@ -57,7 +57,7 @@
 
 .account-nav__link {
   align-items: center;
-  color: $color-quinary;
+  color: $color-secondary;
   display: flex;
   font-family: $font-heading;
   font-size: 0.875rem;
@@ -75,7 +75,7 @@
     &:focus,
     &:hover,
     &--active {
-      color: $color-secondary;
+      color: $color-quaternary;
     }
   }
 
@@ -97,10 +97,10 @@
 
 .account-nav__icon {
   display: inline-block;
-  fill: $color-quinary;
+  fill: $color-secondary;
   height: 1.875rem;
   margin-right: 0.625rem;
-  stroke: $color-quinary;
+  stroke: $color-secondary;
   width: 1.875rem;
 }
 
@@ -115,7 +115,7 @@
     left: 0;
     width: 2.5rem;
     height: 1px;
-    border-top: 1px solid $color-quinary;
+    border-top: 1px solid $color-secondary;
     transform: scaleX(1);
     transform-origin: left;
     transition: $transition;
@@ -125,7 +125,7 @@
       .account-nav__link:focus &,
       .account-nav__link:hover &,
       .account-nav__link--active & {
-        border-color: $color-secondary;
+        border-color: $color-quaternary;
         transform: scaleX(1.5);
       }
     }

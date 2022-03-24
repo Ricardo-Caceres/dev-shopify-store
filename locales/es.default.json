@@ -338,7 +338,8 @@
       "approx_weight": "aproximadamente {weight}",
       "pieces": "{piece} pieza | {piece} piezas",
       "min_delivery_html": "Agrega {0} para alcanzar el pedido mínimo de {1}.",
-      "added_to_cart": "Agregado a tu carrito"
+      "added_to_cart": "Agregado a tu carrito",
+      "view_cart": "Ver carrito"
     },
     "item": {
       "quantity": "Cantidad",

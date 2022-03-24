@@ -23,7 +23,7 @@ textarea {
 
   &[disabled] {
     background: lighten($color-tertiary, 20%);
-    color: $color-quaternary;
+    color: $color-tertiary;
   }
 }
 
@@ -81,7 +81,7 @@ textarea {
 }
 
 label {
-  color: $color-quaternary;
+  color: $color-quinary;
   font-size: 1rem;
   line-height: 1.25;
 }

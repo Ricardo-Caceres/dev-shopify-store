@@ -29,7 +29,7 @@
 
   .search-facet--open &,
   .search-facet--active & {
-    color: $color-secondary;
+    color: $color-quaternary;
   }
 }
 
@@ -93,7 +93,7 @@
     transform: rotateZ(180deg);
 
     path { /* stylelint-disable-line selector-max-combinators */
-      stroke: $color-secondary;
+      stroke: $color-quaternary;
     }
   }
 }
@@ -105,7 +105,7 @@
     top: 100%;
     left: 0;
     width: 100%;
-    background: $color-quinary;
+    background: $color-secondary;
 
     .search-facet--open & { // Make opening dropdowns appear infront of closing ones
       z-index: 2;
@@ -220,5 +220,5 @@
 
 .search-facet__input:checked + .search-facet__sort-label {
   font-weight: 500;
-  color: $color-secondary;
+  color: $color-quaternary;
 }

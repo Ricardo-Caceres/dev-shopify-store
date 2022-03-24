@@ -12,7 +12,7 @@
 }
 
 .toast {
-  background-color: $color-quinary;
+  background-color: $color-secondary;
 
   &__content {
     padding: 0.312rem 1.25rem 0.625rem;
@@ -44,10 +44,6 @@
 
     @include mq($from: tablet-w) {
       margin-top: 2rem;
-    }
-
-    &:hover {
-      color: $color-quinary;
     }
   }
 

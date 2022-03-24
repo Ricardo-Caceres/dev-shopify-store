@@ -237,7 +237,7 @@
 
   svg {
     margin-right: 0.25rem;
-    fill: $color-quinary;
+    fill: $color-secondary;
     stroke: none;
   }
 }
@@ -245,8 +245,8 @@
 .product-recipe__button {
   width: fit-content;
   background: $color-secondary;
-  color: $color-quinary;
-  border: 1px solid $color-secondary;
+  color: $color-primary;
+  border: 1px solid $color-tertiary;
   border-radius: 0.25rem;
   font-family: $font-button;
   font-size: 0.75rem;

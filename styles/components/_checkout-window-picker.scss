@@ -67,7 +67,7 @@
 }
 
 .window-picker__button {
-  background-color: $color-quinary;
+  background-color: $color-secondary;
   border: solid 1px $color-tertiary;
   font-family: $font-heading;
   height: 100%;
@@ -78,7 +78,7 @@
 
   &--selected {
     background-color: $color-primary;
-    color: $color-quinary;
+    color: $color-secondary;
   }
 
   &:disabled {

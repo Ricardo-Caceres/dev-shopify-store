@@ -3,7 +3,7 @@
 .trade-bar {
   position: relative;
   background-color: $color-primary;
-  color: $color-quinary;
+  color: $color-secondary;
   font-family: $font-oswald;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -114,7 +114,7 @@
     }
 
     svg {
-      fill: $color-quinary;
+      fill: $color-secondary;
     }
   }
 }

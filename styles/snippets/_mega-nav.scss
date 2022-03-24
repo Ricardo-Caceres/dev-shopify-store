@@ -1,5 +1,5 @@
 .mega-nav {
-  background-color: $color-quinary;
+  background-color: $color-secondary;
   position: absolute;
   top: 0;
   right: 0;
@@ -176,7 +176,7 @@
   }
 
   .mega-nav__featured .mega-nav__collection-nav:first-child & { /* stylelint-disable-line selector-max-class *//* stylelint-disable-line selector-max-combinators *//* stylelint-disable-line selector-max-specificity */
-    background: $color-quinary;
+    background: $color-secondary;
     padding: 3px;
     height: 30px;
     width: 30px;
@@ -196,15 +196,15 @@
   text-transform: uppercase;
 
   .mega-nav__featured .mega-nav__collection-nav:first-child & { /* stylelint-disable-line selector-max-class *//* stylelint-disable-line selector-max-combinators *//* stylelint-disable-line selector-max-specificity */
-    color: $color-quinary;
+    color: $color-secondary;
   }
 }
 
 .mega-nav__featured-nav-cta {
   border: none;
   display: inline-block;
-  color: $color-quinary;
-  background-color: $color-secondary;
+  color: $color-secondary;
+  background-color: $color-quaternary;
   font-family: $font-heading;
   font-weight: 700;
   text-decoration: none;
@@ -281,7 +281,7 @@
 
   .mega-nav__featured .mega-nav__collection-nav:first-child & { /* stylelint-disable-line selector-max-class *//* stylelint-disable-line selector-max-combinators *//* stylelint-disable-line selector-max-specificity */
     @include mq($from: laptop) {
-      color: $color-quinary;
+      color: $color-secondary;
     }
   }
 }

@@ -190,7 +190,7 @@
   height: 2.75rem;
   width: 2.75rem;
   background: transparent;
-  border: 1px solid $color-primary;
+  border: 1px solid $color-tertiary;
   border-radius: 4px;
 
   &__icon {
@@ -204,7 +204,7 @@
 
     &.favorite--is-favorite {
       svg {
-        fill: $color-secondary;
+        fill: $color-quaternary;
       }
     }
   }

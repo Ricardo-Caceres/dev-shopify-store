@@ -15,15 +15,17 @@ input {
 
   &--secondary,
   &--secondary--ghost {
-    background-color: $color-quinary;
-    border-color: $color-secondary;
-    color: $color-secondary;
-    fill: $color-secondary;
+    background-color: $color-secondary;
+    border-color: $color-primary;
+    color: $color-primary;
+    fill: $color-primary;
 
     &:hover,
     &:focus {
-      background: $color-secondary;
-      border-color: $color-secondary;
+      background: $color-primary;
+      border-color: $color-primary;
+      color: $color-secondary;
+      fill: $color-secondary;
     }
   }
 
@@ -32,37 +34,37 @@ input {
   }
 
   &--primary {
-    background-color: $color-secondary;
-    border-color: $color-secondary;
-    color: $color-quinary;
-    fill: $color-quinary;
+    background-color: $color-primary;
+    border-color: $color-primary;
+    color: $color-secondary;
+    fill: $color-secondary;
   }
 
   &--primary--ghost {
     background-color: transparent;
-    border-color: $color-quinary;
-    color: $color-quinary;
-    fill: $color-quinary;
+    border-color: $color-secondary;
+    color: $color-secondary;
+    fill: $color-primary;
 
     &:hover,
     &:focus {
-      background-color: $color-quinary;
-      border-color: $color-quinary;
-      color: $color-secondary;
-      fill: $color-secondary;
+      background-color: $color-secondary;
+      border-color: $color-secondary;
+      color: $color-primary;
+      fill: $color-primary;
     }
   }
 
   &--feature,
   &--feature--light {
     background: transparent;
-    color: $color-secondary;
-    border-color: $color-secondary;
+    color: $color-quaternary;
+    border-color: $color-primary;
 
     &:hover,
     &:focus {
-      background: $color-secondary;
-      border-color: $color-secondary;
+      background: $color-primary;
+      border-color: $color-primary;
     }
   }
 
@@ -124,7 +126,7 @@ input {
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 100%;
-  background: $color-quinary;
+  background: $color-secondary;
   fill: $color-primary;
   transform: translateY(-50%);
 }

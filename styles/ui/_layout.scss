@@ -23,7 +23,7 @@ html {
 }
 
 .layout__footer {
-  background: $color-quaternary;
+  background: lighten($color-tertiary, 10%);
 }
 
 .layout__main {
@@ -51,7 +51,7 @@ html {
 
     @include mq($from: tablet-w) {
       background: $color-primary;
-      color: $color-quinary;
+      color: $color-secondary;
       padding: 3rem 1.25rem;
     }
   }
