@@ -8,6 +8,6 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-<nav class="linklist linklist--{{ linklist.handle }}">
+<nav class="linklist linklist--{{ linklist.handle }}" aria-label="Footer Site Navigation" role="navigation">
   {% render 'linklist__links--footer', links: linklist.links %}
 </nav>

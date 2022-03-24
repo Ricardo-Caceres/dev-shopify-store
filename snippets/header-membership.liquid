@@ -4,7 +4,7 @@
 >
   <p class="subscription-bar__text">{{ settings.subscription_announcement }}</p>
   <a href="/pages/membership-tiers" class="subscription-bar__link subscription-bar--gap-left">{{ settings.subscription_announcement_link_text }}</a>
-  <button type="button" class="subscription-bar__close" @click="closeSubscriptionBox">
+  <button type="button" class="subscription-bar__close" aria-label="close-subscription-box" @click="closeSubscriptionBox">
     {% render 'icons' with 'x' as icon %}
   </button>
 </div>

@@ -24,10 +24,17 @@ export default {
   methods: {
     openOOSRecommendations(e) {
       e.preventDefault();
+      const focusElement = document.activeElement;
       this.OOSRecommendations = e.detail.results;
       this.indexOfFallbackRecommendations = this.getIndexOfFallbacks(this.OOSRecommendations);
       const openOOSRecommendations = new CustomEvent('open-oos-recommendations');
       window.dispatchEvent(openOOSRecommendations);
+      this.$nextTick(() => {
+        this.$refs.oosFlyout.focus();
+      });
+      document.querySelector('.oos-recommendations__close').addEventListener('click', () => {
+        focusElement.focus();
+      });
     },
     getIndexOfFallbacks(recommendations) {
       // Index of first fallback recommendation, to know where to add a notice in the flyout

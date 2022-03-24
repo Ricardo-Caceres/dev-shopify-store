@@ -16,6 +16,7 @@ const normalizeData = (results) => results.hits.map((product) => {
     meta: {
       wildfox: {
         alternate_img_url: altImage,
+        img_list: imgList,
         max_quantity: maxQuantity,
         max_weight: maxWeight,
         min_weight: minWeight,
@@ -40,11 +41,16 @@ const normalizeData = (results) => results.hits.map((product) => {
   // show on product tiles, merge the image from Algolia, and the alternate
   // image from the metafield into an images array
   const images = [];
-  if (image) {
-    images.push({ src: image });
-  }
-  if (altImage) {
-    images.push({ src: altImage });
+  if (imgList) {
+    const imgURLs = imgList.split(',');
+    imgURLs.forEach((img) => images.push({ src: img }));
+  } else {
+    if (image) {
+      images.push({ src: image });
+    }
+    if (altImage) {
+      images.push({ src: altImage });
+    }
   }
 
   let productSet;

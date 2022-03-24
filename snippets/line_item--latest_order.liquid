@@ -26,40 +26,24 @@ Objects Referenced:
     endif
     assign actual_weight = product_weights | join: ' - '
   endif
-
-  assign legacy_local_membership = 'wild-fork-unlimited-local-membership'
-  assign legacy_ground_membership = 'wild-fork-unlimited-ground-membership'
-
-  capture membership_products
-    echo legacy_local_membership,
-    echo legacy_ground_membership,
-    echo settings.subscription_product_monthly_prod,
-    echo settings.subscription_product_yearly_prod,
-    echo settings.subscription_product_monthly_dev,
-    echo settings.subscription_product_yearly_dev,
-  endcapture
-
-  if membership_products contains line_item.product.handle
-    assign is_membership_product = true
-  endif
 -%}
 
 <div class="latest-order__item">
-  {{ line_item.image | img_url: '115x115', crop: 'center' | img_tag }}
+  {{ line_item.image | image_url: width: 115, height: 115, crop: 'center' | image_tag }}
   <div class="latest-order__item-details">
     <p class="line-item-details">
       <span class="title" title="{{ line_item.product.title | default: line_item.title }}">
         {{- line_item.product.title | default: line_item.title -}}
       </span>
-      {% unless is_membership_product %}
+      <template v-if="!isProductMembership('{{ line_item.product.handle }}')">
         <br />{{ actual_weight | append: ' ' | append: weight_unit | downcase }}
         <br />{{ 'customer.order.quantity_mobile' | t }} {{ line_item.quantity }}
-      {% endunless %}
+      </template>
     </p>
     <div class="wrapper">
       <span class="price" v-text="getLatestItemPrice('{{ line_item.variant.id }}', '{{ line_item.variant.price }}')"></span>
 
-      {% render 'line_item--form' with line_item: line_item, is_membership_product: is_membership_product %}
+      {% render 'line_item--form' with line_item: line_item %}
     </div>
   </div>
 </div>

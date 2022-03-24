@@ -16,6 +16,10 @@
       }
     }
 
+    &-subtitle {
+      font-size: 1.125rem;
+    }
+
     @include mq($until: laptop) {
       grid-template-columns: 1fr;
 
@@ -31,9 +35,15 @@
     }
   }
 
-  &__subscription-highlight {
-    color: $color-accent-prime;
-    font-weight: 700;
+  &__subscription {
+    &-highlight {
+      color: $color-accent-prime;
+      font-weight: 700;
+    }
+
+    &-subtitle {
+      font-size: 1.125rem;
+    }
   }
 
   &__actions {

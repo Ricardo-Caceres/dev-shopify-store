@@ -1,4 +1,5 @@
 import ProductSlider from '../components/ProductSlider';
+import CustomerRepository from '../objects/Customer/Repository';
 
 /**
  * Featured collection section options
@@ -9,6 +10,7 @@ export default {
     return {
       isReviewsShown: false,
       product: {},
+      customer: CustomerRepository.getCustomer(),
     };
   },
   components: {

@@ -62,7 +62,7 @@ Objects Referenced:
       </a>
     {% endif %}
 
-    <a href="/cart" class="site-header__main-item site-header__main-item--cart" @click="openCart" ref="openCart">
+    <a href="/cart" class="site-header__main-item site-header__main-item--cart" @click="openCart" ref="openCart" aria-label="Open Cart">
       <span
         class="site-header__main-item-label"
         v-if="cart.items.length"
@@ -79,7 +79,7 @@ Objects Referenced:
       </i>
     </a>
 
-    <button class="site-header__main-item site-header__main-item--mobile-nav-trigger" @click.prevent="toggleMobileNav(true)">
+    <button class="site-header__main-item site-header__main-item--mobile-nav-trigger" @click.prevent="toggleMobileNav(true)" aria-label="Mobile Menu Button Toggle">
       {% render 'icons' with 'hamburger' as icon %}
     </button>
   </div>

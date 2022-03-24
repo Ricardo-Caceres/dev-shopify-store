@@ -1,30 +1,68 @@
-<article class="product-tile product-tile--featured" :class="{
-    'availability--in-stock': product.available,
-    'availability--out-of-stock': !product.available,
+<article class="product-tile" :class="{
+    'availability--in-stock': inStock,
+    'availability--out-of-stock': !inStock,
     'price--sale': product.compare_at_price_min > product.price_min,
     'price--regular': product.compare_at_price_min <= product.price_min,
     'price--varies': product.price_varies,
-    'price--same': !product.price_varies
+    'price--same': !product.price_varies,
+    'product-tile--gallery': galleryImages.length > 1
   }"
   :data-insights-object-id="product.objectID"
   :data-insights-position="index"
   :data-insights-query-id="queryID"
   :data-insights-index="algoliaIndexName"
 >
-  <div class="product-tile__gallery">
-    <a :aria-label="algoliaTrackingUrl" class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails">
-      <responsive-image
-        v-if="product.featured_image"
-        :image-data="{ ...product.featured_image, width: 2048 }"
-        max-size="500x500"
-        crop="center"
-      ></responsive-image>
-      <span v-else>
-        {{ 'product-1' | placeholder_svg_tag }}
-      </span>
-      <div v-if="newProduct" class="badge badge--new-product"><span class="badge__name">{{ 'products.product_details.badges.new' | t }}</span></div>
-      <div v-if="badge" class="badge" :class="`badge--${ $options.filters.handleize(badge) }`"><span class="badge__name" v-text="badge"></span></div>
+  <div class="media-gallery product-tile__gallery"
+    :class="{ 'media-gallery--loading': !galleryReady }"
+    v-cloak
+    data-availability="{{ 'products.product.back_soon' | t }}">
+    <tiny-slider
+      v-if="galleryImages.length > 1"
+      :autoplay="false"
+      :controls="true"
+      :controls-container="`#arrows_${product.id}`"
+      :items="1"
+      :loop="true"
+      :nav="true"
+      :nav-container="`#dots_${product.id}`"
+      :gutter="10"
+      :responsive="{ 996: { edgePadding: 0, gutter: 0 } }"
+    >
+      <div v-for="image in galleryImages">
+        <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails">
+          <responsive-image :image-data="{ ...image, width: 500 }" max-size="500x500" crop="center"></responsive-image>
+        </a>
+      </div>
+    </tiny-slider>
+    <a v-else class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="preserveAlgoliaDetails">
+      <div class="product-tile__gallery-wrapper">
+        <ul class="product-tile__gallery-track">
+          <li class="product-tile__gallery-image" v-for="image in galleryImages">
+            <responsive-image :image-data="{ ...image, width: 2048 }" max-size="500x500" crop="center"></responsive-image>
+          </li>
+          <span v-if="!galleryImages.length">
+            {{ 'product-1' | placeholder_svg_tag }}
+          </span>
+        </ul>
+      </div>
     </a>
+    <div v-if="badge" class="badge" :class="`badge--${ $options.filters.handleize(badge) }`"><span class="badge__name" v-text="badge"></span></div>
+
+    {% assign prev_icon = prev_icon | default: 'chevron-left' %}
+    {% assign next_icon = next_icon | default: 'chevron-right' %}
+
+    <div v-if="galleryImages.length > 1" :id="`arrows_${product.id}`" class="slider__arrows {%- if light %} slider__arrows--light{% endif -%}{%- if shop_by -%} slider__arrows--shop_by{% endif -%}">
+      <button class="slider__arrow slider__arrow--prev{%- if shop_by %} slider__arrow--shop_by{% endif %}" type="button" {% if disabled_prev %}disabled{% endif %}>
+        {%- render 'icons' with prev_icon as icon -%}
+      </button>
+      <button class="slider__arrow slider__arrow--next {% if shop_by %}slider__arrow--shop_by{% endif %}" type="button" {% if disabled_next %}disabled{% endif %}>
+        {%- render 'icons' with next_icon as icon -%}
+      </button>
+    </div>
+
+    <div v-if="galleryImages.length > 1" :id="`dots_${product.id}`" class="slider__dots">
+      <button class="slider__dot" type="button" v-for="image in galleryImages"></button>
+    </div>
   </div>
   {% render 'vue-product-tile__footer' %}
 </article>

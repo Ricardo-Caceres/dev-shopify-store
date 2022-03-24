@@ -171,6 +171,50 @@ const sendPaymentUpdateEmail = () => {
 };
 
 /**
+ * Checks whether an order was made within the month range set by the client
+ *
+ * @param {string} date The date the order was made, in unix time
+ * @returns {boolean} Represents whether given date is within set range
+ */
+const isDateWithinRange = (date) => {
+  const dateMilliseconds = date * 1000;
+  const monthRange = window.theme.settings.previously_ordered_range_months;
+  const orderDate = new Date(dateMilliseconds);
+  const currentDate = new Date();
+  const totalMonths = currentDate.getFullYear() * 12 + currentDate.getMonth();
+  const totalMonthsOrder = orderDate.getFullYear() * 12 + orderDate.getMonth();
+
+  return totalMonths - totalMonthsOrder <= monthRange;
+};
+
+/**
+ * Iterates through customer orders in order to list
+ * previously ordered products with their most recently ordered date
+ * Does not include product in returned Map if it was ordered outside of range set by client
+ *
+ * @returns {Map} Map of objects: key is ordered product handle and value is most recent order date
+ */
+const getPreviouslyOrderedProductDates = () => {
+  if (singleton.previously_ordered_product_dates) {
+    return singleton.previously_ordered_product_dates;
+  }
+
+  const previouslyOrderedProductDates = new Map();
+
+  singleton.orders.forEach((order) => {
+    order.line_items.forEach((lineItem) => {
+      if (!previouslyOrderedProductDates.has(lineItem) && isDateWithinRange(order.created_at)) {
+        previouslyOrderedProductDates.set(lineItem, order.created_at);
+      }
+    });
+  });
+
+  singleton.previously_ordered_product_dates = previouslyOrderedProductDates;
+
+  return previouslyOrderedProductDates;
+};
+
+/**
  * Cancel membership
  *
  * @returns {Promise} Update payment email request
@@ -202,4 +246,5 @@ export default {
   sendPaymentUpdateEmail,
   setMembershipDetails,
   cancelMembership,
+  getPreviouslyOrderedProductDates,
 };

@@ -7,13 +7,13 @@
   <h2 class="membership-table__heading">{{ section.settings.table_title }}</h2>
   <div class="membership-table__grid">
     <div class="membership-table__title--benefit">
-      <h4>{{ section.settings.benefit_title }}</h4>
+      <h3>{{ section.settings.benefit_title }}</h3>
     </div>
     <div class="membership-table__title">
-      <h4>{{ section.settings.guest_title }}</h4>
+      <h3>{{ section.settings.guest_title }}</h3>
     </div>
     <div :class="['membership-table__title', {'column--is-active' : !isWidgetDisabled }]">
-      <h4>{{ section.settings.member_title }}</h4>
+      <h3>{{ section.settings.member_title }}</h3>
     </div>
     {% for block in section.blocks %}
       <div class="membership-table__benefit--type">

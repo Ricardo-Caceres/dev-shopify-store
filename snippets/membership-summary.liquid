@@ -1,6 +1,6 @@
 <div>
   <div v-if="!customer.is_member">
-    <h3>{{- 'customer.membership.current_membership_heading' | t -}}</h3>
+    <h2 class="membership-summary__subscription-subtitle">{{- 'customer.membership.current_membership_heading' | t -}}</h2>
     <p class="membership-summary__subscription-highlight">{{ "membership_tiers.summary.tiers.non_member" | t }}</p>
     <p v-if="legacyMemberExpiryDate">
       {{ 'membership_tiers.summary.renewal.past_expiration_prefix' | t }}
@@ -8,7 +8,8 @@
     </p>
     <div class="membership-summary__actions">
       <button
-      role="navigation"
+      role="button"
+      aria-label="Subscribe to Membership"
       @click="scrollToMembership"
       class="action action--subscription membership-summary__cta"
       >
@@ -25,7 +26,7 @@
   </div>
   <div v-else class="membership-summary__dashboard">
     <div class="membership-summary__dashboard-category">
-      <h3>{{- 'customer.membership.current_membership_heading' | t -}}</h3>
+      <h2 class="membership-summary__dashboard-subtitle">{{- 'customer.membership.current_membership_heading' | t -}}</h2>
       <p v-if="customer.is_unlimited_monthly" class="membership-summary__subscription-highlight">{{ "membership_tiers.summary.tiers.monthly" | t }}</p>
       <p v-else class="membership-summary__subscription-highlight">{{ "membership_tiers.summary.tiers.yearly" | t }}</p>
       <p v-if="arePricesSet" v-text="currentMembershipPrice"></p>
@@ -34,7 +35,7 @@
       </membership-cancel>
     </div>
     <div class="membership-summary__dashboard-category">
-      <h3>{{ "membership_tiers.summary.renewal.title" | t }}</h3>
+      <h2 class="membership-summary__dashboard-subtitle">{{ "membership_tiers.summary.renewal.title" | t }}</h2>
       <p>
         <span v-if="customer.is_modern_member">{{ "membership_tiers.summary.renewal.renewal_prefix" | t }}</span>
         <span v-else>{{ "membership_tiers.summary.renewal.future_expiration_prefix" | t }}</span>
@@ -44,6 +45,7 @@
       <div v-else-if="customer.is_legacy_member && isExpiringMember">
         <button
         role="navigation"
+        aria-label="Renew Membership"
         @click="scrollToMembership"
         class="action action--subscription membership-summary__cta"
         >
@@ -55,7 +57,7 @@
     v-if="customer.is_modern_member"
     class="membership-summary__dashboard-category"
     >
-      <h3>{{ "membership_tiers.summary.payment.title" | t }}</h3>
+      <h2 class="membership-summary__dashboard-subtitle">{{ "membership_tiers.summary.payment.title" | t }}</h3>
       <button class="membership-summary__cta-link" @click="updatePmt">{{ "membership_tiers.summary.payment.action" | t }}</button>
       <p v-show="emailSent" class="membership-summary__success">{{ 'membership_tiers.summary.actions.email_sent' | t: email: customer.email }}</p>
       <p v-show="emailError" class="membership-summary__error">{{ 'membership_tiers.summary.actions.email_error' | t }}</p>

@@ -10,7 +10,7 @@
       <span v-if="isFavorite" >{%- render 'icons' with 'heart' as icon -%}</span>
       <span v-else>{%- render 'icons' with 'heart-outline' as icon -%}</span>
     </span>
-    <span v-if="!btnOnly" class="favorite__text" aria-label="add-to-favorites-text">
+    <span v-if="!btnOnly" class="favorite__text">
       <span v-if="loading && isFavorite">{{- 'favorite.saving'| t -}}</span>
       <span v-else-if="isFavorite">{{- 'favorite.saved'| t -}}</span>
       <span v-else-if="loading">{{- 'favorite.removing'| t -}}</span>

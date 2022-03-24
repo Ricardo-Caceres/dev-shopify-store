@@ -36,7 +36,7 @@ $color-background-sidebar: $color-greyish-brown;
 // Borders
 $color-border: $color-primary;
 $color-border-light: #dfdfdf;
-$color-border-lighter: #c6c6c6;
+$color-border-lighter: $color-grey-medium;
 $color-border-dark: darken($color-border, 20%);
 
 // States

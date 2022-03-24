@@ -49,6 +49,8 @@
               <h2 class="section__heading" v-else>{{ section.settings.title }}</h2>
 
               <div class="slider"
+                :class="{ 'slider-drag': isDragging }"
+                ref="tinySlider"
                 is="tiny-slider"
                 :autoplay="false"
                 :controls="true"
@@ -59,6 +61,7 @@
                 :gutter="16"
                 :touch="true"
                 :responsive="{ 640: { items: 2.5 }, 960: { items: 4 }, 1440: { items: 6 } }"
+                :mouse-drag="true"
               >
                 <product-tile
                   v-for="product in products"

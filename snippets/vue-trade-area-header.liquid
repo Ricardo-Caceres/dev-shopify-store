@@ -4,6 +4,8 @@
   <div
     v-if="locationServed === null"
     @click="toggleLocationSelector"
+    @keyup.enter="toggleLocationSelector"
+    :tabindex="0"
     class="trade-bar__find-store"
   >
     <i class="trade-bar__target">
@@ -16,6 +18,8 @@
   <div
     v-else-if="!locationServed"
     @click="toggleLocationSelector"
+    @keyup.enter="toggleLocationSelector"
+    :tabindex="0"
     class="trade-bar__unavailable"
     v-cloak
   >
@@ -48,6 +52,8 @@
   <div
     v-else
     @click="toggleLocationSelector"
+    @keyup.enter="toggleLocationSelector"
+    :tabindex="0"
     class="trade-bar__available"
     v-cloak
   >
@@ -92,7 +98,6 @@
     class="header-trade"
     :active="isLocationSelectorOpen"
     :duration="200"
-    :use-hidden="false"
     v-cloak
   >
     {% render 'header-trade' %}

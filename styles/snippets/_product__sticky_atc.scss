@@ -3,9 +3,11 @@
   top: -7.75rem;
   z-index: 1001;
   background: $color-white;
-  transition: 0.2s;
+  transition: top 0.2s;
   width: 100%;
+  min-height: 3.375rem;
   padding: 0.375rem 0.625rem 0.25rem;
+  visibility: hidden;
 
   @include mq($from: tablet-w) {
     display: flex;
@@ -20,6 +22,7 @@
 
   &:not(.intersecting) {
     top: 0;
+    visibility: visible;
   }
 
   &__cart-control {
@@ -93,6 +96,13 @@
       padding: 0 1rem;
     }
 
+    .pricing__label,
+    .price--compare-at,
+    .price__label--regular,
+    .price__label--sale {
+      display: none;
+    }
+
     .price__value {
       font-family: $font-heading;
       font-size: 1.3125rem;
@@ -102,6 +112,10 @@
         font-size: 1.875rem;
       }
     }
+  }
+
+  .quick-add {
+    min-height: 2.75rem;
   }
 
   .quick-add__atc {

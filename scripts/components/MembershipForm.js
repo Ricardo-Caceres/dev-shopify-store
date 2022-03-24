@@ -71,13 +71,16 @@ export default {
   mounted() {
     /**
      * Clears loading indicator when returning to membership account page
-     * from membership checkout using browser back button on Safari
+     * from membership checkout using browser back button on Safari and any
+     * other browser that loads the membership page using back-forward cache.
      *
-     * For some reason, Safari caches the membership account page and therefore
-     * does not run the Vue code to re-initialize the loadingCheckout attribute
+     * Browsers that load pages using back-forward cache do not run the Vue
+     * code responsible for re-initializing the loadingCheckout attribute.
+     *
+     * Source: https://web.dev/bfcache/#observe-when-a-page-is-restored-from-bfcache
      */
-    window.addEventListener('beforeunload', () => {
-      this.loadingCheckout = false;
+    window.addEventListener('pageshow', (e) => {
+      if (e.persisted) this.loadingCheckout = false;
     });
   },
 };

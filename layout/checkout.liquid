@@ -64,7 +64,7 @@
             {% comment %} {{ alternative_payment_methods }} {% endcomment %}
             {% render 'checkout__header', is_nav_hidden: is_nav_hidden %}
           </header>
-          <main class="main__content" role="main">
+          <main class="main__content" >
             {{ content_for_layout }}
             {% if checkout.order and checkout.order.cancelled == false %}
               {%- unless is_membership_checkout or is_payment_update_page -%}
