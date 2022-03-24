@@ -4,13 +4,13 @@
       content: attr(data-availability);
       position: absolute;
       inset: 0;
-      background: rgba($color-border-lighter, 0.7);
+      background: rgba($color-tertiary, 0.7);
       z-index: 5;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 1rem;
-      color: $color-black;
+      color: $color-primary;
       font-size: 1.5rem;
       font-weight: 600;
       font-family: $font-heading;
