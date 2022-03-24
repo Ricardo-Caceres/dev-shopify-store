@@ -17,8 +17,8 @@
     display: flex;
     flex: 0 0 $headerMobileHeight;
     padding: 0 1rem;
-    border-bottom: solid 1px $color-grey-light;
-    background-color: $color-white;
+    border-bottom: solid 1px $color-tertiary;
+    background-color: $color-quinary;
     order: 1;
   }
 
@@ -68,12 +68,12 @@
       width: 37px;
 
       svg {
-        fill: $color-red;
+        fill: $color-secondary;
       }
 
       &::before {
         content: attr(data-count);
-        color: $color-white;
+        color: $color-quinary;
         font-size: 0.625rem;
         left: 50%;
         position: absolute;
@@ -117,7 +117,7 @@
   }
 
   &__content {
-    background-color: $color-white;
+    background-color: $color-quinary;
     display: flex;
     flex-direction: column;
     height: 100vh;
@@ -190,7 +190,7 @@
   }
 
   &__footer {
-    background-color: $color-grey-lighter;
+    background-color: lighten($color-tertiary, 20%);
     padding: 0.625rem 1.875rem 1.25rem;
     order: 3;
 
@@ -206,7 +206,7 @@
       }
 
       &:hover {
-        color: $color-white;
+        color: $color-quinary;
       }
     }
   }
@@ -242,7 +242,7 @@
     }
 
     &:hover {
-      color: $color-white;
+      color: $color-quinary;
     }
   }
 

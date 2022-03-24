@@ -6,5 +6,5 @@ import axios from 'axios';
  * @param {string} email - Customer email
  * @returns {Promise.<object>} Subscription status
  */
-export default ({ email }) => axios.get('/apps/wildfox/sub_status', { params: { email } })
+export default ({ email }) => axios.get('/apps/meat-me/sub_status', { params: { email } })
   .then(({ data: { subscription_status: status } }) => ({ accepts_marketing: status }));

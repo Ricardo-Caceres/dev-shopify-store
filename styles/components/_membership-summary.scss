@@ -8,7 +8,7 @@
     &-category {
       position: relative;
       border: 0;
-      border-right: 1px solid $color-grey-light;
+      border-right: 1px solid $color-secondary;
       padding: 0 2rem;
 
       &:last-child {
@@ -25,7 +25,7 @@
 
       &-category {
         border: 0;
-        border-bottom: 1px solid $color-grey-light;
+        border-bottom: 1px solid $color-secondary;
         padding: 1rem 0.5rem;
 
         &:last-child {
@@ -56,8 +56,8 @@
     display: inline-flex;
     justify-content: center;
     align-items: center;
-    width: 13.5rem;
-    padding: 0 0.5rem;
+    width: 14rem;
+    padding: 0 0.75rem;
     margin-left: 1rem;
 
     &:first-child {
@@ -86,7 +86,7 @@
   &__notice,
   &__highlight,
   &__error {
-    color: $color-text-accent;
+    color: $color-secondary;
   }
 
   &__success,

@@ -35,6 +35,8 @@ if link_type == "http"
   assign link_type = "link"
 endif
 assign link_aria_label = link_title | append: " " | append: link_type
+
+assign footer_logos = 'afiliado-logo'
 -%}
 
 <li class="{{ link_classes | reverse | join: ' ' }}">
@@ -44,7 +46,11 @@ assign link_aria_label = link_title | append: " " | append: link_type
     <a href="{{ link.url }}" class="link__anchor" aria-label="{{ link_aria_label | capitalize }}">
   {%- endif -%}
     {%- if link_icon -%}
-      <span class="link__icon">{%- render 'icons' with link_icon as icon -%}</span>
+      {% if footer_logos contains link_icon %}
+        {%- render 'footer-logos' with link_icon as logo -%}
+      {% else %}
+        <span class="link__icon">{%- render 'icons' with link_icon as icon -%}</span>
+      {% endif %}
     {%- endif -%}
     {{ link_title }}
   {%- if link.url == '#' -%}

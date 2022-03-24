@@ -15,7 +15,6 @@ import CustomerRepository from '../objects/Customer/Repository';
 import '../../styles/ui/_slider.scss';
 import '../../styles/sections/_product-suggestions.scss';
 import { trackProductViewed } from '../utilities/algoliaTracking';
-import Modal from '../components/Modal';
 import scrollTo from '../utilities/scrollTo';
 
 /**
@@ -35,7 +34,7 @@ export default {
   name: 'ProductPage',
   components: {
     Favorites,
-    Modal,
+    modal: () => import(/* webpackChunkName: "modal" */ '../components/Modal'),
     'nosto-slider': () => import(/* webpackChunkName: "nosto-slider" */ '../components/NostoSlider'),
     ProductForm,
     'product-slider': () => import(/* webpackChunkName: "product-slider" */ '../components/ProductSlider'),

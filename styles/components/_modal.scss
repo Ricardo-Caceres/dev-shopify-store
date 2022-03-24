@@ -50,8 +50,8 @@
   }
 
   &__content {
-    background-color: $color-white;
-    box-shadow: 0 2px 20px 10px $color-secondary;
+    background-color: $color-quinary;
+    box-shadow: 0 2px 20px 10px $color-tertiary;
 
     @include mq($until: tablet-w) {
       width: 90%;

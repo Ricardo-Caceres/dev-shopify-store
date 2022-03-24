@@ -16,7 +16,7 @@
   }
 
   100% {
-    background-color: $color-grey-light;
+    background-color: lighten($color-tertiary, 20%);
   }
 }
 
@@ -59,7 +59,7 @@
     height: 1rem;
     width: 1rem;
     display: inline-block;
-    fill: $color-white;
+    fill: $color-quinary;
   }
 
   &--unlimited {
@@ -69,7 +69,7 @@
     margin: -1.5rem -1.5rem 0;
     text-align: center;
     font-size: 1rem;
-    color: $color-white !important;
+    color: $color-quinary !important;
   }
 }
 
@@ -130,7 +130,7 @@
 }
 
 .checkout-fulfillment__address {
-  background: $color-grey-light;
+  background: lighten($color-tertiary, 20%);
   animation: fade-in-bg 1s ease forwards;
   margin: 0.5em 0 2em;
   padding: 1.5em;
@@ -207,7 +207,7 @@
   }
 
   label {
-    color: $color-text;
+    color: $color-primary;
     margin-left: 0.5em;
   }
 

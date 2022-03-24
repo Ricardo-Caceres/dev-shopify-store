@@ -67,8 +67,8 @@
 }
 
 .window-picker__button {
-  background-color: $color-white;
-  border: solid 1px $color-grey-light;
+  background-color: $color-quinary;
+  border: solid 1px $color-tertiary;
   font-family: $font-heading;
   height: 100%;
   min-width: auto;
@@ -77,8 +77,8 @@
   width: 100%;
 
   &--selected {
-    background-color: $color-text;
-    color: $color-white;
+    background-color: $color-primary;
+    color: $color-quinary;
   }
 
   &:disabled {
@@ -105,7 +105,7 @@
     height: 0.125rem;
     margin: 0 0.25rem;
     flex: 1;
-    background: $color-text;
+    background: $color-primary;
     display: inline-block;
 
     @include mq($from: tablet) {
@@ -113,7 +113,7 @@
     }
 
     .window-picker__button--selected & {
-      background: $color-white;
+      background: $color-quinary;
     }
   }
 

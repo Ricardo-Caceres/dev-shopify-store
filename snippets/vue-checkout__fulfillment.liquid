@@ -5,12 +5,7 @@
     </div>
     <div class="checkout-fulfillment__details" v-if="shippingAddress" v-show="!showAddresses">
       <div class="checkout-fulfillment__address">
-        <h2 v-if="method === 'delivery' && subscriptionStatus" class="checkout-fulfillment__title--unlimited">
-          <span class="checkout-fulfillment__title-icon">{% render 'icons' with 'truck' as icon %}</span>
-          <p>Free Wild Fork Unlimited Delivery</p>
-          <p><small><i>*does not yet apply to air shipments</i></small></p>
-        </h2>
-        <h2 v-else class="checkout-fulfillment__title">
+        <h2 class="checkout-fulfillment__title">
           <slot name="address-title"></slot>
         </h2>
         <div class="shipping-address">

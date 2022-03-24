@@ -3,11 +3,10 @@ import Bugsnag from '@bugsnag/js';
 import mapLineItems from '../../../utilities/mapLineItems';
 import { shiftTime, unshiftTime } from '../../../utilities/shiftTime';
 
-const apiEndpoint = '/apps/wildfox/available_windows';
+const apiEndpoint = '/apps/meat-me/available_windows';
 
 const normalizeData = (windowData, storeTimezone) => windowData.map((window) => {
   const fulfillmentTypeGround = window.fulfillment_type === 'ground';
-
   /**
    * We capture the timezone of the order's destination address
    *
@@ -71,14 +70,12 @@ export default ({
     lineItems: mapLineItems(lineItems),
     shippingAddress,
   };
-  const { stores } = window.theme;
-  const { time_zone: storeTimezone } = stores[storeId];
 
   return axios.post(apiEndpoint, params)
     .then(({ data: { windows } }) => {
       Bugsnag.leaveBreadcrumb('Windows Response', { windows }, 'request');
       const newWindows = createWindows(
-        normalizeData(windows, storeTimezone),
+        normalizeData(windows, 'America/Mexico_City'), // TODO: Use timezone provided by SI
       );
       Bugsnag.leaveBreadcrumb('Providing Windows', { windows }, 'state');
       return newWindows;

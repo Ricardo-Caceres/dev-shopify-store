@@ -3,7 +3,7 @@
 .trade-bar {
   position: relative;
   background-color: $color-primary;
-  color: $color-white;
+  color: $color-quinary;
   font-family: $font-oswald;
   font-size: 0.75rem;
   text-transform: uppercase;
@@ -20,7 +20,7 @@
     @include animation('fadeout 1s ease alternate infinite');
 
     svg {
-      fill: $color-white;
+      fill: $color-quinary;
     }
   }
 
@@ -114,7 +114,7 @@
     }
 
     svg {
-      fill: $color-white;
+      fill: $color-quinary;
     }
   }
 }

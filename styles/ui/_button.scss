@@ -14,109 +14,105 @@ input {
   position: relative;
 
   &--secondary,
-  &--secondary--light {
-    background-color: transparent;
-    border-color: $color-primary;
-    color: $color-accent;
-    fill: $color-accent;
+  &--secondary--ghost {
+    background-color: $color-quinary;
+    border-color: $color-secondary;
+    color: $color-secondary;
+    fill: $color-secondary;
 
     &:hover,
     &:focus {
-      background: $color-primary;
+      background: $color-secondary;
+      border-color: $color-secondary;
     }
   }
 
-  &--primary--light,
-  &--secondary--light {
-    border-color: $color-white;
-
-    &:hover,
-    &:focus {
-      background: $color-white;
-      border-color: $color-white;
-      color: $color-red;
-    }
+  &--secondary--ghost {
+    background: transparent;
   }
 
-  &--primary--light {
-    &:hover,
-    &:focus {
-      color: $color-text;
-      fill: $color-text;
-    }
+  &--primary {
+    background-color: $color-secondary;
+    border-color: $color-secondary;
+    color: $color-quinary;
+    fill: $color-quinary;
   }
 
   &--primary--ghost {
     background-color: transparent;
-    color: $color-primary;
-    fill: $color-primary;
+    border-color: $color-quinary;
+    color: $color-quinary;
+    fill: $color-quinary;
 
     &:hover,
     &:focus {
-      background-color: $color-primary;
-      color: $color-white;
-      fill: $color-white;
+      background-color: $color-quinary;
+      border-color: $color-quinary;
+      color: $color-secondary;
+      fill: $color-secondary;
     }
   }
 
   &--feature,
   &--feature--light {
     background: transparent;
-    color: $color-accent;
-    border-color: $color-primary;
+    color: $color-secondary;
+    border-color: $color-secondary;
 
     &:hover,
     &:focus {
-      background: $color-primary;
+      background: $color-secondary;
+      border-color: $color-secondary;
     }
   }
 
   &--feature--light {
-    border-color: $color-white;
+    border-color: $color-quinary;
 
     &:hover,
     &:focus {
-      background: $color-white;
+      background: $color-quinary;
     }
   }
 
   &--subscription {
-    color: $color-white;
-    background: $gradient-button;
+    color: $color-quinary;
+    background: $color-accent-prime;
     border-color: $color-accent-prime;
-    border-radius: 0.25rem;
+    border-radius: 2rem;
 
     &:hover,
     &:focus {
-      background: $gradient-button;
-      border-color: $color-accent-prime;
+      background: darken($color-accent-prime, 5%);
+      border-color: darken($color-accent-prime, 5%);
     }
   }
 
   &--tertiary {
     display: inline-block;
     margin: 1rem;
-    color: $color-white;
-    background: $gradient-button--dark;
+    color: $color-quinary;
+    background: $color-primary;
     font-size: 0.75rem;
     padding: 0.95rem;
-    border: 1px solid $color-black;
-    box-shadow: 0 0.25rem 0.25rem rgba($color-black, 0.1);
+    border: 1px solid $color-primary;
+    box-shadow: 0 0.25rem 0.25rem rgba($color-primary, 0.1);
     border-radius: 0.25rem;
     text-transform: uppercase;
     line-height: 1.5;
   }
 
   &--info {
-    border-radius: 0.25rem;
+    border-radius: 2rem;
+    background: transparent;
+    border-color: $color-secondary;
+    color: $color-secondary;
 
-    &,
     &:hover,
     &:focus,
     &:active {
-      background: $gradient-button--white;
-      color: $color-greyish-brown;
-      border: 1px solid $color-background;
+      background: $color-secondary;
+      border-color: $color-secondary;
     }
   }
 }
@@ -128,8 +124,8 @@ input {
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 100%;
-  background: $color-white;
-  fill: $color-text;
+  background: $color-quinary;
+  fill: $color-primary;
   transform: translateY(-50%);
 }
 

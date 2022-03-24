@@ -976,7 +976,7 @@
 				</td>
 			</tr>
 			<tr class="delivery-estimate">
-				{% if attributes.window_fulfillment_type == 'ground' %}
+				{% if attributes.fulfillment_type == 'ground' %}
 					<td align="center" class="delivery-table__estimate-row" colspan="2">
 						<div class="delivery-block">
 							<p>
@@ -992,7 +992,7 @@
 							<p>
 								<span style="font-weight:300">{{ attributes.window_start_display_time | date: '%A' }}</span>
 								<span style="font-weight:700;text-transform: uppercase;">{{ attributes.window_start_display_time | date: '%B' }}</span>
-								<span style="font-weight:700; font-size: 21px;">{{ attributes.window_start_display_time | date: '%d' }}</span>
+								<span style="font-weight:700; font-size: 21px;">{{ attributes.availability_window_start | date: '%d' }}</span>
 							</p>
 						</div>
 						<div class="delivery-block">

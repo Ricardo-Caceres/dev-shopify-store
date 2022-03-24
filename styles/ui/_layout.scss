@@ -23,7 +23,7 @@ html {
 }
 
 .layout__footer {
-  background: $color-background;
+  background: $color-quaternary;
 }
 
 .layout__main {
@@ -50,8 +50,8 @@ html {
     grid-area: sidebar;
 
     @include mq($from: tablet-w) {
-      background: $color-background-sidebar;
-      color: $color-text-light;
+      background: $color-primary;
+      color: $color-quinary;
       padding: 3rem 1.25rem;
     }
   }

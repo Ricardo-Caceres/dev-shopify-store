@@ -87,7 +87,7 @@ const getPaymentUrl = () => {
     params,
   }, 'request');
 
-  return axios.post('/apps/wildfox/checkout', params)
+  return axios.post('/apps/meat-me/checkout', params)
     .then(({ data: { checkout_url: checkoutUrl } }) => new URL(checkoutUrl));
 };
 

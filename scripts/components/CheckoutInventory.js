@@ -36,7 +36,7 @@ export default {
       }), {});
     },
     isPickup() {
-      return this.fulfillmentType === 'pickup';
+      return this.fulfillmentType === 'in_store_pickup';
     },
   },
   mounted() {

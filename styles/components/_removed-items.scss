@@ -2,14 +2,14 @@
 
 .removed-items {
   padding: 15px 10px 10px;
-  background-color: $color-background-light;
+  background-color: lighten($color-tertiary, 20%);
   text-align: center;
   margin: -0.375rem -10px 10px;
 }
 
 .removed-items__title {
   font-size: 1rem;
-  color: $color-text-accent;
+  color: $color-secondary;
   margin: 0 0 10px;
 }
 
@@ -47,7 +47,7 @@
   font-family: $font-heading;
   font-size: 1rem;
   font-weight: 700;
-  color: $color-text-accent;
+  color: $color-secondary;
   text-transform: uppercase;
 }
 

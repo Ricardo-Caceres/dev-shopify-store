@@ -55,10 +55,12 @@
         <span class="account-nav__icon">{% render 'icons' with 'heart-outline' as icon %}</span>
         <span class="account-nav__label">{{ 'customer.navigation.favorites' | t }}</span>
       </li>
+      {% comment %} TODO Membership: Uncomment when membership is added
       <li is="account-link" section-id="membership" v-model="activeSection">
         <span class="account-nav__icon">{% render 'icons' with 'membership' as icon %}</span>
         <span class="account-nav__label">{{ 'customer.navigation.membership' | t }}</span>
       </li>
+      {% endcomment %}
       <li is="account-link" section-id="communication" v-model="activeSection">
         <span class="account-nav__icon">{% render 'icons' with 'envelope' as icon %}</span>
         <span class="account-nav__label">{{ 'customer.navigation.communication' | t }}</span>

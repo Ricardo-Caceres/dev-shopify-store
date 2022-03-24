@@ -14,7 +14,7 @@ thead {
 
 th,
 td {
-  border-color: $color-border;
+  border-color: $color-primary;
   border-style: solid;
   border-width: 0 0 1px;
   padding: 0.625em;
@@ -28,12 +28,12 @@ th {
 tbody {
   tr {
     @include mq($until: tablet) {
-      border-bottom: 1px solid $color-border;
+      border-bottom: 1px solid $color-primary;
       display: block;
       padding: 0.3125em 0;
 
       &:first-child {
-        border-top: 1px solid $color-border;
+        border-top: 1px solid $color-primary;
       }
 
       td {

@@ -1,9 +1,9 @@
 @mixin active_nav_item {
-  color: $color-accent;
+  color: $color-secondary;
 
   &::before {
-    background-color: $color-accent;
-    border-color: $color-accent;
+    background-color: $color-secondary;
+    border-color: $color-secondary;
     height: 3.125rem;
   }
 }
@@ -130,8 +130,8 @@
       padding: 14px 0;
 
       &::before {
-        background-color: $color-accent;
-        border-color: $color-accent;
+        background-color: $color-secondary;
+        border-color: $color-secondary;
         height: 1.25rem;
       }
     }

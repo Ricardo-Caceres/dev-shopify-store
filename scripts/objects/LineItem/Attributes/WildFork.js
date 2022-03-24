@@ -23,7 +23,7 @@ export default [
   ['net_weight', 0],
   ['quantity_units_pieces', ''],
   ['price_per_unit', 0],
-  ['weight_unit', 'LB'],
+  ['weight_unit', 'KG'],
   ['product_weight', (lineItem) => {
     let weight;
     if (lineItem.net_weight) {

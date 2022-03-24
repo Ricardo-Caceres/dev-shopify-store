@@ -8,14 +8,14 @@
   }
 
   &--error {
-    background-color: $color-error-bg;
-    border-color: $color-error-border;
-    color: $color-error;
+    background-color: lighten($color-secondary, 20%);
+    border-color: $color-secondary;
+    color: $color-secondary;
   }
 
   &--success {
-    background-color: $color-success-bg;
-    border-color: $color-success-border;
+    background-color: lighten($color-success, 20%);
+    border-color: $color-success;
     color: $color-success;
   }
 }

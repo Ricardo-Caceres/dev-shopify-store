@@ -23,10 +23,11 @@
       {{ messageRight }}
     </div>
 
+    {% comment %} TODO Membership: Uncomment when membership is added
     <div class="announcement-bar__right announcement-bar__right--subscription" v-else>
       {% render 'header-membership' %}
     </div>
-
+    {% endcomment %}
     <div class="announcement-bar__close site-header__icon" @click="dismissAnnouncementBar">
       {% render 'icons' with 'x' as icon %}
     </div>

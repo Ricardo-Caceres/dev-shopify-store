@@ -76,7 +76,7 @@
   &__title {
     padding: 0;
     font-size: 26px;
-    text-shadow: 1px 0 10px rgba($color-black, 0.8);
+    text-shadow: 1px 0 10px rgba($color-primary, 0.8);
 
     @include mq($from: laptop) {
       font-size: 60px;

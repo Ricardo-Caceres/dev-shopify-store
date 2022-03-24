@@ -17,7 +17,7 @@
   }
 
   .slider__arrow {
-    background-color: $color-slider-arrow-overlay;
+    background-color: $modal-overlay-white;
     z-index: 1;
   }
 
@@ -25,7 +25,7 @@
     @include mq($until: tablet) {
       display: none;
     }
-    background-color: $color-slider-arrow-overlay;
+    background-color: $modal-overlay-white;
     z-index: 1;
   }
 
@@ -108,7 +108,7 @@
     }
 
     button {
-      background-color: $color-border-dark;
+      background-color: darken($color-primary, 20%);
       border: 1px solid;
       border-radius: 0;
       width: 100%;
@@ -136,10 +136,10 @@
     display: grid;
     max-width: 6.0625rem;
     max-height: 6.0625rem;
-    border-left: 5px solid $color-border-light;
+    border-left: 5px solid $color-tertiary;
 
     &.selected {
-      border-left: 5px solid $color-border-dark;
+      border-left: 5px solid darken($color-primary, 20%);
     }
   }
 

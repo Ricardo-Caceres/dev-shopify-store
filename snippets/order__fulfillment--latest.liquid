@@ -1,6 +1,6 @@
 {%- liquid
-  assign window_start = order.attributes.window_start_display_time
-  assign window_end = order.attributes.window_end_display_time
+  assign window_start = order.attributes.availability_window_start
+  assign window_end = order.attributes.availability_window_end
 -%}
 
 <div class="latest-order__info">

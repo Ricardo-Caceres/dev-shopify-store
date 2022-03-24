@@ -13,9 +13,9 @@
   }
 
   &__button {
-    background-color: $color-white;
-    border: 1px solid $color-grey-light;
-    color: $color-tertiary-dark;
+    background-color: $color-quinary;
+    border: 1px solid $color-secondary;
+    color: $color-quaternary;
     font-family: $font-button;
     font-weight: 700;
     font-size: 1.125rem;
@@ -30,7 +30,7 @@
     &:focus,
     &:hover,
     &.selected {
-      color: $color-white;
+      color: $color-quinary;
       background-color: $color-primary;
     }
 
@@ -48,7 +48,7 @@
   }
 
   &__custom-input {
-    border: 1px solid $color-grey-light;
+    border: 1px solid $color-secondary;
     height: 2.5rem;
     padding: 0 0.625rem;
   }

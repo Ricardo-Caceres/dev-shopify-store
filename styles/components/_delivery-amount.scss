@@ -1,11 +1,11 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
 
 .delivery-amount {
-  background-color: $color-grey-lighter;
+  background-color: lighten($color-tertiary, 20%);
   margin: 0 auto;
 
   &__message {
-    color: $color-text;
+    color: $color-primary;
     font-size: 0.75rem;
     font-weight: 700;
     margin: 0;
@@ -18,14 +18,14 @@
   }
 
   &__currency {
-    color: $color-red;
+    color: $color-secondary;
   }
 }
 
 .delivery-amount--free {
-  background-color: $color-red;
+  background-color: $color-secondary;
 
   .delivery-amount__message {
-    color: $color-white;
+    color: $color-quinary;
   }
 }

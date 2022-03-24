@@ -113,10 +113,10 @@
           delivery_amount: {{ 'cart.general.min_delivery_html' | t | json }}
         },
         validation: {
-          unavailable: "{{ 'cart.validation.unavailable' | t }}",
-          removed: "{{ 'cart.validation.removed' | t }}",
+          unavailable: "{{ 'cart.validation.unavailable.one' | t }} | {{ 'cart.validation.unavailable.other' | t }}",
+          removed: "{{ 'cart.validation.removed.one' | t }} | {{ 'cart.validation.removed.other' | t }}",
           updated: {{ 'cart.validation.updated' | t | json }},
-          item_removed: "{{ 'cart.validation.item_removed' | t }}",
+          item_removed: "{{ 'cart.validation.item_removed.one' | t }} | {{ 'cart.validation.item_removed.other' | t }}",
         }
       },
       locator: {
@@ -206,7 +206,7 @@
     {%- if product.metafields.wildfox.price_per_unit == blank -%}
       theme.product.price_per_unit = {{ product.price | divided_by: net_weight | json }};
     {%- else -%}
-      theme.product.price_per_unit = {{ product.metafields.wildfox.price_per_unit | plus: 0.0 | times: 100 | json }};
+      theme.product.price_per_unit = {{ product.metafields.wildfox.price_per_unit | plus: 0.0 | json }};
     {%- endif -%}
     theme.product.product_set = {{ product.metafields.wildfox.product_set.product_set | json }};
     // If product is a set, we must overwrite the default price field with the price set in wildfox
@@ -261,7 +261,7 @@
     algolia_config: {
       query_suggestions_index: {{ settings.query_suggestions_index | json }},
       {%- case shop.permanent_domain -%}
-        {%- when 'wildforkfoodsdev.myshopify.com' -%}
+        {%- when 'dev-meatme-mx.myshopify.com' -%}
           prefix: {{ settings.dev_algolia_prefix | json }},
           id: {{ settings.dev_algolia_id | json }},
           key: {{ settings.dev_algolia_key | json }}
@@ -276,7 +276,7 @@
     min_order_ground: {{ settings.min_order_ground | times: 100 | json }},
     min_order_air: {{ settings.min_order_air| times: 100 | json }},
     {%- case shop.permanent_domain -%}
-      {%- when 'wildforkfoodsdev.myshopify.com' -%}
+      {%- when 'dev-meatme-mx.myshopify.com' -%}
         storefront_api_access_token: {{ settings.storefront_api_access_token_dev | json }},
         subscription_product_monthly: {{ settings.subscription_product_monthly_dev | json }},
         subscription_product_yearly: {{ settings.subscription_product_yearly_dev | json }},

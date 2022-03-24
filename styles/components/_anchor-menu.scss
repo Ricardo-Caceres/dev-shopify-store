@@ -1,16 +1,14 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
 
 .anchor-menu {
-  background-color: $color-grey-light;
+  background-color: $color-tertiary;
   width: 100%;
 
   @include mq($from: tablet) {
     background-color: transparent;
-    border-top: 1px solid $color-grey-light;
-    border-bottom: 1px solid $color-grey-light;
+    border-bottom: 1px solid $color-tertiary;
     display: flex;
     justify-content: center;
-    margin-top: 2.5em;
   }
 
   &__content {
@@ -19,7 +17,7 @@
     width: calc(100% - 1.875rem);
     margin: 0 auto;
     padding: 1.25rem;
-    background-color: $color-white;
+    background-color: $color-quinary;
     list-style: none;
     transform: translateY(-1.25em);
 
@@ -60,6 +58,10 @@
     @include mq($from: tablet) {
       font-size: 1.125rem;
       padding: 0;
+    }
+
+    &:hover {
+      text-decoration: underline;
     }
   }
 

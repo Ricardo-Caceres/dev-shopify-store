@@ -5,15 +5,15 @@
 /* stylelint-disable selector-max-specificity, selector-max-compound-selectors, max-nesting-depth, selector-max-combinators, selector-max-type, selector-max-class */
 
 .article {
-  background-color: $color-white;
+  background-color: $color-quinary;
 
   .slider__arrow {
     &,
     &:hover,
     &:active,
     &:focus {
-      background-color: $color-background-grey-transparent;
-      fill: $color-white;
+      background-color: rgba($color-quaternary, 0.75);
+      fill: $color-quinary;
     }
   }
 
@@ -30,7 +30,7 @@
 
 .article__header {
   &-title--accent {
-    color: $color-accent;
+    color: $color-secondary;
     display: block;
   }
 
@@ -111,7 +111,7 @@
     top: 50%;
     transform: translateY(-50%);
     width: 100%;
-    color: $color-white;
+    color: $color-quinary;
     padding: 0;
 
     .icon-video {
@@ -253,14 +253,14 @@
 
     &:not(:checked) + label {
       background-color: $color-secondary;
-      color: $color-text-light;
+      color: $color-quinary;
     }
   }
 
   &-label {
     line-height: 45px;
     width: 49px;
-    border: solid 1px $color-border;
+    border: solid 1px $color-primary;
 
     &:not(:first-of-type) {
       border-left: 0;
@@ -358,7 +358,7 @@
 
       &::before {
         content: ' ';
-        background: $color-accent;
+        background: $color-secondary;
         font-size: 3.125rem;
         position: absolute;
         left: -2.25rem;
@@ -387,7 +387,7 @@
   }
 
   .badge {
-    color: $color-white;
+    color: $color-quinary;
     position: absolute;
     top: -9px;
     right: 100%;
@@ -410,7 +410,7 @@
 
     .icon {
       display: inline-block;
-      color: $color-accent;
+      color: $color-secondary;
       transform: rotateZ(180deg);
       font-size: 3.125rem;
     }
@@ -560,7 +560,7 @@
 
   // mobile only
   @include mq($until: tablet) {
-    background-color: $color-white;
+    background-color: $color-quinary;
   }
 }
 
@@ -598,8 +598,8 @@
   }
 
   .slider-arrow {
-    color: $color-white;
-    background-color: rgba($color-slider-arrow, 0.75);
+    color: $color-quinary;
+    background-color: rgba(darken($color-tertiary, 34%), 0.75);
     margin: 1rem;
   }
 }
@@ -630,7 +630,7 @@
 
 .product-panel {
   overflow: visible;
-  background-color: $color-white;
+  background-color: $color-quinary;
   text-align: center;
   padding: 30px 1.25rem;
   line-height: 1.33;

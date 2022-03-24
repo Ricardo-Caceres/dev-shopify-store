@@ -205,7 +205,7 @@
 }
 
 .top-view-menu {
-  background-color: $color-white;
+  background-color: $color-quinary;
   z-index: 1;
 
   @include mq($until: laptop) {
@@ -237,8 +237,8 @@
       align-items: center;
       width: 100%;
       min-height: 4.625rem;
-      border-top: 1px solid $color-grey-light;
-      border-bottom: 1px solid $color-grey-light;
+      border-top: 1px solid $color-tertiary;
+      border-bottom: 1px solid $color-tertiary;
     }
 
     .menu-item {
@@ -263,7 +263,7 @@
   }
 
   &.section {
-    background-color: $color-white !important;
+    background-color: $color-quinary !important;
   }
 
   &.section--popout {
@@ -331,7 +331,7 @@
           bottom: 0;
           left: 50%;
           display: block;
-          background-color: $color-border;
+          background-color: $color-primary;
           height: 1px;
           width: 2.5rem;
         }

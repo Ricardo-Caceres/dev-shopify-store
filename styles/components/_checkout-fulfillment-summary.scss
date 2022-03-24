@@ -1,7 +1,7 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
 
 .checkout-fulfillment-summary {
-  background: $color-background;
+  background: $color-tertiary;
   margin-top: 1em;
 
   &,
@@ -27,7 +27,7 @@
 
   .os-step__title--prime {
     background-color: $color-accent-prime;
-    color: $color-white;
+    color: $color-quinary;
     padding: 5px;
   }
 }

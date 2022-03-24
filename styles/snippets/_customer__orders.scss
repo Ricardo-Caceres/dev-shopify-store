@@ -7,6 +7,7 @@
 
   .action {
     font-size: .75rem;
+    min-width: 13rem;
 
     @include mq($from: tablet) {
       font-size: .875rem;
@@ -80,7 +81,7 @@
     .flex-tr {
       margin-top: 20px;
       flex: 1 0 auto;
-      border: 1px solid $color-secondary;
+      border: 1px solid $color-tertiary;
       padding: 20px;
     }
 
@@ -115,7 +116,7 @@
       transition: 0.5s ease-in-out;
 
       &.active {
-        background-color: $color-background-light;
+        background-color: lighten($color-tertiary, 20%);
         transition: 0.5s ease-in-out;
         transition-property: background-color;
 
@@ -135,7 +136,7 @@
     }
 
     .account__order-details--wrapper {
-      border: solid 1px $color-secondary;
+      border: solid 1px $color-tertiary;
       border-top: none;
     }
 
@@ -154,7 +155,7 @@
         width: calc(100% - 40px);
         height: 1px;
         transform: translateX(-50%);
-        background: $color-secondary;
+        background: $color-tertiary;
       }
 
       .shipping-information {
@@ -172,7 +173,7 @@
 
         &--discounted {
           text-decoration: line-through;
-          color: $color-grey;
+          color: $color-quaternary;
         }
       }
     }
@@ -184,7 +185,7 @@
         margin: 0 10px;
 
         .flex-tr {
-          border-color: $color-secondary;
+          border-color: $color-tertiary;
           border-left: none;
           border-right: none;
           border-bottom: none;
@@ -269,7 +270,7 @@
 
 .customer-orders__title {
   align-items: center;
-  border-top: 1px solid $color-secondary;
+  border-top: 1px solid $color-tertiary;
   font-size: .875rem;
   display: flex;
   justify-content: center;
@@ -316,12 +317,12 @@
 
   .shipping-price.price--discounted {
     text-decoration: line-through;
-    color: $color-grey;
+    color: $color-quaternary;
   }
 
   .latest-order__content {
     padding: .625rem;
-    background-color: $color-secondary;
+    background-color: $color-tertiary;
     font-size: .75rem;
 
     span {
@@ -386,11 +387,11 @@
       font-weight: 700;
       text-transform: uppercase;
       line-height: 1;
-      color: $color-white;
-      fill: $color-white;
+      color: $color-quinary;
+      fill: $color-quinary;
 
       &.delivery-pickup {
-        background-color: $color-accent;
+        background-color: $color-secondary;
         font-size: .6875rem;
 
         .icon {
@@ -422,7 +423,7 @@
           }
 
           &:not(:last-child) {
-            border-bottom: solid 1px $color-border;
+            border-bottom: solid 1px $color-primary;
           }
         }
       }
@@ -508,7 +509,7 @@
 
         & > * {
           flex: 0 0 auto;
-          margin-right: .3125rem;
+          margin-right: 0.3125rem;
         }
       }
 

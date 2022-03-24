@@ -1,8 +1,8 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
 
 .checkout-customer-address {
-  border: solid 1px $color-secondary;
-  background: $color-grey-light;
+  border: solid 1px $color-tertiary;
+  background: $color-quinary;
   display: grid;
   grid-gap: 0.625em;
   grid-template-rows: auto auto 2.5em;

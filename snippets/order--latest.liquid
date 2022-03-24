@@ -19,8 +19,8 @@ if captures.size > 0
   endfor
   assign order_subtotal_price = 0
   for line_item in order.line_items
-    assign actual_price = line_item.id | prepend: 'actual_price_'
-    assign order_subtotal_price = order.attributes[actual_price] | times: 100 | plus: order_subtotal_price
+    assign actual_price_key = line_item.id | prepend: 'actual_price_'
+    assign order_subtotal_price = order.attributes[actual_price_key] | times: 100 | plus: order_subtotal_price
   endfor
   assign order_tax_price = order_total_price | minus: order_subtotal_price | minus: order_shipping_price
 else
@@ -49,7 +49,7 @@ endif
       <p class="price">{{ order_total_price | money }}</p>
     </div>
     {%- unless order_fulfilled -%}
-      {%- if order.attributes.fulfillment_type == 'in_store_pickup' or order.attributes.fulfillment_type == 'pickup' -%}
+      {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
         <div class="latest-order__info--pickup">
           <p>
             <span>{{ 'customer.order.pickup_location' | t }}</span>
@@ -84,7 +84,7 @@ endif
     v-show="showDetails"
   >
     <div class="latest-order__shipping-info">
-      {%- if order.attributes.fulfillment_type == 'in_store_pickup' or order.attributes.fulfillment_type == 'pickup' -%}
+      {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
         <span class="title">{{ 'customer.order.pickup_info' | t }}</span>
       {%- else -%}
         <span class="title">{{ 'customer.order.shipping_info' | t }}</span>

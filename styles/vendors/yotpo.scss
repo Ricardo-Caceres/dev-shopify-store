@@ -44,7 +44,7 @@
   }
 
   .yotpo-icon-yotpo-logo {
-    color: $color-accent !important;
+    color: $color-secondary !important;
   }
 
   .yotpo-regular-box {
@@ -139,7 +139,7 @@
   }
 
   .yotpo-star-distribution-bar-score {
-    background-color: $color-accent !important;
+    background-color: $color-secondary !important;
   }
 
   .yotpo-star-distribution-bar,
@@ -204,7 +204,7 @@
     .yotpo-review {
       .yotpo-user-name,
       .yotpo-main {
-        color: $color-text !important;
+        color: $color-primary !important;
       }
 
       .content-title {
@@ -218,7 +218,7 @@
     padding: 1rem 0 2rem !important;
 
     .content-question {
-      color: $color-text !important;
+      color: $color-primary !important;
       padding-top: 0.5rem !important;
 
       a {
@@ -394,7 +394,7 @@
 }
 
 .write-question-review-button-text {
-  color: $color-text !important;
+  color: $color-primary !important;
 }
 
 .write-review-button span {
@@ -458,7 +458,7 @@
 
 .yotpo-store-owner {
   .yotpo-icon-profile {
-    background: $color-accent !important;
+    background: $color-secondary !important;
   }
 
   img.yotpo-store-avatar {
@@ -490,7 +490,7 @@
 }
 
 .yotpo-default-button {
-  background: $color-accent !important;
+  background: $color-secondary !important;
   font-weight: 700 !important;
 }
 
@@ -572,7 +572,7 @@
 }
 
 .yotpo-nav-tab.yotpo-active span {
-  color: $color-accent !important;
+  color: $color-secondary !important;
 }
 
 .modal__content {

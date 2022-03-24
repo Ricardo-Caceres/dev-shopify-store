@@ -7,7 +7,7 @@
     }
 
     .checkout-tab__content {
-      background: $color-grey-input;
+      background: lighten($color-tertiary, 20%);
     }
   }
 }
@@ -27,7 +27,7 @@
     &--active {
       .checkout-tab__summary { /* stylelint-disable-line  selector-max-combinators, selector-max-class */
         @include mq($until: tablet) {
-          box-shadow: 0 0 0 3px inset $color-text;
+          box-shadow: 0 0 0 3px inset $color-primary;
         }
       }
     }
@@ -39,7 +39,7 @@
 
     @include mq($until: tablet) {
       display: block;
-      box-shadow: 0 0 0 1px inset $color-text;
+      box-shadow: 0 0 0 1px inset $color-primary;
       padding: 0.444em;
     }
   }
@@ -65,7 +65,7 @@
   font-weight: 700;
   font-size: 0.75rem;
   text-transform: uppercase;
-  color: $color-white;
+  color: $color-quinary;
   line-height: 1.2;
   margin-left: auto;
   padding: 10px 18px;
@@ -92,11 +92,11 @@
 
   &__message {
     font-weight: 500;
-    color: $color-text-dark;
+    color: $color-primary;
     margin: 1rem 0;
   }
 
   .warning__currency {
-    color: $color-text-accent;
+    color: $color-secondary;
   }
 }

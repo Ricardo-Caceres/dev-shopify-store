@@ -1,20 +1,19 @@
-{%- liquid
-  assign window_start_time = order.attributes.window_start_display_time | date: '%l%P'
-  assign window_end_time = order.attributes.window_end_display_time | date: '%l%P'
--%}
-
 <div class="order__fulfillment">
-  {%- if order.attributes.fulfillment_type == 'in_store_pickup' or order.attributes.fulfillment_type == 'pickup' -%}
+  {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
     <span class="icon">{%- render 'icons' with 'pin' as icon -%}</span>
     <span>{{ 'customer.order.pickup_fulfillment' | t }}</span>
   {%- else -%}
     <span class="icon">{%- render 'icons' with 'truck' as icon -%}</span>
     <span>{{ 'customer.order.delivery_fulfillment' | t }}</span>
   {%- endif -%}
-  <br>{{ order.attributes.window_start_display_time | date: '%A, %B %-d' }}
-  {%- unless order.attributes.fulfillment_type == 'ground' -%}
+  {%- if order.attributes.fulfillment_type == 'ground' -%}
+    <br>{{ order.attributes.availability_window_start | date: '%A, %B %-d' }}
+  {%- else -%}
+    <br>{{ order.attributes.availability_window_start | date: '%A, %B %-d' }}
+    {%- assign window_start_time = order.attributes.availability_window_start | date: '%l%P' -%}
+    {%- assign window_end_time = order.attributes.availability_window_end | date: '%l%P' -%}
     <br>{{ 'customer.order.delivery_window' | t: window_start: window_start_time, window_end: window_end_time }}
-  {%- endunless -%}
+  {%- endif -%}
   {%- liquid
   assign fulfillments = order.line_items | map: 'fulfillment'
   assign tracking_numbers = '' | split: ''

@@ -94,6 +94,9 @@ export default {
       this.openModal();
       this.isLocationSelectorOpen = false;
     },
+    /**
+     * Toggle store locator and closes cart flyout if open
+     */
     toggleLocationSelector() {
       this.isLocationSelectorOpen = !this.isLocationSelectorOpen;
     },

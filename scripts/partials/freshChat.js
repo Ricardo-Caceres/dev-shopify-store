@@ -4,7 +4,7 @@
    */
   function initFreshChat() {
     window.fcWidget.init({
-      token: 'dcfdbf46-5249-439f-8762-65844c160c09',
+      token: '5ebe9a67-d8cd-41d4-9f53-ae712de4e90d',
       host: 'https://wchat.freshchat.com',
     });
   }

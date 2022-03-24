@@ -9,22 +9,6 @@ import PreviouslyOrderedDates from '../mixins/PreviouslyOrderedDates';
 import '../../styles/components/_product-tile.scss';
 import '../../styles/components/_slider.scss';
 
-const PERMITTED_BADGES = [
-  'USDA Choice',
-  'USDA Prime',
-  'Kurobota',
-  'Berkshire',
-  'USDA Organic',
-  'Organic',
-  'Organic flame',
-  'Grass Fed',
-  'Wild Caught',
-  'Black Angus',
-  'Never Ever',
-  'Air Chilled',
-  'Wagyu',
-  'USDA Prime flame',
-];
 const BADGE_PREFIX = 'badge_collection:';
 
 export default {
@@ -90,15 +74,7 @@ export default {
      */
     badge() {
       const collectionBadge = this.product.tags.find((tag) => tag.startsWith(BADGE_PREFIX));
-
-      if (!collectionBadge) {
-        return '';
-      }
-
-      const badgeString = collectionBadge.substr(BADGE_PREFIX.length);
-      const badge = PERMITTED_BADGES.find((tag) => tag === badgeString);
-
-      return badge;
+      return collectionBadge ? collectionBadge.substr(BADGE_PREFIX.length) : '';
     },
     /**
      * @returns {boolean} - New products badge to show for this tile

@@ -3,27 +3,27 @@ import Vue from 'vue';
 const { locales } = window.theme;
 
 const DAYS = [
-  'Sunday',
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
+  'Domingo',
+  'Lunes',
+  'Martes',
+  'Miércoles',
+  'Jueves',
+  'Viernes',
+  'Sábado',
 ];
 const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
+  'Enero',
+  'Febrero',
+  'Marzo',
+  'Abril',
+  'Mayo',
+  'Junio',
+  'Julio',
+  'Agosto',
+  'Septiembre',
+  'Octubre',
+  'Noviembre',
+  'Diciembre',
 ];
 
 Vue.filter('formattedAddress', (address) => {
@@ -52,7 +52,7 @@ Vue.filter('formattedHours', (hours) => {
   };
 
   // Sunday pushed to the end of the array
-  if (hours[0].day === 'Sunday') {
+  if (hours[0].day === 'Domingo') {
     hours.push(hours.shift());
   }
 
@@ -123,6 +123,7 @@ Vue.filter('formattedDateTime', (date) => ({
 Vue.filter('pieces', (product) => {
   const quantityUnits = product.quantity_units_pieces.split('-');
   const maxUnits = Number(quantityUnits[quantityUnits.length - 1]);
+  // TODO: Verify locales are setup for this.
   let pieces = `${quantityUnits[0]} ${maxUnits === 1 ? locales.product.quantity_unit : locales.product.quantity_units}`;
   if (quantityUnits.length > 1) {
     pieces = `${quantityUnits[0]}-${quantityUnits[1]} ${locales.product.quantity_units}`;

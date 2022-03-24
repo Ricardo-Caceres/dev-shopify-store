@@ -16,8 +16,8 @@
   }
 
   &--light {
-    color: $color-text-light;
-    fill: $color-text-light;
+    color: $color-quinary;
+    fill: $color-quinary;
   }
 
   &--popout {
@@ -62,7 +62,7 @@
 
 .section__slider {
   .slider__arrow {
-    background-color: $color-slider-arrow-overlay;
+    background-color: $modal-overlay-white;
     top: 45%;
     z-index: 1;
   }
@@ -123,7 +123,7 @@
       padding: 0;
       margin: 0 0.3rem;
       border-radius: 50%;
-      background: $color-grey-light;
+      background: $color-tertiary;
       border: 0;
     }
 
@@ -156,14 +156,13 @@
   @include mq($from: tablet) {
     font-size: 1.875rem;
     line-height: 1.33333;
-    margin: 0 0 2.5rem;
   }
 
   &--hero-title {
-    color: $color-white;
+    color: $color-quinary;
     font-size: 1.875rem;
     line-height: 1.17;
-    text-shadow: 0.625rem 0.5rem 1.125rem $color-black;
+    text-shadow: 0.625rem 0.5rem 1.125rem $color-primary;
 
     @include mq($from: tablet) {
       font-size: 3.75rem;
@@ -294,12 +293,12 @@
     padding: 0;
     margin: 0 0.3rem;
     border-radius: 50%;
-    background: $color-grey-light;
+    background: $color-tertiary;
     border: 0;
   }
 
   > .tns-nav-active {
-    background: $color-grey;
+    background: $color-secondary;
   }
 
   @include mq($until: tablet) {

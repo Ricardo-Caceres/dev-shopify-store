@@ -19,6 +19,29 @@
       approx_weight: {{ 'checkout.product.approx_weight' | t | json }}
     },
     {{ request.locale.iso_code | json }}: {
+      navigation: {
+        customer: {
+          header: {{ 'checkout.navigation.customer.header' | t | json }},
+          footer: {{ 'checkout.navigation.customer.footer' | t | json }}
+        },
+        shipping: {
+          header: {{ 'checkout.navigation.shipping.header' | t | json }},
+          footer: {{ 'checkout.navigation.shipping.footer' | t | json }}
+        },
+        payment: {
+          header: {{ 'checkout.navigation.payment.header' | t | json }},
+          footer: {{ 'checkout.navigation.payment.footer' | t | json }}
+        }
+      },
+      pickup: {
+        closed_today: {{ 'checkout.pick_up.closed_today' | t | json }},
+        open_today: {{ 'checkout.pick_up.open_today' | t | json }},
+      },
+      delivery: {
+        title: {{ 'checkout.delivery.title' | t | json }},
+        deliver_to: {{ 'checkout.delivery.deliver_to' | t | json }},
+        select_address: {{ 'checkout.delivery.select_address' | t | json }}
+      },
       customer: {
         register: {
           password_mismatch: {{ 'customer.register.password_mismatch' | t | json }},
@@ -28,6 +51,11 @@
         charge: {
           text: {{ 'checkout.subscription_warning.charge.text' | t | json }}
         }
+      },
+      thank_you: {
+        before: {{ 'checkout.thank_you.before' | t | json }},
+        between: {{ 'checkout.thank_you.between' | t | json }},
+        and: {{ 'checkout.thank_you.and' | t | json }}
       },
       checkout: {
         validation: {

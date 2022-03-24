@@ -2,7 +2,7 @@
 
 .layout--checkout {
   .price-notice {
-    color: $color-accent;
+    color: $color-secondary;
     font-size: 0.75em;
     margin: 0;
     padding: 0;
@@ -22,13 +22,13 @@
     line-height: 1.71;
     letter-spacing: 0.3px;
     text-align: left;
-    color: $color-text;
+    color: $color-primary;
     width: 100%;
   }
 
   .total-line__price-compare {
     text-decoration: line-through;
-    color: $color-grey;
+    color: $color-quaternary;
   }
 
   .payment-due-label__total {
@@ -38,7 +38,7 @@
     font-weight: 700;
     line-height: 1.94;
     letter-spacing: 0.01875em;
-    color: $color-text;
+    color: $color-primary;
   }
 
   .payment-due__currency {
@@ -47,7 +47,7 @@
     font-weight: 300;
     line-height: 1.94;
     letter-spacing: 0.01875em;
-    color: $color-text;
+    color: $color-primary;
     text-transform: uppercase;
   }
 
@@ -57,6 +57,6 @@
     font-weight: 500;
     line-height: 1.48;
     letter-spacing: 0.01428em;
-    color: $color-text;
+    color: $color-primary;
   }
 }

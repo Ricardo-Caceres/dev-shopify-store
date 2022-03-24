@@ -26,8 +26,8 @@
       grid-template-rows: repeat(10, auto);
       grid-auto-flow: column;
       width: 100%;
-      background: $color-white;
-      box-shadow: 0 2px 2px $color-black;
+      background: $color-quinary;
+      box-shadow: 0 2px 2px $color-primary;
 
       > .link--has-children {
         grid-row: 1 / span 10;

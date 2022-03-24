@@ -43,7 +43,7 @@ export default {
     createMarker(store, index) {
       return new this.mapsApi.Marker({
         position: { lat: store.location.latitude, lng: store.location.longitude },
-        title: 'Wild Fork',
+        title: 'MeatMe',
         map: this.map,
         icon: {
           url: pinAssetUrl,

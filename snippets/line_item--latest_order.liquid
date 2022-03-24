@@ -10,21 +10,23 @@ Objects Referenced:
 {%- endcomment -%}
 
 {%- liquid
-  assign weight_unit = line_item.product.metafields.wildfox.weight_unit
-  assign actual_weight = line_item.id | prepend: 'actual_weight_'
-  assign actual_weight = order.attributes[actual_weight]
+  assign weight_unit = line_item.product.metafields.wildfox.weight_unit | default: 'KG'
+  assign weight_attribute_key = line_item.id | prepend: 'actual_weight_' | plus: 0
+  assign actual_weight = order.attributes[weight_attribute_key]
 
-  if actual_weight == blank
+  if actual_weight == blank or actual_weight == 0
     assign min_weight = line_item.product.metafields.wildfox.min_weight
     assign max_weight = line_item.product.metafields.wildfox.max_weight
+    assign net_weight = line_item.product.metafields.wildfox.net_weight
     assign product_weights = '' | split: ''
-    if max_weight != blank
+
+    if max_weight != blank and min_weight != blank
       assign product_weights = max_weight | concat: product_weights
-    endif
-    if min_weight != blank
       assign product_weights = min_weight | concat: product_weights
+      assign actual_weight = product_weights | join: ' - '
+    elsif net_weight != blank
+      assign actual_weight = net_weight
     endif
-    assign actual_weight = product_weights | join: ' - '
   endif
 -%}
 
@@ -41,9 +43,14 @@ Objects Referenced:
       </template>
     </p>
     <div class="wrapper">
-      <span class="price" v-text="getLatestItemPrice('{{ line_item.variant.id }}', '{{ line_item.variant.price }}')"></span>
-
-      {% render 'line_item--form' with line_item: line_item %}
+      {%- assign actual_price_key = line_item.id | prepend: 'actual_price_' -%}
+      {%- assign actual_price = order.attributes[actual_price_key] -%}
+      {%- if actual_price -%}
+        <span class="price">{{ actual_price | times: 100 | money }}</span>
+      {%- else -%}
+        <span class="price" v-text="getLatestItemPrice('{{ line_item.variant.id }}', '{{ line_item.variant.price }}')"></span>
+      {%- endif -%}
+      {% render 'line_item--form' with line_item as line_item %}
     </div>
   </div>
 </div>

@@ -21,12 +21,14 @@
         </dd>
       </dl>
     </div>
+    {% comment %} TODO Membership: Uncomment when membership is added
     <div v-if="!customer.is_member || isExpiringMember" class="account-info__header-actions">
       <button class="action action--subscription" @click="navigateToMembership">
           <span v-if="isExpiringMember">{{ "membership_tiers.general.renew" | t }}</span>
           <span v-else>{{ "membership_tiers.general.subscribe" | t }}</span>
       </button>
     </div>
+    {% endcomment %}
   </div>
   <div class="account-info__main">
     <p @click="isCustomerDetailsOpen = !isCustomerDetailsOpen" :class="{ active: isCustomerDetailsOpen }" class="account-info__name">

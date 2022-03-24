@@ -19,7 +19,12 @@ export default class Storage {
   }
 
   getJSON() {
-    return JSON.parse(this.get());
+    try {
+      return JSON.parse(this.get());
+    } catch (error) {
+      console.warn(error);
+      return null;
+    }
   }
 
   set(value) {

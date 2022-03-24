@@ -30,7 +30,7 @@
   }
 
   &__error {
-    color: $color-error;
+    color: $color-secondary;
   }
 
   &__confirm,
@@ -42,10 +42,10 @@
   }
 
   &__confirm {
-    background: $color-greyish-brown-dark;
+    background: $color-primary;
 
     &:hover {
-      background: lighten($color-greyish-brown-dark, 20%);
+      background: lighten($color-primary, 20%);
     }
   }
 

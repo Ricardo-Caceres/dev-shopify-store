@@ -1,7 +1,7 @@
 @import '../common'; /* stylelint-disable scss/partial-no-import */
 
 .store {
-  border: 1px solid $color-secondary;
+  border: 1px solid $color-tertiary;
   display: grid;
   grid-template-columns: 4.375em 1fr;
   grid-column-gap: 1.25em;
@@ -13,7 +13,7 @@
   }
 
   &__pin {
-    border-right: 1px solid $color-secondary;
+    border-right: 1px solid $color-tertiary;
   }
 
   &__pin-icon {
@@ -25,12 +25,12 @@
     width: 21px;
 
     path {
-      fill: $color-accent;
+      fill: $color-secondary;
     }
 
     &::after {
       content: attr(data-index);
-      color: $color-white;
+      color: $color-quinary;
       font-weight: 300;
       font-family: $font-heading;
       font-size: 0.75rem;
@@ -106,7 +106,7 @@
     }
 
     path {
-      stroke: $color-black;
+      stroke: $color-primary;
     }
   }
 
@@ -137,7 +137,7 @@
     }
 
     path {
-      stroke: $color-black;
+      stroke: $color-primary;
     }
 
     &--opened {

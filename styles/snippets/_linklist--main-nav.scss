@@ -2,7 +2,7 @@
   min-width: fit-content;
 
   @include mq($until: laptop) {
-    background: $color-white;
+    background: $color-quinary;
     position: fixed;
     z-index: 1002;
     top: 0;
@@ -113,15 +113,22 @@
   padding: 10px;
   text-decoration: none;
   text-align: center;
+  color: $color-primary;
 
   @include mq($until: laptop) {
-    border: 2px solid $color-secondary;
+    border: 2px solid $color-tertiary;
     flex-direction: column;
     justify-content: center;
   }
 
   @include mq($from: laptop) {
     height: 100%;
+
+    &,
+    &:hover,
+    &:visited {
+      color: $color-quinary;
+    }
   }
 }
 

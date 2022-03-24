@@ -9,6 +9,9 @@ import { getTrackingData } from './algoliaTracking';
  * @returns {object[]} Shopify products
  */
 const normalizeData = (results) => results.hits.map((product) => {
+  const formattedNamedTags = Object.entries(product.named_tags).map(([key, value]) => `${key}:${value}`);
+  const tagsWithNamedTags = product.tags.concat(formattedNamedTags); // adds named_tags from algolia
+
   const {
     compare_at_price: compareAtPrice,
     image,
@@ -71,9 +74,10 @@ const normalizeData = (results) => results.hits.map((product) => {
     max_weight: parseFloat(maxWeight),
     min_weight: parseFloat(minWeight),
     net_weight: parseFloat(netWeight),
+    tags: tagsWithNamedTags,
     pieces,
     price_per_unit: Math.round(
-      parseFloat(unitPrice * 100) || (parseFloat(product.price / netWeight) * 100),
+      parseFloat(unitPrice) || (parseFloat(product.price / netWeight)),
     ),
     is_bundle: isBundle,
     product_set: productSet,
@@ -83,8 +87,8 @@ const normalizeData = (results) => results.hits.map((product) => {
     tracking_data: getTrackingData(results),
     variants: [{
       ...product,
-      price: Math.round(price * 100),
-      compare_at_price: Math.round(compareAtPrice * 100),
+      price: Math.round(price),
+      compare_at_price: Math.round(compareAtPrice),
       id: parseFloat(variantId),
       selected: true,
     }],

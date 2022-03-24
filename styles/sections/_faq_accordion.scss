@@ -114,10 +114,10 @@
       width: 2.5rem;
       height: 2.5rem;
       margin: 0 1rem;
-      border: 1px solid $color-grey-light;
+      border: 1px solid $color-secondary;
       border-radius: 0.25rem;
       transition: 0.5s ease;
-      background: $gradient-button--white;
+      background: $color-quinary;
       box-shadow: 0 0.125rem 0.125rem rgba(0, 0, 0, 0.1);
 
       @include mq($from: tablet) {
@@ -133,7 +133,7 @@
         display: block;
         width: 0.125rem;
         height: 0.875rem;
-        background: $color-greyish-brown;
+        background: $color-primary;
         transform: translate(-50%, -50%);
         transition: 0.5s;
       }
@@ -145,7 +145,7 @@
         display: block;
         width: 0.875rem;
         height: 0.125rem;
-        background: $color-greyish-brown;
+        background: $color-primary;
         transform: translate(-50%, -50%);
       }
     }
@@ -213,16 +213,16 @@
       }
 
       .faq__icon {
-        background: $gradient-button--dark;
-        border: 1px solid $color-greyish-brown;
+        background: $color-primary;
+        border: 1px solid $color-primary;
 
         &-vertical {
-          background: $color-white;
+          background: $color-quinary;
           transform: translate(-50%, -50%) rotate(90deg);
         }
 
         &-horizontal {
-          background: $color-white;
+          background: $color-quinary;
         }
       }
 
@@ -233,11 +233,11 @@
       }
 
       svg {
-        fill: $color-accent;
+        fill: $color-secondary;
       }
 
       .faq__question-bullet::after {
-        color: $color-white;
+        color: $color-quinary;
       }
     }
   }
@@ -255,7 +255,7 @@
     }
 
     & > svg {
-      fill: $color-grey-input;
+      fill: lighten($color-tertiary, 15%);
     }
 
     &::after {
@@ -264,7 +264,7 @@
       top: 52%;
       left: 50%;
       font-family: $font-heading;
-      color: $color-greyish-brown;
+      color: $color-primary;
       font-weight: 500;
       transform: translate(-50%, -52%) rotateZ(180deg);
     }

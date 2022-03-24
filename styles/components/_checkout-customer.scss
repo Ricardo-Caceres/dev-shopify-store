@@ -19,6 +19,7 @@
     button {
       margin: 0 auto;
       max-width: 21.75em;
+      margin-bottom: 1rem;
     }
   }
 
@@ -43,7 +44,7 @@
   }
 
   .errors {
-    color: $color-accent;
+    color: $color-secondary;
   }
 }
 
@@ -51,6 +52,6 @@
 .checkout-tab--signup .checkout-tab__content {
   @include mq($from: tablet) {
     padding: 2.5em 1em 2em;
-    background: $color-grey-input;
+    background: lighten($color-tertiary, 15%);
   }
 }

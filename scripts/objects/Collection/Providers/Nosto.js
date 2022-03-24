@@ -82,6 +82,7 @@ const normalizeData = (productData) => productData.map((data) => {
       'wildfox-max_weight': maxWeight,
       'wildfox-min_weight': minWeight,
       'wildfox-price_per_unit': unitPrice,
+      'wildfox-net_weight': netWeight,
       'wildfox-product_set': sets,
       'wildfox-product_sub': subtitle,
       'wildfox-quantity_units_pieces': pieces,
@@ -134,11 +135,11 @@ const normalizeData = (productData) => productData.map((data) => {
     max_quantity: parseFloat(maxQuantity),
     max_weight: parseFloat(maxWeight),
     min_weight: parseFloat(minWeight),
-    net_weight: variants[0].net_weight,
+    net_weight: netWeight,
     options: getProductOptions(data),
     pieces,
-    price_per_unit: Math.round(parseFloat(unitPrice * 100)
-      || (parseFloat(price / variants[0].net_weight) * 100)),
+    price_per_unit: Math.round(parseFloat(unitPrice)
+      || (parseFloat(price / netWeight))),
     product_set: productSet,
     published_at: new Date(datePublished),
     reviews_average: reviewsAverage,

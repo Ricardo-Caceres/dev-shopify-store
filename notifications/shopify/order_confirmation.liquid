@@ -863,7 +863,7 @@
 					<tr class="message-table__message">
 						<td>
 							<p>
-								{% if attributes.fulfillment_type == 'pickup' %}
+								{% if attributes.fulfillment_type == 'in_store_pickup' %}
 									Hi {{ customer.first_name }}, we’re getting your order ready for pick up. We’ll send you another email when it’s available to be picked up.
 								{% else %}
 									Hi {{ customer.first_name }}, we’re getting your order ready for delivery. We’ll send you another email when it’s on the way to you.
@@ -889,7 +889,7 @@
 					<tr>
 						<td class="delivery-table__row" colspan="2">
 							<p class="delivery-table__title">
-								{% if attributes.fulfillment_type == 'pickup' %}
+								{% if attributes.fulfillment_type == 'in_store_pickup' %}
 									YOUR ORDER WILL BE READY FOR PICK UP ON
 								{% else %}
 									YOUR ESTIMATED DELIVERY DATE IS
@@ -929,7 +929,7 @@
 							</td>
 						{% endif %}
 					</tr>
-					{% if attributes.fulfillment_type != 'pickup' %}
+					{% if attributes.fulfillment_type != 'in_store_pickup' %}
 						<tr align="left">
 							<td class="order-info__order-number delivery-table__order-row" valign="top"><span class="order-info-header">Order Number</span> <span class="order-info-content">{{ order.name }}</span></td>
 							<td class="order-info__order-date delivery-table__order-row" valign="top"><span class="order-info-header">Order Date</span> <span class="order-info-content">{{ order.created_at | date: "%D"}}</span></td>
@@ -962,7 +962,7 @@
 			Pick Up Table
 		=========================
 		-->
-		{% if attributes.fulfillment_type == 'pickup' %}
+		{% if attributes.fulfillment_type == 'in_store_pickup' %}
 			<table bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="pick-up-table" style="mso-table-lspace:0;mso-table-rspace:0;">
 				<tbody>
 					<tr class="pick-up-table__row">
@@ -1205,7 +1205,7 @@
 			<caption class="customer-info-table__header h3">Customer Information</caption>
 			<tbody>
 				<tr>
-					{% if attributes.fulfillment_type != 'pickup' and is_membership == false %}
+					{% if attributes.fulfillment_type != 'in_store_pickup' and is_membership == false %}
 						<td class="customer-info__customer">
 							<p class="customer-info-header">Shipping Address</p>
 							<p class="customer-info-content">{{ shipping_address.first_name }} {{ shipping_address.last_name  }}</p>
@@ -1227,7 +1227,7 @@
 						<td class="customer-info__ship-method">
 							<p class="customer-info-header">Shipping Method</p>
 							<p class="customer-info-content">
-								{% if attributes.fulfillment_type != 'pickup' %}
+								{% if attributes.fulfillment_type != 'in_store_pickup' %}
 									Delivery
 								{% else %}
 									In Store Pickup

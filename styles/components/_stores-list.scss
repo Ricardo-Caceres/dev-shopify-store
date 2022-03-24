@@ -2,7 +2,7 @@
 
 .stores-list {
   @include mq($from: tablet-w) {
-    border-right: 1px solid $color-secondary;
+    border-right: 1px solid $color-tertiary;
   }
 
   @include mq($from: laptop) {
@@ -51,7 +51,7 @@
   }
 
   &__pagination {
-    border-top: 1px solid $color-secondary;
+    border-top: 1px solid $color-tertiary;
     padding: 1.25em;
     margin-top: auto;
     text-align: center;

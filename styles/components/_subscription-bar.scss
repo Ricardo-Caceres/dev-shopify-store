@@ -35,7 +35,7 @@
 
   &__link {
     @include buttonReset;
-    color: $color-white;
+    color: $color-quinary;
     font-weight: 300;
     font-family: $font-body;
     font-size: 0.875rem;
@@ -44,7 +44,7 @@
     &:hover,
     &:active,
     &:focus {
-      color: $color-white;
+      color: $color-quinary;
     }
   }
 
@@ -53,7 +53,7 @@
     width: 25px;
     height: 25px;
     margin-left: 0.5rem;
-    fill: $color-white;
+    fill: $color-quinary;
   }
 
   &--hidden {

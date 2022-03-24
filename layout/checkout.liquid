@@ -81,10 +81,10 @@
               {%- endunless -%}
               <div class="step__footer">
                 <a href="{{ shop.secure_url }}" class="step__footer__continue-btn btn">
-                  <span class="btn__content">Continue shopping</span>
+                  <span class="btn__content">{{- 'checkout.continue_shopping' | t -}}</span>
                 </a>
                 <p class="step__footer__info">
-                  Need help? <a href="/pages/contact-us" target="_blank">Contact us</a>
+                  {{- 'checkout.help' | t -}}<a href="/pages/contact-us" target="_blank">{{- 'checkout.contact' | t -}}</a>
                 </p>
               </div>
             {% endif %}

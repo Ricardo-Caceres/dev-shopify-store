@@ -1,5 +1,4 @@
 /* eslint-disable */
-
 const themeKit = require('@shopify/themekit');
 const webpack = require('webpack');
 const minimist = require('minimist');

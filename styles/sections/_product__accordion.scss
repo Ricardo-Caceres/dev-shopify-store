@@ -89,7 +89,7 @@
     border: 1px solid $color-secondary;
     border-radius: 0.25rem;
     box-shadow: 0 0.25rem 0.25rem rgba(0, 0, 0, 0.1);
-    background: $gradient-button--white;
+    background: $color-secondary;
     cursor: pointer;
     height: 2.125rem;
   }
@@ -149,7 +149,7 @@
   }
 
   svg {
-    fill: $color-text;
+    fill: $color-primary;
   }
 
   &__slide {
@@ -242,9 +242,9 @@
 
 .product-recipe__button {
   width: fit-content;
-  background: $gradient-button--white;
+  background: $color-secondary;
   color: $color-greyish-brown;
-  border: 1px solid $color-background;
+  border: 1px solid $color-secondary;
   border-radius: 0.25rem;
   font-family: $font-button;
   font-size: 0.75rem;

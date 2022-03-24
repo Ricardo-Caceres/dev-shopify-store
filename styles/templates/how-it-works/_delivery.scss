@@ -75,7 +75,7 @@
     font-size: 14px;
     font-family: $font-heading;
     font-weight: 700;
-    color: $color-accent;
+    color: $color-secondary;
     background: $color-white;
 
     &:hover {
@@ -102,7 +102,7 @@
 
     &:hover {
       color: $color-primary;
-      background: $color-secondary-lighter;
+      background: lighten($color-tertiary, 20%);
       border-color: $color-white;
     }
   }
@@ -112,7 +112,7 @@
 
     @include mq($from: hiw-width) {
       display: flex;
-      box-shadow: 0 10px 20px 0 rgba($color-black, 0.5);
+      box-shadow: 0 10px 20px 0 rgba($color-primary, 0.5);
       min-height: 580px;
     }
   }
@@ -132,7 +132,7 @@
       display: flex;
       flex-direction: column;
       text-align: center;
-      box-shadow: 0 10px 20px 0 rgba($color-black, 0.5);
+      box-shadow: 0 10px 20px 0 rgba($color-primary, 0.5);
     }
 
     @include mq($from: hiw-width) {
@@ -187,7 +187,7 @@
 
     &--highlight {
       display: block;
-      color: $color-accent;
+      color: $color-secondary;
     }
   }
 
@@ -373,7 +373,7 @@
       width: 2.125rem;
       margin-right: 20px;
       padding: 5px;
-      border: 1px solid $color-border-light;
+      border: 1px solid $color-tertiary;
     }
 
     svg {
@@ -479,7 +479,7 @@
 
 .how-it-works-delivery__section--delivery {
   right: 0;
-  background: $color-secondary-lighter;
+  background: lighten($color-tertiary, 20%);
 
   @include mq($until: hiw-width) {
     margin-top: 20px;
@@ -490,12 +490,12 @@
     color: $color-primary;
 
     &-border {
-      background: $color-secondary-lighter;
+      background: lighten($color-tertiary, 20%);
     }
   }
 
   .how-it-works-delivery__mobile-details {
-    border-top: 1px solid $color-black;
+    border-top: 1px solid $color-primary;
   }
 }
 
@@ -552,7 +552,7 @@
 }
 
 .how-it-works-delivery__button:hover svg {
-  fill: $color-accent;
+  fill: $color-secondary;
 }
 
 .outside-florida-map {
@@ -705,7 +705,7 @@
   }
 
   .tns-nav-active {
-    background: $color-accent;
+    background: $color-secondary;
   }
 }
 

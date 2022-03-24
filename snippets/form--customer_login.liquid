@@ -15,7 +15,9 @@ Objects Referenced:
 {% form 'customer_login', id: form_id, class: form_class, ref: 'loginForm' %}
   {% render 'form__status' with form as form, form_id: form_id %}
 
-  <input type="hidden" name="return_to" value="/account?tab=membership" />
+  {% comment %} TODO: Uncomment after adding membership functionality to meatme
+    <input type="hidden" name="return_to" value="/account?tab=membership" />
+  {% endcomment %}
 
   <div class="form__field form__field--text">
     {% assign field_id = form_id | append: '-CustomerEmail' %}

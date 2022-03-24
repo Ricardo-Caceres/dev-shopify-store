@@ -14,7 +14,7 @@
   &__servings {
     grid-area: servings;
     width: fit-content;
-    background-color: $color-accent;
+    background-color: $color-secondary;
     border-radius: 0 12px 0 0;
     color: $color-white;
     font-family: $font-heading;
@@ -166,7 +166,7 @@
     width: 14rem;
     font-size: 0.75rem;
     font-weight: 400;
-    color: $color-text;
+    color: $color-primary;
     text-decoration: underline;
     cursor: pointer;
     place-self: center left;
@@ -190,7 +190,7 @@
   cursor: pointer;
   height: 2.75rem;
   width: 2.75rem;
-  background: $gradient-button--white;
+  background: $color-secondary;
   border: 1px solid $color-secondary;
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.06);
   border-radius: 4px;
@@ -206,7 +206,7 @@
 
     &.favorite--is-favorite {
       svg {
-        fill: $color-accent;
+        fill: $color-secondary;
       }
     }
   }

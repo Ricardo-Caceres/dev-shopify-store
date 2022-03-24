@@ -2,7 +2,7 @@
   <div class="inventory-problems">
     <div v-for="(items, reason) in itemProblems">
       <template v-if="reason === 'subscription_ineligible'">
-        <span v-if="fulfillmentType === 'pickup'">
+        <span v-if="fulfillmentType === 'in_store_pickup'">
           <h2 class="inventory-problems__heading" v-text="$t('checkout.validation.pickup.ineligible')"></h2>
           <p class="inventory-problems__description" v-text="$t('checkout.validation.pickup.deliver')"></p>
         </span>
@@ -11,7 +11,7 @@
         </span>
       </template>
       <template v-else>
-        <span v-if="fulfillmentType === 'pickup'">
+        <span v-if="fulfillmentType === 'in_store_pickup'">
           <h2 class="inventory-problems__heading" v-text="$t('checkout.validation.pickup.warning')"></h2>
           <p class="inventory-problems__description" v-text="$t('checkout.validation.removal')"></p>
         </span>
@@ -50,7 +50,7 @@
         class="action action--primary action--primary--ghost"
         @click="confirm"
       >
-        <span v-if="fulfillmentType === 'pickup'" v-text="$t('checkout.validation.pickup.remove')"></span>
+        <span v-if="fulfillmentType === 'in_store_pickup'" v-text="$t('checkout.validation.pickup.remove')"></span>
         <span v-else v-text="$t('checkout.validation.delivery.remove', { zipcode: shippingAddress.zip })"></span>
 
       </button>
@@ -59,7 +59,7 @@
         class="action action--primary"
         @click="abort"
       >
-        <span v-if="fulfillmentType === 'pickup'" v-text="$t('checkout.validation.pickup.store')"></span>
+        <span v-if="fulfillmentType === 'in_store_pickup'" v-text="$t('checkout.validation.pickup.store')"></span>
         <span v-else v-text="$t('checkout.validation.delivery.zipcode')"></span>
       </button>
     </div>

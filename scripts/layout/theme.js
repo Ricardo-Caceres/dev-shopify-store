@@ -13,6 +13,7 @@ import '../partials/applabb';
 
 import '../../styles/layout/critical.theme.scss';
 import '../../styles/layout/theme.scss';
+import '../../styles/layout/vendors.scss';
 
 const { settings: { klaviyoId } } = window.theme;
 /**

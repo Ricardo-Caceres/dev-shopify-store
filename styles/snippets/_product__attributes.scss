@@ -17,7 +17,7 @@
 .attribute {
   &:nth-child(2n-1) {
     @include mq($from: tablet) {
-      background: $color-background;
+      background: $color-secondary;
     }
   }
 }
@@ -39,8 +39,8 @@
 }
 
 .attributes__footer {
-  background-color: $color-white;
-  border-top: 1px solid $color-grey-light;
+  background-color: $color-quinary;
+  border-top: 1px solid $color-secondary;
 
   @include mq($from: tablet) {
     border: 0;
@@ -48,7 +48,7 @@
 }
 
 .attributes__footer-content {
-  background-color: $color-white;
+  background-color: $color-quinary;
   line-height: 1;
   padding: 2.5rem 1.25rem 1.25rem;
   text-align: center;

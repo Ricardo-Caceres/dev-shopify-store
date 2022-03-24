@@ -3,11 +3,9 @@ import InventoryItem from '../../utilities/inventoryItem';
 import Storage from '../../utilities/storage';
 
 /**
- * @constant {string} searchUrl - Base search URL
  * @constant {object} subscriptionProductHandle - Subscription product handle
  */
 const {
-  routes: { searchUrl },
   settings: { subscriptionProducts },
 } = window.theme;
 
@@ -51,8 +49,9 @@ const liveInventoryProxy = new Proxy(liveInventory, {
  * @param {number} storeId - Store ID
  * @returns {Promise.<object>} Promise of sku:quantity store inventory mapping
  */
-const loadInventory = (storeId) => axios.get(`${searchUrl}?q=${storeId}&view=inventory`)
-  .then(({ data }) => data.reduce((items, item) => {
+
+const loadInventory = (storeId) => axios.get('/apps/meat-me/product_availability', { params: { store_id: storeId } })
+  .then(({ data: { inventory } }) => inventory.reduce((items, item) => {
     items[item.sku] = item.quantity;
     items[item.product_id] = item.quantity; // Required for product sets, Nosto feeds
     return items;

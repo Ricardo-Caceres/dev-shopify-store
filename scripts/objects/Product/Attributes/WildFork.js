@@ -16,12 +16,13 @@ export default [
   ['max_weight', 0],
   ['min_weight', 0],
   ['net_weight', 0],
+  ['named_tags', ''],
   ['product_set', null],
   ['is_bundle', false],
   ['subtitle', ''],
   ['reviews_average', 0],
   ['reviews_count', 0],
-  ['weight_unit', 'LB'],
+  ['weight_unit', 'KG'],
   // Depends on net_weight, price
   ['price_per_unit', ({ net_weight: netWeight, price }) => Math.round(price / netWeight)],
   // Depends on max_weight
@@ -31,7 +32,6 @@ export default [
     net_weight: netWeight,
     price,
     price_per_unit: unitPrice,
-    variable_weight: variableWeight,
     product_set: productSet,
     selected_or_first_available_variant: variant,
     is_bundle: isBundle,
@@ -42,7 +42,7 @@ export default [
       const productSetInfo = JSON.parse(variant.meta.wildfox.product_set);
       return productSetInfo.display_price;
     }
-    return (variableWeight ? Math.round(netWeight * unitPrice) : price);
+    return Math.round(netWeight * unitPrice) || price;
   }],
   ['tracking_data', null],
   ['is_membership', ({ handle }) => (MEMBERSHIP_HANDLES.includes(handle))],

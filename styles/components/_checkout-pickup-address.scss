@@ -13,7 +13,7 @@
       position: absolute;
       top: 0;
       left: 50%;
-      color: $color-white;
+      color: $color-quinary;
       line-height: 1.75em;
       transform: translateX(-50%);
     }
@@ -27,15 +27,15 @@
       width: 1.75em;
       height: 1.75em;
       border-radius: 50% 50% 0;
-      background: $color-accent;
-      color: $color-white;
+      background: $color-secondary;
+      color: $color-quinary;
       transform: translateX(-50%) rotate(45deg);
     }
   }
 }
 
 .store__item {
-  border: 1px solid $color-secondary;
+  border: 1px solid $color-tertiary;
   padding-top: 1.25rem;
   padding-bottom: 0.625rem;
   text-align: center;
@@ -67,7 +67,7 @@
 
     &::after {
       content: attr(data-index);
-      color: $color-white;
+      color: $color-quinary;
       position: absolute;
       top: 0;
       left: 0.5px;
@@ -83,7 +83,7 @@
   &-actions {
     width: calc(100% - 74px);
     float: right;
-    border-left: 1px solid $color-secondary;
+    border-left: 1px solid $color-tertiary;
   }
 
   &-actions {
@@ -140,14 +140,14 @@
     letter-spacing: 0.3px;
 
     @include mq($until: tablet) {
-      color: $color-white;
+      color: $color-quinary;
       background-color: $color-primary;
     }
   }
 }
 
 .store-item__button {
-  border-left: solid 1px $color-secondary;
+  border-left: solid 1px $color-tertiary;
   float: right;
   width: calc(100% - 4.625rem);
 

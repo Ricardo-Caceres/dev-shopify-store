@@ -1,9 +1,9 @@
 input,
 select,
 textarea {
-  border: 0 solid $color-border;
+  border: 0 solid $color-primary;
   border-bottom-width: 2px;
-  color: $color-text;
+  color: $color-primary;
   display: block;
   font-family: inherit;
   font-size: 0.875rem;
@@ -14,16 +14,16 @@ textarea {
 
   &:invalid:focus,
   .input--error:not(:valid) {
-    border-color: $color-error;
+    border-color: $color-secondary;
 
     &::placeholder {
-      color: $color-error;
+      color: $color-secondary;
     }
   }
 
   &[disabled] {
-    background: $color-grey-lighter;
-    color: $color-grey;
+    background: lighten($color-tertiary, 20%);
+    color: $color-quaternary;
   }
 }
 
@@ -31,7 +31,7 @@ input[type='checkbox'],
 input[type='radio'] {
   appearance: none;
   background-clip: content-box;
-  border: 1px solid $color-border;
+  border: 1px solid $color-primary;
   display: inline-block;
   font-size: 1rem;
   height: 1.5em;
@@ -70,8 +70,7 @@ input[name^='updates'] {
 
 select {
   appearance: none;
-  /* stylelint-disable-next-line function-url-scheme-allowed-list */
-  background-image: url('data:image/png;base64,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');
+  background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEIAAABACAYAAACunKHjAAABQ2lDQ1BJQ0MgUHJvZmlsZQAAKJFjYGASSCwoyGFhYGDIzSspCnJ3UoiIjFJgf8LAxcDCwM2gxMCamFxc4BgQ4ANUwgCjUcG3awyMIPqyLsisby3zdt0oDDoTcnJZrdHvQ28w1aMArpTU4mQg/QeIk5ILikoYGBgTgGzl8pICELsFyBYpAjoKyJ4BYqdD2GtA7CQI+wBYTUiQM5B9BcgWSM5ITAGynwDZOklI4ulIbKi9IMARamThamppQMCppIOS1IoSEO2cX1BZlJmeUaLgCAyhVAXPvGQ9HQUjAyOglaDwhqj+LAYOR0axUwix7EcMDJbWDAxMnxFiCaEMDFtjGBh4tRFiWvMZGAQzGRgO8xckFiXCHcD4jaU4zdgIwuYpYmBg/fH//2dZBgb2XQwMf4v+//899///v0sYGJhvMjAcKAQA4KdfwCDfnp0AAAAJcEhZcwAAFiUAABYlAUlSJPAAAAGbaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA1LjQuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6UGl4ZWxYRGltZW5zaW9uPjY2PC9leGlmOlBpeGVsWERpbWVuc2lvbj4KICAgICAgICAgPGV4aWY6UGl4ZWxZRGltZW5zaW9uPjY0PC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CpBwBBUAAAAcaURPVAAAAAIAAAAAAAAAIAAAACgAAAAgAAAAIAAAAXgRW+AHAAABRElEQVR4AeyZwUoCYRSFx1fQZymb0tSMBJGsIBAURXHRExYVUaSB1jIrbKVmDApJDmPLOfVTQnc1grdFcP7NIHPnzOXjm7MxhK9j8Vghgvi2gCB+vgaCIAhZjDSCRtAISYBGSB7sCBpBIyQBGiF5sCNoBI2QBGiE5MGOoBE0QhKgEZIHO4JG0AhJgEZIHuyIvzBiMnmzwuGIRP1ffpl/ujTO3W0byZiN05NjjbjAjH6vh/FoFDi36IC16GDQ3MdshqN6DbG1FVycnwWNL3X/ZTDAbjaDWqUE3/eXypo/rAbCBHqeh3q1gri9iuury/k7VK+vwyH2cllk0ik8d7tq2aogzFau66JaLmFzPYqbZkNtURPkOA4O8jnsbCXw9Pigmq0Owmw3nb6jXCwgsWGj3WqpLGz64HA/j+1kHJ3OvUrm75BPAAAA//8mTYIYAAAB/klEQVTtllsvM1EUhrefwG9x1ipVVUUpFQ0hJMRZ4krEP/q+uCEI4hDHOFeIYwjqFGpGmlIumpc9IbGLiWhnxsXayWRm9toz613PvHtlGDQasiyjxluJXHMm1lZXY8oSCNyiyuOG1WLCps8X07u+e5h9F4jH/N1dAF5PuVKAz7fxq1dKkoTqKo8CdH0tNqBqAjQFwRPf3tygsrwUthwztre31LR8it3fy6it9iLHlIGV5aVP8XhOaA6Ci72+vkJFWQnsVgv2dnd+pD8YDKK+tgaWrHQsLsz/6JlYFukCggu8vLiAu8QJh82Kw4N9Vc2hUAiN9XXIzkzD3OyM6tp4BXUDwQX7/WdwFTngLLDh+OjoyxoeHx7Q3NgAc0Yqpqcmv1yjxaSuIHgBpycnKHbYlYNffxzhcBhtzU0wpadgYnzsY0jza91B8Iq4G5z2PJQWF+L83K8U+fz8hM62FmSlJWN0ZFjzwqMTGAKCi+B9gvcLt6tIcUl3V4cCYWhwIFqjLvcJPAszaOzv7bKu9lb2uiVYJBJhPb19zFXmNkaNLrhVkvB/i/zcbPT//6eySvuQoY54//SyJLHEpKT3W0POfwKEIZVHJSUQb0AIBIEQ9wY5ghxBjhAJkCNEHtQjyBHkCJEAOULkQT2CHEGOEAmQI0Qe1CPIEeQIkQA5QuTxAjGCtTFH1QnKAAAAAElFTkSuQmCC'); /* stylelint-disable-line function-url-scheme-allowed-list */
   background-repeat: no-repeat;
   background-position: right;
   background-size: 2rem 2rem;
@@ -82,7 +81,7 @@ textarea {
 }
 
 label {
-  color: $color-tertiary;
+  color: $color-quaternary;
   font-size: 1rem;
   line-height: 1.25;
 }
@@ -104,7 +103,7 @@ label {
 
     label {
       flex: 1 1 auto;
-      color: $color-text;
+      color: $color-primary;
       text-align: left;
     }
   }

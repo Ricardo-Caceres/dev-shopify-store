@@ -33,15 +33,15 @@ export default {
   },
   computed: {
     isPickup() {
-      return this.fulfillmentType === 'pickup';
+      return this.fulfillmentType === 'in_store_pickup';
     },
     date() {
-      return this.startDate.toLocaleString('en-US', {
+      return this.startDate.toLocaleString('es-MX', {
         weekday: 'long',
         month: 'long',
         day: 'numeric',
         year: 'numeric',
-        timeZone: 'America/New_York',
+        timeZone: 'America/Mexico_City',
       });
     },
     time() {

@@ -3,12 +3,12 @@
     href="/cart"
     class="link"
     v-if="!previousStep || previousStep.disabled"
-  >‹ Back to Cart</a>
+  >‹ {{ 'checkout.back_to_cart' | t }}</a>
   <button
     type="button"
     class="link"
     v-else
-    v-text="'‹ Back to ' + previousStep.footer"
+    v-text="'‹ Volver a ' + previousStep.footer"
     @click="$emit('go-to-step', previousStep.key)"
   ></button>
   <button
@@ -16,7 +16,7 @@
     class="action action--primary"
     v-show="!nextStep.disabled"
     v-if="nextStep"
-    v-text="'Continue to ' + nextStep.footer"
+    v-text="'Continuar con ' + nextStep.footer"
     @click="$emit('go-to-step', nextStep.key)"
   ></button>
 </div>

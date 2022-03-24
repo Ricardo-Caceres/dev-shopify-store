@@ -3,23 +3,18 @@
 @import '../snippets/breadcrumbs';
 
 .page.page--contact {
-  background-color: $color-white;
+  background-color: $color-quinary;
   padding-bottom: 1.875rem;
 
-  /* stylelint-disable-next-line selector-max-class */
+  /* stylelint-disable selector-max-class, selector-max-combinators, selector-max-specificity */
   .hero {
-    /* stylelint-disable selector-max-combinators, selector-max-compound-selectors, selector-max-class, selector-max-specificity */
-
     ~ .section {
-      border-top: solid 1px $color-grey-light;
+      border-top: solid 1px $color-secondary;
 
-      .section__container {
+      .section__container { /* stylelint-disable-line selector-max-compound-selectors */
         padding: 0;
       }
     }
-    /* stylelint-enable selector-max-combinators, selector-max-compound-selectors, selector-max-class, selector-max-specificity */
-
-    /* stylelint-disable selector-max-combinators, selector-max-class, selector-max-specificity */
 
     &.page--contact--image {
       position: relative;
@@ -50,8 +45,8 @@
         }
       }
     }
-    /* stylelint-enable selector-max-combinators, selector-max-class, selector-max-specificity */
   }
+  /* stylelint-enable selector-max-class, selector-max-combinators, selector-max-specificity */
 }
 
 .page--contact-header {
@@ -69,13 +64,13 @@
     font-family: $font-heading;
     font-size: 3.75rem;
     font-weight: 700;
-    color: $color-white;
+    color: $color-quinary;
     line-height: 1.17;
     letter-spacing: 0.1px;
-    text-shadow: 0.625rem 0.5rem 1.125rem $color-black;
+    text-shadow: 0.625rem 0.5rem 1.125rem $color-primary;
 
     @include mq($until: tablet) {
-      color: $color-text;
+      color: $color-primary;
       font-size: 1rem;
       letter-spacing: 0.2px;
       text-shadow: none;
@@ -89,7 +84,7 @@
   margin: 0;
 
   @include mq($until: tablet) {
-    color: $color-text;
+    color: $color-primary;
     font-size: 1.6rem;
     letter-spacing: 0.2px;
     text-shadow: none;
@@ -111,7 +106,6 @@
   }
 
   .btn__primary {
-    font-family: $font_heading;
     text-transform: uppercase;
     margin-top: 0;
     margin-bottom: 2.125rem;
@@ -119,10 +113,9 @@
     color: #ffffff;
     padding: 1.125rem 1rem;
     display: inline-block;
-    /* stylelint-disable-next-line declaration-block-no-shorthand-property-overrides */
-    font: $font-body;
+    font-family: $font-body;
     font-weight: 700;
-    border: solid 1px $color-greyish-brown;
+    border: solid 1px $color-primary;
     border-radius: 0;
     text-align: center;
     vertical-align: middle;
@@ -144,7 +137,7 @@
   }
 
   @include mq($until: tablet) {
-    background-color: $color-grey-lighter;
+    background-color: lighten($color-tertiary, 20%);
     display: block;
   }
 
@@ -206,7 +199,7 @@
   }
 
   &__form {
-    background-color: $color-white;
+    background-color: $color-quinary;
 
     @include mq($until: tablet) {
       margin: 0 0.625rem;
@@ -233,7 +226,7 @@
       border-width: 2px;
 
       &::placeholder {
-        color: $color-text-secondary;
+        color: $color-quaternary;
         font-weight: 300;
       }
     }
@@ -278,7 +271,7 @@
   }
 
   &::placeholder {
-    color: $color-text-secondary;
+    color: $color-quaternary;
   }
 }
 

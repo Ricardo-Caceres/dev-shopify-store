@@ -14,6 +14,15 @@
   &__img {
     display: inline-block;
     width: 100%;
+
+    &::before {
+      padding-bottom: 100%;
+    }
+
+    img {
+      object-fit: cover;
+      object-position: center;
+    }
   }
 
   &__rubric,
@@ -23,7 +32,7 @@
 
   &__rubric {
     @extend %h3;
-    color: $color-accent;
+    color: $color-secondary;
     margin: 0;
   }
 

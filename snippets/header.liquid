@@ -14,9 +14,7 @@ Objects Referenced:
   <div class="site-header__main">
     <div class="site-header__logo">
       <a href="{{ routes.root_url }}" title="{{ shop.name }}">
-        <span class="site-header__logo-img">
-          {% render 'logo' %}
-        </span>
+        {%- section 'header__logo' -%}
       </a>
     </div>
 
@@ -28,11 +26,6 @@ Objects Referenced:
       </autocomplete>
       <div class="autocomplete-results"></div>
     </div>
-
-    <a href="/pages/find-a-store" class="site-header__main-item site-header__main-item--stores" title="Stores">
-      {% render 'icons' with 'pin' as icon %}
-      <span class="site-header__main-item-label">{{ 'layout.header.menu.stores.title' | t }}</span>
-    </a>
 
     {% if customer %}
       <div class="account-menu account-menu--desktop">

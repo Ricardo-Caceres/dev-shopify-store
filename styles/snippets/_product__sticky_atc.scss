@@ -81,11 +81,11 @@
 
     &:hover {
       cursor: pointer;
-      border-color: $color-text;
+      border-color: $color-primary;
     }
 
     &.intersecting {
-      border-color: $color-text;
+      border-color: $color-primary;
     }
   }
 

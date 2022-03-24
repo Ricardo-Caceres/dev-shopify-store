@@ -4,56 +4,56 @@
 <div class="social-icons">
   {%- if settings.social_instagram_link != blank -%}
     <div class="social-icon">
-      <a href="{{ settings.social_instagram_link }}" aria-label="Link to Instagram">
+      <a href="{{ settings.social_instagram_link }}" target="_blank" aria-label="Link to Instagram">
         {%- render 'icons' with 'instagram' as icon -%}
       </a>
     </div>
   {%- endif -%}
   {%- if settings.social_facebook_link != blank -%}
   <div class="social-icon">
-    <a href="{{ settings.social_facebook_link }}" aria-label="Link to Facebook">
+    <a href="{{ settings.social_facebook_link  }}" target="_blank" aria-label="Link to Facebook">
       {%- render 'icons' with 'facebook' as icon -%}
     </a>
   </div>
   {%- endif -%}
   {%- if settings.social_twitter_link != blank -%}
-  <div class="social-icon social-icon--desktop">
-    <a href="{{ settings.social_twitter_link }}" aria-label="Link to Twitter">
+  <div class="social-icon">
+    <a href="{{ settings.social_twitter_link }}" target="_blank" aria-label="Link to Twitter">
     {%- render 'icons' with 'twitter' as icon -%}
   </a>
   </div>
   {%- endif -%}
   {%- if settings.social_youtube_link != blank -%}
-  <div class="social-icon social-icon--desktop">
-    <a href="{{ settings.social_youtube_link }}" aria-label="Link to Youtube">
+  <div class="social-icon">
+    <a href="{{ settings.social_youtube_link }}" target="_blank" aria-label="Link to Youtube">
       {%- render 'icons' with 'youtube' as icon -%}
     </a>
   </div>
   {%- endif -%}
   {%- if settings.social_pinterest_link != blank -%}
   <div class="social-icon social-icon--desktop">
-    <a href="{{ settings.social_pinterest_link }}" aria-label="Link to Pinterest">
+    <a href="{{ settings.social_pinterest_link }}" target="_blank" aria-label="Link to Pinterest">
     {%- render 'icons' with 'pinterest' as icon -%}
   </a>
   </div>
   {%- endif -%}
   {%- if settings.social_tumblr_link != blank -%}
   <div class="social-icon social-icon--desktop">
-    <a href="{{ settings.social_tumblr_link }}" aria-label="Link to Tumblr">
+    <a href="{{ settings.social_tumblr_link }}" target="_blank" aria-label="Link to Tumblr">
     {%- render 'icons' with 'tumblr' as icon -%}
   </a>
   </div>
   {%- endif -%}
   {%- if settings.social_snapchat_link != blank -%}
   <div class="social-icon social-icon--desktop">
-    <a href="{{ settings.social_snapchat_link }}" aria-label="Link to Snapchat">
+    <a href="{{ settings.social_snapchat_link }}" target="_blank" aria-label="Link to Snapchat">
     {%- render 'icons' with 'snapchat' as icon -%}
   </a>
   </div>
   {%- endif -%}
   {%- if settings.social_vimeo_link != blank -%}
   <div class="social-icon social-icon--desktop">
-    <a href="{{ settings.social_vimeo_link }}" aria-label="Link to Vimeo">
+    <a href="{{ settings.social_vimeo_link }}" target="_blank" aria-label="Link to Vimeo">
     {%- render 'icons' with 'vimeo' as icon -%}
   </a>
   </div>

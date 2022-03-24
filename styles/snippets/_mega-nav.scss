@@ -1,5 +1,5 @@
 .mega-nav {
-  background-color: $color-white;
+  background-color: $color-quinary;
   position: absolute;
   top: 0;
   right: 0;
@@ -42,8 +42,8 @@
 }
 
 .mega-nav__mobile-header {
-  background-color: $color-white;
-  border-bottom: 1px solid $color-border-lighter;
+  background-color: $color-quinary;
+  border-bottom: 1px solid $color-tertiary;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -64,16 +64,16 @@
 }
 
 .mega-nav__featured {
-  background-color: $color-secondary-lighter;
+  background-color: lighten($color-tertiary, 20%);
   width: 100%;
 
   @include mq($until: laptop) {
     padding-bottom: 10px;
-    border-bottom: 1px solid  $color-border-lighter;
+    border-bottom: 1px solid  $color-tertiary;
   }
 
   @include mq($from: laptop) {
-    border-right: solid 1px $color-border-lighter;
+    border-right: solid 1px $color-tertiary;
     margin-right: 20px;
     padding-bottom: 20px;
     height: 100%;
@@ -131,7 +131,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background-color: $color-white;
+    background-color: $color-quinary;
     transition: transform $transition;
     transform: translateX(100%);
   }
@@ -159,7 +159,7 @@
     display: block;
     width: 40px;
     height: 1px;
-    background-color: $color-border-lighter;
+    background-color: $color-tertiary;
   }
 }
 
@@ -176,14 +176,14 @@
   }
 
   .mega-nav__featured .mega-nav__collection-nav:first-child & { /* stylelint-disable-line selector-max-class *//* stylelint-disable-line selector-max-combinators *//* stylelint-disable-line selector-max-specificity */
-    background: $color-white;
+    background: $color-quinary;
     padding: 3px;
     height: 30px;
     width: 30px;
   }
 
   path {
-    fill: $color-greyish-brown;
+    fill: $color-primary;
   }
 }
 
@@ -196,14 +196,15 @@
   text-transform: uppercase;
 
   .mega-nav__featured .mega-nav__collection-nav:first-child & { /* stylelint-disable-line selector-max-class *//* stylelint-disable-line selector-max-combinators *//* stylelint-disable-line selector-max-specificity */
-    color: $color-white;
+    color: $color-quinary;
   }
 }
 
 .mega-nav__featured-nav-cta {
-  border: 1px solid $color-white;
+  border: none;
   display: inline-block;
-  color: $color-white;
+  color: $color-quinary;
+  background-color: $color-secondary;
   font-family: $font-heading;
   font-weight: 700;
   text-decoration: none;
@@ -224,7 +225,7 @@
   }
 
   .mega-nav__featured .mega-nav__collection-nav:first-child & { /* stylelint-disable-line selector-max-class *//* stylelint-disable-line selector-max-combinators *//* stylelint-disable-line selector-max-specificity */
-    fill: $color-white;
+    fill: $color-quinary;
   }
 }
 
@@ -252,7 +253,7 @@
       display: block;
       width: 40px;
       height: 1px;
-      background-color: $color-border-lighter;
+      background-color: $color-tertiary;
       transform: translateX(-50%);
     }
   }
@@ -280,7 +281,7 @@
 
   .mega-nav__featured .mega-nav__collection-nav:first-child & { /* stylelint-disable-line selector-max-class *//* stylelint-disable-line selector-max-combinators *//* stylelint-disable-line selector-max-specificity */
     @include mq($from: laptop) {
-      color: $color-white;
+      color: $color-quinary;
     }
   }
 }

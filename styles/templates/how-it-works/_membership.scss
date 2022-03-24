@@ -10,7 +10,7 @@
 
   @include mq($from: laptop) {
     position: relative;
-    background-color: $color-grey-light;
+    background-color: $color-tertiary;
     padding: 125px 0 100px;
   }
 
@@ -33,7 +33,7 @@
       width: 566px;
       height: 566px;
       border-radius: 50%;
-      background-color: $color-text;
+      background-color: $color-primary;
 
       @include mq($from: laptop) {
         width: 630px;

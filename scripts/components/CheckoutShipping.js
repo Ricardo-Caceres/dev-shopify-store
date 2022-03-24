@@ -49,18 +49,18 @@ export default {
     const methods = [{
       available: this.subtotalForDelivery >= this.minOrder,
       type: 'delivery',
-      title: 'Delivery',
-      addressTitle: 'Deliver to',
-      addressLink: 'Change delivery address',
+      title: this.$t('delivery.title'),
+      addressTitle: this.$t('delivery.deliver_to'),
+      addressLink: this.$t('delivery.select_address'),
     }];
 
     if (store.shipping_types.indexOf('in_store_pickup') >= 0) {
       methods.unshift({
         available: true,
-        type: 'pickup',
-        title: 'Pickup',
-        addressTitle: 'Your Pickup Store',
-        addressLink: 'Change Store',
+        type: 'in_store_pickup',
+        title: 'Recoger',
+        addressTitle: 'Tu Tienda de Recogida',
+        addressLink: 'Cambiar Tienda',
       });
     }
 
@@ -116,7 +116,7 @@ export default {
       return (this.selectedWindow && this.selectedWindow.fulfillment_type === 'local');
     },
     isPickup() {
-      return this.fulfillmentType === 'pickup';
+      return this.fulfillmentType === 'in_store_pickup';
     },
     subscriptionServed() {
       return !this.customer.store || this.customer.store.subscription_eligible;

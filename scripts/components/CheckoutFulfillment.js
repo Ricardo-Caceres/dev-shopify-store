@@ -69,7 +69,7 @@ export default {
 
       this.validating = true;
 
-      if (this.method !== 'pickup') {
+      if (this.method !== 'in_store_pickup') {
         const amountLeftForDelivery = this.checkMinDeliveryPrice(settings, deliveryType);
 
         if (amountLeftForDelivery) {
