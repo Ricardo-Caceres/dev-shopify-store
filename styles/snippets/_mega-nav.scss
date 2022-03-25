@@ -201,19 +201,25 @@
 }
 
 .mega-nav__featured-nav-cta {
-  border: none;
+  border: 1px solid $color-secondary;
   display: inline-block;
   color: $color-secondary;
-  background-color: $color-quaternary;
+  background-color: transparent;
   font-family: $font-heading;
   font-weight: 700;
   text-decoration: none;
   text-transform: uppercase;
   margin-left: 10px;
   padding: 3px 10px 4px;
+  transition: 0.2s;
 
   @include mq($from: laptop) {
     margin-left: 20px;
+  }
+
+  &:hover {
+    background-color: $color-secondary;
+    color: $color-primary;
   }
 }
 

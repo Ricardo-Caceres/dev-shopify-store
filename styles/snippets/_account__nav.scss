@@ -37,7 +37,7 @@
   }
 
   svg {
-    fill: $color-quinary;
+    fill: $color-secondary;
   }
 
   @include mq($from: tablet-w) {
@@ -80,7 +80,7 @@
   }
 
   &--selected {
-    color: $color-secondary;
+    color: $color-quaternary;
     padding: 0.25rem 0;
 
     @include mq($from: tablet-w) {
