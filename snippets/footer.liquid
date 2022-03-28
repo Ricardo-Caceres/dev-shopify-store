@@ -33,9 +33,11 @@ Site footer.
   <div class="site-footer__menu">
     {% render 'linklist--footer' with linklists['footer-menu'] as linklist %}
   </div>
-  <div class="site-footer__logo">
-    <img src="{{ settings.footer_logo | img_url: '300x' }}">
-  </div>
+  {%- if settings.footer_logo != blank -%}
+    <div class="site-footer__logo">
+      <img src="{{ settings.footer_logo | img_url: '300x' }}">
+    </div>
+  {%- endif -%}
   <div class="site-footer__copyright">
     {% assign current_year = 'now' | date: '%Y' %}
     <span class="copyright__legal">{{ 'general.footer.copyright' | t: year: current_year }} {{ shop.name }}</span>

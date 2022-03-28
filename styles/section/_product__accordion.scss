@@ -244,7 +244,7 @@
 
 .product-recipe__button {
   width: fit-content;
-  background: $color-secondary;
+  background: linear-gradient(180deg, darken($color-secondary, 5%), $color-secondary 10.42%, darken($color-secondary, 10%) 97.4%);
   color: $color-primary;
   border: 1px solid $color-tertiary;
   border-radius: 0.25rem;
@@ -258,12 +258,6 @@
 
   @include mq($from: tablet-w) {
     margin-right: 1rem;
-  }
-
-  &:hover {
-    background-color: darken($color-secondary, 10%);
-    border-color: darken($color-secondary, 10%);
-    color: $color-quinary;
   }
 }
 

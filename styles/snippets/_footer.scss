@@ -129,7 +129,7 @@
   font-family: $font-heading;
   font-weight: 700;
   font-size: 0.875rem;
-  color: $color-primary;
+  color: $color-quaternary;
   text-transform: uppercase;
 
   @include mq($from: tablet) {
