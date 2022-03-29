@@ -189,9 +189,9 @@
   cursor: pointer;
   height: 2.75rem;
   width: 2.75rem;
-  background: transparent;
-  border: 1px solid $color-tertiary;
+  background: linear-gradient(180deg, darken($color-secondary, 5%), $color-secondary 10.42%, darken($color-secondary, 10%) 97.4%);
   border-radius: 4px;
+  border: 1px solid lighten($color-tertiary, 10%);
 
   &__icon {
     height: 1.125rem;

@@ -246,7 +246,7 @@
   width: fit-content;
   background: linear-gradient(180deg, darken($color-secondary, 5%), $color-secondary 10.42%, darken($color-secondary, 10%) 97.4%);
   color: $color-primary;
-  border: 1px solid $color-tertiary;
+  border: 1px solid lighten($color-tertiary, 10%);
   border-radius: 0.25rem;
   font-family: $font-button;
   font-size: 0.75rem;

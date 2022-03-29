@@ -386,7 +386,7 @@
   "checkout": {
     "unavailable": "No hay ventanas disponibles para entrega y recogida en la tienda, vuelva a consultar más tarde ya que se lanzan nuevas ventanas todos los días. ¡Gracias por su paciencia y apoyo!",
     "price_notice": "Tenga en cuenta que muchos de los productos que vendemos tienen un peso variable y su tarjeta se autorizará temporalmente por un monto superior al total de su carrito anterior. Una vez que seleccionemos los productos que se enviarán, su tarjeta de crédito solo se cargará por el peso correcto de los artículos recogidos.",
-    "login_title": "Inicia sesión en meatme",
+    "login_title": "Inicia sesión en Wild Fork",
     "login_subtitle": "Inicie sesión para un pago más rápido.",
     "register_title": "Registrarse",
     "register_subtitle": "¡Obtén ofertas exclusivas, recetas y más!",
@@ -783,7 +783,7 @@
       "unlimited_html": "<strong>¡Suscríbase para obtener una entrega rápida, ilimitada y GRATUITA!<\/strong><br> La suscripción anual ilimitada de Meat Me se mostrará en su carrito y se agregarán <strong>$29<\/strong> a su pago total."
     },
     "welcome": {
-      "title": "Bienvenido a meatme",
+      "title": "Bienvenido a Wild Fork!",
       "subtitle": "¡Disfruta de productos de calidad a precios increíbles!",
       "benefits": "Conoce los beneficios"
     },
@@ -1044,7 +1044,7 @@
     "placeholder": "Ingrese el código postal de entrega",
     "continue": "Continuar",
     "welcome": {
-      "title": "Bienvenido a meatme",
+      "title": "Bienvenido a Wild Fork",
       "message": "Entregamos en CDMX y área metropolitana. Ingresa tu Código Postal para confirmar si llegamos a tu zona.",
       "zip": "Ingresa el código postal para entrega",
       "primary_action": "Continuar",
