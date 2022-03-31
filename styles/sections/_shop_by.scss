@@ -4,6 +4,7 @@
 
 .shop-by {
   position: relative;
+  background: $color-secondary;
   padding: 0.625rem 0.875rem;
   font-family: $font-heading;
   overflow-x: auto;
@@ -72,7 +73,7 @@
   border-radius: 50%;
   box-sizing: content-box;
   display: inline-block;
-  fill: $color-quinary;
+  fill: $color-secondary;
   height: 2rem;
   margin: 0 0 0.6em;
   padding: 0.5em;

@@ -4,8 +4,8 @@
 .quick-add__atc--secondary,
 .quick-add__lm {
   @include button;
-  background: $color-secondary;
-  border: 1px solid $color-secondary;
+  background: linear-gradient(180deg, $color-quinary, $color-primary 6.25%, darken($color-primary, 20%));
+  border-radius: 5px;
   box-shadow: 0 4px 4px rgba($color-secondary, 0.1);
   min-height: 34px;
   padding-top: 0.5em;
@@ -24,16 +24,13 @@
 
 .quick-add__atc--secondary,
 .quick-add__lm {
-  background: $color-quinary;
-  border: 1px solid $color-secondary;
-  color: $color-secondary;
-
+  &,
   &:hover,
   &:focus,
   &:active {
-    background: $color-secondary;
-    border: 1px solid $color-secondary;
-    color: $color-quinary;
+    background: linear-gradient(180deg, darken($color-secondary, 5%), $color-secondary 10.42%, darken($color-secondary, 10%) 97.4%);
+    border: 1px solid lighten($color-tertiary, 10%);
+    color: $color-primary;
   }
 
   @include mq($from: tablet) {

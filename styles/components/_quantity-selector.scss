@@ -9,8 +9,9 @@
 
   &__input {
     -moz-appearance: textfield; /* stylelint-disable-line property-no-vendor-prefix */
-    border: none;
-    height: 31px;
+    border: solid $color-tertiary;
+    border-width: 1px 0;
+    height: 30px;
     margin: 0;
     min-width: auto;
     padding: 0.3125rem;
@@ -29,8 +30,6 @@
   &__button {
     @include buttonReset;
     position: relative;
-    background-color: $color-quinary;
-    border-radius: 1rem;
     height: 1.875rem;
     margin: 0;
     min-width: 0;
@@ -52,10 +51,6 @@
     }
 
     @include clickable;
-
-    &:hover {
-      background-color: $color-quinary;
-    }
 
     &--down {
       &::before {
@@ -127,13 +122,15 @@
 .quantity-selector--small {
   .quantity-selector__input {
     @include mq($from: tablet-w) {
-      height: 31px;
+      height: 32px;
       padding: 0.3125rem;
       width: 35px;
     }
   }
 
   .quantity-selector__button {
+    background: transparent;
+
     @include mq($from: tablet-w) {
       height: 2rem;
       width: 2rem;
@@ -163,17 +160,18 @@
 
 .quantity-selector--new {
   .quantity-selector__button {
-    background: transparent;
-    border: 2px solid darken($color-tertiary, 10%);
-    border-radius: 50%;
+    background: linear-gradient(180deg, $color-quinary, $color-primary 6.25%, darken($color-primary, 20%));
+    border-radius: 4px;
+    border: 0;
+    transition: background 0.2s;
 
     &::before,
     &::after {
-      background-color: darken($color-tertiary, 10%);
+      background-color: $color-secondary;
     }
   }
 
   .quantity-selector__input {
-    box-shadow: none;
+    border: none;
   }
 }

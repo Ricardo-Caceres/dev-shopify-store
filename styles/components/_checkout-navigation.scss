@@ -48,7 +48,7 @@
   text-transform: inherit;
 
   .checkout-steps__step--current & {
-    border-top-color: $color-secondary;
+    border-top-color: $color-quaternary;
   }
 
   .checkout-steps__step--completed & {

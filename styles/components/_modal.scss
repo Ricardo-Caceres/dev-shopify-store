@@ -50,7 +50,7 @@
   }
 
   &__content {
-    background-color: $color-quinary;
+    background-color: $color-secondary;
     box-shadow: 0 2px 20px 10px $color-tertiary;
 
     @include mq($until: tablet-w) {
