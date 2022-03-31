@@ -50,7 +50,7 @@
 {%- assign rk_lang_directions = rk_settings.rk_lang_directions | default: 'Directions' -%}
 {%- assign rk_lang_ingredients = rk_settings.rk_lang_ingredients | default: 'Ingredients' -%}
 {%- assign rk_lang_category = rk_settings.rk_lang_category | default: 'Category' -%}
-{%- assign rk_lang_serving = rk_settings.rk_lang_serving | default: 'Servings' -%}   
+{%- assign rk_lang_serving = rk_settings.rk_lang_serving | default: 'Servings' -%}
 {%- assign rk_lang_prep_time = rk_settings.rk_lang_prep_time | default: 'Prep Time' -%}
 {%- assign rk_lang_cook_time = rk_settings.rk_lang_cook_time | default: 'Cook Time' -%}
 {%- assign rk_lang_author = rk_settings.rk_lang_author | default: 'Author: ' -%}
@@ -133,8 +133,8 @@
 {% assign attr = 'type="application/ld+json"' %}
 <script {{ attr }}>
   {
-    "@context": "https://schema.org/", 
-    "@type": "Recipe", 
+    "@context": "https://schema.org/",
+    "@type": "Recipe",
     "name": "{{- rk_mf.recipe_title | escape -}}",
     "image": [
       "{{- rk_16_9_recipe_image -}}",
@@ -155,7 +155,7 @@
     "cookTime": "{{- rk_mf.iso_cook_time -}}",
     "prepTime": "{{- rk_mf.iso_prep_time -}}",
     "totalTime": "{{- rk_mf.iso_total_time -}}",
-    "recipeCategory": "{{- rk_mf.recipe_category | escape -}}",  
+    "recipeCategory": "{{- rk_mf.recipe_category | escape -}}",
     "recipeIngredient": [
       {%- capture process_ingredients -%}
         {%- for ingredient in rk_mf.recipe_ingredients -%}
@@ -196,12 +196,12 @@
         ,"{{- nutrition_field.value -}}": "{{ nutrition_field.content }}"
       {%- endfor -%}
     },
-    "recipeCuisine": "{{- rk_mf.recipe_cuisine | strip_html | escape -}}" 
+    "recipeCuisine": "{{- rk_mf.recipe_cuisine | strip_html | escape -}}"
     {%- if rk_mf.enable_rating == true or rk_mf.enable_rating == 'true' -%}
     ,
     "aggregateRating": {
       "@type": "AggregateRating",
-      "ratingValue": "{{- current_rating | default: '5' -}}", 
+      "ratingValue": "{{- current_rating | default: '5' -}}",
       "bestRating": "5",
       "worstRating": "1",
       "ratingCount": "{{ rating_count | default: '1' }}"
@@ -214,9 +214,9 @@
       "name": "{{- rk_mf.recipe_title | escape -}}",
       "description": "{{- rk_mf.recipe_description | strip_html | escape -}}",
       "thumbnailUrl": "{{- rk_16_9_recipe_image -}}",
-      "uploadDate": "{{- rk_mf.recipe_date -}}", 
+      "uploadDate": "{{- rk_mf.recipe_date -}}",
       "contentUrl": "{{- rk_mf.recipe_video -}}"
-    }  
+    }
     {%- endif -%}
   }
 </script>
@@ -239,7 +239,7 @@
           {% assign product_handle = ingredient.selected_product.handle %}
           {% assign ingredient_product = all_products[product_handle] %}
           {% assign selected_variant_variant_length = ingredient.selected_product.variants_length | plus: 0 %}
-        
+
           {% if selected_variant_variant_length == 1 %}
             {% assign split_variant_id = ingredient.selected_product.variants[0].id | split:'/' %}
             {% assign single_variant_id = split_variant_id[4] | plus: 0 %}
@@ -247,7 +247,7 @@
               {% if variant.id == single_variant_id %}
                 {% assign default_variant = variant %}
                 {% break %}
-              {% endif %} 
+              {% endif %}
             {% endfor %}
           {% else %}
             {% assign default_variant = ingredient_product.first_available_variant %}
@@ -263,7 +263,7 @@
                     {%- assign variant_id = item.variant_id -%}
                     {%- break -%}
                 {% endif %}
-            {% endfor %} 
+            {% endfor %}
           {% endfor %}
 
           {%- if rk_settings.enable_atc == true and default_variant.available -%}
@@ -371,16 +371,16 @@
                       </button>
                     {%- endif -%}
                   {% endif %}
-                </div>            
+                </div>
               </li>
                 {%- else -%}
               <li>
-                {{ ingredient.ingredient }}                  
+                {{ ingredient.ingredient }}
               </li>
             {%- endif -%}
           {%- else -%}
             <li>
-              {{- ingredient.ingredient -}} 
+              {{- ingredient.ingredient -}}
             </li>
           {%- endif -%}
       {%- endif -%}
@@ -391,7 +391,7 @@
       <a id="rk_cart_btn" class="rk_cart_btn rk_print_hide" href="/cart">
         {{- rk_lang_cart | append: ' (1)' | replace: '1', cart.item_count -}}
       </a>
-      <a id="rk_checkout_btn" class="rk_checkout_btn rk_print_hide" href="/pages/pre-checkout">
+      <a id="rk_checkout_btn" class="rk_checkout_btn rk_print_hide" href="/pages/checkout">
         {{- rk_lang_checkout -}}
       </a>
     </div>
@@ -421,7 +421,7 @@
 {%- capture rk_nutrition_capture -%}
   <p>
     {%- if rk_mf.recipe_calories != blank -%}
-      <b>{{- rk_lang_calories -}}</b> {{ rk_mf.recipe_calories }}, 
+      <b>{{- rk_lang_calories -}}</b> {{ rk_mf.recipe_calories }},
     {%- endif -%}
     {%- for nutrition_field in rk_mf.nutrition_data -%}
       {% case nutrition_field.title %}
@@ -587,7 +587,7 @@ End Facebook Sharing Schema
                       {%- endif -%}
                     </div>
 
-                  {%- endif -%} 
+                  {%- endif -%}
                 </div>
               </div>
               {%- if rk_mf.recipe_image != blank -%}
@@ -600,7 +600,7 @@ End Facebook Sharing Schema
           <span class="rk_hr"></span>
           <div class="rk_body rk_grid">
             <div class="rk_ingredients rk_column rk_column_third">
-              <h2 class="rk_column_heading">{{- rk_lang_ingredients -}}</h2>              
+              <h2 class="rk_column_heading">{{- rk_lang_ingredients -}}</h2>
               {{- rk_ingredient_capture -}}
             </div>
             <div class="rk_directions rk_column">
@@ -640,7 +640,7 @@ End Facebook Sharing Schema
     <div id="rk_design" class="rk_modern rk_modern_vertical" style="display: none;">
       <div class="rk_container">
         <div class="rk_card">
-          <div class="rk_header"> 
+          <div class="rk_header">
             <div class="rk_grid">
               <div class="rk_column rk_primary">
                 <h1 class="rk_heading">{{- rk_mf.recipe_title -}}</h1>
@@ -778,10 +778,10 @@ End Facebook Sharing Schema
   {%- endif -%}
 
   {%- if recipe_design == 'rk_sunny' -%}
-    <div id="rk_design" class="rk_sunny"> 
+    <div id="rk_design" class="rk_sunny">
       <div class="rk_container">
         <div class="article">
-          <section class="article__header product-slider-wrapper js-scroll-reveal"> 
+          <section class="article__header product-slider-wrapper js-scroll-reveal">
               <div class="product-shop">
                   <div class="product-shop__gallery">
                       <div class="product-gallery">
@@ -805,7 +805,7 @@ End Facebook Sharing Schema
                           </p>
                       </div>
                   </div>
-              </div>  
+              </div>
           </section>
           <section class="article__recipe">
               <div class="article__ingredients js-serving-toggle">
@@ -848,7 +848,7 @@ End Facebook Sharing Schema
     rfc_button.addEventListener('click', rk_remove_from_cart);
   });
   var _0x2cb1=['removeAttribute','innerText','innerHTML','xmlhttprequest','2833TAypJe','rk_cart_btn','is_in_cart','tagName','/cart/add.js','353439LhHBaG','dispatchEvent','toggle','nextElementSibling','13798FOedzC','addEventListener','data-info','\x20-\x20','json','setAttribute','parentElement','/cart.js','selectedIndex','30DebcZl','removeEventListener','quantity','className','Sold\x20Out','POST','946514EFMpmi','data-price','rk_rfc_btn','getElementById','199WgDSdW','same-origin','disabled','14AZoJXE','click','target','3VmUByL','classList','item_count','catch','data-id','value','stringify','getAttribute','rk_checkout_div','88OicMhy','rk_cart_event','405586FmSduM','remove','data-tip','21529Jntjml','show_checkout_div','then','previousElementSibling','88862UsIPDj','replace','GET'];var _0xc9b7=function(_0x3ec598,_0x3d7bb1){_0x3ec598=_0x3ec598-0x105;var _0x2cb166=_0x2cb1[_0x3ec598];return _0x2cb166;};(function(_0x384274,_0x43c753){var _0x4f8631=_0xc9b7;while(!![]){try{var _0x3bfcdc=-parseInt(_0x4f8631(0x13f))*parseInt(_0x4f8631(0x10f))+parseInt(_0x4f8631(0x135))+parseInt(_0x4f8631(0x122))+parseInt(_0x4f8631(0x11d))*-parseInt(_0x4f8631(0x139))+-parseInt(_0x4f8631(0x126))*parseInt(_0x4f8631(0x10d))+parseInt(_0x4f8631(0x112))*-parseInt(_0x4f8631(0x13c))+-parseInt(_0x4f8631(0x116))*-parseInt(_0x4f8631(0x12f));if(_0x3bfcdc===_0x43c753)break;else _0x384274['push'](_0x384274['shift']());}catch(_0x4d5643){_0x384274['push'](_0x384274['shift']());}}}(_0x2cb1,0xa37da));function rk_select_function(_0x35f636){var _0x299b8e=_0xc9b7,_0x4f564b=_0x35f636['target'],_0x2165b2=_0x4f564b['options'][_0x4f564b[_0x299b8e(0x12e)]],_0x1dc356=_0x2165b2[_0x299b8e(0x109)],_0x4ded39=_0x2165b2[_0x299b8e(0x10b)]('data-parent-title'),_0x2d3eb7=_0x2165b2[_0x299b8e(0x10b)]('data-variant-title'),_0x4a4fef=_0x2165b2['getAttribute'](_0x299b8e(0x136)),_0x57e455=_0x2165b2[_0x299b8e(0x10b)]('data-available');if(_0x57e455){var _0x4475c5=_0x4ded39+_0x299b8e(0x129)+_0x2d3eb7+'\x20∙\x20'+_0x4a4fef;_0x4f564b['nextElementSibling'][_0x299b8e(0x12b)](_0x299b8e(0x111),_0x4475c5),_0x4f564b[_0x299b8e(0x125)][_0x299b8e(0x12b)](_0x299b8e(0x108),_0x1dc356);}else _0x4f564b[_0x299b8e(0x125)][_0x299b8e(0x12b)](_0x299b8e(0x111),_0x299b8e(0x133)),_0x4f564b[_0x299b8e(0x125)][_0x299b8e(0x13b)]=!![];};function rk_add_to_cart(_0x1ffb2e){var _0x36a34c=_0xc9b7,_0x4469ef=_0x1ffb2e['target'],_0x3ee193=0x1,_0x38131e=_0x4469ef[_0x36a34c(0x10b)](_0x36a34c(0x108)),_0x55c676={'id':_0x38131e,'quantity':_0x3ee193};fetch(_0x36a34c(0x121),{'body':JSON['stringify'](_0x55c676),'credentials':_0x36a34c(0x13a),'headers':{'Content-Type':'application/json','X-Requested-With':_0x36a34c(0x11c)},'method':_0x36a34c(0x134)})[_0x36a34c(0x114)](function(_0x2806fe){return _0x2806fe['json']();})[_0x36a34c(0x114)](function(_0x5d257b){var _0x21204f=_0x36a34c;_0x4469ef[_0x21204f(0x11b)]=rk_lang_added,_0x4469ef[_0x21204f(0x115)]&&_0x4469ef[_0x21204f(0x115)][_0x21204f(0x120)]!='SELECT'?_0x4469ef['previousElementSibling'][_0x21204f(0x105)][_0x21204f(0x124)](_0x21204f(0x11f)):_0x4469ef[_0x21204f(0x12c)][_0x21204f(0x115)][_0x21204f(0x105)][_0x21204f(0x124)](_0x21204f(0x11f)),rk_get_cart(),setTimeout(()=>{var _0x2ed195=_0x21204f;_0x4469ef['innerText']=rk_lang_quantity[_0x2ed195(0x117)](_0x2ed195(0x131),_0x3ee193),_0x4469ef['className']=_0x2ed195(0x137),_0x4469ef[_0x2ed195(0x12b)](_0x2ed195(0x128),_0x4469ef[_0x2ed195(0x10b)](_0x2ed195(0x111))),_0x4469ef[_0x2ed195(0x119)](_0x2ed195(0x111)),_0x4469ef[_0x2ed195(0x130)](_0x2ed195(0x13d),rk_add_to_cart),_0x4469ef['addEventListener']('click',rk_remove_from_cart);},0x5dc);})['catch'](function(_0x19b94a){console['error'](_0x19b94a);});};function rk_remove_from_cart(_0x1da87c){var _0x3d2520=_0xc9b7,_0x31b044=_0x1da87c[_0x3d2520(0x13e)],_0x5eea1b=0x0,_0x317306=_0x31b044[_0x3d2520(0x10b)](_0x3d2520(0x108)),_0x5b92ea=_0x31b044[_0x3d2520(0x10b)](_0x3d2520(0x128)),_0x17f5fe={'id':_0x317306,'quantity':_0x5eea1b};fetch('/cart/change.js',{'body':JSON[_0x3d2520(0x10a)](_0x17f5fe),'credentials':_0x3d2520(0x13a),'headers':{'Content-Type':'application/json','X-Requested-With':_0x3d2520(0x11c)},'method':_0x3d2520(0x134)})[_0x3d2520(0x114)](function(_0x4b5da4){var _0x22da40=_0x3d2520;return _0x4b5da4[_0x22da40(0x12a)]();})['then'](function(_0x2448b2){var _0x552f81=_0x3d2520;_0x31b044[_0x552f81(0x11b)]=rk_lang_removed,_0x31b044[_0x552f81(0x115)]&&_0x31b044['previousElementSibling'][_0x552f81(0x120)]!='SELECT'?_0x31b044[_0x552f81(0x115)][_0x552f81(0x105)][_0x552f81(0x124)](_0x552f81(0x11f)):_0x31b044['parentElement'][_0x552f81(0x115)]['classList'][_0x552f81(0x124)]('is_in_cart'),rk_get_cart(),setTimeout(()=>{var _0x4cb525=_0x552f81;_0x31b044['innerHTML']=rk_lang_atc,_0x31b044[_0x4cb525(0x132)]='rk_atc_btn',_0x31b044[_0x4cb525(0x12b)](_0x4cb525(0x111),_0x5b92ea),_0x31b044[_0x4cb525(0x130)](_0x4cb525(0x13d),rk_remove_from_cart),_0x31b044[_0x4cb525(0x127)](_0x4cb525(0x13d),rk_add_to_cart);},0x5dc);})[_0x3d2520(0x107)](function(_0x354a2e){console['error'](_0x354a2e);});}function rk_get_cart(){var _0x34315e=_0xc9b7;fetch(_0x34315e(0x12d),{'credentials':_0x34315e(0x13a),'headers':{'Content-Type':'application/json','X-Requested-With':_0x34315e(0x11c)},'method':_0x34315e(0x118)})[_0x34315e(0x114)](function(_0x378be1){var _0x588de4=_0x34315e;return _0x378be1[_0x588de4(0x12a)]();})['then'](function(_0x3da5e8){var _0x16c0f5=_0x34315e,_0x5028a8=_0x3da5e8,_0x1e5d07=new CustomEvent(_0x16c0f5(0x10e),{'detail':{'cart':_0x5028a8}});document[_0x16c0f5(0x123)](_0x1e5d07),_0x5028a8[_0x16c0f5(0x106)]>0x0?(document[_0x16c0f5(0x138)](_0x16c0f5(0x10c))[_0x16c0f5(0x105)]['add'](_0x16c0f5(0x113)),document[_0x16c0f5(0x138)](_0x16c0f5(0x11e))[_0x16c0f5(0x11a)]=document['getElementById'](_0x16c0f5(0x11e))[_0x16c0f5(0x11a)][_0x16c0f5(0x117)](/[0-9]+/,_0x5028a8[_0x16c0f5(0x106)])):document[_0x16c0f5(0x138)]('rk_checkout_div')[_0x16c0f5(0x105)][_0x16c0f5(0x110)](_0x16c0f5(0x113));})[_0x34315e(0x107)](function(_0x360a37){console['error'](_0x360a37);});}
-  
+
   function rk_print_function(){setTimeout(function(){var parent_div=document.getElementById('rk_parent');PrintElements.print([parent_div])},250)};
   var PrintElements=(function(){"use strict";var hideFromPrintClass="pe-no-print";var preservePrintClass="pe-preserve-print";var preserveAncestorClass="pe-preserve-ancestor";var bodyElementName="BODY";var _hide=function(element){if(!element.classList.contains(preservePrintClass)){element.classList.add(hideFromPrintClass)}};var _preserve=function(element,isStartingElement){element.classList.remove(hideFromPrintClass);element.classList.add(preservePrintClass);if(!isStartingElement){element.classList.add(preserveAncestorClass)}};var _clean=function(element){element.classList.remove(hideFromPrintClass);element.classList.remove(preservePrintClass);element.classList.remove(preserveAncestorClass)};var _walkSiblings=function(element,callback){var sibling=element.previousElementSibling;while(sibling){callback(sibling);sibling=sibling.previousElementSibling}sibling=element.nextElementSibling;while(sibling){callback(sibling);sibling=sibling.nextElementSibling}};var _attachPrintClasses=function(element,isStartingElement){_preserve(element,isStartingElement);_walkSiblings(element,_hide)};var _cleanup=function(element,isStartingElement){_clean(element);_walkSiblings(element,_clean)};var _walkTree=function(element,callback){var currentElement=element;callback(currentElement,true);currentElement=currentElement.parentElement;while(currentElement&&currentElement.nodeName!==bodyElementName){callback(currentElement,false);currentElement=currentElement.parentElement}};var _print=function(elements){for(var i=0;i<elements.length;i+=1){_walkTree(elements[i],_attachPrintClasses)}window.print();for(i=0;i<elements.length;i+=1){_walkTree(elements[i],_cleanup)}};return{print:_print}})();
 
@@ -879,12 +879,12 @@ End Facebook Sharing Schema
       border: none !important;
     }
   </style>
-{%- endif -%} 
+{%- endif -%}
 {%- if rk_settings.custom_css != blank -%}
   <style>
     {{ rk_settings.custom_css }}
   </style>
-{%- endif -%} 
+{%- endif -%}
 {% comment %}
   End CSS overwriting
 {% endcomment %}

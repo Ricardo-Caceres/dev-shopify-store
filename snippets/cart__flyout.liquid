@@ -43,7 +43,7 @@
     </div>
 
     <div class="cart-flyout__footer" v-if="cart.item_count > 0">
-      <a class="cart-flyout__footer-button action" href="/pages/pre-checkout" v-if="canCheckout && locationServed">{{ 'cart.general.checkout' | t }}</a>
+      <a class="cart-flyout__footer-button action" href="/pages/checkout" v-if="canCheckout && locationServed">{{ 'cart.general.checkout' | t }}</a>
       <div class="cart-flyout__subscription-error" v-else-if="!locationServed">
         {{ 'cart.general.location_error' | t }}
       </div>

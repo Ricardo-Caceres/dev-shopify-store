@@ -45,7 +45,7 @@ Objects Referenced:
         <button type="submit" name="update" id="{{ form_id }}-Update" class="action action--secondary" v-if="false" v-cloak>
           {{- 'cart.general.update' | t -}}
         </button>
-        <a href="/pages/pre-checkout" id="{{ form_id }}-Checkout" class="action" v-if="canCheckout && locationServed">
+        <a href="/pages/checkout" id="{{ form_id }}-Checkout" class="action" v-if="canCheckout && locationServed">
           {{- 'cart.general.checkout' | t -}}
         </a>
         <div class="cart__subscription-error" v-else-if="!locationServed">
