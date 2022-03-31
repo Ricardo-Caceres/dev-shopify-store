@@ -18,7 +18,7 @@
     flex: 0 0 $headerMobileHeight;
     padding: 0 1rem;
     border-bottom: solid 1px $color-tertiary;
-    background-color: $color-quinary;
+    background-color: $color-secondary;
     order: 1;
   }
 
@@ -68,12 +68,12 @@
       width: 37px;
 
       svg {
-        fill: $color-secondary;
+        fill: $color-quaternary;
       }
 
       &::before {
         content: attr(data-count);
-        color: $color-quinary;
+        color: $color-secondary;
         font-size: 0.625rem;
         left: 50%;
         position: absolute;
@@ -117,7 +117,7 @@
   }
 
   &__content {
-    background-color: $color-quinary;
+    background-color: $color-secondary;
     display: flex;
     flex-direction: column;
     height: 100vh;
@@ -203,10 +203,6 @@
       @include mq($from: tablet-w) {
         font-size: 1rem;
         padding: 1.125rem 0.9375rem;
-      }
-
-      &:hover {
-        color: $color-quinary;
       }
     }
   }

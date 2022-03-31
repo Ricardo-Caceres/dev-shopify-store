@@ -29,7 +29,7 @@
 
   .search-facet--open &,
   .search-facet--active & {
-    color: $color-secondary;
+    color: $color-quaternary;
   }
 }
 
@@ -93,7 +93,7 @@
     transform: rotateZ(180deg);
 
     path { /* stylelint-disable-line selector-max-combinators */
-      stroke: $color-secondary;
+      stroke: $color-quaternary;
     }
   }
 }
@@ -105,7 +105,7 @@
     top: 100%;
     left: 0;
     width: 100%;
-    background: $color-quinary;
+    background: $color-secondary;
 
     .search-facet--open & { // Make opening dropdowns appear infront of closing ones
       z-index: 2;
@@ -166,11 +166,10 @@
     position: absolute;
     top: 50%;
     left: 8px;
-    width: 1.25rem;
-    height: 1.25rem;
-    border: 1px solid black;
-    border-radius: 5px;
+    width: 1rem;
+    height: 1rem;
     transform: translateY(-50%);
+    background: $color-tertiary;
 
     @include mq($from: tablet-w) {
       left: 0.5rem;
@@ -185,25 +184,19 @@
 
 .search-facet__input:checked + .search-facet__label {
   &::before { /* stylelint-disable-line selector-max-specificity */
-    border-color: $color-tertiary;
-    width: 1.25rem;
-    height: 1.25rem;
+    background: $color-primary;
   }
 
   &::after { /* stylelint-disable-line selector-max-specificity */
     content: '';
-    left: 0.95rem;
+    left: 0.81rem;
     position: absolute;
     top: 0.7rem;
-    height: 0.9rem;
-    width: 0.4rem;
-    border: solid $color-primary;
+    height: 0.75rem;
+    width: 0.35rem;
+    border: solid $color-secondary;
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
-
-    @include mq($from: tablet-w) {
-      top: 0.625rem;
-    }
   }
 }
 
@@ -220,5 +213,5 @@
 
 .search-facet__input:checked + .search-facet__sort-label {
   font-weight: 500;
-  color: $color-secondary;
+  color: $color-quaternary;
 }

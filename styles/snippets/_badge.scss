@@ -6,7 +6,7 @@
   border-radius: 50%;
   border-top-right-radius: 0;
   background-color: $color-primary;
-  color: $color-quinary;
+  color: $color-secondary;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -73,7 +73,7 @@
     border-radius: 0;
     height: 2rem;
     width: 6rem;
-    background-color: $color-secondary;
+    background-color: $color-quaternary;
 
     @include mq($from: tablet) {
       .badge__name {

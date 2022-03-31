@@ -34,7 +34,7 @@
     }
 
     path { /* stylelint-disable-line selector-max-combinators */
-      stroke: $color-secondary;
+      stroke: $color-quaternary;
     }
   }
 }
@@ -43,7 +43,7 @@
   margin: 0;
   font-size: 1.125rem;
   line-height: 1.33;
-  color: $color-secondary;
+  color: $color-quaternary;
   display: flex;
   align-items: center;
 
@@ -61,15 +61,20 @@
   @include buttonReset;
   display: flex;
   align-items: center;
-  border: 1px solid $color-primary;
   border-radius: 4px;
   font-size: 0.75rem;
   padding: 0 18px 0 9px;
 
+  &,
+  &:hover {
+    border: 1px solid $color-primary;
+  }
+
   // Active state only enabled on mobile
   @include mq($until: tablet-w) {
-    &--active {
-      color: $color-secondary;
+    &--active,
+    &--active:hover {
+      color: $color-quaternary;
     }
   }
 

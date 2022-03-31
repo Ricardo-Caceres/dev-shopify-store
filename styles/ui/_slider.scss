@@ -23,8 +23,8 @@
   }
 
   &--light {
-    color: $color-quinary;
-    fill: $color-quinary;
+    color: $color-secondary;
+    fill: $color-secondary;
   }
 }
 
@@ -85,8 +85,8 @@
 }
 
 .slider__dot {
-  background-color: $color-quaternary;
-  border: solid 1px $color-quinary;
+  background-color: $color-tertiary;
+  border: solid 1px $color-secondary;
   border-radius: 50%;
   height: 1.4rem;
   margin: 0.5rem;
@@ -96,7 +96,7 @@
   width: 1.4rem;
 
   &.tns-nav-active {
-    background-color: $color-secondary;
+    background-color: $color-quaternary;
   }
 }
 

@@ -17,7 +17,11 @@ export default [
   ['min_weight', 0],
   ['net_weight', 0],
   ['named_tags', ''],
-  ['product_set', null],
+  ['product_set', ({ selected_or_first_available_variant: variant }) => {
+    const { bundle_product_ids: productSet } = variant.meta?.wildfox || {};
+
+    return productSet ? JSON.parse(productSet) : null;
+  }],
   ['is_bundle', false],
   ['subtitle', ''],
   ['reviews_average', 0],

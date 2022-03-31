@@ -54,7 +54,7 @@
   &,
   &:hover,
   &:visited {
-    color: $color-quinary;
+    color: $color-primary;
   }
 
   @include mq($from: laptop) {
@@ -65,7 +65,7 @@
   svg {
     height: 1.5625rem;
     width: 1.5625rem;
-    fill: $color-quinary;
+    fill: $color-primary;
 
     @include mq($from: laptop) {
       height: 1.875rem;
@@ -109,14 +109,14 @@
       right: -1.125rem;
 
       svg {
-        fill: darken($color-secondary, 20%);
+        fill: $color-quaternary;
         height: 2.3125rem;
         width: 2.3125rem;
       }
 
       &::before {
         content: attr(data-count);
-        color: $color-quinary;
+        color: $color-secondary;
         font-weight: 400;
         font-size: 0.625rem;
         font-style: normal;

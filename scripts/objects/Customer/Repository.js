@@ -85,7 +85,7 @@ const setFavorites = (favorites) => {
     content: favorites.join(','),
   };
   singleton.favorites = favorites;
-  return axios.post('/apps/wildfox/customer_metafield', data);
+  return axios.post('/apps/meat-me/customer_metafield', data);
 };
 
 /**

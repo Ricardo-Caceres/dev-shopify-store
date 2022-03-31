@@ -2,7 +2,7 @@
 
 .modal--trade-area {
   .modal__content {
-    background: $color-quinary;
+    background: $color-secondary;
     position: relative;
     padding: 1.5rem;
     width: 90%;
@@ -59,7 +59,7 @@
   }
 
   &__zip {
-    background-color: $color-quinary;
+    background-color: $color-secondary;
     border: solid 1px $color-tertiary;
     border-radius: 0;
     display: block;

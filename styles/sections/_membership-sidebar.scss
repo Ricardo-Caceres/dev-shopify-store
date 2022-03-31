@@ -27,17 +27,17 @@
     }
 
     path {
-      stroke: $color-primary;
+      stroke: $color-secondary;
 
       @include mq($from: tablet-w) {
-        stroke: $color-quinary;
+        stroke: $color-secondary;
       }
 
       &:not([fill='none']) {
-        fill: $color-primary;
+        fill: $color-secondary;
 
         @include mq($from: tablet-w) {
-          fill: $color-quinary;
+          fill: $color-secondary;
         }
       }
     }
