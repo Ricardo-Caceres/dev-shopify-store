@@ -29,7 +29,7 @@
           <div class="item-image">
             <img
               v-if="item.image"
-              :src="item.image"
+              :src="$options.filters.img_url(item.image, '144x144_crop_center')"
               :alt="item.product.title"
             />
             <span v-else>
@@ -47,7 +47,7 @@
     <div class="inventory-problems__controls">
       <button
         type="button"
-        class="action action--primary action--primary--ghost"
+        class="action action--secondary"
         @click="confirm"
       >
         <span v-if="fulfillmentType === 'in_store_pickup'" v-text="$t('checkout.validation.pickup.remove')"></span>

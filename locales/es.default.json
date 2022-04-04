@@ -530,6 +530,22 @@
         "action": "Continuar con cargo de envío"
       }
     },
+    "validation": {
+      "unavailable": "¡Oh, no! Parece que este artículo está temporalmente agotado | ¡Oh, no! Parece que estos artículos están temporalmente agotados",
+      "removal": "Si desea continuar, eliminaremos estos artículos de su pedido.",
+      "pickup": {
+        "ineligible": "El siguiente artículo no es elegible para retiro",
+        "deliver": "¡Entregue su pedido en su lugar de forma gratuita!",
+        "warning": "Si elige esta tienda de recogida, se eliminarán los artículos de su pedido.",
+        "remove": "Quitar artículos y recoger en esta tienda",
+        "store": "Elige otra tienda"
+      },
+      "delivery": {
+        "ineligible": "El código postal {zipcode} no es elegible para Wild Fork Unlimited",
+        "remove": "Retire artículos y envíelos al código postal {zipcode}",
+        "zipcode": "Usar un código postal diferente"
+      }
+    },
     "summary": {
       "heading": "Resumen del pedido",
       "show_summary": "Mostrar resumen",
