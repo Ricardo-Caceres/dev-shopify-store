@@ -72,9 +72,9 @@
   &--overstock-price {
     position: static;
     border-radius: 0;
-    height: 2rem;
-    width: 6rem;
-    background-color: $color-quaternary;
+    height: 1.5rem;
+    margin-top: 0.6rem;
+    width: fit-content;
 
     .media-slider__wrapper & {
       position: absolute;
@@ -94,7 +94,7 @@
 
   &--new-product,
   &--previously-ordered {
-    background-color: $color-secondary;
+    background-color: $color-quaternary;
   }
 
   &--out-of-stock {
@@ -102,7 +102,7 @@
   }
 
   &--overstock-price {
-    background-color: $color-background-dark;
+    background-color: $color-primary;
   }
 
   &__name {
