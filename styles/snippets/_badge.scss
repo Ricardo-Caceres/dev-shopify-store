@@ -1,4 +1,7 @@
 .badge {
+  position: absolute;
+  top: 0;
+  right: 0;
   box-sizing: border-box;
   border-radius: 50%;
   border-top-right-radius: 0;
@@ -63,17 +66,43 @@
     background-color: #001e62;
   }
 
-  &--new-product {
-    left: 0;
+  &--new-product,
+  &--previously-ordered,
+  &--out-of-stock,
+  &--overstock-price {
+    position: static;
     border-radius: 0;
-    height: 2rem;
-    width: 6rem;
-    background-color: $color-quaternary;
+    height: 1.5rem;
+    margin-top: 0.6rem;
+    width: fit-content;
+
+    .media-slider__wrapper & {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      top: initial;
+      right: initial;
+      z-index: 10;
+    }
 
     @include mq($from: tablet) {
-      height: 2.5rem;
-      width: 7.8rem;
+      .badge__name {
+        font-size: 0.75rem;
+      }
     }
+  }
+
+  &--new-product,
+  &--previously-ordered {
+    background-color: $color-quaternary;
+  }
+
+  &--out-of-stock {
+    background-color: #32302d;
+  }
+
+  &--overstock-price {
+    background-color: $color-primary;
   }
 
   &__name {

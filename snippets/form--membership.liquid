@@ -23,7 +23,7 @@
     <legend class="membership-form__heading">{{ "membership_tiers.form.payment_group_title" | t }}</legend>
     <div class="membership-form__anchor">
       <button
-      role="navigation"
+      role="button"
       aria-labelledby="See Benefits"
       class="membership-form__anchor-btn"
       @click.prevent="navigateToBenefits"
@@ -42,6 +42,7 @@
           :name="option.name"
           v-model="planSelection"
           :disabled="option.disabled"
+          autocomplete="off"
         >
         <label :for="option.name" v-text="option.displayName"></label>
       </div>
@@ -59,7 +60,7 @@
 
   <div class="membership-form__actions">
       <button
-      role="submit"
+      aria-label="Submit Membership Form"
       @click.prevent="selectedPlan"
       class="action action--primary membership-form__submit-btn loadable"
       :class="[{ disabled: isWidgetDisabled }, { 'is-loading': loadingCheckout }]"

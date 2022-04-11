@@ -30,6 +30,11 @@ assign link_title = link_parts | first
 if link_parts.size > 1
   assign link_icon = link_parts | last
 endif
+assign link_type = link.type | remove: '_link'
+if link_type == "http"
+  assign link_type = "link"
+endif
+assign link_aria_label = link_title | append: " " | append: link_type
 
 assign footer_logos = 'afiliado-logo'
 -%}
@@ -38,7 +43,7 @@ assign footer_logos = 'afiliado-logo'
   {%- if link.url == '#' -%}
     <p class="link__title">
   {%- else -%}
-    <a href="{{ link.url }}" class="link__anchor">
+    <a href="{{ link.url }}" class="link__anchor" aria-label="{{ link_aria_label | capitalize }}">
   {%- endif -%}
     {%- if link_icon -%}
       {% if footer_logos contains link_icon %}

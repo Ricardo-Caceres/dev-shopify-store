@@ -79,7 +79,7 @@ endif
         </aside>
       {%- endif -%}
 
-      <main id="MainContent" class="layout__main">
+      <main id="MainContent" class="layout__main" aria-label="main content">
         {%- if is_customer_on_account -%}
           {% render 'account__sections' %}
         {%- else -%}
@@ -103,8 +103,6 @@ endif
   {% render 'vue-quantity-selector' %}
   {% render 'vue-account-link' %}
   {% render 'vue-account-section' %}
-  {% render 'vue-modal' %}
-  {% render 'vue-delivery-amount' %}
   {% render 'vue-pagination' %}
   <script type="text/x-template" id="product-tile">
     {% render 'vue-product-tile' %}

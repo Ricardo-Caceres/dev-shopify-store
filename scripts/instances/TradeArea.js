@@ -61,6 +61,9 @@ export default {
      */
     openTradeModal() {
       this.isModalOpen = true;
+      this.$nextTick(() => {
+        document.getElementById('zipcodeFormInput').focus();
+      });
       this.resetLocation();
     },
     openTradeSection() {

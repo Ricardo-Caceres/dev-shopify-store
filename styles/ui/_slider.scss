@@ -99,3 +99,11 @@
     background-color: $color-quaternary;
   }
 }
+
+.collection--customer {
+  .slider__dot {
+    height: 1rem;
+    margin: 0.25rem;
+    width: 1rem;
+  }
+}

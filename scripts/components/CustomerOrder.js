@@ -35,6 +35,9 @@ export default {
     isItemMembership(item) {
       return (MEMBERSHIP_HANDLES.includes(item.handle));
     },
+    isProductMembership(handle) {
+      return (MEMBERSHIP_HANDLES.includes(handle));
+    },
     getLatestItemPrice(itemId, defaultPrice) {
       const latestItem = this.orderItems.filter((item) => item.id === itemId);
       const itemExists = latestItem.length;

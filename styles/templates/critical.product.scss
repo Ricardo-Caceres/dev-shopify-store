@@ -1,4 +1,5 @@
 @import '../common';
+@import '../snippets/product__sticky_atc';
 @import '../snippets/badge';
 @import '../snippets/pricing';
 @import '../snippets/product__info';
@@ -6,9 +7,11 @@
 @import '../snippets/product__media';
 @import '../snippets/product__bundle';
 @import '../sections/product_recommendations';
-@import '../ui/sections';
 @import '../snippets/product__gallery';
-@import '../section/product__accordion';
+@import '../sections/product__accordion';
+@import '../snippets/breadcrumbs';
+@import '../ui/sections';
+@import '../ui/slider';
 
 .product__info-wrapper {
   max-width: 90rem;

@@ -246,6 +246,16 @@
         "type": "link_list",
         "id": "collection_navigation",
         "label": "Collection Navigation"
+      },
+      {
+        "type": "range",
+        "id": "previously_ordered_range_months",
+        "label": "Month Range for Previously Ordered Label",
+        "info": "Range is specific to the month, not to the day",
+        "min": 1,
+        "max": 48,
+        "step": 1,
+        "default": 12
       }
     ]
   },

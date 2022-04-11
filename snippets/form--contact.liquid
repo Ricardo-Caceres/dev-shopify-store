@@ -20,9 +20,11 @@ Objects Referenced:
     <label for="{{ field_id }}">{{ 'contact.form.f_name' | t }}</label>
     <input
       type="text"
-      name="contact[name]"
+      name="contact[first-name]"
       id="{{ field_id }}"
       value="{{ form.first_name | default: customer.first_name }}"
+      required
+      v-floating-label
     >
   </div>
 
@@ -31,9 +33,11 @@ Objects Referenced:
     <label for="{{ field_id }}">{{ 'contact.form.l_name' | t }}</label>
     <input
       type="text"
-      name="contact[name]"
+      name="contact[last-name]"
       id="{{ field_id }}"
       value="{{ form.last_name | default: customer.last_name }}"
+      required
+      v-floating-label
     >
   </div>
 
@@ -46,7 +50,62 @@ Objects Referenced:
       name="contact[email]"
       autocapitalize="off"
       value="{{ form.email | default: customer.email }}"
+      required
+      v-floating-label
     >
+  </div>
+
+  <div class="form__field form__field--text">
+    {% assign field_id = form_id | append: '-phone' %}
+    <label for="{{ field_id }}">{{ 'contact.form.phone' | t }}</label>
+    <input
+      type="tel"
+      name="contact[phone-number]"
+      id="{{ field_id }}"
+      value="{{ form.phone | default: customer.phone }}"
+      maxlength="14"
+      pattern="^((\(\d{3}\))|(\d{3})){1}[-\s]?\d{3}[-\s]?\d{4}$"
+      v-floating-label
+    >
+  </div>
+
+  <div class="form__field form__field--text">
+    {% assign field_id = form_id | append: '-order' %}
+    <label for="{{ field_id }}">{{ 'contact.form.order_number' | t }}</label>
+    <input
+      type="text"
+      name="contact[order-number]"
+      id="{{ field_id }}"
+      pattern="[0-9]*"
+      v-floating-label
+    >
+  </div>
+
+  <div class="form__field form__field--text">
+    {% assign field_id = form_id | append: '-reason' %}
+    <label for="{{ field_id }}">{{ 'contact.form.reason.label' | t }}</label>
+    <select
+      name="contact[reason]"
+      id="{{ field_id }}">
+        <option value="" disabled selected>{{ 'contact.form.reason.placeholder' | t }}</option>
+        <option value="{{ 'contact.form.reason.options.shipping' | t }}">{{ 'contact.form.reason.options.shipping' | t }}</option>
+        <option value="{{ 'contact.form.reason.options.box' | t }}">{{ 'contact.form.reason.options.box' | t }}</option>
+        <option value="{{ 'contact.form.reason.options.product' | t }}">{{ 'contact.form.reason.options.product' | t }}</option>
+        <option value="{{ 'contact.form.reason.options.missing_item' | t }}">{{ 'contact.form.reason.options.missing_item' | t }}</option>
+        <option value="{{ 'contact.form.reason.options.billing' | t }}">{{ 'contact.form.reason.options.billing' | t }}</option>
+        <option value="{{ 'contact.form.reason.options.promotions' | t }}">{{ 'contact.form.reason.options.promotions' | t }}</option>
+    </select>
+  </div>
+
+  <div class="form__field form__field--text">
+    {% assign field_id = form_id | append: '-member' %}
+    <label for="{{ field_id }}">{{ 'contact.form.member.label' | t }}</label>
+    <select
+      name="contact[member]"
+      id="{{ field_id }}">
+        <option value="{{ 'contact.form.member.options.yes' | t }}">{{ 'contact.form.member.options.yes' | t }}</option>
+        <option value="{{ 'contact.form.member.options.no' | t }}">{{ 'contact.form.member.options.no' | t }}</option>
+    </select>
   </div>
 
   <div class="form__field">

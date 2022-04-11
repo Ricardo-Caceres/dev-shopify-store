@@ -41,6 +41,7 @@
       :limit="{{ section.settings.product_limit }}"
       v-cloak
       inline-template
+      v-if="customer.location"
     >
       {%- render 'vue-nosto--product-suggestions' with
         slide_id: section.id,

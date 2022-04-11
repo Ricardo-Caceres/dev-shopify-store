@@ -24,8 +24,8 @@ export default {
       <a
         class="product-rating__link"
         :href="product.url + '#reviews'"
+        v-bind:aria-label="product.title + ' Product Rating'"
         @click.prevent="$emit('show-reviews')"
-        :aria-label="product.url + '#reviews'"
       >
         <span class="product-rating__stars"
           :style="{ '--width': starRatingPercent + '%' }"

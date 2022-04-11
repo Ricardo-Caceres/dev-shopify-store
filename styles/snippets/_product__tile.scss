@@ -11,12 +11,6 @@
   }
   /* stylelint-enable */
 
-  .badge {
-    position: absolute;
-    top: 0;
-    right: 0;
-  }
-
   .quantity-selector {
     width: auto;
 
@@ -46,6 +40,14 @@
   .yotpo-main-widget {
     width: 75rem !important; // override the yotpo 100% to avoid varying widths based on content
     max-width: 90vw;
+  }
+
+  &[aria-hidden='true'] {
+    visibility: hidden;
+  }
+
+  &__image {
+    pointer-events: none;
   }
 }
 

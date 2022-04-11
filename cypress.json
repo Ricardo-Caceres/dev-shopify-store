@@ -12,7 +12,6 @@
     "runMode": 1,
     "openMode": 0
   },
-  "projectId": "586968",
   "reporter": "junit",
   "reporterOptions": {
     "mochaFile": "cypress/results/test-output.xml"

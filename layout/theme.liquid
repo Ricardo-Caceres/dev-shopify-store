@@ -19,6 +19,10 @@ Objects Referenced:
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="{{ settings.theme_color }}">
   <meta name="facebook-domain-verification" content="km8kryqniykgc3brwwt9lmg3jm281y" />
+  {% comment %} https://css-tricks.com/the-fastest-google-fonts/ {% endcomment %}
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="media" href="https://fonts.googleapis.com/css?family=Montserrat:300,500,700|Oswald:300,500,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,500,700|Oswald:300,500,700&display=swap" media="print" onload="this.media='all'" />
   {% render 'favicon' %}
   {% render 'meta__seo' %}
   {% render 'meta__social' %}
@@ -30,10 +34,6 @@ Objects Referenced:
   echo shopify_head
   -%}
   <script>if(window.trekkieLoad){window.asyncQueue.push(window.trekkieLoad)}</script>
-  {% comment %} https://css-tricks.com/the-fastest-google-fonts/ {% endcomment %}
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Montserrat:300,500,700|Oswald:300,500,700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,500,700|Oswald:300,500,700&display=swap" media="print" onload="this.media='all'" />
   {%- render 'js_global' -%}
   {%- render 'webpack-path' -%}
   {%- render 'style-tags', layout: 'theme' -%}

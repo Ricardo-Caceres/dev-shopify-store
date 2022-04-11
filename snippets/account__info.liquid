@@ -4,7 +4,7 @@
       <h1 class="account-info__title">
         {{- 'customer.account.title' | t -}}
       </h1>
-      <button class="membership-sidebar__icon">
+      <button class="membership-sidebar__icon" aria-label="membership-icon">
         <svg version="1.1" xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"class="account__sidebar--title-icon js-open-modal" data-modal-target="#member-modal">
           <path stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="32" stroke="#fff" fill="#fff" d="M44.273 356.092h935.455v133.636h-935.455z"></path>
           <path fill="none" stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="32" stroke="#fff" d="M133.364 623.365h133.636v133.636h-133.636z"></path>
@@ -12,7 +12,7 @@
         </svg>
       </button>
       <dl>
-        <p>{{- 'customer.account.welcome' | t: name: customer.name -}}</p>
+        <dt><p>{{- 'customer.account.welcome' | t: name: customer.name -}}</p></dt>
         <dt class="account-info__subtitle">
           {{- 'customer.account.account_id' | t -}}
         </dt>

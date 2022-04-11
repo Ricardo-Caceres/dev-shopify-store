@@ -168,6 +168,18 @@
         tags: {{ customer.tags | json }},
         total_spent: {{ customer.total_spent | json }},
         favorites: {{ customer.metafields.wishlist.favorites | split: ',' | json }},
+        orders: [
+          {%- for order in customer.orders -%}
+            {
+              created_at: {{ order.created_at | date: '%s' | json }},
+              line_items: [
+                {% for item in order.line_items %}
+                  {{ item.product.handle | json}},
+                {%- endfor -%}
+              ]
+            },
+          {%- endfor -%}
+        ],
         previously_ordered: {{ customer.orders | map: 'line_items' | map: 'product' | map: 'handle' | json }},
         reference_number: {{ customer.id | append: shop.permanent_domain | sha256 | json }}
       }
@@ -260,6 +272,7 @@
       {%- endcase -%}
     },
     min_order_local: {{ settings.min_order_local | times: 100 | json }},
+    previously_ordered_range_months: {{ settings.previously_ordered_range_months | json }},
     min_order_ground: {{ settings.min_order_ground | times: 100 | json }},
     min_order_air: {{ settings.min_order_air| times: 100 | json }},
     {%- case shop.permanent_domain -%}

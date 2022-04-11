@@ -27,6 +27,7 @@ export default {
       collection: collectionFactory.create({ handle: this.handle }),
       isReviewsShown: false,
       reviewProduct: null,
+      isDragging: false,
     };
   },
   computed: {
@@ -42,7 +43,23 @@ export default {
       collectionFactory.load(
         this.collection, { handle: this.collection.handle, limit: this.limit },
       )
-        .then((result) => Object.assign(this.collection, result));
+        .then((result) => {
+          Object.assign(this.collection, result);
+
+          this.$nextTick(() => {
+            this.trackSliderDrag();
+          });
+        });
+    },
+    trackSliderDrag() {
+      const { slider } = this.$refs.tinySlider;
+
+      slider.events.on('dragMove', () => {
+        this.isDragging = true;
+      });
+      slider.events.on('dragEnd', () => {
+        this.isDragging = false;
+      });
     },
     showReviews(product) {
       this.reviewProduct = product;

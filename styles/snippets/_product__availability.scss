@@ -1,7 +1,28 @@
 .availability {
-  &--in-stock {} /* stylelint-disable-line block-no-empty */
+  &--out-of-stock {
+    .responsive-image::after {
+      content: attr(data-availability);
+      position: absolute;
+      inset: 0;
+      background: rgba($color-tertiary, 0.7);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      color: $color-primary;
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-family: $font-heading;
+      text-transform: uppercase;
+    }
 
-  &--out-of-stock {} /* stylelint-disable-line block-no-empty */
+    .badge,
+    .slider__arrow,
+    .slider__dots {
+      z-index: 10;
+    }
+  }
 }
 
 .availability__label {

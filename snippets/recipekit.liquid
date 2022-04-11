@@ -28,7 +28,7 @@
 {% elsif rk_mf.recipe_image contains 'https://f000.backblazeb2.com/file/recipekit-bucket/' %}
   {% assign rk_last_url = rk_mf.recipe_image | split: 'https://f000.backblazeb2.com/file/recipekit-bucket/' %}
   {% assign rk_16_9_recipe_image = 'https://images.getrecipekit.com/' | append: rk_last_url[1] | append: '?aspect_ratio=16:9&quality=90&auto_optimize=medium' %}
-  {% assign rk_1_1_recipe_image = 'https://images.getrecipekit.com/' | append: rk_last_url[1] | append: '?aspect_ratio=1:1&quality=90&auto_optimize=medium' %}
+  {% assign rk_1_1_recipe_image = 'https://images.getrecipekit.com/' | append: rk_last_url[1] | append: '?aspect_ratio=1:1&quality=50&auto_optimize=medium' %}
   {% assign rk_4_3_recipe_image = 'https://images.getrecipekit.com/' | append: rk_last_url[1] | append: '?aspect_ratio=4:3&quality=90&auto_optimize=medium' %}
   {% assign rk_2_3_recipe_image = 'https://images.getrecipekit.com/' | append: rk_last_url[1] | append: '?width=650&quality=90&auto_optimize=medium' %}
 {% endif %}
@@ -786,7 +786,7 @@ End Facebook Sharing Schema
                   <div class="product-shop__gallery">
                       <div class="product-gallery">
                           <ol class="product-slider slider-alt js-product-slider">
-                              <li class="product-image" value="0"><img class="image-zoom" src="{{- rk_2_3_recipe_image -}}"
+                              <li class="product-image" value="0"><img class="image-zoom" src="{{- rk_1_1_recipe_image -}}"
                                       alt="Image of {{ rk_mf.recipe_title -}}" /></li>
                           </ol>
                       </div>

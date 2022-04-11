@@ -30,32 +30,31 @@ assign recipes_title = 'products.product.accordion.recipes_title' | t
 -%}
 
 {%- capture description_content -%}
-  {%- assign badges = product.metafields.wildfox['product_badges'] | split: ',' -%}
+  {%- assign tags = product.tags -%}
   {%- assign badge_amount = 0 -%}
-  {%- unless badges == blank -%}
+  {%- unless tags == blank -%}
     <div class="product-badges">
-      {%- for badge in badges -%}
-        {%- for block in section.blocks -%}
-          {%- liquid
-          assign badge_title = block.settings.name
-          assign badge_display = false
-          if badge_title != blank or block.settings.badge != blank
-            assign badge_display = true
-          endif
-          -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+        assign badge_title = block.settings.name
+        assign block_tag = block.settings.tag
+        assign badge_display = false
+        if badge_title != blank or block.settings.badge != blank
+          assign badge_display = true
+        endif
+        -%}
 
-          {%- if block.type == 'badge' and badge == block.settings.metafield and badge_display == true and badge_amount < 3 -%}
-            <div class="product-badge">
-              <div class="product-badge__icon">
-                {%- render 'image--responsive' with block.settings.badge as image, max_size: '96x', alt_text: block.settings.badge.alt -%}
-              </div>
-              <div class="product-badge__name">
-                {{ block.settings.name }}
-              </div>
+        {%- if block.type == 'badge' and tags contains block_tag and badge_display == true and badge_amount < 3 -%}
+          <div class="product-badge">
+            <div class="product-badge__icon">
+              {%- render 'image--responsive' with block.settings.badge as image, max_size: '96x96', alt_text: block.settings.badge.alt -%}
             </div>
-            {%- assign badge_amount = badge_amount | plus: 1 -%}
-          {%- endif -%}
-        {%- endfor -%}
+            <div class="product-badge__name">
+              {{ block.settings.name }}
+            </div>
+          </div>
+          {%- assign badge_amount = badge_amount | plus: 1 -%}
+        {%- endif -%}
       {%- endfor -%}
     </div>
   {%- endunless -%}
@@ -172,7 +171,7 @@ assign recipes_title = 'products.product.accordion.recipes_title' | t
 {% endif %}
 
 {% if recipes_content != blank %}
-  {%- render 'product__accordion-item', accordion_title: recipes_title, accordion_content: recipes_content -%}
+  {%- render 'product__accordion-item', accordion_title: recipes_title, accordion_content: recipes_content, accordion_class: 'active' -%}
 {% endif %}
 
 <modal

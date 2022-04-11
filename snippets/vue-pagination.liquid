@@ -47,6 +47,7 @@
               class="pagination__dropdown"
               :value="currentPage"
               @change="setPage($event.target.value)"
+              aria-label="Page Selection"
             >
               <option v-for="i in pages" :value="i" v-text="i"></option>
             </select>

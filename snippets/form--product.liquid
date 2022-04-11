@@ -23,8 +23,6 @@ Objects Referenced:
   <input type="hidden" name="properties[_price]" value="{{ price }}" v-model="properties._price">
   <input type="hidden" name="id" value="{{ current_variant.id }}">
 
-  {%- render 'product__bundle' with product.metafields.wildfox as product_meta -%}
-
   <div class="form__actions">
     <conversion-tracking :product="product" inline-template>
       <quick-add :product="product" @product-added="trackConversion" inline-template>

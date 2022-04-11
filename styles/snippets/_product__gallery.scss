@@ -60,6 +60,10 @@
   height: inherit;
   max-width: 43rem;
 
+  @include mq($until: tablet) {
+    min-height: 100vw;
+  }
+
   &__media {
     --aspect-ratio: 100% !important;
     --object-position: center !important;
@@ -97,6 +101,7 @@
     display: flex;
     justify-content: center;
     margin: 1.375rem auto;
+    min-height: 0.25rem;
 
     @include mq($from: tablet) {
       display: none;

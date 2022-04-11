@@ -1,18 +1,18 @@
-import Vue from 'vue';
-import Vue2TouchEvents from 'vue2-touch-events';
+import TinySlider from 'vue-tiny-slider';
 import ProductPricing from './ProductPricing';
 import ProductRating from './ProductRating';
 import ConversionTracking from './ConversionTracking';
 import { persistTrackingData } from '../utilities/algoliaTracking';
 import Favorites from './Favorites';
+import PreviouslyOrderedDates from '../mixins/PreviouslyOrderedDates';
 
 import '../../styles/components/_product-tile.scss';
+import '../../styles/components/_slider.scss';
 
-// Use touch events to swipe between images on product tiles
-Vue.use(Vue2TouchEvents);
 const BADGE_PREFIX = 'badge_collection:';
 
 export default {
+  mixins: [PreviouslyOrderedDates],
   components: {
     modal: () => import(/* webpackChunkName: "modal" */ '../components/Modal'),
     ProductPricing,
@@ -21,6 +21,7 @@ export default {
     ConversionTracking,
     tippy: () => import(/* webpackChunkName: "tippy" */ 'vue-tippy').then(({ TippyComponent }) => TippyComponent),
     Favorites,
+    TinySlider,
   },
   props: {
     /**
@@ -28,10 +29,6 @@ export default {
      */
     product: Object,
     collection: Object,
-    isTouch: {
-      type: Boolean,
-      default: true,
-    },
     index: Number,
   },
   data() {
@@ -39,6 +36,8 @@ export default {
       isAlternateImageShown: false,
       isPriceEstimateShown: false,
       isReviewsShown: false,
+      galleryReady: false,
+      isDragging: false,
     };
   },
   computed: {
@@ -47,6 +46,12 @@ export default {
      */
     url() {
       return (this.collection?.url || '') + this.product.url;
+    },
+    /**
+     * @returns {string} - Product id
+     */
+    id() {
+      return this.product.id;
     },
     /**
      * @returns {string} - Number of pieces for the product
@@ -83,10 +88,16 @@ export default {
       return daysElapsedSincePublish <= 60;
     },
     /**
-     * @returns {object[]} - At most 2 images to show on the tile
+     * @returns {string} - Overstock price badge to show on this tile
+     */
+    isOverstockPrice() {
+      return this.product?.tags?.includes('overstock_price');
+    },
+    /**
+     * @returns {object[]} - At most 4 images to show on the tile
      */
     galleryImages() {
-      return [...this.product.images].splice(0, 2);
+      return [...this.product.images].splice(0, 4);
     },
     queryID() {
       return this.product?.tracking_data?.queryID;
@@ -114,22 +125,43 @@ export default {
     isProductFavorite() {
       return this.collection?.handle === 'favorites';
     },
+    variant() {
+      return this.product.selected_or_first_available_variant;
+    },
+    /**
+     * TODO: Decouple this functionality into a watcher
+     *
+     * @returns {boolean} - Whether the product is in stock
+     */
+
+    inStock() {
+      if (this.$parent.slider != null) {
+        this.$nextTick(() => {
+          this.$parent.slider.rebuild();
+        });
+      }
+      return this.variant.inventory_quantity > 0;
+    },
     isMembershipProduct() {
       return this.product.is_membership;
     },
   },
   methods: {
-    preserveAlgoliaDetails(e) {
-      persistTrackingData(this.product);
-      window.location.href = e.currentTarget.href;
+    trackSliderDrag() {
+      const { slider } = this.$refs.tinySlider;
+
+      slider.events.on('dragMove', () => {
+        this.isDragging = true;
+      });
+      slider.events.on('dragEnd', () => {
+        this.isDragging = false;
+      });
     },
-    showAlternateImage() {
-      if (!this.isTouch) return;
-      this.isAlternateImageShown = true;
-    },
-    hideAlternateImage() {
-      if (!this.isTouch) return;
-      this.isAlternateImageShown = false;
+    handleProductClick(e) {
+      if (!this.$el.classList.contains('slider-drag')) {
+        persistTrackingData(this.product);
+        window.location.href = e.currentTarget.href;
+      }
     },
     /**
      * This method opens the YOTPO reviews modal for a product
@@ -159,6 +191,11 @@ export default {
         this.isReviewsShown = true;
       }
     },
+  },
+  mounted() {
+    if (this.$refs.tinySlider) {
+      this.trackSliderDrag();
+    }
   },
   template: '#product-tile',
 };

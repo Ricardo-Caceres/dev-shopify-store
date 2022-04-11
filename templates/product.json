@@ -5,9 +5,6 @@
     "main": {
       "type": "product"
     },
-    "nosto": {
-      "type": "product_nosto"
-    },
     "suggestions": {
       "type": "product_suggestions"
     },
@@ -17,7 +14,6 @@
   },
   "order": [
     "main",
-    "nosto",
     "suggestions",
     "reviews"
   ]

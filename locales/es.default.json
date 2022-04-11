@@ -625,6 +625,7 @@
     "form": {
       "post_success": "Gracias por contactarnos. Nos pondremos en contacto con usted lo antes posible",
       "phone": "Número de teléfono",
+      "order_number": "Número de pedido (si corresponde)",
       "title": "Contacto",
       "f_name": "Nombre",
       "l_name": "Apellido",
@@ -633,7 +634,26 @@
       "message": "Su pregunta (e.g. “¿Cómo envío comentarios sobre un pedido?”)",
       "message_reply": "Por favor espere hasta 24 horas hábiles para su respuesta.",
       "submit": "Enviar",
-      "error_heading": "Ajuste lo siguiente:"
+      "error_heading": "Ajuste lo siguiente:",
+      "reason": {
+        "label": "Razón para contactar",
+        "placeholder": "Select one...",
+        "options": {
+          "shipping": "tengo una pregunta sobre el envio",
+          "box": "Problema con una caja (es decir, descongelada/dañada)",
+          "product": "Problema con un producto(s)",
+          "missing_item": "Me falta un artículo(s)",
+          "billing": "Facturación",
+          "promotions": "Promociones"
+        }
+      },
+      "member": {
+        "label" : "¿Es usted un miembro ilimitado de Wild Fork?",
+        "options": {
+          "yes": "Sí",
+          "no": "No"
+        }
+      }
     }
   },
   "customer": {
@@ -1010,7 +1030,9 @@
         "tenderloin_steak": "Filete de lomo",
         "grassfed_organic": "Orgánico alimentado con pasto",
         "prime_grade": "Calificación principal",
-        "new": "Nuevo Producto"
+        "new": "Nuevo Producto",
+        "out_of_stock": "Agotado",
+        "overstock_price": "Precio de exceso de existencias"
       },
       "nutrifacts_title": "Datos Nutricionales",
       "nutrifacts": {

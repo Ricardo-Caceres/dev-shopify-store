@@ -6,9 +6,8 @@
       >
         {{ 'products.product.membership_button' | t }}
     </a>
-    <button v-else-if="!inStock && isServed" class="action action--secondary quick-add__atc--secondary" @click.prevent="showOOSRecommendations">
+    <button v-else-if="!inStock && isServed" class="action action--secondary quick-add__atc--secondary" @click.prevent="showOOSRecommendations" :aria-label="`{{ 'products.product.find_similar_to' | t }} ${product.title}`">
       <span>{{ 'products.product.find_similar_products' | t }}</span>
-
     </button>
     <button v-else class="quick-add__atc" @click="addToCart" :disabled="!isServed">
       <span v-if="inStock && isServed">{{ 'products.product.add_to_cart' | t }}</span>

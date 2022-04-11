@@ -1,14 +1,4 @@
 {% comment %}
-  Badge for new Products
-{% endcomment %}
-{% assign date_now = 'now' | date: '%s' %}
-{% assign published_at = product.published_at | date: '%s' %}
-{% assign days_elapsed_since_publish = date_now | minus: published_at | divided_by: 3600 | divided_by: 24 | round %}
-{%- if days_elapsed_since_publish <= 60 -%}
-  <div class="badge badge--new-product"><span class="badge__name">{{ 'products.product_details.badges.new' | t }}</span></div>
-{% endif %}
-
-{% comment %}
   A handlized, kebab case version of each permitted badge
   should be uploaded to the assets directory in .png format
 {% endcomment %}
@@ -22,4 +12,4 @@
       <div class="badge badge--{{badge_handle}}"><span class="badge__name">{{badge_name}}</span></div>
     {%- break -%}
   {%- endif -%}
-{%- endfor -%} 
+{%- endfor -%}
