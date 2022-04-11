@@ -699,101 +699,6 @@
           "go-down-chevron": false
         }
       },
-      "1518625238550": {
-        "type": "testimonials",
-        "blocks": {
-          "1518625238550-0": {
-            "type": "slide",
-            "settings": {
-              "background_color": "rgba(0,0,0,0)",
-              "light": true,
-              "icon": "quote-outline",
-              "icon_size": 30,
-              "paragraph": "What took me so long?\nI first tried yak burgers in Colorado, where people are raising yak all over the place. I was so impressed.<br>definitely as good as the best beef hamburger but with so many fewer bad consequences. How did low cholesterol ground meat get so delicious? – Madeleine B."
-            }
-          },
-          "1562775949482": {
-            "type": "slide",
-            "settings": {
-              "background_color": "rgba(0,0,0,0)",
-              "light": true,
-              "icon": "quote-outline",
-              "icon_size": 36,
-              "paragraph": "We marinade the Boneless Thin Coppa Pork Steaks for a few hours- with lemon juice , orange juice- brown sugar, fish sauce, some garlic- red pepper flakes... and then followed the direcctions in this website- so good !!<br> – Maga"
-            }
-          },
-          "1537799739074": {
-            "type": "slide",
-            "settings": {
-              "background_color": "rgba(0,0,0,0)",
-              "light": true,
-              "icon": "quote-outline",
-              "icon_size": 30,
-              "paragraph": "Used the Ground Beef Round 85% Lean 15% Fat for tacos. It tasted great! My husband is hard to impress and he kept saying “that’s good beef”! It’s actually better than “The Beef People”. <br>I can’t wait to order more for burgers on the grill. – Sandy T."
-            }
-          },
-          "1537799703605": {
-            "type": "slide",
-            "settings": {
-              "background_color": "rgba(0,0,0,0)",
-              "light": true,
-              "icon": "quote-outline",
-              "icon_size": 30,
-              "paragraph": "This is the second time I’ve had the whole duck but it will not be my last. I did it on a big green egg grill and it was delicious. –Margaret O."
-            }
-          },
-          "1544106085670": {
-            "type": "slide",
-            "settings": {
-              "background_color": "rgba(0,0,0,0)",
-              "light": true,
-              "icon": "quote-outline",
-              "icon_size": 30,
-              "paragraph": "Last night we had the skirt steak, to die for delicious. For sure I'll do all my meat shopping at Wild Fork.<br><br> Charles."
-            }
-          },
-          "1554994792642": {
-            "type": "slide",
-            "settings": {
-              "background_color": "rgba(0,0,0,0)",
-              "light": true,
-              "icon": "quote-outline",
-              "icon_size": 30,
-              "paragraph": "Flash Frozen is the way to go and it gave us the ability to stock up on fresh meat -especially when there is a sale, without worrying about spoilage. <br>The food was DELICIOUS!! <br><br>\n–Rhonda."
-            }
-          },
-          "1564166295903": {
-            "type": "slide",
-            "settings": {
-              "background_color": "rgba(0,0,0,0)",
-              "light": true,
-              "icon": "quote-outline",
-              "icon_size": 36,
-              "paragraph": "I've bought their meats within the past month and the ribeye steak that we had for dinner was one of the best steaks I’ve had in my life. <br> All the products I ordered were still frozen after I got home. <br>It comes well packaged and the prices are great. I’ve been recommending them to everyone I know!<br><br>\n–Kristina S.F."
-            }
-          }
-        },
-        "block_order": [
-          "1518625238550-0",
-          "1562775949482",
-          "1537799739074",
-          "1537799703605",
-          "1544106085670",
-          "1554994792642",
-          "1564166295903"
-        ],
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/fondo-rojo.png",
-          "background_image_mb": "shopify:\/\/shop_images\/fondo-rojo.png",
-          "background_size": "custom",
-          "background_size_custom": 450,
-          "slides_to_show": 1,
-          "slider_arrows": true,
-          "slider_dots": false,
-          "autoplay": false,
-          "autoplay_speed": 3
-        }
-      },
       "product__accreditation": {
         "type": "product__accreditation",
         "settings": {}
@@ -1369,8 +1274,7 @@
       "1623340090d510617f",
       "16100456351f54b32a",
       "1599858266362",
-      "1517274513025",
-      "1518625238550"
+      "1517274513025"
     ]
   }
 }
