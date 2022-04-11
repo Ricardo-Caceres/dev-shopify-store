@@ -68,12 +68,22 @@
 
   &--new-product,
   &--previously-ordered,
-  &--out-of-stock {
+  &--out-of-stock,
+  &--overstock-price {
     position: static;
     border-radius: 0;
     height: 1.5rem;
     margin-top: 0.6rem;
     width: fit-content;
+
+    .media-slider__wrapper & {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      top: initial;
+      right: initial;
+      z-index: 10;
+    }
 
     @include mq($from: tablet) {
       .badge__name {
@@ -89,6 +99,10 @@
 
   &--out-of-stock {
     background-color: #32302d;
+  }
+
+  &--overstock-price {
+    background-color: $color-background-dark;
   }
 
   &__name {

@@ -2,6 +2,7 @@ import Vue from 'vue';
 import TinySlider from 'vue-tiny-slider';
 import Photoswipe from 'vue-pswipe';
 import imgUrl from '../utilities/imgUrl';
+import PreviouslyOrderedDates from '../mixins/PreviouslyOrderedDates';
 
 Vue.use(Photoswipe);
 
@@ -11,6 +12,7 @@ Vue.use(Photoswipe);
 */
 
 export default {
+  mixins: [PreviouslyOrderedDates],
   props: {
     product: Object,
     media: Array,
@@ -34,6 +36,18 @@ export default {
     imagesArray() {
       const imagesArr = this.media.filter((m) => m.media_type === 'image');
       return imagesArr;
+    },
+    inStock() {
+      return this.product.selected_or_first_available_variant.inventory_quantity > 0;
+    },
+    /**
+     * @returns {boolean} - New products badge to show for this tile
+     */
+    newProduct() {
+      const publishedAtDate = new Date(this.product.published_at);
+      const msElapsedSincePublish = Math.abs(new Date() - publishedAtDate);
+      const daysElapsedSincePublish = Math.ceil(msElapsedSincePublish / (1000 * 60 * 60 * 24));
+      return daysElapsedSincePublish <= 60;
     },
   },
   mounted() {

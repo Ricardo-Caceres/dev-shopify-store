@@ -47,6 +47,10 @@
   &[aria-hidden='true'] {
     visibility: hidden;
   }
+
+  &__image {
+    pointer-events: none;
+  }
 }
 
 .product-tile__link {} /* stylelint-disable-line block-no-empty */

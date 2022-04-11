@@ -1,6 +1,6 @@
 .availability {
   &--out-of-stock {
-    .product-tile__gallery::after {
+    .responsive-image::after {
       content: attr(data-availability);
       position: absolute;
       inset: 0;

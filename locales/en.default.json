@@ -530,7 +530,8 @@
     },
     "form": {
       "post_success": "Your form has been submitted successfully.",
-      "phone": "Phone number.",
+      "phone": "Phone number",
+      "order_number": "Order Number (If Applicable)",
       "title": "Write to us",
       "f_name": "First name",
       "l_name": "Last name",
@@ -539,7 +540,26 @@
       "message": "Your Question (e.g. “How do I give feedback about an order?”)",
       "message_reply": "Please allow up to 24 business hours for your reply.",
       "submit": "Send",
-      "error_heading": "There was an error submitting your request"
+      "error_heading": "There was an error submitting your request",
+      "reason": {
+        "label": "Reason for Contact",
+        "placeholder": "Select one...",
+        "options": {
+          "shipping": "I have a question about shipping",
+          "box": "Issue with a box (i.e, thawed/ damaged)",
+          "product": "Issue with a product(s)",
+          "missing_item": "I’m missing an item(s)",
+          "billing": "Billing",
+          "promotions": "Promotions"
+        }
+      },
+      "member": {
+        "label" : "Are you a Wild Fork Unlimited Member?",
+        "options": {
+          "yes": "Yes",
+          "no": "No"
+        }
+      }
     }
   },
   "customer": {
@@ -916,7 +936,9 @@
         "tenderloin_steak": "Tenderloin steak",
         "grassfed_organic": "Grass-fed organic",
         "prime_grade": "Prime Grade",
-        "new": "New Product"
+        "new": "New Product",
+        "out_of_stock": "Out Of Stock",
+        "overstock_price": "Overstock Price"
       },
       "nutrifacts_title": "Nutritional Facts",
       "nutrifacts": {
