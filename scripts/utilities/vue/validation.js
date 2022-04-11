@@ -4,26 +4,13 @@ import {
   email, maxLength, minLength, numeric, required,
 } from 'vuelidate/lib/validators';
 
-import axios from 'axios';
-
 Vue.use(Vuelidate);
 
-const { settings } = window.theme;
-
 const zipRegex = /^[0-9]{5}(?:-[0-9]{4})?$/; // US zip code
-const phoneRegex = /^(\+1[\s-]?)?((\(\d{3}\))|\d{3})[\s-]?\d{3}[\s-]?\d{4}$/; // 10 digit number or null
+const phoneRegex = /^((\(\d{2}\))|(\d{2})){1}[-\s]?\d{4}[-\s]?\d{4}$/; // 10 digit Mexico format
 
 // Validates Phone Number
-const validatePhone = async (value) => phoneRegex.test(value);
-// TODO: Validate phone numbers based on mexico format
-//
-// const auth = {
-//   username: settings.twilioAccountSid,
-//   password: settings.twilioAuthToken,
-// };
-// const result = await axios.get(`${settings.twilioApiUrl}${value}?CountryCode=US`, { auth })
-//   .then(() => true)
-//   .catch(() => false);
+const validatePhone = (value) => phoneRegex.test(value);
 
 export default {
   address: {

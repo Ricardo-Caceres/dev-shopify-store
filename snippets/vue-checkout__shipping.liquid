@@ -95,7 +95,7 @@
                   :label="'Número telefónico'"
                   :validation="$v.shippingAddress.phone"
                   :messages="{ format: 'Phone is not valid' }"
-                  :maxlength="12"
+                  :maxlength="14"
                   v-model.trim.lazy="$v.shippingAddress.phone.$model"
                 />
               </div>

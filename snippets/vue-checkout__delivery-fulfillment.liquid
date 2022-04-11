@@ -129,7 +129,7 @@
             :label="'Número telefónico'"
             :validation="$v.address.phone"
             :messages="{ format: 'El número de teléfono no es válido' }"
-            :maxlength="12"
+            :maxlength="14"
             v-model.trim.lazy="$v.address.phone.$model"
           />
           <div class="form__actions">
