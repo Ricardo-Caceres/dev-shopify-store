@@ -33,9 +33,11 @@ export default {
   },
   data() {
     return {
+      isAlternateImageShown: false,
       isPriceEstimateShown: false,
       isReviewsShown: false,
       galleryReady: false,
+      isDragging: false,
     };
   },
   computed: {
@@ -84,6 +86,12 @@ export default {
       const msElapsedSincePublish = Math.abs(new Date() - publishedAtDate);
       const daysElapsedSincePublish = Math.ceil(msElapsedSincePublish / (1000 * 60 * 60 * 24));
       return daysElapsedSincePublish <= 60;
+    },
+    /**
+     * @returns {string} - Overstock price badge to show on this tile
+     */
+    isOverstockPrice() {
+      return this.product?.tags?.includes('overstock_price');
     },
     /**
      * @returns {object[]} - At most 4 images to show on the tile
@@ -139,10 +147,19 @@ export default {
     },
   },
   methods: {
-    handleProductClick(e) {
-      persistTrackingData(this.product);
+    trackSliderDrag() {
+      const { slider } = this.$refs.tinySlider;
 
-      if (!this.$el.closest('.slider-drag')) {
+      slider.events.on('dragMove', () => {
+        this.isDragging = true;
+      });
+      slider.events.on('dragEnd', () => {
+        this.isDragging = false;
+      });
+    },
+    handleProductClick(e) {
+      if (!this.$el.classList.contains('slider-drag')) {
+        persistTrackingData(this.product);
         window.location.href = e.currentTarget.href;
       }
     },
@@ -174,6 +191,11 @@ export default {
         this.isReviewsShown = true;
       }
     },
+  },
+  mounted() {
+    if (this.$refs.tinySlider) {
+      this.trackSliderDrag();
+    }
   },
   template: '#product-tile',
 };

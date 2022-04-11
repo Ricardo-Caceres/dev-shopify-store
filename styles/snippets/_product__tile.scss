@@ -41,6 +41,14 @@
     width: 75rem !important; // override the yotpo 100% to avoid varying widths based on content
     max-width: 90vw;
   }
+
+  &[aria-hidden='true'] {
+    visibility: hidden;
+  }
+
+  &__image {
+    pointer-events: none;
+  }
 }
 
 .product-tile__gallery {

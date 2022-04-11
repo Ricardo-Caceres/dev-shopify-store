@@ -5,7 +5,8 @@
     'price--regular': product.compare_at_price_min <= product.price_min,
     'price--varies': product.price_varies,
     'price--same': !product.price_varies,
-    'product-tile--gallery': galleryImages.length > 1
+    'product-tile--gallery': galleryImages.length > 1,
+    'slider-drag': isDragging
   }"
   :data-insights-object-id="product.objectID"
   :data-insights-position="index"
@@ -14,10 +15,10 @@
 >
   <div class="media-gallery product-tile__gallery"
     :class="{ 'media-gallery--loading': !galleryReady }"
-    v-cloak
-    data-availability="{{ 'products.product.back_soon' | t }}">
+    v-cloak>
     <tiny-slider
       v-if="galleryImages.length > 1"
+      ref="tinySlider"
       :autoplay="false"
       :controls="true"
       :controls-container="`#arrows_${product.id}`"
@@ -25,8 +26,6 @@
       :loop="true"
       :nav="true"
       :nav-container="`#dots_${product.id}`"
-      :lazyload="true"
-      :lazyload-selector="'.tns-item'"
       :touch="true"
       :mouse-drag="true"
       :gutter="10"
@@ -34,10 +33,11 @@
     >
       <div v-for="image in galleryImages">
         <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="handleProductClick" v-bind:aria-label=" product.title + ' Product Page'">
-          <responsive-image :image-data="{ ...image, width: 500 }" max-size="500x500" crop="center"></responsive-image>
+          <responsive-image :image-data="{ ...image, width: 500 }" max-size="500x500" crop="center" data-availability="{{ 'products.product.back_soon' | t }}" class="product-tile__image"></responsive-image>
         </a>
       </div>
     </tiny-slider>
+
     <a v-else class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="handleProductClick">
       <div class="product-tile__gallery-wrapper">
         <ul class="product-tile__gallery-track">
@@ -49,10 +49,7 @@
           </li>
         </ul>
       </div>
-      <div v-if="badge" class="badge" :class="`badge--${ $options.filters.handleize(badge) }`"><span class="badge__name" v-text="badge"></span></div>
     </a>
-    <div v-if="newProduct" class="badge badge--new-product"><span class="badge__name">{{ 'products.product_details.badges.new' | t }}</span></div>
-    <div v-if="badge" class="badge" :class="`badge--${ $options.filters.handleize(badge) }`"><span class="badge__name" v-text="badge"></span></div>
 
     {% assign prev_icon = prev_icon | default: 'chevron-left' %}
     {% assign next_icon = next_icon | default: 'chevron-right' %}
