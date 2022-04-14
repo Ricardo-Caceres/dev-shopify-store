@@ -148,7 +148,7 @@ assign recipes_title = 'products.product.accordion.recipes_title' | t
     {%- assign video_url = video_url | append: '?rel=0' -%}
   {%- endif -%}
   <div class="recipe-buttons">
-    <a href="{{ blogs.recipes.url }}" class="product-recipe__button">{%- render 'icons' with 'cook-book' as icon -%} {{ 'products.product.accordion.all_recipes' | t }}</a>
+    <a href="{{ blogs.recetas.url }}" class="product-recipe__button">{%- render 'icons' with 'cook-book' as icon -%} {{ 'products.product.accordion.all_recipes' | t }}</a>
     {%- unless video_url == blank -%}
       <button @click="openVideoModal" class="action action--tertiary product-video__button">
         {%- render 'icons' with 'play' as icon -%} {{ 'products.product.accordion.recipes_video_button' | t }}
