@@ -1,7 +1,7 @@
 {
   "products": [
     #foreach( $product in $products )
-        #set($weight_unit = 'LB')
+        #set($weight_unit = 'KG')
         #set($product_max_weight = false)
         #set($product_net_weight = false)
         #set($variable_weight = false)

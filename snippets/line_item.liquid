@@ -11,7 +11,7 @@ Objects Referenced:
 {%- liquid
 assign min_weight = line_item.product.metafields.wildfox.min_weight
 assign max_weight = line_item.product.metafields.wildfox.max_weight
-assign weight_unit = line_item.product.metafields.wildfox.weight_unit | default: 'LB'
+assign weight_unit = line_item.product.metafields.wildfox.weight_unit | default: 'KG'
 assign quantity_units_pieces = line_item.product.metafields.wildfox.quantity_units_pieces
 assign net_weight = line_item.variant.metafields.wildfox.net_weight
 

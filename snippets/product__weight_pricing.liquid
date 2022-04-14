@@ -16,7 +16,7 @@ Product pricing renderer.
   unless is_product_set
     assign variant = product.selected_or_first_available_variant
     assign net_weight = variant.metafields.wildfox.net_weight
-    assign weight_unit = product.metafields.wildfox.weight_unit | default: 'LB'
+    assign weight_unit = product.metafields.wildfox.weight_unit | default: 'KG'
     assign max_weight = product.metafields.wildfox.max_weight
     assign product_weight = net_weight | default: max_weight | minus: 0
 

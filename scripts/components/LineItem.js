@@ -47,7 +47,7 @@ export default {
     /**
      * Calculates price per unit
      *
-     * @returns {string} with fillter and weight ($1.99/LB)
+     * @returns {string} with fillter and weight ($1.99/KG)
      */
     pricePerUnit() {
       if (this.lineItem.price_per_unit) {
