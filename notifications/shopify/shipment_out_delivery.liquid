@@ -932,7 +932,7 @@
 					{% for line in line_items %}
 						{% if line.fulfillment %}
 							{%- assign item_product = line.product -%}
-							{%- assign weight_unit = item_product.metafields.wildfox.weight_unit | default: 'LB' -%}
+							{%- assign weight_unit = item_product.metafields.wildfox.weight_unit | default: 'KG' -%}
 
 							{% comment %} Picked weight {% endcomment %}
 							{%- assign actual_weight_string = 'actual_weight_' | append: line.id -%}
@@ -1024,7 +1024,7 @@
 					{% for line in line_items %}
 						{% unless line.fulfillment %}
 							{%- assign item_product = line.product -%}
-							{%- assign weight_unit = item_product.metafields.wildfox.weight_unit | default: 'LB' -%}
+							{%- assign weight_unit = item_product.metafields.wildfox.weight_unit | default: 'KG' -%}
 
 							{% comment %} Picked weight {% endcomment %}
 							{%- assign actual_weight_string = 'actual_weight_' | append: line.id -%}

@@ -769,7 +769,7 @@
         {%- assign item_product = line.product -%}
         {%- assign product_net_weight = item_product.selected_or_first_available_variant.metafields.wildfox.net_weight -%}
         {%- assign product_max_weight = item_product.metafields.wildfox.max_weight -%}
-        {%- assign weight_unit = item_product.metafields.wildfox.weight_unit | default: 'LB' -%}
+        {%- assign weight_unit = item_product.metafields.wildfox.weight_unit | default: 'KG' -%}
 
         {%- if product_max_weight != blank -%}
           {%- if product_net_weight == blank -%}
