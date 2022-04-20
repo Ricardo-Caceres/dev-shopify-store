@@ -1089,12 +1089,12 @@
       "unavailable_html": "Por el momento estás fuera de nuestra zona, muy pronto estaremos cerca de ti. <strong>Change zip code<\/strong>"
     },
     "inside": {
-      "title_html": "Entregamos en {{ zip }}",
+      "title": "Entregamos en",
       "message": "Sabemos que te encanta comer bien. Estás a unos clics de vivir la experiencia meatme*",
       "primary_action": "Empieza a comprar"
     },
     "outside": {
-      "title_html": "Aún no entregamos en {{ zip }}",
+      "title": "Aún no entregamos en",
       "message": "Aún no cubrimos tu zona pero te invitamos a conocer nuestro catálogo o visitar nuestras tiendas.",
       "primary_action": "Continuar sin comprar",
       "secondary_action": "Notificarme cuando entreguen en mi zona",

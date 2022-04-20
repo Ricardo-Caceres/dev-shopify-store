@@ -33,7 +33,7 @@
   {% comment %}Location found - location && store{% endcomment %}
   <div id="trade_area_inside" class="trade-area-details" v-else-if="locationServed">
     <div class="trade-area-notice">
-      <h2 class="trade-area__title">{{ 'trade_area.inside.title_html' | t }} <span v-text="location"></span></h2>
+      <h2 class="trade-area__title">{{ 'trade_area.inside.title' | t }} <span v-text="location"></span></h2>
       <p class="trade-area__copy">{{ 'trade_area.inside.message' | t }}</p>
     </div>
     <button class="trade-area__action action action--primary" @click="close">
@@ -52,7 +52,7 @@
 
   {% comment %}Location found - location && !store{% endcomment %}
   <div class="trade-area__content trade-area__content--outside" v-else>
-    <h2 class="trade-area__title">{{ 'trade_area.outside.title_html' | t }} <span v-text="location"></span></h2>
+    <h2 class="trade-area__title">{{ 'trade_area.outside.title' | t }} <span v-text="location"></span></h2>
     <p class="trade-area__copy">{{ 'trade_area.outside.message' | t }}</p>
 
     <button
