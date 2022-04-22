@@ -154,7 +154,7 @@ const setAcceptsMarketing = (subscription) => {
     formData.set(key, value);
     return formData;
   }, new FormData());
-  return axios.post('/apps/wildfox/sub_update', data);
+  return axios.post('/apps/meat-me/sub_update', data);
 };
 
 /**
