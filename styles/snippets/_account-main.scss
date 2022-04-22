@@ -1,0 +1,194 @@
+/* stylelint-disable */
+
+.account__main {
+  grid-area: account-main;
+
+  &-container {
+    padding: 2rem 0 3rem;
+  }
+
+  &-icon {
+    text-align: center;
+
+    svg {
+      width: 3rem;
+      height: 3rem;
+
+      path,
+      circle {
+        stroke: $color-primary;
+      }
+    }
+  }
+
+  &-title {
+    font-size: 2rem;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 2em;
+  }
+
+  &-body {
+    max-width: 40rem;
+    margin: 0 auto 2.5rem;
+    text-align: center;
+    line-height: 1.43;
+  }
+
+  &-content {
+    .account__membership {
+      &-section {
+        &:nth-child(even) {
+          background-color: $color-tertiary;
+        }
+      }
+
+      &-container {
+        padding: 4.375rem 1rem;
+      }
+    }
+  }
+}
+
+.grid-layout {
+  @include mq($from: tablet) {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-gap: 2rem;
+  }
+
+  &__block {
+    padding: 1rem 0;
+    text-align: center;
+
+    @include mq($from: tablet) {
+      grid-column: span 2;
+
+      &:last-child:nth-child(3n - 1) {
+        grid-column-end: -2;
+      }
+
+      &:nth-last-child(2):nth-child(3n + 1) {
+        grid-column-end: 4;
+      }
+
+      &:last-child:nth-child(3n - 2) {
+        grid-column-end: 5;
+      }
+    }
+
+    &--body {
+      line-height: 1.43;
+    }
+
+    &--title {
+      margin-top: 0.5rem;
+
+      @include mq($from: tablet, $until: tablet-w) {
+        font-size: 1rem;
+      }
+    }
+
+    svg {
+      height: 3.5rem;
+      width: 3.5rem;
+    }
+  }
+}
+
+.account__membership {
+  &-id {
+    border-bottom: 1px solid $color-tertiary;
+
+    &--grid {
+      @include mq($from: tablet) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        max-width: 40rem;
+        margin: 0 auto;
+        padding-bottom: 4.375rem;
+
+        &-item {
+          align-self: center;
+        }
+      }
+    }
+  }
+
+  &-summary {
+    &__list {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 0;
+      list-style-type: none;
+
+      &--item {
+        display: flex;
+        padding: 0.625rem 0;
+        line-height: 1.5;
+        letter-spacing: 0.44px;
+        text-transform: uppercase;
+        align-items: center;
+
+        &-caption {
+          font-weight: 700;
+        }
+
+        &:not(:last-child) {
+          border-bottom: 1px solid $color-primary;
+        }
+
+        span {
+          width: 40%;
+        }
+
+        span:first-child {
+          width: 60%;
+        }
+      }
+
+      &--description {
+        font-size: 0.875rem;
+        display: inline-block;
+        margin: 0;
+        letter-spacing: normal;
+        text-transform: initial;
+        text-align: left;
+
+        svg {
+          height: 1.25rem;
+          width: 1.25rem;
+        }
+      }
+    }
+  }
+}
+
+.block_qrcode__container {
+  @include mq($until: tablet) {
+    position: relative;
+    left: 50%;
+    transform: translateX(-5rem);
+    padding-bottom: 10rem;
+  }
+
+  @include mq($from: tablet) {
+    margin: auto;
+    width: 50%;
+    padding: 10px;
+  }
+}
+
+#block_wallet {
+  text-align: center;
+
+  @include mq($until: tablet) {
+    padding-bottom: 4.375rem;
+
+    .member-modal__paylink {
+      max-width: 20.625rem;
+      display: block;
+      margin: 1rem auto;
+    }
+  }
+}

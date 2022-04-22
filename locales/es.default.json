@@ -805,10 +805,11 @@
       "submit": "Restablecer"
     },
     "register": {
-      "title": "Crea una cuenta hoy",
+      "title": "¿Eres cliente nuevo?",
       "subtitle": "Regístrate en mymeatme® y aprovecha los diferentes beneficios.",
       "first_name": "Nombre",
       "last_name": "Apellido",
+      "zip": "Código postal",
       "email": "Correo electrónico",
       "password": "Contraseña",
       "password_confirm": "Confirmar contraseña",
@@ -816,6 +817,7 @@
       "submit": "Registrarse",
       "login": "¿Ya tienes una cuenta?",
       "newsletter": "Suscríbete para disfrutar de todos los beneficios mymeatme®.",
+      "policy_html": "Acepto el <a href='https:\/\/meatme-mx.myshopify.com\/pages\/aviso-de-privacidad' target=\"_blank\">aviso de privacidad<\/a> y <a href='https:\/\/meatme-mx.myshopify.com\/pages\/terminos-y-condiciones' target=\"_blank\">los términos y condiciones<\/a>.",
       "unlimited_html": "<strong>¡Suscríbase para obtener una entrega rápida, ilimitada y GRATUITA!<\/strong><br> La suscripción anual ilimitada de Meat Me se mostrará en su carrito y se agregarán <strong>$29<\/strong> a su pago total."
     },
     "welcome": {

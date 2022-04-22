@@ -1264,6 +1264,75 @@
         "settings": {
           "enable_top_view_menu": true
         }
+      },
+      "account-header": {
+        "type": "account-header",
+        "settings": {
+          "icon": "",
+          "account_header_title": "Bienvenido a mymeatme®",
+          "account_header_body": "<p>Disfruta de los beneficios exclusivos de nuestro programa de lealtad sin costo.<\/p>"
+        }
+      },
+      "account__summary": {
+        "type": "account__summary",
+        "blocks": {
+          "92abc672-4e76-4026-a324-2fb05c1bcc35": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "Envíos con costo preferencial",
+              "description": ""
+            }
+          },
+          "5d787c7c-5cbc-4c40-9a6f-33279afb2b5f": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "ACCESO A EVENTOS ESPECIALES",
+              "description": ""
+            }
+          },
+          "f7ec9cbb-c8c9-4c19-9078-516aa99e0e86": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "CONTENIDO EXCLUSIVO",
+              "description": ""
+            }
+          },
+          "8029c295-f74d-4224-88ed-b60af32981bb": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "REGALOS Y MUESTRAS",
+              "description": "próximamente"
+            }
+          },
+          "4f547812-90c2-416f-ace3-4486862ec2d4": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "CLASES CULINARIAS",
+              "description": "próximamente"
+            }
+          },
+          "f9dd0420-7a74-4c48-a0eb-85783d4e6488": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "COLECCIONES SOLO PARA MIEMBROS",
+              "description": "próximamente"
+            }
+          }
+        },
+        "block_order": [
+          "92abc672-4e76-4026-a324-2fb05c1bcc35",
+          "5d787c7c-5cbc-4c40-9a6f-33279afb2b5f",
+          "f7ec9cbb-c8c9-4c19-9078-516aa99e0e86",
+          "8029c295-f74d-4224-88ed-b60af32981bb",
+          "4f547812-90c2-416f-ace3-4486862ec2d4",
+          "f9dd0420-7a74-4c48-a0eb-85783d4e6488"
+        ],
+        "settings": {
+          "section_title": "",
+          "section_content": "",
+          "section_caption": "BENEFICIO",
+          "show_section": true
+        }
       }
     },
     "content_for_index": [
