@@ -42,7 +42,7 @@
 }
 
 .mega-nav__mobile-header {
-  background-color: $color-quinary;
+  background-color: $color-secondary;
   border-bottom: 1px solid $color-tertiary;
   display: flex;
   align-items: center;
@@ -131,7 +131,7 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    background-color: $color-quinary;
+    background-color: $color-secondary;
     transition: transform $transition;
     transform: translateX(100%);
   }

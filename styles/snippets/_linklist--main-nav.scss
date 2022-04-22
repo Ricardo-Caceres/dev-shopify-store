@@ -2,7 +2,7 @@
   min-width: fit-content;
 
   @include mq($until: laptop) {
-    background: $color-quinary;
+    background: $color-secondary;
     position: fixed;
     z-index: 1002;
     top: 0;
