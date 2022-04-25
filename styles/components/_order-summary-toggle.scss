@@ -8,11 +8,11 @@
   &:hover,
   &:focus {
     .order-summary-toggle__text {
-      color: $color-secondary;
+      color: $color-quaternary;
     }
 
     .order-summary-toggle__dropdown {
-      fill: $color-secondary;
+      fill: $color-quaternary;
     }
   }
 }
