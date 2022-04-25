@@ -1,0 +1,8 @@
+{% assign content = section.settings.section_title %}
+{% assign small_text = section.settings.section_subtitle %}
+
+{% if content != blank %}
+	<h2 class="account__main-title">{{ content }}</h2>
+{% endif %}
+
+<div class="account__main-body">{{ small_text }}</div>
