@@ -734,6 +734,7 @@
       "order_number": "Número de Pedido",
       "order_number_link": "Número de Orden {{ number }}",
       "date": "Fecha",
+      "status": "Estado",
       "payment_status": "Estado del pago",
       "fulfillment_status": "Estado de cumplimiento",
       "total": "Total",
