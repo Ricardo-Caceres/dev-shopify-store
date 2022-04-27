@@ -40,8 +40,8 @@ endif
     inline-template
   >
     <div class="search__results">
-      <h3 class="search__product-type">Products</h3>
-      <span class="search__query-count" v-html='`${resultsCount} results for <strong>"{{ search.terms }}"</strong>`'></span>
+      <h3 class="search__product-type">{{- 'general.search.products' | t -}}</h3>
+      <span class="search__query-count" v-html='`${resultsCount} resultados para <strong>"{{ search.terms }}"</strong>`'></span>
       <pagination
         v-if="results.length"
         v-model="page"
@@ -75,8 +75,8 @@ endif
     inline-template
   >
     <div class="search__results">
-      <h3 class="search__product-type">Favorites</h3>
-      <span class="search__query-count" v-html='`${resultsCount} results for <strong>"{{ search.terms }}"</strong>`'></span>
+      <h3 class="search__product-type">{{- 'general.search.favorites' | t -}}</h3>
+      <span class="search__query-count" v-html='`${resultsCount} resultados para <strong>"{{ search.terms }}"</strong>`'></span>
 
       <pagination
         v-if="results.length"
@@ -110,8 +110,8 @@ endif
     inline-template
   >
     <div class="search__results">
-      <h3 class="search__product-type">Articles</h3>
-      <span class="search__query-count" v-html='`${resultsCount} results for <strong>"{{ search.terms }}"</strong>`'></span>
+      <h3 class="search__product-type">{{- 'general.search.articles' | t -}}</h3>
+      <span class="search__query-count" v-html='`${resultsCount} resultados para <strong>"{{ search.terms }}"</strong>`'></span>
 
       <pagination
         v-if="results.length"
