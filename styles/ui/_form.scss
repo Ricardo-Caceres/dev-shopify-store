@@ -130,10 +130,20 @@ label {
     }
 
     &.form__field--empty {
+      input::placeholder {
+        color: $color-secondary !important;
+        transition: color 0.15s;
+      }
+
       label {
         font-size: 0.875rem;
         transform: translateY(100%);
       }
+    }
+
+    input::placeholder {
+      color: darken($color-tertiary, 20%) !important;
+      transition: color 0.15s 0.1s;
     }
   }
 

@@ -4,8 +4,18 @@
  *
  * @type {object}
  */
+import { TippyComponent as tippy } from 'vue-tippy';
+
 export default {
   template: '#form-input',
+  data() {
+    return {
+      isPhoneFormatInfoShown: false,
+    };
+  },
+  components: {
+    tippy,
+  },
   props: {
     value: String,
     type: {

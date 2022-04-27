@@ -24,6 +24,14 @@ export default {
      */
     locale: String,
   },
+  data() {
+    return {
+      isPhoneFormatInfoShown: false,
+    };
+  },
+  components: {
+    tippy: () => import(/* webpackChunkName: "tippy" */ 'vue-tippy').then(({ TippyComponent }) => TippyComponent),
+  },
   /**
    * Localize the address form after component mounts
    */

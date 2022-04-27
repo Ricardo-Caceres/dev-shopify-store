@@ -189,7 +189,7 @@
     min_order_air: {{ settings.min_order_air| times: 100 | json }},
     shipping_price: {{ settings.shipping_price | times: 100 | json }},
     {%- case shop.permanent_domain -%}
-      {%- when 'wildforkfoodsdev.myshopify.com' -%}
+      {%- when 'dev-meatme-mx.myshopify.com' -%}
         storefront_api_access_token: {{ settings.storefront_api_access_token_dev | json }},
         subscription_product_monthly: {{ settings.subscription_product_monthly_dev | json }},
         subscription_product_yearly: {{ settings.subscription_product_yearly_dev | json }},
