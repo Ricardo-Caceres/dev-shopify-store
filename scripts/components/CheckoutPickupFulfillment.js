@@ -44,7 +44,7 @@ export default {
       this.mapsApi = api;
     });
     this.geolocation
-      .then((position) => StoreRepository.findStores({ ...position, radius: 100 }))
+      .then((position) => StoreRepository.findStores({ ...position, radius: 3000 }))
       .then((stores) => {
         this.stores = stores.filter((store) => store.shipping_types.indexOf('in_store_pickup') > -1);
       })
