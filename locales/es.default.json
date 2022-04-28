@@ -9,7 +9,8 @@
         "new_window_and_external": "Abre un sitio web externo en una nueva ventana."
       },
       "refresh_page": "Elegir una selección da como resultado una actualización de página completa",
-      "selection_help": "Presione la tecla de espacio y luego las teclas de flecha para hacer una selección"
+      "selection_help": "Presione la tecla de espacio y luego las teclas de flecha para hacer una selección",
+      "phone_format_info": "Información de formato de número de teléfono"
     },
     "meta": {
       "tags": "Etiquetado \"{{ tags }}\"",
@@ -715,7 +716,8 @@
       "cancel": "Cancelar",
       "edit": "Editar",
       "delete": "Eliminar",
-      "delete_confirm": "¿Está seguro de que desea eliminar esta dirección?"
+      "delete_confirm": "¿Está seguro de que desea eliminar esta dirección?",
+      "format_notice": "Formato válido: 88-8888-8888"
     },
     "login": {
       "title": "Iniciar sesión",

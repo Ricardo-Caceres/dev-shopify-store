@@ -71,6 +71,17 @@
   }
 }
 
+.customer-address__info {
+  position: absolute;
+  top: 35%;
+  right: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
 .form--customer-address {
   margin: 2rem;
 }

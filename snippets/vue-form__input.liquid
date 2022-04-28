@@ -14,9 +14,31 @@
       :type="type"
       :value="value"
       :maxlength="maxlength"
+      placeholder="88-8888-8888"
       @input="$emit('input', $event.target.value)"
       v-floating-label
     >
+    <button
+      v-if="type === 'tel'"
+      type="button"
+      aria-label="{{ 'general.accessibility.phone_format_info' | t }}"
+      class="form__info"
+      @click="isPhoneFormatInfoShown = true"
+      ref="phoneFormatTrigger"
+    >
+      {%- render 'icons' with 'help-left' as icon -%}
+    </button>
+    <tippy
+      v-if="isPhoneFormatInfoShown && type === 'tel'"
+      arrow
+      trigger="click"
+      interactive
+      theme="light"
+      :to-element="$refs.phoneFormatTrigger"
+      :show-on-init="true"
+    >
+      <p>{{ 'customer.addresses.format_notice' | t }}</p>
+    </tippy>
     <div class="error"
       v-for="(message, key) in messages"
       v-if="!validation[key]"

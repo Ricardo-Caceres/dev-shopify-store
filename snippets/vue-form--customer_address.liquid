@@ -154,9 +154,31 @@ Objects Referenced:
         id="{{ field_id }}"
         name="address[phone]"
         :value="address.phone"
+        placeholder="88-8888-8888"
+        pattern="^((\(\d{2}\))|(\d{2})){1}[-\s]?\d{4}[-\s]?\d{4}$"
         v-floating-label
         required
       >
+      <button
+        type="button"
+        aria-label="{{ 'general.accessibility.phone_format_info' | t }}"
+        class="customer-address__info"
+        @click="isPhoneFormatInfoShown = true"
+        ref="phoneFormatTrigger"
+      >
+        {%- render 'icons' with 'help-left' as icon -%}
+      </button>
+      <tippy
+        v-if="isPhoneFormatInfoShown"
+        arrow
+        trigger="click"
+        interactive
+        theme="light"
+        :to-element="$refs.phoneFormatTrigger"
+        :show-on-init="true"
+      >
+        <p>{{ 'customer.addresses.format_notice' | t }}</p>
+      </tippy>
     </div>
   </div>
 
