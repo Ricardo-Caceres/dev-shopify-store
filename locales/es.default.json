@@ -69,7 +69,7 @@
       },
       "all_results": "Todos los resultados de búsqueda",
       "results_for_query": "Resultados de la búsqueda de \"{{ query }}\"",
-      "articles": "Recetas y recursos",
+      "articles": "Recetas",
       "favorites": "Favoritos",
       "products": "Productos",
       "results_for": "{ count } resultados para \"{ query }\"",

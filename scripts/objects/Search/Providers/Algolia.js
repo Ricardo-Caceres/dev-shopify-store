@@ -38,7 +38,7 @@ const createArticles = (articlesData) => Promise.all(
  */
 const getArticleQuery = (defaults) => {
   let { facetFilters } = defaults;
-  facetFilters = ['blog.handle:recipes', ...facetFilters];
+  facetFilters = ['blog.handle:recetas', ...facetFilters];
   return {
     ...buildArticleQuery(),
     ...defaults,
