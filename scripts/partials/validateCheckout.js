@@ -37,7 +37,7 @@ const validateCheckout = (event) => {
   } = window;
 
   const shippingAddress = sessionStorage.getItem('checkout_data_shippingAddress');
-  let originTimezone = 'America/New_York';
+  let originTimezone = 'America/Mexico_City';
 
   if (shippingAddress) {
     ({ originTimezone } = JSON.parse(shippingAddress));
