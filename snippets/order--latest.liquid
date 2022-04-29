@@ -53,7 +53,7 @@ endif
         <div class="latest-order__info--pickup">
           <p>
             <span>{{ 'customer.order.pickup_location' | t }}</span>
-            <br><span data-store-id="{{ order.attributes.store_id }}" class="js-store-address"></span>
+            <br>{{ order.shipping_address | format_address }}
           </p>
           <p>
             <span>{{ 'customer.order.hours' | t }}</span>

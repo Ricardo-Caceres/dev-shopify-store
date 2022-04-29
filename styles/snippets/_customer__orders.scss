@@ -387,11 +387,11 @@
       font-weight: 700;
       text-transform: uppercase;
       line-height: 1;
-      color: $color-quinary;
-      fill: $color-quinary;
+      color: $color-secondary;
+      fill: $color-secondary;
 
       &.delivery-pickup {
-        background-color: $color-secondary;
+        background-color: $color-quaternary;
         font-size: .6875rem;
 
         .icon {
