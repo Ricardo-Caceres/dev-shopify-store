@@ -1,0 +1,4 @@
+{% comment %} Redirects the user from the login page to the account page if they are already signed in. {% endcomment %}
+{% if customer and template.name == 'login' or template.name == 'register' %}
+  <meta http-equiv="refresh" content="0;url={{- routes.account_url -}}">
+{% endif %}

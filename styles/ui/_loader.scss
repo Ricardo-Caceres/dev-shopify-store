@@ -21,6 +21,12 @@
     visibility: hidden;
   }
 
+  &--top {
+    &::after {
+      background-position: center 100px;
+    }
+  }
+
   &[v-cloak],
   &.is-loading {
     &::after {
