@@ -1,4 +1,9 @@
-<article class="customer-welcome customer-welcome--{{ template.name }}" data-vue="login">
+{% assign loading_class = '' %}
+{% if customer and template.name == 'login' or template.name == 'register' %}
+ {% assign loading_class = 'loadable loadable--top is-loading' %}
+{% endif %}
+
+<article class="customer-welcome customer-welcome--{{ template.name }} {{ loading_class }}" data-vue="login">
   <header class="customer-welcome__header">
     <div class="customer-welcome__icon">
       {% render 'icons' with 'account-member' as icon %}
