@@ -87,7 +87,7 @@ const normalizeData = (results) => results.hits.map((product) => {
     tracking_data: getTrackingData(results),
     variants: [{
       ...product,
-      price: Math.round(price),
+      price: Math.round(price * 100),
       compare_at_price: Math.round(compareAtPrice),
       id: parseFloat(variantId),
       selected: true,

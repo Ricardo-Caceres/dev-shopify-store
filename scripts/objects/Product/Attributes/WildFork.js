@@ -37,15 +37,9 @@ export default [
     price,
     price_per_unit: unitPrice,
     product_set: productSet,
-    selected_or_first_available_variant: variant,
-    is_bundle: isBundle,
   }) => {
-    if (isBundle) return price;
+    if (productSet) return price;
 
-    if (productSet && variant.meta?.wildfox?.product_set) {
-      const productSetInfo = JSON.parse(variant.meta.wildfox.product_set);
-      return productSetInfo.display_price;
-    }
     return Math.round(netWeight * unitPrice) || price;
   }],
   ['tracking_data', null],
