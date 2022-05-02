@@ -20,7 +20,7 @@ export default [
   ['is_delivery_available', ({ delivery_type: types }) => types.length > 0],
   ['is_pickup_available', ({ shipping_types: types }) => types.indexOf('in_store_pickup') >= 0],
   ['curbside_pickup', null],
-  ['time_zone', 'America/New_York'],
+  ['time_zone', 'America/Mexico_City'],
   ['subscription_eligible', true],
   ['fastest_shipping', ({ shipping_types: types, shipping_level: level }) => {
     if (types.includes('local')) {
