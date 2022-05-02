@@ -1173,7 +1173,11 @@
     }
   },
   "date_formats": {
-    "month_day_year": "%B %d, %Y"
+    "month_day_year": "%B %d, %Y",
+    "delivery_date": "%a %d %b, %Y",
+    "ordered_at_date": "%b %d, %Y",
+    "order_delivery_date": "%A, %d de %B",
+    "order_month": "%^b"
   },
   "shopify": {
     "checkout": {
