@@ -36,4 +36,9 @@ export default {
     messages: Object,
     validation: Object,
   },
+  computed: {
+    placeholder() {
+      return this.type === 'tel' ? '88-8888-8888' : '';
+    },
+  },
 };
