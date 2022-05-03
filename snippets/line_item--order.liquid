@@ -56,9 +56,15 @@ Objects Referenced:
     {%- assign actual_price_key = line_item.id | prepend: 'actual_price_' -%}
     {%- assign actual_price = order.attributes[actual_price_key] -%}
     {%- if actual_price -%}
-      <p><span>{{ actual_price | times: 100 | money }}</span></p>
+      <span class="price">{{ actual_price | times: 100 | money }}</span>
+    {%- elsif line_item.properties['_price'] != blank -%}
+      {%- assign item_price = line_item.properties['_price'] | times: line_item.quantity -%}
+      <span class="price">{{ item_price | money }}</span>
+    {%- elsif line_item.properties['_display_price'] != blank -%}
+      {%- assign item_price = line_item.properties['_display_price'] | times: line_item.quantity -%}
+      <span class="price">{{ item_price | money }}</span>
     {%- else -%}
-      <p><span v-text="getLatestItemPrice('{{ line_item.variant.id }}', '{{ line_item.variant.price }}')"></span></p>
+      <span class="price" v-text="getLatestItemPrice('{{ line_item.variant.id }}', '{{ line_item.variant.price }}')"></span>
     {%- endif -%}
   </div>
   <div class="flex-td fill align-right">

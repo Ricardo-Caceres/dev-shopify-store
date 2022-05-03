@@ -31,7 +31,9 @@ Objects Referenced:
 -%}
 
 <div class="latest-order__item">
-  {{ line_item.image | image_url: width: 115, height: 115, crop: 'center' | image_tag }}
+  <a href="{{ line_item.url }}" class="list-item-link" title="{{ line_item.title }}">
+    {{ line_item.image | img_url: '100x100', crop: 'center' | img_tag }}
+  </a>
   <div class="latest-order__item-details">
     <p class="line-item-details">
       <span class="title" title="{{ line_item.product.title | default: line_item.title }}">
@@ -47,6 +49,12 @@ Objects Referenced:
       {%- assign actual_price = order.attributes[actual_price_key] -%}
       {%- if actual_price -%}
         <span class="price">{{ actual_price | times: 100 | money }}</span>
+      {%- elsif line_item.properties['_price'] != blank -%}
+        {%- assign item_price = line_item.properties['_price'] | times: line_item.quantity -%}
+        <span class="price">{{ item_price | money }}</span>
+      {%- elsif line_item.properties['_display_price'] != blank -%}
+        {%- assign item_price = line_item.properties['_display_price'] | times: line_item.quantity -%}
+        <span class="price">{{ item_price | money }}</span>
       {%- else -%}
         <span class="price" v-text="getLatestItemPrice('{{ line_item.variant.id }}', '{{ line_item.variant.price }}')"></span>
       {%- endif -%}
