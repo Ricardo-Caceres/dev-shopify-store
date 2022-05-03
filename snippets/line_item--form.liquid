@@ -15,7 +15,7 @@ Objects Referenced:
   if product_meta.product_set.display_price != blank
     assign display_price = product_meta.product_set.display_price
   elsif product_meta.max_weight != blank
-    assign price_per_unit_cents = product_meta.price_per_unit | times: 100
+    assign price_per_unit_cents = product_meta.price_per_unit
     assign display_price = variant_meta.net_weight | times: price_per_unit_cents | round
   endif
 
