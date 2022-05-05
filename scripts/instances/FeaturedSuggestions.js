@@ -8,6 +8,7 @@ export default {
   data() {
     return {
       isReviewsShown: false,
+      suggestionsFound: true,
       product: {},
     };
   },
@@ -25,11 +26,16 @@ export default {
         this.isReviewsShown = true;
       }
     },
+    hideSuggestions() {
+      this.suggestionsFound = false;
+    },
   },
   mounted() {
     document.addEventListener('openReviewsModal', this.openReviews);
+    document.addEventListener('noSuggestionsFound', this.hideSuggestions);
   },
   destroyed() {
     document.removeEventListener('openReviewsModal', this.openReviews);
+    document.removeEventListener('noSuggestionsFound', this.hideSuggestions);
   },
 };
