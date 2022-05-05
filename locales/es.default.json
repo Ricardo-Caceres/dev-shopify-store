@@ -717,8 +717,8 @@
       "edit": "Editar",
       "delete": "Eliminar",
       "delete_confirm": "¿Está seguro de que desea eliminar esta dirección?",
-      "phone_format": "88-8888-8888",
-      "format_notice": "Formato válido: 88-8888-8888"
+      "phone_format": "55-8888-8888",
+      "format_notice": "Formato válido: 55-8888-8888"
     },
     "login": {
       "title": "Iniciar sesión",
