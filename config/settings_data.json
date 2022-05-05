@@ -64,7 +64,7 @@
     "storefront_api_access_token_prod": "cfe7af09ef0933b7f5321d22d6cfe238",
     "storefront_api_access_token_dev": "911afe46fcb0484adcb4a61cbc371459",
     "checkout_header_image": "",
-    "checkout_logo_image": "shopify:\/\/shop_images\/WF_Brandmark_FullColor_WF_Brandmark_FullColor_RGB.jpg",
+    "checkout_logo_image": "shopify:\/\/shop_images\/email_logo_1_f38e3cb9-8ae9-4d04-b193-9c7c77834074.png",
     "checkout_logo_position": "left",
     "checkout_logo_size": "medium",
     "checkout_body_background_image": "",
@@ -1022,7 +1022,7 @@
       "header__logo": {
         "type": "header__logo",
         "settings": {
-          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/wff_logo.svg?v=1648242738"
+          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/MM_logo.svg?v=1651767251"
         }
       },
       "congelado-header": {
@@ -1268,7 +1268,6 @@
       "account-header": {
         "type": "account-header",
         "settings": {
-          "icon": "",
           "account_header_title": "Bienvenido a mymeatme®",
           "account_header_body": "<p>Disfruta de los beneficios exclusivos de nuestro programa de lealtad sin costo.<\/p>"
         }
