@@ -18,7 +18,7 @@ export default [
   ['net_weight', 0],
   ['named_tags', ''],
   ['product_set', ({ selected_or_first_available_variant: variant }) => {
-    const { bundle_product_ids: productSet } = variant.meta?.wildfox || {};
+    const { bundle_product_ids: productSet } = variant?.meta?.wildfox || {};
 
     return productSet ? JSON.parse(productSet) : null;
   }],

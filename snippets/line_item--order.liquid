@@ -50,9 +50,6 @@ Objects Referenced:
     <p class="uppercase">{{ 'customer.order.quantity' | t }}: {{ line_item.quantity }}</p>
   </div>
   <div class="flex-td one-sixth">
-    <p class="uppercase">{{ 'customer.order.quantity' | t }}: {{ line_item.quantity }}</p>
-  </div>
-  <div class="flex-td one-sixth">
     {%- assign actual_price_key = line_item.id | prepend: 'actual_price_' -%}
     {%- assign actual_price = order.attributes[actual_price_key] -%}
     {%- if actual_price -%}
