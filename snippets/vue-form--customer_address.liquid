@@ -154,7 +154,7 @@ Objects Referenced:
         id="{{ field_id }}"
         name="address[phone]"
         :value="address.phone"
-        placeholder="88-8888-8888"
+        placeholder="{{ 'customer.addresses.phone_format' | t }}"
         pattern="^((\(\d{2}\))|(\d{2})){1}[-\s]?\d{4}[-\s]?\d{4}$"
         v-floating-label
         required

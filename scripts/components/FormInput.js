@@ -38,7 +38,7 @@ export default {
   },
   computed: {
     placeholder() {
-      return this.type === 'tel' ? '88-8888-8888' : '';
+      return this.type === 'tel' ? this.$t('addresses.phone_format') : '';
     },
   },
 };
