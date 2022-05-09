@@ -49,9 +49,9 @@ export default {
       const endTime = this.endDate.toLocaleString('en-US', fulfillmentTimeOptions);
       let time = `<strong>${startTime}</strong>`;
       if (this.isPickup) {
-        time = `after ${time}`;
+        time = `${this.$t('thank_you.after')} ${time}`;
       } else {
-        time = `between ${time} and <strong>${endTime}</strong>`;
+        time = `${this.$t('thank_you.between')} ${time} ${this.$t('thank_you.and')} <strong>${endTime}</strong>`;
       }
       return time;
     },
