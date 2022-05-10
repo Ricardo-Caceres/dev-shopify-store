@@ -1,15 +1,17 @@
 {
-  "name": "Product",
   "wrapper": "div[data-vue='pdp']",
   "sections": {
     "main": {
-      "type": "product"
+      "type": "product",
+      "settings": {}
     },
     "suggestions": {
-      "type": "product_suggestions"
+      "type": "product_suggestions",
+      "settings": {}
     },
     "reviews": {
-      "type": "product_reviews"
+      "type": "product_reviews",
+      "settings": {}
     }
   },
   "order": [

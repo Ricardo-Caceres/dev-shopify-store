@@ -1,8 +1,8 @@
 {
-  "name": "Article Recipe",
   "sections": {
     "main": {
-      "type": "article_recipe"
+      "type": "article_recipe",
+      "settings": {}
     }
   },
   "order": [

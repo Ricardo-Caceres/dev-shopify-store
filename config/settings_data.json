@@ -1,7 +1,6 @@
 {
   "current": {
     "theme_color": "#d14124",
-    "logo": "shopify:\/\/shop_images\/WF_Brandmark_FullColor_WF_Brandmark_FullColor_RGB.png",
     "favicon": "shopify:\/\/shop_images\/icon_3x_7a62c4a8-3194-4f92-a168-5e127f2d365b.png",
     "share_facebook": true,
     "share_twitter": true,
@@ -42,9 +41,9 @@
     "klaviyo_trade_area_list_id": "LXDULg",
     "yotpo_app_key": "JFUcOzpzWT57kptH4XGwiYWt112oGxZcMfV8kbP6",
     "announcement_bar": true,
-    "announcement_text_logged_in_left": "",
+    "announcement_text_logged_in_left": "<p>Vuelve a escribir tu código postal, por favor. <\/p>",
     "announcement_text_logged_in_right": "",
-    "announcement_text_logged_out_left": "<p>Our team is growing.  <a href=\"https:\/\/wildforkfoods.com\/pages\/careers\" title=\"https:\/\/wildforkfoods.com\/pages\/careers\">Join Us<\/a><\/p>",
+    "announcement_text_logged_out_left": "<p>Vuelve a escribir tu código postal, por favor.  <\/p>",
     "announcement_text_logged_out_right": "",
     "announcement_bg_color": "#d14124",
     "shipping_price": "9.95",
@@ -222,7 +221,6 @@
           "1537826613595"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/WFF_Rib_Eye_Spice_PU_Shot_001.png",
           "lazy_load": true,
           "background_color": "#ffffff",
           "section_height": "custom",
@@ -239,67 +237,85 @@
           "1537826764423": {
             "type": "faq-block",
             "settings": {
-              "faq-blog": "product",
+              "faq-blog": "problema-con-mi-pedido",
               "number_of_articles": 5,
-              "title": "Products",
+              "title": "Problemas con mi pedido",
               "icon": "angus-beef",
               "blog-text": "",
-              "cta_label": ""
+              "cta_label": "",
+              "cta_link": ""
             }
           },
           "1537826687375": {
             "type": "faq-block",
             "settings": {
-              "faq-blog": "stores",
+              "faq-blog": "faq-entrega",
               "number_of_articles": 5,
-              "title": "Stores",
-              "icon": "location",
+              "title": "Entrega",
+              "icon": "pin",
               "blog-text": "",
-              "cta_label": ""
+              "cta_label": "",
+              "cta_link": ""
             }
           },
           "1537825422065": {
             "type": "faq-block",
             "settings": {
-              "faq-blog": "shipping",
+              "faq-blog": "faq-envios",
               "number_of_articles": 10,
-              "title": "Shipping",
+              "title": "Envíos a domicilio",
               "icon": "truck",
               "blog-text": "",
-              "cta_label": ""
+              "cta_label": "",
+              "cta_link": ""
             }
           },
           "1537902835888": {
             "type": "faq-block",
             "settings": {
-              "faq-blog": "orders",
+              "faq-blog": "faq-formas-de-pago",
               "number_of_articles": 5,
-              "title": "Orders",
-              "icon": "basket",
+              "title": "Formas de pago",
+              "icon": "cart",
               "blog-text": "",
-              "cta_label": ""
+              "cta_label": "",
+              "cta_link": ""
             }
           },
           "1537826786724": {
             "type": "faq-block",
             "settings": {
-              "faq-blog": "refund-policy",
+              "faq-blog": "otros",
               "number_of_articles": 5,
-              "title": "Refund Policy",
+              "title": "Facturación",
               "icon": "help",
               "blog-text": "",
-              "cta_label": ""
+              "cta_label": "",
+              "cta_link": ""
             }
           },
           "1537903969877": {
             "type": "faq-block",
             "settings": {
-              "faq-blog": "account",
+              "faq-blog": "faq-recoleccion-en-tienda",
               "number_of_articles": 5,
-              "title": "Account",
-              "icon": "account",
+              "title": "Recolección en tienda",
+              "icon": "thumbs-up",
               "blog-text": "",
-              "cta_label": ""
+              "cta_label": "",
+              "cta_link": ""
+            }
+          },
+          "e50683cb-60b5-4191-87ed-145253983f81": {
+            "type": "faq-block",
+            "settings": {
+              "faq-blog": "tiendas",
+              "number_of_articles": 5,
+              "title": "Tiendas",
+              "icon": "flame-outline",
+              "blog-text": "",
+              "cta_label": "",
+              "cta_link": ""
             }
           }
         },
@@ -309,7 +325,8 @@
           "1537825422065",
           "1537902835888",
           "1537826786724",
-          "1537903969877"
+          "1537903969877",
+          "e50683cb-60b5-4191-87ed-145253983f81"
         ],
         "settings": {
           "enable_top_view_menu": true
@@ -631,10 +648,10 @@
           "light": false,
           "icon": "leaf",
           "icon_size": 36,
-          "heading": "Centros de mesa salados",
-          "featured_collection": "100-kilos-meatme®",
-          "button_text": "Shop Centerpieces",
-          "button_link": "shopify:\/\/collections\/holiday-centerpieces",
+          "heading": "Suave, delicioso y a un gran precio",
+          "featured_collection": "salmon",
+          "button_text": "Compra Salmón",
+          "button_link": "https:\/\/meatme.mx\/collections\/salmon",
           "button_style": "secondary",
           "button_icon": "leaf",
           "product_limit": 12
@@ -649,10 +666,10 @@
           "light": false,
           "icon": "chef",
           "icon_size": 36,
-          "heading": "Productos de cinco estrellas",
-          "featured_collection": "acompanamientos",
-          "button_text": "Shop Five Star",
-          "button_link": "shopify:\/\/collections\/five-star-rated-products",
+          "heading": "Lo mejor de mar a tu mesa",
+          "featured_collection": "pescados-y-mariscos",
+          "button_text": "Compra Pescados y Mariscos",
+          "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
           "button_style": "secondary",
           "button_icon": "chef",
           "product_limit": 15
@@ -664,14 +681,14 @@
           "1517274513025-0": {
             "type": "heading",
             "settings": {
-              "heading": "Nuestra <u>congelada<\/u> es más fresca<br>Esa es la manera meatme",
+              "heading": "Congelado es más fresco ¡Compruébalo!",
               "style": "hero-title"
             }
           },
           "1517275722048": {
             "type": "button",
             "settings": {
-              "button_text": "lee nuestra historia",
+              "button_text": "Conoce más",
               "button_link": "shopify:\/\/pages\/por-que-congelado",
               "button_style": "primary",
               "button_inline": true,
@@ -686,8 +703,8 @@
         ],
         "settings": {
           "critical": false,
-          "background_image": "shopify:\/\/shop_images\/17_Meat-Me-Dia-4--FALDA-DE-RES-EN-SALSA-TATEMADA.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/18_Meat-Me-Dia-4-ALAMBRE-DE-NEW-YORK.jpg",
+          "background_image": "shopify:\/\/shop_images\/banner-app_en21.jpg",
+          "background_image_mb": "shopify:\/\/shop_images\/banner-app_en21.jpg",
           "background_color": "#ffffff",
           "section_height": "custom",
           "section_height_custom": 575,
@@ -707,9 +724,9 @@
         "type": "product_suggestions",
         "settings": {
           "nosto_enabled": true,
-          "placement_id": "frontpage-nosto-2",
+          "placement_id": "frontpage-nosto-1",
           "suggestions_collection": "",
-          "title": "Buy It Again",
+          "title": "Nuevos Productos",
           "more_suggestions_text": "",
           "more_suggestions_url": "",
           "more_suggestions_url_text": "",
@@ -721,7 +738,7 @@
         "type": "product_suggestions",
         "settings": {
           "nosto_enabled": true,
-          "placement_id": "frontpage-nosto-1",
+          "placement_id": "frontpage-nosto-3",
           "suggestions_collection": "",
           "title": "Popular near you",
           "more_suggestions_text": "",
@@ -873,10 +890,10 @@
           "light": false,
           "icon": "cart",
           "icon_size": 36,
-          "heading": "¡Nuevos productos!",
-          "featured_collection": "brisket",
-          "button_text": "Shop New Products",
-          "button_link": "shopify:\/\/collections\/new-products",
+          "heading": "Prepara tus comidas de la semana",
+          "featured_collection": "res-dia-a-dia",
+          "button_text": "Compra Res Día a Día",
+          "button_link": "shopify:\/\/collections\/res-dia-a-dia",
           "button_style": "secondary",
           "button_icon": "account",
           "product_limit": 12
@@ -892,8 +909,9 @@
           "1635423521e5032c00-0": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/01_BISTECES-EN-SALSA-PASILLA.jpg",
-              "background_color": "#ffffff",
+              "background_image": "shopify:\/\/shop_images\/banner-web-mamas-foxpad_b3480810-b9d1-4d1a-9d35-c16b6f75209c.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/banner-mobile-mamas-foxpad_9acc296f-2e68-454a-bb07-8f0aaa4efb4d.jpg",
+              "background_color": "rgba(0,0,0,0)",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -906,20 +924,20 @@
               "vertical_alignment_mb": "center",
               "icon": "none",
               "icon_size": 36,
-              "heading": "Descubre la tienda con precios invencibles",
-              "heading_mb": "Bacon Ipsum",
+              "heading": "",
+              "heading_mb": "",
               "heading_style": "hero-title",
               "subtitle": "",
-              "subtitle_mb": "Bacon Ipsum",
+              "subtitle_mb": "",
               "subtitle_style": "hero-subtitle",
-              "paragraph": "<br>",
-              "paragraph_mb": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph": "",
+              "paragraph_mb": "",
               "paragraph_style": "paragraph",
-              "button_text": "Comprar ahora",
-              "button_text_mb": "Bacon Ipsum",
-              "button_link": "shopify:\/\/collections\/precios-bajos",
-              "button_color": "",
-              "button_color_mb": "",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "https:\/\/meatme.mx\/collections\/consiente-a-mama",
+              "button_color": "rgba(0,0,0,0)",
+              "button_color_mb": "rgba(0,0,0,0)",
               "button_bg_color": "",
               "button_bg_color_mb": "",
               "button_style": "primary",
@@ -929,8 +947,8 @@
           "1635423521e5032c00-2": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/0122banner_superasadon_y_kits_des.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/0122banner_superasadon_y_kits_mob.jpg",
+              "background_image": "shopify:\/\/shop_images\/banner-web-500-foxpad_36c4c813-2ec0-4a7c-b3eb-2d64291e5c9c.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/banner-mobile-500-foxpad_f641ebb7-d840-419b-8bfd-cc72f7458698.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -945,17 +963,17 @@
               "icon": "none",
               "icon_size": 36,
               "heading": "",
-              "heading_mb": "Bacon Ipsum",
+              "heading_mb": "",
               "heading_style": "title",
               "subtitle": "",
-              "subtitle_mb": "Bacon Ipsum",
+              "subtitle_mb": "",
               "subtitle_style": "hero-subtitle",
               "paragraph": "",
-              "paragraph_mb": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_mb": "",
               "paragraph_style": "paragraph",
-              "button_text": "",
-              "button_text_mb": "Bacon Ipsum",
-              "button_link": "",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/proteina-para-la-semana-por-menos-de-500",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "",
@@ -967,8 +985,8 @@
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Mesa_de_trabajo_1.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/banner_vales_mob_2.jpg",
+              "background_image": "shopify:\/\/shop_images\/banner-web-asado-foxpad_b709b515-a3b8-429e-834d-c50b25e56e4c.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/banner-mobile-asado-foxpad_0077088c-fc01-41ca-b743-a5e788bc135d.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -983,17 +1001,17 @@
               "icon": "none",
               "icon_size": 36,
               "heading": "",
-              "heading_mb": "Bacon Ipsum",
+              "heading_mb": "",
               "heading_style": "title",
               "subtitle": "",
-              "subtitle_mb": "Bacon Ipsum",
+              "subtitle_mb": "",
               "subtitle_style": "title",
               "paragraph": "",
-              "paragraph_mb": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_mb": "",
               "paragraph_style": "paragraph",
-              "button_text": "",
-              "button_text_mb": "Bacon Ipsum",
-              "button_link": "shopify:\/\/pages\/membership-tiers",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/grandes-cortes-para-un-gran-asado",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "",
@@ -1250,7 +1268,7 @@
               "title": "Comienza a comprar",
               "style": "hero",
               "button_text": "Prueba nuestra variedad",
-              "button_link": "shopify:\/\/collections",
+              "button_link": "https:\/\/www.meatme.mx",
               "section_height": 300,
               "user_height": false
             }
@@ -1331,6 +1349,24 @@
           "section_content": "",
           "section_caption": "BENEFICIO",
           "show_section": true
+        }
+      },
+      "featured_collection": {
+        "type": "featured_collection",
+        "settings": {
+          "background_color": "#fff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "Bacon Ipsum",
+          "featured_collection": "",
+          "button_text": "Bacon Ipsum",
+          "button_link": "",
+          "button_style": "primary",
+          "button_icon": "none",
+          "product_limit": 12
         }
       }
     },

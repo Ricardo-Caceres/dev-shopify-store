@@ -1,5 +1,4 @@
 {
-  "name": "Membership Tiers",
   "layout": "account",
   "wrapper": "div.page.page--membership-tiers",
   "sections": {
@@ -14,7 +13,8 @@
       }
     },
     "widget": {
-      "type": "membership-tiers__widget"
+      "type": "membership-tiers__widget",
+      "settings": {}
     },
     "table": {
       "type": "membership-tiers__table",
