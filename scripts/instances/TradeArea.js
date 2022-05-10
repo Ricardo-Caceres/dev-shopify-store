@@ -28,7 +28,7 @@ export default {
   data: {
     customer,
     locationServed: null,
-    isModalOpen: false,
+    isModalOpen: !customer.location,
     isTradeSectionOpen: false,
   },
 
@@ -72,9 +72,6 @@ export default {
   },
 
   mounted() {
-    // TODO: Replace this band-aid fix for [MEAT-1079]
-    this.isModalOpen = !customer.location || !localStorage.getItem('user_store');
-
     window.addEventListener('open-modal', this.openTradeModal, false);
   },
 
