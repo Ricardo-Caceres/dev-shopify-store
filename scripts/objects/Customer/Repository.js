@@ -7,33 +7,30 @@ import storeFactory from '../Store/Factory';
 /** @constant {Storage} locationCache - User location cache storage */
 const locationCache = new Storage(window.localStorage, 'user_location');
 
+const locationCacheProxy = new Proxy(locationCache, {
+  get(target, prop) {
+    if (typeof target[prop] === 'function' && prop === 'getJSON') {
+      return new Proxy(target[prop], {
+        apply(targetFunction, thisArg, argumentsList) {
+          const zipcodeFormat = window.localStorage.getItem(target.key);
+          if (Number(zipcodeFormat) && !zipcodeFormat.includes('""')) {
+            return zipcodeFormat;
+          }
+
+          return Reflect.apply(targetFunction, thisArg, argumentsList);
+        },
+      });
+    }
+
+    return Reflect.get(target, prop);
+  },
+});
+
 /** @constant {Storage} storeCache - User store cache storage */
 const storeCache = new Storage(window.localStorage, 'user_store');
 
 /** @constant {Storage} storeCache - User store cache storage */
 const emailCache = new Storage(window.localStorage, 'user_email');
-
-/**
- * Loads customer data from storage
- *
- * @returns {object} Stored customer data
- */
-const loadFromStorage = () => {
-  const cache = {
-    location: locationCache.getJSON(),
-    store: null,
-    email: emailCache.getJSON(),
-  };
-
-  const store = storeCache.getJSON();
-  if (store) {
-    cache.store = storeFactory.create(store);
-  }
-
-  return Object.keys(cache).reduce((values, key) => (
-    cache[key] === null ? values : { ...values, [key]: cache[key] }
-  ), {});
-};
 
 /**
  * Save customer location and assigned store data to storage
@@ -48,6 +45,43 @@ const saveLocationDetailsToStorage = (data) => {
   store ? storeCache.setJSON(store) : storeCache.remove();
 
   return data;
+};
+
+/**
+ * Loads customer data from storage
+ *
+ * @returns {object} Stored customer data
+ */
+const loadFromStorage = () => {
+  const cache = {
+    location: locationCacheProxy.getJSON(),
+    store: null,
+    email: emailCache.getJSON(),
+  };
+
+  const cachedStore = storeCache.getJSON();
+  if (cachedStore) {
+    cache.store = storeFactory.create(cachedStore);
+  }
+
+  if (!cache.store && cache.location) {
+    const params = {
+      zip: cache.location,
+      radius: 25,
+    };
+    // fetch the store and set to the cached object
+    const promise = StoreRepository.findStore(params).then((store) => {
+      cache.store = store;
+      return cache;
+    });
+
+    promise.then(({ location: userLocation, store }) => {
+      saveLocationDetailsToStorage({ location: userLocation, store });
+    });
+  }
+  return Object.keys(cache).reduce((values, key) => (
+    cache[key] === null ? values : { ...values, [key]: cache[key] }
+  ), {});
 };
 
 const saveCustomerDetailsToStorage = ({ email }) => {
