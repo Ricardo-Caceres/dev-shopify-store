@@ -7,6 +7,26 @@ import storeFactory from '../Store/Factory';
 /** @constant {Storage} locationCache - User location cache storage */
 const locationCache = new Storage(window.localStorage, 'user_location');
 
+const locationCacheProxy = new Proxy(locationCache, {
+  get(target, prop) {
+    if (typeof target[prop] === 'function' && prop === 'getJSON') {
+      return new Proxy(target[prop], {
+        apply(targetFunction, thisArg, argumentsList) {
+          const zipcodeFormat = window.localStorage.getItem(target.key);
+          if (Number(zipcodeFormat) && !zipcodeFormat.includes('""')) {
+            window.localStorage.getItem(target.key);
+            return null;
+          }
+
+          return Reflect.apply(targetFunction, thisArg, argumentsList);
+        },
+      });
+    }
+
+    return Reflect.get(target, prop);
+  },
+});
+
 /** @constant {Storage} storeCache - User store cache storage */
 const storeCache = new Storage(window.localStorage, 'user_store');
 
@@ -20,7 +40,7 @@ const emailCache = new Storage(window.localStorage, 'user_email');
  */
 const loadFromStorage = () => {
   const cache = {
-    location: locationCache.getJSON(),
+    location: locationCacheProxy.getJSON(),
     store: null,
     email: emailCache.getJSON(),
   };

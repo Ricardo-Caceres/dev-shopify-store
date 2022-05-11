@@ -63,7 +63,7 @@
       "title": "Busca en nuestro sitio",
       "placeholder": "Buscar",
       "submit": "Enviar",
-      "close": "Cerrar busqueda",
+      "close": "Cerrar búsqueda",
       "heading": {
         "one": "Resultado de búsqueda",
         "other": "Resultados de la búsqueda"
@@ -101,15 +101,15 @@
     "footer": {
       "copyright": "© {{ year }}",
       "social_platform": "{{ name }} on {{ platform }}",
-      "newsletter_title": "Disfrute de una bandeja de entrada más deliciosa",
-      "newsletter_content": "¡Ingrese su correo electrónico para obtener tarifas especiales de envío, promociones, anuncios de nuevos productos, recetas y más!",
+      "newsletter_title": "Disfruta de una bandeja de entrada más deliciosa",
+      "newsletter_content": "¡Ingresa tu correo electrónico para obtener tarifas especiales de envío, promociones, anuncios de nuevos productos, recetas y más!",
       "social_title_desktop": "Delicias en todas tus redes",
-      "social_title_mobile": "Obtenga la aplicación de mercado Meat Me",
+      "social_title_mobile": "Obten la aplicación de mercado Meat Me",
       "store_title": "Tu tienda es:",
       "store_show_map": "Mostrar en el mapa",
       "delivery_only": "Entrega conveniente",
       "no_store_title": "Sin tienda",
-      "no_store_content": "Estás fuera de las áreas en las que servimos. Siéntete libre de navegar por el sitio (pero no podrás comprar productos)"
+      "no_store_content": "Estás fuera de las áreas en las que entregamos. Siéntete libre de navegar por el sitio (pero no podrás comprar productos)"
     }
   },
   "blogs": {
@@ -133,9 +133,9 @@
       "email": "Correo electrónico",
       "message": "Mensaje",
       "post": "Publicar comentario",
-      "moderated": "Tenga en cuenta que los comentarios deben ser aprobados antes de ser publicados",
+      "moderated": "Ten en cuenta que los comentarios deben ser aprobados antes de ser publicados",
       "success_moderated": "Tu comentario fue publicado con éxito. Lo publicaremos dentro de poco, ya que nuestro blog está moderado ",
-      "success": "¡Su comentario fue publicado con éxito! ¡Gracias!",
+      "success": "¡Tu comentario fue publicado con éxito! ¡Gracias!",
       "unapproved": "La dirección de correo electrónico proporcionada no está aprobada para publicar comentarios.",
       "comments_with_count": {
         "one": "{{ count }} comentario",
@@ -146,33 +146,33 @@
   "hiw": {
     "navigation": {
       "get_started": "Comenzar",
-      "shipping": "Recogida y Entrega",
+      "shipping": "Recolección y Entrega",
       "delivery": "Preparándolo",
       "enjoy": "Disfruta",
       "membership": "Tenedor salvaje ilimitado"
     },
     "delivery": {
       "header": {
-        "mobile_title": "Recogida y Entrega",
-        "title": "Opciones disponibles en su área",
+        "mobile_title": "Recolección y Entrega",
+        "title": "Opciones disponibles en tu área",
         "zip_button": "Cambiar código postal"
       },
       "pickup": {
-        "title": "Recogida en 1 hora",
+        "title": "Recolección en 1 hora",
         "subtitle": "Siempre es gratis",
         "closest": "Tu tienda más cercana es",
         "open": "Abierto hoy: ",
         "store_details": "Detalles de la tienda",
         "note": "7 ubicaciones en el sur de Florida",
         "find_store": "Encontrar una tienda",
-        "how_pickup_works": "Vea cómo funciona la recogida",
-        "how_pickup_works_button_mobile": "Cómo funciona la recogida",
+        "how_pickup_works": "Vea cómo funciona la recolección",
+        "how_pickup_works_button_mobile": "Cómo funciona la recolección",
         "slides": {
           "first_title": "Listo para retirar en 59 minutos",
           "first_content": "Elegimos la carne que mejor se ve como si estuvieras personalmente en las tiendas.",
           "second_title": "Área de estacionamiento designada",
           "second_content": "Deténgase en uno de nuestros lugares de estacionamiento exclusivos para camionetas.",
-          "third_title": "Recogida en el Área de Servicio en Línea",
+          "third_title": "Recolección en el Área de Servicio en Línea",
           "third_content": "Solo muestra tu recibo o tu identificación y te ayudaremos."
         }
       },
@@ -185,14 +185,14 @@
         "local_price": "$4.95",
         "one_day_price": "$9.95",
         "other_price": "$14.95",
-        "for_others": "para invitados / no miembros",
-        "minimum_order_price": "$35 local/ $50 nacional",
+        "for_others": "para invitados \/ no miembros",
+        "minimum_order_price": "$35 local\/ $50 nacional",
         "mimimum_order": "pedido mínimo",
         "order_by": "Ordenar por",
         "get_it": "Consíguelo",
         "schedule": "Entrega programada los 7 días de la semana, 4 franjas horarias por día",
         "same_day": {
-          "text": "Ordene antes de las 4 p. m. para recibirlo hoy",
+          "text": "Ordena antes de las 4 p. m. para recibirlo hoy",
           "see": "Ves",
           "hide": "Ocultar",
           "delivery_windows": "ventanas de entrega",
@@ -229,10 +229,10 @@
       },
       "not_served": {
         "title": "Parece que tu código postal está fuera de nuestra área de entrega",
-        "subtitle": "Lo sentimos, no atendemos su código postal en este momento.",
+        "subtitle": "Lo sentimos, no atendemos tu código postal en este momento.",
         "form_title": "¿Quieres saber cuándo estaremos disponibles en tu ubicación?",
         "email": "Ingresar correo electrónico",
-        "zip": "Ingrese su código postal",
+        "zip": "Ingrese tu código postal",
         "submit": "Enviar"
       }
     },
@@ -254,16 +254,16 @@
         "text": "Elegimos las piezas más cercanas en tamaño a lo que ordenó"
       },
       "bottom_text_mobile": "Tratamos cada pedido con un cuidado excepcional, desde el momento en que lo recibimos hasta el momento en que lo recibes.",
-      "bottom_text_desktop": "Cada producto de su pedido es elegido a mano y empacado con amor por uno de nuestros asociados. Hacemos todo lo posible para cumplir con sus estándares de calidad y precio, como si los estuviera eligiendo usted mismo"
+      "bottom_text_desktop": "Cada producto de tu pedido es elegido a mano y empacado con amor por uno de nuestros asociados. Hacemos todo lo posible para cumplir con tus estándares de calidad y precio, como si los estuviera eligiendo tu mismo"
     },
     "insulated": {
-      "title": "Embalado cuidadosamente",
+      "title": "Empacado cuidadosamente",
       "mobile_toggles": {
         "bag": "Bolsa",
         "box": "Caja"
       },
       "bag": {
-        "subtitle": "Recogida\/Entrega el mismo día",
+        "subtitle": "Recolección\/Entrega el mismo día",
         "title": "Bolsa aislada",
         "content": "Nuestras bolsas se empaquetan cuidadosamente con hielo seco para que duren hasta 4 horas en la puerta de tu casa."
       },
@@ -300,7 +300,7 @@
       },
       "side_box": {
         "title": "Garantía de calidad",
-        "text_html": "Tenemos una garantía de satisfacción del 100%. No hay excusas. Si no está satisfecho por algún motivo, <a href='\/pages\/contact-us'>comuníquese con el servicio de atención al cliente<\/a> y le daremos un reembolso completo."
+        "text_html": "Tenemos una garantía de satisfacción del 100%. No hay excusas. Si no está satisfecho por algún motivo, <a href='\/pages\/contact-us'>comunícate con el servicio de atención al cliente<\/a> y te daremos un reembolso completo."
       }
     },
     "membership": {
@@ -312,8 +312,8 @@
     },
     "questions": {
       "title": "¿Aún tienes preguntas?",
-      "faq_button": "Vea nuestra página de preguntas frecuentes",
-      "contact_button": "Contáctenos"
+      "faq_button": "Ve nuestra página de preguntas frecuentes",
+      "contact_button": "Contáctanos"
     }
   },
   "cart": {
@@ -331,7 +331,7 @@
       "checkout": "Continuar",
       "subscription_error": "No puedes pagar solo con la suscripción. Agrega un producto físico para continuar.",
       "location_error": "Solo atendemos áreas seleccionadas en este momento, pero estamos trabajando arduamente para expandir nuestra cobertura.",
-      "empty": "Su carrito está vacío.",
+      "empty": "Tu carrito está vacío.",
       "cookies_required": "Habilitar cookies para usar el carrito de compras",
       "edit": "Editar",
       "cancel": "Cancelar",
@@ -385,22 +385,22 @@
     }
   },
   "checkout": {
-    "unavailable": "No hay ventanas disponibles para entrega y recogida en la tienda, vuelva a consultar más tarde ya que se lanzan nuevas ventanas todos los días. ¡Gracias por su paciencia y apoyo!",
-    "price_notice": "Tenga en cuenta que muchos de los productos que vendemos tienen un peso variable y su tarjeta se autorizará temporalmente por un monto superior al total de su carrito anterior. Una vez que seleccionemos los productos que se enviarán, su tarjeta de crédito solo se cargará por el peso correcto de los artículos recogidos.",
-    "login_title": "Inicia sesión en Wild Fork",
+    "unavailable": "No hay ventanas disponibles para entrega y recolección en la tienda, vuelve a consultar más tarde ya que se lanzan nuevas ventanas todos los días. ¡Gracias por tu paciencia y apoyo!",
+    "price_notice": "Ten en cuenta que muchos de los productos que vendemos tienen un peso variable y tu tarjeta se autorizará temporalmente por un monto superior al total de tu carrito anterior. Una vez que seleccionemos los productos que se enviarán, tu tarjeta de crédito solo se cargará por el peso correcto de los artículos recolectados.",
+    "login_title": "Inicia sesión en meatme",
     "login_subtitle": "Inicie sesión para un pago más rápido.",
-    "register_title": "Registrarse",
+    "register_title": "Registrate",
     "register_subtitle": "¡Obtén ofertas exclusivas, recetas y más!",
-    "guest_title": "Pagar como invitada",
+    "guest_title": "Pagar como invitado",
     "continue": "Seguir",
     "continue_shopping": "Seguir comprando",
     "back_to_cart": "Volver al Carrito",
     "help": "¿Necesitas ayuda? ",
-    "contact": "Contacta con nosotras",
+    "contact": "Contactate con nosotros",
     "navigation": {
       "customer": {
-        "header": "Inicia sesión / Crea tu cuenta",
-        "footer": "Inicia sesión / Crea tu cuenta"
+        "header": "Inicia sesión \/ Crea tu cuenta",
+        "footer": "Inicia sesión \/ Crea tu cuenta"
       },
       "shipping": {
         "header": "Tu pedido",
@@ -418,29 +418,29 @@
       "customer_info": "Información del cliente"
     },
     "pick_up": {
-      "pick_up": "Recoger",
-      "pick_up_subtitle": "Recogida gratuita en tiendas",
-      "heading": "Recogida en tienda",
-      "login": "Únete / Iniciar sesión",
-      "join": "a meat me ilimitado y obtén beneficios",
-      "location_heading": "Ubicación de recogida",
-      "change_link_txt": "Cambiar tienda de recogida",
+      "pick_up": "Recolección",
+      "pick_up_subtitle": "Recolección gratuita en tiendas",
+      "heading": "Recolección en tienda",
+      "login": "Únete \/ Iniciar sesión",
+      "join": "a meatme ilimitado y obtén beneficios",
+      "location_heading": "Ubicación de recolección",
+      "change_link_txt": "Cambiar tienda de recolección",
       "hours_heading": "Horario de la tienda",
       "details_link_txt": "Detalles de la tienda",
-      "when_question": "¿Cuándo recogerás tu pedido?",
+      "when_question": "¿Cuándo recolectarás tu pedido?",
       "time_question": "¿A qué hora?",
-      "pickup_delay": "Tu pedido estará listo y esperándote en nuestro congelador, pero debes recogerlo dentro de los 7 días.",
+      "pickup_delay": "Tu pedido estará listo y esperándote en nuestro congelador, pero debes recolectarlo hasta 24 horas después de tu fecha y hora programada. ",
       "why": "¿Porque?",
-      "choose_store": "Elige tu tienda de recogida",
-      "confirm": "Confirmar recogida y continuar",
-      "your_store_title": "Tu tienda de recogida",
-      "who_is_picking_up": "Quién está recogiendo este pedido",
-      "select_date": "Seleccionar fecha de recogida",
-      "select_time": "Seleccionar hora de recogida",
-      "freezer_notice": "Su pedido estará listo y esperándolo en nuestro congelador, pero debe recogerlo dentro de los 7 días.",
+      "choose_store": "Elige tu tienda de recolección",
+      "confirm": "Confirmar recolección y continuar",
+      "your_store_title": "Tu tienda de recolección ",
+      "who_is_picking_up": "Quién está recolectando este pedido",
+      "select_date": "Seleccionar fecha de recolección",
+      "select_time": "Seleccionar hora de recolección",
+      "freezer_notice": "Tu pedido estará listo y esperándote en nuestro congelador, pero debes recolectarlo hasta 24 horas después de tu fecha y hora programada. ",
       "learn_more": "Aprende más",
       "load_more": "Carga más",
-      "pick_up_here": "Recoger aquí",
+      "pick_up_here": "Recolectar aquí",
       "closed_today": "Cerrado hoy.",
       "open_today": "Abierta hoy"
     },
@@ -453,7 +453,7 @@
       "add": "Agrega ",
       "minimum_notice": " para alcanzar el pedido mínimo de ",
       "free_delivery": "Entrega gratis",
-      "free_delivery_notice": "Obtenga entrega gratuita en todos los pedidos con Membresía ilimitada."
+      "free_delivery_notice": "Obtén envíos con costo preferencial al crear una cuenta en meatme"
     },
     "product": {
       "quantity_unit": {
@@ -478,7 +478,7 @@
       "confirm": "Confirmar entrega y continuar"
     },
     "pickup": {
-      "address_title": "Dirección de recogida"
+      "address_title": "Dirección de recolección"
     },
     "delivery_error_modal": {
       "heading": "La ventana de entrega seleccionada ya no está disponible.",
@@ -486,8 +486,8 @@
       "btn_text": "Continuar"
     },
     "shipping_error_modal": {
-      "heading": "Gracias por su interés en Meat Me",
-      "cta_text_html": "Le avisaremos cuando nuestros productos estén disponibles en su área.<br\/><br\/>Siéntase libre de navegar por el sitio mientras tanto (pero no podrá comprar productos)." ,
+      "heading": "Gracias por tu interés en Meat Me",
+      "cta_text_html": "te avisaremos cuando nuestros productos estén disponibles en su área.<br\/><br\/>Siéntete libre de navegar por el sitio mientras tanto (pero no podrá comprar productos).",
       "btn_text": "Continuar"
     },
     "store_change_modal": {
@@ -498,14 +498,14 @@
       "change_zip": "Cambiar mi código postal"
     },
     "pickup_unavailable_modal": {
-      "heading": "Si elige esta tienda de recogida, se eliminarán artículos de su pedido",
-      "subtitle": "Los siguientes artículos no están actualmente disponibles para recoger en ",
-      "remove_items": "Quitar artículos y recoger en esta tienda",
+      "heading": "Si elige esta tienda de recolección, se eliminarán artículos de su pedido",
+      "subtitle": "Los siguientes artículos no están actualmente disponibles para recolectar en ",
+      "remove_items": "Quitar artículos y recolectar en esta tienda",
       "change_store": "Elige otra tienda"
     },
     "delivery_unavailable_modal": {
       "heading": "Algunos de sus artículos no se pueden enviar al código postal ",
-      "subtitle": "Los siguientes artículos no están actualmente disponibles para entrega a este código postal. Si desea continuar, eliminaremos estos artículos de su pedido.",
+      "subtitle": "Los siguientes artículos no están actualmente disponibles para entrega a este código postal. Si deseas continuar, eliminaremos estos artículos de su pedido.",
       "remove_items": "Quitar artículos y entregar al código postal ",
       "change_zip": "Usar un código postal diferente"
     },
@@ -527,18 +527,18 @@
       "title": "Advertencia",
       "charge": {
         "text": "Este código postal ({zip}) está fuera del rango de envío y no califica para el envío gratis",
-        "subtext": "Se le cobrará el envío.",
+        "subtext": "Se te cobrará el envío.",
         "action": "Continuar con cargo de envío"
       }
     },
     "validation": {
       "unavailable": "¡Oh, no! Parece que este artículo está temporalmente agotado | ¡Oh, no! Parece que estos artículos están temporalmente agotados",
-      "removal": "Si desea continuar, eliminaremos estos artículos de su pedido.",
+      "removal": "Si desea continuar, eliminaremos estos artículos de tu pedido.",
       "pickup": {
         "ineligible": "El siguiente artículo no es elegible para retiro",
         "deliver": "¡Entregue su pedido en su lugar de forma gratuita!",
-        "warning": "Si elige esta tienda de recogida, se eliminarán los artículos de su pedido.",
-        "remove": "Quitar artículos y recoger en esta tienda",
+        "warning": "Si elige esta tienda de recolección, se eliminarán los artículos de su pedido.",
+        "remove": "Quitar artículos y recolectarlos en esta tienda",
         "store": "Elige otra tienda"
       },
       "delivery": {
@@ -564,9 +564,9 @@
     "thank_you": {
       "delivery": "Entregar a",
       "delivery_heading": "Información de entrega",
-      "pickup_heading": "Información de recoger",
+      "pickup_heading": "Información de recolección",
       "delivery_content": "Su pedido está programado para entrega el",
-      "pickup_content": "Su pedido está programado para ser recogido el",
+      "pickup_content": "Su pedido está programado para ser recolectado el",
       "store_hours": "Horario de la tienda",
       "store_details": "Detalles de la tienda",
       "before": "después",
@@ -577,7 +577,7 @@
   "collections": {
     "general": {
       "continue_shopping": "Continuar comprando.",
-      "login_require": "Debe iniciar sesión para poder ver los productos comprados anteriormente.",
+      "login_require": "Debes iniciar sesión para poder ver los productos comprados anteriormente.",
       "view_all": "Ver todo",
       "view_all_label": "Ver todos los productos de la colección de {{ collection_name }}",
       "no_matches": "Lo sentimos, no hay productos en esta colección",
@@ -616,7 +616,7 @@
   },
   "contact": {
     "communicate": {
-      "title": "Hable con nosotros",
+      "title": "Habla con nosotros",
       "chat": "Chatea con nosotros",
       "local_store": "Visita tu tienda local",
       "address_html": "833 300-9453 <br> 7 NW 25TH ST, <br> DORAL, FL",
@@ -624,7 +624,7 @@
       "toll_info_html": "Toll free <a href=\"tel:8333009453\" class=\"desktop--hidden\">+1 (833) 300-9453<\/a><span class=\"mobile--hidden\">+1 (833) 300-9453<\/span>"
     },
     "form": {
-      "post_success": "Gracias por contactarnos. Nos pondremos en contacto con usted lo antes posible",
+      "post_success": "Gracias por contactarnos. Nos pondremos en contacto contigo lo antes posible",
       "phone": "Número de teléfono",
       "order_number": "Número de pedido (si corresponde)",
       "title": "Contacto",
@@ -641,7 +641,7 @@
         "placeholder": "Select one...",
         "options": {
           "shipping": "tengo una pregunta sobre el envio",
-          "box": "Problema con una caja (es decir, descongelada/dañada)",
+          "box": "Problema con una caja (es decir, descongelada\/dañada)",
           "product": "Problema con un producto(s)",
           "missing_item": "Me falta un artículo(s)",
           "billing": "Facturación",
@@ -649,7 +649,7 @@
         }
       },
       "member": {
-        "label" : "¿Es usted un miembro ilimitado de Wild Fork?",
+        "label": "¿Es usted un miembro ilimitado de Wild Fork?",
         "options": {
           "yes": "Sí",
           "no": "No"
@@ -659,7 +659,7 @@
   },
   "customer": {
     "password_recovery": {
-      "success": "Se ha enviado un enlace de restablecimiento a su correo electrónico"
+      "success": "Se ha enviado un enlace de restablecimiento a tu correo electrónico"
     },
     "account": {
       "title": "Mi cuenta",
@@ -685,7 +685,7 @@
     },
     "activate_account": {
       "title": "Activar cuenta",
-      "subtext": "Cree su contraseña para activar su cuenta",
+      "subtext": "Crea tu contraseña para activar su cuenta",
       "password": "Contraseña",
       "password_confirm": "Confirmar contraseña",
       "submit": "Activar cuenta",
@@ -716,9 +716,8 @@
       "cancel": "Cancelar",
       "edit": "Editar",
       "delete": "Eliminar",
-      "delete_confirm": "¿Está seguro de que desea eliminar esta dirección?",
-      "phone_format": "55-8888-8888",
-      "format_notice": "Formato válido: 55-8888-8888"
+      "delete_confirm": "¿Estás seguro de que deseas eliminar esta dirección?",
+      "format_notice": "Formato a 10 dígitos "
     },
     "login": {
       "title": "Iniciar sesión",
@@ -741,7 +740,7 @@
       "payment_status": "Estado del pago",
       "fulfillment_status": "Estado de cumplimiento",
       "total": "Total",
-      "none": "Todavía no ha realizado ningún pedido"
+      "none": "Todavía no haz realizado ningún pedido"
     },
     "order": {
       "title": "Pedido {{ name }}",
@@ -773,25 +772,25 @@
       "status_refunded": "Reembolsado",
       "status_in_progress": "En Progreso",
       "status_delivered": "Entregado",
-      "pickup_fulfillment": "Fecha/hora de recogida",
-      "delivery_fulfillment": "Fecha/Hora de Entrega",
+      "pickup_fulfillment": "Fecha\/hora de recolección",
+      "delivery_fulfillment": "Fecha\/Hora de Entrega",
       "delivery_window": "Entre {{ window_start }} - {{ window_end }}",
       "reorder": "Reordenar",
       "reorder_items": "Reordenar estos artículos",
       "order_details": "Detalles del pedido",
-      "pickup_info": "Información de recogida",
-      "pickup_location": "Ubicación de recogida",
+      "pickup_info": "Información de recolección",
+      "pickup_location": "Ubicación de recolección",
       "shipping_info": "Información de envío",
       "delivery_note": "Instrucciones:",
       "order_summary": "Resumen del pedido",
       "hours": "HORAS",
       "date": "Lunes - Viernes",
       "time": "8AM - 11PM",
-      "pickup": "recogida",
+      "pickup": "recolección",
       "delivery": "Entrega",
       "home_address": "Dirección de casa",
       "get_directions": "Obtener direcciones",
-      "contact": "¿Problemas/Preguntas?"
+      "contact": "¿Problemas\/Preguntas?"
     },
     "recover_password": {
       "title": "Recupera tu contraseña",
@@ -825,7 +824,7 @@
       "unlimited_html": "<strong>¡Suscríbase para obtener una entrega rápida, ilimitada y GRATUITA!<\/strong><br> La suscripción anual ilimitada de Meat Me se mostrará en su carrito y se agregarán <strong>$29<\/strong> a su pago total."
     },
     "welcome": {
-      "title": "Bienvenido a Wild Fork!",
+      "title": "Bienvenido a meatme ",
       "subtitle": "¡Disfruta de productos de calidad a precios increíbles!",
       "benefits": "Conoce los beneficios"
     },
@@ -875,7 +874,7 @@
     },
     "form_errors": {
       "invalid_email": "La dirección de correo electrónico que ingresaste es incorrecta.",
-      "existing_account_html": "Esta dirección de correo electrónico ya está asociada con una cuenta. Si esta cuenta es tuya, puedes <a href=\"\/account\/login#recover\"> restablecer tu contraseña<\/a>." ,
+      "existing_account_html": "Esta dirección de correo electrónico ya está asociada con una cuenta. Si esta cuenta es tuya, puedes <a href=\"\/account\/login#recover\"> restablecer tu contraseña<\/a>.",
       "short_password": "Tu contraseña debe tener al menos 5 caracteres.",
       "blank_email": "Ingrese una dirección de correo electrónico válida.",
       "blank_password": "Por favor ingrese una contraseña válida.",
@@ -890,12 +889,12 @@
     "header": {
       "menu": {
         "shop_html": "¡Compra la deliciosa comida de Meat Me!",
-        "how-it-works_html": "Obtenga información sobre pedidos, entrega, <br> y recogida en tienda",
-        "our-story_html": "Descubra por qué Meat Me es el mejor <br> en carnes y comestibles",
-        "why-frozen_html": "Lea sobre todas las razones por las que.",
+        "how-it-works_html": "Obten información sobre pedidos, entrega, <br> y recolección en tienda",
+        "our-story_html": "Descubre por qué Meat Me es el mejor <br> en carnes y comestibles",
+        "why-frozen_html": "Lee sobre todas las razones por las que.",
         "gifting_html": "Prepara el regalo perfecto",
-        "become-a-member_html": "Obtenga envío gratis con Meat Me Unlimited",
-        "recipes_html": "Obtenga sugerencias de comidas, consejos y recetas",
+        "become-a-member_html": "Obtén envío gratis con Meat Me Unlimited",
+        "recipes_html": "Obtén sugerencias de comidas, consejos y recetas",
         "search": "Buscar",
         "productos_html": "¡La deliciosa comida de MeatMe!",
         "como-comprar_html": "Obtén información sobre pedidos,<br> entregas y retiros en tienda",
@@ -921,17 +920,17 @@
         }
       },
       "store_locator": {
-        "zip": "Su código postal",
+        "zip": "Tu código postal",
         "delivery": "Entrega",
-        "pickup": "Recoger",
+        "pickup": "Recolectar",
         "available": "Disponible",
         "available_abrev": "Disp",
         "unavailable": "No disponible",
         "unavailable_abrev": "No disp",
-        "delivery_available_html": "<strong>Los plazos de entrega están sujetos a disponibilidad.</strong><br>Puedes programar una entrega con hasta siete días de anticipación.",
-        "delivery_unavailable_html": "<strong>Se agregan nuevas ventanas de entrega todos los días.</strong><br>Verifique mañana la disponibilidad.",
-        "pickup_available_html": "<strong>Recogida en {0}</strong><br>disponible.",
-        "pickup_unavailable_html": "<strong>Recogida en {0}</strong><br>no disponible en este momento. Vuelve mañana o consulta otras ubicaciones.",
+        "delivery_available_html": "<strong>Los plazos de entrega están sujetos a disponibilidad.<\/strong><br>Puedes programar una entrega con hasta siete días de anticipación.",
+        "delivery_unavailable_html": "<strong>Se agregan nuevas ventanas de entrega todos los días.<\/strong><br>Verifique mañana la disponibilidad.",
+        "pickup_available_html": "<strong>Recolección en {0}<\/strong><br>disponible.",
+        "pickup_unavailable_html": "<strong>Recolección en {0}<\/strong><br>no disponible en este momento. Vuelve mañana o consulta otras ubicaciones.",
         "change_zip": "Cambiar código postal",
         "find_store": "Encontrando una tienda",
         "continue": "Continuar comprando"
@@ -994,7 +993,7 @@
       "vendor": "Vendedor",
       "quantity_minimum_message": "La cantidad debe ser 1 o más",
       "include_taxes": "Impuestos incluidos.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Envío</a> calculado al finalizar la compra.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Envío<\/a> calculado al finalizar la compra.",
       "starting_at": "A partir de",
       "variant_label": "Variante",
       "select_option": "Seleccione un {name}",
@@ -1006,7 +1005,7 @@
       "unit_price": "Precio por {{ unit }}",
       "approx": "aprox",
       "price_notice_title": "Precio estimado",
-      "price_notice_body": "El precio de los productos individuales puede variar según el peso. Sin embargo, a su tarjeta de crédito solo se le cobrará el peso real del producto.",
+      "price_notice_body": "El precio de los productos individuales puede variar según el peso. Sin embargo, a tu tarjeta de crédito solo se le cobrará el peso real del producto.",
       "price_estimate": "Precio estimado: {{ price }} = ({{ price_per_unit }}\/{{ unit }} X {{ weight }}{{ unit }})",
       "price_estimate_vue": "Precio estimado: {price} = ({price_per_unit}\/{unit} X {weight}{unit})",
       "guarantee_title": "Calidad o le devolvemos su dinero",
@@ -1022,7 +1021,7 @@
       "accordion": {
         "description_title": "Descripción",
         "weight_title": "Peso Variable",
-        "weight_description_html": "El precio de los productos individuales puede variar según el peso. Sin embargo, solo se cargará en su tarjeta de crédito el peso real del producto.<br>Precio estimado:",
+        "weight_description_html": "El precio de los productos individuales puede variar según el peso. Sin embargo, solo se cargará en tu tarjeta de crédito el peso real del producto.<br>Precio estimado:",
         "nutrition_title": "Información Nutricional",
         "nutrition_subtitle": "Ingredientes",
         "view_table": "Ver Tabla Completa",
@@ -1048,7 +1047,7 @@
       "nutrifacts_title": "Datos Nutricionales",
       "nutrifacts": {
         "calories": "Calorías (por porción de #g)",
-        "quantity": "Cantidad/Piezas",
+        "quantity": "Cantidad\/Piezas",
         "ingredients": "Ingredientes",
         "enhancement": "Mejora",
         "aging": "Envejecimiento",
@@ -1089,11 +1088,11 @@
   },
   "trade_area": {
     "title": "Bienvenido a Tenedor Salvaje",
-    "text": "¡Ofrecemos entrega y recogida en la tienda! Ingrese su código postal para que podamos brindarle un mejor servicio.",
+    "text": "¡Ofrecemos entrega y recolección en la tienda! Ingrese su código postal para que podamos brindarle un mejor servicio.",
     "placeholder": "Ingrese el código postal de entrega",
     "continue": "Continuar",
     "welcome": {
-      "title": "Bienvenido a Wild Fork",
+      "title": "Bienvenido a meatme",
       "message": "Entregamos en CDMX y área metropolitana. Ingresa tu Código Postal para confirmar si llegamos a tu zona.",
       "zip": "Ingresa el código postal para entrega",
       "primary_action": "Continuar",
@@ -1130,11 +1129,11 @@
     "no-favorites": "Aún no tienes favoritos"
   },
   "find_a_store": {
-    "curbside_pickup": "Recogida en la acera",
+    "curbside_pickup": "Recolección en la acera",
     "title": "Encontrar una tienda Meat Me",
     "distance": "Distancia",
     "go": "Ir",
-    "distance_unit": "millas",
+    "distance_unit": "kilometros",
     "no_limit": "Sin límite",
     "show_map": "Mostrar mapa",
     "hide_map": "Ocultar Mapa",
@@ -1199,6 +1198,9 @@
           "unfulfilled_table_title": "Sin cumplir"
         },
         "unfulfilled_items_description": "Comuníquese con el servicio de atención al cliente si necesita ayuda con su pedido."
+      },
+      "payment_gateway": {
+        "cash_on_delivery_label": "Pago en efectivo \/ Vales de despensa electrónicos (pago a la entrega, una vez seleccionada esta forma de pago no es posible hacer cambios ni combinaciones)"
       }
     }
   },

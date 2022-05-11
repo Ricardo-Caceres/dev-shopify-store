@@ -36,11 +36,11 @@ export default [
     net_weight: netWeight,
     price,
     price_per_unit: unitPrice,
-    product_set: productSet,
+    variable_weight: variableWeight,
   }) => {
-    if (productSet) return price;
+    if (variableWeight) return Math.round(netWeight * unitPrice);
 
-    return Math.round(netWeight * unitPrice) || price;
+    return price;
   }],
   ['tracking_data', null],
   ['is_membership', ({ handle }) => (MEMBERSHIP_HANDLES.includes(handle))],
