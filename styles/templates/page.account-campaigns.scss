@@ -1,10 +1,15 @@
 @import '../common';
+@import '../ui/loader';
 
 /* stylelint-disable */
 
 .account-campaigns {
   padding: 1.25rem 0.625rem;
   background: $color-primary;
+
+  &__loading {
+    height: 5rem;
+  }
 
   &__section {
     background-color: $color-secondary;
