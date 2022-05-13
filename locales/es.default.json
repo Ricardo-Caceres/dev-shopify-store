@@ -778,6 +778,7 @@
       "reorder": "Reordenar",
       "reorder_items": "Reordenar estos artículos",
       "order_details": "Detalles del pedido",
+      "order-state-in-progress": "En Curso",
       "pickup_info": "Información de recolección",
       "pickup_location": "Ubicación de recolección",
       "shipping_info": "Información de envío",
