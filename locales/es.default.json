@@ -717,6 +717,7 @@
       "edit": "Editar",
       "delete": "Eliminar",
       "delete_confirm": "¿Estás seguro de que deseas eliminar esta dirección?",
+      "phone_format": "55-8888-8888",
       "format_notice": "Formato a 10 dígitos "
     },
     "login": {
