@@ -53,10 +53,10 @@ export default {
       });
   },
   methods: {
-    geocode(address) {
+    geocode(postalCode) {
       return GoogleRepository.getGeocoder()
         .then((geocoder) => new Promise((resolve, reject) => {
-          geocoder.geocode({ address, region: 'us' }, (results, status) => {
+          geocoder.geocode({ componentRestrictions: { country: 'MX', postalCode } }, (results, status) => {
             if (status === 'OK') {
               const { lat, lng } = results[0].geometry.location;
               resolve({ latitude: lat(), longitude: lng() });
