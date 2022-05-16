@@ -64,6 +64,11 @@ export default {
           limit: this.limit,
         })
         .then(({ products, title }) => {
+          if (!products.length) {
+            document.dispatchEvent(new CustomEvent('noSuggestionsFound'));
+            return;
+          }
+
           this.products = products;
           this.title = title;
 
