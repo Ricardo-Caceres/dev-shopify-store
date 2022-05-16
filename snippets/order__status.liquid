@@ -7,7 +7,7 @@ elsif order.fulfillment_status == 'unfulfilled'
   echo 'customer.order.status_in_progress' | t
 elsif order.fulfillment_status == 'fulfilled'
   unless order.attributes.order_state == blank
-    echo order.attributes.order_state
+    echo order.attributes.order_state | handleize | prepend: 'customer.order.order-state-' | t
   else
     echo 'customer.order.status_delivered' | t
   endunless
