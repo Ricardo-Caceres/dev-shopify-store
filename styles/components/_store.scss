@@ -25,12 +25,12 @@
     width: 21px;
 
     path {
-      fill: $color-secondary;
+      fill: $color-quaternary;
     }
 
     &::after {
       content: attr(data-index);
-      color: $color-quinary;
+      color: $color-secondary;
       font-weight: 300;
       font-family: $font-heading;
       font-size: 0.75rem;
