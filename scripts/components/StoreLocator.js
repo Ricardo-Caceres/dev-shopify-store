@@ -95,7 +95,7 @@ export default {
   },
   methods: {
     searchStores() {
-      this.geocoder.geocode({ address: this.address }, (results, status) => {
+      this.geocoder.geocode({ componentRestrictions: { country: 'MX', postalCode: this.address } }, (results, status) => {
         this.position.latitude = results[0].geometry.location.lat();
         this.position.longitude = results[0].geometry.location.lng();
 
