@@ -511,7 +511,7 @@
     },
     "gift": {
       "title": "Opción de regalo",
-      "label": "Este pedido es un regalo",
+      "label": "Marca este recuadro si vas a mandar este pedido como regalo a alguien",
       "placeholder": "Ingrese un mensaje de regalo personalizado"
     },
     "problems": {
