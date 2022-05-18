@@ -1,7 +1,7 @@
 {
   "current": {
     "theme_color": "#d14124",
-    "favicon": "shopify:\/\/shop_images\/icon_3x_7a62c4a8-3194-4f92-a168-5e127f2d365b.png",
+    "favicon": "shopify:\/\/shop_images\/logo32x32_Mesa_de_trabajo_1.png",
     "share_facebook": true,
     "share_twitter": true,
     "share_pinterest": true,
@@ -41,9 +41,9 @@
     "klaviyo_trade_area_list_id": "LXDULg",
     "yotpo_app_key": "JFUcOzpzWT57kptH4XGwiYWt112oGxZcMfV8kbP6",
     "announcement_bar": true,
-    "announcement_text_logged_in_left": "<p>Vuelve a escribir tu código postal, por favor. <\/p>",
+    "announcement_text_logged_in_left": "<p>Aceptamos pagos con vales de despensa electrónicos (con chip) <\/p>",
     "announcement_text_logged_in_right": "",
-    "announcement_text_logged_out_left": "<p>Vuelve a escribir tu código postal, por favor.  <\/p>",
+    "announcement_text_logged_out_left": "<p>Únete al equipo meatme <a href=\"https:\/\/meatme.viterbit.site\/?utm_source=bolsa-de-trabajo-rh&utm_medium=bolsa-de-trabajo-rh&utm_campaign=bolsa-de-trabajo-rh&utm_content=bolsa-de-trabajo-rh\" target=\"_blank\" title=\"https:\/\/meatme.viterbit.site\/?utm_source=bolsa-de-trabajo-rh&utm_medium=bolsa-de-trabajo-rh&utm_campaign=bolsa-de-trabajo-rh&utm_content=bolsa-de-trabajo-rh\">aquí<\/a>.<\/p>",
     "announcement_text_logged_out_right": "",
     "announcement_bg_color": "#d14124",
     "shipping_price": "9.95",
@@ -677,19 +677,21 @@
       },
       "1517274513025": {
         "type": "basic",
+        "disabled": true,
         "blocks": {
           "1517274513025-0": {
             "type": "heading",
             "settings": {
-              "heading": "Congelado es más fresco ¡Compruébalo!",
+              "heading": "",
               "style": "hero-title"
             }
           },
           "1517275722048": {
             "type": "button",
+            "disabled": true,
             "settings": {
-              "button_text": "Conoce más",
-              "button_link": "shopify:\/\/pages\/por-que-congelado",
+              "button_text": "comprar",
+              "button_link": "shopify:\/\/collections\/us-meat",
               "button_style": "primary",
               "button_inline": true,
               "button_icon": "none",
@@ -703,8 +705,8 @@
         ],
         "settings": {
           "critical": false,
-          "background_image": "shopify:\/\/shop_images\/banner-app_en21.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banner-app_en21.jpg",
+          "background_image": "shopify:\/\/shop_images\/pbanner_parrillda_Mesa_de_trabajo_1.png",
+          "background_image_mb": "shopify:\/\/shop_images\/banner-usmeat-movil.jpg",
           "background_color": "#ffffff",
           "section_height": "custom",
           "section_height_custom": 575,
@@ -909,8 +911,8 @@
           "1635423521e5032c00-0": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/banner-web-mamas-foxpad_b3480810-b9d1-4d1a-9d35-c16b6f75209c.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/banner-mobile-mamas-foxpad_9acc296f-2e68-454a-bb07-8f0aaa4efb4d.jpg",
+              "background_image": "shopify:\/\/shop_images\/15na_Hamburguesas_Desk.png",
+              "background_image_mb": "shopify:\/\/shop_images\/15na_Hamburguesas_Movil.png",
               "background_color": "rgba(0,0,0,0)",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -935,7 +937,7 @@
               "paragraph_style": "paragraph",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "https:\/\/meatme.mx\/collections\/consiente-a-mama",
+              "button_link": "https:\/\/meatme.mx\/collections\/kits-quincena-de-la-hamburguesa",
               "button_color": "rgba(0,0,0,0)",
               "button_color_mb": "rgba(0,0,0,0)",
               "button_bg_color": "",
@@ -985,8 +987,8 @@
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/banner-web-asado-foxpad_b709b515-a3b8-429e-834d-c50b25e56e4c.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/banner-mobile-asado-foxpad_0077088c-fc01-41ca-b743-a5e788bc135d.jpg",
+              "background_image": "shopify:\/\/shop_images\/banner-resasado-desk_03e17df1-fb5f-435c-91df-b05e980e7c4d.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/banner-resasado-movil_f152b380-0763-4a2e-a669-34667d9db48c.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1040,7 +1042,7 @@
       "header__logo": {
         "type": "header__logo",
         "settings": {
-          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/MM_logo.svg?v=1651767251"
+          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/logoSVG_Mesa_de_trabajo_1.svg?v=1652824232"
         }
       },
       "congelado-header": {
@@ -1302,6 +1304,7 @@
           },
           "5d787c7c-5cbc-4c40-9a6f-33279afb2b5f": {
             "type": "summary-list",
+            "disabled": true,
             "settings": {
               "heading": "ACCESO A EVENTOS ESPECIALES",
               "description": ""
@@ -1309,6 +1312,7 @@
           },
           "f7ec9cbb-c8c9-4c19-9078-516aa99e0e86": {
             "type": "summary-list",
+            "disabled": true,
             "settings": {
               "heading": "CONTENIDO EXCLUSIVO",
               "description": ""
@@ -1318,11 +1322,12 @@
             "type": "summary-list",
             "settings": {
               "heading": "REGALOS Y MUESTRAS",
-              "description": "próximamente"
+              "description": ""
             }
           },
           "4f547812-90c2-416f-ace3-4486862ec2d4": {
             "type": "summary-list",
+            "disabled": true,
             "settings": {
               "heading": "CLASES CULINARIAS",
               "description": "próximamente"
@@ -1332,7 +1337,7 @@
             "type": "summary-list",
             "settings": {
               "heading": "COLECCIONES SOLO PARA MIEMBROS",
-              "description": "próximamente"
+              "description": ""
             }
           }
         },
