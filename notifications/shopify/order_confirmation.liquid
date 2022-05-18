@@ -1,21 +1,35 @@
 {% capture email_title %} Confirmación de pedido {{order.name}} {% endcapture %}
 
-{% comment %} Start address parse {% endcomment %}
-{% if attributes.fulfillment_type == 'in_store_pickup' %}
-  {% assign store_phone = attributes.store | split: 'phone&quot;:&quot;' %}
-  {% if store_phone.size > 1 %}
-    {% assign store_phone = store_phone | last | split: '&quot;' | first %}
-  {% else %}
-    {% assign store_phone = blank %}
-  {% endif %}
+{% liquid
+  if attributes.fulfillment_type == 'in_store_pickup'
+    assign store_phone = attributes.store | split: 'phone&quot;:&quot;'
 
-  {% assign store_hours = attributes.store | split: 'hours&quot;:[&quot;' %}
-  {% if store_hours.size > 1 %}
-    {% assign store_hours = store_hours | last | split: '&quot;]' | first %}
-  {% else %}
-    {% assign store_hours = blank %}
-  {% endif %}
-{% endif %}
+    if store_phone.size > 1
+      assign store_phone = store_phone | last | split: '&quot;' | first
+    else
+      assign store_phone = blank
+    endif
+
+    assign store_hours = attributes.store | split: 'hours&quot;:[&quot;'
+    if store_hours.size > 1
+      assign store_hours = store_hours | last | split: '&quot;]' | first
+    else
+      assign store_hours = blank
+    endif
+  endif
+
+  assign has_subscription = false
+	for line in line_items
+		if line.selling_plan_allocation != blank
+			assign has_subscription = true
+		endif
+	endfor
+
+	assign is_membership = false
+	if attributes.is_membership_checkout or has_subscription
+		assign is_membership = true
+	endif
+%}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -855,120 +869,122 @@
       Delivery Table
     =========================
     -->
-    <table align="center" bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="delivery-table" style="mso-table-lspace:0;mso-table-rspace:0;">
-      <tbody>
-        <tr>
-          <td class="delivery-table__row" colspan="2">
-            <p class="delivery-table__title">
-              {% if attributes.fulfillment_type == 'in_store_pickup' %}
-                Tu orden está lista para que la recojas el
-              {% else %}
-                Tu fecha estimada de entrega es
-              {% endif %}
-            </p>
-          </td>
-        </tr>
-        <tr class="delivery-estimate">
-          {%- assign eng_weekday = attributes.window_start_time | date: '%A' | downcase -%}
-          {%- assign eng_month = attributes.window_start_time | date: '%B' | downcase -%}
-          {%- assign day = attributes.window_start_time | date: '%d' -%}
-
-          {%- case eng_weekday -%}
-            {%- when 'monday' -%}
-              {%- assign weekday = 'Lunes' -%}
-            {%- when 'tuesday' -%}
-              {%- assign weekday = 'Martes' -%}
-            {%- when 'wednesday' -%}
-              {%- assign weekday = 'Miércoles' -%}
-            {%- when 'thursday' -%}
-              {%- assign weekday = 'Jueves' -%}
-            {%- when 'friday' -%}
-              {%- assign weekday = 'Viernes' -%}
-            {%- when 'saturday' -%}
-              {%- assign weekday = 'Sábado' -%}
-            {%- when 'sunday' -%}
-              {%- assign weekday = 'Domingo' -%}
-          {%- endcase -%}
-
-          {%- case eng_month -%}
-            {%- when 'january' -%}
-              {%- assign month = 'enero' -%}
-            {%- when 'february' -%}
-              {%- assign month = 'febrero' -%}
-            {%- when 'march' -%}
-              {%- assign month = 'marzo' -%}
-            {%- when 'april' -%}
-              {%- assign month = 'abril' -%}
-            {%- when 'may' -%}
-              {%- assign month = 'mayo' -%}
-            {%- when 'june' -%}
-              {%- assign month = 'junio' -%}
-            {%- when 'july' -%}
-              {%- assign month = 'julio' -%}
-            {%- when 'august' -%}
-              {%- assign month = 'agosto' -%}
-            {%- when 'september' -%}
-              {%- assign month = 'septiembre' -%}
-            {%- when 'october' -%}
-              {%- assign month = 'octubre' -%}
-            {%- when 'november' -%}
-              {%- assign month = 'noviembre' -%}
-            {%- when 'december' -%}
-              {%- assign month = 'diciembre' -%}
-          {%- endcase -%}
-
-          {%- if attributes.fulfillment_type == 'ground' -%}
-            <td align="center" class="delivery-table__estimate-row" colspan="2">
-              <p class="delivery-block">
-                <br/>
-                <span style="font-weight:300">{{ weekday }}</span><br/>
-                <span style="font-weight:700;text-transform: uppercase;">{{ month }}</span><br/>
-                <span style="font-weight:700; font-size: 21px;">{{ day }}</span>
-                <br/>&nbsp;
+  	{%- unless is_membership -%}
+      <table align="center" bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" class="delivery-table" style="mso-table-lspace:0;mso-table-rspace:0;">
+        <tbody>
+          <tr>
+            <td class="delivery-table__row" colspan="2">
+              <p class="delivery-table__title">
+                {% if attributes.fulfillment_type == 'in_store_pickup' %}
+                  Tu orden está lista para que la recojas el
+                {% else %}
+                  Tu fecha estimada de entrega es
+                {% endif %}
               </p>
             </td>
-          {% else %}
-            <td align="right" class="delivery-table__estimate-row" colspan="1">
-              <p class="delivery-block">
-                <br/>
-                <span style="font-weight:300">{{ weekday }}</span><br/>
-                <span style="font-weight:700;text-transform: uppercase;">{{ month }}</span><br/>
-                <span style="font-weight:700; font-size: 21px;">{{ day }}</span>
-                <br/>&nbsp;
-              </p>
-            </td>
-            <td align="left" class="delivery-table__estimate-row" colspan="1">
-              <p class="delivery-block">
-                <br/>
-                <span style="font-weight:700">{{ attributes.window_start_time | date: '%l%P' }}</span><br/>
-                <span style="font-weight:700;text-transform: uppercase;">a</span><br/>
-                <span style="font-weight:700">{{ attributes.window_end_time | date: '%l%P' }}</span>
-                <br/>&nbsp;
-              </p>
-            </td>
+          </tr>
+          <tr class="delivery-estimate">
+            {%- assign eng_weekday = attributes.window_start_time | date: '%A' | downcase -%}
+            {%- assign eng_month = attributes.window_start_time | date: '%B' | downcase -%}
+            {%- assign day = attributes.window_start_time | date: '%d' -%}
+
+            {%- case eng_weekday -%}
+              {%- when 'monday' -%}
+                {%- assign weekday = 'Lunes' -%}
+              {%- when 'tuesday' -%}
+                {%- assign weekday = 'Martes' -%}
+              {%- when 'wednesday' -%}
+                {%- assign weekday = 'Miércoles' -%}
+              {%- when 'thursday' -%}
+                {%- assign weekday = 'Jueves' -%}
+              {%- when 'friday' -%}
+                {%- assign weekday = 'Viernes' -%}
+              {%- when 'saturday' -%}
+                {%- assign weekday = 'Sábado' -%}
+              {%- when 'sunday' -%}
+                {%- assign weekday = 'Domingo' -%}
+            {%- endcase -%}
+
+            {%- case eng_month -%}
+              {%- when 'january' -%}
+                {%- assign month = 'enero' -%}
+              {%- when 'february' -%}
+                {%- assign month = 'febrero' -%}
+              {%- when 'march' -%}
+                {%- assign month = 'marzo' -%}
+              {%- when 'april' -%}
+                {%- assign month = 'abril' -%}
+              {%- when 'may' -%}
+                {%- assign month = 'mayo' -%}
+              {%- when 'june' -%}
+                {%- assign month = 'junio' -%}
+              {%- when 'july' -%}
+                {%- assign month = 'julio' -%}
+              {%- when 'august' -%}
+                {%- assign month = 'agosto' -%}
+              {%- when 'september' -%}
+                {%- assign month = 'septiembre' -%}
+              {%- when 'october' -%}
+                {%- assign month = 'octubre' -%}
+              {%- when 'november' -%}
+                {%- assign month = 'noviembre' -%}
+              {%- when 'december' -%}
+                {%- assign month = 'diciembre' -%}
+            {%- endcase -%}
+
+            {%- if attributes.fulfillment_type == 'ground' -%}
+              <td align="center" class="delivery-table__estimate-row" colspan="2">
+                <p class="delivery-block">
+                  <br/>
+                  <span style="font-weight:300">{{ weekday }}</span><br/>
+                  <span style="font-weight:700;text-transform: uppercase;">{{ month }}</span><br/>
+                  <span style="font-weight:700; font-size: 21px;">{{ day }}</span>
+                  <br/>&nbsp;
+                </p>
+              </td>
+            {% else %}
+              <td align="right" class="delivery-table__estimate-row" colspan="1">
+                <p class="delivery-block">
+                  <br/>
+                  <span style="font-weight:300">{{ weekday }}</span><br/>
+                  <span style="font-weight:700;text-transform: uppercase;">{{ month }}</span><br/>
+                  <span style="font-weight:700; font-size: 21px;">{{ day }}</span>
+                  <br/>&nbsp;
+                </p>
+              </td>
+              <td align="left" class="delivery-table__estimate-row" colspan="1">
+                <p class="delivery-block">
+                  <br/>
+                  <span style="font-weight:700">{{ attributes.window_start_time | date: '%l%P' }}</span><br/>
+                  <span style="font-weight:700;text-transform: uppercase;">a</span><br/>
+                  <span style="font-weight:700">{{ attributes.window_end_time | date: '%l%P' }}</span>
+                  <br/>&nbsp;
+                </p>
+              </td>
+            {% endif %}
+          </tr>
+          {% if attributes.fulfillment_type != 'in_store_pickup' %}
+            <tr align="left">
+              <td class="order-info__order-number delivery-table__order-row" valign="top"><span class="order-info-header">Número de orden</span> <span class="order-info-content">{{ order.name }}</span></td>
+              <td class="order-info__order-date delivery-table__order-row" valign="top"><span class="order-info-header">Fecha de la orden</span> <span class="order-info-content">{{ order.created_at | date: "%D"}}</span></td>
+            </tr>
+            <tr align="left">
+              <td class="order-info__deliver-to" valign="top">
+                <p class="order-info-header">Entregar a</p>
+                <p class="order-info-content">{{ shipping_address.first_name }} {{ shipping_address.last_name }}</p>
+                <p class="order-info-content">{{ shipping_address.street }}</p>
+                <p class="order-info-content">{{ shipping_address.city }} {{ shipping_address.province_code }} {{ shipping_address.zip }} </p>
+                <p class="order-info-content">{{ shipping_address.country }}</p>
+              </td>
+              <td class="order-info__ship-method" valign="top">
+                <p class="order-info-header">Forma de envío</p>
+                <p class="order-info-content">{{ shipping_method.title }}</p>
+              </td>
+            </tr>
           {% endif %}
-        </tr>
-        {% if attributes.fulfillment_type != 'in_store_pickup' %}
-          <tr align="left">
-            <td class="order-info__order-number delivery-table__order-row" valign="top"><span class="order-info-header">Número de orden</span> <span class="order-info-content">{{ order.name }}</span></td>
-            <td class="order-info__order-date delivery-table__order-row" valign="top"><span class="order-info-header">Fecha de la orden</span> <span class="order-info-content">{{ order.created_at | date: "%D"}}</span></td>
-          </tr>
-          <tr align="left">
-            <td class="order-info__deliver-to" valign="top">
-              <p class="order-info-header">Entregar a</p>
-              <p class="order-info-content">{{ shipping_address.first_name }} {{ shipping_address.last_name }}</p>
-              <p class="order-info-content">{{ shipping_address.street }}</p>
-              <p class="order-info-content">{{ shipping_address.city }} {{ shipping_address.province_code }} {{ shipping_address.zip }} </p>
-              <p class="order-info-content">{{ shipping_address.country }}</p>
-            </td>
-            <td class="order-info__ship-method" valign="top">
-              <p class="order-info-header">Forma de envío</p>
-              <p class="order-info-content">{{ shipping_method.title }}</p>
-            </td>
-          </tr>
-        {% endif %}
-      </tbody>
-    </table>
+        </tbody>
+      </table>
+    {%- endunless -%}
     <!---
     =========================
       END OF: Delivery Table
@@ -1105,12 +1121,21 @@
               <div class="order-row__info__title">
                 <a href="{{ shop.url }}/{{ line.product.url }}">{{ line.product.title }}</a>
               </div>
+<<<<<<< Updated upstream
               {%- unless is_product_set -%}
                 <p class="order-row__info__details">
                   {{ item_weight | append: weight_unit }}
                 </p>
               {%- endunless -%}
               <p class="order-row__info__qty">Cantidad: {{ line.quantity }}</p>
+=======
+              {%- unless is_membership -%}
+                <p class="order-row__info__details">
+                  {{ item_weight | append: weight_unit }}
+                </p>
+                <p class="order-row__info__qty">Cantidad: {{ line.quantity }}</p>
+              {%- endunless -%}
+>>>>>>> Stashed changes
             </td>
             <td align="right" class="order-row__prices">
               <div class="order-row__prices__price">
@@ -1129,8 +1154,13 @@
 
                 <br />
 
+<<<<<<< Updated upstream
                 {% comment %} Price per weight calculation {% endcomment %}
                 {%- unless is_product_set -%}
+=======
+                {%- unless is_membership -%}
+                  {% comment %} Price per weight calculation {% endcomment %}
+>>>>>>> Stashed changes
                   ({%- if product_max_weight == blank -%}
                     {%- assign price_per_unit = line.price | money_without_currency | divided_by: item_weight -%}
                     {{- price_per_unit | times: 100 | money -}}
@@ -1204,7 +1234,7 @@
       <caption class="customer-info-table__header h3">Tu información</caption>
       <tbody>
         <tr>
-          {% if attributes.fulfillment_type != 'in_store_pickup' %}
+          {% if attributes.fulfillment_type != 'in_store_pickup' and is_membership == false %}
             <td class="customer-info__customer">
               <p class="customer-info-header">Dirección de entrega</p>
               <p class="customer-info-content">{{ shipping_address.first_name }} {{ shipping_address.last_name  }}</p>
@@ -1222,10 +1252,12 @@
           </td>
         </tr>
         <tr>
-          <td class="customer-info__ship-method">
-            <p class="customer-info-header">Forma de envío</p>
-            <p class="customer-info-content">{{ shipping_method.title }}</p>
-          </td>
+					{%- unless is_membership -%}
+            <td class="customer-info__ship-method">
+              <p class="customer-info-header">Forma de envío</p>
+              <p class="customer-info-content">{{ shipping_method.title }}</p>
+            </td>
+          {%- endunless -%}
           <td class="customer-info__payment">
             <p class="customer-info-header">Forma de pago</p>
             {% if transactions.size > 0 %}

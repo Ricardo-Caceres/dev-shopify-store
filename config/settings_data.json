@@ -60,7 +60,7 @@
     "subscription_page_dev": "membership-tiers",
     "subscription_announcement": "Unlimited shipping anytime.",
     "subscription_announcement_link_text": "Join Now",
-    "storefront_api_access_token_prod": "",
+    "storefront_api_access_token_prod": "d40e45e576b9ebe9285d2752f847ee25",
     "storefront_api_access_token_dev": "971b1bac80cfdc078a92f88d0e64f3e6",
     "checkout_header_image": "",
     "checkout_logo_image": "shopify:\/\/shop_images\/email_logo_1_f38e3cb9-8ae9-4d04-b193-9c7c77834074.png",
