@@ -1,0 +1,63 @@
+@import '../common'; /* stylelint-disable scss/partial-no-import */
+
+.store-map {
+  grid-area: map;
+
+  @include mq($until: tablet-w) {
+    order: 2;
+  }
+
+  .gm-style-mtc button { /* stylelint-disable-line selector-max-combinators */
+    border-radius: 0;
+  }
+}
+
+.store-map__trigger {
+  @include buttonReset;
+  display: block;
+  background: transparent;
+  font-size: 0.75rem;
+  font-family: $font-body;
+  font-weight: 300;
+  text-decoration: underline;
+  margin: 15px auto;
+
+  @include mq($from: tablet-w) {
+    display: none;
+  }
+}
+
+.store-map__content-wrapper {
+  display: flex;
+
+  @include mq($until: tablet-w) {
+    height: 0;
+    overflow: hidden;
+    transition: height $transition;
+    order: 2;
+  }
+
+  @include mq($from: tablet-w) {
+    height: 100%;
+  }
+
+  &.is-opened {
+    @include mq($until: tablet-w) {
+      height: 14.5em;
+    }
+  }
+}
+
+.store-map__content {
+  height: 100%;
+  width: 100%;
+
+  img {
+    max-height: none;
+  }
+
+  button {
+    min-height: 0 !important; // needed to fix default button styles
+    min-width: 0 !important; // needed to fix default button styles
+  }
+}

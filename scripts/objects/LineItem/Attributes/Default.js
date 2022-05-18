@@ -1,8 +1,7 @@
 /**
- * @typedef Attribute
- * @type {Array}
- * @property {string} 0 - attribute name.
- * @property {*} 1 - default value.
+ * @typedef {string} AttributeName - Attribute name
+ * @typedef {Function|*} AttributeDefault - Attribute default value
+ * @typedef {Array.<AttributeName, AttributeDefault>} Attribute - Attribute definition
  */
 
 /**
@@ -41,23 +40,24 @@ export default [
   ['variant', {}],
   ['vendor', ''],
   // Depend on product
-  ['handle', (lineItem) => (lineItem.product ? lineItem.product.handle : '')],
-  ['product_description', (lineItem) => (lineItem.product ? lineItem.product.description : '')],
-  ['product_has_only_default_variant', (lineItem) => (
-    lineItem.product ? lineItem.product.has_only_default_variant : true
+  ['handle', ({ product }) => (product ? product.handle : '')],
+  ['product_description', ({ product }) => (product ? product.description : '')],
+  ['product_has_only_default_variant', ({ product }) => (
+    product ? product.has_only_default_variant : true
   )],
-  ['product_id', (lineItem) => (lineItem.product ? lineItem.product.id : 0)],
-  ['product_title', (lineItem) => (lineItem.product ? lineItem.product.title : '')],
-  ['product_type', (lineItem) => (lineItem.product ? lineItem.product.type : '')],
+  ['product_id', ({ product }) => (product ? product.id : 0)],
+  ['product_title', ({ product }) => (product ? product.title : '')],
+  ['product_type', ({ product }) => (product ? product.type : '')],
   // Depend on variant
-  ['url', (lineItem) => (lineItem.variant ? lineItem.variant.url : '')],
-  ['variant_id', (lineItem) => (lineItem.variant ? lineItem.variant.url : '')],
-  ['variant_options', (lineItem) => lineItem.variant_title.split(' / ')],
-  ['variant_title', (lineItem) => (lineItem.variant ? lineItem.variant.title : '')],
+  ['url', ({ variant }) => (variant ? variant.url : '')],
+  ['variant_id', ({ variant }) => (variant ? variant.url : '')],
+  ['variant_title', ({ variant }) => (variant ? variant.title : '')],
+  // Depend on variant_title
+  ['variant_options', ({ variant_title: variantTitle }) => variantTitle.split(' / ')],
   // Depend on product, variant
-  ['options_with_values', (lineItem) => (
-    lineItem.product && lineItem.variant ? lineItem.product.options.map((option, index) => (
-      { [option.name]: lineItem.variant[`option${index}`] }
+  ['options_with_values', ({ product, variant }) => (
+    product && variant ? product.options.map((option, index) => (
+      { [option.name]: variant[`option${index}`] }
     )) : []
   )],
 ];

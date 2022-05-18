@@ -1,7 +1,0 @@
-{%- assign quantityUnitsPieces = product.metafields.wildfox.quantity_units_pieces -%}
-{%- unless quantityUnitsPieces == blank -%}
-  <div class="product-portion">
-    {%- assign portions = quantityUnitsPieces | ceil -%}
-    {{- quantityUnitsPieces }} {{ 'products.product.unit_pieces' | t: count: portions -}}
-  </div>
-{%- endunless -%}

@@ -1,0 +1,691 @@
+{%- liquid
+  assign section_classes = 'section section--slider'
+  if section.settings.section_height == 'full_screen'
+    assign section_classes = ' section--fullscreen' | prepend: section_classes
+  endif
+  if section.settings.parallax and section.settings.popout
+    assign section_classes = ' rellax-wrapper' | prepend: section_classes
+  endif
+  if section.settings.light
+    assign section_classes = ' section--light' | prepend: section_classes
+  endif
+  if section.settings.popout
+    assign section_classes = ' section--popout' | prepend: section_classes
+  endif
+  if section.settings.parallax and section.settings.popout
+    assign section_classes = ' js-rellax' | prepend: section_classes
+  endif
+
+  assign section_style = section.settings.background_color | append: ';' | prepend: '--background:'
+
+  assign section_style = section.settings.icon_size | append: 'px;' | prepend: '--icon-size:' | prepend: section_style
+
+  if section.settings.section_height == 'custom'
+    assign section_style = section.settings.section_height_custom | append: 'px;' | prepend: '--height:' | prepend: section_style
+  endif
+-%}
+
+<div class="{{ section_classes }}" style="{{ section_style }}" data-vue="featuredCollection">
+  <modal
+    v-if="isReviewsShown"
+    v-model="isReviewsShown"
+    :bg-close="true"
+    v-cloak
+    class="featured-reviews"
+  >
+    <product-reviews :product="product"></product-reviews>
+  </modal>
+  <div class="section__content">
+    <product-slider
+      handle="{{ section.settings.featured_collection }}"
+      :limit="{{ section.settings.product_limit }}"
+      v-cloak
+      inline-template
+      v-if="customer.location"
+    >
+      {%- render 'vue-nosto--product-suggestions' with
+        slide_id: section.id,
+        heading: section.settings.heading,
+        section_icon: section.settings.icon,
+        button_text: section.settings.button_text,
+        button_link: section.settings.button_link,
+        button_icon: section.settings.button_icon,
+        button_style: section.settings.button_style
+      -%}
+    </product-slider>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Featured Collection",
+    "tag": "section",
+    "settings": [
+      {
+        "type": "header",
+        "content": "General"
+      },
+      {
+        "type": "color",
+        "id": "background_color",
+        "label": "Background Color",
+        "default": "#fff"
+      },
+      {
+        "type": "checkbox",
+        "id": "popout",
+        "label": "Pop-out"
+      },
+      {
+        "type": "checkbox",
+        "id": "parallax",
+        "label": "Parallax"
+      },
+      {
+        "type": "checkbox",
+        "id": "light",
+        "label": "Light text",
+        "info": "Check this box to adjust text color for darker backgrounds."
+      },
+      {
+        "type": "header",
+        "content": "Content"
+      },
+      {
+        "type": "select",
+        "id": "icon",
+        "label": "Icon",
+        "default": "none",
+        "options": [
+          {
+            "label": "None",
+            "value": "none"
+          },
+          {
+            "label": "Account",
+            "value": "account"
+          },
+          {
+            "label": "Angus Beef",
+            "value": "angus-beef"
+          },
+          {
+            "label": "Arrow Left",
+            "value": "arrow-left"
+          },
+          {
+            "label": "Arrow Right",
+            "value": "arrow-right"
+          },
+          {
+            "label": "Award",
+            "value": "award"
+          },
+          {
+            "label": "Barbecue",
+            "value": "barbecue"
+          },
+          {
+            "label": "Basket",
+            "value": "basket"
+          },
+          {
+            "label": "Book",
+            "value": "book"
+          },
+          {
+            "label": "Cake",
+            "value": "cake"
+          },
+          {
+            "label": "Calories",
+            "value": "calories"
+          },
+          {
+            "label": "Cart",
+            "value": "cart"
+          },
+          {
+            "label": "Chef",
+            "value": "chef"
+          },
+          {
+            "label": "Chevron Down",
+            "value": "chevron-down"
+          },
+          {
+            "label": "Chevron Left",
+            "value": "chevron-left"
+          },
+          {
+            "label": "Chevron Right",
+            "value": "chevron-right"
+          },
+          {
+            "label": "Chevron Up",
+            "value": "chevron-up"
+          },
+          {
+            "label": "Chicken",
+            "value": "chicken"
+          },
+          {
+            "label": "Clock",
+            "value": "clock"
+          },
+          {
+            "label": "Comment",
+            "value": "comment"
+          },
+          {
+            "label": "Dish",
+            "value": "dish"
+          },
+          {
+            "label": "Emu",
+            "value": "emu"
+          },
+          {
+            "label": "Envelope",
+            "value": "envelope"
+          },
+          {
+            "label": "Facebook",
+            "value": "facebook"
+          },
+          {
+            "label": "Filters",
+            "value": "filters"
+          },
+          {
+            "label": "Fish",
+            "value": "fish"
+          },
+          {
+            "label": "Flame Outline",
+            "value": "flame-outline"
+          },
+          {
+            "label": "Flame",
+            "value": "flame"
+          },
+          {
+            "label": "Grass",
+            "value": "grass"
+          },
+          {
+            "label": "Hamburger",
+            "value": "hamburger"
+          },
+          {
+            "label": "Heart Outline",
+            "value": "heart-outline"
+          },
+          {
+            "label": "Heart",
+            "value": "heart"
+          },
+          {
+            "label": "Help",
+            "value": "help"
+          },
+          {
+            "label": "Instagram",
+            "value": "instagram"
+          },
+          {
+            "label": "Knife",
+            "value": "knife"
+          },
+          {
+            "label": "Leaf",
+            "value": "leaf"
+          },
+          {
+            "label": "Location",
+            "value": "location"
+          },
+          {
+            "label": "Mic",
+            "value": "mic"
+          },
+          {
+            "label": "Network",
+            "value": "network"
+          },
+          {
+            "label": "Pin",
+            "value": "pin"
+          },
+          {
+            "label": "Pinterest",
+            "value": "pinterest"
+          },
+          {
+            "label": "Pork",
+            "value": "pork"
+          },
+          {
+            "label": "Pots",
+            "value": "pots"
+          },
+          {
+            "label": "Quote Outline",
+            "value": "quote-outline"
+          },
+          {
+            "label": "Quote",
+            "value": "quote"
+          },
+          {
+            "label": "Sauce",
+            "value": "sauce"
+          },
+          {
+            "label": "Sausage",
+            "value": "sausage"
+          },
+          {
+            "label": "Search",
+            "value": "search"
+          },
+          {
+            "label": "Share",
+            "value": "share"
+          },
+          {
+            "label": "Smoke",
+            "value": "smoke"
+          },
+          {
+            "label": "Steak",
+            "value": "steak"
+          },
+          {
+            "label": "Stove",
+            "value": "stove"
+          },
+          {
+            "label": "Table",
+            "value": "table"
+          },
+          {
+            "label": "Target",
+            "value": "target"
+          },
+          {
+            "label": "Thumbs Up",
+            "value": "thumbs-up"
+          },
+          {
+            "label": "Truck",
+            "value": "truck"
+          },
+          {
+            "label": "Twitter",
+            "value": "twitter"
+          },
+          {
+            "label": "Usda Prime",
+            "value": "usda-prime"
+          },
+          {
+            "label": "Utensil",
+            "value": "utensil"
+          },
+          {
+            "label": "Utensils",
+            "value": "utensils"
+          },
+          {
+            "label": "Video",
+            "value": "video"
+          },
+          {
+            "label": "X",
+            "value": "x"
+          },
+          {
+            "label": "Youtube",
+            "value": "youtube"
+          }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "icon_size",
+        "min": 30,
+        "max": 72,
+        "step": 6,
+        "unit": "px",
+        "label": "Icon Size",
+        "default": 36
+      },
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Bacon Ipsum"
+      },
+      {
+        "type": "collection",
+        "id": "featured_collection",
+        "label": "Collection"
+      },
+      {
+        "type": "text",
+        "id": "button_text",
+        "label": "Button Text",
+        "default": "Bacon Ipsum"
+      },
+      {
+        "type": "url",
+        "id": "button_link",
+        "label": "Button Link"
+      },
+      {
+        "type": "select",
+        "id": "button_style",
+        "label": "Button Style",
+        "options": [
+          {
+            "value": "primary",
+            "label": "Primary Button"
+          },
+          {
+            "value": "primary--ghost",
+            "label": "Primary Button - Ghost"
+          },
+          {
+            "value": "secondary",
+            "label": "Secondary Button"
+          },
+          {
+            "value": "secondary--ghost",
+            "label": "Secondary Button - Ghost"
+          }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "button_icon",
+        "label": "Button Icon",
+        "default": "none",
+        "options": [
+          {
+            "label": "None",
+            "value": "none"
+          },
+          {
+            "label": "Account",
+            "value": "account"
+          },
+          {
+            "label": "Angus Beef",
+            "value": "angus-beef"
+          },
+          {
+            "label": "Arrow Left",
+            "value": "arrow-left"
+          },
+          {
+            "label": "Arrow Right",
+            "value": "arrow-right"
+          },
+          {
+            "label": "Award",
+            "value": "award"
+          },
+          {
+            "label": "Barbecue",
+            "value": "barbecue"
+          },
+          {
+            "label": "Basket",
+            "value": "basket"
+          },
+          {
+            "label": "Book",
+            "value": "book"
+          },
+          {
+            "label": "Cake",
+            "value": "cake"
+          },
+          {
+            "label": "Calories",
+            "value": "calories"
+          },
+          {
+            "label": "Cart",
+            "value": "cart"
+          },
+          {
+            "label": "Chef",
+            "value": "chef"
+          },
+          {
+            "label": "Chevron Down",
+            "value": "chevron-down"
+          },
+          {
+            "label": "Chevron Left",
+            "value": "chevron-left"
+          },
+          {
+            "label": "Chevron Right",
+            "value": "chevron-right"
+          },
+          {
+            "label": "Chevron Up",
+            "value": "chevron-up"
+          },
+          {
+            "label": "Chicken",
+            "value": "chicken"
+          },
+          {
+            "label": "Clock",
+            "value": "clock"
+          },
+          {
+            "label": "Comment",
+            "value": "comment"
+          },
+          {
+            "label": "Dish",
+            "value": "dish"
+          },
+          {
+            "label": "Emu",
+            "value": "emu"
+          },
+          {
+            "label": "Envelope",
+            "value": "envelope"
+          },
+          {
+            "label": "Facebook",
+            "value": "facebook"
+          },
+          {
+            "label": "Filters",
+            "value": "filters"
+          },
+          {
+            "label": "Fish",
+            "value": "fish"
+          },
+          {
+            "label": "Flame Outline",
+            "value": "flame-outline"
+          },
+          {
+            "label": "Flame",
+            "value": "flame"
+          },
+          {
+            "label": "Grass",
+            "value": "grass"
+          },
+          {
+            "label": "Hamburger",
+            "value": "hamburger"
+          },
+          {
+            "label": "Heart Outline",
+            "value": "heart-outline"
+          },
+          {
+            "label": "Heart",
+            "value": "heart"
+          },
+          {
+            "label": "Help",
+            "value": "help"
+          },
+          {
+            "label": "Instagram",
+            "value": "instagram"
+          },
+          {
+            "label": "Knife",
+            "value": "knife"
+          },
+          {
+            "label": "Leaf",
+            "value": "leaf"
+          },
+          {
+            "label": "Location",
+            "value": "location"
+          },
+          {
+            "label": "Mic",
+            "value": "mic"
+          },
+          {
+            "label": "Network",
+            "value": "network"
+          },
+          {
+            "label": "Pin",
+            "value": "pin"
+          },
+          {
+            "label": "Pinterest",
+            "value": "pinterest"
+          },
+          {
+            "label": "Pork",
+            "value": "pork"
+          },
+          {
+            "label": "Pots",
+            "value": "pots"
+          },
+          {
+            "label": "Quote Outline",
+            "value": "quote-outline"
+          },
+          {
+            "label": "Quote",
+            "value": "quote"
+          },
+          {
+            "label": "Sauce",
+            "value": "sauce"
+          },
+          {
+            "label": "Sausage",
+            "value": "sausage"
+          },
+          {
+            "label": "Search",
+            "value": "search"
+          },
+          {
+            "label": "Share",
+            "value": "share"
+          },
+          {
+            "label": "Smoke",
+            "value": "smoke"
+          },
+          {
+            "label": "Steak",
+            "value": "steak"
+          },
+          {
+            "label": "Stove",
+            "value": "stove"
+          },
+          {
+            "label": "Table",
+            "value": "table"
+          },
+          {
+            "label": "Target",
+            "value": "target"
+          },
+          {
+            "label": "Thumbs Up",
+            "value": "thumbs-up"
+          },
+          {
+            "label": "Truck",
+            "value": "truck"
+          },
+          {
+            "label": "Twitter",
+            "value": "twitter"
+          },
+          {
+            "label": "Usda Prime",
+            "value": "usda-prime"
+          },
+          {
+            "label": "Utensil",
+            "value": "utensil"
+          },
+          {
+            "label": "Utensils",
+            "value": "utensils"
+          },
+          {
+            "label": "Video",
+            "value": "video"
+          },
+          {
+            "label": "X",
+            "value": "x"
+          },
+          {
+            "label": "Youtube",
+            "value": "youtube"
+          }
+        ]
+      },
+      {
+        "type": "header",
+        "content": "Slider"
+      },
+      {
+        "type": "range",
+        "id": "product_limit",
+        "min": 4,
+        "max": 20,
+        "step": 1,
+        "label": "Number of Products",
+        "default": 12,
+        "info": "Sets an upper limit on the number of products to take from the collection."
+      }
+    ],
+    "presets": [
+      {
+        "name": "Featured Collection",
+        "category": "Sections"
+      }
+    ]
+  }
+{% endschema %}

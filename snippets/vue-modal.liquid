@@ -1,0 +1,30 @@
+<script type="text/x-template" id="vue-modal">
+  <transition name="modal">
+    <div
+      class="modal"
+      :class="customClass"
+      v-show="isOpen"
+      ref="modalContainer"
+    >
+      <div class="modal__overlay" @click.self="bgClose ? close() : null">
+        <div class="modal__content">
+          <button
+            v-if="canClose"
+            type="button"
+            class="modal__close"
+            @click="close"
+            aria-label="Close modal"
+          >
+            {%- render 'icons' with 'x' as icon -%}
+          </button>
+          <slot
+            :close="close"
+            :open="open"
+            :toggle="toggle"
+          >
+          </slot>
+        </div>
+      </div>
+    </div>
+  </transition>
+</script>

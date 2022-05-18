@@ -1,0 +1,25 @@
+<div class="how-it-works js-how-it-works">
+  <div class="how-it-works-scroll js-scroll-down">
+    <button class="how-it-works-scroll__button">
+      {% render 'icons' with 'chevron-down' as icon %}
+    </button>
+  </div>
+  {%- render 'how-it-works__navigation' -%}
+  <section class="how-it-works-hero__outer js-how-it-works-hero" data-nav-section="hero">
+    {% section 'how-it-works-hero' %}
+  </section>
+  <section data-nav-section="shipping">
+    {% section 'how-it-works-delivery' %}
+  </section>
+  <section data-nav-section="delivery">
+    {% section 'how-it-works-shopper' %}
+    {% section 'how-it-works__insulated-delivery' %}
+  </section>
+  <section data-nav-section="enjoy">
+    {% section 'how-it-works__enjoy' %}
+  </section>
+  <section data-nav-section="membership">
+    {% render 'how-it-works__membership' %}
+    {% render 'how-it-works__questions' %}
+  </section>
+</div>

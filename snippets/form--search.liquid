@@ -9,16 +9,20 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{%- assign form_id = 'Search' -%}
-{%- assign form_class = 'form form--search' -%}
+{%- assign form_id = form_id | default: 'Search' -%}
+{%- assign form_class = form_class | prepend: 'form form--search ' -%}
 
-<form class="{{ form_class }}" id="{{ form_id }}" action="/search" method="get" role="search">
+<form class="{{ form_class }}" id="{{ form_id }}" action="{{ routes.search_url }}" method="get" role="search">
   {% assign field_id = form_id | append: '-Query' %}
   <label for="{{ field_id }}" class="label-hidden">{{ 'general.search.placeholder' | t }}</label>
-  <input type="search"
-          name="q"
-          id="{{ field_id }}"
-          value="{{ search.terms | escape }}"
-          placeholder="{{ 'general.search.placeholder' | t }}">
-  <button type="submit">{{ 'general.search.submit' | t }}</button>
+  <input
+    type="search"
+    name="q"
+    id="{{ field_id }}"
+    value="{{ search.terms | escape }}"
+    placeholder="{{ 'general.search.placeholder' | t }}"
+  >
+  <button type="submit" id="{{ form_id }}-Submit" class="action">
+    {{- 'general.search.submit' | t -}}
+  </button>
 </form>

@@ -1,0 +1,13 @@
+<div class="membership-subscription" v-if="!isHiddenSlideDown && subscriptionServed">
+  <button class="membership-subscription__close" @click="isHiddenSlideDown = true">
+    {% render 'icons' with 'x' as icon %}
+  </button>
+
+  <h2 class="membership-subscription__title">
+    {{- 'customer.membership.subscription.title' | t -}}
+  </h2>
+
+  <div class="membership-subscription__actions">
+    <a href="/pages/membership-tiers" class="action action--subscription">{{- 'customer.membership.subscription.learn' | t -}}</a>
+  </div>
+</div>

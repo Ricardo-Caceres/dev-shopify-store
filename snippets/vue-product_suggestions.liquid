@@ -1,0 +1,52 @@
+{%- liquid
+  assign section_style = section.settings.icon_size | append: 'px;' | prepend: '--icon-size:' | prepend: section_style
+-%}
+
+<div v-if="suggestionsFound" class="section section--slider" style="{{ section_style }}" {%- if template.name == 'index' %} data-vue="featuredSuggestions" {%- endif -%}>
+  <modal
+    v-if="isReviewsShown"
+    v-model="isReviewsShown"
+    :bg-close="true"
+    v-cloak
+    class="featured-reviews"
+  >
+    <product-reviews :product="product"></product-reviews>
+  </modal>
+  <div class="section__content">
+    {%- if section.settings.placement_id != blank and section.settings.nosto_enabled -%}
+      <nosto-slider
+        placement-id="{{ section.settings.placement_id }}"
+        page-type="{{ request.page_type }}"
+        v-cloak
+        inline-template
+      >
+        {%- render 'vue-nosto--product-suggestions' with
+          nosto_enabled: true,
+          slide_id: section.id,
+          heading: section.settings.title,
+          section_icon: section.settings.icon,
+          suggestions_title: section.settings.more_suggestions_text,
+          button_text: section.settings.more_suggestions_url_text,
+          button_link: section.settings.more_suggestions_url,
+          button_icon: section.settings.button_icon
+        -%}
+      </nosto-slider>
+    {%- elsif section.settings.suggestions_collection != blank and section.settings.nosto_enabled == false -%}
+      <product-slider
+        handle="{{ section.settings.suggestions_collection }}"
+        v-cloak
+        inline-template
+      >
+        {%- render 'vue-nosto--product-suggestions' with
+          slide_id: section.id,
+          heading: section.settings.title,
+          section_icon: section.settings.icon,
+          suggestions_title: section.settings.more_suggestions_text,
+          button_text: section.settings.more_suggestions_url_text,
+          button_link: section.settings.more_suggestions_url,
+          button_icon: section.settings.button_icon
+        -%}
+      </product-slider>
+    {%- endif -%}
+  </div>
+</div>

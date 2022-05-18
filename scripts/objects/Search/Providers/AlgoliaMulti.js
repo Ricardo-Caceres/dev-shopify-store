@@ -25,6 +25,7 @@ export default ({
 }) => {
   const options = {
     query: terms,
+    clickAnalytics: true,
     facets: allFacets.map((facet) => facet.name),
     facetFilters: Object.entries(activeFacets).reduce(
       (facets, facet) => facets.concat(buildFacetQuery(...facet)),

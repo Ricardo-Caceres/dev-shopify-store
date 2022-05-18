@@ -1,7 +1,66 @@
 .form--search {
-  display: flex;
+  @include inline-form;
+  background-color: lighten($color-tertiary, 15%);
+  flex-grow: 1;
+  padding: 0 0.3125rem;
+
+  @include mq($from: laptop) {
+    margin: 0.75rem 0;
+  }
+
+  @include mq($until: laptop) {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity $transition;
+
+    .site-header__main-item--search-open & {
+      z-index: 1;
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
 
   label {
+    margin: 0;
+  }
+
+  .form__label {
     @include visuallyhidden;
+  }
+
+  .form__input {
+    border: 0;
+    background: transparent;
+    flex: 1;
+    height: auto;
+    padding: 0 0.3125em;
+
+    @include mq($from: laptop) {
+      padding: 0.3125em;
+    }
+  }
+
+  .form__action {
+    &--close {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      width: 1.5625rem;
+      height: 1.5625rem;
+
+      @include mq($from: laptop) {
+        display: none;
+      }
+    }
+
+    &--active {
+      display: block;
+    }
   }
 }

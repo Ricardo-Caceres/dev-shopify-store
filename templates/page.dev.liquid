@@ -1,0 +1,72 @@
+{% comment %}
+  This page is meant as a support page for development. The objective is that it be treated as a cheatSheet for zipcode test scenarios.
+  It may be useful to also have some quick assertions built in to test common scenarios to provide quick sanity checks.
+{% endcomment %}
+{% if customer and customer.tags contains 'developer' %}
+  <section data-vue="developerPage">
+    <h1>Developer CheatSheet</h1>
+
+    <h2>Index</h2>
+    <ol>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#wildfox-endpoints">Wildfox Endpoints</a></li>
+      <li><a href="#zipcode-info">Zipcode Reference</a></li>
+      <li><a href="#test-account">Test Account</a></li>
+      <li><a href="#assertions">Assertion Test Cases</a></li>
+      <li><a href="#misc">Misc</a></li>
+    </ol>
+
+    <div id="dashboard">
+      <h3>Dashboard</h3>
+      <p>A dashboard where we can evaluate the health of the build at a glance. (Unit test results can be fed into this dashboard)</p>
+    </div>
+
+    <div id="wildfox-endpoints">
+      <h3>Wildfox Endpoints</h3>
+      <a href="https://diffagency.github.io/jbs-wildfox-si/" target="_blank">Wildfox Endpoints</a>
+    </div>
+
+    <div id="test-account">
+      <h3>Test account for devs</h3>
+      <p>This account contains addresses that have been saved to test for all shipping scenarios (pickup and delivery) for local, ground and air.</p>
+      <p>This account should only be configured to add new valid test cases.</p>
+      <a href="https://github.com/diffagency/wild-fork-foods2/wiki/Developer-Resources" target="_blank">Account credentials</a>
+    </div>
+
+    <div id="zipcode-info">
+      <h3>Zipcodes Reference</h3>
+      <ul>
+        <li>Eligible For Local
+          <ul>
+            <li>33133 (Pickup and Delivery)</li>
+            <li>90210 (Only Delivery)</li>
+          </ul>
+        </li>
+        <li>Eligible For Ground
+          <ul>
+            <li>32541 (Only Delivery)</li>
+          </ul>
+        </li>
+        <li>Only Air
+          <ul>
+            <li>98103 (Only Delivery)</li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+
+    <div id="assertions">
+      <h3>Assertions / Unit tests</h3>
+      <ul>
+        <li></li>
+      </ul>
+    </div>
+
+    <div id="misc">
+      <h3>Miscellaneous</h3>
+      <ul>
+        <li></li>
+      </ul>
+    </div>
+  </section>
+{% endif %}

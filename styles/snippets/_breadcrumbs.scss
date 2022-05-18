@@ -1,0 +1,24 @@
+.breadcrumb {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  a,
+  span {
+    font-size: 0.75rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: 500;
+    border-bottom: none;
+    letter-spacing: 0.5px;
+  }
+
+  a {
+    cursor: pointer;
+  }
+}
+
+.menu {
+  list-style-type: none;
+  padding: 0;
+}

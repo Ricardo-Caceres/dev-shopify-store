@@ -1,0 +1,321 @@
+{% assign product_meta = product.metafields.wildfox %}
+<div class="product-accreditation">
+  <ul class="product-accreditation__list">
+    {%- for block in section.blocks -%}
+      {%- if block.settings.nutrition_meta_key == blank -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign block_value = block.settings.nutrition_meta_value | downcase -%}
+      {%- assign metafield_value = product_meta[block.settings.nutrition_meta_key] | downcase -%}
+      {%- if metafield_value == block_value -%}
+        <li class="product-accreditation__list-item">
+          {%- if block.settings.nutrition_icon -%}
+            <div class="product-accreditation__badge">
+              <i class="product-accreditation__icon">
+                {% render 'icons' with block.settings.nutrition_icon as icon %}
+              </i>
+            </div>
+          {%- endif -%}
+          {%- if block.settings.nutrition_text -%}
+            <p class="product-accreditation__label">{{ block.settings.nutrition_text }}</p>
+          {%- endif -%}
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Product Accreditation",
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Product Icon",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Product Icon"
+        },
+        {
+          "type": "paragraph",
+          "content": "In order for product icons to appear, please be sure that the corresponding product metafields exist and that the values entered below match. Use these blocks to customize the product icon's image for specific metafield values."
+        },
+        {
+          "type": "text",
+          "id": "nutrition_meta_key",
+          "label": "Metafield Key",
+          "info": "The key of corresponding the metafield. The namespace is 'wildfox'."
+        },
+        {
+          "type": "text",
+          "id": "nutrition_meta_value",
+          "label": "Metafield Value",
+          "info": "The value of corresponding the metafield."
+        },
+        {
+          "type": "text",
+          "id": "nutrition_text",
+          "label": "Label",
+          "info": "The text that appears below the icon."
+        },
+        {
+          "type": "select",
+          "id": "nutrition_icon",
+          "label": "Icon",
+          "options": [
+            {
+              "label": "Account",
+              "value": "account"
+            },
+            {
+              "label": "Angus Beef",
+              "value": "angus-beef"
+            },
+            {
+              "label": "Arrow Left",
+              "value": "arrow-left"
+            },
+            {
+              "label": "Arrow Right",
+              "value": "arrow-right"
+            },
+            {
+              "label": "Award",
+              "value": "award"
+            },
+            {
+              "label": "Barbecue",
+              "value": "barbecue"
+            },
+            {
+              "label": "Basket",
+              "value": "basket"
+            },
+            {
+              "label": "Book",
+              "value": "book"
+            },
+            {
+              "label": "Cake",
+              "value": "cake"
+            },
+            {
+              "label": "Calories",
+              "value": "calories"
+            },
+            {
+              "label": "Cart",
+              "value": "cart"
+            },
+            {
+              "label": "Chef",
+              "value": "chef"
+            },
+            {
+              "label": "Chevron Down",
+              "value": "chevron-down"
+            },
+            {
+              "label": "Chevron Left",
+              "value": "chevron-left"
+            },
+            {
+              "label": "Chevron Right",
+              "value": "chevron-right"
+            },
+            {
+              "label": "Chevron Up",
+              "value": "chevron-up"
+            },
+            {
+              "label": "Chicken",
+              "value": "chicken"
+            },
+            {
+              "label": "Clock",
+              "value": "clock"
+            },
+            {
+              "label": "Comment",
+              "value": "comment"
+            },
+            {
+              "label": "Dish",
+              "value": "dish"
+            },
+            {
+              "label": "Emu",
+              "value": "emu"
+            },
+            {
+              "label": "Envelope",
+              "value": "envelope"
+            },
+            {
+              "label": "Facebook",
+              "value": "facebook"
+            },
+            {
+              "label": "Filters",
+              "value": "filters"
+            },
+            {
+              "label": "Fish",
+              "value": "fish"
+            },
+            {
+              "label": "Flame Outline",
+              "value": "flame-outline"
+            },
+            {
+              "label": "Flame",
+              "value": "flame"
+            },
+            {
+              "label": "Grass",
+              "value": "grass"
+            },
+            {
+              "label": "Hamburger",
+              "value": "hamburger"
+            },
+            {
+              "label": "Heart Outline",
+              "value": "heart-outline"
+            },
+            {
+              "label": "Heart",
+              "value": "heart"
+            },
+            {
+              "label": "Help",
+              "value": "help"
+            },
+            {
+              "label": "Instagram",
+              "value": "instagram"
+            },
+            {
+              "label": "Knife",
+              "value": "knife"
+            },
+            {
+              "label": "Leaf",
+              "value": "leaf"
+            },
+            {
+              "label": "Location",
+              "value": "location"
+            },
+            {
+              "label": "Mic",
+              "value": "mic"
+            },
+            {
+              "label": "Network",
+              "value": "network"
+            },
+            {
+              "label": "Pin",
+              "value": "pin"
+            },
+            {
+              "label": "Pinterest",
+              "value": "pinterest"
+            },
+            {
+              "label": "Pork",
+              "value": "pork"
+            },
+            {
+              "label": "Pots",
+              "value": "pots"
+            },
+            {
+              "label": "Quote Outline",
+              "value": "quote-outline"
+            },
+            {
+              "label": "Quote",
+              "value": "quote"
+            },
+            {
+              "label": "Sauce",
+              "value": "sauce"
+            },
+            {
+              "label": "Sausage",
+              "value": "sausage"
+            },
+            {
+              "label": "Search",
+              "value": "search"
+            },
+            {
+              "label": "Share",
+              "value": "share"
+            },
+            {
+              "label": "Smoke",
+              "value": "smoke"
+            },
+            {
+              "label": "Steak",
+              "value": "steak"
+            },
+            {
+              "label": "Stove",
+              "value": "stove"
+            },
+            {
+              "label": "Table",
+              "value": "table"
+            },
+            {
+              "label": "Target",
+              "value": "target"
+            },
+            {
+              "label": "Thumbs Up",
+              "value": "thumbs-up"
+            },
+            {
+              "label": "Truck",
+              "value": "truck"
+            },
+            {
+              "label": "Twitter",
+              "value": "twitter"
+            },
+            {
+              "label": "Usda Prime",
+              "value": "usda-prime"
+            },
+            {
+              "label": "Utensil",
+              "value": "utensil"
+            },
+            {
+              "label": "Utensils",
+              "value": "utensils"
+            },
+            {
+              "label": "Video",
+              "value": "video"
+            },
+            {
+              "label": "X",
+              "value": "x"
+            },
+            {
+              "label": "Youtube",
+              "value": "youtube"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

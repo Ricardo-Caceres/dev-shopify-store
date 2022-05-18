@@ -9,10 +9,11 @@
     <div class="store-item__button">
       <button
         type="button"
-        class="btn btn__feature"
+        class="action action--primary"
         @click="$emit('select-store', store)"
       >
-        Recolectar aquí
+        <span class="icon">{%- render 'icons' with 'pin' as icon -%}</span>
+        {{ 'checkout.pick_up.pick_up_here' | t }}
       </button>
     </div>
   </div>

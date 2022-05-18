@@ -1,9 +1,0 @@
-<script id="vue-product-atc-button" type="text/x-template">
-  <button v-if="!quantityInCart" type="submit" class="product-atc button button--primary" name="add" :disabled="quantity === null || quantity < 1" :class="{ 'product-atc--loading': loading }">
-    <span v-if="no_store">{{- 'products.product.change_zip' | t -}}</span>
-    <span v-else-if="quantity > 0">{{- 'products.product.add_to_cart' | t -}}</span>
-    <span v-else>{{- 'products.product.back_soon' | t -}}</span>
-  </button>
-
-  <quantity-spinner v-else :item="lineItem"></quantity-spinner>
-</script>

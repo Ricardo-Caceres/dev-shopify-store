@@ -1,0 +1,217 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.search-facet {
+  border-top: 1px solid $color-tertiary;
+
+  @include mq($from: tablet-w) {
+    border: 0;
+    margin: 0 16px;
+  }
+}
+
+.search-facet__toggle {
+  @include buttonReset;
+  font-family: $font-button;
+  font-weight: 700;
+  line-height: 1.12;
+  padding: 10px 6px;
+  margin: 0 -6px 6px;
+  display: flex;
+  width: 100%;
+  box-sizing: content-box;
+  text-transform: uppercase;
+  transition: color $transition;
+
+  @include mq($from: tablet-w) {
+    margin: 0 -6px;
+    font-size: 0.875rem;
+  }
+
+  .search-facet--open &,
+  .search-facet--active & {
+    color: $color-quaternary;
+  }
+}
+
+.search-facet__toggle-content {
+  margin-right: auto;
+}
+
+.search-facet__toggle-content--sort {
+  @include mq($until: tablet-w) {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding-right: 10px;
+    font-weight: 300;
+    color: $color-secondary;
+  }
+}
+
+.search-facet__toggle-sort-icon {
+  flex-shrink: 0;
+
+  @include mq($from: tablet-w) {
+    display: none;
+  }
+}
+
+.search-facet__sort-title {
+  font-weight: 500;
+
+  @include mq($until: tablet-w) {
+    margin-left: 8px;
+    color: $color-primary;
+  }
+}
+
+.search-facet__active-sort {
+  margin-left: 5px;
+
+  @include mq($from: tablet-w) {
+    display: none;
+  }
+}
+
+.search-facet__toggle-icon {
+  transition: transform $transition;
+  flex-shrink: 0;
+
+  @include mq($from: tablet-w) {
+    margin-left: 10px;
+  }
+
+  svg {
+    display: block;
+  }
+
+  path {
+    transition: stroke $transition;
+  }
+
+  .search-facet--open & {
+    transform: rotateZ(180deg);
+
+    path { /* stylelint-disable-line selector-max-combinators */
+      stroke: $color-quaternary;
+    }
+  }
+}
+
+.search-facet__dropdown {
+  @include mq($from: tablet-w) {
+    position: absolute;
+    z-index: 1;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: $color-secondary;
+
+    .search-facet--open & { // Make opening dropdowns appear infront of closing ones
+      z-index: 2;
+    }
+  }
+}
+
+.search-facet__refinements {
+  padding: 0 5px 16px;
+
+  @include mq($from: tablet-w) {
+    @include wrapper;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-top: 1px solid $color-tertiary;
+    padding: 16px $page_gutter 0;
+  }
+}
+
+.search-facet__refinement,
+.search-facet__sort {
+  position: relative;
+  display: block;
+  margin: 0 -8px 8px;
+  padding: 8px 32px;
+  cursor: pointer;
+
+  @include mq($from: tablet-w) {
+    padding-left: 35px;
+    padding-right: 11px;
+    margin: 0 11px 16px;
+  }
+}
+
+.search-facet__sort {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.search-facet__input {
+  @include visuallyhidden;
+}
+
+.search-facet__label {
+  font-family: $font-oswald;
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 1.5;
+  color: $color-primary;
+
+  @include mq($from: tablet-w) {
+    font-size: 0.875rem;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 8px;
+    width: 1rem;
+    height: 1rem;
+    transform: translateY(-50%);
+    background: $color-tertiary;
+
+    @include mq($from: tablet-w) {
+      left: 0.5rem;
+    }
+  }
+}
+
+.search-facet__input:disabled + .search-facet__label {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.search-facet__input:checked + .search-facet__label {
+  &::before { /* stylelint-disable-line selector-max-specificity */
+    background: $color-primary;
+  }
+
+  &::after { /* stylelint-disable-line selector-max-specificity */
+    content: '';
+    left: 0.81rem;
+    position: absolute;
+    top: 0.7rem;
+    height: 0.75rem;
+    width: 0.35rem;
+    border: solid $color-secondary;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+  }
+}
+
+.search-facet__sort-label {
+  font-family: $font-oswald;
+  font-weight: 300;
+  text-transform: uppercase;
+  line-height: 1.5;
+
+  @include mq($from: tablet-w) {
+    font-size: 0.875rem;
+  }
+}
+
+.search-facet__input:checked + .search-facet__sort-label {
+  font-weight: 500;
+  color: $color-quaternary;
+}

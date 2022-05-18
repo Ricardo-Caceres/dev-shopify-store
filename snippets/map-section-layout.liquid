@@ -1,29 +1,24 @@
-<style>
-  @media (min-width: 960px) {
-  .row-reverse{
-  	flex-direction:row-reverse;
-  }
-  }
-</style>
-<div class="{% if block.settings.map_side == 'right' %}row-reverse{% endif %} section{% if block.settings.light %} section--light{% endif %} map-section"
-  {% if block.settings.map_side == 'right' or block.settings.background_color != blank %}
-    style="
-      {% if block.settings.background_color != blank %}background-color: {{ block.settings.background_color }};{% endif %}"
-  {% endif %}
->
+{%- liquid
+  assign section_style = block.settings.background_color | append: ';' | prepend: '--background:'
+  if block.settings.map_side == 'right'
+    assign section_style = 'row-reverse' | prepend: '--flex-direction:' | prepend: section_style
+  endif
+-%}
+
+<div class="section{% if block.settings.light %} section--light{% endif %} map-section" style="{{ section_style }}">
   {%- if block.settings.map_image -%}
-    <div class="section__container map-section__img" style="background-image: url({{ block.settings.map_image | img_url: '1280x', format: 'pjpg' }})"></div>
+    {% render 'image--responsive' with image: block.settings.map_image, image_class: "map-section__img", wrapper_class: "map-section__img-wrapper" %}
   {%- endif -%}
   <div class="section__container">
     <div class="wrapper">
       <h2 class="h1">{{ block.settings.heading }}</h2>
       <h3 class="subtitle">{{ block.settings.subtitle }}</h3>
       <p>{{ block.settings.paragraph }}</p>
-      {%if block.settings.button_style != 'none'%}
-      <a href="{{ block.settings.button_link }}" class="button button__{{ block.settings.button_style }}">
-        {{ block.settings.button_text }}
-        {%endif%}
-      </a>
+      {% if block.settings.button_text != blank %}
+        <a href="{{ block.settings.button_link }}" class="action action--{{ block.settings.button_style }}" target="_blank">
+          {{ block.settings.button_text }}
+        </a>
+      {% endif %}
     </div>
   </div>
 </div>

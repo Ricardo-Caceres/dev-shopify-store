@@ -1,8 +1,7 @@
 /**
- * @typedef Attribute
- * @type {Array}
- * @property {string} 0 - attribute name.
- * @property {*} 1 - default value.
+ * @typedef {string} AttributeName - Attribute name
+ * @typedef {Function|*} AttributeDefault - Attribute default value
+ * @typedef {Array.<AttributeName, AttributeDefault>} Attribute - Attribute definition
  */
 
 /**
@@ -11,7 +10,6 @@
  * @type {Attribute[]}
  */
 export default [
-  ['metafields', {}],
   ['all_products_count', 0],
   ['all_tags', []],
   ['all_types', []],
@@ -20,7 +18,7 @@ export default [
   ['current_type', null],
   ['current_vendor', null],
   ['default_sort_by', 'best-selling'],
-  ['description', (collection) => collection.body_html || ''],
+  ['description', ({ body_html: bodyHtml }) => bodyHtml || ''],
   ['handle', ''],
   ['id', 0],
   ['image', null],
@@ -28,6 +26,7 @@ export default [
   ['previous_product', null],
   ['products', []],
   ['products_count', 0],
+  ['promos', []],
   ['published_at', new Date(-1).toISOString()],
   ['sort_by', ''],
   ['sort_options', []],

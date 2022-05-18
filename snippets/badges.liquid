@@ -1,0 +1,15 @@
+{% comment %}
+  A handlized, kebab case version of each permitted badge
+  should be uploaded to the assets directory in .png format
+{% endcomment %}
+{%- assign badge_name = nil -%}
+{%- assign permitted_badges = 'USDA Choice,USDA Prime,Kurobota,Berkshire,USDA Organic,Organic,Organic flame,Grass Fed,Wild Caught,Black Angus,Never Ever,Air Chilled,Wagyu,USDA Prime flame' | split: ',' -%}
+{%- for badge in permitted_badges -%}
+  {%- assign test_badge = badge | prepend: 'badge_collection:' -%}
+  {%- if product.tags contains test_badge -%}
+    {%- assign badge_name = badge | remove: 'flame' | strip -%}
+    {%- assign badge_handle = badge | handleize -%}
+      <div class="badge badge--{{badge_handle}}"><span class="badge__name">{{badge_name}}</span></div>
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

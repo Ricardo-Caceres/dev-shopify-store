@@ -1,0 +1,65 @@
+<div
+  class="line-item"
+  :class="[lineItem.original_price > lineItem.final_price ? 'price--sale' : 'price--regular' ]"
+>
+  <div :class="isProductBundle ? 'line-item__info--compact' : 'line-item__info'">
+    <div class="line-item__info-block">
+      <h2 class="line-item__title"><a :href="url" v-text="lineItem.product_title"></a></h2>
+      <p
+        class="line-item__weight"
+        v-if="!isProductBundle"
+        v-text="lineItem.net_weight && !lineItem.max_weight ? lineItem.product_weight : $t('cart.general.approx_weight', { weight: lineItem.product_weight })"
+      ></p>
+      <p class="line-item__pieces"
+        v-if="lineItem.quantity_units_pieces"
+        v-t="{ path: 'cart.general.pieces', choice: pieceTranslationChoice, args: { piece: lineItem.quantity_units_pieces } }"
+      ></p>
+    </div>
+    <div class="line-item__price-block">
+      <p class="line-item__price" v-text="$options.filters.money(this.lineItem.final_price)"></p>
+      <p class="line-item__price-units"
+        v-if="pricePerUnit && !isProductBundle"
+        v-text="pricePerUnit"></p>
+    </div>
+    <div class="line-item__quantity">
+      <quantity-selector
+        :value="maxValueQuantity"
+        @input="updateQuantity"
+        :name="`updates[${lineItem.key}]`"
+        :max-quantity="maxQuantity"
+        :themes="['small']">
+      </quantity-selector>
+      <div class="line-item-actions">
+        <a
+          class="line-item__remove"
+          :href="`{{ routes.cart_change_url }}?id=${lineItem.key}&amp;quantity=0`"
+          :aria-label="`{{ 'cart.general.remove' | t }} ${lineItem.title}`"
+          @click.prevent="updateQuantity(0)"
+        >
+          {{ 'cart.general.remove' | t }}
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="line-item__image-block">
+    <div class="line-item__image">
+      <a :href="url">
+        <responsive-image
+          v-if="lineItem.image"
+          :image-data="{ ...lineItem.featured_image, src: lineItem.featured_image.url }"
+          max-size="200x200"
+        ></responsive-image>
+        <span v-else>
+          {{ 'product-1' | placeholder_svg_tag }}
+        </span>
+      </a>
+    </div>
+      <favorites
+        :handle="lineItem.handle"
+        inline-template
+        v-cloak
+      >
+        {% render 'vue-favorites' %}
+      </favorites>
+  </div>
+</div>

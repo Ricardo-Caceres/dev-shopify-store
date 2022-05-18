@@ -4,8 +4,12 @@ Social meta tags.
 
 Objects Referenced:
  • article https://help.shopify.com/en/themes/liquid/objects/article
+ • canonical_url https://shopify.dev/docs/themes/liquid/reference/objects#canonical_url
  • collection https://help.shopify.com/en/themes/liquid/objects/collection
  • page https://help.shopify.com/en/themes/liquid/objects/page
+ • page_description https://help.shopify.com/en/themes/liquid/objects/page-description
+ • page_image https://help.shopify.com/en/themes/liquid/objects/page-image
+ • page_title https://help.shopify.com/en/themes/liquid/objects/page-title
  • product https://help.shopify.com/en/themes/liquid/objects/product
  • settings https://help.shopify.com/en/themes/liquid/objects#settings
  • shop https://help.shopify.com/en/themes/liquid/objects/shop
@@ -17,13 +21,13 @@ Objects Referenced:
 {%- assign og_url = canonical_url -%}
 {%- assign og_type = 'website' -%}
 {%- assign og_description = page_description | default: shop.description | default: shop.name -%}
-{%- if settings.share_image -%}
+{%- if page_image -%}
   {%- capture og_image_tags -%}
-    <meta property="og:image" content="http:{{ settings.share_image | img_url: 'master' }}">
-    <meta property="og:image:secure_url" content="https:{{ settings.share_image | img_url: 'master' }}">
-    <meta property="og:image:width" content="{{ settings.share_image.width }}">
-    <meta property="og:image:height" content="{{ settings.share_image.height }}">
-    <meta property="og:image:alt" content="{{ settings.share_image.alt | escape }}">
+    <meta property="og:image" content="http:{{ page_image | img_url: 'master' }}">
+    <meta property="og:image:secure_url" content="https:{{ page_image | img_url: 'master' }}">
+    <meta property="og:image:width" content="{{ page_image.width }}">
+    <meta property="og:image:height" content="{{ page_image.height }}">
+    <meta property="og:image:alt" content="{{ page_image.alt | escape }}">
   {%- endcapture -%}
 {%- endif -%}
 

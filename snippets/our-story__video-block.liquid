@@ -1,0 +1,28 @@
+<section class="section section--video{% if block.settings.full_screen %}-full-screen{% endif %} js-scroll-reveal">
+  <div class="section__wrapper">
+    <div class="section__container">
+      {%- if block.settings.heading != blank or block.settings.body != blank or block.settings.button_text != blank -%}
+        <div class="section__video-info">
+          {%- if block.settings.heading != blank -%}
+            <h2 class="{{ block.settings.style }}">{{ block.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if block.settings.body != blank -%}
+            <p>{{ block.settings.body }}</p>
+          {%- endif -%}
+          {%- if block.settings.button_text != blank and block.settings.button_link != blank -%}
+            <a href="{{ block.settings.button_link }}" class="btn btn__{{ block.settings.button_style }}{% unless block.settings.button_icon == 'none'%} btn--icon{% endunless %}">
+              {%- unless block.settings.button_icon == 'none' %}<i class="icon icon-{{ block.settings.button_icon }}"></i>{%- endunless %}
+              {{ block.settings.button_text }}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="section__video">
+        <video class="js-video{% if block.settings.autoplay %} js-autoplay{% endif %}" playsinline {% if block.settings.controls %} controls{% endif %}{% if block.settings.loop %} loop{% endif %} muted data-source='{ "mobile": {{ block.settings.video_mobile | json }}, "desktop": {{ block.settings.video | json }} }'>
+          <source src="{{ block.settings.video }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </div>
+</section>

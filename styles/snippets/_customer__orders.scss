@@ -1,0 +1,532 @@
+/* stylelint-disable */
+
+@import '../ui/flex-table';
+
+.customer-orders {
+  text-align: left;
+
+  .action {
+    font-size: .75rem;
+    min-width: 13rem;
+
+    @include mq($from: tablet) {
+      font-size: .875rem;
+    }
+  }
+
+  .title {
+    font-family: $font-heading;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .subtitle {
+    font-family: $font-heading;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+
+  .icon {
+    display: inline-block;
+    height: 2rem;
+    width: 2rem;
+  }
+
+  .flex-table {
+    border: none;
+    font-size: 1rem;
+
+    @include mq($until: laptop) {
+      font-size: 1.4rem;
+    }
+
+    .flex-thead,
+    .flex-body,
+    .flex-tfoot,
+    .flex-td,
+    .flex-th {
+      border: none;
+
+      p {
+        text-align: left;
+        margin: 0;
+        line-height: 1.5;
+
+        .icon {
+          display: block;
+          font-size: 2rem;
+        }
+      }
+    }
+
+    .flex-thead {
+
+      .flex-tr {
+        margin: 0;
+        border: none;
+        padding: 0 40px;
+        justify-content: flex-start;
+
+        .flex-th {
+          font-family: $font-heading;
+          text-transform: uppercase;
+        }
+      }
+    }
+
+    .flex-tbody {
+      padding: 0 10px 20px;
+    }
+
+    .flex-tr {
+      margin-top: 20px;
+      flex: 1 0 auto;
+      border: 1px solid $color-tertiary;
+      padding: 20px;
+    }
+
+    .order__actions {
+
+      @include mq($until: laptop) {
+        button {
+          margin-left: 0;
+        }
+      }
+    }
+
+    .account__order--fulfillment {
+
+      @include mq($until: laptop) {
+        width: 41.65%;
+        min-width: 41.65%;
+      }
+    }
+
+
+
+    .account__order {
+      position: relative;
+
+      @include mq($until: laptop) {
+        justify-content: flex-start;
+      }
+    }
+
+    .account__order--wrapper {
+      transition: 0.5s ease-in-out;
+
+      &.active {
+        background-color: lighten($color-tertiary, 20%);
+        transition: 0.5s ease-in-out;
+        transition-property: background-color;
+
+        .account__order.flex-tr {
+          border-bottom: 0;
+        }
+      }
+
+      .order__fulfillment,
+      .account__order .flex-td {
+        font-size: 1rem;
+
+        @include mq($until: laptop) {
+          font-size: 12px;
+        }
+      }
+    }
+
+    .account__order-details--wrapper {
+      border: solid 1px $color-tertiary;
+      border-top: none;
+    }
+
+    .account__order-details {
+      position: relative;
+      display: flex;
+      margin: 0;
+      padding-top: 10px;
+      border: none;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: calc(100% - 40px);
+        height: 1px;
+        transform: translateX(-50%);
+        background: $color-tertiary;
+      }
+
+      .shipping-information {
+        padding: 10px 0;
+      }
+
+      .title {
+        display: inline-block;
+        margin-bottom: 15px;
+      }
+
+      .price {
+        margin-left: 5px;
+        font-weight: unset;
+
+        &--discounted {
+          text-decoration: line-through;
+          color: $color-quaternary;
+        }
+      }
+    }
+
+    .account__order-items {
+
+      &.flex-table {
+        flex: 1;
+        margin: 0 10px;
+
+        .flex-tr {
+          border-color: $color-tertiary;
+          border-left: none;
+          border-right: none;
+          border-bottom: none;
+          margin: 0 10px;
+          padding: 10px 0;
+          justify-content: flex-start;
+        }
+
+        .flex-td {
+
+          &:first-child {
+            padding-left: 0;
+            width: 100px;
+            margin-right: 5px;
+          }
+
+          &:nth-child(3) {
+            width: auto;
+
+            p {
+              text-align: center;
+            }
+          }
+
+          &:nth-child(4) {
+
+            p {
+              text-align: right;
+            }
+          }
+
+          &:last-child {
+            padding-right: 0;
+          }
+
+          .list-item-link {
+            text-decoration: none;
+            border-bottom: none;
+          }
+        }
+      }
+
+      .account__save-for-later {
+        border: 0;
+        font-family: $font-body;
+        font-size: 1rem;
+        font-weight: 300;
+        background-color: transparent;
+        margin-right: 25px;
+        text-decoration: underline;
+      }
+    }
+
+    span:not(.title) {
+      font-weight: 500;
+    }
+  }
+
+  .pagination {
+    margin: 2rem 0 0;
+    text-align: right;
+  }
+
+  .action--details {
+    .icon {
+      display: inline-block;
+      height: 1.125rem;
+      margin: 0 -.375rem 0 .375rem;
+      transition: 0.5s ease;
+      transition-property: transform;
+      vertical-align: middle;
+      width: 1.125rem;
+    }
+
+    &.active {
+      .icon {
+        transform: rotate(-180deg);
+      }
+    }
+  }
+}
+
+.customer-orders__title {
+  align-items: center;
+  border-top: 1px solid $color-tertiary;
+  font-size: .875rem;
+  display: flex;
+  justify-content: center;
+  margin: 0 0 .625rem;
+  padding: .625rem 0;
+}
+
+.latest-order {
+  font-size: .75rem;
+  margin-bottom: 2em;
+
+  &__details-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-column-gap: 0.625rem;
+  }
+
+  .wrapper {
+    display: flex;
+    flex-wrap: wrap;
+
+    .action {
+      flex: 1 1 48%;
+      margin-top: .625rem;
+      font-size: .75rem;
+
+      &:nth-child(odd):not(:last-child) {
+        margin-right: .3125rem;
+      }
+
+      &:nth-child(even) {
+        margin-left: .3125rem;
+      }
+
+      &:nth-child(odd):last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  .price {
+    font-weight: 500;
+  }
+
+  .shipping-price.price--discounted {
+    text-decoration: line-through;
+    color: $color-quaternary;
+  }
+
+  .latest-order__content {
+    padding: .625rem;
+    background-color: $color-tertiary;
+    font-size: .75rem;
+
+    span {
+      font-weight: 500;
+      text-transform: uppercase;
+    }
+
+    .latest-order__info,
+    .latest-order__info--pickup {
+      display: flex;
+      justify-content: space-between;
+
+      p {
+        margin: 0;
+        text-align: left;
+        font-size: inherit;
+      }
+
+      .price {
+        font-size: 1.125rem;
+      }
+    }
+
+    .latest-order__info {
+      align-items: center;
+    }
+
+    .latest-order__info--pickup {
+      margin-top: .625rem;
+    }
+
+    .wrapper {
+      display: flex;
+      margin: 0;
+    }
+  }
+
+  .latest-order__info {
+    display: flex;
+    margin: 1px 0;
+
+    .action {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: auto;
+      height: 50px;
+      font-size: .75rem;
+      flex: 1 0 auto;
+    }
+
+    .info-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      flex: 0 0 50px;
+      background-color: $color-primary;
+      height: 50px;
+      margin-right: 1px;
+      font-family: $font-heading;
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1;
+      color: $color-secondary;
+      fill: $color-secondary;
+
+      &.delivery-pickup {
+        background-color: $color-quaternary;
+        font-size: .6875rem;
+
+        .icon {
+          height: 1.875rem;
+          margin: 0;
+          width: 1.875rem;
+        }
+
+        span {
+          margin-bottom: 5px;
+        }
+      }
+
+      &.date {
+
+        span {
+          font-size: 1.25rem;
+        }
+      }
+
+      &.time {
+
+        span {
+          font-size: .875rem;
+          padding: 2px;
+
+          @include mq($from: tablet) {
+            font-size: 16px;
+          }
+
+          &:not(:last-child) {
+            border-bottom: solid 1px $color-primary;
+          }
+        }
+      }
+    }
+
+    .get-direction {
+        font-size: 12px;
+    }
+  }
+
+  .latest-order__details {
+
+    p,
+    .subtitle,
+    .title {
+      text-align: left;
+      font-size: .75rem;
+    }
+
+    .subtitle {
+      font-weight: 700;
+    }
+
+    .wrapper {
+
+      .action {
+        font-size: .75rem;
+        min-height: 0;
+        min-width: 0;
+        padding: .3125rem .625rem;
+
+        &:first-child {
+          margin-right: .3125rem;
+        }
+      }
+    }
+
+    .latest-order__item {
+      display: flex;
+      align-items: flex-start;
+      padding: 15px 0;
+
+      &:last-child {
+        padding-bottom: 0;
+      }
+
+      img {
+        margin-right: .625rem;
+      }
+
+      .title {
+        font-size: 1rem;
+        line-height: 1;
+      }
+    }
+
+    .latest-order__item-details {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      height: 100%;
+      margin: 0;
+
+      .action {
+        font-size: .75rem;
+        margin: 0;
+      }
+
+      .line-item-details {
+        flex: 1 1 auto;
+        font-size: .875rem;
+        margin: 0;
+        margin-bottom: .625rem;
+      }
+
+      .price {
+        font-size: 1.125rem;
+      }
+
+      .wrapper {
+        align-items: center;
+        justify-content: space-between;
+
+        & > * {
+          flex: 0 0 auto;
+          margin-right: 0.3125rem;
+        }
+      }
+
+      .title {
+        line-height: 1.2;
+      }
+    }
+
+    .latest-order__shipping-info {
+      padding-top: .625rem;
+
+      .wrapper {
+        justify-content: space-between;
+        margin: .625rem 0;
+      }
+    }
+  }
+}
+
+/* stylelint-enable */

@@ -1,0 +1,36 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.order-summary-toggle {
+  border-left: none;
+  border-right: none;
+  margin: 0;
+
+  &:hover,
+  &:focus {
+    .order-summary-toggle__text {
+      color: $color-quaternary;
+    }
+
+    .order-summary-toggle__dropdown {
+      fill: $color-quaternary;
+    }
+  }
+}
+
+.order-summary-toggle__text {
+  font-family: $font-heading;
+  text-transform: uppercase;
+  font-size: 0.875em;
+  color: $color-primary;
+  font-weight: 700;
+}
+
+.order-summary-toggle__dropdown {
+  fill: $color-primary;
+  margin-left: 0.3125em;
+}
+
+.display-table .order-summary-toggle__icon-wrapper {
+  // override shopify-checkout.scss
+  display: none;
+}

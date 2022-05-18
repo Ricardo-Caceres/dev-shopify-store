@@ -1,35 +1,47 @@
 %heading {
+  line-height: 1.3;
+  font-weight: 700;
   font-family: $font-heading;
+  text-transform: uppercase;
 }
 
 %h1 {
   @extend %heading;
-  font-size: 2.250em;
+  line-height: 1.15;
+  font-size: 1.625rem;
+
+  @include mq($from: tablet) {
+    font-size: 3.75rem;
+  }
 }
 
 %h2 {
   @extend %heading;
-  font-size: 1.5em;
+  font-size: 1.25em;
+
+  @include mq($from: tablet) {
+    font-size: 1.875rem;
+  }
 }
 
 %h3 {
   @extend %heading;
-  font-size: 1.25em;
+  font-size: 1.125rem;
 }
 
 %h4 {
   @extend %heading;
-  font-size: 1em;
+  font-size: 0.875rem;
 }
 
 %h5 {
   @extend %heading;
-  font-size: .875em;
+  font-size: 0.75rem;
 }
 
 %h6 {
   @extend %heading;
-  font-size: .75em;
+  font-size: 0.625rem;
 }
 
 h1 {

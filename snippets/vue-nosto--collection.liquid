@@ -1,0 +1,31 @@
+<div class="collection__nosto-products" v-if="products.length > 0">
+  {%- render 'slider__arrows', id: setting_id -%}
+  <div class="slider"
+    :class="{ 'slider-drag': isDragging }"
+    ref="tinySlider"
+    v-if="products.length > 0"
+    is="tiny-slider"
+    :autoplay="false"
+    :controls="true"
+    :controls-container="'{{ setting_id | prepend: '#arrows_' }}'"
+    :items="2"
+    :loop="false"
+    :nav="false"
+    :gutter="16"
+    :touch="false"
+    :responsive="{ 640: { items: 3 }, 960: { items: 4 } }"
+    :mouse-drag="true"
+  >
+    <product-tile
+      v-for="product in products"
+      :key="product.id"
+      :product="product"
+      :is-touch="false"
+      :notify-modal-open="true"
+      inline-template
+      @show-reviews="showReviews"
+    >
+      {% render 'vue-product-tile' %}
+    </product-tile>
+  </div>
+</div>

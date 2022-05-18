@@ -1,0 +1,22 @@
+{
+  "wrapper": "div[data-vue='pdp']",
+  "sections": {
+    "main": {
+      "type": "product",
+      "settings": {}
+    },
+    "suggestions": {
+      "type": "product_suggestions",
+      "settings": {}
+    },
+    "reviews": {
+      "type": "product_reviews",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "suggestions",
+    "reviews"
+  ]
+}

@@ -1,21 +1,21 @@
 import axios from 'axios';
-import Factory from '../../Factory';
-import LineItemAttributes from '../../LineItem/Attributes/WildFork';
-import VariantAttributes from '../../Variant/Attributes/Default';
-import VariantInventory from '../../Variant/Providers/Inventory';
+import lineItemFactory from '../../LineItem/Factory';
+import variantFactory from '../../Variant/Factory';
 
-/** @constant {string} cartUrl - Base cart URL */
-const { cartUrl } = window.theme.routes;
-const { settings } = window.theme;
-
-const lineItemFactory = new Factory(LineItemAttributes);
-const variantFactory = new Factory(VariantAttributes, [VariantInventory]);
+/**
+ * @constant {string} cartUrl - Base cart URL
+ * @constant {string} subscriptionProductHandle - Subscription product handle
+ */
+const {
+  routes: { cartUrl },
+  settings: { subscriptionProducts },
+} = window.theme;
 
 /**
  * Create line item objects
  *
  * @param {object[]} itemsData - Line item data
- * @returns {object[]} - Line items
+ * @returns {Promise.<object[]>} - Promise to hydrated line item entities
  */
 
 const createLineItems = (itemsData) => Promise.all(itemsData.map((itemData) => {
@@ -37,7 +37,7 @@ const createLineItems = (itemsData) => Promise.all(itemsData.map((itemData) => {
 const calculateSubtotal = (items) => items.reduce((sum, item) => sum + item.final_line_price, 0);
 
 const calculateTotalForDelivery = (items) => items
-  .filter((item) => item.handle !== settings.subscription_product)
+  .filter((item) => !subscriptionProducts.includes(item.handle))
   .reduce((sum, {
     final_line_price: finalLinePrice,
   }) => sum + finalLinePrice, 0);
@@ -45,7 +45,7 @@ const calculateTotalForDelivery = (items) => items
 /**
  * Cart data provider
  *
- * @returns {Promise} Cart data
+ * @returns {Promise.<object>} Promise to cart data
  * @see {@link https://shopify.dev/docs/themes/ajax-api/reference/cart#get-cart-js|Shopify Cart API reference}
  */
 export default () => Promise.all([

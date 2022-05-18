@@ -20,48 +20,33 @@
   <script>
   (function() {
     const redirect = window.sessionStorage.getItem('checkout_redirect');
-    const template = '{{ template.name }}';
     const message = {% liquid
-      capture form_errors
-        case template.name
-          when 'login'
-            form 'customer_login'
-              render 'account-form-errors' with form as form
-            endform
-            form 'recover_customer_password'
-              if form.posted_successfully?
-                echo 'customer.password_recovery.success' | t
-              else
-                render 'account-form-errors' with form as form
-              endif
-            endform
-          when 'register'
-            form 'create_customer'
-              render 'account-form-errors' with form as form
-            endform
-        endcase
-      endcapture
-      echo form_errors | strip_html | strip | json
-    %};
-
-    const success = {% liquid
-      capture success
-        if template.name == 'login'
-          form 'recover_customer_password'
-            echo form.posted_successfully?
+    capture form_errors
+      case template.name
+        when 'login'
+          form 'customer_login'
+            render 'form__errors--account' with form as form
           endform
-        endif
-      endcapture
-      echo success | strip_html | strip | json
+          form 'recover_customer_password'
+            if form.posted_successfully?
+              echo 'customer.password_recovery.success' | t
+            else
+              render 'form__errors--account' with form as form
+            endif
+          endform
+        when 'register'
+          form 'create_customer'
+            render 'form__errors--account' with form as form
+          endform
+      endcase
+    endcapture
+    echo form_errors | strip_html | strip | json
     %};
-
     if (redirect) {
       try {
         window.sessionStorage.removeItem('checkout_redirect')
         if (message) {
           window.sessionStorage.setItem('checkout_message', message);
-          window.sessionStorage.setItem('checkout_message_origin', template);   // Which form does message belong to? (login, register, etc)
-          window.sessionStorage.setItem('checkout_message_success', success);
         }
       } catch (e) {
       }
@@ -77,83 +62,100 @@
   theme.shop = {
     address: {{ shop.address | json }},
     currency: {{ shop.currency | json }},
+    moneyFormat: {{ shop.money_format | json }},
+    moneyWithCurrencyFormat: {{ shop.money_with_currency_format | json }},
     domain: {{ shop.domain | json }},
-    locale: {{ shop.locale | json }},
+    locale: {{ request.locale.iso_code | json }},
     name: {{ shop.name | json }},
     url: {{ shop.url | json }}
   };
 
   // 2. Template
   theme.template = {
-    name: {% if checkout != blank %}'checkout'{% else %}{{ template.name | json }}{% endif %},
-    suffix: {{ template.suffix | json }},
-    directory: {{ template.directory | json }}
+    name: {{ template.name | json }},
+    suffix: {{ template.suffix | json }}
   };
 
   // 3. Locales
   theme.locales = {
-    product: {
-      pieces: {
-        one: {{ 'products.product.unit_pieces.one' | t | json }},
-        other: {{ 'products.product.unit_pieces.other' | t | json }}
+    {{ request.locale.iso_code | json }}: {
+      header: {
+        trade: {
+          pickup_available: {{- 'layout.header.store_locator.pickup_available_html' | t | json -}},
+          pickup_unavailable: {{- 'layout.header.store_locator.pickup_unavailable_html' | t | json -}},
+        },
       },
-      review: {{ 'products.product.review' | t | json }},
-      write_review: {{ 'products.product.write_review' | t | json }}
-    },
-    find_a_store: {
-      days: {
-        monday: {{ 'find_a_store.days.monday' | t | json }},
-        tuesday: {{ 'find_a_store.days.tuesday' | t | json }},
-        wednesday: {{ 'find_a_store.days.wednesday' | t | json }},
-        thursday: {{ 'find_a_store.days.thursday' | t | json }},
-        friday: {{ 'find_a_store.days.friday' | t | json }},
-        saturday: {{ 'find_a_store.days.saturday' | t | json }},
-        sunday: {{ 'find_a_store.days.sunday' | t | json }}
+      product: {
+        option: {
+          legend: {{ 'products.product.select_option' | t | json }},
+        },
+        pieces: '{{ "products.product.unit_pieces.one" | t }} | {{ "products.product.unit_pieces.other" | t }}',
+        pieces_short: {{ 'products.product.unit_pieces_short' | t | json }},
+        approx: {{ 'products.product.approx' | t | json }},
+        price_estimate: {{ 'products.product.price_estimate_vue' | t | json }},
+      },
+      search: {
+        see_products: "{{ 'collections.filters.see_products.one' | t | escape }} | {{ 'collections.filters.see_products.other' | t | escape }}",
+        results_for: {{ 'general.search.results_for' | t | json }},
+      },
+      customer: {
+        addresses: {
+          delete_confirm: {{ 'customer.addresses.delete_confirm' | t | json }},
+        },
+        register: {
+          password_mismatch: {{ 'customer.register.password_mismatch' | t | json }},
+        },
+      },
+      cart: {
+        general: {
+          pieces: {{ 'cart.general.pieces' | t | json }},
+          approx_weight: {{ 'cart.general.approx_weight' | t | json }},
+          delivery_amount: {{ 'cart.general.min_delivery_html' | t | json }}
+        },
+        validation: {
+          unavailable: "{{ 'cart.validation.unavailable.one' | t }} | {{ 'cart.validation.unavailable.other' | t }}",
+          removed: "{{ 'cart.validation.removed.one' | t }} | {{ 'cart.validation.removed.other' | t }}",
+          updated: {{ 'cart.validation.updated' | t | json }},
+          item_removed: "{{ 'cart.validation.item_removed.one' | t }} | {{ 'cart.validation.item_removed.other' | t }}",
+        }
+      },
+      locator: {
+        distance_unit: {{ 'find_a_store.distance_unit' | t | json }},
+        no_limit: {{ 'find_a_store.no_limit' | t | json }},
+      },
+      datetime: {
+        day_short: {
+          monday: {{ 'find_a_store.days_abbr.monday' | t | json }},
+          tuesday: {{ 'find_a_store.days_abbr.tuesday' | t | json }},
+          wednesday: {{ 'find_a_store.days_abbr.wednesday' | t | json }},
+          thursday: {{ 'find_a_store.days_abbr.thursday' | t | json }},
+          friday: {{ 'find_a_store.days_abbr.friday' | t | json }},
+          saturday: {{ 'find_a_store.days_abbr.saturday' | t | json }},
+          sunday: {{ 'find_a_store.days_abbr.sunday' | t | json }}
+        }
       }
     },
-    customer: {
-      order: {
-        scroll_more: {{ 'customer.order.scroll_more' | t | json }}
-      }
-    },
-		checkout: {
-			price_notice: {{ 'checkout.price_notice' | t | json }}
-		},
-		cart: {
-			unavailable: {
-				title: {
-					singular: {{ 'cart.unavailable.title.singular' | t | json }},
-					plural: {{ 'cart.unavailable.title.plural' | t | json }}
-				},
-				subtitle: {{ 'cart.unavailable.subtitle' | t | json }},
-				adjusted: {{ 'cart.unavailable.adjusted' | t | json }},
-				removed: {{ 'cart.unavailable.removed' | t | json }},
-				quantity: {{ 'cart.unavailable.quantity' | t | json }},
-				confirm: {{ 'cart.unavailable.confirm' | t | json }}
-			}
-		}
-  };
-
-  theme.layout = {
-    gutter: {{ settings.gutter | default: 30 }},
-    xs: {{ settings.breakpoint_xs | default: 425 }},
-    sm: {{ settings.breakpoint_sm | default: 640 }},
-    md: {{ settings.breakpoint_md | default: 996 }},
-    lg: {{ settings.breakpoint_lg | default: 1280 }},
-    xl: {{ settings.breakpoint_xl | default: 1920 }}
   };
 
   // 4. Cart Object
-  theme.cart = {{ cart | json }};
+  {% if request.page_type == 'cart' %}
+    theme.cart = {{ cart | json }};
+  {% else %}
+    theme.cart = {
+      item_count: {{ cart.item_count | json }},
+    };
+  {% endif %}
 
   // 5. Customer
-  theme.shopify_customer =
+  theme.customer =
     {%- if customer -%}
       {
         email: {{ customer.email | json }},
         first_name: {{ customer.first_name | json }},
         accepts_marketing: {{ customer.accepts_marketing | json }},
-        addresses: {{ customer.addresses | json }},
+        {% paginate customer.addresses by settings.addresses_per_page %}
+          addresses: {{ customer.addresses | json }},
+        {% endpaginate %}
         addresses_count: {{ customer.addresses_count | json }},
         default_address: {{ customer.default_address | json }},
         email: {{ customer.email | json }},
@@ -162,10 +164,24 @@
         id: {{ customer.id | json }},
         last_name: {{ customer.last_name | json }},
         name: {{ customer.name | json }},
-        orders_count: {{ customer.orders_count | json }},
+        orders_count: {{ customer.orders.size | json }},
         tags: {{ customer.tags | json }},
         total_spent: {{ customer.total_spent | json }},
-        favorites: {{ customer.metafields.wishlist.favorites | json }}
+        favorites: {{ customer.metafields.wishlist.favorites | split: ',' | json }},
+        orders: [
+          {%- for order in customer.orders -%}
+            {
+              created_at: {{ order.created_at | date: '%s' | json }},
+              line_items: [
+                {% for item in order.line_items %}
+                  {{ item.product.handle | json}},
+                {%- endfor -%}
+              ]
+            },
+          {%- endfor -%}
+        ],
+        previously_ordered: {{ customer.orders | map: 'line_items' | map: 'product' | map: 'handle' | json }},
+        reference_number: {{ customer.id | append: shop.permanent_domain | sha256 | json }}
       }
     {%- else -%}
       null
@@ -173,8 +189,45 @@
 
   // 6. Current Object
   theme.product = {{ product | json }};
+  {%- if product -%}
+    theme.product.collections = {{ product.collections | json }};
+    theme.product.options = {{ product.options_with_values | json }};
+    {%- if product.metafields.wildfox.max_quantity -%}
+      theme.product.max_quantity = {{ product.metafields.wildfox.max_quantity | plus: 0 | json }};
+    {%- endif -%}
+    theme.product.max_weight = {{ product.metafields.wildfox.max_weight | plus: 0 | json }};
+    theme.product.min_weight = {{ product.metafields.wildfox.min_weight | plus: 0 | json }};
+    {%- assign net_weight = product.selected_or_first_available_variant.metafields.wildfox.net_weight | plus: 0 -%}
+    {%- if net_weight == 0 -%}
+      {%- assign net_weight = net_weight | plus: 1.0 -%}
+    {%- endif -%}
+    theme.product.net_weight = {{ net_weight | json }};
+    theme.product.pieces = {{ product.metafields.wildfox.quantity_units_pieces | json }};
+    {%- if product.metafields.wildfox.price_per_unit == blank -%}
+      theme.product.price_per_unit = {{ product.price | divided_by: net_weight | json }};
+    {%- else -%}
+      theme.product.price_per_unit = {{ product.metafields.wildfox.price_per_unit | plus: 0.0 | json }};
+    {%- endif -%}
+    theme.product.product_set = {{ product.metafields.wildfox.bundle_product_ids | json }};
+    // If product is a set, we must overwrite the default price field with the price set in wildfox
+    {% if product.metafields.wildfox.product_set.display_price and product.metafields.wildfox.bundle == blank %}
+      theme.product.price = {{ product.metafields.wildfox.product_set.display_price }}
+    {% endif %}
+    theme.product.reviews_average = {{ product.metafields.yotpo.reviews_average | plus: 0.0 | json }};
+    theme.product.reviews_count = {{ product.metafields.yotpo.reviews_count | plus: 0 | json }};
+    theme.product.subtitle = {{ product.metafields.wildfox.product_sub | json }};
+  {% endif %}
   theme.collection = {{ collection | json }};
+  {%- if collection -%}
+    theme.collection.url = {{ collection.url | json }};
+  {%- endif -%}
   theme.page = {{ page | json }};
+
+  {% if blog %}
+    theme.blog = {
+      handle: {{ blog.handle | json }},
+    };
+  {% endif %}
 
   // 7. Routes
   theme.routes = {
@@ -195,79 +248,76 @@
     productsUrl: {{ routes.product_recommendations_url | replace_first: 'recommendations/', '' | json }},
   };
 
-  theme.assets = {
-    product_placeholder_image: {{ 'product-tile-placeholder.svg' | asset_url | json }}
-  }
-
+  // 8. Settings
   theme.settings = {
     nostoAccountId: {{ settings.nosto_account_id | json }},
-    delivery_threshold: {{ settings.delivery_threshold | plus: 0 | json }},
-    products_page_size: {{ settings.products_page_size | plus: 0 | json }}
-  };
-
-  theme.algolia_config = {
+    gmapsApiKey: {{ settings.google_map_api_key | json }},
+    klaviyoId:  {{ settings.klaviyo_company_id | json }},
+    oosRecommendationsLimit: {{ settings.oos_recommendations_to_show | json }},
+    oosFallbackCollectionHandle: {{ settings.oos_recommendations_fallback | json }},
+    yotpoAppKey: {{ settings.yotpo_app_key | json }},
+    responsive_sizes: {{ settings.responsive_sizes | split: ',' | json }},
+    articlesPerPage: {{ settings.articles_page_size | json }},
+    algolia_config: {
+      query_suggestions_index: {{ settings.query_suggestions_index | json }},
+      {%- case shop.permanent_domain -%}
+        {%- when 'dev-meatme-mx.myshopify.com' -%}
+          prefix: {{ settings.dev_algolia_prefix | json }},
+          id: {{ settings.dev_algolia_id | json }},
+          key: {{ settings.dev_algolia_key | json }}
+        {%- else -%}
+          prefix: {{ settings.prod_algolia_prefix | json }},
+          id: {{ settings.prod_algolia_id | json }},
+          key: {{ settings.prod_algolia_key | json }}
+      {%- endcase -%}
+    },
+    min_order_local: {{ settings.min_order_local | times: 100 | json }},
+    previously_ordered_range_months: {{ settings.previously_ordered_range_months | json }},
+    min_order_ground: {{ settings.min_order_ground | times: 100 | json }},
+    min_order_air: {{ settings.min_order_air| times: 100 | json }},
     {%- case shop.permanent_domain -%}
       {%- when 'dev-meatme-mx.myshopify.com' -%}
-        prefix: {{ settings.dev_algolia_prefix | json }},
-        id: {{ settings.dev_algolia_id | json }},
-        key: {{ settings.dev_algolia_key | json }}
+        storefront_api_access_token: {{ settings.storefront_api_access_token_dev | json }},
+        subscription_product_monthly: {{ settings.subscription_product_monthly_dev | json }},
+        subscription_product_yearly: {{ settings.subscription_product_yearly_dev | json }},
+        subscriptionProducts: [
+          {{ settings.subscription_product_monthly_dev | json }},
+          {{ settings.subscription_product_yearly_dev | json }}
+        ],
+        subscription_page: {{ settings.subscription_page_dev | json }} || 'membership-tiers',
       {%- else -%}
-        prefix: {{ settings.prod_algolia_prefix | json }},
-        id: {{ settings.prod_algolia_id | json }},
-        key: {{ settings.prod_algolia_key | json }}
+        storefront_api_access_token: {{ settings.storefront_api_access_token_prod | json }},
+        subscription_product_monthly: {{ settings.subscription_product_monthly_prod | json }},
+        subscription_product_yearly: {{ settings.subscription_product_yearly_prod | json }},
+        subscriptionProducts: [
+          {{ settings.subscription_product_monthly_prod | json }},
+          {{ settings.subscription_product_yearly_prod | json }}
+        ],
+        subscription_page: {{ settings.subscription_page_prod | json }} || 'membership-tiers',
     {%- endcase -%}
   };
 
-  {%- assign badges = 'kosher,black-angus,organico,berkshire,usda-choice,usda-prime,sonora,wagyu,pesca-sustentable,libre-pastoreo,grass-fed,pesca-salvaje,inspected,cerdo-tradicional,libre-de-antibioticos' | split: ',' -%}
-  theme.badges = {
-    {%- for badge in badges -%}
-      {{ badge | json }}: {{ badge | append: '.png' | asset_img_url: '80x' | json }}
-      {%- unless forloop.last -%},{%- endunless -%}
-    {%- endfor -%}
-  }
-
-  // 9.Checkout
-	{% if checkout != blank %}
-		theme.checkout = {
-			id: {{ checkout.id | json }},
-			attributes: {{ checkout.attributes | json }},
-			email: {{ checkout.email | json }},
-			shipping_address: {{ checkout.shipping_address | json }},
-			order_status: {{ checkout.order.attributes.order_state | json }},
-			line_items: [{%- for item in checkout.line_items -%}
-				{
-					discounts: {{ item.discounts | json }},
-					fulfillment: {{ item.fulfillment | json }},
-					fulfillment_service: {{ item.fulfillment_service | json }},
-					gift_card: {{ item.gift_card | json }},
-					grams: {{ item.grams | json }},
-					image: {{ item.image | json }},
-					key: {{ item.key | json }},
-					line_price: {{ item.line_price | json }},
-					message: {{ item.message | json }},
-					original_line_price: {{ item.original_line_price | json }},
-					original_price: {{ item.original_price | json }},
-					price: {{ item.price | json }},
-					product: {{ item.product | json }},
-					product_id: {{ item.product_id | json }},
-					properties: {{ item.properties | json }},
-					quantity: {{ item.quantity | json }},
-					requires_shipping: {{ item.requires_shipping | json }},
-					sku: {{ item.sku | json }},
-					successfully_fulfilled_quantity: {{ item.successfully_fulfilled_quantity | json }},
-					taxable: {{ item.taxable | json }},
-					title: {{ item.title | json }},
-					total_discount: {{ item.total_discount | json }},
-					url: {{ item.url | json }},
-					variant: {{ item.variant | json }},
-					variant_id: {{ item.variant_id | json }},
-					vendor: {{ item.vendor | json }},
-					id: {{ item.id | json }}
-				}{%- unless forloop.last -%},{% endunless %}
-		{%- endfor -%}]
-	};
-	{% endif %}
-
-  window.theme = theme;
-})(window.theme || {});
+})(window.theme = window.theme || {});
 </script>
+
+ <!-- FRESHCHAT Snippet Start -->
+ <script>
+  {% if customer %}
+    if (typeof window.fcSettings === 'undefined') {
+      window.fcSettings = {};
+    }
+    window.fcSettings.email = '{{ customer.email }}';
+    window.fcSettings.firstName = '{{ customer.first_name }}';
+    window.fcSettings.lastName = '{{ customer.last_name }}';
+    window.fcSettings.externalId = '{{ customer.email }}';
+    window.fcSettings.customerId = '{{ customer.id }}';
+    {% if customer.phone %}
+      window.fcSettings.phone = {{ customer.phone }};
+    {% endif %}
+    window.fcSettings.shopify_token = 'dcfdbf46-5249-439f-8762-65844c160c09';
+    {% if customer.metafields.freshchat.restoreId %}
+      window.fcSettings.restoreId ='{{ customer.metafields.freshchat.restoreId }}';
+    {% endif %}
+  {% endif %}
+</script>
+<!-- FRESHCHAT Snippet End -->

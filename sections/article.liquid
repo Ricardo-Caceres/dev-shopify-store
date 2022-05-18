@@ -1,0 +1,20 @@
+{%- comment -%}
+
+Default blog article template.
+
+Documentation: https://help.shopify.com/en/themes/development/templates/article-liquid
+
+Objects Referenced:
+ • article https://help.shopify.com/en/themes/liquid/objects/article
+ • blog    https://help.shopify.com/en/themes/liquid/objects/blog
+
+{%- endcomment -%}
+
+<article class="article article--standard">
+  <h1 class="article__title">{{ article.title }}</h1>
+
+  <div class="article__content">
+    {{ article.content }}
+  </div>
+</article>
+{% render 'article__schema' %}

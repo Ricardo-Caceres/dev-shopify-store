@@ -1,0 +1,11 @@
+{% assign prev_icon = prev_icon | default: 'chevron-left' %}
+{% assign next_icon = next_icon | default: 'chevron-right' %}
+
+<div id="{{ 'arrows_' | append: id }}" class="slider__arrows{% if light %} slider__arrows--light{% endif %}{% if shop_by %} slider__arrows--shop_by{% endif %}">
+  <button class="slider__arrow slider__arrow--prev{% if shop_by %} slider__arrow--shop_by{% endif %}" type="button" {% if disabled_prev %}disabled{% endif %} aria-label="{{ 'products.product_details.slider.prev' | t }}">
+    {%- render 'icons' with prev_icon as icon -%}
+  </button>
+  <button class="slider__arrow slider__arrow--next{% if shop_by %} slider__arrow--shop_by{% endif %}" type="button" {% if disabled_next %}disabled{% endif %} aria-label="{{ 'products.product_details.slider.next' | t }}">
+    {%- render 'icons' with next_icon as icon -%}
+  </button>
+</div>

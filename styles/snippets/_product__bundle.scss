@@ -1,0 +1,52 @@
+.product-bundle {
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style-position: inside;
+  }
+}
+
+.product-bundle__heading {
+  margin: 0;
+  padding-bottom: 0.5rem;
+
+  @include mq($from: laptop) {
+    padding-bottom: 1rem;
+  }
+}
+
+.product-bundle__copy {
+  margin-left: 5px;
+}
+
+.product-bundle__toggle {
+  @include buttonReset;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.product-bundle__chevron {
+  transition: transform 0.4s ease;
+
+  @include mq($from: tablet-w) {
+    display: none;
+  }
+}
+
+.product-bundle--open .product-bundle__chevron {
+  transform: rotateZ(180deg);
+}
+
+.product-bundle__chevron svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.product-bundle__item {
+  text-align: left;
+}

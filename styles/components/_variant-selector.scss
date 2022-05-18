@@ -1,0 +1,5 @@
+.variant-selector {
+  .form--product & {
+    grid-column: 1 / -1;
+  }
+}

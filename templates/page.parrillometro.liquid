@@ -87,7 +87,7 @@
       </button>
         </div>
 
-  
+
     </div>
 <div class="container row py-5 text-center" id="total-calculo" style="display:none;">
   <div class="col-xs-12 col-md-6 col-md-offset-3 bg-gray" style="padding-top:20px; border-radius:3em;">
@@ -127,10 +127,10 @@
   </div>
 </div>
 <div class="pt-3">
-{% section 'featured-collection-2' %}
+{% section 'featured_collection' %}
 </div>
 <div class="row text-center">
-   <div class="col-12" style="margin-top:-50px;">
+   <div class="col-12">
             <a style="z-index:200; position:relative;" href="https://meatme.mx/collections/todo-para-tu-asado" class="button button__primary--light">
         Pide aqu&iacute;
       </a>
@@ -159,7 +159,7 @@
             }
         }
 
-   
+
         function calculate() {
             var carne_hombre = 250;
             var carne_mujer = 200;
@@ -202,15 +202,15 @@
         					"roast_calculated : true"+
         					"men_per_roast : " + men_per_roast_dmp +"," +
         					"women_per_roast : " + women_per_roast_dmp +","+
-        					"kids_per_roast : " + kids_per_roast_dmp 
+        					"kids_per_roast : " + kids_per_roast_dmp
 	  					]
   					}
     			});
   			});
   			window.dataLayer.push({
     			'event' : 'roast_calculated',
-   				"men_per_roast": men_per_roast_dmp, 
-  				"women_per_roast" : women_per_roast_dmp, 
+   				"men_per_roast": men_per_roast_dmp,
+  				"women_per_roast" : women_per_roast_dmp,
   				"kids_per_roast" : kids_per_roast_dmp
   			});
         }

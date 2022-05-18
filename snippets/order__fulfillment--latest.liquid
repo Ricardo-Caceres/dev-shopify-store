@@ -1,37 +1,42 @@
-{%- assign window_start = order.attributes.window_start_time | default: order.attributes.availability_window_start -%}
-{%- assign window_end = order.attributes.window_end_time | default: order.attributes.availability_window_end -%}
-{%- comment -%}
-
-estimated_delivery is a legacy attribute for old local delivery orders
-
-{%- endcomment -%}
-{%- assign estimated_delivery = order.attributes.estimated_delivery -%}
+{%- liquid
+  assign window_start = order.attributes.window_start_time
+  assign window_end = order.attributes.window_end_time
+-%}
 
 <div class="latest-order__info">
-  {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
-    <div class="info-tile delivery-pickup">
-      {%- include 'icon' with 'pin' -%}
-      <span>{{ 'customer.latest_order.pickup' | t }}</span>
+  {%- unless window_start == blank and window_end == blank -%}
+    {%- if order.attributes.fulfillment_type == 'in_store_pickup' or order.attributes.fulfillment_type == 'pickup' -%}
+      <div class="info-tile delivery-pickup">
+        <span class="icon">{%- render 'icons' with 'pin' as icon -%}</span>
+        <span>{{ 'customer.order.pickup' | t }}</span>
+      </div>
+    {%- else -%}
+      <div class="info-tile delivery-pickup">
+        <span class="icon">{%- render 'icons' with 'truck' as icon -%}</span>
+        <span>{{ 'customer.order.delivery' | t }}</span>
+      </div>
+    {%- endif -%}
+    <div class="info-tile date">
+      {{- window_start | date: '%^b' -}}
+      <span>{{ window_start | date: '%d' }}</span>
     </div>
-  {%- else -%}
-    <div class="info-tile delivery-pickup">
-      {%- include 'icon' with 'truck' -%}
-      <span>{{ 'customer.latest_order.delivery' | t }}</span>
-    </div>
-  {%- endif -%}
-  {%- unless window_start == blank and window_end == blank and estimated_delivery == blank -%}
-    <div class="info-tile date">{{ window_start | date: format: 'order_month' }}<span>{{ window_start | date: '%d' }}</span></div>
     <div class="info-tile time">
       <span>{{ window_start | date: '%l %p' }}</span>
       <span>{{ window_end | date: '%l %p' }}</span>
     </div>
   {%- endunless -%}
-  {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
-    <a href="/pages/find-a-store" class="btn btn__primary get-direction">{{ 'customer.latest_order.get_directions' | t }}</a>
+  {%- if order.attributes.fulfillment_type == 'in_store_pickup' or order.attributes.fulfillment_type == 'pickup' -%}
+    <a href="/pages/find-a-store" class="action action--primary action--directions">
+      {{- 'customer.order.get_directions' | t -}}
+    </a>
   {%- else -%}
-    {% assign fulfillments = order.line_items | map: 'fulfillment' %}
-    {% if fulfillments.size > 0 %}
-      <a href="{{ fulfillments[0].tracking_url }}" class="btn btn__primary" target="_blank">{{ 'customer.latest_order.track_my_order' | t }}</a>
-    {% endif %}
+    {%- assign fulfillments = order.line_items | map: 'fulfillment' -%}
+    {%- if fulfillments.size > 0 -%}
+      {%- if fulfillments[0].tracking_url != blank -%}
+        <a href="{{ fulfillments[0].tracking_url }}" class="action action--primary" target="_blank">
+          {{- 'customer.order.track_my_order' | t -}}
+        </a>
+      {%- endif -%}
+    {%- endif -%}
   {%- endif -%}
 </div>

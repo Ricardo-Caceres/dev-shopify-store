@@ -1116,8 +1116,9 @@
               <div class="order-row__prices__price">
                 {% comment %} Price calculation {% endcomment %}
                 <strong>
-                  {% if line.properties._display_price != blank %}
-                    {%- assign line_price = line.properties._display_price -%}
+                  {% if line.properties._price != blank %}
+                    {{- line.properties._price | money -}}
+                    {%- assign cart_total = line.properties._price | times: line.quantity | plus: cart_total -%}
                   {% else %}
                     {%- assign line_price = line.price -%}
                   {% endif %}
@@ -1169,14 +1170,7 @@
           <td align="right" class="order-subtotal__price">{{ cart_total | money }}</td>
         </tr>
         <tr class="order-subtotal">
-          <td align="left" class="order-subtotal__title">Impuestos</td>
-          <td align="right" class="order-subtotal__price">
-            {% if tax_price > 0 %}
-              {{ tax_price | money }}
-            {% else %}
-              Gratis
-            {% endif %}
-          </td>
+
         </tr>
         {% if requires_shipping %}
           <tr class="order-delivery">
@@ -1244,8 +1238,6 @@
                         {% capture credit_card_url %}notifications/{{ transaction.payment_details.credit_card_company | downcase | replace: " ", "_" }}.png{% endcapture %}
                         <img src="{{ credit_card_url | shopify_asset_url }}" class="customer-info__item-credit" height="24">
                         <span class="customer-info-content">Termina en {{ transaction.payment_details.credit_card_last_four_digits }}</span>
-                      {% elsif transaction.gateway contains "(COD)" %}
-                        Envíos a Contra Reembolso (COD)
                       {% else %}
                         {{ transaction.gateway | replace: "_", " " | capitalize }}
                       {% endif %}

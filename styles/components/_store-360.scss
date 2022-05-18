@@ -1,0 +1,32 @@
+@import '../common'; /* stylelint-disable scss/partial-no-import */
+
+.store-360 {
+  position: fixed;
+  top: 0;
+  left: 0;
+
+  .modal__content {
+    width: 90vw;
+    height: 60vh;
+    max-width: 40.625em;
+    max-height: 50em;
+    padding-top: 1.063rem;
+  }
+
+  &__title {
+    margin: 0;
+    padding: 0 3rem;
+    margin-bottom: 0.938rem;
+    font-size: 1.125rem;
+    text-align: center;
+    width: 100%;
+
+    @include mq($from: tablet-w) {
+      font-size: 1.5rem;
+    }
+  }
+
+  iframe {
+    object-fit: fill; // Needed for safari
+  }
+}

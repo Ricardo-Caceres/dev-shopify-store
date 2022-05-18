@@ -1,0 +1,81 @@
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-TQVWPVJ');</script>
+<!-- End Google Tag Manager -->
+<!-- Hotjar Tracking Code for www.wildforkfoods.com -->
+<script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:1223264,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script>
+<script type="text/javascript">(function e(){var e=document.createElement("script");e.type="text/javascript",e.async=true,e.src="//staticw2.yotpo.com/YhsUbDm42GmrdheiV0hhSa7YWNORp6dhA7VJScUe/widget.js";var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)})();</script><script>yotpoTrackConversionData = {orderId: "{{order_name|handleize}}", orderAmount: "{{subtotal_price|money_without_currency}}", orderCurrency: "{{shop.currency }}"}</script><noscript><img src="//api.yotpo.com/conversion_tracking.gif?app_key=YhsUbDm42GmrdheiV0hhSa7YWNORp6dhA7VJScUe&order_id={{order_name|handleize}}&order_amount={{subtotal_price|money_without_currency}}&order_currency={{ shop.currency }}" width="1" height="1"></noscript>
+
+{% if first_time_accessed %}
+<!-- Google Code for Sales Confirmation Conversion Page -->
+<script type="text/javascript">
+/* <![CDATA[ */
+var google_conversion_id = 804637045;
+var google_conversion_language = "en";
+var google_conversion_format = "3";
+var google_conversion_color = "ffffff";
+var google_conversion_label = "SNdZCJ-xgIMBEPWS1_8C";
+if ({{ subtotal_price }}) { var google_conversion_value = {{ subtotal_price | money_without_currency }}; }
+var google_remarketing_only = false;
+/* ]]> */
+</script>
+<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
+</script>
+<noscript>
+<div style="display:inline;">
+<img height="1" width="1" style="border-style:none;" alt="" src="//www.googleadservices.com/pagead/conversion/804637045/?value={{ subtotal_price | money_without_currency }}&label=SNdZCJ-xgIMBEPWS1_8C&guid=ON&script=0"/>
+</div>
+</noscript>
+
+<!-- BEGIN: Bing Conversion Tracking Code (2019.05) -->
+<script>(function(w,d,t,r,u){var f,n,i;w[u]=w[u]||[],f=function(){var o={ti:"25050482"};o.q=w[u],w[u]=new UET(o),w[u].push("pageLoad")},n=d.createElement(t),n.src=r,n.async=1,n.onload=n.onreadystatechange=function(){var s=this.readyState;s&&s!=="loaded"&&s!=="complete"||(f(),n.onload=n.onreadystatechange=null)},i=d.getElementsByTagName(t)[0],i.parentNode.insertBefore(n,i)})(window,document,"script","//bat.bing.com/bat.js","uetq");</script><noscript><img src="//bat.bing.com/action/0?ti=25050482&Ver=2" height="0" width="0" style="display:none; visibility: hidden;" /></noscript>
+<script>
+    window.uetq = window.uetq || [];
+    window.uetq.push({  'gv': {{ subtotal_price | money_without_currency }}});  // Pass the computed revenue
+</script>
+<!-- END: Bing Conversion Tracking Code (2019.05) -->
+
+{% if theme.id == 120282579003 %}
+<!-- Algolia Conversion Analytics -->
+{% comment %} This should not go live until Hunter provides insight on why the conversion analytics are not being tracked.
+For this reason, this file can be ignored during the pr review as it may change. {% endcomment %}
+{% assign objectIDs = order.line_items | map: 'variant_id' | split: ',' %}
+<script>
+  const algoliaTracking = window.localStorage.getItem('algolia_tracking');
+
+  if (algoliaTracking) {
+    const trackingData = JSON.parse(algoliaTracking);
+    if (algoliaTracking && algoliaTracking.queryID && algoliaTracking.index) {
+      const objectIDs = [{{ objectIDs }}].map((x) => x.toString());
+      let algoliaConversionData = {
+        queryID: algoliaTracking.queryID,
+        index: algoliaTracking.index,
+        ObjectIDs: objectIDs
+      }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'product_purchased',
+        algoliaConversionData,
+      });
+      window.localStorage.removeItem('algolia_tracking');
+    }
+  }
+</script>
+<!-- End Algolia Conversion Analytics -->
+{% endif %}
+
+<img src="https://app.aspireiq.com/public/order?api_key=2f515a213a674a79b5836a2bfba4a45f
+&order_id={{ order_number }}&order_amount={{ total_price | money_without_currency }}{% for discount in discounts %}&discount_code={{ discount.code }}{% endfor %}" width="1" height="1">
+{% endif %}

@@ -1,0 +1,152 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.promo-tile {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  text-transform: uppercase;
+
+  &.no_quarter {
+    @include mq($from: laptop) {
+      display: none;
+    }
+  }
+
+  &.no_third {
+    @include mq($from: tablet, $until: laptop) {
+      display: none;
+    }
+  }
+
+  &.no_half {
+    @include mq($until: tablet) {
+      display: none;
+    }
+  }
+
+  &__img-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+
+  &__img {
+    object-fit: cover;
+    height: 100%;
+    width: 100%;
+
+    &--desktop {
+      display: none;
+
+      @include mq($from: laptop) {
+        display: block;
+      }
+    }
+
+    &--tablet {
+      display: none;
+
+      @include mq($from: tablet, $until: laptop) {
+        display: block;
+      }
+    }
+
+    &--mobile {
+      @include mq($from: tablet) {
+        display: none;
+      }
+    }
+  }
+
+  &__text-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: column;
+
+    @include mq($from: tablet) {
+      padding: 1.5rem;
+    }
+  }
+
+  /* mobile */
+
+  &.one_half {
+    grid-column: span 1;
+  }
+
+  &.full_mobile {
+    grid-column: span 2;
+  }
+
+  /* tablet */
+
+  @include mq($from: tablet) {
+    &.one_third {
+      grid-column: span 1;
+    }
+
+    &.two_thirds {
+      grid-column: span 2;
+    }
+
+    &.full_tablet {
+      grid-column: span 3;
+    }
+  }
+
+  @include mq($from: laptop) {
+    &.one_quarter {
+      grid-column: span 1;
+    }
+
+    &.two_quarters {
+      grid-column: span 2;
+    }
+
+    &.three_quarters {
+      grid-column: span 3;
+    }
+
+    &.full_desktop {
+      grid-column: span 4;
+    }
+  }
+
+  &__link {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: inherit;
+    }
+  }
+
+
+
+  &__title {
+    font-size: 1.25rem;
+    margin: 0.67rem 0;
+    font-family: $font-heading;
+    font-weight: 700;
+
+    @include mq($from:tablet-w) {
+      font-size: 2rem;
+    }
+  }
+
+  &__body {
+    padding: 0;
+    font-size: 0.75rem;
+
+    @include mq($from:tablet-w) {
+      font-size: 1rem;
+    }
+  }
+}

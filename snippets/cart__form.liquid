@@ -1,0 +1,61 @@
+{%- comment -%}
+
+Cart form.
+
+Documentation: https://help.shopify.com/en/themes/development/templates/cart-liquid
+
+Objects Referenced:
+ • cart https://help.shopify.com/en/themes/liquid/objects/cart
+
+{%- endcomment -%}
+
+{%- assign form_id = 'Cart' -%}
+{%- assign form_class = 'form form--cart' -%}
+
+<form class="{{ form_class }}" id="{{ form_id }}" action="{{ routes.cart_url }}" method="post">
+  <div class="cart__items">
+    <div
+        v-if="true"
+        v-cloak
+        is="line-item"
+        v-for="(item, index) in cart.items"
+        :key="item.key"
+        :line-item="item"
+        @update-item="updateItem(index, $event)"
+        inline-template
+    >
+      {% render 'vue-line-item' %}
+    </div>
+    <div v-else>
+      {% render 'line_item' for cart.items as line_item %}
+    </div>
+  </div>
+
+  <div class="cart__sidebar">
+    <delivery-amount
+      :cart-total="cart.total_for_delivery"
+      :min-order="{%- unless customer.tags contains 'admin' -%}minOrderPrice{%- endunless -%}"
+    >
+    </delivery-amount>
+    <div class="cart__sidebar-content">
+
+      {% render 'cart__totals' %}
+
+      <div class="cart__actions">
+        <button type="submit" name="update" id="{{ form_id }}-Update" class="action action--secondary" v-if="false" v-cloak>
+          {{- 'cart.general.update' | t -}}
+        </button>
+        <a href="/pages/checkout" id="{{ form_id }}-Checkout" class="action" v-if="canCheckout && locationServed">
+          {{- 'cart.general.checkout' | t -}}
+        </a>
+        <div class="cart__subscription-error" v-else-if="!locationServed">
+          {{ 'cart.general.location_error' | t }}
+        </div>
+        <div class="cart__subscription-error" v-else>
+          {{ 'cart.general.subscription_error' | t }}
+        </div>
+        <a class="cart__continue" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
+      </div>
+    </div>
+  </div>
+</form>

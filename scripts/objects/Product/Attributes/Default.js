@@ -1,14 +1,13 @@
 import uniq from 'lodash/uniq';
 
 /**
- * @typedef Attribute
- * @type {Array}
- * @property {string} 0 - attribute name.
- * @property {*} 1 - default value.
+ * @typedef {string} AttributeName - Attribute name
+ * @typedef {Function|*} AttributeDefault - Attribute default value
+ * @typedef {Array.<AttributeName, AttributeDefault>} Attribute - Attribute definition
  */
 
 /** @constant {string} productsUrl - Base product URL */
-const { productsUrl } = window.theme.routes;
+const { routes: { productsUrl } } = window.theme;
 
 /**
  * Product attributes
@@ -16,12 +15,9 @@ const { productsUrl } = window.theme.routes;
  * @type {Attribute[]}
  */
 export default [
-  ['metafields', {}],
   ['body_html', ''],
   ['collections', []],
-  ['content', (product) => product.description || product.body_html || ''],
   ['created_at', new Date(-1).toISOString()],
-  ['description', (product) => product.body_html || ''],
   ['handle', ''],
   ['id', 0],
   ['images', []],
@@ -31,45 +27,47 @@ export default [
   ['tags', []],
   ['template_suffix', ''],
   ['title', ''],
-  ['type', (product) => product.product_type || ''],
+  ['type', ''],
   ['variants', []],
   ['vendor', ''],
-  // Depends on images
-  ['featured_image', (product) => product.images[0] || null],
-  // Depends on media
-  ['featured_media', (product) => product.media[0] || null],
-  // Depends on variants
-  ['available', (product) => product.variants.some((variant) => variant.available)],
-  ['compare_at_price', (product) => (
-    Math.min(...product.variants.map((variant) => variant.compare_at_price)) || null
-  )],
-  ['compare_at_price_max', (product) => (
-    Math.max(...product.variants.map((variant) => variant.compare_at_price)) || 0
-  )],
-  ['compare_at_price_min', (product) => (
-    Math.min(...product.variants.map((variant) => variant.compare_at_price)) || 0
-  )],
-  ['compare_at_price_varies', (product) => (
-    uniq(product.variants.map((variant) => variant.compare_at_price)).length > 1
-  )],
-  ['first_available_variant', (product) => (
-    product.variants.find((variant) => variant.available) || null
-  )],
-  ['has_only_default_variant', (product) => (
-    product.variants.length === 1 && product.variants[0].is_default
-  )],
-  ['is_sale', (product) => product.variants.some((variant) => variant.is_sale)],
-  ['price', (product) => Math.min(...product.variants.map((variant) => variant.price)) || null],
-  ['price_max', (product) => Math.max(...product.variants.map((variant) => variant.price)) || 0],
-  ['price_min', (product) => Math.min(...product.variants.map((variant) => variant.price)) || 0],
-  ['price_varies', (product) => (
-    uniq(product.variants.map((variant) => variant.price)).length > 1
-  )],
-  ['selected_variant', (product) => product.variants.find((variant) => variant.selected) || null],
-  // Depends on variants, first_available_variant, selected_variant
-  ['selected_or_first_available_variant', (product) => (
-    product.selected_variant || product.first_available_variant || product.variants[0]
-  )],
   // Depends on handle
-  ['url', (product) => `${productsUrl}/${product.handle}`],
+  ['url', ({ handle }) => `${productsUrl}/${handle}`],
+  // Depends on body_html
+  ['description', ({ body_html: bodyHtml }) => bodyHtml || ''],
+  // Depends on body_html, description
+  ['content', ({ body_html: bodyHtml, description }) => description || bodyHtml || ''],
+  // Depends on images
+  ['featured_image', ({ images }) => images[0] || null],
+  // Depends on media
+  ['featured_media', ({ media }) => media[0] || null],
+  // Depends on variants
+  ['available', ({ variants }) => variants.some(({ available }) => available)],
+  ['compare_at_price', ({ variants }) => (
+    Math.min(...variants.map(({ compare_at_price: compareAt }) => compareAt)) || null
+  )],
+  ['compare_at_price_max', ({ variants }) => (
+    Math.max(...variants.map(({ compare_at_price: compareAt }) => compareAt)) || 0
+  )],
+  ['compare_at_price_min', ({ variants }) => (
+    Math.min(...variants.map(({ compare_at_price: compareAt }) => compareAt)) || 0
+  )],
+  ['compare_at_price_varies', ({ variants }) => (
+    uniq(variants.map(({ compare_at_price: compareAt }) => compareAt)).length > 1
+  )],
+  ['first_available_variant', ({ variants }) => (
+    variants.find(({ available }) => available) || null
+  )],
+  ['has_only_default_variant', ({ variants }) => variants.length === 1 && variants[0].is_default],
+  ['is_sale', ({ variants }) => variants.some(({ is_sale: isSale }) => isSale)],
+  ['price', ({ variants }) => Math.min(...variants.map(({ price }) => price)) || null],
+  ['price_max', ({ variants }) => Math.max(...variants.map(({ price }) => price)) || 0],
+  ['price_min', ({ variants }) => Math.min(...variants.map(({ price }) => price)) || 0],
+  ['price_varies', ({ variants }) => uniq(variants.map(({ price }) => price)).length > 1],
+  ['selected_variant', ({ variants }) => variants.find(({ selected }) => selected) || null],
+  // Depends on first_available_variant, selected_variant, variants
+  ['selected_or_first_available_variant', ({
+    selected_variant: selected,
+    first_available_variant: firstAvailable,
+    variants,
+  }) => selected || firstAvailable || variants[0]],
 ];

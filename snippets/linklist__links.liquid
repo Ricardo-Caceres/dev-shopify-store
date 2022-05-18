@@ -9,11 +9,10 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{%- assign links = link.links | default: linklist.links -%}
-{%- assign linklist_level = linklist_level | plus: 1 -%}
+{%- assign level = level | plus: 1 -%}
 
-<ul class="linklist__links linklist__links--level{{ linklist_level }}">
-  {% include 'link' with links %}
+<ul class="linklist__links linklist__links--level{{ level }}">
+  {% render 'link' for links as link, level: level %}
 </ul>
 
-{%- assign linklist_level = linklist_level | minus: 1 -%}
+{%- assign level = level | minus: 1 -%}

@@ -1,83 +1,23 @@
 // Basic colors
-$color-black: #000000;
 $color-white: #ffffff;
+$color-grey: #666666;
+$color-grey-medium: #c6c6c6;
+$color-greyish-brown: #3d3935;
+$color-red: #d22630;
+$color-accent-prime: #7e6a54;
+$color-beige: #f3dab2;
 
-$color-primary: #d22630;
-$color-secondary: #eb7924;
-$color-tertiary: #f3dab2;
-$color-quaternary: #f0b323;
-// The site's featured color (call to action)
-$color-accent: $color-primary;
-
-$color-neutral1: #f5f5f5;
-$color-neutral2: #e7e7e7;
-$color-neutral3: #666666;
-$color-neutral4: #979797;
-$color-neutral5: #3d3935;
-
-$color-facebook: #4267b2;
-$color-youtube: #ff0000;
-$color-instagram: #c32aa3;
-$color-twitter: #1da1f2;
-
-$color-disabled: #9e9c9a;
-
-// Typography
-$color-text: $color-black;
-$color-text-light: lighten($color-text, 20%);
-$color-text-dark: darken($color-text, 20%);
-
-$color-text-selection: #d14124;
-$color-text-placeholder: #666666;
-$color-text-delivery-method-gray: #3d3935;
-
-// Backgrounds
-$color-background-light: #f5f5f5;
-$color-background-dark: #666666;
-$color-carousel-arrow-bg: rgba(255, 255, 255, 0.6);
-
-// Borders
-$color-border: #c6c6c6;
-$color-border-light: #E0E0E0;
-$color-border-dark: darken($color-border, 20%);
-
-// States
-$color-active: #000000;
-$color-focus: #000000;
-$color-hover: #000000;
-
-// Link colors
-$color-link: #000000;
-$color-link-active: #000000;
-$color-link-hover: #000000;
-$color-link-focus: #000000;
-$color-link-visited: #000000;
+$color-primary: $color-greyish-brown;
+$color-secondary: $color-white;
+$color-tertiary: $color-grey-medium;
+$color-quaternary: $color-red;
+$color-quinary: $color-grey;
+$color-senary: $color-beige;
 
 // Validation colors
-$color-error: #660000;
-$color-error-bg: #ffcccc;
-$color-error-border: #660000;
-
-$color-notice: #666600;
-$color-notice-bg: #ffffcc;
-$color-notice-border: #666600;
-
-$color-info: #000066;
-$color-info-bg: #ccccff;
-$color-info-border: #000066;
-
 $color-success: #006600;
-$color-success-bg: #ccffcc;
-$color-success-border: #006600;
 
 // Overlay
-$modal-overlay: rgba(255, 255, 255, 0.5);
-$modal-overlay-dark: rgba(61, 57, 53, 0.5);
-
-// Legacy:
-$color-text-secondary: $color-neutral4;
-$color-secondary-light: $color-neutral2;
-$color-background: $color-background-light;
-
-// Gradients
-$nosto-carousel-bg: linear-gradient(180deg, #F5F5F5 0%, #FFFFFF 10.42%, #ECECEC 97.4%);
+$modal-overlay: rgba(0, 0, 0, 0.5);
+$modal-overlay-white: rgba(255, 255, 255, 0.5);
+$modal-overlay-prime: rgba(61, 57, 53, 0.6);

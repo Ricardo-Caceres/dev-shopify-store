@@ -1,16 +1,13 @@
-<div class="product-gallery">
-  {% include 'product__badge' %}
-  <div class="product-gallery__inner image-slider js-product-gallery">
-    {%- for image in product.images -%}
-      {% if image.alt == 'nutritional table' %} {% continue %}{% endif %}
-
-      <div class="product-gallery__slide js-gallery-slide" data-zoom="{{ image | img_url: 'x2000', format: 'pjpg' }}">
-        <img src="{{ image | img_url: '980x1152', crop: center }}" alt="{{ image.alt | escape }}"/>
-      </div>
-    {%- else -%}
-      <div class="product-gallery__slide">
-        <img src="{{ 'product-tile-placeholder.svg' | asset_url }}" />
-      </div>
-    {%- endfor -%}
+{%- if product.media != blank -%}
+  <div class="product__gallery">
+      {%- render 'product__gallery-thumbnails' -%}
+      {%- render 'product__gallery-media' -%}
   </div>
-</div>
+{%- else -%}
+  <div class="product__placeholder">
+    {{ 'product-1' | placeholder_svg_tag: 'product__gallery-media' }}
+    <div v-if="!inStock" class="badge badge--out-of-stock"><span class="badge__name">{{ 'products.product_details.badges.out_of_stock' | t }}</span></div>
+    <div v-else-if="previouslyOrderedDate" class="badge badge--previously-ordered"><span class="badge__name" v-text="previouslyOrderedDate"></span></div>
+    <div v-else-if="newProduct" class="badge badge--new-product"><span class="badge__name">{{ 'products.product_details.badges.new' | t }}</span></div>
+  </div>
+{%- endif -%}

@@ -1,0 +1,299 @@
+.product-accordion {
+  width: 100%;
+  padding: 2.5rem 1.25rem;
+  grid-area: accordion;
+
+  @include mq($from: tablet-w) {
+    max-width: 44.0625rem;
+  }
+
+  &__item {
+    position: relative;
+    padding: 1.375rem 0;
+    border-bottom: 1px solid $color-tertiary;
+
+    &:not(.active) {
+      .product-accordion__icon-vertical {
+        transform: rotate(-90deg);
+      }
+
+      .product-accordion__content {
+        height: 0;
+        padding-top: 0;
+        overflow: hidden;
+        visibility: hidden;
+      }
+
+      .slider__arrows {
+        display: none;
+      }
+    }
+
+    &:last-of-type {
+      &.active {
+        border-bottom: none;
+      }
+    }
+  }
+
+  &__trigger {
+    font-family: $font-oswald;
+    font-weight: 700;
+    text-transform: uppercase;
+    position: relative;
+    cursor: pointer;
+  }
+
+  &__content {
+    transition: 0.2s;
+    padding-top: 1.375rem;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+
+  &__icon {
+    position: absolute;
+    right: 0;
+    top: 50%;
+
+    &-vertical,
+    &-horizontal {
+      display: block;
+      width: 1.25rem;
+      height: 1px;
+      background: $color-primary;
+      transition: 0.2s;
+    }
+
+    &-horizontal {
+      margin-top: -1px;
+    }
+  }
+
+  &__subtitle {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  &__nutrition-modal-open {
+    display: flex;
+    align-items: center;
+    font-family: $font-oswald;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    width: fit-content;
+    margin-top: 1rem;
+    padding: 0.25rem 0.75rem 0.25rem 0.25rem;
+    border: 1px solid $color-secondary;
+    border-radius: 0.25rem;
+    box-shadow: 0 0.25rem 0.25rem rgba(0, 0, 0, 0.1);
+    background: $color-secondary;
+    cursor: pointer;
+    height: 2.125rem;
+  }
+}
+
+.product-badges {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.product-badge {
+  margin: 0 0.25rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 6rem;
+  align-self: center;
+
+  @include mq($from: tablet-w) {
+    margin: 0 1.25rem;
+  }
+
+  &__icon {
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+
+    .responsive-image__image {
+      object-fit: contain;
+      object-position: center;
+    }
+  }
+
+  &__name {
+    font-size: 0.75rem;
+    font-weight: 700;
+
+    @include mq($from: tablet-w) {
+      font-size: 0.875rem;
+    }
+  }
+}
+
+.product-recipes {
+  position: relative;
+
+  &__slider {
+    padding-top: 1.125rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .tns-inner {
+    padding: 0 0.5rem 0 1rem;
+  }
+
+  .slider__arrow {
+    background: rgba($color-white, 0.7);
+    height: 3rem;
+    width: 3rem;
+  }
+
+  svg {
+    fill: $color-primary;
+  }
+
+  &__slide {
+    position: relative;
+    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.3);
+    width: 100%;
+
+    &::after {
+      content: '';
+      padding-bottom: 160%;
+      display: block;
+    }
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__title {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    margin: 0;
+    padding: 4.125rem 0.625rem 1.25rem;
+    color: $color-white;
+    font-family: $font-oswald;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.5);
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 93.23%);
+  }
+}
+
+.cooking-methods {
+  margin-bottom: 1rem;
+
+  @include mq($from: tablet-w) {
+    margin-bottom: 2.5rem;
+  }
+
+  &__subtitle {
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+}
+
+.cooking-method {
+  display: flex;
+  align-items: center;
+
+  &:not(:last-of-type) {
+    margin-bottom: 1rem;
+  }
+
+  &__icon {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: 0.5rem;
+  }
+}
+
+.recipe-buttons {
+  display: flex;
+
+  @include mq($until: tablet-w) {
+    margin-bottom: 1.125rem;
+  }
+}
+
+.product-video__button,
+.product-recipe__button {
+  display: flex;
+  align-items: center;
+  padding: 0.125rem 0.75rem 0.125rem 0.5rem;
+  min-height: 2.75rem;
+  min-width: auto;
+  margin: 0;
+
+  svg {
+    margin-right: 0.25rem;
+    fill: $color-secondary;
+    stroke: none;
+  }
+}
+
+.product-recipe__button {
+  width: fit-content;
+  background: linear-gradient(180deg, darken($color-secondary, 5%), $color-secondary 10.42%, darken($color-secondary, 10%) 97.4%);
+  color: $color-primary;
+  border: 1px solid lighten($color-tertiary, 10%);
+  border-radius: 0.25rem;
+  font-family: $font-button;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin-right: 0.625rem;
+  transition: background-color 200ms, border-color 200ms;
+
+  @include mq($from: tablet-w) {
+    margin-right: 1rem;
+  }
+}
+
+.product-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: initial;
+
+  &__modal {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    &::before {
+      content: '';
+      padding-top: 56.25%;
+      display: block;
+    }
+  }
+
+  &__container {
+    .modal__content {
+      max-width: 56.875rem !important; // overrides .product. modal__content
+      padding: 2rem;
+
+      @include mq($from: tablet-w) {
+        padding: 3.375rem;
+      }
+    }
+  }
+}

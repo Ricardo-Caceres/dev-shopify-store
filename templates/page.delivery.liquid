@@ -1,8 +1,14 @@
 {% layout 'checkout' %}
 
+<subscription-info
+  v-if="customer.id && !customer.is_member && subscriptionServed"
+  inline-template
+>
+  {%- render 'vue-checkout__subscription-info' -%}
+</subscription-info>
+
 <component
-	:is="currentStepComponent"
-	v-bind="currentStepProperties"
-	@go-to-step="onChangeStep"
-	@check-inventory="checkInventory"
+  :is="currentStepComponent"
+  v-bind="currentStepProperties"
+  @go-to-step="onChangeStep"
 ></component>

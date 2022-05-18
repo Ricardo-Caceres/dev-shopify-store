@@ -1,0 +1,17 @@
+.pricing {
+  @include mq($until: tablet-w) {
+    text-align: right;
+  }
+
+  .tooltip {
+    display: none; // TODO Implement tooltip
+  }
+}
+
+.pricing__label {
+  &--varies {
+    .price--same & {
+      display: none;
+    }
+  }
+}

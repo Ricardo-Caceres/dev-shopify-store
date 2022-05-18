@@ -1,0 +1,161 @@
+.shopify-section {
+  position: relative;
+}
+
+.shop-by {
+  position: relative;
+  background: $color-secondary;
+  padding: 0.625rem 0.875rem;
+  font-family: $font-heading;
+  overflow-x: auto;
+  text-align: center;
+
+  // Hide scrollbar
+  scrollbar-width: none;  // Firefox
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include mq($from: tablet) {
+    padding: 0.75rem 3rem;
+  }
+}
+
+.shop-by__links {
+  display: inline-flex;
+}
+
+.shop-by__link {
+  cursor: pointer;
+  flex: 0 0 5em;
+  font-size: 0.625rem;
+  line-height: 1;
+  margin-right: 1em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  &:focus,
+  &:hover {
+    text-decoration: underline;
+
+    .shop-by__icon {
+      transform: scale(1.1);
+    }
+  }
+
+  @include mq($from: tablet) {
+    align-items: center;
+    display: flex;
+    flex-basis: auto;
+    flex-direction: row;
+    font-size: 0.875rem;
+    justify-content: center;
+    line-height: 1.5;
+    margin-right: 3.5em;
+    text-align: left;
+  }
+
+  &--subscription {
+    @include mq($from: laptop) {
+      display: none;
+    }
+
+    .hide-subscription & {
+      display: none;
+    }
+  }
+}
+
+.shop-by__icon {
+  background: $color-primary;
+  border-radius: 50%;
+  box-sizing: content-box;
+  display: inline-block;
+  fill: $color-secondary;
+  height: 2rem;
+  margin: 0 0 0.6em;
+  padding: 0.5em;
+  text-decoration: none;
+  transition: transform 200ms;
+  width: 2rem;
+
+  @include mq($from: tablet) {
+    height: 2.25rem;
+    margin: 0 0.875em 0 0;
+    width: 2.25rem;
+  }
+
+  .shop-by__link--subscription & {
+    background-color: $color-accent-prime;
+  }
+}
+
+.shop-by__label {
+  display: inline;
+
+  @include mq($until: tablet) {
+    display: none;
+  }
+
+  &--short {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+
+    @include mq($from: tablet) {
+      display: none;
+    }
+  }
+}
+
+.slider__arrows--shop_by {
+  @include transition(0.2s, opacity);
+
+  .slider__arrow {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    padding: 0;
+    border: none;
+    background-color: $modal-overlay-white;
+    color: darken($color-tertiary, 34%);
+    fill: darken($color-tertiary, 34%);
+    height: 1.875rem;
+    min-width: 0;
+    transform: translateY(-50%);
+    width: 1.875rem;
+    cursor: pointer;
+    overflow: hidden;
+
+    @include mq($until: tablet) {
+      top: 41%;
+    }
+
+    @include mq($from: hd) {
+      display: none;
+    }
+  }
+
+  .slider__arrow--next {
+    right: 0.5rem;
+
+    @include mq($from: tablet) {
+      right: 1.25rem;
+    }
+  }
+
+  .slider__arrow--prev {
+    left: 0.5rem;
+
+    @include mq($from: tablet) {
+      left: 1.25rem;
+    }
+  }
+
+  .slider__arrow--next:disabled,
+  .slider__arrow--prev:disabled {
+    display: none;
+  }
+}

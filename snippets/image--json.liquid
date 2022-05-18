@@ -1,0 +1,8 @@
+{% liquid
+  assign keys = attributes | default: 'alt,aspect_ratio,height,src,width' | split: ','
+  assign values = '' | split: ''
+  for key in keys
+    assign values = image[key] | json | prepend: ':' | prepend: key | concat: values
+  endfor
+  echo values | join: ',' | prepend: '{' | append: '}'
+%}

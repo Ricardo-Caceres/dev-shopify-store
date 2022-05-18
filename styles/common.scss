@@ -1,0 +1,20 @@
+// ==============================
+//  COMMON SETTINGS
+// ==============================
+
+// ------------------------------
+//  DEPENDENCIES
+// ------------------------------
+@import '~sass-rem';
+@import '~sass-mq';
+
+// ------------------------------
+//  CONFIG
+// ------------------------------
+@import './vars/breakpoints';
+@import './vars/colors';
+@import './vars/fonts';
+@import './vars/layout';
+@import './vars/ui';
+@import './vars/utilities';
+@import './vars/animations';

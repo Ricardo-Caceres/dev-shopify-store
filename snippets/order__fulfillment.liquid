@@ -1,42 +1,29 @@
-{% if order.attributes.fulfillment_type == 'in_store_pickup' %}
-  <i class="icon icon-pin"></i>
-  <span>{{ 'general.pickup.pickup_date_time' | prepend: lang_var | t }}</span>
-{% else %}
-  <i class="icon icon-truck"></i>
-  <span>{{ 'general.delivery.delivery_date_time' | prepend: lang_var | t }}</span>
-{% endif %}
-
-<p class="account__order--date">
-  {% if order.attributes.fulfillment_type == 'ground' %}
-    {{ order.attributes.estimated_delivery | date: format: 'order_delivery_date' }}
-  {% else %}
-    {{ order.attributes.window_start_time | default: order.attributes.availability_window_start | date: format: 'order_delivery_date' }}
+<div class="order__fulfillment">
+  {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
+    <span class="icon">{%- render 'icons' with 'pin' as icon -%}</span>
+    <span>{{ 'customer.order.pickup_fulfillment' | t }}</span>
+  {%- else -%}
+    <span class="icon">{%- render 'icons' with 'truck' as icon -%}</span>
+    <span>{{ 'customer.order.delivery_fulfillment' | t }}</span>
+  {%- endif -%}
+  {%- if order.attributes.fulfillment_type == 'ground' -%}
+    <br>{{ order.attributes.window_start_time | date: format: 'order_delivery_date' | capitalize }}
+  {%- else -%}
+    <br>{{ order.attributes.window_start_time | date: format: 'order_delivery_date' | capitalize }}
     {% assign window_start_time = order.attributes.window_start_time | default: order.attributes.availability_window_start | date: '%l%P' %}
     {% assign window_end_time = order.attributes.window_end_time | default: order.attributes.availability_window_end | date: '%l%P' %}
-    {{ 'general.delivery.delivery_window' | prepend: lang_var | t: window_start: window_start_time, window_end: window_end_time }}
-  {% endif %}
-</p>
-
-{% assign fulfillments = order.line_items | map: 'fulfillment' %}
-{% assign fulfillmentsKeys = '' | split: '' %}
-{% if fulfillments.size > 0 %}
-  <p class="order__fulfillments">
-    {% for fulfillment in fulfillments %}
-      {% assign fulfillmentKey = fulfillment.tracking_number %}
-      {% if fulfillmentKey == blank %}
-        {% assign fulfillmentKey = fulfillment.line_items | map: 'key' | json %}
-      {% endif %}
-
-      {% if fulfillmentsKeys contains fulfillmentKey %}
-        {% continue %}
-      {% endif %}
-      {% assign fulfillmentsKeys = fulfillmentKey | concat: fulfillmentsKeys %}
-      {% unless fulfillment.tracking_company == 'Other' %}
-        {% include 'fulfillment' %}
-      {% endunless %}
-      {% unless forloop.last %}
-        <br>
-      {% endunless %}
-    {% endfor %}
-  </p>
-{% endif %}
+    <br>{{ 'customer.order.delivery_window' | t: window_start: window_start_time, window_end: window_end_time }}
+  {%- endif -%}
+  {%- liquid
+  assign fulfillments = order.line_items | map: 'fulfillment'
+  assign tracking_numbers = '' | split: ''
+  for fulfillment in fulfillments
+    unless tracking_numbers contains fulfillment.tracking_number
+      assign tracking_numbers = fulfillment.tracking_number | concat: tracking_numbers
+      unless fulfillment.tracking_company == 'Other'
+        render 'fulfillment' with fulfillment as fulfillment
+      endunless
+    endunless
+  endfor
+  -%}
+</div>

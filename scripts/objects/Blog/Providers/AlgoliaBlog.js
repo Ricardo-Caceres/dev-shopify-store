@@ -4,11 +4,7 @@ import {
   getArticlesByHandle,
   getArticleIndexName,
 } from '../../../utilities/algoliaClient';
-import Factory from '../../Factory';
-import ArticleAttributes from '../../Article/Attributes/Default';
-
-/** @constant {Factory} articleFactory - Article factory */
-const articleFactory = new Factory(ArticleAttributes);
+import articleFactory from '../../Article/Factory';
 
 /**
  * Convert an Algolia article hit into a Shopify product
@@ -19,7 +15,6 @@ const articleFactory = new Factory(ArticleAttributes);
 const normalizeData = (articleData) => articleData.map((article) => ({
   ...article,
   content: article.body_html_safe,
-  metafields: article.meta,
   url: `/blogs/${article.blog.handle}/${article.handle}`,
 }));
 

@@ -1,0 +1,26 @@
+.pagination {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  margin: 1em auto;
+}
+
+.part {
+  margin: 0 0.5em;
+
+  &--current {} /* stylelint-disable-line block-no-empty */
+
+  &--previous {} /* stylelint-disable-line block-no-empty */
+
+  &--next {} /* stylelint-disable-line block-no-empty */
+}
+
+.part__link {
+  padding: 0.5em;
+}
+
+.part__decoration {
+  .part--current & {
+    padding: 0.5em;
+  }
+}

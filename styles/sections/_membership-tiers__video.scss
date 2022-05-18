@@ -1,0 +1,31 @@
+.membership-video {
+  &__container {
+    max-width: 42.3125rem;
+    margin: 0 auto;
+    padding: 4.75rem 1rem 3.75rem;
+
+    @include mq($from: tablet-w) {
+      padding: 7rem 0 3.75rem;
+    }
+  }
+
+  &__player {
+    position: relative;
+    width: 100%;
+    height: 1px;
+    padding-bottom: 56.25%;
+  }
+
+  &__source {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__break {
+    border: 1px solid $color-secondary;
+    margin: 0;
+  }
+}

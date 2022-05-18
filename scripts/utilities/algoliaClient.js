@@ -1,4 +1,5 @@
 import AlgoliaSearch from 'algoliasearch/lite';
+import algoliaProductAdapter from './algoliaProductAdapter';
 
 /**
  * Retrieve the Algolia prefix from theme settings.
@@ -36,6 +37,8 @@ const productAttributes = [
   'tags',
   'title',
   'url',
+  'published_at',
+  'named_tags',
 ];
 
 /** @constant {object} articleIndices - Algolia article indices */
@@ -135,12 +138,13 @@ export const buildProductQuery = () => ({
  * @returns {Promise.<object>} Promise of product search result
  * @see {@link https://www.algolia.com/doc/api-client/methods/search/|Algolia Docs: Search}
  */
-export const getProducts = (options) => {
+export const getProducts = async (options) => {
   const { indexName, query, ...parameters } = options;
-  return search(getIndex(indexName), query, {
+  const searchData = await search(getIndex(indexName), query, {
     ...parameters,
     attributesToRetrieve: productAttributes,
   });
+  return algoliaProductAdapter(searchData);
 };
 
 /**

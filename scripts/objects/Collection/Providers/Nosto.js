@@ -1,5 +1,5 @@
 import uniq from 'lodash/uniq';
-// import CartRepository from '../../Cart/Repository';
+import CartRepository from '../../Cart/Repository';
 import handleize from '../../../utilities/handleize';
 import nostoApi from '../../../libraries/nostoApi';
 import { createProducts } from '../../../utilities/productNormalization';
@@ -9,13 +9,16 @@ import { createProducts } from '../../../utilities/productNormalization';
  * @constant {string} nostoAccountId - Nosto account ID
  */
 const {
-  shopify_customer: customer,
+  customer,
   settings: { nostoAccountId },
 } = window.theme;
 
 const normalizeVariantData = (data) => {
   const {
     available,
+    custom_fields: {
+      'wildfox-net_weight': netWeight,
+    },
     id,
     image_url: imageSrc,
     list_price: compareAtPrice = 0,
@@ -27,14 +30,14 @@ const normalizeVariantData = (data) => {
 
   return {
     available,
-    compare_at_price: compareAtPrice * 100,
+    compare_at_price: Math.round(compareAtPrice * 100),
     id: parseInt(id, 10),
     image: imageSrc ? { src: imageSrc } : null,
-    netWeight:
+    net_weight: parseFloat(netWeight, 10),
     option1,
     option2,
     option3,
-    price: price * 100,
+    price: Math.round(price * 100),
     title,
   };
 };
@@ -73,26 +76,30 @@ const normalizeData = (productData) => productData.map((data) => {
     alternate_image_urls: imageUrls,
     brand: vendor,
     categories: collectionHandles,
-    custom_fields: { productType: type, ...customFields },
+    custom_fields: {
+      productType: type,
+      'wildfox-max_quantity': maxQuantity,
+      'wildfox-max_weight': maxWeight,
+      'wildfox-min_weight': minWeight,
+      'wildfox-price_per_unit': unitPrice,
+      'wildfox-net_weight': netWeight,
+      'wildfox-product_set': sets,
+      'wildfox-product_sub': subtitle,
+      'wildfox-quantity_units_pieces': pieces,
+      'wildfox-weight_unit': weightUnit,
+    },
+    rating_value: reviewsAverage,
+    review_count: reviewsCount,
     date_published: datePublished,
     description,
     image_url: featuredImageUrl,
     name: title,
     product_id: id,
+    price,
     skus: variantsData,
     tags1: tags,
     url,
   } = data;
-
-  const metafields = Object.entries(customFields).reduce((values, [customKey, value]) => {
-    const [namespace, key] = customKey.split('-', 2);
-
-    if (namespace in values) {
-      values[namespace][key] = value;
-    }
-
-    return values;
-  }, { wildfox: {}, yotpo: {} });
 
   if (featuredImageUrl) {
     imageUrls.unshift(featuredImageUrl);
@@ -103,9 +110,20 @@ const normalizeData = (productData) => productData.map((data) => {
       // Nosto does not return variant SKUs, using product ID instead
       variantData.sku = parseInt(id, 10);
     }
-
     return variantData;
   });
+
+  let productSet;
+  let productSetPrice;
+  if (sets) {
+    try {
+      const productSets = JSON.parse(sets);
+      productSet = productSets.product_set;
+      productSetPrice = productSets.display_price;
+    } catch (error) {
+      window.console.warn('Could not parse product set:', error, sets);
+    }
+  }
 
   return {
     collections: collectionHandles.map((handle) => handleize(handle)),
@@ -113,14 +131,26 @@ const normalizeData = (productData) => productData.map((data) => {
     handle: url.split('/').pop(),
     id: parseInt(id, 10),
     images: imageUrls.filter((src) => !src.includes('nft')).map((src) => ({ src })),
-    metafields,
+    display_price: productSetPrice, // overwrites display_price if it's a product set
+    max_quantity: parseFloat(maxQuantity),
+    max_weight: parseFloat(maxWeight),
+    min_weight: parseFloat(minWeight),
+    net_weight: netWeight,
     options: getProductOptions(data),
+    pieces,
+    price_per_unit: Math.round(parseFloat(unitPrice)
+      || (parseFloat(price / netWeight))),
+    product_set: productSet,
     published_at: new Date(datePublished),
+    reviews_average: reviewsAverage,
+    reviews_count: reviewsCount,
+    subtitle,
     tags,
     title,
     type,
     variants,
     vendor,
+    weight_unit: weightUnit,
   };
 });
 
@@ -130,11 +160,10 @@ const normalizeData = (productData) => productData.map((data) => {
  * @returns {Promise} Load promise
  */
 const initNosto = () => Promise.all([
-  // CartRepository.getCart(),
-  window.theme.cart.fetch,
+  CartRepository.getCart(),
   nostoApi.init(nostoAccountId),
 ]).then(([cart]) => {
-  nostoApi.setCart(window.theme.cart.content);
+  nostoApi.setCart(cart);
   if (customer) {
     nostoApi.setCustomer(customer);
   }

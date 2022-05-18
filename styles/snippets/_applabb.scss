@@ -1,0 +1,9 @@
+/* stylelint-disable */
+
+body.view-applabb {
+  div.klaviyo-form[class^="ResetElements"] {
+    display: none !important; // Heavily close the klaviyo form on mobile view
+  }
+}
+
+/* stylelint-enable */

@@ -1,0 +1,131 @@
+{
+  "layout": "account",
+  "wrapper": "div.page.page--membership-tiers",
+  "sections": {
+    "hero": {
+      "type": "membership-tiers__hero",
+      "settings": {
+        "image": "shopify:\/\/shop_images\/Membership_HERO.jpg",
+        "background_overlay_color": "#7e6a54",
+        "background_position": "right",
+        "title": "GET FREE DELIVERY",
+        "subtitle": "on all orders with wild fork unlimited membership"
+      }
+    },
+    "widget": {
+      "type": "membership-tiers__widget",
+      "settings": {}
+    },
+    "table": {
+      "type": "membership-tiers__table",
+      "blocks": {
+        "104bd22e-3ca1-47b8-8545-ee06afa3dfec": {
+          "type": "benefit",
+          "settings": {
+            "benefit": "Membership Fees",
+            "guest_benefit": "$0\/year",
+            "guest_checkmark": false,
+            "member_benefit": "$29\/year <br> *taxes apply at checkout",
+            "member_checkmark": false
+          }
+        },
+        "c0254f94-4611-46f6-a056-c2f5b770bf36": {
+          "type": "benefit",
+          "settings": {
+            "benefit": "Same Day Delivery*",
+            "guest_benefit": "$4.95",
+            "guest_checkmark": false,
+            "member_benefit": "Free",
+            "member_checkmark": false
+          }
+        },
+        "e3b1a657-3bca-4821-8776-09510e7d2e7a": {
+          "type": "benefit",
+          "settings": {
+            "benefit": "National Shipping",
+            "guest_benefit": "$9.95 - $14.95",
+            "guest_checkmark": false,
+            "member_benefit": "Free",
+            "member_checkmark": false
+          }
+        }
+      },
+      "block_order": [
+        "104bd22e-3ca1-47b8-8545-ee06afa3dfec",
+        "c0254f94-4611-46f6-a056-c2f5b770bf36",
+        "e3b1a657-3bca-4821-8776-09510e7d2e7a"
+      ],
+      "settings": {
+        "table_title": "Membership Benefits",
+        "benefit_title": "Benefit",
+        "guest_title": "Non-Member",
+        "member_title": "Wild Fork Unlimited"
+      }
+    },
+    "perks": {
+      "type": "membership-tiers__perks",
+      "settings": {
+        "title_1": "",
+        "text_1": "Free delivery on all online orders. Ship locally or across the U.S.",
+        "title_2": "",
+        "text_2": "Shop from anywhere. Fast shipping, save on shipping costs, and get more free time.    What are you waiting for?",
+        "title_3": "",
+        "text_3": "Call, email or chat with us anytime.  Get expert cooking tips and    recipes from our team of personal chefs."
+      }
+    },
+    "faq": {
+      "type": "membership-tiers__faq",
+      "blocks": {
+        "d8b22453-c78f-4432-acba-a206760a2b20": {
+          "type": "faq-block",
+          "settings": {
+            "faq-blog": "account",
+            "number_of_articles": 5,
+            "title": "",
+            "blog-text": ""
+          }
+        }
+      },
+      "block_order": [
+        "d8b22453-c78f-4432-acba-a206760a2b20"
+      ],
+      "settings": {
+        "faq_title": "FAQ"
+      }
+    },
+    "cta": {
+      "type": "membership-tiers__cta",
+      "blocks": {
+        "10e6f5b2-b575-4fa6-b233-92674df30c30": {
+          "type": "membership-cta",
+          "settings": {
+            "title": "See our FAQ Page",
+            "url": "shopify:\/\/pages\/faq"
+          }
+        },
+        "7e1697a4-c7bb-4ff9-a828-3d8c9e642ee3": {
+          "type": "membership-cta",
+          "settings": {
+            "title": "Contact Us",
+            "url": "shopify:\/\/pages\/contact-us"
+          }
+        }
+      },
+      "block_order": [
+        "10e6f5b2-b575-4fa6-b233-92674df30c30",
+        "7e1697a4-c7bb-4ff9-a828-3d8c9e642ee3"
+      ],
+      "settings": {
+        "cta_title": "Still have Questions?"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "widget",
+    "table",
+    "perks",
+    "faq",
+    "cta"
+  ]
+}

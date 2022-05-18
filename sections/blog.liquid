@@ -1,0 +1,76 @@
+<div class="blog-header">
+  {% render 'image--responsive' with section.settings.background_image as image, wrapper_class: 'blog-header__background' %}
+  <div class="blog-header__content">
+    <div class="blog-header__icon">
+      {% render 'icons' with 'book' as icon %}
+    </div>
+
+    <h1 class="blog-header__title">{{ blog.title }}</h1>
+  </div>
+</div>
+
+<article class="blog blog--single" data-vue="blog">
+  <div class="blog__search">
+    <div class="blog__search-content">
+      <div class="blog__search-icon">
+        {% render 'icons' with 'search' as icon %}
+      </div>
+      <input type="text" class="blog__search-input" name="query" placeholder="{{ 'blogs.article.search_all' | t: inside: blog.title }}" v-model="query" />
+    </div>
+  </div>
+
+  <pagination
+    v-if="articles.length"
+    v-model="page"
+    :content="articles"
+    :items="articlesCount"
+    :page-size="limit"
+    :load-more="true"
+  >
+    <template v-slot="{ paginatedContent }">
+      <div class="blog__articles">
+        <article-tile
+          v-for="article in paginatedContent"
+          :key="article.handle"
+          :article="article"
+          :blog="blog"
+        ></article-tile>
+      </div>
+    </template>
+  </pagination>
+  <div class="blog__empty" v-else>
+    <p>{{ 'blogs.article.empty' | t }}</p>
+  </div>
+</article>
+
+<script type="text/x-template" id="article-tile">
+  {% render 'vue-article-tile' %}
+</script>
+{% render 'vue-pagination' %}
+
+{% schema %}
+{
+  "name": "Blog customizer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "custom-blog",
+      "name": "Custom blog",
+      "settings": [
+        {
+          "type": "blog",
+          "id": "handle",
+          "label": "Pick the Blog that you want to customize",
+          "info": "Any non-customized blog will have the default layout"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

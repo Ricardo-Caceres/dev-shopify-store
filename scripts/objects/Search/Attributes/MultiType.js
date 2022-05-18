@@ -1,13 +1,15 @@
-import DefaultAttributes from './Default';
-
 /**
- * @typedef Attribute
- * @type {Array}
- * @property {string} 0 - attribute name.
- * @property {*} 1 - default value.
+ * @typedef {string} AttributeName - Attribute name
+ * @typedef {Function|*} AttributeDefault - Attribute default value
+ * @typedef {Array.<AttributeName, AttributeDefault>} Attribute - Attribute definition
  */
 
-export default DefaultAttributes.concat([
+/**
+ * Multi-type search attributes
+ *
+ * @type {Attribute[]}
+ */
+export default [
   ['results_by_type', ({ results, types }) => types.reduce((values, type) => ({
     ...values,
     [type]: results.filter(({ object_type: objectType }) => type === objectType),
@@ -15,4 +17,5 @@ export default DefaultAttributes.concat([
   ['results_count_by_type', ({ results_by_type: results }) => Object.entries(results).reduce(
     (values, [key, value]) => ({ ...values, [key]: value.length }), {},
   )],
-]);
+  ['algolia_tracking', null],
+];

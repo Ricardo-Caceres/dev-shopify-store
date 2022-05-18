@@ -1,0 +1,18 @@
+{%- layout none -%}
+{%- liquid
+echo '['
+for line_item in cart.items
+  echo '{'
+    echo line_item.product.metafields.wildfox.min_weight | json | prepend: '"min_weight":' | append: ','
+    echo line_item.product.metafields.wildfox.max_weight | json | prepend: '"max_weight":' | append: ','
+    echo line_item.product.metafields.wildfox.weight_unit | default: 'KG' | json | prepend: '"weight_unit":' | append: ','
+    echo line_item.product.metafields.wildfox.quantity_units_pieces | default: blank | json | prepend: '"quantity_units_pieces":' | append: ','
+    echo line_item.product.metafields.wildfox.price_per_unit | json | prepend: '"price_per_unit":' | append: ','
+    echo line_item.variant.metafields.wildfox.net_weight | json | prepend: '"net_weight":'
+  echo '}'
+  unless forloop.last
+    echo ','
+  endunless
+endfor
+echo ']'
+-%}

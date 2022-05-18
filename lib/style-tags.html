@@ -1,0 +1,43 @@
+{%- if layout == 'theme' -%}
+<%= htmlWebpackPlugin.options.injectCriticalCss(htmlWebpackPlugin, compilation) %>
+{%- endif -%}
+
+<% const fileEntryPoints = htmlWebpackPlugin.options.entrypointsToLayoutTemplateFiles(compilation.entrypoints) %>
+
+<% for (var layout in htmlWebpackPlugin.options.liquidLayouts) { %>
+  {%- if layout == '<%= layout %>' -%}
+    <% for (var chunk in htmlWebpackPlugin.files.css) { %>
+      <% chunkFile = htmlWebpackPlugin.files.css[chunk] %>
+
+      <% if (chunkFile.startsWith('critical.')) { %>
+        <% continue; %>
+      <% } %>
+
+      <% if (!fileEntryPoints[layout]) { %>
+        <!-- COULD NOT FIND LAYOUTS for <%= layout %> -->
+        <% continue; %>
+      <% } %>
+
+      <% if (!fileEntryPoints[layout][chunkFile]) { /* File belongs to an alternative layout, prefetch */ %>
+        <link rel="prefetch" href="{{ '<%= chunkFile %>' | asset_url }}" as="style">
+        <% continue; %>
+      <% } %>
+
+
+      <% if (fileEntryPoints[layout][chunkFile].syncTemplates.length > 0) { %>
+        {%- if <%= htmlWebpackPlugin.options.templatesToLiquidCheck(fileEntryPoints[layout][chunkFile].syncTemplates) %> -%}
+          <link type="text/css" href="{{ '<%= chunkFile %>' | asset_url }}" rel="stylesheet">
+      <% } %>
+      <% if (fileEntryPoints[layout][chunkFile].asyncTemplates.length > 0) { %>
+        <% const condition = fileEntryPoints[layout][chunkFile].syncTemplates.length > 0 ? 'elsif' : 'if' %>
+        {%- <%= condition %> <%= htmlWebpackPlugin.options.templatesToLiquidCheck(fileEntryPoints[layout][chunkFile].asyncTemplates) %> -%}
+          <link type="text/css" href="{{ '<%= chunkFile %>' | asset_url }}" rel="stylesheet" media="print" onload="this.media='all'; this.onload=null;">
+      <% } %>
+      <% if (fileEntryPoints[layout][chunkFile].templates.length > 0) { %>
+        {%- else -%}
+          <link rel="prefetch" href="{{ '<%= chunkFile %>' | asset_url }}" as="style">
+        {%- endif -%}
+      <% } %>
+    <% } %>
+  {%- endif -%}
+<% } %>

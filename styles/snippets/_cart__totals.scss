@@ -1,0 +1,33 @@
+.cart__totals {} /* stylelint-disable-line block-no-empty */
+
+.total {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+}
+
+.total__label {
+  font-weight: 500;
+  font-size: 1.4rem;
+}
+
+.total__title {
+  &::before {
+    content: '(';
+  }
+
+  &::after {
+    content: ')';
+  }
+}
+
+.total__value {
+  font-weight: 500;
+  font-size: 1.4rem;
+}
+
+.total__note {
+  text-align: center;
+  width: 100%;
+}

@@ -1,0 +1,83 @@
+.collection-navigation {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: $color-secondary;
+
+  .collection__toolbar--nav-open & {
+    z-index: 2;
+  }
+}
+
+.collection-navigation__items {
+  @include ul--discrete;
+  text-align: center;
+
+  @include mq($from: tablet-w) {
+    display: flex;
+    border-top: 1px solid $color-tertiary;
+    margin: 0 -10px;
+    padding: 8px $page_gutter;
+  }
+}
+
+// Show a spacer bar between elements on mobile
+@include mq($until: tablet-w) {
+  .collection-navigation__item:not(:last-child) .collection-navigation__link::after { /* stylelint-disable-line selector-max-specificity */
+    content: '';
+    position: absolute;
+    background-color: $color-primary;
+    top: 100%;
+    left: 50%;
+    height: 1px;
+    width: 40px;
+    transform: translateX(-50%);
+  }
+}
+
+.collection-navigation__link {
+  position: relative;
+  display: block;
+  padding: 16px;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-family: $font-oswald;
+  font-size: 1.125rem;
+  font-weight: 300;
+
+  @include mq($from: tablet-w) {
+    padding: 5px;
+    margin: 0 5px;
+    font-size: 0.875rem;
+  }
+
+  @include mq($from: laptop) {
+    font-weight: 500;
+  }
+
+  &--active {
+    font-weight: 500;
+
+    @include mq($from: tablet-w) {
+      font-weight: 300;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 5px;
+        left: 5px;
+        height: 1px;
+        width: calc(100% - 10px);
+        background: $color-quaternary;
+      }
+    }
+
+    &,
+    &:hover,
+    &:focus {
+      color: $color-quaternary;
+    }
+  }
+}

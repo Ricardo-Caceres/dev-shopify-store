@@ -1,22 +1,44 @@
 <script type="text/x-template" id="form-input">
   <div
-    class="input-group"
-    :class="[`input-group--${type}`, { 'input-group--error': validation.$error }]"
+    class="form__field form__field--text"
+    :class="[`form__field--${type}`]"
   >
-    <input
-      class="text-input"
-      :class="{ 'has-content': value }"
-      :id="id"
-      :type="type"
-      :value="value"
-      :maxlength="maxlength"
-      @input="$emit('input', $event.target.value)"
-    >
     <label
       :for="id"
       :class="{ 'required': !validation.required }"
       v-text="label"
     ></label>
+    <input
+      :id="id"
+      :class="{ 'input--error': validation.$error }"
+      :type="type"
+      :value="value"
+      :maxlength="maxlength"
+      :placeholder="placeholder"
+      @input="$emit('input', $event.target.value)"
+      v-floating-label
+    >
+    <button
+      v-if="type === 'tel'"
+      type="button"
+      aria-label="{{ 'general.accessibility.phone_format_info' | t }}"
+      class="form__info"
+      @click="isPhoneFormatInfoShown = true"
+      ref="phoneFormatTrigger"
+    >
+      {%- render 'icons' with 'help-left' as icon -%}
+    </button>
+    <tippy
+      v-if="isPhoneFormatInfoShown && type === 'tel'"
+      arrow
+      trigger="click"
+      interactive
+      theme="light"
+      :to-element="$refs.phoneFormatTrigger"
+      :show-on-init="true"
+    >
+      <p>{{ 'customer.addresses.format_notice' | t }}</p>
+    </tippy>
     <div class="error"
       v-for="(message, key) in messages"
       v-if="!validation[key]"

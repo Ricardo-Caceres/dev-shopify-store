@@ -1,35 +1,31 @@
 import axios from 'axios';
-import Factory from '../../Factory';
-import ProductAttributes from '../../Product/Attributes/Default';
-import VariantAttributes from '../../Variant/Attributes/Default';
+import productFactory from '../../Product/Factory';
+import variantFactory from '../../Variant/Factory';
 
 /** @constant {string} collectionsUrl - Base product URL */
-const { collectionsUrl } = window.theme.routes;
+const { routes: { collectionsUrl } } = window.theme;
 
 const normalizeData = (productData) => productData.map((product) => {
+  const { product_type: type } = product;
   const variants = product.variants.map((variant) => ({
     ...variant,
     compare_at_price: variant.compare_at_price * 100,
     price: variant.price * 100,
   }));
-  return { ...product, variants };
+  return { ...product, type, variants };
 });
 
 /**
  * Create product entities
  *
  * @param {Array} productsData - Array of raw product data
- * @returns {object[]} Hydrated product entities
+ * @returns {Promise.<object[]>} Promise to hydrated product entities
  */
-const createProducts = (productsData) => {
-  const productFactory = new Factory(ProductAttributes);
-  const variantFactory = new Factory(VariantAttributes);
-  return Promise.all(productsData.map((productData) => {
-    const { variants: variantsData } = productData;
-    return Promise.all(variantsData.map((variantData) => variantFactory.load(variantData)))
-      .then((variants) => productFactory.load({ ...productData, variants }));
-  }));
-};
+const createProducts = (productsData) => Promise.all(productsData.map((productData) => {
+  const { variants: variantsData } = productData;
+  return Promise.all(variantsData.map((variantData) => variantFactory.create(variantData)))
+    .then((variants) => productFactory.create({ ...productData, variants }));
+}));
 
 /**
  * Collection products data provider
@@ -38,7 +34,7 @@ const createProducts = (productsData) => {
  * @param {string} params.handle - Collection handle
  * @param {number} params.limit - Page size
  * @param {number} params.page - Page number
- * @returns {Promise} Collection products data
+ * @returns {Promise.<object>} Promise to collection products data
  */
 export default ({ handle, limit = 10, page = 1 }) => (
   axios.get(`${collectionsUrl}/${handle}/products.json?limit=${limit}&page=${page}`)

@@ -1,0 +1,84 @@
+{%- comment -%}
+
+Default product template.
+
+Documentation: https://help.shopify.com/en/themes/development/templates/product-liquid
+
+Objects Referenced:
+ • product https://help.shopify.com/en/themes/liquid/objects/product
+
+{%- endcomment -%}
+
+<article class="{% render 'product__classes', base_class: 'product' %}">
+  {% render 'product__sticky_atc' %}
+
+  <div class="product__info-wrapper" id="product-info" data-intersect-element>
+    <div class="product-breadcrumb--mobile">
+      {%- render 'breadcrumbs', aria_label: 'mobile breadcrumb' -%}
+    </div>
+    {%- render 'product__info' -%}
+    <product-gallery :product="product" :media="product.media" inline-template>
+      {%- render 'product__gallery' -%}
+    </product-gallery>
+    <div class="product-accordion">
+      {%- render 'product__accordion' -%}
+    </div>
+  </div>
+</article>
+{% render 'product__schema' %}
+
+{% schema %}
+{
+  "name": "Product",
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Product Badges",
+          "info": "Used for adding/updating product badges displayed in the product description accordion sliders. Products with matching badge tags will display badges"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Badge Display Name"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Badge Tag",
+          "info": "The badge will only show on the page of products that contain exactly this specified tag'"
+        },
+        {
+          "type": "image_picker",
+          "id": "badge",
+          "label": "Badge Image"
+        }
+      ]
+    },
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Product Icons",
+          "info": "Used for adding/updating product cooking method icons displayed in the product recipe accordion sliders. Products with matching metafields will display icons"
+        },
+        {
+          "type": "text",
+          "id": "icon_value",
+          "label": "Metafield Value"
+        },
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon Image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

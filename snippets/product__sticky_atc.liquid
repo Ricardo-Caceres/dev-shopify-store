@@ -1,0 +1,30 @@
+{%- comment -%}
+
+Product Sticky ATC.
+
+{%- endcomment -%}
+
+<div class="sticky-atc" data-intersect-target="product-info">
+  <div class="sticky-atc__breadcrumbs" role="navigation" aria-label="sticky add to cart">
+    {%- render 'breadcrumbs', aria_label: 'sticky breadcrumb' -%}
+  </div>
+  <ul class="sticky-atc__anchor-links">
+    <li>
+      <a data-intersect-target="product-info" class="sticky-atc__anchor-link" @click="scrollToAccordion('accordion_description'); openAccordion('accordion_description')">{{ 'products.product.info' | t }}</a>
+    </li>
+    <!-- <li>
+      <a href="#cut-guide" data-intersect-target="cut-guide" class="sticky-atc__anchor-link">Cut Guide</a>
+    </li> -->
+    <li>
+      <a href="#reviews" data-intersect-target="reviews" class="sticky-atc__anchor-link">{{ 'products.product.reviews' | t }}</a>
+    </li>
+  </ul>
+  <div class="sticky-atc__cart-control">
+    <product-pricing :product="product" inline-template class="sticky-atc__price">
+      {%- render 'product__weight_pricing' -%}
+    </product-pricing>
+    <product-form :product="product" v-cloak inline-template class="sticky-atc__button">
+      {%- render 'form--product', form_id: 'ProductStickyForm' -%}
+    </product-form>
+  </div>
+</div>

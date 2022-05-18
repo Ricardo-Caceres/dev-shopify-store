@@ -14,13 +14,25 @@ Cart shipping - distance form free delivery.
       v-if="isFreeDelivery"
       class="delivery-amount__message"
     >
-      {{ 'cart.ship.qualified_for_delivery' | t }}
+      {{- 'cart.ship.free_delivery' | t -}}
     </p>
-    <p
+    <i18n
       v-else
+      path="cart.general.delivery_amount"
       class="delivery-amount__message"
+      tag="p"
+      v-slot
     >
-      {{ 'cart.ship.not_qualified_for_delivery_html' | t }}
-    </p>
+      <span
+        class="delivery-amount__currency"
+        v-text="$options.filters.money(amountTillFreeDelivery)"
+      >
+      </span>
+      <span
+        class="delivery-amount__currency"
+        v-text="$options.filters.money(minOrder)"
+      >
+      </span>
+    </i18n>
   </div>
 </script>

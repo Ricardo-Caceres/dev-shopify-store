@@ -1,65 +1,61 @@
 <script type="text/x-template" id="checkout-customer-template">
-  <div class="step step--customer">
-    <div :class="['tab', { 'tab--active': currentTab === 'login' }]">
-      <div class="tab__summary">
-        <h2>
+  <div class="checkout-step checkout-step--customer">
+    <div :class="['checkout-tab', { 'checkout-tab--active': currentTab === 'login' }]">
+      <div class="checkout-tab__summary">
+        <h2 class="checkout-tab__title">
           <button
-            class="tab__button"
+            class="checkout-tab__button"
             tabindex="0"
             role="button"
             aria-controls="CustomerLogin"
             :aria-expanded="String(currentTab === 'login')"
             @click="selectTab('login')"
-            >Inicia sesión en mymeatme<sup>®</sup>
+            >{{ 'checkout.login_title' | t }}
           </button>
         </h2>
-        <p>Inicia sesión para consultar tus direcciones y pagar más rápido</p>
+        <p>{{ 'checkout.login_subtitle' | t }}</p>
       </div>
-      <div id="CustomerLogin" class="tab__content" v-show="currentTab === 'login'">
-        {% include 'checkout__login' %}
+      <div id="CustomerLogin" class="checkout-tab__content" v-show="currentTab === 'login'">
+        {% render 'checkout__login' %}
       </div>
     </div>
-    <div :class="['tab tab--login', { 'tab--active': currentTab === 'register' }]">
-      <div class="tab__summary">
-        <h2>
+    <div :class="['checkout-tab checkout-tab--signup', { 'checkout-tab--active': currentTab === 'register' }]">
+      <div class="checkout-tab__summary">
+        <h2 class="checkout-tab__title">
           <button
-            class="tab__button"
-            tabindex="0"
-            role="button"
+            class="checkout-tab__button"
+            tabindex="1"
             aria-controls="CustomerRegistration"
             :aria-expanded="String(currentTab === 'register')"
             @click="selectTab('register')"
-            >Crea tu cuenta
+            >{{ 'checkout.register_title' | t }}
           </button>
         </h2>
-        <p>Obtén envíos gratis en compras mayores a $300 al crear una cuenta en meatme®.</p>
+        <p>{{ 'checkout.register_subtitle' | t }}</p>
       </div>
-      <div id="CustomerRegistration" class="tab__content" v-show="currentTab === 'register'">
-        {% include 'checkout__register' %}
+      <div id="CustomerRegistration" class="checkout-tab__content" v-show="currentTab === 'register'">
+        {% render 'checkout__register' %}
       </div>
     </div>
-    <div :class="['tab', { 'tab--active': currentTab === 'guest' }]">
-      <div class="tab__summary">
-        <h2>
+    <div :class="['checkout-tab', { 'checkout-tab--active': currentTab === 'guest' }]">
+      <div class="checkout-tab__summary">
+        <h2 class="checkout-tab__title">
           <button
-            class="tab__button"
-            tabindex="0"
-            role="button"
+            class="checkout-tab__button"
+            tabindex="2"
             aria-controls="GuestCheckout"
             :aria-expanded="String(currentTab === 'guest')"
             @click="selectTab('guest')"
-            >Pagar como invitado
+            >{{ 'checkout.guest_title' | t }}
           </button>
         </h2>
       </div>
-      <div id="GuestCheckout" class="tab__content" v-show="currentTab === 'guest'">
-        <div class="checkout__customer-wrapper">
-          <button
-            type="button"
-            class="btn btn__primary"
-            @click="$emit('go-to-step', nextStep.key)"
-          >Continuar</button>
-        </div>
+      <div id="GuestCheckout" class="checkout-tab__content" v-show="currentTab === 'guest'">
+        <button
+          type="button"
+          class="action action--primary"
+          @click="$emit('go-to-step', nextStep.key)"
+        >{{ 'checkout.continue' | t }}</button>
       </div>
     </div>
   </div>

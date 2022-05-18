@@ -1,0 +1,33 @@
+{% if customer %}
+  <button
+    type="button"
+    :class="btnOnly ? 'favorites-btn' : 'favorite__action favorite__action--button'"
+    @click="toggle"
+    :disabled="loading"
+    aria-label="Add to favorites"
+  >
+    <span :class="[{ 'favorite--is-favorite': isFavorite }, btnOnly ? 'favorites-btn__icon' : 'favorite__icon']">
+      <span v-if="isFavorite" >{%- render 'icons' with 'heart' as icon -%}</span>
+      <span v-else>{%- render 'icons' with 'heart-outline' as icon -%}</span>
+    </span>
+    <span v-if="!btnOnly" class="favorite__text">
+      <span v-if="loading && isFavorite">{{- 'favorite.saving'| t -}}</span>
+      <span v-else-if="isFavorite">{{- 'favorite.saved'| t -}}</span>
+      <span v-else-if="loading">{{- 'favorite.removing'| t -}}</span>
+      <span v-else>{{- 'favorite.save'| t -}}</span>
+    </span>
+  </button>
+{%- else -%}
+  <a
+    :class="btnOnly ? 'favorites-btn' : 'favorite__action'"
+    href="{{ request.path | url_encode | prepend: '?return_url=' | prepend: routes.account_login_url }}"
+    aria-label="Login to add to favorites"
+  >
+    <span :class="btnOnly ? 'favorites-btn__icon' : 'favorite__icon'">
+      {%- render 'icons' with 'heart-outline' as icon -%}
+    </span>
+    <span v-if="!btnOnly" class="favorite__text">
+      {{- 'favorite.save'| t -}}
+    </span>
+  </a>
+{%- endif -%}

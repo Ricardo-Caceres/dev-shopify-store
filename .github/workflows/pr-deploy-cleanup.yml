@@ -1,0 +1,36 @@
+name: Delete PR Preview Theme
+
+on:
+  pull_request:
+    types: [closed]
+
+jobs:
+  cleanup-preview-theme:
+    name: Clean Up Preview Theme
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Git repository
+        uses: actions/checkout@v2
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v1
+        with:
+          node-version: 12
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Delete Preview Theme (Development)
+        run: npm run delete-theme -- -password=${{ secrets.DEPLOY_PASSWORD }} -store=${{ secrets.DEPLOY_STORE }} -name=\[DIFF\]\ Code\ Review\ PR#${{ github.event.pull_request.number }} -key=${{ secrets.DEPLOY_KEY }}
+      - name: Delete Preview Theme (Production)
+        run: npm run delete-theme -- -password=${{ secrets.DEPLOY_PASSWORD_PROD }} -store=${{ secrets.DEPLOY_STORE_PROD }} -name=\[DIFF\]\ Code\ Review\ PR#${{ github.event.pull_request.number }} -key=${{ secrets.DEPLOY_KEY_PROD }}
+      - name: Notify PR Theme Deleted
+        uses: octokit/request-action@v2.x
+        with:
+          route: POST /repos/{repo}/issues/{issue_number}/comments
+          repo: ${{ github.repository }}
+          issue_number: ${{ github.event.pull_request.number }}
+          body: |
+            'Preview Theme Deleted 🧹'
+        env:
+          GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}"

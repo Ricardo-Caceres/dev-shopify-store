@@ -1,0 +1,20 @@
+<div class="hiw-membership js-hiw-membership">
+  <div class="hiw-membership__content js-hiw-membership-content">
+    <div class="hiw-membership__middle">
+      <div class="hiw-membership__logo">
+        {% render 'icons' with 'delivery-prime-round' as icon %}
+      </div>
+
+      <div class="hiw-membership__middle-content">
+        <h3 class="hiw-membership__pre-title">{{ 'hiw.membership.pre_title' | t }}</h3>
+        <h2 class="hiw-membership__title">{{ 'hiw.membership.title' | t }}</h2>
+        <p class="hiw-membership__text">
+          {{ 'hiw.membership.text_html' | t }}
+        </p>
+        <a href="{{ 'hiw.membership.button_link' | t }}" class="action action--subscription hiw-membership__cta">
+          {{ 'hiw.membership.button' | t }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

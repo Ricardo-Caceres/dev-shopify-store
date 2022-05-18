@@ -1,0 +1,29 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.section__suggestions-link {
+  position: relative;
+  padding: 1.125rem 0.9375rem;
+  font-size: 1rem;
+
+  .section__icon-basket {
+    position: absolute;
+    background-color: $color-quinary;
+    color: $color-primary;
+    top: 0;
+    left: 10px;
+    height: 35px;
+    width: 35px;
+    transform: translateY(-50%);
+    border-radius: 100%;
+  }
+
+  svg {
+    fill: $color-primary;
+  }
+}
+
+.section__slider {
+  .button__heading {
+    margin-top: 3.5rem;
+  }
+}

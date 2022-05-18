@@ -1,0 +1,6 @@
+assets/*
+scripts/vendors/*
+dist/*
+node_modules/*
+webpack.*.js
+lib/*

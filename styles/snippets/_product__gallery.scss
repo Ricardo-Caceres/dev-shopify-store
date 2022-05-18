@@ -1,93 +1,155 @@
-$center-padding: 28.6%;
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+@import '../ui/slider'; /* stylelint-disable-line scss/partial-no-import */
 
-.product-gallery {
-  overflow: hidden;
-  max-width: 120em;
-  width: 100%;
-  margin: 0 auto;
+.product__gallery {
+  max-height: 43rem;
+  grid-area: gallery;
+  display: grid;
 
-  &__badge {
-    position: absolute;
-    right: 0;
-    top: 0;
-    max-width: 25%;
+  @include mq($until: tablet) {
+    place-items: center;
+    overflow: hidden;
+  }
+
+  @include mq($from: tablet) {
+    grid-template-columns: 7.5rem 1fr;
+    padding: 0 1.25rem;
+  }
+
+  .slider__arrow {
+    background-color: $modal-overlay-white;
     z-index: 1;
   }
 
-  &__inner:not(.slick-initialized) .product-gallery__slide:not(:first-child) {
-    display: none;
+  .slider__arrows {
+    @include mq($until: tablet) {
+      display: none;
+    }
+    background-color: $modal-overlay-white;
+    z-index: 1;
   }
 
-  &__slide {
-    padding-top: 100%;
+  .controls__control {
     position: relative;
-
-    @include mq($from: tablet-w) {
-      cursor: zoom-in;
-
-      &.is-zoomed {
-        cursor: zoom-out;
-      }
-    }
-
-    @include mq($from: laptop) {
-      padding-top: 85%;
-    }
-  }
-
-  &__slide > img {
-    top: 0;
-    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 100%;
     height: 100%;
-    object-fit: cover;
   }
 
-  .slick-dots {
-    @include mq($until: tablet-w) {
-      bottom: 2.813em;
+  .tns-ovh,
+  .tns-outer,
+  .tns-inner,
+  .tns-slider {
+    height: inherit;
+  }
+
+  .tns-item {
+    position: relative;
+  }
+}
+
+
+.media-slider {
+  position: relative;
+  display: grid;
+  overflow: hidden;
+  align-content: center;
+  width: 100%;
+  height: inherit;
+  max-width: 43rem;
+
+  @include mq($until: tablet) {
+    min-height: 100vw;
+  }
+
+  &__media {
+    --aspect-ratio: 100% !important;
+    --object-position: center !important;
+  }
+
+  &__mobile-zoom {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    cursor: zoom-in;
+    display: flex;
+
+    @include mq($from: tablet) {
+      display: none;
     }
   }
 
-  @include mq($from: tablet-w) {
-    &__inner {
-      width: 140%;
+  &__zoom {
+    @include mq($until: tablet) {
+      display: none;
+    }
+    position: absolute;
+    top: 0.9375rem;
+    right: 0.9375rem;
+    cursor: zoom-in;
+    display: flex;
+    border-radius: 50%;
+    box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.2);
+  }
 
-      &:not(.slick-initialized) {
-        padding: 0 40%;
-      }
+  /* stylelint-disable selector-max-combinators, selector-max-class */
+
+  .tns-nav {
+    display: flex;
+    justify-content: center;
+    margin: 1.375rem auto;
+    min-height: 0.25rem;
+
+    @include mq($from: tablet) {
+      display: none;
     }
 
-    .slick-prev {
-      left: calc(#{$center-padding} + 1.25rem);
+    button {
+      background-color: darken($color-primary, 20%);
+      border: 1px solid;
+      border-radius: 0;
+      width: 100%;
+      max-width: 3rem;
+      height: 0.25rem;
+      margin: 0 0.25rem;
+      opacity: 0.2;
     }
 
-    .slick-next {
-      right: calc(#{$center-padding} + 1.25rem);
-
-      &::after {
-        transform: translate(-75%, -50%) rotateZ(-135deg);
-      }
+    .tns-nav-active {
+      opacity: 1;
     }
+  }
+  /* stylelint-enable selector-max-combinators, selector-max-class */
+}
 
-    .slick-dots {
-      left: $center-padding;
-      right: $center-padding;
+.thumbnail-slider {
+  @include mq($until: tablet) {
+    display: none;
+  }
+  height: inherit;
+
+  &__wrapper {
+    margin-bottom: 1rem;
+    display: grid;
+    max-width: 6.0625rem;
+    max-height: 6.0625rem;
+    border-left: 5px solid $color-tertiary;
+
+    &.selected {
+      border-left: 5px solid darken($color-primary, 20%);
     }
   }
 
-  @include mq($from: tablet-w, $and: '(hover: hover)') {
-    .slick-dots,
-    .slick-arrow {
-      opacity: 0;
-      transition: opacity 0.4s ease;
-    }
-
-    &:hover {
-      .slick-dots,
-      .slick-arrow {
-        opacity: 1;
-      }
-    }
+  &__media {
+    --aspect-ratio: 100% !important;
+    --object-position: center !important;
   }
+}
+
+.pswp img {
+  max-width: none;
+  max-height: none;
 }

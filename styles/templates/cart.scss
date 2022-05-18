@@ -1,0 +1,91 @@
+@import '../common';
+@import '../ui/sections';
+@import '../snippets/cart__form';
+@import '../snippets/cart__totals';
+@import '../snippets/discount';
+@import '../snippets/line_item';
+@import '../snippets/pricing';
+
+.cart {
+  max-width: 1200px;
+  margin: auto;
+  padding: 1rem;
+
+  &__title {
+    display: none;
+
+    @include mq($from: tablet-w) {
+      font-size: 2rem;
+      margin: 0.5rem 0 1.5rem;
+      display: block;
+    }
+
+    &.cart--center-title {
+      text-align: center;
+    }
+  }
+
+  &__sidebar {
+    background-color: lighten($color-tertiary, 20%);
+    margin: 0 -1rem;
+    text-align: center;
+
+    @include mq($from: tablet-w) {
+      background-color: transparent;
+      margin: 0;
+    }
+  }
+
+  &__sidebar-content {
+    background-color: transparent;
+    display: inline-block;
+    max-width: 400px;
+    padding: 1rem;
+    width: 100%;
+
+    @include mq($from: tablet-w) {
+      background-color: lighten($color-tertiary, 20%);
+      padding: 1.5rem;
+      margin: 0 auto;
+      max-width: 385px;
+    }
+  }
+
+  .delivery-amount {
+    max-width: auto;
+
+    @include mq($from: tablet-w) {
+      max-width: 385px;
+    }
+  }
+
+  &__continue {
+    font-size: 0.75rem;
+    text-decoration: none;
+  }
+
+  &__error {
+    font-size: 0.75rem;
+    text-decoration: none;
+    pointer-events: none;
+  }
+
+  &__empty {
+    text-align: center;
+  }
+
+  &__empty-message {
+    text-transform: capitalize;
+  }
+
+  &__empty-button {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.8125rem 0.625rem;
+
+    @include mq($from: tablet-w) {
+      font-size: 1rem;
+      padding: 1.125rem 0.9375rem;
+    }
+  }
+}

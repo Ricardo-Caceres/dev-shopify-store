@@ -1,0 +1,50 @@
+<div class="product-info sticky-atc__target">
+  <div class="product-breadcrumb--desktop">
+    {%- render 'breadcrumbs', aria_label: 'primary breadcrumb' -%}
+  </div>
+  {%- assign servings = product.metafields.wildfox.servings | default: product.metafields.wildfox.product_set.servings -%}
+  {%- unless servings == blank -%}
+    <div class="product-info__servings">
+      {{ 'products.bundle.serves' | prepend: lang_var | t: servings: servings }}
+    </div>
+  {%- endunless -%}
+  <div class="product-info__title">
+    <h1>{{ product.title }}</h1>
+    {%- if product.metafields.wildfox.product_sub -%}
+      <small class="product-info__subtitle">{{ product.metafields.wildfox.product_sub }}</small>
+    {%- endif -%}
+  </div>
+  <div class="product-info__rating">
+    <product-rating @show-reviews="scrollToReviews" :product="product"></product-rating>
+  </div>
+  {%- render 'vue-product__package' -%}
+  <div class="product-info__footer">
+    <div class="product-info__bundle">
+      {%- render 'product__bundle' with product.metafields.wildfox as product_meta -%}
+    </div>
+    <product-form
+      class="product-info__form"
+      :product="product"
+      v-cloak
+      inline-template
+    >
+      {%- render 'form--product' -%}
+    </product-form>
+    <favorites
+      class="product-info__favorites"
+      :handle="product.handle"
+      :btn-only="true"
+      inline-template
+      v-cloak
+    >
+      {% render 'vue-favorites' %}
+    </favorites>
+    <a
+      v-if="product.variable_weight"
+      class="product-info__variable-weight"
+      @click="openVariableWeight('accordion_variable_weight')"
+    >
+      {{ 'products.product.variable_weight_call_out' | t }}
+    </a>
+  </div>
+</div>

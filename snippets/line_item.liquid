@@ -1,0 +1,112 @@
+{%- comment -%}
+
+Line item renderer.
+Must be included in a table.
+
+Objects Referenced:
+ • line_item https://help.shopify.com/en/themes/liquid/objects/line_item
+
+{%- endcomment -%}
+
+{%- liquid
+assign min_weight = line_item.product.metafields.wildfox.min_weight
+assign max_weight = line_item.product.metafields.wildfox.max_weight
+assign weight_unit = line_item.product.metafields.wildfox.weight_unit | default: 'KG'
+assign quantity_units_pieces = line_item.product.metafields.wildfox.quantity_units_pieces
+assign net_weight = line_item.variant.metafields.wildfox.net_weight
+
+if net_weight != blank
+  assign product_weight = net_weight
+elsif min_weight != blank and max_weight != blank
+  assign product_weight = product_weight | append: min_weight | append: ' - ' | append: max_weight
+else
+  assign product_weight = product_weight | append: min_weight | append: max_weight
+endif
+
+assign line_item_classes = 'line-item' | split: ' '
+if line_item.original_price > line_item.final_price
+  assign line_item_classes = 'price--sale' | concat: line_item_classes
+else
+  assign line_item_classes = 'price--regular' | concat: line_item_classes
+endif
+-%}
+
+<div class="{{ line_item_classes | reverse | join: ' ' }}">
+  <div class="line-item__image">
+    <a href="{{ line_item.url }}" title="{{ line_item.title }}">
+      {% if line_item.image %}
+        {% render 'image--responsive' with line_item.image as image, max_size: settings.line_item_image_max %}
+      {% else %}
+        {{ line_item.product.id | modulo: 6 | plus: 1 | prepend: 'product-' | placeholder_svg_tag }}
+      {% endif %}
+    </a>
+  </div>
+
+  <div class="line-item__info">
+    <h2 class="line-item__title"><a href="{{ line_item.url }}">{{ line_item.product.title }}</a></h2>
+    {% if product_weight != blank %}
+      {%- assign product_weight = product_weight | append: weight_unit -%}
+      <p class="line-item__weight">
+        {%- if net_weight != blank and max_weight == blank -%}
+          {{- 'products.product.approx_weight' | t: approx_weight: product_weight -}}
+        {%- else -%}
+          {{- product_weight -}}
+        {%- endif -%}
+      </p>
+    {% endif %}
+    {% if quantity_units_pieces != blank %}
+      <p class="line-item__pieces">
+        {% assign quantity_plurialization = quantity_units_pieces | split: '-' | last | plus: 0 %}
+        {{ 'products.product.quantity_unit' | t: count: quantity_plurialization, quantity: quantity_units_pieces }}
+      </p>
+    {% endif %}
+    <div class="line-item__price-info">
+      <div class="line-item__price-container">
+        <p class="line-item__price">$0.00</p>
+        <p class="line-item__price-units">
+          {%- liquid
+          if max_weight == blank
+            assign price_per_unit = line_item.price | money_without_currency | divided_by: product_weight
+          else
+            assign price_per_unit = line_item.product.metafields.wildfox.price_per_unit
+          endif
+          -%}
+          {{- price_per_unit | times: 100 | money | append: '/' | append: weight_unit -}}
+        </p>
+      </div>
+      <div class="line-item__quantity">
+        <div class="quantity">
+          {% assign field_id = form_id | append: '-Quantity-' | append: line_item.key %}
+          <label for="{{ field_id }}">{{ 'cart.label.quantity' | t }}</label>
+          <button type="button" class="quantity-button--down js-qty-dec"></button>
+          <input
+            type="number"
+            id="{{ field_id }}"
+            name="updates[{{ line_item.key }}]"
+            value="{{ line_item.quantity }}"
+            min="0"
+            {%- if item.product.metafields.wildfox.max_quantity > 0 %}
+              max="{{ item.product.metafields.wildfox.max_quantity }}"
+            {% endif -%}
+            pattern="[0-9]*"
+          >
+          <button type="button" class="quantity-button--up js-qty-inc"></button>
+        </div>
+      </div>
+    </div>
+    <div class="line-item-actions">
+      <a
+        class="line-item__remove"
+        href="#"
+      >
+        {{ 'cart.general.remove' | t }}
+      </a>
+      <a
+        class="line-item__favourites"
+        href="#"
+      >
+        {{ 'favorite.save' | t }}
+      </a>
+    </div>
+  </div>
+</div>

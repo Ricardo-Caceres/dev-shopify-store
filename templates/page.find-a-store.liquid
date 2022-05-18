@@ -1,51 +1,86 @@
-<div class="store-locator vue-store-finder">
-  <div class="store-search store-locator__search">
-    <form class="store-search__form" @submit.prevent="searchStores">
-      <div class="store-search__main">
-        <div class="store-search__title-wrapper">
-          <h1 class="store-search__title">
-            {{ page.title }}
-          </h1>
-          <button type="button" class="store-search__geolocate store-search__geolocate--mobile" @click="geolocate()">
-            {% include 'icon' with 'geolocation' %}
-          </button>
-        </div>
-        <div class="store-search__form-inputs">
-          <div class="store-search__input-wrapper">
-            <div class="store-search__input-icon">
-              {% include 'icon' with 'bubble' %}
+{%- comment -%}
+
+Default page template.
+
+Documentation: https://help.shopify.com/en/themes/development/templates/page-liquid
+
+Objects Referenced:
+ • page https://help.shopify.com/en/themes/liquid/objects/page
+
+{%- endcomment -%}
+
+<div data-vue="storeLocator">
+  <store-locator
+    :api-key="apiKey"
+    inline-template
+  >
+    <div class="store-locator__wrapper">
+      <div class="store-locator" ref="storeLocator">
+        <div class="store-search store-locator__search">
+          <form class="store-search__form" @submit.prevent="searchStores">
+            <div class="store-search__main">
+              <div class="store-search__title-wrapper">
+                <h1 class="store-search__title">
+                  {{ 'find_a_store.title' | t }}
+                </h1>
+                <button type="button" class="store-search__geolocate store-search__geolocate--mobile" @click="geolocate()">
+                  {% render 'icons' with 'target' as icon %}
+                </button>
+              </div>
+              <div class="store-search__form-inputs">
+                <div class="store-search__input-wrapper">
+                  <div class="store-search__input-icon">
+                    {% render 'icons' with 'bubble' as icon %}
+                  </div>
+                  <input type="text" class="store-search__input" placeholder="{{ 'find_a_store.search_placeholder' | t }}" name="search" v-model.lazy="address">
+                </div>
+                <button type="button" class="store-search__geolocate store-search__geolocate--desktop" @click="geolocate()">
+                    {% render 'icons' with 'target' as icon %}
+                  </button>
+                  <button type="button" class="store-search__distance-button store-search__distance-button--desktop" :class="{ 'is-active': distanceShown }" @click="toggleDistanceDropdown">
+                    <span class="store-search__distance-button-label">{{ 'find_a_store.distance' | t }}</span>
+                    <span v-if="selectedDistance" v-text="selectedDistance.label"></span>
+                    {% render 'icons' with 'chevron-down' as icon %}
+                  </button>
+                <button class="action store-search__submit" type="submit">{{ 'find_a_store.go' | t }}</button>
+              </div>
+
+              <button type="button" class="store-search__distance-button store-search__distance-button--mobile" :class="{ 'is-active': distanceShown }" @click="toggleDistanceDropdown">
+                <span class="store-search__distance-button-label">{{ 'find_a_store.distance' | t }}</span>
+                <span v-if="selectedDistance" v-text="selectedDistance.label"></span>
+                {% render 'icons' with 'chevron-down' as icon %}
+              </button>
             </div>
-            <input type="text" class="store-search__input js-search-input" placeholder="{{ 'find_a_store.search_placeholder' | t }}" name="search" v-model.lazy="address">
-          </div>
-          <button type="button" class="store-search__geolocate store-search__geolocate--desktop" @click="geolocate()">
-              {% include 'icon' with 'geolocation' %}
-            </button>
-            <button type="button" class="store-search__distance-button" @click="openDistance($event)" >
-              ${ selectedLabel }
-              {% include 'icon' with 'down-arrow' %}
-            </button>
-          <button class="store-search__search-button button button--secondary" type="submit">{{ 'find_a_store.go' | t }}</button>
+
+            <div class="store-search__distance" ref="distanceContent">
+              <div class="store-search__distance-content">
+                <div class="store-search__distance-item" v-for="(distance) in distances" :key="distance.value">
+                  <input
+                    type="radio"
+                    :id="`distance__${distance.value}`"
+                    class="store-search__distance-radio"
+                    name="distance"
+                    :value="distance.value"
+                    v-model="position.radius"
+                  />
+                  <label class="store-search__distance-label" :for="`distance__${distance.value}`" v-text="distance.label"></label>
+                </div>
+              </div>
+            </div>
+          </form>
         </div>
 
-        <button class="store-search__map-trigger" @click="toggleMap">
-          <span v-if="mapOpened">Close Map</span>
-          <span v-if="!mapOpened">Open Map</span>
-        </button>
-      </div>
+        {% render 'stores-list' %}
 
-      <div class="store-search__distance">
-        <div class="store-search__distance-content">
-          <div class="store-search__distance-item" v-for="(distance) in distances">
-            <input type="radio" :id="`distance__${distance.value}km`" class="store-search__distance-radio js-filter-radius" name="distance" :value="distance.value" v-model="distanceSelected" />
-            <label class="store-search__distance-label" :for="`distance__${distance.value}km`">${distance.label}</label>
-          </div>
-        </div>
+        <store-map
+          v-if="mapsApi"
+          :stores="stores"
+          :position="position"
+          :maps-api="mapsApi"
+          inline-template
+        >
+          {% render 'store-map' %}
+        </store-map>
       </div>
-    </form>
-  </div>
-  {% include 'stores-list' %}
-
-  <div class="store-locator__map vue-map-wrapper">
-    <div class="store-locator__map-content vue-map"></div>
-  </div>
+  </store-locator>
 </div>

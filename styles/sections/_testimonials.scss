@@ -1,0 +1,45 @@
+.section--testimonials {
+  padding: 0;
+
+  .section__paragraph {
+    font-size: 1rem;
+
+    @include mq($from: laptop) {
+      font-size: 1.5rem;
+    }
+  }
+
+  .slider {
+    height: var(--height, 25rem);
+    max-height: 50rem;
+  }
+
+  .slider__slide-wrapper {
+    margin: auto;
+
+    @include mq($from: tablet) {
+      max-width: 75%;
+    }
+
+    @include mq($from: laptop) {
+      max-width: 50%;
+    }
+  }
+
+  .slider__arrow {
+    color: $color-secondary;
+    fill: $color-secondary;
+
+    &--prev {
+      left: 5%;
+    }
+
+    &--next {
+      right: 5%;
+    }
+  }
+
+  .tns-outer {
+    width: 100%;
+  }
+}

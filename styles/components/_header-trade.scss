@@ -1,0 +1,111 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.header-trade {
+  background-color: $color-secondary;
+  border-bottom: 1px solid $color-primary;
+  text-transform: none;
+  overflow: hidden;
+  transition-timing-function: ease;
+
+  &__content {
+    color: $color-primary;
+    margin: 0 auto;
+    padding: 1.563rem 1.25rem;
+
+    @include mq($from: tablet) {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  &__seperator {
+    margin: 0 1.25rem;
+    width: 1px;
+    background-color: $color-secondary;
+  }
+
+  &__services {
+    display: flex;
+    justify-content: center;
+  }
+
+  &__service {
+    position: relative;
+    flex-basis: 100%;
+    max-width: 8.75rem;
+
+    @include mq($from: tablet) {
+      max-width: 15rem;
+      padding-left: 2.625rem;
+    }
+
+    & + & {
+      margin-left: 2.5rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -1.25rem;
+        display: block;
+        width: 1px;
+        height: 100%;
+        background-color: $color-tertiary;
+      }
+    }
+  }
+
+  &__service-icon {
+    display: block;
+    height: 2rem;
+    width: 2rem;
+
+    @include mq($from: tablet) {
+      top: 0;
+      left: 0;
+      position: absolute;
+    }
+  }
+
+  &__service-text {
+    font-size: 0.875rem;
+    margin: 0 0 0.938rem;
+
+    @include mq($from: tablet) {
+      font-size: 1rem;
+    }
+
+    strong {
+      font-weight: 500;
+    }
+
+    span {
+      text-transform: uppercase;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 1.25rem auto 0;
+
+    @include mq($from: tablet) {
+      margin: 0 0 0 1.875rem;
+    }
+  }
+
+  &__change-zip {
+    width: 100%;
+    max-width: 13.125rem;
+  }
+
+  &__continue {
+    @include buttonReset;
+    font-size: 0.875rem;
+    font-family: $font-body;
+    $font-weight: 300;
+    margin-top: 0.625rem;
+    text-decoration: underline;
+  }
+}

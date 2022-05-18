@@ -1,0 +1,76 @@
+<membership-table
+  inline-template
+  {% if template == "page.membership" %}
+    :class-modifier="'stacked'"
+  {% endif %}
+>
+  {% render 'membership-tiers__table' %}
+</membership-table>
+
+{% schema %}
+  {
+    "name": "Membership Table",
+    "class": "membership-table",
+    "settings": [
+      {
+        "type": "text",
+        "id": "table_title",
+        "label": "Table Title",
+        "default": "Membership Benefits"
+      },
+      {
+        "type": "text",
+        "id": "benefit_title",
+        "label": "Benefit Title",
+        "default": "Benefit"
+      },
+      {
+        "type": "text",
+        "id": "guest_title",
+        "label": "Guest Title",
+        "default": "Guest"
+      },
+      {
+        "type": "text",
+        "id": "member_title",
+        "label": "Member Title",
+        "default": "Wild Fork Unlimited"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "benefit",
+        "name": "Benefit",
+        "settings": [
+          {
+            "type": "text",
+            "id": "benefit",
+            "label": "Benefit"
+          },
+          {
+            "type": "text",
+            "id": "guest_benefit",
+            "label": "Guest Benefit"
+          },
+          {
+            "type": "checkbox",
+            "id": "guest_checkmark",
+            "label": "Guest Checkmark",
+            "default": false
+          },
+          {
+            "type": "text",
+            "id": "member_benefit",
+            "label": "Member Benefit"
+          },
+          {
+            "type": "checkbox",
+            "id": "member_checkmark",
+            "label": "Member Checkmark",
+            "default": false
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

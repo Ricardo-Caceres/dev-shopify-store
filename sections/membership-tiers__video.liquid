@@ -1,0 +1,19 @@
+<div class="membership-video__container">
+  <div class="membership-video__player">
+    <iframe src="https://www.youtube.com/embed/{{- section.settings.video_id -}}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen class="membership-video__source"></iframe>
+  </div>
+</div>
+<hr class="membership-video__break">
+
+{% schema %}
+  {
+    "name": "Membership Video",
+    "settings": [
+      {
+        "type": "text",
+        "id": "video_id",
+        "label": "YouTube Video ID"
+      }
+    ]
+  }
+{% endschema %}

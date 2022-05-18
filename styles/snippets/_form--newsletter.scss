@@ -1,0 +1,9 @@
+.form--newsletter {
+  .form__fields {
+    @include inline-form;
+
+    label { // stylelint-disable-line selector-max-combinators
+      @include visuallyhidden;
+    }
+  }
+}

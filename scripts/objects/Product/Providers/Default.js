@@ -1,27 +1,25 @@
 import axios from 'axios';
-import Factory from '../../Factory';
-import VariantAttributes from '../../Variant/Attributes/Default';
+import variantFactory from '../../Variant/Factory';
 
 /** @constant {string} productsUrl - Base product URL */
-const { productsUrl } = window.theme.routes;
+const { routes: { productsUrl } } = window.theme;
 
 /**
  * Create variant entities
  *
  * @param {Array} variantsData - Array of raw variant data
- * @returns {object[]} Hydrated variant entities
+ * @returns {Promise.<object[]>} Promise to hydrated variant entities
  */
-const createVariants = (variantsData) => {
-  const variantFactory = new Factory(VariantAttributes);
-  return Promise.all(variantsData.map((variantData) => variantFactory.load(variantData)));
-};
+const createVariants = (variantsData) => Promise.all(
+  variantsData.map((variantData) => variantFactory.create(variantData)),
+);
 
 /**
  * Product data provider
  *
  * @param {object} params - Custom parameters
  * @param {string} params.handle - Product handle
- * @returns {Promise} Product data
+ * @returns {Promise.<object>} Promise to product data
  */
 export default ({ handle }) => axios.get(`${productsUrl}/${handle}.js`)
   .then(({ data }) => createVariants(data.variants).then((variants) => ({ ...data, variants })));

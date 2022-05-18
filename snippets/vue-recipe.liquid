@@ -1,0 +1,6 @@
+<a :href="recipe.url" :title="recipe.title" v-if="recipe.image">
+  <div class="product-recipes__slide">
+    <responsive-image :image-data="{ src: recipe.image, width: 1024 }" max-size="1024x1718" crop="center" class="product-recipes__image" wrapper-class="product-recipes__image-container" alt="Image for {{ article.title }}"></responsive-image>
+    <h2 class="product-recipes__title" v-text="recipe.title"></h2>
+  </div>
+</a>
