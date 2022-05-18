@@ -1,18 +1,15 @@
-import DefaultAttributes from './Default';
-
 /**
- * @typedef Attribute
- * @type {Array}
- * @property {string} 0 - attribute name.
- * @property {*} 1 - default value.
+ * @typedef {string} AttributeName - Attribute name
+ * @typedef {Function|*} AttributeDefault - Attribute default value
+ * @typedef {Array.<AttributeName, AttributeDefault>} Attribute - Attribute definition
  */
 
 /**
- * Cart attributes
+ * Custom line item attributes
  *
  * @type {Attribute[]}
  */
-export default DefaultAttributes.concat([
+export default [
   ['max_quantity', (lineItem) => {
     // eslint-disable-next-line no-underscore-dangle
     const maxQuantity = lineItem.properties && parseInt(lineItem.properties._max_quantity, 10);
@@ -26,7 +23,7 @@ export default DefaultAttributes.concat([
   ['net_weight', 0],
   ['quantity_units_pieces', ''],
   ['price_per_unit', 0],
-  ['weight_unit', 'LB'],
+  ['weight_unit', 'KG'],
   ['product_weight', (lineItem) => {
     let weight;
     if (lineItem.net_weight) {
@@ -43,10 +40,10 @@ export default DefaultAttributes.concat([
     if (productSet) {
       try {
         return JSON.parse(productSet);
-      } catch (exception) {
-        window.console.error('Failed to parse line item set');
+      } catch (error) {
+        window.console.warn('Failed to parse line item set', error);
       }
     }
-    return undefined;
+    return null;
   }],
-]);
+];

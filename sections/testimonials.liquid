@@ -1,8 +1,69 @@
-{% include 'section--testimonials' %}
+{%- liquid
+  assign section_classes = 'section section--slider section--testimonials js-scroll-reveal'
+  if section.settings.background_size == 'full_screen'
+    assign section_classes = ' section--fullscreen' | prepend: section_classes
+  endif
+
+  assign section_style = section.settings.background_color | append: ';' | prepend: '--background:'
+  if section.settings.background_size == 'custom'
+    assign section_style = section.settings.background_size_custom | append: 'px;' | prepend: '--height:' | prepend: section_style
+  endif
+-%}
+<div class="{{ section_classes }}" style="{{ section_style }}">
+  {%- if section.settings.background_image_mb -%}
+    {% render 'image--responsive' with section.settings.background_image_mb as image, wrapper_class: 'section__background section__background--mobile' %}
+  {%- endif -%}
+  {%- if section.settings.background_image -%}
+    {% render 'image--responsive' with section.settings.background_image as image, wrapper_class: 'section__background' %}
+  {%- endif -%}
+  <div class="section__content" data-vue="testimonials">
+    <div class="slider"
+      is="tiny-slider"
+      :autoplay="{{ section.settings.autoplay }}"
+      :autoplay-timeout="{{ section.settings.autoplay_speed | times: 1000 }}"
+      :controls="{{ section.settings.slider_arrows }}"
+      {% if section.settings.slider_arrows -%}
+        :controls-container="'{{ section.id | prepend: '#arrows_' }}'"
+      {%- endif %}
+      :items="1"
+      :loop="true"
+      :nav="{{ section.settings.slider_dots }}"
+      {% if section.settings.slider_dots -%}
+        :nav-container="'{{ section.id | prepend: '#dots_' }}'"
+      {%- endif %}
+    >
+      {% for block in section.blocks %}
+        <div class="slider__slide{% if block.settings.light %} slider__slide--light{% endif %}">
+          <div class="slider__slide-wrapper">
+            {%- unless block.settings.icon == 'none' -%}
+              <div class="section__icon" style="--icon-size: {{ block.settings.icon_size }}px;">
+                {%- render 'icons' with block.settings.icon as icon -%}
+              </div>
+            {%- endunless -%}
+            {%- unless block.settings.paragraph == blank -%}
+              <p class="section__paragraph">
+                {{- block.settings.paragraph -}}
+              </p>
+            {%- endunless -%}
+            {% if block.settings.logo %}
+              {%- render 'image--responsive' with block.settings.logo as image, max_size: '320x', wrapper_class: 'section__image' -%}
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  {%- if section.settings.slider_arrows -%}
+    {%- render 'slider__arrows', id: section.id -%}
+  {%- endif -%}
+  {%- if section.settings.slider_dots -%}
+    {%- render 'slider__dots', id: section.id, count: section.blocks.size -%}
+  {%- endif -%}
+</div>
 
 {% schema %}
   {
-    "name": "Testimonial section",
+    "name": "Testimonial",
     "settings": [
       {
         "type": "header",
@@ -11,21 +72,14 @@
       {
         "type": "image_picker",
         "id": "background_image",
-        "label": "Desktop Background Image",
-        "info": "Desktop: Set the desktop background image."
+        "label": "Background Image Desktop",
+        "info": "Desktop: Set slide background colour to transparent for the the image to show."
       },
       {
         "type": "image_picker",
         "id": "background_image_mb",
-        "label": "Mobile Background Image",
-        "info": "Mobile: Set the mobile background image."
-      },
-      {
-        "type": "color",
-        "id": "background_color",
-        "label": "Background Color",
-        "info": "Set the background's color.",
-        "default": "#d22630"
+        "label": "Background Image Mobile",
+        "info": "Mobile: Set slide background colour to transparent for the the image to show."
       },
       {
         "type": "select",
@@ -58,17 +112,9 @@
         "default": 300,
         "info": "Minimum section height."
       },
-      { "type": "checkbox",
-        "id": "light",
-        "label": "Light text",
-        "info": "Check this box to adjust text color for darker backgrounds.",
-        "default": true
-      },
       {
-        "type": "text",
-        "id": "title",
-        "label": "Title",
-        "default": "testimonios"
+        "type": "header",
+        "content": "Slider"
       },
       {
         "type": "range",
@@ -83,25 +129,27 @@
       {
         "type": "checkbox",
         "id": "slider_arrows",
-        "label": "Slider Arrows",
-        "default": true
+        "label": "Slider Arrows"
       },
       {
         "type": "checkbox",
         "id": "slider_dots",
-        "label": "Slider Dots",
-        "default": true
+        "label": "Slider Dots"
+      },
+      {
+        "type": "checkbox",
+        "id": "autoplay",
+        "label": "Enable autoplay"
       },
       {
         "type": "range",
         "id": "autoplay_speed",
-        "min": 0,
-        "max": 9,
-        "step": 3,
+        "min": 1,
+        "max": 5,
+        "step": 1,
         "unit": "s",
         "label": "Autoplay Speed",
-        "default": 0,
-        "info": "Time between slide transitions. Set to 0 to disable autoplay."
+        "default": 3
       }
     ],
     "max_blocks": 12,
@@ -112,19 +160,308 @@
         "settings": [
           {
             "type": "header",
+            "content": "General"
+          },
+          {
+            "type": "image_picker",
+            "id": "background_image",
+            "label": "Background Image Desktop"
+          },
+          {
+            "type": "color",
+            "id": "background_color",
+            "label": "Background Color",
+            "default": "#fff"
+          },
+          {
+            "type": "header",
             "content": "Content"
           },
           {
-            "type": "textarea",
-            "id": "text",
-            "label": "Text",
-            "default": "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Optio facilis sed iste id beatae molestiae dolor, quam laudantium cupiditate aliquam,"
+            "type": "checkbox",
+            "id": "light",
+            "label": "Light text",
+            "info": "Check this box to adjust text color for darker backgrounds."
           },
           {
-            "type": "text",
-            "id": "author",
-            "label": "Author",
-            "default": "Meat.Me"
+            "type": "select",
+            "id": "icon",
+            "label": "Icon",
+            "options": [
+              {
+                "label": "None",
+                "value": "none"
+              },
+              {
+                "label": "Account",
+                "value": "account"
+              },
+              {
+                "label": "Angus Beef",
+                "value": "angus-beef"
+              },
+              {
+                "label": "Arrow Left",
+                "value": "arrow-left"
+              },
+              {
+                "label": "Arrow Right",
+                "value": "arrow-right"
+              },
+              {
+                "label": "Award",
+                "value": "award"
+              },
+              {
+                "label": "Barbecue",
+                "value": "barbecue"
+              },
+              {
+                "label": "Basket",
+                "value": "basket"
+              },
+              {
+                "label": "Book",
+                "value": "book"
+              },
+              {
+                "label": "Cake",
+                "value": "cake"
+              },
+              {
+                "label": "Calories",
+                "value": "calories"
+              },
+              {
+                "label": "Cart",
+                "value": "cart"
+              },
+              {
+                "label": "Chef",
+                "value": "chef"
+              },
+              {
+                "label": "Chevron Down",
+                "value": "chevron-down"
+              },
+              {
+                "label": "Chevron Left",
+                "value": "chevron-left"
+              },
+              {
+                "label": "Chevron Right",
+                "value": "chevron-right"
+              },
+              {
+                "label": "Chevron Up",
+                "value": "chevron-up"
+              },
+              {
+                "label": "Chicken",
+                "value": "chicken"
+              },
+              {
+                "label": "Clock",
+                "value": "clock"
+              },
+              {
+                "label": "Comment",
+                "value": "comment"
+              },
+              {
+                "label": "Dish",
+                "value": "dish"
+              },
+              {
+                "label": "Emu",
+                "value": "emu"
+              },
+              {
+                "label": "Envelope",
+                "value": "envelope"
+              },
+              {
+                "label": "Facebook",
+                "value": "facebook"
+              },
+              {
+                "label": "Filters",
+                "value": "filters"
+              },
+              {
+                "label": "Fish",
+                "value": "fish"
+              },
+              {
+                "label": "Flame Outline",
+                "value": "flame-outline"
+              },
+              {
+                "label": "Flame",
+                "value": "flame"
+              },
+              {
+                "label": "Grass",
+                "value": "grass"
+              },
+              {
+                "label": "Hamburger",
+                "value": "hamburger"
+              },
+              {
+                "label": "Heart Outline",
+                "value": "heart-outline"
+              },
+              {
+                "label": "Heart",
+                "value": "heart"
+              },
+              {
+                "label": "Help",
+                "value": "help"
+              },
+              {
+                "label": "Instagram",
+                "value": "instagram"
+              },
+              {
+                "label": "Knife",
+                "value": "knife"
+              },
+              {
+                "label": "Leaf",
+                "value": "leaf"
+              },
+              {
+                "label": "Location",
+                "value": "location"
+              },
+              {
+                "label": "Mic",
+                "value": "mic"
+              },
+              {
+                "label": "Network",
+                "value": "network"
+              },
+              {
+                "label": "Pin",
+                "value": "pin"
+              },
+              {
+                "label": "Pinterest",
+                "value": "pinterest"
+              },
+              {
+                "label": "Pork",
+                "value": "pork"
+              },
+              {
+                "label": "Pots",
+                "value": "pots"
+              },
+              {
+                "label": "Quote Outline",
+                "value": "quote-outline"
+              },
+              {
+                "label": "Quote",
+                "value": "quote"
+              },
+              {
+                "label": "Sauce",
+                "value": "sauce"
+              },
+              {
+                "label": "Sausage",
+                "value": "sausage"
+              },
+              {
+                "label": "Search",
+                "value": "search"
+              },
+              {
+                "label": "Share",
+                "value": "share"
+              },
+              {
+                "label": "Smoke",
+                "value": "smoke"
+              },
+              {
+                "label": "Steak",
+                "value": "steak"
+              },
+              {
+                "label": "Stove",
+                "value": "stove"
+              },
+              {
+                "label": "Table",
+                "value": "table"
+              },
+              {
+                "label": "Target",
+                "value": "target"
+              },
+              {
+                "label": "Thumbs Up",
+                "value": "thumbs-up"
+              },
+              {
+                "label": "Truck",
+                "value": "truck"
+              },
+              {
+                "label": "Twitter",
+                "value": "twitter"
+              },
+              {
+                "label": "Usda Prime",
+                "value": "usda-prime"
+              },
+              {
+                "label": "Utensil",
+                "value": "utensil"
+              },
+              {
+                "label": "Utensils",
+                "value": "utensils"
+              },
+              {
+                "label": "Video",
+                "value": "video"
+              },
+              {
+                "label": "X",
+                "value": "x"
+              },
+              {
+                "label": "Youtube",
+                "value": "youtube"
+              }
+            ]
+          },
+          {
+            "type": "range",
+            "id": "icon_size",
+            "min": 30,
+            "max": 72,
+            "step": 6,
+            "unit": "px",
+            "label": "Icon Size",
+            "default": 36
+          },
+          {
+            "type": "textarea",
+            "id": "paragraph",
+            "label": "Text",
+            "default": "BACON IPSUM DOLOR AMET TAIL TONGUE TRI-TIP PASTRAMI, MEATLOAF BUFFALO CORNED BEEF DONER HAM VENISON BACON HAM HOCK PORK."
+          },
+          {
+            "type": "image_picker",
+            "id": "logo",
+            "label": "Logo"
           }
         ]
       }
@@ -145,6 +482,7 @@
             "type": "slide"
           }
         ]
+
       }
     ]
   }

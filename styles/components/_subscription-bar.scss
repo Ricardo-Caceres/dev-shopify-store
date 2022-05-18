@@ -1,0 +1,68 @@
+@import '../common'; /* stylelint-disable scss/partial-no-import */
+
+// parent shows only in laptop so no mobile styles.
+
+.subscription-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 20px;
+  font-family: $font-heading;
+  font-weight: 700;
+  background-color: $color-accent-prime;
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    right: 175px;
+    bottom: -12px;
+    width: 0;
+    height: 0;
+    border-width: 14px 10.5px 0;
+    border-style: solid;
+    border-color: $color-accent-prime transparent transparent transparent;
+    transition: opacity $transition, visibility $transition;
+  }
+
+  &.subscription-bar--logged-out {
+    &::before {
+      right: 140px;
+    }
+  }
+
+  &__link {
+    @include buttonReset;
+    color: $color-quinary;
+    font-weight: 300;
+    font-family: $font-body;
+    font-size: 0.875rem;
+    text-decoration: underline;
+
+    &:hover,
+    &:active,
+    &:focus {
+      color: $color-quinary;
+    }
+  }
+
+  &__close {
+    @include buttonReset;
+    width: 25px;
+    height: 25px;
+    margin-left: 0.5rem;
+    fill: $color-quinary;
+  }
+
+  &--hidden {
+    display: none;
+  }
+
+  &--gap {
+    &-left {
+      margin-left: 15px;
+    }
+  }
+}

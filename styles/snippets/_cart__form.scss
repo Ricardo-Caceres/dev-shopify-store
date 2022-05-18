@@ -1,0 +1,30 @@
+.form--cart {
+  display: grid;
+  grid-gap: 1rem;
+  margin: 1rem 0;
+
+  @include mq($from: tablet-w) {
+    grid-gap: 1rem;
+    grid-template-columns: 3fr 2fr;
+  }
+}
+
+.cart__items {} /* stylelint-disable-line block-no-empty */
+
+.cart__note {} /* stylelint-disable-line block-no-empty */
+
+.cart__sidebar {} /* stylelint-disable-line block-no-empty */
+
+.cart__actions {
+  text-align: center;
+
+  .action {
+    display: block;
+    margin: 1em 0;
+    width: 100%;
+  }
+}
+
+.cart__subscription-error {
+  margin: 1em 0;
+}

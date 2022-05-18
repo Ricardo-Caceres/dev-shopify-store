@@ -51,6 +51,7 @@ export default ({
         return facets;
       }, [],
     ),
+    clickAnalytics: true,
     indexName: getProductIndexName(sortBy),
     hitsPerPage: limit,
     page: page - 1,
@@ -59,11 +60,14 @@ export default ({
   const filter = productHandles.length ? productHandles : handle;
 
   return loader(filter, options)
-    .then(({
-      hits, facets, nbHits,
-    }) => createProducts(normalizeData(hits)).then((products) => ({
-      products,
-      facets: populateFacets(facets, allFacets),
-      products_count: nbHits,
-    })));
+    .then((
+      queryData,
+    ) => {
+      queryData.index = getProductIndexName(sortBy);
+      return createProducts(normalizeData(queryData)).then((products) => ({
+        products,
+        facets: populateFacets(queryData.facets, allFacets),
+        products_count: queryData.nbHits,
+      }));
+    });
 };

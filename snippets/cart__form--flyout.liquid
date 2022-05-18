@@ -1,0 +1,33 @@
+{%- comment -%}
+
+Cart form.
+
+Documentation: https://help.shopify.com/en/themes/development/templates/cart-liquid
+
+Objects Referenced:
+ • cart https://help.shopify.com/en/themes/liquid/objects/cart
+
+{%- endcomment -%}
+
+{%- assign form_id = 'Cart' -%}
+{%- assign form_class = 'form form--cart form--cart-flyout' -%}
+
+<form class="{{ form_class }}" id="{{ form_id }}" action="{{ routes.cart_url }}" method="post">
+  <div class="cart__items">
+    <div
+        v-if="true"
+        v-cloak
+        is="line-item"
+        v-for="(item, index) in cart.items"
+        :key="item.key"
+        :line-item="item"
+        @update-item="updateItem(index, $event)"
+        inline-template
+    >
+      {% render 'vue-line-item--flyout' %}
+    </div>
+    <div v-else>
+      {% render 'line_item--flyout' for cart.items as line_item %}
+    </div>
+  </div>
+</form>

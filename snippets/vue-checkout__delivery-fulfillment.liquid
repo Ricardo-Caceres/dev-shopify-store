@@ -3,8 +3,8 @@
     <h2>Entregar a</h2>
     <div class="spinner" v-if="busy"></div>
     <div v-else>
-      <div class="fulfillment__addresses-customer" v-show="!showAddressForm">
-        <div class="fulfillment__addresses-list">
+      <div class="checkout-fulfillment__addresses-customer" v-show="!showAddressForm">
+        <div class="checkout-fulfillment__addresses-list">
           <delivery-address
             v-for="address in loadedAddresses"
             :key="address.id"
@@ -12,140 +12,140 @@
             @select-address="pickAddress"
           ></delivery-address>
         </div>
-        <div class="fulfillment__addresses-button" v-if="loadedAddresses.length < addresses.length">
+        <div class="checkout-fulfillment__addresses-button" v-if="loadedAddresses.length < addresses.length">
+          {% comment %} Add to locales {% endcomment %}
           <button
-            class="btn btn__primary"
+            class="action action--secondary action--secondary--ghost"
             type="button"
             @click="addressesToShow += 3"
           >Cargar más direcciones</button>
         </div>
-        <div class="fulfillment__addresses-button">
+        <div class="checkout-fulfillment__addresses-button">
           <button
-            class="btn btn__feature"
+            class="action action--secondary action--secondary--ghost"
             type="button"
             @click="showAddressForm = true"
           >Agregar nueva dirección</button>
         </div>
       </div>
-      <div class="fulfillment__addresses-new" v-show="showAddressForm">
-        <div class="shipping-address-form">
-          <div class="shipping-address-form__wrapper">
-            <form-input
-              :id="'ShippingFirstName'"
-              :label="'Nombre'"
-              :validation="$v.address.firstName"
-              v-model.trim.lazy="$v.address.firstName.$model"
-            />
-            <form-input
-              :id="'ShippingLastName'"
-              :label="'Apellido'"
-              :validation="$v.address.lastName"
-              v-model.trim.lazy="$v.address.lastName.$model"
-            />
-            <form-input
-              v-if="!customer"
-              :type="'email'"
-              :id="'ShippingEmail'"
-              :label="'Correo electrónico'"
-              :validation="$v.address.email"
-              :messages="{ format: 'El correo electrónico no es válido' }"
-              v-model.trim.lazy="$v.address.email.$model"
-            />
-            <form-input
-              :id="'ShippingAddress1'"
-              :label="'Calle, número interior y exterior'"
-              :validation="$v.address.address1"
-              v-model.trim.lazy="$v.address.address1.$model"
-            />
-            <form-input
-              :id="'ShippingAddress2'"
-              :label="'Colonia'"
-              :validation="$v.address.address2"
-              v-model.trim.lazy="$v.address.address2.$model"
-            />
-            <form-input
-              :id="'ShippingCity'"
-              :label="'Ciudad'"
-              :validation="$v.address.city"
-              v-model.trim.lazy="$v.address.city.$model"
-            />
-            <form-select
-              :options="[{ label: 'Mexico', value: 'MX' }]"
-              :id="'ShippingCountry'"
-              :label="'País'"
-              :validation="$v.address.country"
-              v-model.trim.lazy="$v.address.country.$model"
-            />
-            <form-select
-              :options="[
-                { label: 'Aguascalientes', value: 'AGS' },
-                { label: 'Baja California', value: 'BC' },
-                { label: 'Baja California Sur', value: 'BCS' },
-                { label: 'Campeche', value: 'CAMP' },
-                { label: 'Chiapas', value: 'CHIS' },
-                { label: 'Chihuahua', value: 'CHIH' },
-                { label: 'Ciudad de México', value: 'DF' },
-                { label: 'Coahuila de Zaragoza', value: 'COAH' },
-                { label: 'Colima', value: 'COL' },
-                { label: 'Durango', value: 'DGO' },
-                { label: 'Estado de Guerrero', value: 'GRO' },
-                { label: 'Estado de Hidalgo', value: 'HGO' },
-                { label: 'Estado de México', value: 'MEX' },
-                { label: 'Guanajuato', value: 'GTO' },
-                { label: 'Jalisco', value: 'JAL' },
-                { label: 'Michoacán', value: 'MICH' },
-                { label: 'Morelos', value: 'MOR' },
-                { label: 'Nayarit', value: 'NAY' },
-                { label: 'Nuevo León', value: 'NL' },
-                { label: 'Oaxaca', value: 'OAX' },
-                { label: 'Puebla', value: 'PUE' },
-                { label: 'Querétaro', value: 'QRO' },
-                { label: 'Quintana Roo', value: 'Q ROO' },
-                { label: 'San Luis Potosí', value: 'SLP' },
-                { label: 'Sinaloa', value: 'SIN' },
-                { label: 'Sonora', value: 'SON' },
-                { label: 'Tabasco', value: 'TAB' },
-                { label: 'Tamaulipas', value: 'TAMPS' },
-                { label: 'Tlaxcala', value: 'TLAX' },
-                { label: 'Veracruz', value: 'VER' },
-                { label: 'Yucatán', value: 'YUC' },
-                { label: 'Zacatecas', value: 'ZAC' },
-              ]"
-              :id="'ShippingProvince'"
-              :label="'Estado'"
-              :validation="$v.address.province"
-              v-model.trim.lazy="$v.address.province.$model"
-            />
-            <form-input
-              :id="'ShippingZip'"
-              :label="'Código postal'"
-              :validation="$v.address.zip"
-              :messages="{ format: 'El código postal no es válido' }"
-              v-model.trim.lazy="$v.address.zip.$model"
-            />
-            <form-input
-              :type="'tel'"
-              :id="'ShippingPhone'"
-              :label="'Número telefónico'"
-              :validation="$v.address.phone"
-              :messages="{ format: 'El número de teléfono no es válido' }"
-              :maxlength="12"
-              v-model.trim.lazy="$v.address.phone.$model"
-            />
+      <div class="checkout-fulfillment__addresses-new" v-show="showAddressForm">
+        <div id="CheckoutNewAddress" class="form form--delivery-address">
+          <form-input
+            v-if="!customer.id"
+            :type="'email'"
+            :id="'ShippingEmail'"
+            :label="'Correo electrónico'"
+            :validation="$v.address.email"
+            :messages="{ format: 'El correo electrónico no es válido' }"
+            v-model.trim.lazy="$v.address.email.$model"
+          />
+          <form-input
+            :id="'ShippingFirstName'"
+            :label="'Nombre'"
+            :validation="$v.address.firstName"
+            v-model.trim.lazy="$v.address.firstName.$model"
+          />
+          <form-input
+            :id="'ShippingLastName'"
+            :label="'Apellido'"
+            :validation="$v.address.lastName"
+            v-model.trim.lazy="$v.address.lastName.$model"
+          />
+          <form-input
+            :id="'ShippingAddress1'"
+            :label="'Calle, número interior y exterior'"
+            :validation="$v.address.address1"
+            v-model.trim.lazy="$v.address.address1.$model"
+          />
+          <form-input
+            :id="'ShippingAddress2'"
+            :label="'Colonia'"
+            :validation="$v.address.address2"
+            v-model.trim.lazy="$v.address.address2.$model"
+          />
+          <form-input
+            :id="'ShippingCity'"
+            :label="'Ciudad'"
+            :validation="$v.address.city"
+            v-model.trim.lazy="$v.address.city.$model"
+          />
+          <form-select
+            :options="[{ label: 'Mexico', value: 'MX' }]"
+            :id="'ShippingCountry'"
+            :label="'País'"
+            :validation="$v.address.country"
+            v-model.trim.lazy="$v.address.country.$model"
+          />
+          <form-select
+            :options="[
+              { label: 'Aguascalientes', value: 'AGS' },
+              { label: 'Baja California', value: 'BC' },
+              { label: 'Baja California Sur', value: 'BCS' },
+              { label: 'Campeche', value: 'CAMP' },
+              { label: 'Chiapas', value: 'CHIS' },
+              { label: 'Chihuahua', value: 'CHIH' },
+              { label: 'Ciudad de México', value: 'DF' },
+              { label: 'Coahuila de Zaragoza', value: 'COAH' },
+              { label: 'Colima', value: 'COL' },
+              { label: 'Durango', value: 'DGO' },
+              { label: 'Estado de Guerrero', value: 'GRO' },
+              { label: 'Estado de Hidalgo', value: 'HGO' },
+              { label: 'Estado de México', value: 'MEX' },
+              { label: 'Guanajuato', value: 'GTO' },
+              { label: 'Jalisco', value: 'JAL' },
+              { label: 'Michoacán', value: 'MICH' },
+              { label: 'Morelos', value: 'MOR' },
+              { label: 'Nayarit', value: 'NAY' },
+              { label: 'Nuevo León', value: 'NL' },
+              { label: 'Oaxaca', value: 'OAX' },
+              { label: 'Puebla', value: 'PUE' },
+              { label: 'Querétaro', value: 'QRO' },
+              { label: 'Quintana Roo', value: 'Q ROO' },
+              { label: 'San Luis Potosí', value: 'SLP' },
+              { label: 'Sinaloa', value: 'SIN' },
+              { label: 'Sonora', value: 'SON' },
+              { label: 'Tabasco', value: 'TAB' },
+              { label: 'Tamaulipas', value: 'TAMPS' },
+              { label: 'Tlaxcala', value: 'TLAX' },
+              { label: 'Veracruz', value: 'VER' },
+              { label: 'Yucatán', value: 'YUC' },
+              { label: 'Zacatecas', value: 'ZAC' },
+            ]"
+            :id="'ShippingProvince'"
+            :label="'Estado'"
+            :validation="$v.address.province"
+            v-model.trim.lazy="$v.address.province.$model"
+          />
+          <form-input
+            :id="'ShippingZip'"
+            :label="'Código postal'"
+            :validation="$v.address.zip"
+            :messages="{ format: 'El código postal no es válido' }"
+            v-model.trim.lazy="$v.address.zip.$model"
+          />
+          <form-input
+            :type="'tel'"
+            :id="'ShippingPhone'"
+            :label="'Número telefónico'"
+            :validation="$v.address.phone"
+            :messages="{ format: 'El número de teléfono no es válido' }"
+            :maxlength="14"
+            v-model.trim.lazy="$v.address.phone.$model"
+          />
+          <div class="form__actions">
+            <button
+              class="action action--submit action--primary"
+              type="button"
+              @click="saveAddress"
+            >Ingresar dirección</button>
+            <button
+              class="action action--cancel action--secondary action--secondary--ghost"
+              type="button"
+              v-if="customer.id"
+              @click="showAddressForm = false"
+            >Cancelar</button>
           </div>
-          <button
-            class="btn btn--submit btn__primary"
-            :class="{ 'btn--disabled' : $v.$invalid }"
-            type="button"
-            @click="saveAddress"
-          >Ingresar dirección</button>
         </div>
-        <button
-          class="btn btn--cancel btn__primary btn__primary--ghost"
-          type="button"
-          v-if="customer"
-          @click="showAddressForm = false"
-        >Cancelar</button>
       </div>
     </div>
   </div>

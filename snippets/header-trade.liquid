@@ -1,0 +1,40 @@
+<div class="header-trade__content" ref="headerTradeContent">
+  <div class="header-trade__services">
+    <div class="header-trade__service header-trade__service--delivery">
+      <i class="header-trade__service-icon">
+        {% render 'icons' with 'truck' as icon %}
+      </i>
+      <p v-if="servingStore && servingStore.is_delivery_available" class="header-trade__service-text">
+        {{- 'layout.header.store_locator.delivery_available_html' | t -}}
+      </p>
+      <p v-else class="header-trade__service-text">
+        {{- 'layout.header.store_locator.delivery_unavailable_html' | t -}}
+      </p>
+    </div>
+
+    <div class="header-trade__service header-trade__service--pickup" v-if="servingStore && notMFC">
+      <i class="header-trade__service-icon">
+        {% render 'icons' with 'pin' as icon %}
+      </i>
+      <p
+        v-if="servingStore && servingStore.is_pickup_available"
+        class="header-trade__service-text"
+        v-html="this.$t('header.trade.pickup_available', [this.storeName])">
+      </p>
+      <p
+        v-else
+        class="header-trade__service-text"
+        v-html="this.$t('header.trade.pickup_unavailable', [this.storeName])">
+      </p>
+    </div>
+  </div>
+
+  <div class="header-trade__actions">
+    <button @click="openTradeModal" class="header-trade__change-zip action action-primary">
+      {{- 'layout.header.store_locator.change_zip' | t -}}
+    </button>
+    <button @click="toggleLocationSelector" class="header-trade__continue">
+      {{- 'layout.header.store_locator.continue' | t -}}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<script type="x-template" id="account-link">
+  <li class="account-nav__item">
+    <a
+      class="account-nav__link"
+      :class="{ 'account-nav__link--active': isActive }"
+      :href="url"
+      @click.prevent="$emit('input', sectionId)"
+    >
+      <slot></slot>
+    </a>
+  </li>
+</script>

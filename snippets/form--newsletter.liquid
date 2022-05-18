@@ -1,20 +1,34 @@
 {%- comment -%}
-	Newsletter Signup
 
-	This form collects an email address that gets added to the list of customers in the CMS.
-	Note: when the customer is created, they will not have a customer account by default
+Newsletter subscription form.
+
+Documentation: https://help.shopify.com/en/themes/liquid/tags/theme-tags#customer
+
+Objects Referenced:
+ • form https://help.shopify.com/en/themes/liquid/objects/form
+
 {%- endcomment -%}
 
-<section class="newsletter">
+{%- assign form_id = form_id | default: 'NewsletterForm' -%}
+{%- assign form_class = form_class | prepend: 'form form--newsletter ' -%}
 
-  {% include 'icon' with 'letter' %}
-  <h2 class="newsletter__title">{{ 'general.newsletter_form.title' | t }}</h2>
-
-  {% if customer.accepts_marketing %}
-    <p>{{ 'general.newsletter_form.success' | t }}</p>
-  {% else %}
-    <p class="newsletter__text">{{ 'general.newsletter_form.text' | t }}</p>
-    <div class="klaviyo-form-{{ section.settings.klaviyo_newsletter_id }}">
-    </div>
-  {% endif %}
-</section>
+{% form 'customer', id: form_id, class: form_class, novalidate: 'novalidate' %}
+  {% render 'form__status' with form as form, form_id: form_id %}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  {% assign field_id = form_id | append: '-email' %}
+  <label for="{{ field_id }}">{{ 'general.newsletter_form.email_placeholder' | t }}</label>
+  <input
+    type="email"
+    name="contact[email]"
+    id="{{ field_id }}"
+    value="{% if customer %}{{ customer.email }}{% endif %}"
+    placeholder="{{ 'general.newsletter_form.email_placeholder' | t }}"
+    aria-label="{{ 'general.newsletter_form.email_placeholder' | t }}"
+    autocapitalize="off"
+    required
+  >
+  <button type="submit" name="commit" id="{{ form_id }}-Commit" class="action">
+    <span class="newsletter-button--mobile">{{- 'general.newsletter_form.submit' | t -}}</span>
+    <span class="newsletter-button--desktop">{{- 'general.newsletter_form.submit_desktop' | t -}}</span>
+  </button>
+{% endform %}

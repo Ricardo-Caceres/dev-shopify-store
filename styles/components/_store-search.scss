@@ -1,0 +1,247 @@
+@import '../common'; /* stylelint-disable scss/partial-no-import */
+
+.store-search__main {
+  @include mq($from: tablet-w) {
+    display: flex;
+    border-top: 1px solid $color-tertiary;
+    border-bottom: 1px solid $color-tertiary;
+    padding: 1.25em;
+  }
+}
+
+.store-search__title-wrapper {
+  display: flex;
+
+  @include mq($until: tablet-w) {
+    border-bottom: 1px solid $color-tertiary;
+    align-items: center;
+    justify-content: center;
+    padding: 0.625rem;
+  }
+
+  @include mq($from: tablet-w) {
+    align-items: flex-end;
+    padding: 0;
+    margin-right: 20px;
+  }
+}
+
+.store-search__title {
+  font-size: 1.125em;
+  margin: 0;
+
+  @include mq($from: tablet-w) {
+    font-size: 1.5rem;
+  }
+}
+
+.store-search__geolocate {
+  @include buttonReset;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 2rem;
+  width: 2rem;
+
+  @include mq($from: tablet-w) {
+    height: 2.75rem;
+    width: 2.75rem;
+  }
+
+  svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  &--mobile {
+    margin-left: 15px;
+
+    @include mq($from: tablet-w) {
+      display: none;
+    }
+  }
+
+  &--desktop {
+    border: 1px solid $color-primary;
+    margin-right: 0.938rem;
+
+    @include mq($until: tablet-w) {
+      display: none;
+    }
+
+    &:hover {
+      border-color: $color-primary;
+    }
+  }
+}
+
+.store-search__form-inputs {
+  display: flex;
+  align-items: flex-end;
+  flex-grow: 1;
+  width: 100%;
+
+  @include mq($until: tablet-w) {
+    margin: 0.938rem 0;
+    padding: 0 1rem;
+  }
+
+  @include mq($from: tablet-w) {
+    width: auto;
+  }
+}
+
+.store-search__input-wrapper {
+  position: relative;
+  display: flex;
+  flex-grow: 1;
+  align-items: flex-end;
+  border-bottom: 1px solid $color-primary;
+
+  @include mq($from: tablet-w) {
+    margin-right: 0.938rem;
+    max-width: 350px;
+  }
+}
+
+.store-search__input-icon {
+  margin-right: 15px;
+
+  @include mq($until: tablet-w) {
+    display: none;
+  }
+
+  path {
+    stroke: $color-primary;
+  }
+}
+
+.store-search__input {
+  border: none;
+  width: 100%;
+
+  @include mq($from: tablet-w) {
+    max-width: 300px;
+  }
+}
+
+.store-search__distance-button {
+  @include buttonReset;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 0.875rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  align-self: flex-end;
+  flex-shrink: 0;
+  font-weight: 700;
+
+  &--mobile {
+    margin: 1.25rem auto 0;
+
+    @include mq($from: tablet-w) {
+      display: none;
+    }
+  }
+
+  &--desktop {
+    margin-right: 15px;
+
+    @include mq($until: tablet-w) {
+      display: none;
+    }
+  }
+
+  svg {
+    height: 20px;
+    width: 20px;
+  }
+
+  path {
+    stroke: $color-primary;
+  }
+
+  &.is-active {
+    svg {
+      transform: rotateZ(180deg);
+    }
+  }
+}
+
+.store-search__distance-button-label {
+  margin-right: 0.75rem;
+  font-family: $font-heading;
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+
+.store-search__submit {
+  font-size: 0.875rem;
+  height: 2.75rem;
+  min-height: 0;
+
+  @include mq($until: tablet-w) {
+    min-width: 0;
+  }
+}
+
+.store-search__distance {
+  height: 0;
+  overflow: hidden;
+  transition: height $transition;
+}
+
+.store-search__distance-content {
+  border-bottom: 1px solid $color-tertiary;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 15px;
+  width: 100%;
+}
+
+.store-search__distance-item {
+  display: flex;
+  align-items: center;
+
+  @include mq($until: tablet) {
+    margin: 10px 15px;
+  }
+
+  @include mq($from: tablet) {
+    margin: 0 15px;
+  }
+
+  input {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    margin: 0 8px 2px 0;
+
+    &:checked {
+      &::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        display: block;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        background: $color-primary;
+      }
+    }
+  }
+
+  input,
+  label {
+    cursor: pointer;
+  }
+}

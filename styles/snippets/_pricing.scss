@@ -1,18 +1,70 @@
-.price--same {
-  .pricing__label--varies {
-    display: none;
+/* stylelint-disable selector-max-class */
+/* stylelint-disable selector-max-combinators */
+
+.price {
+  font-weight: 500;
+
+  &--regular {
+    .price--compare-at,
+    .price__label--sale {
+      display: none;
+    }
+  }
+
+  &--bold {
+    font-weight: 700;
+  }
+
+  &--sale {
+    .price__label--regular {
+      display: none;
+    }
   }
 }
 
-.price--regular {
-  .price--compare-at,
-  .price__label--sale {
-    display: none;
+.price__label {
+  @include visuallyhidden;
+}
+
+.price__value {
+  display: block;
+  font-size: 1.3125rem;
+
+  .price--sale .price--final & {
+    color: $color-secondary;
+  }
+
+  .price--compare-at & {
+    text-decoration: line-through;
+  }
+
+  .price--per-unit & {
+    font-size: 1rem;
+
+    @include mq($from: tablet-w) {
+      display: inline;
+    }
+
+    &::before {
+      content: '(';
+    }
+
+    &::after {
+      content: ')';
+    }
   }
 }
 
-.price--sale {
-  .price__label--regular {
-    display: none;
+.price__units {
+  display: block;
+
+  .price--per-unit & {
+    @include mq($from: tablet-w) {
+      display: inline;
+
+      &::after {
+        content: ' | ';
+      }
+    }
   }
 }

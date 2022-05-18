@@ -1,0 +1,16 @@
+<div class="subscription-info" v-if="isOpen">
+  <button
+    class="subscription-info__close"
+    @click="toggle"
+  >
+    {%- render 'icons' with 'x' as icon -%}
+  </button>
+  <p class="subscription-info__text"><span>Get free delivery on all orders with Wild Fork Unlimited Membership.</span></p>
+  <button
+    class="button subscription-info__button"
+    type="button"
+    v-custom-trigger="'open-subscription-modal'"
+  >
+    Upgrade to Wild Fork Unlimited
+  </button>
+</div>

@@ -1,89 +1,91 @@
-<div class="checkout__customer-wrapper">
-  {% form 'create_customer', ref: "subscribe" %}
-    <p class="errors" v-if="message && currentTab == messageOrigin" v-text="message"></p>
-    <div class="input-group">
-      <input type="text"
-        name="customer[first_name]"
-        id="first_name"
-        {% if template contains 'register' %}autofocus{% endif %}
-        class="text-input js-open-focus"
-        required />
-      <label for="first_name">{{ 'customer.register.first_name' | prepend: lang_var | t }}</label>
-    </div>
-    <div class="input-group">
-      <input type="text"
-        name="customer[last_name]"
-        id="last_name"
-        class="text-input"
-        required />
-      <label for="last_name">{{ 'customer.register.last_name' | prepend: lang_var | t }}</label>
-    </div>
-    <div class="input-group">
-      <input type="text"
-        name="customer[note][zip]"
-        id="zip"
-        class="text-input"
-        maxlength="5"
-        pattern="[0-9]{5}"
-        required />
-      <label for="zip">{{ 'customer.register.zip' | t }}</label>
-    </div>
-    <div class="input-group">
-      <input type="email"
-        name="customer[email]"
-        id="register_email"
-        class="text-input{% if form.errors contains 'email' and template contains 'register' %} input-error{% endif %}"
-        spellcheck="false"
-        autocomplete="off"
-        autocapitalize="off"
-        required />
-      <label for="register_email">{{ 'customer.register.email' | prepend: lang_var | t }}</label>
-    </div>
-    <div class="input-group">
-      <input type="password"
-        name="customer[password]"
-        id="register_password"
-        class="text-input{% if form.errors contains 'password' and template contains 'register' %} input-error{% endif %}"
-        minlength="6"
-        maxlength="50"
-        required />
-      <label for="register_password">{{ 'customer.register.password' | prepend: lang_var | t }}</label>
-    </div>
-    <div class="input-group">
-      <input type="password"
-        name="customer[password_confirmation]"
-        id="confirm_password"
-        class="text-input{% if form.errors contains 'password' and template contains 'register' %} input-error{% endif %}"
-        minlength="6"
-        maxlength="50"
-        required />
-      <label for="confirm_password">{{ 'customer.register.password_confirm' | prepend: lang_var | t }}</label>
-    </div>
-    <input type="hidden" id="customer-language" name="customer[tags][]" value="lang_{{ lang_var }}">
+{%- assign form_id = 'CheckoutRegister' -%}
+{%- assign form_class = 'form form--create-customer ' -%}
+{% form 'create_customer', id: form_id, class: form_class, ref: 'registerForm' %}
 
-    <div class="account__form--newsletter">
-      {% assign accepts_marketing = true %}
-      {% if accepts_marketing %}
-        <input type="hidden" name="customer[tags]" value="newsletter">
-      {% endif %}
-      <input type="hidden" name="customer[accepts_marketing]" value="{% if accepts_marketing %}1{% else %}0{% endif %}">
-      <input type="checkbox" id="newsletter" class="js-accepts-marketing" {% if accepts_marketing %}checked{% endif%}/>
-      <label class="account__form--newsletter-label" for="newsletter">
-        <span class="account__form--newsletter-copy">
-          Suscríbete para disfrutar de todos los beneficios mymeatme®. <a href='https://meatme-mx.myshopify.com/pages/mymeatme' target="_blank">Conócelos aquí</a>.
-        </span>
-      </label>
-    </div>
-    <div class="account__form--policy">
-      <input type="checkbox" id="policy" required/>
-      <label class="account__form--policy-label" for="policy">
-        <span class="account__form--policy-copy">
-          Acepto el <a href='https://meatme-mx.myshopify.com/pages/aviso-de-privacidad' target="_blank">aviso de privacidad</a> y <a href='https://meatme-mx.myshopify.com/pages/terminos-y-condiciones' target="_blank">los términos y condiciones</a>.
-        </span>
-      </label>
-    </div>
+  <p class="errors" v-if="message" v-text="message"></p>
 
-    <input type="submit" value="{{ 'customer.login.sign_up' | prepend: lang_var | t }}" class="btn btn__primary btn--login" />
+  <div class="form__field form__field--text">
+    {% assign field_id = form_id | append: '-FirstName' %}
+    <label for="{{ field_id }}">{{ 'customer.register.first_name' | t }}</label>
+    <input
+      name="customer[first_name]"
+      type="text"
+      id="{{ field_id }}"
+      {% if form.first_name %}value="{{ form.first_name }}"{% endif %}
+      autofocus
+      v-floating-label
+    >
+  </div>
 
-  {% endform %}
-</div>
+  <div class="form__field form__field--text">
+    {% assign field_id = form_id | append: '-LastName' %}
+    <label for="{{ field_id }}">{{ 'customer.register.last_name' | t }}</label>
+    <input
+      type="text"
+      name="customer[last_name]"
+      id="{{ field_id }}"
+      {% if form.last_name %}value="{{ form.last_name }}"{% endif %}
+      v-floating-label
+    >
+  </div>
+
+  <div class="form__field form__field--text form__field--email">
+    {% assign field_id = form_id | append: '-Email' %}
+    <label for="{{ field_id }}">{{ 'customer.register.email' | t }}</label>
+    <input
+      type="email"
+      name="customer[email]"
+      id="{{ field_id }}"
+      class="input{% if form.errors contains 'email' %} input--error{% endif %}"
+      {% if form.email %} value="{{ form.email }}"{% endif %}
+      autocapitalize="off"
+      v-floating-label
+    >
+  </div>
+
+  <div class="form__field form__field--text form__field--password">
+    {% assign field_id = form_id | append: '-CreatePassword' %}
+    <label for="{{ field_id }}">{{ 'customer.register.password' | t }}</label>
+    <input
+      type="password"
+      name="customer[password]"
+      id="{{ field_id }}"
+      class="input{% if form.errors contains 'password' %} input--error{% endif %}"
+      v-floating-label
+    >
+  </div>
+
+  <div class="form__field form__field--text form__field--password">
+    {% assign field_id = form_id | append: '-ConfirmPassword' %}
+    <label for="{{ field_id }}">{{ 'customer.register.password_confirm' | t }}</label>
+    <input
+      type="password"
+      name="password_confirm"
+      id="{{ field_id }}"
+      class="input{% if form.errors contains 'password' %} input--error{% endif %}"
+      v-floating-label
+    >
+  </div>
+
+  <div class="form__field form__field--checkbox form__field--newsletter">
+    {% assign field_id = form_id | append: '-AcceptMarketing' %}
+    <input
+      type="hidden"
+      name="customer[accepts_marketing]"
+      :value="acceptsMarketing ? 1 : 0"
+    >
+    <input
+      type="checkbox"
+      id="{{ field_id }}"
+      v-model="acceptsMarketing"
+    >
+    <label for="{{ field_id }}">{{ 'customer.register.newsletter' | t }}</label>
+  </div>
+
+  <div class="form__actions">
+    <button type="submit" id="{{ form_id }}-Submit" class="action">
+      {{- 'customer.register.submit' | t -}}
+    </button>
+  </div>
+
+{% endform %}

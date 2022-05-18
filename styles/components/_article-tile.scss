@@ -1,0 +1,115 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+@import '../ui/heading'; /* stylelint-disable-line scss/partial-no-import */
+
+.article-tile {
+  text-align: center;
+  width: 100%;
+
+  &__img-link {
+    display: inline-block;
+    margin-bottom: 0.625rem;
+    width: 100%;
+  }
+
+  &__img {
+    display: inline-block;
+    width: 100%;
+
+    &::before {
+      padding-bottom: 100%;
+    }
+
+    img {
+      object-fit: cover;
+      object-position: center;
+    }
+  }
+
+  &__rubric,
+  &__title {
+    font-size: 1.5rem;
+  }
+
+  &__rubric {
+    @extend %h3;
+    color: $color-secondary;
+    margin: 0;
+  }
+
+  &__title {
+    margin: 0 auto 1.875rem;
+    max-width: 480px;
+
+    a {
+      text-decoration: none;
+    }
+  }
+
+  &--search {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    margin: 10px 0;
+    padding: 0 10px;
+    text-align: left;
+
+    @include mq($from: tablet) {
+      width: 50%;
+
+      &:nth-child(odd) {
+        border-right: 1px solid $color-secondary;
+      }
+
+      &:nth-child(-n + 2)::after {
+        content: '';
+        position: absolute;
+        bottom: -11px;
+        left: 10px;
+        width: calc(100% - 20px);
+        height: 1px;
+        background: $color-secondary;
+      }
+    }
+
+    .search-header__location--products + .search-header__location--articles & { /* stylelint-disable-line selector-max-combinators, selector-max-class */
+      @include mq($from: tablet-w) {
+        width: 25%;
+
+        &:nth-child(-n + 3) { /* stylelint-disable-line selector-max-combinators, selector-max-class, selector-max-specificity */
+          border-right: 1px solid $color-secondary;
+        }
+
+        &:nth-child(-n + 2)::after { /* stylelint-disable-line selector-max-combinators, selector-max-class, selector-max-specificity */
+          content: none;
+        }
+      }
+    }
+
+    .article-tile__gallery {
+      width: 115px;
+    }
+
+    .article-tile__img-link {
+      display: block;
+      margin: 0;
+    }
+
+    .article-tile__content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      margin-left: 10px;
+    }
+
+    .article-tile__title {
+      font-size: 1rem;
+      line-height: 1.33333;
+      margin: 0 0 0.625rem;
+    }
+
+    .article-tile__excerpt {
+      font-size: 0.75rem;
+      margin: 0;
+    }
+  }
+}

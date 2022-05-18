@@ -3,33 +3,23 @@ svg,
 audio,
 video,
 iframe {
+  max-height: 100%;
   max-width: 100%;
+  object-fit: contain;
 }
 
-.responsive-image__wrapper {
+.responsive-image {
   position: relative;
-  overflow: hidden;
+  display: block;
   width: 100%;
-  margin: 0 auto;
-
-  .no-js & {
-    display: none;
-  }
-
-  &::before {
-    content: '';
-    position: relative;
-    display: block;
-  }
-
-  img {
-    display: block;
-    width: 100%;
-  }
+  max-height: var(--max-height);
+  max-width: var(--max-width);
 }
 
-.responsive-image__wrapper--full-height {
-  height: 100%;
+.responsive-image::before {
+  content: '';
+  display: block;
+  padding-bottom: var(--aspect-ratio);
 }
 
 .responsive-image__image {
@@ -39,8 +29,6 @@ iframe {
   display: block;
   width: 100%;
   height: 100%;
-
-  &:focus {
-    outline-offset: -4px;
-  }
+  object-fit: var(--object-fit);
+  object-position: var(--object-position);
 }

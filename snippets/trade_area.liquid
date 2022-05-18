@@ -1,0 +1,38 @@
+  {%- comment -%}
+
+  Trade area modal:
+   • if no location - autoOpen
+   • close button suppressed - canClose
+   • class added for unique stlying - customClass
+
+  {%- endcomment -%}
+  <div data-vue="tradearea">
+    <modal
+      :can-close="false"
+      :custom-class="'modal--trade-area'"
+      v-model="isModalOpen"
+      v-cloak
+    >
+      {%- comment -%}
+
+      Trade area - slot:
+       • close function from modal - close
+       • location from trade area instance, customer object - location
+       • state null|true|false - locationServed
+       • reset location served to null on trade area instance, locationServed - resetLocation
+       • set loaction on trade area instance, {customer}- setLocation
+
+      {%- endcomment -%}
+      <trade-area-modal
+        :close="close"
+        :location="customer.location"
+        :location-served="locationServed"
+        @reset-location="resetLocation"
+        @update-location="setLocation"
+        inline-template
+        slot-scope="{ close }"
+      >
+        {% render 'vue-trade-area' %}
+      </trade-area>
+    </modal>
+  </div>

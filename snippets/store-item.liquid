@@ -1,0 +1,65 @@
+<div class="store" :data-index="index + 1">
+  <div class="store__pin">
+    <span class="store__pin-icon" :data-index="index + 1">
+      {% render 'icons' with 'pin2' as icon %}
+    </span>
+    <div class="store__pin-text" v-text="`${store.distance} KM`"></div>
+  </div>
+
+  <div class="store__content">
+    <h3 class="store__title" v-text="`${store.name} - ${store.address.address1}`"></h3>
+    <div class="store__today" v-text="`{{ 'find_a_store.listing.open_today' | t }} ${todayHours}`"></div>
+    <div class="store__curbside" v-if="store.curbside_pickup">{{ 'find_a_store.curbside_pickup' | t }}</div>
+
+    <div class="store__actions">
+      <div class="store__buttons">
+        <button href="#" class="store__button" title="{{ 'find_a_store.listing.360_button_text' | t }}" v-if="store.google_360_url" @click="openModal">
+          {% render 'icons' with '360' as icon %}
+          <span>{{ 'find_a_store.listing.360_button_text' | t }}</span>
+        </button>
+        <a :href="directionLink" class="store__button" target="_blank" title="{{ 'find_a_store.listing.directions_button_text' | t }}">
+          {% render 'icons' with 'location' as icon %}
+          <span>{{ 'find_a_store.listing.directions_button_text' | t }}</span>
+        </a>
+        <a :href="'tel:' + store.address.phone" class="store__button" title="store.address.phone">
+          {% render 'icons' with 'phone' as icon %}
+          <span v-text="store.address.phone"></span>
+        </a>
+      </div>
+
+      <div class="store__details" :class="{ 'store__details--opened': detailsOpened }">
+        {% render 'icons' with 'pin' as icon %}
+        <div class="store__details-info">
+          <span v-text="store.address.address1"></span>
+          <br><span v-text="store.address.city"></span> - <span v-text="store.address.province"></span>
+          <br><span v-text="store.address.zip_code"></span>
+        </div>
+        <ul class="store__details-hours">
+          <li
+            v-for="(hours) in store.hours"
+            :key="hours.day"
+            v-text="`${$t(`datetime.day_short.${hours.day.toLowerCase()}`)}: ${$options.filters.processAMPM(hours.start_time)} - ${$options.filters.processAMPM(hours.end_time)}`"
+          ></li>
+        </ul>
+      </div>
+      <button class="store__details-toggle" :class="{ 'store__details-toggle--opened': detailsOpened }" @click="toggleDetails(index + 1)">
+        <span class="store__item-details-text">
+          {{ 'find_a_store.listing.store_details_text' | t }}
+        </span>
+        {% render 'icons' with 'chevron-down' as icon %}
+      </button>
+    </div>
+  </div>
+
+  <modal
+    :can-close="true"
+    :bg-close="true"
+    :custom-class="'store-360'"
+    v-if="store.google_360_url"
+    ref="modal"
+    v-model="isModalOpen"
+  >
+    <h2 class="store-360__title" v-text="`${store.name} - ${store.address.address1}`"></h2>
+    <iframe class="store-360__iframe" :src="store.google_360_url" width="100%" height="100%" frameborder="0" style="border:0" allowfullscreen></iframe>
+  </modal>
+</div>

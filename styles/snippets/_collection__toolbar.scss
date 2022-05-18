@@ -1,0 +1,35 @@
+.collection__toolbar {
+  @include wrapper_padded;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1em;
+  margin-top: 1em;
+
+  @include mq($from: tablet-w) {
+    margin-top: 0;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    justify-content: flex-start;
+    align-items: flex-end;
+  }
+
+  @include mq($from: laptop) {
+    margin-bottom: 3em;
+  }
+}
+
+.collection__product-count {} /* stylelint-disable-line block-no-empty */
+
+.collection__tags {
+  flex-grow: 1;
+}
+
+.collection__sort {
+  @include inline-form;
+
+  label {
+    @include visuallyhidden;
+  }
+}

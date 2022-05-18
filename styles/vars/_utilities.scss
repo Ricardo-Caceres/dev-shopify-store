@@ -16,7 +16,7 @@
 
   Style guide: Base - noscroll
 */
-@mixin noscroll{
+@mixin noscroll {
   overflow: hidden;
 }
 
@@ -34,10 +34,6 @@
   Styleguide: Utilities - clickable
 */
 @mixin clickable {
-  -webkit-touch-callout: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
   user-select: none;
   cursor: pointer;
 }
@@ -77,9 +73,11 @@
   Styleguide: Utilities - hide-number-spinner
 */
 @mixin hide-number-spinner {
+  appearance: textfield; /* For FireFox */
+
   &::-webkit-inner-spin-button,
-  &::-webkit-outer-spin-button {
-    -webkit-appearance: none;
+  &::-webkit-outer-spin-button { /* For Webkits like Chrome and Safari */
+    appearance: none;
     margin: 0;
   }
 }
@@ -107,7 +105,7 @@
 */
 @mixin maintain-ratio($ratio: 1 1) {
   @if length($ratio) < 2 or length($ratio) > 2 {
-    @warn "$ratio must be a list with two values.";
+    @warn '$ratio must be a list with two values.';
   }
   $width: 100%;
   $height: percentage(nth($ratio, 2) / nth($ratio, 1));
@@ -125,10 +123,10 @@
 */
 @mixin transition($transitions, $properties...) {
   $unfoldedTransitions: ();
+
   @each $property in $properties {
     $unfoldedTransitions: append($unfoldedTransitions, append($property, $transitions), comma);
   }
-
   transition: $unfoldedTransitions;
 }
 
@@ -149,14 +147,14 @@
 *    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
 */
 @mixin visuallyhidden {
-  border: 0;
-  clip: rect(0 0 0 0);
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
   height: 1px;
   margin: -1px;
-  overflow: hidden;
   padding: 0;
-  position: absolute;
-  width: 1px;
+  border: 0;
+  clip: rect(0 0 0 0);
   white-space: nowrap; /* 1 */
 }
 
@@ -168,12 +166,12 @@
 @mixin visuallyhidden--focusable {
   &:active,
   &:focus {
-    clip: auto;
+    position: static;
+    overflow: visible;
+    width: auto;
     height: auto;
     margin: 0;
-    overflow: visible;
-    position: static;
-    width: auto;
+    clip: auto;
     white-space: inherit;
   }
 }
@@ -202,3 +200,76 @@
   word-wrap: break-word;
   word-break: break-word;
 }
+
+/*
+* Renders a form with all fields on the same row
+*/
+@mixin inline-form {
+  align-items: center;
+  display: flex;
+
+  input,
+  select {
+    flex-grow: 1;
+    min-width: 0;
+  }
+
+  label,
+  button {
+    flex-shrink: 0;
+  }
+}
+
+@mixin clearfix {
+  *zoom: 1;
+
+  &::before,
+  &::after {
+    content: ' ';
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list */
+    display: table;
+  }
+
+  &::after {
+    clear: both;
+  }
+}
+
+@mixin buttonReset {
+  background: transparent;
+  border: none;
+  color: $color-primary;
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+  height: auto;
+  min-height: 0;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: normal;
+  transition: none;
+  text-transform: none;
+
+  &:hover,
+  &:active,
+  &:focus {
+    color: $color-primary;
+    background-color: transparent;
+    border-color: transparent;
+  }
+}
+
+:root {
+  --window-inner-height: 100vh;
+}
+
+$baseMobileHeaderHeight: 3.375rem;
+$baseDesktopHeaderHeight: 4.625rem;
+$tradeBarHeight: 2.5rem;
+$announcementBarMobileHeight: 3.125rem;
+$announcementBarDesktopHeight: 2.5rem;
+$headerMobileHeight: $baseMobileHeaderHeight + $tradeBarHeight;
+$headerDesktopHeight: $baseDesktopHeaderHeight + $tradeBarHeight;
+
+$transition: 0.2s ease;

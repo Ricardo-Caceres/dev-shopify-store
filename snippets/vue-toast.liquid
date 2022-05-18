@@ -1,0 +1,40 @@
+<div v-cloak class="toast-container">
+  <transition name="toast--animate">
+    <aside
+      class="toast"
+      v-if="product && cart"
+    >
+      <div class="toast__content">
+        <h2 class="toast__title">{{- 'cart.general.added_to_cart' | t -}}</h2>
+        <div class="toast__item">
+          <div class="toast__image-wrapper">
+            <responsive-image v-if="image.src" :image-data="image" max-size="100x100"></responsive-image>
+            <span v-else>{{ 'product-1' | placeholder_svg_tag }}</span>
+          </div>
+          <div class="toast__item-content">
+            <h3 class="toast__item-title" v-text="product.title"></h3>
+            <div class="toast__pricing">
+              <div class="toast__price-details" v-if="!isProductBundle">
+                <span class="toast__weight" v-if="product.net_weight" v-text="`${ product.variable_weight ? $t('product.approx') : ''} ${ product.net_weight } ${ product.weight_unit }`"></span>
+                <span class="toast__separator"> | </span>
+                <span class="toast__price-lb" v-if="pricePerUnit" v-text="pricePerUnit"></span>
+              </div>
+              <div class="toast__item-piece" v-if="pieces && !isProductBundle">
+                <span v-text="pieces"></span>
+                <span v-show="piecesCount" v-text="$tc('product.pieces', piecesCount || 2)"></span>
+                <span v-if="Number.isNaN(piecesCount)" v-text="$t('product.pieces_short')"></span>
+              </div>
+              <p class="toast__price" v-text="$options.filters.money(price)"></p>
+            </div>
+          </div>
+        </div>
+        <a href="/cart" class="action action--primary toast__cart-link">{{- 'cart.general.view_cart' | t -}}</a>
+      </div>
+      <delivery-amount
+        :cart-total="cart.total_for_delivery"
+        :min-order="{%- unless customer.tags contains 'admin' -%}minOrderPrice{%- endunless -%}"
+      >
+      </delivery-amount>
+    </aside>
+  </transition>
+</div>

@@ -1,0 +1,130 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.modal--trade-area {
+  .modal__content {
+    background: $color-secondary;
+    position: relative;
+    padding: 1.5rem;
+    width: 90%;
+
+    @include mq($from: tablet) {
+      width: 600px;
+      max-width: 100%;
+    }
+  }
+
+  .modal-trade-area__language {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+  }
+}
+
+.trade-area {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 450px;
+  text-align: center;
+  padding: 2rem 0;
+
+  @include mq($from: tablet) {
+    height: 500px;
+    min-height: 0;
+    padding: 3rem 0;
+  }
+
+  &__content {
+    max-width: 320px;
+  }
+
+  &__title {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+
+    @include mq($from: tablet) {
+      font-size: 1.2rem;
+    }
+  }
+
+  &__copy {
+    font-size: 0.9rem;
+    font-weight: 500;
+    max-width: 325px;
+    margin: 0 auto 1.5rem;
+
+    @include mq($until: tablet) {
+      padding: 0 1rem;
+    }
+  }
+
+  &__zip {
+    background-color: $color-secondary;
+    border: solid 1px $color-tertiary;
+    border-radius: 0;
+    display: block;
+    font-family: $font-body;
+    font-size: 0.9rem;
+    font-weight: 300;
+    height: 44px;
+    margin: 1.5rem auto 1rem;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+
+    @include mq($from: mobile-w) {
+      width: 320px;
+    }
+
+    @include mq($until: tablet-w) {
+      font-size: 1rem;
+    }
+  }
+
+  &__change-location-wrapper {
+    align-items: center;
+    display: flex;
+    justify-content: center;
+  }
+
+  &__change-location-pin {
+    height: 30px;
+    width: 30px;
+    display: inline-block;
+  }
+
+  &__change-location-button {
+    @include buttonReset;
+    background-color: transparent;
+    border: 0;
+    color: $color-primary;
+    cursor: pointer;
+    font-family: $font-body;
+    font-size: 0.75rem;
+    font-weight: 300;
+    min-width: 0;
+    padding: 1rem 0;
+    text-decoration: underline;
+    text-transform: none;
+
+    &:hover {
+      color: $color-primary;
+      background-color: transparent;
+    }
+  }
+
+  &__close-modal-button {
+    @include buttonReset;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    height: 40px;
+    padding: 0.25rem;
+    width: 40px;
+  }
+
+  .action {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+}

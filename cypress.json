@@ -1,0 +1,20 @@
+{
+  "env": {
+    "TAGS": "@WebReady or @WIP"
+  },
+  "testFiles": ["**/*.spec.js"],
+  "baseUrl": "https://wildforkfoods.com/",
+  "viewportHeight": 1080,
+  "viewportWidth": 1920,
+  "defaultCommandTimeout": 5000,
+  "scrollBehavior": "center",
+  "retries": {
+    "runMode": 1,
+    "openMode": 0
+  },
+  "reporter": "junit",
+  "reporterOptions": {
+    "mochaFile": "cypress/results/test-output.xml"
+  },
+  "videoUploadOnPasses": false
+}

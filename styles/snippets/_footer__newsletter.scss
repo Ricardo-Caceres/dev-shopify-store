@@ -1,0 +1,96 @@
+.newsletter {
+  form {
+    max-width: 31rem;
+    margin: auto;
+  }
+
+  input {
+    border: 1px solid $color-tertiary;
+    border-radius: 2px;
+    box-sizing: border-box;
+    padding: 0 1rem;
+    text-align: left;
+    color: $color-primary;
+    font-family: $font-montserrat;
+    font-size: 1rem;
+    font-weight: 400;
+
+    @include mq($from: tablet) {
+      border-radius: 4px 0 0 4px;
+      height: 3rem;
+    }
+  }
+
+  button {
+    min-height: 2.5rem;
+    padding-bottom: 0;
+    padding-top: 0;
+    flex-shrink: 0;
+    font-family: $font-montserrat;
+    text-transform: capitalize;
+    font-size: 1rem;
+    font-weight: 700;
+    min-width: 6em;
+    margin-left: 0.5rem;
+
+    @include mq($until: tablet) {
+      margin-left: 0.3rem;
+    }
+
+    @include mq($until: laptop) {
+      min-width: auto;
+    }
+
+    @include mq($from: tablet) {
+      height: 3rem;
+    }
+  }
+
+  &__content {
+    max-width: 31rem;
+    margin: 0 auto;
+
+    p {
+      padding: 0 7rem;
+
+      @include mq($until: laptop) {
+        padding: 0 1rem;
+      }
+    }
+  }
+
+  &__icon {
+    width: 4rem;
+    height: 4rem;
+    margin: 0 auto;
+
+    svg {
+      fill: $color-secondary;
+    }
+  }
+
+  &__title {
+    color: $color-primary;
+    font-size: 1.875rem;
+
+    @include mq($from:tablet) {
+      padding: 0 1rem;
+    }
+  }
+
+  &-button {
+    &--mobile {
+      @include mq($from:tablet) {
+        display: none;
+      }
+    }
+
+    &--desktop {
+      display: none;
+
+      @include mq($from: tablet) {
+        display: block;
+      }
+    }
+  }
+}

@@ -9,45 +9,16 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{% include 'cart__classes' %}
-<article class="{{ cart_classes }} vue-cart-page">
-  <div class="cart__title-wrapper">
-    <h1 class="cart__title">{{ 'cart.general.title' | t }}</h1>
+<article class="{% render 'cart__classes' %}" data-vue="cart">
+  <h1 class="cart__title{% if cart.item_count == 0 %} cart--center-title{% endif %}">{{ 'cart.general.title' | t }}</h1>
+  <div v-if="cart.item_count > 0" {% if cart.item_count == 0 %}v-cloak{% endif %}>
+    <cart-form :cart="cart" inline-template>
+      {% render 'cart__form' %}
+    </cart-form>
   </div>
-  <form class="cart__content" v-if="cart.content.item_count > 0" action="/cart" method="post" @submit.prevent>
-    <div class="cart-items">
-      <cart-line-item v-for="item in cart.content.items" :item="item" :key="item.key"></cart-line-item>
-    </div>
-    <div class="cart-footer">
-      <div class="cart-footer__shipping" v-if="cart.content.item_count > 0">
-        <delivery-amount
-          :cart-total="cart.content.display_subtotal"
-          :min-order="min_order_price"
-        >
-        </delivery-amount>
-      </div>
-      <div class="cart-footer__details">
-        <div class="cart-footer__subtotal">
-          <span>{{ 'cart.general.subtotal' | t }}</span><span v-text="total_price">{{ cart.total_price | money }}</span>
-        </div>
-        {%- if customer == blank -%}
-          <div class="cart-footer__unlock">
-            <span>{{ 'cart.general.unlock' | t }}</span>
-            <a href="/account/login" class="cart-footer__join">
-              {%- include 'icon' with 'lock' -%}
-              <span class="cart-footer__login">{{ 'cart.general.join_login' | t }}</span>
-            </a>
-          </div>
-        {%- endif -%}
-        <div class="cart-footer__checkout-wrapper" :class="{'is-disabled': !checkout_enabled}">
-          <a href="/pages/pre-checkout" class="cart-footer__checkout">{{ 'cart.general.checkout' | t }}</a>
-        </div>
-        <a href="/collections/all" class="cart-footer__continue">{{ 'cart.general.continue_shopping' | t }}</a>
-      </div>
-    </div>
-  </form>
-  <div class="cart-empty" v-if="cart.content.item_count == 0">
-    <p>{{ 'cart.general.empty' | t }}</p>
-    <a href="/collections/all" class="cart-empty__continue">{{ 'cart.general.continue_shopping' | t }}</a>
+  <div class="cart__empty" v-else {% if cart.item_count > 0 %}v-cloak{% endif %}>
+    <p class="cart__empty-message">{{ 'cart.general.empty' | t }}</p>
+    <a class="cart__empty-button action action--secondary" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
   </div>
+  {%- section 'cart_nosto' -%}
 </article>

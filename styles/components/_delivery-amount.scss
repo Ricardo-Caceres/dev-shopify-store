@@ -1,0 +1,31 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.delivery-amount {
+  background-color: lighten($color-tertiary, 20%);
+  margin: 0 auto;
+
+  &__message {
+    color: $color-primary;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin: 0;
+    padding: 0.5rem 0;
+    text-align: center;
+
+    @include mq($from: tablet-w) {
+      font-size: 0.85rem;
+    }
+  }
+
+  &__currency {
+    color: $color-quaternary;
+  }
+}
+
+.delivery-amount--free {
+  background-color: $color-quaternary;
+
+  .delivery-amount__message {
+    color: $color-secondary;
+  }
+}

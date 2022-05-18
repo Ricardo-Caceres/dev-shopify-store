@@ -1,12 +1,15 @@
-<div class="account-campaigns">
-  <div class="account-campaigns__section">
-    <div class="account-campaigns__section--left">
-      {% section 'account-header' %}
-      {% section 'account__summary' %}
-    </div>
+{%- if customer -%}
+  <div class="account-campaigns__loading loadable is-loading"></div>
+{%- else -%}
+  <div class="account-campaigns">
+    <div class="account-campaigns__section">
+      <div class="account-campaigns__section--left">
+        {% section 'account-header' %}
+        {% section 'account__summary' %}
+      </div>
     <div class="account-campaigns____section--right">
-      {% include 'account-register' %}
+        {% include 'account-register' %}
+      </div>
     </div>
   </div>
-</div>
-
+{%- endif -%}

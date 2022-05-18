@@ -1,0 +1,67 @@
+{%- comment -%}
+
+Default product template.
+
+Documentation: https://help.shopify.com/en/themes/development/templates/product-liquid
+
+Objects Referenced:
+ • product https://help.shopify.com/en/themes/liquid/objects/product
+
+{%- endcomment -%}
+{%- liquid
+  assign customer_tags_string = customer.tags | join: ','
+
+  if customer_tags_string contains 'freeship'
+    assign is_subscribed = true
+  endif
+-%}
+
+<article class="{% render 'product__classes', base_class: 'product' %} product--membership" data-vue="pdp_membership">
+  <div class="product__info-wrapper">
+    <div class="product__gallery">
+      {% render 'badges' %}
+      <div class="product__media">
+        {%- render 'image--responsive' with product.featured_image as image, wrapper_class: 'media media--image', modern: false -%}
+      </div>
+    </div>
+    <div class="product__info">
+      <h1 class="product__title">
+        {{ product.title }}
+        {%- if product.metafields.wildfox.product_sub -%}
+          <small class="product__subtitle">{{ product.metafields.wildfox.product_sub }}</small>
+        {%- endif -%}
+      </h1>
+      <div class="product__description">
+        {{ product.description }}
+      </div>
+      <div class="product__price">
+        {{ product.price | money }}
+      </div>
+      <div class="product__rating">
+        <product-rating :product="product"></product-rating>
+      </div>
+      <div class="form__actions">
+        {%- if is_subscribed -%}
+          <a
+          href="/account?tab=membership"
+          class="action action--info"
+          >
+            {{ "membership_tiers.general.my_membership" | t }}
+          </a>
+        {%- else -%}
+          <a
+          href="/pages/membership-tiers"
+          class="action action--info"
+          >
+            {{ "membership_tiers.general.learn_more" | t }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="product__reviews" id="reviews" ref="productReviews">
+    <product-reviews v-if="showReviews" :product="product"></product-reviews>
+  </div>
+</article>
+{% render 'product__schema' %}

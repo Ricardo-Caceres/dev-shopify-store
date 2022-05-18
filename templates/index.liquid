@@ -9,9 +9,4 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{%- section 'notification-bar' -%}
-
-<div data-vue="homepageInstance">
-  {{ content_for_index }}
-</div>
-  <script type="text/javascript">var ssaUrl = 'https://' + 'pixel.sitescout.com/iap/c0c4f663e3e931a4';new Image().src = ssaUrl; (function(d) { var syncUrl = 'https://' + 'pixel.sitescout.com/dmp/asyncPixelSync'; var iframe = d.createElement('iframe'); (iframe.frameElement || iframe).style.cssText = "width: 0; height: 0; border: 0; display: none;"; iframe.src = "javascript:false"; d.body.appendChild(iframe); var doc = iframe.contentWindow.document; doc.open().write('<body onload="window.location.href=\''+syncUrl+'\'">'); doc.close(); })(document); </script>
+{{ content_for_index }}

@@ -1,0 +1,22 @@
+<article class="article-tile article-tile--search">
+  <div class="article-tile__gallery">
+    <a
+      v-if="article.image"
+      :href="article.url"
+      class="article-tile__img-link"
+    >
+      <responsive-image
+        :image-data="{ src: article.image, width: 2048 }"
+        max-size="500x500"
+        crop="center"
+        wrapper-class="article-tile__img"
+      ></responsive-image>
+    </a>
+  </div>
+  <div class="article-tile__content">
+    <h2 class="article-tile__title">
+      <a :href="article.url" v-text="article.title"></a>
+    </h2>
+    <p class="article-tile__excerpt" v-text="excerpt"></p>
+  </div>
+</article>

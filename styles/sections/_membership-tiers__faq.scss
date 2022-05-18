@@ -1,0 +1,19 @@
+.membership-faq {
+  &__title {
+    text-align: center;
+    font-size: 1.875rem;
+    margin: 5rem 0 1.5rem;
+
+    @include mq($from: tablet) {
+      margin: 5rem 0 2.5rem;
+    }
+  }
+
+  .block {
+    &__icon,
+    &__text,
+    &__detail {
+      display: none;
+    }
+  }
+}

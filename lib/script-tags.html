@@ -1,0 +1,24 @@
+<% const fileEntryPoints = htmlWebpackPlugin.options.entrypointsToLayoutTemplateFiles(compilation.entrypoints) %>
+
+<% for (var layout in htmlWebpackPlugin.options.liquidLayouts) { %>
+  {%- if layout == '<%= layout %>' -%}
+    <% for (var chunk in htmlWebpackPlugin.files.js) { %>
+      <% var chunkFile = htmlWebpackPlugin.files.js[chunk] %>
+      <% if (!fileEntryPoints[layout]) { %>
+        <!-- COULD NOT FIND LAYOUTS for <%= layout %> -->
+        <% continue; %>
+      <% } %>
+
+      <% if (!fileEntryPoints[layout][chunkFile]) { /* File belongs to an alternative layout, prefetch */ %>
+        <link rel="prefetch" href="{{ '<%= chunkFile %>' | asset_url }}" as="script">
+        <% continue; %>
+      <% } %>
+
+      {%- if <%= htmlWebpackPlugin.options.templatesToLiquidCheck(fileEntryPoints[layout][chunkFile].templates) /* The Liquid if statement to check if this file belongs to this template */ %> -%}
+        <script type="text/javascript" src="{{ '<%= chunkFile %>' | asset_url }}"<% if (layout !== 'checkout') { %> defer<% } %>></script>
+      {%- else -%}
+        <link rel="prefetch" href="{{ '<%= chunkFile %>' | asset_url }}" as="script">
+      {%- endif -%}
+    <% } %>
+  {%- endif -%}
+<% } %>

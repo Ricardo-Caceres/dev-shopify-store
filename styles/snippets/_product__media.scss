@@ -1,0 +1,68 @@
+.product__media {} /* stylelint-disable-line block-no-empty */
+
+.product--membership {
+  .media {
+    @include mq($until: tablet-w) {
+      margin: 0 auto;
+    }
+
+    @include mq($from: tablet-w) {
+      min-height: 30rem;
+    }
+  }
+
+  .product__info {
+    grid-template:
+      'title'
+      'details'
+      'rating'
+      'form';
+  }
+
+  .product__description {
+    margin-bottom: 0.5rem;
+
+    @include mq($until: tablet-w) {
+      grid-area: details;
+      padding: 0 0 0.5rem;
+      margin: 0;
+    }
+  }
+
+  .product__price {
+    margin: 1rem 0;
+    font-weight: 600;
+    font-size: 1.5rem;
+  }
+}
+
+.product-badge {
+  position: relative;
+}
+
+.media {
+  &:nth-child(n+2) {
+    display: none; // TODO Remove when implementing gallery
+  }
+}
+
+.media--video,
+.media--model {
+  position: relative;
+
+  &::before {
+    content: '';
+    display: block;
+    padding-bottom: var(--aspect-ratio);
+  }
+
+  video,
+  iframe,
+  model-viewer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+  }
+}

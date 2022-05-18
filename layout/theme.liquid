@@ -7,131 +7,80 @@ Documentation: https://help.shopify.com/en/themes/development/layouts/theme-liqu
 Objects Referenced:
  • content_for_header https://help.shopify.com/en/themes/liquid/objects#content_for_header
  • content_for_layout https://help.shopify.com/en/themes/liquid/objects#content_for_layout
+ • request https://help.shopify.com/en/themes/liquid/objects/request
  • settings https://help.shopify.com/en/themes/liquid/objects#settings
- • shop https://help.shopify.com/en/themes/liquid/objects#shop
  • template https://help.shopify.com/en/themes/liquid/objects#template
 
 {%- endcomment -%}
 
 <!DOCTYPE html>
-<html class="js-noscript" lang="{{ shop.locale }}">
+<html class="js-noscript" lang="{{ request.locale.iso_code }}">
 <head>
-  <!-- Google Tag Manager -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-PPRBFFL');</script>
-<!-- End Google Tag Manager -->
-  <!-- anti-flicker snippet (recommended)  -->
-  <style>.async-hide { opacity: 0 !important} </style>
-  <script>(function(a,s,y,n,c,h,i,d,e){s.className+=' '+y;h.start=1*new Date;
-  h.end=i=function(){s.className=s.className.replace(RegExp(' ?'+y),'')};
-  (a[n]=a[n]||[]).hide=h;setTimeout(function(){i();h.end=null},c);h.timeout=c;
-  })(window,document.documentElement,'async-hide','dataLayer',4000,
-  {'GTM-PPRBFFL':true});
-  </script>
-  <script src="https://www.googleoptimize.com/optimize.js?id=OPT-PB6HQDH"></script>
-  <script type="text/javascript" async="" src="//staticw2.yotpo.com/JFUcOzpzWT57kptH4XGwiYWt112oGxZcMfV8kbP6/widget.js"></script>
-  <meta name="google-site-verification" content="cuI4pBT1pcP8cuk29b_ehYY4qMsHgngYre1MqCVVzVs" />
-  <meta name="facebook-domain-verification" content="xv82hfxugelphpc5jcw63myr28vdew" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-  <meta name="viewport" content="width=device-width,initial-scale=1, maximum-scale=1.0">
+  {% render 'login__redirect' %}
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="{{ settings.theme_color }}">
-  {% include 'favicon' %}
-  {% include 'meta__seo' %}
-  {% include 'meta__social' %}
-  <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,700&display=swap" rel="stylesheet">
-  <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?v=3&key=AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc&language=es&region=MX"></script>
-  <link rel="stylesheet" href="{{ 'css_theme.css' | asset_url }}">
-  <script src="{{ 'js_vendors.js' | asset_url }}" defer></script>
-  <script src="{{ 'js_theme.js' | asset_url }}" defer></script>
-  <script src="{{ 'theme.bundle.js' | asset_url }}" defer></script>
+  <meta name="facebook-domain-verification" content="km8kryqniykgc3brwwt9lmg3jm281y" />
+  {% comment %} https://css-tricks.com/the-fastest-google-fonts/ {% endcomment %}
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="media" href="https://fonts.googleapis.com/css?family=Montserrat:300,500,700|Oswald:300,500,700&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,500,700|Oswald:300,500,700&display=swap" media="print" onload="this.media='all'" />
+  {% render 'favicon' %}
+  {% render 'meta__seo' %}
+  {% render 'meta__social' %}
+  <script>(function(queue,delay){window.addEventListener('load',()=>{queue.forEach((func)=>setTimeout(func, delay))})})(window.asyncQueue = [], {{ settings.async_delay | json }});</script>
+  {%- capture shopify_head -%}{{ content_for_header }}{%- endcapture -%}
+  {%- liquid
+  assign shopify_head = shopify_head | replace: "window.addEventListener('load', asyncLoad, false);", "window.asyncQueue.push(asyncLoad);"
+  assign shopify_head = shopify_head | replace: "trekkie.load(", "window.trekkieLoad = trekkie.load.bind(trekkie,"
+  echo shopify_head
+  -%}
+  <script>if(window.trekkieLoad){window.asyncQueue.push(window.trekkieLoad)}</script>
+  {%- render 'js_global' -%}
+  {%- render 'webpack-path' -%}
+  {%- render 'style-tags', layout: 'theme' -%}
   <script>document.documentElement.classList.remove('js-noscript');</script>
-  {% include 'js_global' %}
-  {%- include 'vue__global-components' -%}
+  <script src="{{ 'lazysizes.min.js' | asset_url }}" async></script>
 
-
-  <!-- Start VWO Async Smartcode -->
-<script type='text/javascript'>
-  var _vwo_clicks=10;
-window._vwo_code = window._vwo_code || (function(){
-var account_id=484619,
-settings_tolerance=2000,
-library_tolerance=2500,
-use_existing_jquery=false,
-is_spa=1,
-hide_element='body',
-
-/* DO NOT EDIT BELOW THIS LINE */
-f=false,d=document,code={use_existing_jquery:function(){return use_existing_jquery;},library_tolerance:function(){return library_tolerance;},finish:function(){if(!f){f=true;var a=d.getElementById('_vis_opt_path_hides');if(a)a.parentNode.removeChild(a);}},finished:function(){return f;},load:function(a){var b=d.createElement('script');b.src=a;b.type='text/javascript';b.innerText;b.onerror=function(){_vwo_code.finish();};d.getElementsByTagName('head')[0].appendChild(b);},init:function(){
-window.settings_timer=setTimeout('_vwo_code.finish()',settings_tolerance);var a=d.createElement('style'),b=hide_element?hide_element+'{opacity:0 !important;filter:alpha(opacity=0) !important;background:none !important;}':'',h=d.getElementsByTagName('head')[0];a.setAttribute('id','_vis_opt_path_hides');a.setAttribute('type','text/css');if(a.styleSheet)a.styleSheet.cssText=b;else a.appendChild(d.createTextNode(b));h.appendChild(a);this.load('https://dev.visualwebsiteoptimizer.com/j.php?a='+account_id+'&u='+encodeURIComponent(d.URL)+'&f='+(+is_spa)+'&r='+Math.random());return settings_timer; }};window._vwo_settings_timer = code.init(); return code; }());
-</script>
-<!-- End VWO Async Smartcode -->
-
-
-<script type="text/javascript">
-	window.VWO = window.VWO || [];
-	window.VWO.push(['track.revenueConversion',"50"]);
-</script>
-
-  {{ content_for_header }}
-<meta name='Petal-Search-site-verification' content='fde0f4c248'/>
+  {% render 'shogun-head' %}
+  {% include 'bing_tag' %}
 </head>
-<body
-  class="template-{{ template.name }}
-         template-{{ template.name }}--{{ template.suffix }}
-         {%- if customer %} user-logged-in{%- endif -%}"
->
-
-<!--
-
-Start of Floodlight Tag: Please do not remove
-
-Activity name of this tag: MEAT ME RMKT
-
-URL of the webpage where the tag is expected to be placed:
-
-This tag must be placed between the <body> and </body> tags, as close as possible to the opening tag.
-
-Creation Date: 06/04/2021
-
--->
-
-<script type="text/javascript">
-
-var axel = Math.random() + "";
-
-var a = axel * 10000000000000;
-
-document.write('<iframe src="https://11015668.fls.doubleclick.net/activityi;src=11015668;type=invmedia;cat=meatm0;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=${GDPR};gdpr_consent=${GDPR_CONSENT_755};ord=' + a + '?" width="1" height="1" frameborder="0" style="display:none"></iframe>');
-
-</script>
-
-<noscript>
-
-<iframe src="https://11015668.fls.doubleclick.net/activityi;src=11015668;type=invmedia;cat=meatm0;dc_lat=;dc_rdid=;tag_for_child_directed_treatment=;tfua=;npa=;gdpr=${GDPR};gdpr_consent=${GDPR_CONSENT_755};ord=1?" width="1" height="1" frameborder="0" style="display:none"></iframe>
-
-</noscript>
-
-<!-- End of Floodlight Tag: Please do not remove -->
-  <!-- Google Tag Manager (noscript) -->
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PPRBFFL"
-height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<!-- End Google Tag Manager (noscript) -->
+{%- liquid
+assign body_classes = 'layout' | split: ' '
+if request.page_type != blank
+  assign body_classes = request.page_type | split: '/' | concat: body_classes
+else
+  assign path = request.path | remove_first: '/' | split: '/' | first
+  case path
+  when 'challenge'
+    assign body_classes = path | concat: body_classes
+  when 'policies'
+    assign body_classes = request.path | remove_first: '/' | split: '/' | concat: body_classes
+  endcase
+endif
+if customer
+  assign body_classes = 'dismissed-announcement-bar' | concat: body_classes
+endif
+-%}
+<body class="{{ body_classes | reverse | join: ' layout--' }}">
   <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
-  {% include 'header' %}
-  <main id="MainContent" role="main">
+  <header class="layout__header" data-vue="header" ref="header">
+    {% render 'header' %}
+  </header>
+
+  <main id="MainContent" class="layout__main">
     {{ content_for_layout }}
   </main>
-  {% section 'footer' %}
+  <footer class="layout__footer">
+    {% render 'footer' %}
+  </footer>
 
-  {% include 'trade-area' %}
+  {%- comment -%} Trade area modal {%- endcomment -%}
+  {% render 'trade_area' %}
 
-  {% section 'search-redirects' %}
-
-  <!-- BEGIN KLAVIYO SIGNUP FORM CODE --><script type ="text/javascript">var __klKey = __klKey || '{{ settings.klaviyo_company_id }}';(function() {var s = document.createElement('script');s.type = 'text/javascript';s.async = true;s.src = '//static.klaviyo.com/forms/js/client.js';var x = document.getElementsByTagName('script')[0];x.parentNode.insertBefore(s, x);})();</script><!-- END KLAVIYO SIGNUP FORM CODE -->
-  <!-- Klaviyo tracking code --><script async type="text/javascript" src="//static.klaviyo.com/onsite/js/klaviyo.js?company_id={{ settings.klaviyo_company_id }}"></script>
-  <!-- Klaviyo tracking code --><script src="https://a.klaviyo.com/media/js/onsite/onsite.js"></script>
+  {%- comment -%} Templates {%- endcomment -%}
+  {% render 'vue-modal' %}
+  {% render 'vue-delivery-amount' %}
+  {%- render 'vue-quantity-selector' -%}
+  {%- render 'script-tags', layout: 'theme' -%}
 </body>
 </html>

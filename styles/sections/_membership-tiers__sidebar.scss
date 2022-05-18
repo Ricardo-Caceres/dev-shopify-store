@@ -1,0 +1,95 @@
+.membership-sidebar__container {
+  position: sticky;
+  top: 12.5rem;
+
+  .membership-tiers__sidebar--mobile & {
+    display: none;
+  }
+
+  @include mq($until: tablet-w) {
+    display: none;
+
+    .membership-tiers__sidebar--mobile & {
+      display: block;
+    }
+  }
+}
+
+.membership-tiers-sidebar {
+  padding: 3.125rem 0 1.25rem;
+
+  &__image {
+    max-width: 5.46875rem;
+
+    @include mq($from: tablet-w) {
+      max-width: 6rem;
+    }
+  }
+
+  .membership-sidebar {
+    &__title {
+      font-size: 1.875rem;
+    }
+
+    &__subtitle {
+      font-size: 1.125rem;
+      font-weight: 400;
+    }
+  }
+
+  &__button {
+    box-sizing: border-box;
+    background: $color-accent-prime;
+    border: 1px solid $color-accent-prime;
+    box-shadow: 0 0.25rem 0.25rem rgba(0, 0, 0, 0.1);
+    border-radius: 0.25rem;
+    margin-top: 1.5625rem;
+    color: $color-quinary;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    @include mq($from: tablet-w) {
+      min-width: 11rem;
+    }
+
+    &:hover,
+    &:focus {
+      background: $color-accent-prime;
+    }
+  }
+}
+
+.membership-tiers__sidebar--mobile {
+  padding-top: 6.625rem;
+
+  @include mq($from: tablet-w) {
+    display: none;
+  }
+
+  .membership-sidebar {
+    &__image {
+      margin-top: -5.75rem;
+    }
+
+    &__content-unqualified {
+      padding-bottom: 1rem;
+    }
+
+    &__title {
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin-top: 1.375rem;
+      margin-bottom: 0.5rem;
+    }
+
+    &__subtitle {
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  .membership-tiers-sidebar__button {
+    margin: 0.25rem 0 0.875rem;
+    min-width: 9.5rem;
+  }
+}

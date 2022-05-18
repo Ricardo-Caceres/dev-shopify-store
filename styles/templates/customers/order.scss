@@ -1,0 +1,95 @@
+@import '../../common';
+@import '../../snippets/address';
+@import '../../snippets/discount';
+@import '../../snippets/fulfillment';
+@import '../../snippets/line_item';
+@import '../../snippets/order__details';
+@import '../../snippets/order__totals';
+@import '../../snippets/pricing';
+@import '../../snippets/shipping_method';
+@import '../../snippets/tax_line';
+
+.customer-order {
+  @include wrapper;
+
+  .order {
+    display: grid;
+    grid-gap: 1em;
+    grid-template:
+      'info'
+      'items'
+      'totals'
+      'billing'
+      'shipping';
+
+    @include mq($from: tablet) {
+      grid-template:
+        'info info'
+        'items items'
+        'totals totals'
+        'billing shipping' / 1fr 1fr;
+    }
+
+    @include mq($from: laptop) {
+      grid-template:
+        'info info . .'
+        'items items items items'
+        '. . totals totals'
+        'billing . shipping .' / 1fr 1fr 1fr 1fr;
+    }
+  }
+}
+
+.order__info {
+  grid-area: info;
+}
+
+.order__items {
+  grid-area: items;
+}
+
+.order__totals {
+  grid-area: totals;
+
+  .total,
+  .discount,
+  .shipping-method,
+  .tax-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5em 0;
+  }
+
+  .total--grand-total {
+    font-weight: 700;
+  }
+
+  .shipping-method__title,
+  .tax-line__title {
+    &::before {
+      content: '(';
+    }
+
+    &::after {
+      content: ')';
+    }
+  }
+}
+
+.order__details {
+  &--billing {
+    grid-area: billing;
+  }
+
+  &--shipping {
+    grid-area: shipping;
+  }
+
+  .status__label {
+    font-weight: 700;
+
+    &::after {
+      content: ':';
+    }
+  }
+}

@@ -1,0 +1,23 @@
+@import '../../common';
+@import '../../snippets/address';
+@import '../../snippets/form--customer_address';
+@import '../../snippets/paginate';
+
+.customer-addresses {
+  @include wrapper(50rem);
+  text-align: center;
+
+  .form__field {
+    text-align: left;
+  }
+}
+
+.customer-addresses__list {
+  display: grid;
+  grid-column: 1fr;
+  grid-gap: 1em;
+}
+
+.customer-address__type {
+  font-weight: 700;
+}

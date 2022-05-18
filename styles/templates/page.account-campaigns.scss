@@ -1,0 +1,77 @@
+@import '../common';
+@import '../ui/loader';
+
+/* stylelint-disable */
+
+.account-campaigns {
+  padding: 1.25rem 0.625rem;
+  background: $color-primary;
+
+  &__loading {
+    height: 5rem;
+  }
+
+  &__section {
+    background-color: $color-secondary;
+    padding: 1.5rem;
+    max-width: 67.5rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+  }
+
+  @include mq($from: tablet) {
+    padding: 3.125rem;
+
+    &__section {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-gap: 4rem;
+    }
+  }
+
+  @include mq($until: tablet) {
+    .customer-register {
+      margin-top: 3rem;
+    }
+  }
+
+  .account {
+    &__section--header {
+      color: $color-primary;
+      margin-top: 0;
+      text-align: center;
+
+      @include mq($from: tablet) {
+        text-align: left;
+      }
+    }
+
+    &__main-title {
+      display: none;
+    }
+
+    &__form--container {
+      text-align: center;
+
+      h2.mobile--hidden {
+        display: block !important;
+      }
+
+      .input-group {
+        width: 100%;
+        max-width: 21.875rem;
+        margin: 0 auto;
+        margin-bottom: 10px;
+      }
+    }
+  }
+
+  .form__actions {
+    margin-top: 2rem;
+  }
+
+  .form__field--checkbox {
+    margin-top: 1.5rem;
+  }
+}

@@ -1,0 +1,18 @@
+<div class="oos-recommendations" ref="oosFlyout" tabindex="0">
+  <div class="oos-recommendations__heading">
+    <h2>{{ 'products.product.find_similar_products' | t }}</h2>
+    <button @click="closeRecommendations" class="oos-recommendations__close">{%- render 'icons' with 'x' as icon -%}</button>
+  </div>
+  <div class="oos-recommendations__products">
+    <template v-for="(recommendation, index) in OOSRecommendations">
+      <h3 class="fallback-notice" v-if="index === indexOfFallbackRecommendations">{{ settings.oos_recommendations_fallback_title }}</h3>
+      <product-tile
+        :key="recommendation.id"
+        :product="recommendation"
+        inline-template
+      >
+        {% render 'vue-product-tile--featured' %}
+      </product-tile>
+    </template>
+  </div>
+</div>

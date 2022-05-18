@@ -1,0 +1,89 @@
+{
+  "products": [
+    #foreach( $product in $products )
+        #set($weight_unit = 'KG')
+        #set($product_max_weight = false)
+        #set($product_net_weight = false)
+        #set($variable_weight = false)
+        #set($product_weight = false)
+        #set($price = $product.price * 100)
+
+        #if($product.getCustomField('wildfox-weight_unit'))
+          #set($weight_unit = $product.getCustomField('wildfox-weight_unit'))
+        #end
+
+        #if($product.getCustomField('wildfox-weight_unit'))
+          #set($weight_unit = $product.getCustomField('wildfox-weight_unit'))
+        #end
+
+        #if($product.getCustomField('wildfox-max_weight'))
+          #set($product_max_weight = $math.toDouble($product.getCustomField('wildfox-max_weight')))
+        #end
+
+        #set($variant = $product.skus[0])
+        #if($variant.getCustomField('weight'))
+          #set($product_net_weight = $math.toDouble($variant.getCustomField('wildfox-net_weight')))
+        #end
+
+        #if($product_max_weight)
+          #set($variable_weight = true)
+        #end
+
+        #if($product_max_weight && !$product_net_weight)
+          #set($product_weight = $product_max_weight)
+        #elseif($product_net_weight)
+          #set($product_weight = $product_net_weight)
+        #end
+      {
+        "description": "$!product.description",
+        "featured_image": {
+          "src": "$!product.imageUrl"
+        },
+        "id": $!product.productId,
+        "images": [
+          {
+            "src": "$!product.imageUrl"
+          }#if ( $product.alternateImageUrls.size() > 0 ), #end
+          #foreach( $image in $product.alternateImageUrls )
+            { "src": "$!image" }#if( $foreach.hasNext ), #end
+          #end
+        ],
+        "metafields": {
+          "wildfox": {
+            "quantity_units_pieces": "$!product.getCustomField('wildfox-quantity_units_pieces')",
+            "net_weight": $!variant.getCustomField('wildfox-net_weight'),
+            "weight_unit": "$!product.getCustomField('wildfox-weight_unit')",
+            "max_weight": "$!product.getCustomField('wildfox-max_weight')",
+            "price_per_unit": "$!product.getCustomField('wildfox-price_per_unit')",
+            "product_sub": "$!product.getCustomField('wildfox-product_sub')",
+            "max_quantity": "$!product.getCustomField('wildfox-max_quantity')"
+          }
+        },
+        "max_quantity": "$!product.getCustomField('wildfox-max_quantity')",
+        "net_weight": $!product_net_weight,
+        "pieces": "$!product.getCustomField('wildfox-quantity_units_pieces')",
+        "price": $!math.round($price),
+        "selected_variant": "",
+        "subtitle": "$!product.getCustomField('wildfox-product_sub')",
+        "title": "$!product.name",
+        "url": "$!product.url",
+        "variable_weight": $!variable_weight,
+        "weight_unit": "$!weight_unit",
+        "variants": [
+          #foreach( $sku in $product.skus )
+            {
+              "available": $!sku.available,
+              "id": $!sku.id,
+              "image": "$!sku.imageUrl",
+              "is_sale": $!sku.discounted,
+              "name": "$!sku.name",
+              "price": "$!sku.price",
+              "title": "$!sku.name",
+              "selected": true
+            }#if( $foreach.hasNext ), #end
+          #end
+        ]
+      }#if( $foreach.hasNext ), #end
+    #end
+  ]
+}

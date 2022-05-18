@@ -1,0 +1,8 @@
+{%- layout none -%}
+{%- liquid
+if shop.metafields.inventory[search.terms]
+  echo shop.metafields.inventory[search.terms] | json
+else
+  echo '' | split: '' | json
+endif
+-%}

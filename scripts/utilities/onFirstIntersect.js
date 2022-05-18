@@ -6,6 +6,8 @@ import intersectionObserverLoader from './polyfills/intersectionObserver';
  * @param {Element} element - Element to observe
  * @param {object} options - Intersection observer options
  * @returns {Promise.<Element>} Promise that resolves when the element intersects
+ * @example onFirstIntersect(document.querySelector('#below-the-fold'))
+ * @example onFirstIntersect(document.querySelector('#below-the-fold'), { rootMargin: '50px 0px' })
  */
 export default (element, options = {}) => new Promise((resolve) => {
   intersectionObserverLoader.then((PolyfilledIntersectionObserver) => {

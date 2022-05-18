@@ -17,6 +17,23 @@ categories:
       - "dependencies"
 exclude-labels:
   - "skip-changelog"
+version-resolver:
+  major:
+    labels:
+      - "major"
+  minor:
+    labels:
+      - "feature"
+      - "enhancement"
+      - "story"
+  patch:
+    labels:
+      - "bugfix"
+      - "bug"
+      - "hotfix"
+      - "chore"
+      - "dependencies"
+  default: patch
 
 change-template: "- $TITLE @$AUTHOR (#$NUMBER)"
 template: |

@@ -1,0 +1,190 @@
+{%- comment -%}
+
+Recipe blog article template.
+All markup is contained in the article content.
+Sample markup provided below.
+
+Documentation: https://help.shopify.com/en/themes/development/templates/article-liquid
+
+Objects Referenced:
+ • article https://help.shopify.com/en/themes/liquid/objects/article
+
+{%- endcomment -%}
+
+{%- capture icon_clock -%}
+<span class="icon icon--clock">
+  {%- render 'icons' with 'clock' as icon -%}
+</span>
+{%- endcapture -%}
+
+{{- article.content | replace: '<i class="icon icon-clock"></i>', icon_clock -}}
+
+{%- assign rk_resource_id = article.id | downcase -%}
+{%- assign rk_mf = article.metafields.recipekit[rk_resource_id] -%}
+{%- assign rk_settings = shop.metafields.recipekit.settings -%}
+{%- if rk_settings.widget_status == "enabled" and rk_mf != blank -%}
+  {% render 'recipekit' %}
+{%- endif -%}
+
+{%- comment -%}
+<!-- Sample article content -->
+<div class="article">
+  <section class="article__header product-slider-wrapper js-scroll-reveal">
+    <div class="product-shop">
+      <div class="product-shop__gallery">
+        <div class="product-gallery">
+          <ol class="product__slider slider-alt js-product-slider">
+            <li class="product-image" value="0">
+              <img class="image-zoom" src="https://cdn.shopify.com/s/files/1/2530/7762/files/FrenchToast.jpg?v=1586961129" alt="French Toasts" />
+            </li>
+            <li class="product-image" value="1">
+              <img class="image-zoom" src="https://cdn.shopify.com/s/files/1/2530/7762/products/7047-french-brioche-loaf-0015n_x2000@2x.jpg?v=1571713021" alt="French Brioche Loaf" />
+            </li>
+          </ol>
+        </div>
+      </div>
+    <div class="product-shop__panel">
+      <div class="product-panel article__header-panel">
+        <h1 class="article__header-title">
+          <span class="article__header-title--accent">Recipe:</span>
+          <span class="article__header-title--line-one">Brioche French Toast</span>
+        </h1>
+        <ul class="article__header-stats">
+          <li>
+            <i class="icon icon-clock"></i>
+            Prep time: 15 minutes
+          </li>
+          <li>
+            <i class="icon icon-clock"></i>
+            Cook time: 20 minutes
+          </li>
+        </ul>
+        <p class="article__header-content">Our buttery brioche bread soaks in just the right amount of egg for a delicious, fluffy French Toast. Top with powdered sugar and berries for a sweet start to the morning! Serves 3 - .</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="article__recipe">
+  <div class="article__ingredients js-serving-toggle">
+    <h2 class="article__recipe-title">Ingredients</h2>
+      <div class="serving__toggle">
+        <form action="">
+          <div class="serving__toggle-container">
+            <input id="serving_size_3" class="js-serving-trigger" type="radio" name="serving_size" value="3" />
+            <label class="serving__toggle-label" for="serving_size_3">3</label>
+            <input id="serving_size_" class="js-serving-trigger" type="radio" name="serving_size" value="" checked="checked" />
+            <label class="serving__toggle-label" for="serving_size_"></label>
+          </div>
+          <div class="serving__toggle-legend">Serving Size</div>
+        </form>
+      </div>
+      <div class="article__ingredients-list">
+        <ul>
+          <li class="article__ingredient article__ingredient--product">
+            <div class="article__ingredient-upper">
+              <h3 class="article__ingredient-title" style="text-decoration: none;">
+                <a href="/products/french-brioche-loaf-brioche-pasquier">French Brioche Loaf (preferably a bit stale)</a>
+              </h3>
+              <div class="article__ingredient-weight">1 package</div>
+            </div>
+            <div class="article__ingredient-lower">
+              <div class="article__ingredient-qty js-serving-element" data-serving-3="qty 6 Slices" data-serving-="qty ">qty 6 Slices</div>
+              <div class="article__ingredient-price">$4.98</div>
+            </div>
+          </li>
+          <li class="article__ingredient article__ingredient--product">
+            <div class="article__ingredient-upper">
+              <h3 class="article__ingredient-title" style="text-decoration: none;">Large Eggs</h3>
+              <div class="article__ingredient-weight"></div>
+            </div>
+            <div class="article__ingredient-lower">
+              <div class="article__ingredient-qty js-serving-element" data-serving-3="qty 3" data-serving-="qty ">qty 3</div>
+              <div class="article__ingredient-price"></div>
+            </div>
+          </li>
+          <li class="article__ingredient article__ingredient--product">
+            <div class="article__ingredient-upper">
+              <h3 class="article__ingredient-title" style="text-decoration: none;">Milk</h3>
+              <div class="article__ingredient-weight"></div>
+            </div>
+            <div class="article__ingredient-lower">
+              <div class="article__ingredient-qty js-serving-element" data-serving-3="qty ½ Cup " data-serving-="qty ">qty ½ Cup</div>
+              <div class="article__ingredient-price"></div>
+            </div>
+          </li>
+          <li class="article__ingredient article__ingredient--product">
+            <div class="article__ingredient-upper">
+              <h3 class="article__ingredient-title" style="text-decoration: none;">Sugar</h3>
+              <div class="article__ingredient-weight"></div>
+            </div>
+            <div class="article__ingredient-lower">
+              <div class="article__ingredient-qty js-serving-element" data-serving-3="qty 1 Tbsp. " data-serving-="qty ">qty 1 Tbsp.</div>
+              <div class="article__ingredient-price"></div>
+            </div>
+          </li>
+          <li class="article__ingredient article__ingredient--product">
+            <div class="article__ingredient-upper">
+              <h3 class="article__ingredient-title" style="text-decoration: none;">Vanilla</h3>
+              <div class="article__ingredient-weight"></div>
+            </div>
+            <div class="article__ingredient-lower">
+              <div class="article__ingredient-qty js-serving-element" data-serving-3="qty 1 tsp. " data-serving-="qty ">qty 1 tsp.</div>
+              <div class="article__ingredient-price"></div>
+            </div>
+          </li>
+          <li class="article__ingredient article__ingredient--product">
+            <div class="article__ingredient-upper">
+              <h3 class="article__ingredient-title" style="text-decoration: none;">Toppings:</h3>
+              <div class="article__ingredient-weight"></div>
+            </div>
+            <div class="article__ingredient-lower">
+              <div class="article__ingredient-qty js-serving-element" data-serving-3="qty " data-serving-="qty ">qty</div>
+              <div class="article__ingredient-price"></div>
+            </div>
+          </li>
+          <li class="article__ingredient article__ingredient--product">
+            <div class="article__ingredient-upper">
+              <h3 class="article__ingredient-title" style="text-decoration: none;">Confectioner’s Sugar</h3>
+              <div class="article__ingredient-weight"></div>
+            </div>
+            <div class="article__ingredient-lower">
+              <div class="article__ingredient-qty js-serving-element" data-serving-3="qty   1 Tbsp. " data-serving-="qty ">qty 1 Tbsp.</div>
+              <div class="article__ingredient-price"></div>
+            </div>
+          </li>
+          <li class="article__ingredient article__ingredient--product">
+            <div class="article__ingredient-upper">
+              <h3 class="article__ingredient-title" style="text-decoration: none;">Fresh Strawberries</h3>
+              <div class="article__ingredient-weight"></div>
+            </div>
+            <div class="article__ingredient-lower">
+              <div class="article__ingredient-qty js-serving-element" data-serving-3="qty ½ Cup " data-serving-="qty ">qty ½ Cup</div>
+              <div class="article__ingredient-price"></div>
+            </div>
+          </li>
+          <li class="article__ingredient article__ingredient--product">
+            <div class="article__ingredient-upper">
+              <h3 class="article__ingredient-title" style="text-decoration: none;">Whipped Cream</h3>
+              <div class="article__ingredient-weight"></div>
+            </div>
+            <div class="article__ingredient-lower">
+              <div class="article__ingredient-qty js-serving-element" data-serving-3="qty  2 Tbsp. " data-serving-="qty ">qty 2 Tbsp.</div>
+              <div class="article__ingredient-price"></div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="article__recipe-divider mobile--hidden"></div>
+    <div class="article__instructions">
+      <h2 class="article__recipe-title">Cooking <br class="mobile--hidden" />Instructions</h2>
+      <ol class="article__instructions-list">
+        <li>In a square or rectangular deep dish, whisk together the eggs, milk, sugar and vanilla.</li>
+        <li>Preheat a flat griddle or non-stick 12” frying pan with non-stick spray to medium-low temperature.</li>
+        <li>Soak both sides of the brioche slices in the egg mix and place in the griddle or pan. Cook for 3-4 minutes on each side or until golden brown.</li>
+        <li>Place on a plate, dust with confectioner’s sugar and serve with a dollop of whipped cream and fresh strawberries on the side.</li>
+      </ol>
+    </div>
+  </section>
+</div>
+{%- endcomment -%}

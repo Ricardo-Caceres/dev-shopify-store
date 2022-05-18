@@ -1,31 +1,30 @@
 <script type="text/x-template" id="form-select">
   <div
-    class="input-group input-group--select"
-    :class="{ 'input-group--error': validation.$error }"
+    class="form__field form__field--select"
   >
-    <div class="select-wrapper" :class="{ 'has-content': value }">
-      <select
-        :id="id"
+    <label
+      :for="id"
+      :class="{ 'required': !validation.required }"
+      v-text="label"
+    ></label>
+    <select
+      :id="id"
+      :class="{ 'input--error': validation.$error }"
+      :value="value"
+      @input="$emit('input', $event.target.value)"
+      v-floating-label
+    >
+      <option disabled hidden value></option>
+      <option
+        v-for="{label, value} in options"
         :value="value"
-        @input="$emit('input', $event.target.value)"
-      >
-        <option disabled hidden value></option>
-        <option
-          v-for="{label, value} in options"
-          :value="value"
-          v-text="label"
-        ></option>
-      </select>
-      <label
-        :for="id"
-        :class="{ 'required': !validation.required }"
         v-text="label"
-      ></label>
-      <div class="error"
-        v-for="(message, key) in messages"
-        v-if="!validation[key]"
-        v-text="message"
-      ></div>
-    </div>
+      ></option>
+    </select>
+    <div class="error"
+      v-for="(message, key) in messages"
+      v-if="!validation[key]"
+      v-text="message"
+    ></div>
   </div>
 </script>

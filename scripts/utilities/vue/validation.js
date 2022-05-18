@@ -7,7 +7,10 @@ import {
 Vue.use(Vuelidate);
 
 const zipRegex = /^[0-9]{5}(?:-[0-9]{4})?$/; // US zip code
-const phoneRegex = /^(\+1[\s-]?)?((\(\d{3}\))|\d{3})[\s-]?\d{3}[\s-]?\d{4}$/; // 10 digit number or null
+const phoneRegex = /^((\(\d{2}\))|(\d{2})){1}[-\s]?\d{4}[-\s]?\d{4}$/; // 10 digit Mexico format
+
+// Validates Phone Number
+const validatePhone = (value) => phoneRegex.test(value);
 
 export default {
   address: {
@@ -28,7 +31,7 @@ export default {
     },
     phone: {
       required,
-      format: (value) => phoneRegex.test(value),
+      validatePhone,
     },
   },
 };

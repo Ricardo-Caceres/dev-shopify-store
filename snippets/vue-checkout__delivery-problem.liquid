@@ -1,0 +1,27 @@
+<modal
+  v-model="deliveryIssue"
+  :can-close="false"
+>
+  <div class="delivery-problems">
+    <h2 class="delivery-problems__heading">{{ 'checkout.problems.delivery_problem.heading' | t }} <span v-text="zip"></span></h2>
+    <h2 class="delivery-problems__amount-remaining">{{ 'checkout.problems.delivery_problem.amount_remaining' | t }} <span class="amount" v-text="amountLeftForDelivery"></span></h2>
+    <p>{{ 'checkout.problems.delivery_problem.info' | t }}</p>
+
+    <div class="delivery-problems__controls">
+      <button
+        type="button"
+        class="action action--primary action--primary--ghost"
+        @click="confirm"
+      >
+        <span>{{ 'checkout.problems.delivery_problem.confirm' | t }}</span>
+      </button>
+      <button
+        type="button"
+        class="action action--primary"
+        @click="abort"
+      >
+        <span>{{ 'checkout.problems.delivery_problem.abort' | t }}</span>
+      </button>
+    </div>
+  </div>
+</modal>

@@ -7,70 +7,131 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-<header class="site-header js-header">
-  {% if template == 'index' %}
-    <div class="site-header__download-bar">
-      {%- section 'download-app-bar' -%}
-    </div>
-  {% endif %}
-  <div class="site-header__announcement-bar">
-    {%- section 'announcement-bar' -%}
-  </div>
-  <div class="site-header__wrapper js-main-menu js-menu-container js-main-search">
-    <{% if template.name == 'index' %}h1{% else %}div{% endif %} class="site-logo">
-      {%- section 'header__logo' -%}
-    </{% if template.name == 'index' %}h1{% else %}div{% endif %}>
-    {% include 'form--currency' %}
-    {%- section 'section--header-menus' -%}
-    <a class="header-menu-item header-menu-item--search js-search-open" href="/search">
-      <span class="header-menu-item__copy">{{ 'header.search.search' | t }}</span>
-      <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
-      {% comment %} {% include 'form--search' %} {% endcomment %}
-    </a>
-    <div class="header-menu-item header-menu-item--search-menu vue-header-search">
-      <form class="header-menu-item__search-form" action="/search" method="get" @submit="submitSearch">
-        <span class="header-menu-item__icon">{%- include 'icon' with 'search' -%}</span>
-        <input type="text" name="q" class="js-header-search js-search-open" placeholder="{{ 'header.search.search' | t }}" v-model="query"/>
-      </form>
-      <button class="header-menu-item__search-close js-search-close" @click="clearSearch">{%- include 'icon' with 'close' -%}</button>
-    </div>
-      {%- unless customer == blank -%}
-        <div class="header-menu-item header-menu-item--desktop header-menu-item--account header-menu-item--logged-in js-account-menu">
-          <button class="js-account-menu__button header-menu__account-menu--button">
-            <span class="header-menu-item__copy header-menu-item__copy--name"><span class="header-menu-item__copy--welcome">{{ 'header.welcome' | t }}</span>{{ customer.name }}</span>
-            <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
-            <span class="header-menu__account-caret">{%- include 'icon' with 'down-arrow' -%}</span>
-          </button>
-          <div class="header-menu__account-menu">
-            {% include 'header-account-menu' %}
-          </div>
-        </div>
-      {%- else -%}
-        <a class="header-menu-item header-menu-item--desktop header-menu-item--account" href="/account">
-          <span class="header-menu-item__copy header-menu-item__copy--name">{{ 'header.join' | t }}</span>
-          <span class="header-menu-item__icon">{%- include 'icon' with 'account' -%}</span>
-        </a>
-      {%- endunless -%}
-    <div class="header-menu-item__cart vue-cart-subtotal-app">
-      {%- capture cart_subtotal -%}
-        {%- include 'cart__display-subtotal' -%}
-      {%- endcapture -%}
-      <a class="header-menu-item header-menu-item--flyout-click" @click="open" v-flyout-focus="cart_flyout" href="/cart">
-        <span class="header-menu-item__copy" v-text="total_price">{{ cart_subtotal }}</span>
-        <span class="header-menu-item__icon">{%- include 'icon' with 'cart' -%}</span>
+{% if settings.announcement_bar %}
+  {% render 'announcement-bar' %}
+{% endif %}
+<div class="site-header">
+  <div class="site-header__main">
+    <div class="site-header__logo">
+      <a href="{{ routes.root_url }}" title="{{ shop.name }}">
+        {%- section 'header__logo' -%}
       </a>
     </div>
-    <button class="header-menu-item header-menu-item--hamburger js-menu-action" data-menu-action="open" href="/">
-      <span class="header-menu-item__icon">{%- include 'icon' with 'hamburger' -%}</span>
+
+    {% render 'linklist--main-nav' with linklists['new-main-menu'] as linklist %}
+
+    <div class="autocomplete-container">
+      <autocomplete inline-template>
+        <div id="autocomplete" class="autocomplete-search"></div>
+      </autocomplete>
+      <div class="autocomplete-results"></div>
+    </div>
+
+    {% if customer %}
+      <div class="account-menu account-menu--desktop">
+        <a href="/account" class="account-menu__trigger" :class="{ 'is-active': isAccountMenuOpen }" @click.prevent="toggleAccountMenu">
+          <div class="account-menu__icon-member">
+            {% render 'icons' with 'account-member' as icon %}
+          </div>
+          <div class="account-menu__trigger-content">
+            <span class="account-menu__trigger-name">{{ customer.name }}</span>
+          </div>
+          <div class="account-menu__trigger-icon">
+            {% render 'icons' with 'chevron-down' as icon %}
+          </div>
+        </a>
+
+        <div class="account-menu__dropdown" :class="{ 'is-active': isAccountMenuOpen }" ref="desktopAccountMenuDropdown">
+          {% render 'header-account-menu' %}
+        </div>
+      </div>
+    {% else %}
+      <a href="{{ request.path | url_encode | prepend: '?return_url=' | prepend: routes.account_login_url }}" class="site-header__main-item site-header__main-item--account">
+        {% render 'icons' with 'account2' as icon %}
+
+        <div class="site-header__account-label">
+          <span class="site-header__main-item-label">{{ 'layout.header.account.title' | t }}</span>
+        </div>
+      </a>
+    {% endif %}
+
+    <a href="/cart" class="site-header__main-item site-header__main-item--cart" @click="openCart" ref="openCart" aria-label="Open Cart">
+      <span
+        class="site-header__main-item-label"
+        v-if="cart.items.length"
+        v-text="$options.filters.money(cart.items_subtotal_price)"
+      ></span>
+      {% render 'icons' with 'cart' as icon %}
+      <i
+        class="site-header__main-item--cart-flame"
+        v-if="displayCartCount"
+        v-cloak
+        :data-count="displayCartCount"
+      >
+        {%- render 'icons' with 'flame' as icon -%}
+      </i>
+    </a>
+
+    <button class="site-header__main-item site-header__main-item--mobile-nav-trigger" @click.prevent="toggleMobileNav(true)" aria-label="Mobile Menu Button Toggle">
+      {% render 'icons' with 'hamburger' as icon %}
     </button>
   </div>
-  <div class="site-header__trade">
-    {%- include 'header__trade-area' -%}
+
+  <trade-area-header
+    :customer="customer"
+    :is-cart-open="isCartOpen"
+    :close-cart="closeCart"
+    inline-template
+    ref="tradeAreaHeader"
+  >
+    {% render 'vue-trade-area-header' %}
+  </trade-area-header>
+
+  <div class="site-header__backdrop" :class="{ 'site-header__backdrop--active': isMobileNavOpen }" @click="toggleMobileNav(false)"></div>
+
+  <toast inline-template>
+    {% render 'vue-toast' %}
+  </toast>
+</div>
+
+<transition name="flyout">
+  <cart-flyout
+    v-if="isCartOpen"
+    :cart-prop="cart"
+    :close-cart="closeCart"
+    v-cloak
+    ref="cartFlyout"
+    inline-template
+  >
+    {% render 'cart__flyout' %}
+  </cart-flyout>
+</transition>
+<transition name="flyout--overlay">
+  <div
+    class="flyout__overlay"
+    v-if="isCartOpen"
+    v-cloak
+  >
   </div>
-  <div class="site-header__search-results vue-header-search">
-    {%- include 'header__search-results' -%}
+</transition>
+
+<transition name="flyout">
+  <oos-recommendations
+    v-show="isOOSRecommendationsOpen"
+    :close-recommendations="closeRecommendations"
+    ref="oosFlyout"
+    v-cloak
+    inline-template
+  >
+    {% render 'vue-oos-recommendations' %}
+  </oos-recommendations>
+</transition>
+<transition name="flyout--overlay">
+  <div
+    class="flyout__overlay"
+    v-if="isOOSRecommendationsOpen"
+    v-cloak
+  >
   </div>
-  {%- include 'cart--flyout' -%}
-  {% include 'shop__schema' %}
-</header>
-<script> (function (d, w, c) { if(!d.getElementById("spd-busns-spt")) { var n = d.getElementsByTagName('script')[0], s = d.createElement('script'); var loaded = false; s.id = "spd-busns-spt"; s.async = "async"; s.setAttribute("data-self-init", "false"); s.setAttribute("data-init-type", "opt"); s.src = 'https://cdn.freshbots.ai/assets/share/js/freshbots.min.js'; s.setAttribute("data-client", "05464b935f5b6190ac4e7d6ecf95a5067fb5ea82"); s.setAttribute("data-bot-hash", "1c48accb8d6f992aebdd299b81a05876e6a6e8d4"); s.setAttribute("data-env", "prod"); s.setAttribute("data-region", "us"); if (c) { s.onreadystatechange = s.onload = function () { if (!loaded) { c(); } loaded = true; }; } n.parentNode.insertBefore(s, n); } }) (document, window, function () { Freshbots.initiateWidget({ autoInitChat: false, getClientParams: function () { return ; } }, function(successResponse) {var chat_container = document.getElementById('mobile-chat-container');chat_container.style.marginBottom = '90px';screen.width<576?chat_container.style.display='none':'';chat_container.style.width = '200px';chat_container.style.textAlign = 'left';chat_container.style.paddingBottom = '30px';chat_container.innerHTML = "<img src='https://cdn.shopify.com/s/files/1/0126/8504/9920/files/meatme-mercado-de-carnes-logo.png?v=1545842902?v=1518629138' style='width:40px; float:right;'><h1 style='font-size: 16px; font-weight: 700; '>&#128075 ¡Hola!</h1><p style='font-size: 16px; font-weight: 400;'>&iquest;Cómo te ayudamos?              &#129303;</p>"; }, function(errorResponse) { }); }); </script>
+</transition>
+{% render 'shop__schema' %}

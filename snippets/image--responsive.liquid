@@ -7,83 +7,84 @@
     - Lazysizes Bgset (https://github.com/aFarkas/lazysizes/tree/gh-pages/plugins/bgset) To use responsive images on background-image (CSS)
 
     Accepts:
-    - max_width: {Number} Max width of the image container
-    - max_height: {Number} Max height of the image container
-    - image: {Object} Image object
+    - image: {Object} image object
+    - alt_text: {String} image alt text, default image.alt
     - image_class: {String} class name of the <img />
-    - image_attributes: {String}  additional HTML attributes of the <img />
+    - image_attributes: {String} additional HTML attributes of the <img />
     - wrapper_class: {String} class name of the <div> wrapper
     - wrapper_attributes: {String} additional HTML attributes of the <div> wrapper
+    - max_size: {String} width x height maximum image dimensions
+    - crop: {String} area to crop
+    - sizes: {String} comma-separated list of sizes, default settings.responsive_sizes
+    - lqip: {Boolean} whether to display a low quality image placeholder, default true
+    - lqip_size: {String} width x height low quality image placeholder dimensions, default 420x
+    - modern: {Boolean} whether to use the modern transparent srcset pattern, default true
 
     Usage:
     In your liquid template file, copy the following line
-    - {% include 'responsive-image' with image: featured_image, image_class: "css-class", wrapper_class: "wrapper-css-class", max_width: 700, max_height: 800 %}
+    - {% render 'responsive-image' with featured_image as image, image_class: 'css-class', wrapper_class: 'wrapper-css-class' %}
 {%- endcomment -%}
 
-{%- comment -%} Added incremental number to avoid conflict styling code when the same images are using this snippet {%- endcomment -%}
-{%- capture responsive_image_counter %}{% increment responsive_image_counter %}{% endcapture -%}
+{%- liquid
+if crop != blank
+  assign img_url = image | img_url: '1x1', crop: crop | replace: '_1x1_crop', '_{width}x{height}_crop'
+else
+  assign img_url = image | img_url: '1x1' | replace: '_1x1.', '_{width}x{height}.'
+endif
+assign img_alt = alt_text | default: image.alt
+assign aspect_ratio = image.aspect_ratio
 
-{%- assign image_widths = settings.responsive_sizes | split: ',' -%}
-{%- assign max_height = image_widths | last -%}
-{%- assign max_width = image_widths | last -%}
+assign max_sizes = max_size | split: 'x'
+assign max_width = max_sizes[0] | default: image.width | times: 1.0
+assign max_height = max_sizes[1] | default: image.height | times: 1.0
+assign object_position = crop | default: 'left'
+assign object_fit = 'contain'
+if crop != blank and max_sizes[0] != blank and max_sizes[1] != blank
+  assign aspect_ratio = max_width | divided_by: max_height
+  assign object_fit = 'cover'
+endif
 
-<style>
-  {%- comment -%}
-    The image aspect ratio tells us the orientation of the image:
-    - less than 1.0 is portrait
-    - exactly 1.0 is square
-    - greater than 1.0 is landscape
-  {%- endcomment -%}
-  {%- if image.aspect_ratio <= 1 -%}
-    {%- assign max_height_image = image.height | at_most: max_height -%}
-    {%- assign max_width_image = max_height_image | times: image.aspect_ratio -%}
-  {%- else -%}
-    {%- assign max_width_image = image.width | at_most: max_width -%}
-    {%- assign max_height_image = max_width_image | divided_by: image.aspect_ratio -%}
-  {%- endif -%}
-  #Image-{{ image.id }}-{{ responsive_image_counter }} {
-    max-width: {{ max_width_image }}px;
-    max-height: {{ max_height_image }}px;
-  }
-  #ImageWrapper-{{ image.id }}-{{ responsive_image_counter }} {
-    max-width: {{ max_width_image }}px;
-  }
-  #ImageWrapper-{{ image.id }}-{{ responsive_image_counter }}::before {
-    {%- comment -%}
-      When you change the window screen width, we want to make sure that the container's size is proportionally calculated.
-      Note regarding padding percentage: The percentage is calculated with respect to the width of the generated box's containing block (source: http://www.w3.org/TR/2011/REC-CSS2-20110607/box.html#padding-properties)
-    {%- endcomment -%}
-    padding-top:{{ max_height_image | divided_by: max_width_image | times: 100}}%;
-  }
-</style>
+assign responsive_sizes = sizes | default: settings.responsive_sizes | split: ','
+assign image_widths = max_width | split: ','
+for width in responsive_sizes reversed
+  assign width_num = width | plus: 0 | round
+  if max_width < width_num
+    continue
+  endif
+  assign image_widths = width_num | concat: image_widths
+endfor
 
-{%- assign img_url = image | img_url: '1x1' | replace: '_1x1.', '_{width}x.' -%}
-
-{%- comment -%} Limit image widths to valid options based on image.width {%- endcomment -%}
-{%- capture image_widths -%}
-  {%- for width in image_widths -%}
-    {%- comment -%} Check if image width is less or equal to width {%- endcomment -%}
-    {%- assign width_num = width | plus: 0 | round -%}
-    {%- if image.width >= width_num -%}{{ width_num }},{%- endif -%}
-  {%- endfor -%}
-  {{ image.width }}
-{%- endcapture -%}
-{%- assign image_widths = image_widths | strip -%}
-
-<div id="ImageWrapper-{{ image.id }}-{{ responsive_image_counter }}" data-image-id="{{ image.id }}" class="responsive-image__wrapper {{ wrapper_class }}" {{ wrapper_attributes }}>
-  <img id="Image-{{ image.id }}-{{ responsive_image_counter }}"
+assign lqip_size = lqip_size | default: '360x'
+assign lqip = lqip | default: true, allow_false: true
+assign modern = modern | default: true, allow_false: true
+assign transparent_pixel = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
+-%}
+<div class="responsive-image {{ wrapper_class }}"
+  style="
+    --aspect-ratio: {{- 100 | divided_by: aspect_ratio -}}%;
+    --max-height: {{- max_height -}}px;
+    --max-width: {{- max_width -}}px;
+    --object-fit: {{- object_fit -}};
+    --object-position: {{- object_position -}};
+  "
+  {{ wrapper_attributes }}
+>
+  <img
     class="responsive-image__image lazyload {{ image_class }}"
-    src="{{ image | img_url: '300x' }}"
+    {% if lqip -%}
+      src="{{ image | img_url: lqip_size }}"
+      {% if modern -%}
+        srcset="{{ transparent_pixel }}"
+      {%- endif %}
+    {%- else -%}
+      src="{{ transparent_pixel }}"
+    {%- endif %}
     data-src="{{ img_url }}"
-    data-widths="[{{ image_widths }}]"
-    data-aspectratio="{{ image.aspect_ratio }}"
+    data-widths="[{{ image_widths | join: ',' }}]"
+    data-aspectratio="{{ aspect_ratio }}"
     data-sizes="auto"
     tabindex="-1"
-    alt="{{ image.alt | escape }}"
+    alt="{{ img_alt | escape }}"
     {{ image_attributes }}
   >
 </div>
-
-<noscript>
-  <img class="{{ image_class }}" src="{{ image | img_url: '2048x2048' }}" alt="{{ image.alt | escape }}">
-</noscript>

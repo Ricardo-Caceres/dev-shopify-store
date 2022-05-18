@@ -8,10 +8,15 @@ Objects Referenced:
 {%- endcomment -%}
 
 <div class="fulfillment">
+  {% comment %}
   {%- assign created_at = fulfillment.created_at | time_tag: format: 'date' -%}
-  <span class="fulfillment__date"><br>{{ 'customer.order.status_title' | t }}</span> {{ 'customer.order.fulfilled_at_html' | t: date: created_at }}
-  {{ fulfillment.tracking_company }} {{ fulfillment.tracking_number }}
+  <span class="fulfillment__date">{{ 'customer.order.fulfilled_at_html' | t: date: created_at }}</span>
+  {% endcomment %}
+  <span class="fulfillment__tracking-company">{{ fulfillment.tracking_company }}</span>
+  <span class="fulfillment__tracking-number">{{ fulfillment.tracking_number }}</span>
   {% if fulfillment.tracking_url != blank %}
-    <a href="{{ fulfillment.tracking_url }}" class="fulfillment__tracking-url">{{ 'customer.order.track_shipment' | t }}</a>
+    <a href="{{ fulfillment.tracking_url }}" class="fulfillment__tracking-url">
+      {{- 'customer.order.track_shipment' | t -}}
+    </a>
   {% endif%}
 </div>

@@ -7,14 +7,16 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{%- assign cart_classes = base_class | default: 'cart' | split: ' ' -%}
+{%- liquid
+assign cart_classes = base_class | default: 'cart' | split: ' '
 
-{%- if cart.total_discount > 0 -%}
-  {%- assign cart_classes = 'cart--discounted' | concat: cart_classes -%}
-{%- endif -%}
+if cart.total_discount > 0
+  assign cart_classes = 'cart--discounted' | concat: cart_classes
+endif
 
-{%- if cart.item_count == 0 -%}
-  {%- assign cart_classes = 'cart--empty' | concat: cart_classes -%}
-{%- endif -%}
+if cart.item_count == 0
+  assign cart_classes = 'cart--empty' | concat: cart_classes
+endif
 
-{%- assign cart_classes = cart_classes | reverse | join: ' ' -%}
+echo cart_classes | reverse | join: ' '
+-%}

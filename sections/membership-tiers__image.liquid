@@ -1,0 +1,14 @@
+{% render 'image--responsive' with section.settings.image as image, wrapper_class: 'membership-image' %}
+
+{% schema %}
+  {
+    "name": "Membership Image",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Section Image"
+      }
+    ]
+  }
+{% endschema %}

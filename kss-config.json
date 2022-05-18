@@ -1,9 +1,0 @@
-{
-  "source": "styles/",
-  "destination": "documentation/styles/",
-  "homepage": "../../styles/README.md",
-  "css": [
-    "../config/styles/css_theme.css"
-  ],
-  "builder": "documentation/config/templates"
-}

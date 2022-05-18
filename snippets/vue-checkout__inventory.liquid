@@ -1,51 +1,66 @@
 <script type="text/x-template" id="checkout-inventory-template">
-  <div class="checkout-modal__wrapper">
-    <span v-if="inventoryDetails.fulfillmentType === 'in_store_pickup'">
-      <h2 class="checkout-modal__heading">¡Oh, no! No contamos con algunos artículos en la tienda de tu elección</h2>
-      <p class="checkout-modal__description">Los siguientes artículos no están disponibles actualmente para recoger en <strong v-text="inventoryDetails.address.name"></strong>.</p>
-    </span>
-    <span v-else>
-      <h2 class="checkout-modal__heading">¡Oh, no! Algunos de los artículos que elegiste nos se pueden enviar al código postal <span v-text="inventoryDetails.address.zip"></span></h2>
-      <p>Estos son los artículos no disponibles para su envío en tu código postal actualmente.</p>
-    </span>
-    <div class="inventory">
-      <article
-        class="inventory__item"
-        v-for="item in items"
-        :key="item.key"
-      >
-        <img
-          class="item-image"
-          :src="$options.filters.img_url(item.image, '200x200_crop_center')"
-          :alt="item.product.title"
-          v-if="item.image" />
-        <div
-          class="item-image"
-          v-else
-        >{{ 'image' | placeholder_svg_tag }}</div>
-        <h1 class="item-title" v-text="item.product.title"></h1>
-        <p class="item-details">
-          <span class="item-subtitle" v-text="$options.filters.pieces(item.product)"></span>
-          <span class="item-price" v-text="$options.filters.money(productPrice(item), { cents: true })"></span>
-        </p>
-      </article>
+  <div class="inventory-problems">
+    <div v-for="(items, reason) in itemProblems">
+      <template v-if="reason === 'subscription_ineligible'">
+        <span v-if="fulfillmentType === 'in_store_pickup'">
+          <h2 class="inventory-problems__heading" v-text="$t('checkout.validation.pickup.ineligible')"></h2>
+          <p class="inventory-problems__description" v-text="$t('checkout.validation.pickup.deliver')"></p>
+        </span>
+        <span v-else>
+          <h2 class="inventory-problems__heading" v-text="$t('checkout.validation.delivery.ineligible', {zipcode: shippingAddress.zip})"></h2>
+        </span>
+      </template>
+      <template v-else>
+        <span v-if="fulfillmentType === 'in_store_pickup'">
+          <h2 class="inventory-problems__heading" v-text="$t('checkout.validation.pickup.warning')"></h2>
+          <p class="inventory-problems__description" v-text="$t('checkout.validation.removal')"></p>
+        </span>
+        <span v-else>
+          <h2 class="inventory-problems__heading" v-text="$tc('checkout.validation.unavailable', problems.length)"></h2>
+          <p v-text="$t('checkout.validation.removal')"></p>
+        </span>
+      </template>
+      <div class="inventory-problems__items">
+        <article
+          class="item"
+          v-for="item in items"
+          :key="item.key"
+        >
+          <div class="item-image">
+            <img
+              v-if="item.image"
+              :src="$options.filters.img_url(item.image, '144x144_crop_center')"
+              :alt="item.product.title"
+            />
+            <span v-else>
+              {{ 'product-1' | placeholder_svg_tag }}
+            </span>
+          </div>
+          <h1 class="item-title" v-text="item.product.title"></h1>
+          <p class="item-details">
+            <span class="item-subtitle" v-text="$options.filters.pieces(item.product)" v-if="item.product.quantity_units_pieces"></span>
+            <span class="item-price" v-text="$options.filters.money(productPrice(item))"></span>
+          </p>
+        </article>
+      </div>
     </div>
-    <div class="checkout-modal__controls">
+    <div class="inventory-problems__controls">
       <button
         type="button"
-        class="btn btn__primary btn__primary--ghost"
+        class="action action--secondary"
         @click="confirm"
       >
-        <span v-if="inventoryDetails.fulfillmentType === 'in_store_pickup'">Eliminar los artículos y recolectar en esta tienda</span>
-        <span v-else>Eliminar los artículos y enviar el resto al código postal <span v-text="inventoryDetails.address.zip"></span></span>
+        <span v-if="fulfillmentType === 'in_store_pickup'" v-text="$t('checkout.validation.pickup.remove')"></span>
+        <span v-else v-text="$t('checkout.validation.delivery.remove', { zipcode: shippingAddress.zip })"></span>
+
       </button>
       <button
         type="button"
-        class="btn btn__primary"
+        class="action action--primary"
         @click="abort"
       >
-        <span v-if="inventoryDetails.fulfillmentType === 'in_store_pickup'">Elegir una tienda diferente</span>
-        <span v-else>Usar un código postal diferente</span>
+        <span v-if="fulfillmentType === 'in_store_pickup'" v-text="$t('checkout.validation.pickup.store')"></span>
+        <span v-else v-text="$t('checkout.validation.delivery.zipcode')"></span>
       </button>
     </div>
   </div>

@@ -1,0 +1,75 @@
+<div class="membership-perks">
+  <div class="membership-perks__content">
+    <div class="membership-perks__item">
+      <div class="membership-perks__item-icon">
+        {% render 'icons' with 'perk-free' as icon -%}
+      </div>
+      <p class="membership-perks__item-text">{{ section.settings.text_1 }}</p>
+    </div>
+
+    <div class="membership-perks__item">
+      <div class="membership-perks__item-icon">
+        {% render 'icons' with 'perk-support' as icon -%}
+      </div>
+      <p class="membership-perks__item-text">{{ section.settings.text_2 }}</p>
+    </div>
+
+    <div class="membership-perks__item">
+      <div class="membership-perks__item-icon">
+        {% render 'icons' with 'perk-truck' as icon -%}
+      </div>
+      <p class="membership-perks__item-text">{{ section.settings.text_3 }}</p>
+    </div>
+  </div>
+</div>
+
+
+{% schema %}
+  {
+    "name": "Membership Perks",
+    "settings": [
+      {
+        "type": "header",
+        "content": "First block"
+      },
+      {
+        "type": "text",
+        "id": "title_1",
+        "label": "Title"
+      },
+      {
+        "type": "text",
+        "id": "text_1",
+        "label": "Text"
+      },
+      {
+        "type": "header",
+        "content": "Second block"
+      },
+      {
+        "type": "text",
+        "id": "title_2",
+        "label": "Title"
+      },
+      {
+        "type": "text",
+        "id": "text_2",
+        "label": "Title"
+      },
+      {
+        "type": "header",
+        "content": "Third block"
+      },
+      {
+        "type": "text",
+        "id": "title_3",
+        "label": "Title"
+      },
+      {
+        "type": "text",
+        "id": "text_3",
+        "label": "Text"
+      }
+    ]
+  }
+{% endschema %}

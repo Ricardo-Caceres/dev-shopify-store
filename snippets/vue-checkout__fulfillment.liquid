@@ -1,19 +1,18 @@
 <script type="text/x-template" id="checkout-fulfillment">
-  <div class="fulfillment" :class="`fulfillment--${method}`">
-    <div class="fulfillment__addresses" v-if="showAddresses">
-
+  <div class="checkout-fulfillment" :class="`checkout-fulfillment--${method}`">
+    <div class="checkout-fulfillment__addresses" v-if="showAddresses">
       <slot :onSelectAddress="onSelectAddress" :validating="validating"></slot>
     </div>
-    <div class="fulfillment__details" v-if="shippingAddress" v-show="!showAddresses">
-      <div class="fulfillment__address">
-        <h2 class="fulfillment__address-title">
-          <img src="{{ 'delivery-prime.svg' | asset_url }}" alt="Subscribed" class="fulfillment__address-title-icon" v-if="subscribed">
+    <div class="checkout-fulfillment__details" v-if="shippingAddress" v-show="!showAddresses">
+      <div class="checkout-fulfillment__address">
+        <h2 class="checkout-fulfillment__title">
           <slot name="address-title"></slot>
         </h2>
         <div class="shipping-address">
           <span class="shipping-address__name" v-text="shippingAddress.name"></span>
           <span class="shipping-address__address" v-html="$options.filters.formattedAddress(shippingAddress)"></span>
         </div>
+
         <div class="shipping-address__link">
           <button
             class="link"
@@ -24,11 +23,14 @@
           </button>
         </div>
       </div>
-      <div class="fulfillment__customer">
+      <div class="checkout-fulfillment__customer">
         <slot name="fulfillment-customer"></slot>
       </div>
-      <div class="fulfillment__time">
+      <div class="checkout-fulfillment__time">
         <slot name="fulfillment-time"></slot>
+      </div>
+      <div class="checkout-fulfillment__extra">
+        <slot name="fulfillment-extra"></slot>
       </div>
     </div>
   </div>

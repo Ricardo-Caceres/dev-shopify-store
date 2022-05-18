@@ -1,16 +1,3 @@
-<div class="faq">
-  {% section 'faq-header' %}
-  {% section 'block--faq_content' %}
-</div>
-<script>
-  var url_splitted= location.href.split('#');
-  if(url_splitted.length>1){
-	var pregunta=document.getElementById(url_splitted[1]);
-	setTimeout(function(){
-    	pregunta.click();
-    	window.scrollTo(0,window.pageYOffset-200);
- 	}, 500);
-
-  };
-  
-</script>
+{%- section 'faq_header' -%}
+{%- render 'breadcrumbs' -%}
+{%- section 'faq_content' -%}

@@ -9,13 +9,15 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{%- assign form_id = 'GuestLogin' -%}
-{%- assign form_class = 'form form--guest-login' -%}
+{%- assign form_id = form_id | default: 'GuestLogin' -%}
+{%- assign form_class = form_class | prepend: 'form form--guest-login ' -%}
 
 {% form 'guest_login', id: form_id, class: form_class %}
-  {% include 'form__status', form_id: form_id %}
+  {% render 'form__status' with form as form, form_id: form_id %}
 
   <div class="form__actions">
-    <button type="submit">{{ 'customer.login.guest_continue' | t }}</button>
+    <button type="submit" id="{{ form_id }}-Submit" class="action">
+      {{- 'customer.login.guest_continue' | t -}}
+    </button>
   </div>
 {% endform %}

@@ -1,0 +1,34 @@
+<script id="vue-sort-menu" type="text/x-template">
+  <div class="search-facet" :class="{
+      'search-facet--open': menuExpanded,
+    }">
+    <button class="search-facet__toggle" type="button" @click="toggleDropdown">
+      <span class="search-facet__toggle-sort-icon">
+        {%- render 'icons' with 'sort' as icon -%}
+      </span>
+      <span class="search-facet__toggle-content search-facet__toggle-content--sort">
+        <span class="search-facet__sort-title">
+          {{- 'collections.sorting.title' | t -}}
+        </span>
+        <span class="search-facet__active-sort" v-text="currentSort"></span>
+      </span>
+      <span class="search-facet__toggle-icon">
+        {%- render 'icons' with 'chevron-down-heavy' as icon -%}
+      </span>
+    </button>
+    <slide-up-down class="search-facet__dropdown" :active="menuExpanded">
+      <div class="search-facet__refinements">
+        <label class="search-facet__sort" v-for="option in options">
+          <input type="radio"
+            class="search-facet__input"
+            name="sort_by"
+            :value="option.value"
+            :checked="option.value === value"
+            @input="$emit('input', $event.target.value)"
+          >
+          <span class="search-facet__sort-label" v-text="option.name"></span>
+        </label>
+      </div>
+    </slide-up-down>
+  </div>
+</script>

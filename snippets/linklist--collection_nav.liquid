@@ -1,0 +1,16 @@
+<slide-up-down tag="nav" class="collection-navigation" :active="isNavOpen" v-cloak>
+  <ul class="collection-navigation__items">
+    {%- for link in navigation.links -%}
+      <li class="collection-navigation__item">
+        <a class="collection-navigation__link"
+          href="{{ link.url }}"
+          title="{{ link.object.title | escape }}"
+          :class="{ 'collection-navigation__link--active': collection.handle == '{{ link.object.handle }}' }"
+          @click.prevent="updateCollection({
+              title: '{{ link.object.title }}',
+              handle: '{{ link.object.handle }}',
+            })">{{ link.title }}</a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</slide-up-down>

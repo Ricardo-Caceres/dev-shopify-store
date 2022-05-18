@@ -1,0 +1,30 @@
+<div class="hero page--contact--image{% if settings.store_locator %} banner-offset--mobile{% endif %}">
+  {%- if section.settings.title_background_mb -%}
+    {% render 'image--responsive' with image: section.settings.title_background_mb, image_class: "", wrapper_class: "section__background-img section__background-img--mb section__background--hero" %}
+  {%- endif -%}
+  {%- if section.settings.title_background -%}
+    {% render 'image--responsive' with image: section.settings.title_background, image_class: "", wrapper_class: "section__background-img section__background--hero" %}
+  {%- endif -%}
+  <div class="page--contact-header">
+    <h1 class="page--contact-title hero-title">{{ page.title }}</h1>
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Contact Title Image",
+    "settings": [
+      {
+        "type": "image_picker",
+        "label": "Desktop: Title Background",
+        "id": "title_background"
+      },
+      {
+        "type": "image_picker",
+        "label": "Mobile: Title Background",
+        "id": "title_background_mb"
+      }
+
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,39 @@
+<aside class="facets-menu" :class="{ 'facets-menu--open': isFacetsOpen }" v-cloak>
+  <div class="facets-menu__flyout">
+    <div class="facets-menu__header">
+      <button class="facets-menu__close" @click="closeFilters">{% render 'icons' with 'x--heavy' as icon -%}</button>
+    </div>
+    <div class="facets-menu__filters">
+      <search-facet
+        v-for="(facet, index) in allFacets"
+        :key="`${collection.handle}:${facet.name}`"
+        v-if="facet.values.length"
+        v-model="activeFacets[facet.name]"
+        :facet="facet"
+        :stats="currentFacets[index] || {}"
+        :opened-sub-menu="openedSubMenu"
+        @open-sub-menu="openSubMenu"
+      ></search-facet>
+      <sort-menu
+        v-model="sortBy"
+        :options="collection.sort_options"
+        :opened-sub-menu="openedSubMenu"
+        @open-sub-menu="openSubMenu"
+      ></sort-menu>
+    </div>
+    <div class="facets-menu__footer">
+      <button class="facets-menu__view" @click="closeFilters">
+        <span v-if="!isFilterActive">
+          {{- 'collections.filters.back' | t -}}
+        </span>
+        <span
+          v-else
+          v-text="$tc('search.see_products', productsCount)"
+        ></span>
+      </button>
+      <button class="facets-menu__clear" :disabled="!isFilterActive" @click="clearRefinements">
+        {{- 'collections.filters.clear_all' | t -}}
+      </button>
+    </div>
+  </div>
+</aside>

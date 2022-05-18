@@ -1,0 +1,36 @@
+<section class="membership-tiers__intro">
+  <div class="membership-tiers__content">
+    {%- if section.settings.subtitle != blank -%}
+      <h2 class="membership-tiers__subtitle">{{ section.settings.subtitle }}</h2>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}
+      <h1 class="membership-tiers__title">{{ section.settings.title }}</h1>
+    {%- endif -%}
+    {%- if section.settings.description != blank -%}
+      <div class="membership-tiers__description">{{ section.settings.description }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+  {
+    "name": "Membership Summary",
+    "settings": [
+      {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle"
+      },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title"
+      },
+      {
+        "type": "richtext",
+        "id": "description",
+        "label": "Description"
+      }
+    ]
+  }
+{% endschema %}

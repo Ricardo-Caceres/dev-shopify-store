@@ -1,29 +1,92 @@
-{% include 'order__totals--actual' %}
-<div class="account__order--wrapper js-order" data-order="{{ order.name }}">
+{%- liquid
+assign order_subtotal_price = order.subtotal_price
+assign order_shipping_price = order.shipping_price
+assign order_tax_price = order.tax_price
+assign order_total_price = order.total_price
+assign order_total_tip = order.total_tip
+assign captures = order.transactions | where: 'kind', 'capture'
+assign refunds = order.transactions | where: 'kind', 'refund'
+for discount_application in order.discount_applications
+  if discount_application.target_type == 'shipping_line'
+    assign shipping_discount = discount_application.total_allocated_amount
+    break
+  endif
+endfor
+
+assign captured_transactions = '' | split: ''
+if captures.size > 0
+  assign captured_transactions = captures
+else
+  assign captured_transactions = refunds
+endif
+
+if captured_transactions.size > 0
+  assign order_total_price = 0
+  for transaction in captured_transactions
+    assign order_total_price = transaction.amount | plus: order_total_price
+  endfor
+  assign order_subtotal_price = 0
+  for line_item in order.line_items
+    assign actual_price_key = line_item.id | prepend: 'actual_price_'
+    assign order_subtotal_price = order.attributes[actual_price_key] | times: 100 | plus: order_subtotal_price
+  endfor
+  assign order_tax_price = order_total_price | minus: order_subtotal_price | minus: order_shipping_price | minus: order_total_tip
+else
+  assign order_subtotal_price = 0
+  for line_item in order.line_items
+    if line_item.properties['_price'] != blank
+      assign item_price = line_item.properties['_price'] | times: line_item.quantity
+    else
+      assign item_price = line_item.properties['_display_price'] | times: line_item.quantity
+    endif
+    assign order_subtotal_price = order_subtotal_price | plus: item_price
+  endfor
+  assign order_total_price = order.total_price | minus: order.line_items_subtotal_price | plus: order_subtotal_price
+endif
+-%}
+
+<div
+  class="account__order--wrapper"
+  :class="{ active: showDetails }"
+>
   <div class="account__order flex-tr">
     <div class="flex-td one-sixth">{{ order.name }}</div>
-    <div class="flex-td one-sixth account__order--date">{{ order.created_at | date: format: 'ordered_at_date' }}</div>
+    <div class="flex-td one-sixth">{{ order.created_at | date: format: 'month_day_year' }}</div>
     <div class="flex-td one-eighth">{{ order_total_price | money }}</div>
     <div class="flex-td one-eighth">
-      {% include 'order__status' %}
+      {% render 'order__status' with order as order %}
     </div>
     <div class="flex-td one-sixth account__order--fulfillment">
-      {% include 'order__fulfillment' %}
+      {% render 'order__fulfillment' with order as order %}
     </div>
-    <div class="flex-td fill align-right account__order--buttons">
-      <button type="button" class="btn btn__primary js-reorder">{{ 'customer.account.orders.reorder' | t }}</button>
-      <button id="{{ order.name }}" class="btn btn__primary btn-order-details">
-        {{ 'customer.order.order_details' | t }}
-        {%- include 'icon' with 'down-arrow' -%}
+    <div class="flex-td fill align-right order__actions">
+      <button type="button"
+        class="action action--primary"
+        :disabled="orderItems.length === 0"
+        @click="reOrderAll"
+      >
+        {{- 'customer.order.reorder' | t -}}
+      </button>
+      <button type="button"
+        class="action action--primary action--details"
+        :class="{ active: showDetails }"
+        @click="toggleDetails"
+      >
+        {{- 'customer.order.order_details' | t -}}
+        <span class="icon">{% render 'icons' with 'chevron-down' as icon %}</span>
       </button>
     </div>
   </div>
-  <div class="account__order-details--wrapper" data-order-details="{{ order.name }}">
+
+  <div
+    class="account__order-details--wrapper"
+    v-show="showDetails"
+  >
     <div class="account__order-details flex-tr">
-      <div class="flex-td one-sixth">
+      <div class="flex-td one-sixth shipping-information">
         <p>
           {%- if order.attributes.fulfillment_type == 'in_store_pickup' -%}
-            <span class="title">{{ 'customer.order.pick_up_info' | t }}</span>
+            <span class="title">{{ 'customer.order.pickup_info' | t }}</span>
           {%- elsif order.attributes.fulfillment_type == 'local' -%}
             <span class="title">{{ 'customer.order.shipping_info' | t }}</span>
           {%- endif -%}
@@ -31,28 +94,41 @@
           {{ order.shipping_address.phone }}
         </p>
       </div>
+
       <div class="flex-td one-sixth">
         <p>
-          <span class="title">{{ 'general.delivery.delivery_note' | t }}</span>
+          <span class="title">{{ 'customer.order.delivery_note' | t }}</span>
           <br>{{ order.note }}
         </p>
       </div>
-      <div class="flex-td one-sixth">
+
+      <div class="flex-td one-third">
         <p>
           <span class="title">{{ 'customer.order.order_summary' | t }}</span>
           <br>{{ 'customer.order.subtotal' | t }}: {{ order_subtotal_price | money }}
-          <br>{{ 'customer.order.shipping' | t }}: {{ order_shipping_price | money }}
+          <br>{{ 'customer.order.shipping' | t }}:
+          {%- if shipping_discount -%}
+            <span class="price">{{ order_shipping_price | minus: shipping_discount | money }}</span><span class="price price--discounted">{{ order_shipping_price | money }}</span>
+          {%- else -%}
+            {{ order_shipping_price | money }}
+          {%- endif-%}
+          <br>{{ 'customer.order.tax' | t }}: {{ order_tax_price | money }}
+          {%- if order_total_tip > 0 -%}
+            <br>{{ 'customer.order.tip' | t }}: {{ order_total_tip | money }}
+          {%- endif -%}
           <br><br><span>{{ 'customer.order.total' | t }}: {{ order_total_price | money }}</span>
         </p>
       </div>
-      <div class="flex-td one-half align-right">
-        <a href="{{ settings.contact_url }}" class="btn btn__feature">{{ 'customer.account.problems_questions' | t }}</a>
+
+      <div class="flex-td fill align-right">
+        <a href="{{ settings.contact_url }}" class="action action--feature">
+          {{- 'customer.order.contact' | t -}}
+        </a>
       </div>
     </div>
+
     <div class="account__order-items flex-table">
-      {%- for line_item in order.line_items -%}
-        {% include 'line_item--order' %}
-      {%- endfor -%}
+      {% render 'line_item--order' for order.line_items as line_item, order: order %}
     </div>
   </div>
 </div>

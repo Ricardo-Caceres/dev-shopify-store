@@ -7,21 +7,20 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-{%- assign property_size = properties | size -%}
-{%- if property_size > 0 -%}
+{%- if line_item.properties.size > 0 -%}
   <ul class="line-item__properties">
-    {% for property in properties %}
-      {% if p.last == blank %}
+    {% for property in line_item.properties %}
+      {% if property.last == blank %}
         {% continue %}
       {% endif %}
       <li class="property">
-        <span class="property__key">{{ p.first }}</span>
-        {% if p.last contains '/uploads/' %}
-          <a class="property__value property__value--upload" href="{{ p.last }}">
-            {{- p.last | split: '/' | last -}}
+        <span class="property__key">{{ property.first }}</span>
+        {% if property.last contains '/uploads/' %}
+          <a class="property__value property__value--upload" href="{{ property.last }}">
+            {{- property.last | split: '/' | last -}}
           </a>
         {% else %}
-          <span class="property__value">{{ p.last }}</span>
+          <span class="property__value">{{ property.last }}</span>
         {% endif %}
       </li>
     {% endfor %}

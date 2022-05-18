@@ -1,0 +1,143 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.account-menu {
+  position: relative;
+  min-width: fit-content;
+
+  &--mobile {
+    @include mq($from: laptop) {
+      display: none;
+    }
+  }
+
+  &--desktop {
+    margin-left: 0.5rem;
+
+    @include mq($until: laptop) {
+      display: none;
+    }
+  }
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    line-height: 1;
+    stroke: $color-primary;
+    fill: $color-primary;
+
+    @include mq($from: laptop) {
+      height: 40px;
+      stroke: $color-primary;
+      fill: $color-primary;
+
+      &,
+      &:hover,
+      &:visited {
+        color: $color-primary;
+      }
+    }
+  }
+
+  &__member-icon {
+    height: 32px;
+    width: 32px;
+  }
+
+  &__trigger-name {
+    display: block;
+    font-size: 12px;
+    font-weight: 300;
+
+    @include mq($from: laptop) {
+      font-size: 14px;
+      color: $color-primary;
+    }
+  }
+
+  &__trigger-icon {
+    position: relative;
+    width: 20px;
+    height: 20px;
+
+    .is-active & {
+      transform: rotate(180deg);
+    }
+  }
+
+  &__dropdown {
+    background: $color-secondary;
+    padding: 0 20px;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    opacity: 0;
+    transition: $transition;
+    transition-property: visibility, opacity, height;
+
+    @include mq($from: laptop) {
+      background: $color-secondary;
+      position: absolute;
+      z-index: 5;
+      top: 100%;
+      right: -30px;
+      width: 320px;
+    }
+
+    @include mq($from: laptop-l) {
+      right: -50%;
+    }
+
+    &--mobile {
+      @include mq($from: laptop) {
+        display: none;
+      }
+    }
+
+    &.is-active {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+
+  &__list {
+    padding: 20px 0;
+    margin: 0;
+    list-style: none;
+  }
+
+  &__list-item {
+    line-height: 2;
+
+    &--subscription {
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    &--logout {
+      margin-top: 20px;
+      color: $color-quinary;
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+    color: $color-quinary;
+
+    &:hover,
+    &:active,
+    &:focus {
+      text-decoration: underline;
+      color: $color-quinary;
+    }
+
+    @include mq($until: laptop) {
+      color: $color-primary;
+
+      &:hover,
+      &:active {
+        color: $color-primary;
+      }
+    }
+  }
+}

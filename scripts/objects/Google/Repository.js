@@ -1,7 +1,7 @@
 import GoogleMapsApiLoader from 'google-maps-api-loader';
 
-/** @constant {object} settings - Theme settings */
-const { settings } = window.theme;
+/** @constant {string} apiKey - Google Maps API key */
+const { settings: { gmapsApiKey: apiKey } } = window.theme;
 
 /** @constant {object} cache - Cached requests */
 const cache = {};
@@ -15,7 +15,7 @@ const cache = {};
 const getMapsApi = (options = {}) => {
   const params = {
     libraries: ['places'],
-    apiKey: settings.gmapsApiKey,
+    apiKey,
     ...options,
   };
   const cacheKey = JSON.stringify(params);

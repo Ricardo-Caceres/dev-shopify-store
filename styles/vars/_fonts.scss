@@ -2,5 +2,9 @@
   Fonts
 */
 
-$font-body: 'Montserrat', sans-serif;
-$font-heading: 'Montserrat', sans-serif;
+$font-montserrat: 'Montserrat', sans-serif;
+$font-oswald: 'Oswald', 'Arial Narrow', sans-serif;
+
+$font-body: $font-montserrat;
+$font-button: $font-oswald;
+$font-heading: $font-oswald;

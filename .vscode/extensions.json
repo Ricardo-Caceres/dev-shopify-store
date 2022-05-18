@@ -1,0 +1,11 @@
+{
+  "recommendations": [
+    // ESLint - Integrates ESLint JavaScript into VS Code.
+    "dbaeumer.vscode-eslint",
+    // Vue - Syntax highlight for Vue.js
+    "jcbuisson.vue",
+    // stylelint - Modern CSS/SCSS/Less linter
+    "stylelint.vscode-stylelint",
+    "editorconfig.editorconfig"
+  ]
+}

@@ -1,0 +1,27 @@
+<script id="vue-search-facet" type="text/x-template">
+  <div class="search-facet" :class="{
+      'search-facet--open': facetExpanded,
+      'search-facet--active': activeCount > 0
+    }">
+    <button class="search-facet__toggle" type="button" @click="toggleDropdown">
+      <span class="search-facet__toggle-content">
+        <span v-text="facet.title"></span>
+      </span>
+      <span class="search-facet__toggle-icon">{% render 'icons' with 'chevron-down-heavy' as icon -%}</span>
+    </button>
+    <slide-up-down class="search-facet__dropdown" :active="facetExpanded">
+      <div class="search-facet__refinements">
+        <label class="search-facet__refinement" v-for="value in facet.values">
+          <input class="search-facet__input"
+            type="checkbox"
+            :name="facet.name"
+            :value="value"
+            :checked="activeValues.indexOf(value) >= 0"
+            @change="$event.target.checked ? addFilter(value) : removeFilter(value)"
+          />
+          <span class="search-facet__label" v-text="value"></span>
+        </label>
+      </div>
+    </slide-up-down>
+  </div>
+</script>

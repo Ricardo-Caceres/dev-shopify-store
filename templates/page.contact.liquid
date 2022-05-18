@@ -1,18 +1,46 @@
-{%- comment -%}
+<div class="page page--contact" data-vue="contactPage">
+  {% section 'contact-us-title' %}
+  
+  {% render 'breadcrumbs' %}
+  
+  <section class="contact">
+    <div class="contact__communicate">
+      <h3 class="h3 contact__communicate__title">{{ 'contact.communicate.title' | t }}</h3>
+      <a href="#live-chat" class="btn btn__primary btn--icon contact__communicate-chat-btn">
+          <div class="icon">
+            {% render 'icons' with 'comment' as icon %}
+          </div>
+        {{ 'contact.communicate.chat' | t }}
+      </a>
 
-Contact page template.
+      <template v-if="customer.store && customer.store.is_pickup_available === true">
+        <h4>{{ 'contact.communicate.local_store' | t }}</h4>
+        <div class="contact__communicate-address">
+          <span v-text="customer.store.address.address1"></span><br>
+          <span v-if="customer.store.address.address2" v-text="customer.store.address.address2"></span><br v-if="customer.store.address.address2">
+          <span v-text="customer.store.address.city"></span>,
+          <span v-text="customer.store.address.province"></span>,
+          <span v-text="customer.store.address.country"></span><br>
+          <span v-text="customer.store.address.zip_code"></span>
+        </div>
+      </template>
 
-Documentation: https://help.shopify.com/en/themes/customization/forms/add-contact-form
-
-Objects Referenced
- • page https://help.shopify.com/en/themes/liquid/objects/page
-
-{%- endcomment -%}
-
-<article class="page page--contact">
-  <h1 class="page__title">{{ 'contact.form.title' | t }}</h1>
-  <div class="page__content">
-    {{ page.content }}
-  </div>
-  {% include 'form--contact' %}
-</article>
+      <a href="tel:{{ shop.phone }}" class="btn btn__primary btn--icon contact__communicate-service-btn desktop--hidden">
+        <div class="icon">
+          {% render 'icons' with 'phone' as icon %}
+        </div>
+        {{ 'contact.communicate.customer_service' | t }}
+      </a>
+      <h4 class="mobile--hidden">{{ 'contact.communicate.customer_service' | t }}</h4>
+      <span class="contact__communicate-address">
+        {{ 'contact.communicate.toll_info_html' | t }}
+      </span>
+    </div>
+    
+    <div class="login__seperator mobile--hidden"></div>
+    <div class="contact__form account__address">
+      <h3 class="h3 contact__form-title">{{ 'contact.form.title' | t }}</h3>
+      {%- render 'form--contact' -%}
+    </div>
+  </section>
+</div>

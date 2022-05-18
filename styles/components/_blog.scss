@@ -1,0 +1,128 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+
+.blog {
+  padding: 2.188rem 0.938em;
+
+  @include mq($from: tablet) {
+    padding: 4.375rem 1.25rem;
+  }
+
+  &--single {
+    padding-top: 20px;
+  }
+
+  & + & {
+    border-top: 1px solid $color-tertiary;
+  }
+
+  &__heading-icon {
+    display: inline-block;
+    height: 44px;
+    width: 44px;
+
+    @include mq($from: tablet) {
+      height: 64px;
+      width: 64px;
+    }
+  }
+
+  &__heading {
+    font-family: $font-heading;
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.42;
+    margin-top: 0;
+    margin-bottom: 1.875rem;
+    text-align: center;
+
+    @include mq($from: tablet) {
+      font-size: 1.875rem;
+      line-height: 1.39;
+      margin-bottom: 3.75rem;
+    }
+
+    &--no-banner {
+      margin-top: 2.813rem;
+
+      @include mq($from: tablet) {
+        margin-top: 4.375rem;
+      }
+    }
+  }
+
+  &__content {
+    text-align: center;
+  }
+
+  &__articles {
+    display: grid;
+    grid-gap: 2.5rem 1em;
+    grid-template-columns: repeat(1, 1fr);
+    margin-bottom: 4.375rem;
+
+    @include mq($from: tablet) {
+      grid-template-columns: repeat(2, 1fr);
+      margin-bottom: 6.25rem;
+    }
+
+    @include mq($from: laptop) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__bottom-icon {
+    display: block;
+    margin: 0 auto;
+    height: 32px;
+    width: 32px;
+
+    @include mq($from: tablet) {
+      height: 60px;
+      width: 60px;
+    }
+  }
+
+  &__cta-link {
+    margin-top: 1.25rem;
+    font-size: 0.75rem;
+
+    @include mq($from: tablet) {
+      margin-top: 2.5rem;
+    }
+  }
+
+
+  &__search {
+    margin: 0 auto 3.75rem;
+    max-width: 25em;
+    padding: 0 1.25em;
+
+    &-content {
+      position: relative;
+    }
+
+    &-icon {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 2rem;
+      width: 2rem;
+    }
+
+    svg {
+      fill: $color-primary;
+    }
+
+    &-input {
+      border: none;
+      border-bottom: 1px solid $color-primary;
+      padding: 0.313em 0.625em 0.313em 2.188em;
+      width: 100%;
+    }
+  }
+
+  &__load-more {
+    display: block;
+    margin: 0 auto;
+  }
+}

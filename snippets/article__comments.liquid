@@ -31,13 +31,11 @@ Objects Referenced:
       If a comment was just submitted with no blank field, show it.
     {%- endcomment -%}
     {% if comment.status == 'pending' %}
-      {% include 'comment' %}
+      {% render 'comment' %}
     {% endif %}
-    {% for comment in article.comments %}
-      {% include 'comment' %}
-    {% endfor %}
-    {% include 'paginate' %}
+    {% render 'comment' for article.comments as comment %}
+    {% render 'paginate' with paginate as paginate %}
   {% endpaginate %}
 
-  {% include 'form--comment' %}
+  {% render 'form--comment', article: article %}
 </section>

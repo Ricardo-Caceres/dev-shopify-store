@@ -1,0 +1,86 @@
+
+<div class="featured-recipes">
+  <div class="featured-recipes__content">
+    <div class="featured-recipes__icon">
+      {% render 'icons' with 'dish' as icon %}
+    </div>
+
+    <div class="featured-recipes__heading">
+      {%- render 'slider__arrows', id: section.id, prev_icon: 'arrow-left', next_icon: 'arrow-right' -%}
+      <h2 class="featured-recipes__title">{{ 'products.recipes.title' | t }}</h2>
+    </div>
+
+    <div class="featured-recipes__slider-wrapper">
+      <recipes-slider
+        blog-handle="{{ section.settings.recipe_blog_name }}"
+        product-handle="{{ product.handle }}"
+        inline-template
+      >
+        <div class="featured-recipes__slider"
+          v-if="blog.articles.length"
+          is="tiny-slider"
+          :controls="true"
+          :controls-container="'{{ section.id | prepend: '#arrows_' }}'"
+          :items="2"
+          :loop="true"
+          :nav="false"
+          :gutter="10"
+          :responsive="{ 800: { items: 3, gutter: 25 } }"
+        >
+          <recipe
+            v-for="recipe in blog.articles"
+            :key="recipe.handle"
+            :recipe="recipe"
+            :blog="blog"
+          >
+          </recipe>
+        </div>
+      </recipes-slider>
+    </div>
+
+    {% unless section.settings.more_recipes_url == blank %}
+      <div class="featured-recipes__bottom">
+        <span class="featured-recipes__title">{{ section.settings.more_recipes_text }}</span>
+        <a href="{{ section.settings.more_recipes_url }}" class="featured-recipes__cta action action--secondary" title="{{ section.settings.more_recipes_url_text }}">
+          {{ section.settings.more_recipes_url_text }}
+        </a>
+      </div>
+    {% endunless %}
+  </div>
+</div>
+
+<script type="text/x-template" id="recipe-tile">
+  {% render 'vue-recipe' %}
+</script>
+
+
+{% schema %}
+{
+  "name": "Product Recipes",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "recipe_blog_name",
+      "label": "Product Recipes Blog"
+    },
+    {
+      "type": "text",
+      "id": "more_recipes_text",
+      "label": "More Recipes Text",
+      "default": "Inspiration at your fingertips"
+    },
+    {
+      "type": "url",
+      "id": "more_recipes_url",
+      "label": "More Recipes Link",
+      "info": "If left blank, button won't be displayed"
+    },
+    {
+      "type": "text",
+      "id": "more_recipes_url_text",
+      "label": "More Recipes Link Text",
+      "default": "Read More Recipes"
+    }
+  ]
+}
+{% endschema %}

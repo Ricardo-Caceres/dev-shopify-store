@@ -1,0 +1,54 @@
+.membership-perks {
+  width: 100%;
+  background-color: $color-accent-prime;
+
+  &__content {
+    padding: 1.375rem 0.8rem 1.625rem;
+
+    @include mq($from: tablet-w) {
+      padding: 1.875rem 5%;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-column-gap: 1.25rem;
+      grid-row-gap: 1.25rem;
+    }
+  }
+
+  &__item {
+    color: $color-quinary;
+    margin: 0 auto 1.25rem;
+    padding: 1.25rem 0;
+    text-align: center;
+    max-width: 20.3125rem;
+
+    @include mq($from: tablet-w) {
+      margin-bottom: 0;
+      padding: 1.25rem;
+      max-width: initial;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__item-icon {
+    display: inline-block;
+    height: 5rem;
+    width: 5rem;
+
+    path {
+      stroke: $color-quinary;
+    }
+  }
+
+  &__item-text {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 500;
+
+    @include mq($from: tablet-w) {
+      font-size: 1.125rem;
+    }
+  }
+}

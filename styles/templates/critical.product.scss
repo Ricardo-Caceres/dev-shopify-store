@@ -1,0 +1,71 @@
+@import '../common';
+@import '../snippets/product__sticky_atc';
+@import '../snippets/badge';
+@import '../snippets/pricing';
+@import '../snippets/product__info';
+@import '../snippets/product__attributes';
+@import '../snippets/product__media';
+@import '../snippets/product__bundle';
+@import '../sections/product_recommendations';
+@import '../snippets/product__gallery';
+@import '../sections/product__accordion';
+@import '../snippets/breadcrumbs';
+@import '../ui/sections';
+@import '../ui/slider';
+
+.product__info-wrapper {
+  max-width: 90rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template:
+    'breadcrumb'
+    'gallery'
+    'info'
+    'accordion';
+  row-gap: 1rem;
+  padding: 1rem 0;
+  grid-template-rows: auto;
+
+  @include mq($from: tablet-w) {
+    grid-template-areas:
+      'gallery gallery . info'
+      '. accordion . .';
+    grid-template-columns: 7.5rem minmax(auto, 43rem) 8.75rem 0.5fr;
+    grid-template-rows: auto;
+    padding: 2rem 1.25rem;
+  }
+
+  @include mq($from: laptop-l) {
+    grid-template-columns: 7.5rem 43rem 8.75rem 1fr;
+  }
+}
+
+.product-breadcrumb {
+  grid-area: breadcrumb;
+
+  &--mobile {
+    max-width: 90vw;
+    padding: 0 1.25rem;
+
+    @include mq($from: tablet-w) {
+      display: none;
+    }
+  }
+
+  &--desktop {
+    padding-bottom: 2rem;
+    max-width: 20rem;
+
+    @include mq($from: laptop-l) {
+      max-width: 25.75rem;
+    }
+
+    @include mq($until: tablet-w) {
+      display: none;
+    }
+  }
+}
+
+.product__reviews {
+  width: 100%;
+}

@@ -1,8 +1,7 @@
 /**
- * @typedef Attribute
- * @type {Array}
- * @property {string} 0 - attribute name.
- * @property {*} 1 - default value.
+ * @typedef {string} AttributeName - Attribute name
+ * @typedef {Function|*} AttributeDefault - Attribute default value
+ * @typedef {Array.<AttributeName, AttributeDefault>} Attribute - Attribute definition
  */
 
 /**
@@ -40,32 +39,32 @@ export default class Factory {
   }
 
   /**
-   * Load entity data
+   * Load an entity
    *
-   * @param {object} entity - Entity to load
+   * @param {object} data - Hydration data
    * @param {object} params - Parameters to pass to providers
    * @returns {object} Hydrated entity
    */
-  load(entity, params = {}) {
+  load(data = {}, params = {}) {
     return Promise.all(this.providers.map((provider) => provider(params)))
-      .then((dataSources) => this.hydrate(entity, Object.assign({}, ...dataSources)));
+      .then((dataSources) => this.hydrate({}, Object.assign({ ...data }, ...dataSources)));
   }
 
   /**
    * Hydrate an entity
    *
-   * @param {object} entity - Entity to hydrate
-   * @param {object} data - Hydration data
+   * @param {object} oldData - Existing data
+   * @param {object} data - New data
    * @returns {object} Hydrated entity
    */
-  hydrate(entity, data) {
+  hydrate(oldData, data) {
     return this.attributes.reduce((object, attribute) => {
       const [key, defaultValue] = attribute;
-      let value = key in data ? data[key] : entity[key];
+      let value = key in data ? data[key] : oldData[key];
       if (value === undefined) {
         value = typeof defaultValue === 'function' ? defaultValue(object) : defaultValue;
       }
       return { ...object, [key]: value };
-    }, entity);
+    }, oldData);
   }
 }

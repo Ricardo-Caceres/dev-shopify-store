@@ -24,8 +24,8 @@ export default (content, separator = '-', replacement = '') => {
   // strip combining diacritics such as accents
   output = noAccents(output, true, replacement);
   // handles should begin and end with an alphanumeric
-  output = output.replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, replacement);
+  output = output.replace(/^[^a-z0-9_]+|[^a-z0-9_]+$/g, replacement);
   // replace runs of non-alphanumerics with the separator
-  output = output.replace(/[^a-z0-9]+/g, separator);
+  output = output.replace(/[^a-z0-9_]+/g, separator);
   return output;
 };

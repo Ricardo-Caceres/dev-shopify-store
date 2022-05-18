@@ -1,0 +1,21 @@
+{%- comment -%}
+
+Product option component template.
+
+{%- endcomment -%}
+
+<fieldset class="form__fieldset form__fieldset--swatches">
+  <legend v-t="{ path: 'product.option.legend', args: { name: option.name } }"></legend>
+  <div class="form__fieldset form__field--swatch" v-for="value in option.values" :key="value">
+    <input
+      type="radio"
+      :id="`${fieldId}-${value}`"
+      :name="'option[' + option.name + ']'"
+      :value="value"
+      :checked="value === selection"
+      :disabled="Object.keys(possibleVariants).indexOf(value) === -1"
+      @change="$emit('change', $event.target.value)"
+    >
+    <label :for="`${fieldId}-${value}`" v-text="value"></label>
+  </div>
+</fieldset>

@@ -25,18 +25,25 @@ Objects Referenced:
             {%- continue -%}
           {%- endunless -%}
           <li class="error">
-            {% capture field_label %}
-              {% case field %}
-                {% when 'author' %}
-                  {{ 'contact.form.name' | t }}
-                {% when 'body' %}
-                  {{ 'contact.form.message' | t }}
-                {% else %}
-                  {{ form.errors.translated_fields[field] }}
-              {% endcase %}
-            {% endcapture %}
+            {%- liquid
+              case field
+                when 'author'
+                  assign error_label = 'contact.form.name' | t
+                when 'body'
+                  assign error_label = 'contact.form.message' | t
+                else
+                  unless field == 'form'
+                    assign error_label = form.errors.translated_fields[field]
+                  endunless
+              endcase
+            -%}
             {%- comment -%} the href should match the input's id {%- endcomment -%}
-            <a href="#{{ form_id }}-{{ field }}" class="error__link">{{ field_label | strip | capitalize }} {{ form.errors.messages[field] }}</a>
+            <a href="#{{ form_id }}-{{ field }}" class="error__link">
+              {% unless error_label == blank %}
+                <span class="error__label">{{ error_label | strip | capitalize }}</span>
+              {% endunless %}
+              <span class="error__message">{{ form.errors.messages[field] }}</span>
+            </a>
           </li>
         {% endfor %}
       {% endfor %}

@@ -1,0 +1,4 @@
+assets/*
+styles/vendors/*
+dist/
+node_modules/*

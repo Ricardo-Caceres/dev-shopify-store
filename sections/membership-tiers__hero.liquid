@@ -1,0 +1,72 @@
+<section
+  class="membership-hero"
+  style="--hero-image-position: {{ section.settings.background_position | default: 'center' }};
+         --hero-image-overlay-color: {{ section.settings.background_overlay_color }}"
+>
+  {% render 'image--responsive' with image: section.settings.image, wrapper_class: "membership-hero__image" ,image_class: "membership-hero__background", alt_text: {{ section.settings.image.alt }} %}
+  <div class="membership-hero__content">
+    {% if section.settings.title != blank %}
+      <h1 class="membership-hero__title">{{ section.settings.title }}</h1>
+    {% endif %}
+    {% if section.settings.subtitle != blank %}
+      <h2 class="membership-hero__subtitle">{{ section.settings.subtitle }}</h2>
+    {% endif %}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Membership Hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "color",
+      "id": "background_overlay_color",
+      "label": "Background overlay color",
+      "default": "#7e6a54"
+    },
+    {
+      "type": "select",
+      "id": "background_position",
+      "label": "Background position",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    }
+  ]
+}
+{% endschema %}

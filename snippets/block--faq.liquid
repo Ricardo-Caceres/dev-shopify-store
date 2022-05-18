@@ -1,0 +1,56 @@
+{% assign blog_icon = block.settings.icon %}
+{% assign blog_name = block.settings.title %}
+{% assign blog_mobile_subtitle = block.settings.subtitle %}
+{% assign blog_mobile_detail = block.settings.detail %}
+{% assign blog_text = block.settings.blog-text %}
+{% assign blog_cta_text = block.settings.cta_label %}
+{% assign blog_cta_link = block.settings.cta_link %}
+{% assign faq_blog = blogs[ block.settings.faq-blog] %}
+{% assign article_limit = block.settings.number_of_articles %}
+
+<div class="section__container faq-section block">
+  <div class="icon block__icon icon-{{ blog_icon }}">
+    {%- render 'icons' with blog_icon as icon -%}
+  </div>
+  <div class="block__text">
+    <h2 class="block__title">{{ blog_name }}</h2>
+    <h4 class="block__subtitle">{{ blog_mobile_subtitle }}</h4>
+  </div>
+
+  <p class="block__detail">{{ blog_mobile_detail }}</p>
+
+  <div class="faq-container">
+    {% for article in faq_blog.articles %}
+      {% comment %} Only displays most recent articles up until set limit {% endcomment %}
+      {% if forloop.index <= article_limit %}
+        <div class="faq">
+          <div class="faq__question" data-faq-block="faq-{{ forloop.index }}-{{ block.id }}">
+            <div class="faq__question-bullet" data-content="{{ forloop.index }}">
+              {% render 'icons' with 'flame' as icon %}
+            </div>
+            <h3>{{ article.title }}</h3>
+            <div class="faq__icon">
+              <span class="faq__icon-vertical"></span>
+              <span class="faq__icon-horizontal"></span>
+            </div>
+          </div>
+          <div class="faq__answer" id="faq-{{ forloop.index }}-{{ block.id }}" hidden>
+            <div class="answer-text">
+              <p>{{ article.content }}</p>
+            </div>
+          </div>
+        </div>
+      {% else %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  {% if blog_cta_link != blank %}
+    <h2 class="more-questions blog_text ">{{ blog_text }}</h2>
+    <a href="{{ blog_cta_link }}" class="btn btn__primary btn--icon talk-to-us">
+      <i class="icon icon-{{ blog_icon }}"></i>
+      {{ blog_cta_text }}
+    </a>
+  {% endif %}
+</div>

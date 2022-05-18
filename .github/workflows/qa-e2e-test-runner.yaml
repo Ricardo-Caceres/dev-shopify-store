@@ -1,0 +1,128 @@
+name: QA E2E Tests
+
+on:
+  pull_request:
+    types: [ opened, reopened, synchronize, labeled ]
+
+jobs:
+  get-preview-theme-url:
+    if: ${{ github.event.label.name == 'needs-e2e-testing' || github.event.pull_request.base.ref == 'master' }}
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Wait for Preview Theme workflow
+        uses: tomchv/wait-my-workflow@v1.1.0
+        id: wait-theme
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          checkName: Create Preview Theme
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          intervalSeconds: 20
+          timeoutSeconds: 180
+
+      - name: Wait failure check
+        if: steps.wait-theme.outputs.conclusion == 'failure'
+        run: echo "Error occured waiting for [Preview Theme] workflow" && false
+
+      - name: Wait timeout check
+        if: steps.wait-theme.outputs.conclusion == 'timed_out'
+        run: echo "Timeout occured" && false
+
+      - name: Find matching PR comment
+        uses: peter-evans/find-comment@v1
+        id: fc
+        with:
+          issue-number: ${{ github.event.pull_request.number }}
+          body-includes: "Preview Theme"
+          direction: last
+
+      - name: Validate PR comment matching
+        run: |
+          if [ -z "${{ steps.fc.outputs.comment-body }}" ]; then
+             echo "No matching PR comments!"
+             false
+          fi
+
+      - name: Get Preview Theme URL from PR comment
+        uses: actions-ecosystem/action-regex-match@v2
+        id: regex-match
+        with:
+          text: "${{ steps.fc.outputs.comment-body }}"
+          regex: '(\[(Preview Theme)\])(\((.*?)\))(.*)'
+
+      - name: Set Preview Theme URL
+        id: theme-url
+        run: |
+          url=${{ steps.regex-match.outputs.group4 }}
+          if [ -z "$url" ]; then
+            echo "Empty Preview Theme URL!"
+            false
+          fi
+
+          echo "::set-output name=url::${url}"
+    outputs:
+      url: ${{ steps.theme-url.outputs.url}}
+
+  run-test:
+    needs:
+      - get-preview-theme-url
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Set up JDK 1.8
+        uses: actions/setup-java@v1
+        with:
+          java-version: 1.8
+
+      - name: Remove default github maven configuration
+        run: rm ~/.m2/settings.xml
+
+      - name: Checkout WFF QA E2E repository
+        uses: actions/checkout@v2
+        with:
+          ref: test-refactor
+          repository: diffagency/qa-wild-fork-foods
+          token: ${{ secrets.TEST_PAT }}
+
+      - name: Run QA E2E test command
+        run: |
+          set -e
+          scripts/gradleCommand.sh  -platform="web" \
+                                    -runType="browserStack" \
+                                    -siteUrl="${{ needs.get-preview-theme-url.outputs.url }}" \
+                                    -sitePwd=${PREVIEW_THEME_SECRET} \
+                                    -threadCount=3 \
+                                    -rerunFailures=true \
+                                    -cucumberTag="@GitHubActionTest" \
+                                    -downloadCloudJobAssets=false \
+                                    -browserStackUser=${BROWSERSTACK_USER} \
+                                    -browserStackSecret=${BROWSERSTACK_SECRET}
+        env:
+          BROWSERSTACK_USER: ${{ secrets.BROWSERSTACK_USER }}
+          BROWSERSTACK_SECRET: ${{ secrets.BROWSERSTACK_SECRET }}
+          PREVIEW_THEME_SECRET: ${{ secrets.PREVIEW_THEME_SECRET }}
+
+      - name: Test Reporter
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: E2E Test Results
+          path: "**/cucumber.xml"
+          reporter: java-junit
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish test results
+        uses: EnricoMi/publish-unit-test-result-action@v1
+        if: always()
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          check_name: E2E Test Results
+          files: "**/cucumber.xml"
+          hide_comments: off
+
+      - name: Upload test artifacts
+        uses: actions/upload-artifact@v2
+        with:
+          name: test-assets
+          path: target

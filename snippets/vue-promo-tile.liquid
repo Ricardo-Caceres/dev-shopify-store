@@ -1,0 +1,18 @@
+<article class="promo-tile" :class="spanMediaQuery">
+  <a :href="(url != '') ? url : '#'" class="promo-tile__link">
+    <div class="promo-tile__img-content">
+      <div class="promo-tile__img-container" v-for="image in promoImg" :class="
+        (image.type == 'desktop') ? 'promo-tile__img--desktop'
+        : (image.type == 'tablet') ? 'promo-tile__img--tablet'
+        : (image.type == 'mobile') ? 'promo-tile__img--mobile'
+        : ''
+      ">
+        <img v-if="image.display" :alt="image.alt" class="promo-tile__img lazyload" data-sizes="auto" :data-src="image.src">
+      </div>
+    </div>
+    <div class="promo-tile__text-content" :style="promoStyle">
+      <span class="promo-tile__title" v-text="promo.title"></span>
+      <span class="promo-tile__body" v-html="promo.body"></span>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,7 @@
+<div class="product__pieces">
+  {%- assign pieces = product.metafields.wildfox.quantity_units_pieces -%}
+  {%- if pieces != blank -%}
+    {%- assign plurialization = pieces | split: '-' | last | plus: 0 -%}
+    {{- pieces }} {{ 'products.product.unit_pieces' | t: count: plurialization -}}
+  {%- endif -%}
+</div>

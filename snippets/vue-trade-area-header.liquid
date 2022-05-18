@@ -1,0 +1,105 @@
+<div class="trade-bar">
+
+  <!-- User hasn't entered location -->
+  <div
+    v-if="locationServed === null"
+    @click="toggleLocationSelector"
+    @keyup.enter="toggleLocationSelector"
+    :tabindex="0"
+    class="trade-bar__find-store"
+  >
+    <i class="trade-bar__target">
+      {% render 'icons' with 'target' as icon %}
+    </i>
+    <p class="trade-bar__find-store-message">{{- 'layout.header.store_locator.find_store' | t -}}</p>
+  </div>
+
+  <!-- Location entered isn't served -->
+  <div
+    v-else-if="!locationServed"
+    @click="toggleLocationSelector"
+    @keyup.enter="toggleLocationSelector"
+    :tabindex="0"
+    class="trade-bar__unavailable"
+    v-cloak
+  >
+    <p class="trade-bar__available-message">
+      {{- 'layout.header.store_locator.zip' | t -}} <span v-text="customer.location"></span>
+    </p>
+    <p class="trade-bar__available-message">
+      {{- 'layout.header.store_locator.delivery' | t -}}
+      <span>
+        <span class="trade-bar__message-full">{{- 'layout.header.store_locator.unavailable' | t -}}</span>
+        <span class="trade-bar__message-abrev">{{- 'layout.header.store_locator.unavailable_abrev' | t -}}</span>
+      </span>
+     </p>
+     <p class="trade-bar__available-message">
+      {{- 'layout.header.store_locator.pickup' | t -}}
+      <span>
+        <span class="trade-bar__message-full">{{- 'layout.header.store_locator.unavailable' | t -}}</span>
+        <span class="trade-bar__message-abrev">{{- 'layout.header.store_locator.unavailable_abrev' | t -}}</span>
+      </span>
+     </p>
+     <i
+      class="trade-bar__chevron"
+      :class="{'trade-bar__chevron--opened': isLocationSelectorOpen}"
+     >
+      {% render 'icons' with 'chevron-down' as icon %}
+     </i>
+  </div>
+
+  <!-- Location entered is served -->
+  <div
+    v-else
+    @click="toggleLocationSelector"
+    @keyup.enter="toggleLocationSelector"
+    :tabindex="0"
+    class="trade-bar__available"
+    v-cloak
+  >
+    <p class="trade-bar__available-message">
+      {{- 'layout.header.store_locator.zip' | t -}}
+      <span v-text="customer.location"></span>
+    </p>
+    <p class="trade-bar__available-message">
+      {{- 'layout.header.store_locator.delivery' | t -}}
+      <span v-if="servingStore.is_delivery_available">
+        <span class="trade-bar__message-full">{{- 'layout.header.store_locator.available' | t -}}</span>
+        <span class="trade-bar__message-abrev">{{- 'layout.header.store_locator.available_abrev' | t -}}</span>
+      </span>
+      <span v-else>
+        <span class="trade-bar__message-full">{{- 'layout.header.store_locator.unavailable' | t -}}</span>
+        <span class="trade-bar__message-abrev">{{- 'layout.header.store_locator.unavailable_abrev' | t -}}</span>
+      </span>
+    </p>
+    <p class="trade-bar__available-message">
+      {{- 'layout.header.store_locator.pickup' | t -}}
+      <span v-if="servingStore.is_pickup_available">
+        <span class="trade-bar__message-full">{{- 'layout.header.store_locator.available' | t -}}</span>
+        <span class="trade-bar__message-abrev">{{- 'layout.header.store_locator.available_abrev' | t -}}</span>
+      </span>
+      <span v-else>
+        <span class="trade-bar__message-full">{{- 'layout.header.store_locator.unavailable' | t -}}</span>
+        <span class="trade-bar__message-abrev">{{- 'layout.header.store_locator.unavailable_abrev' | t -}}</span>
+      </span>
+    </p>
+    <i
+      class="trade-bar__chevron"
+      :class="{'trade-bar__chevron--opened': isLocationSelectorOpen}"
+    >
+      {% render 'icons' with 'chevron-down' as icon %}
+    </i>
+  </div>
+
+  <!-- User has entered location -->
+  <slide-up-down
+    v-if="locationServed !== null"
+    tag="div"
+    class="header-trade"
+    :active="isLocationSelectorOpen"
+    :duration="200"
+    v-cloak
+  >
+    {% render 'header-trade' %}
+  </slide-up-down>
+</div>
