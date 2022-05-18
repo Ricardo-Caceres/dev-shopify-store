@@ -23,14 +23,14 @@ export default {
       return [
         {
           name: 'monthly',
-          displayName: `${this.$options.filters.money(this.membershipPrices.monthly)} / month`,
-          info: 'Billed monthly',
+          displayName: `${this.$options.filters.money(this.membershipPrices.monthly)} / mes`,
+          info: 'Facturado mensualmente',
           disabled: false,
         },
         {
           name: 'yearly',
-          displayName: `${this.$options.filters.money(this.membershipPrices.yearly)} / year`,
-          info: `${this.$options.filters.money(this.membershipPrices.yearly / 12)} / month, billed annually`,
+          displayName: `${this.$options.filters.money(this.membershipPrices.yearly)} / año`,
+          info: `${this.$options.filters.money(this.membershipPrices.yearly / 12)} / mes, facturado anualmente`,
           disabled: false,
         },
       ];

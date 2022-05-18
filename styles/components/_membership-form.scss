@@ -70,10 +70,11 @@
     }
 
     &-icon {
+      position: relative;
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background-color: $color-secondary;
+      background-color: $color-quaternary;
       margin-left: 0.5rem;
 
       @include mq($until: mobile-l) {
@@ -138,6 +139,7 @@
   &__submit-btn {
     background: $color-accent-prime;
     border: 1px solid #7e6a54;
+    border-radius: 0.25rem;
     box-shadow: 0 4px 4px 0 #0000001a;
     margin: 1rem 0;
     padding: unset;

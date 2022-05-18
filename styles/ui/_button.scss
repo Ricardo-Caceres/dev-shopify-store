@@ -78,10 +78,10 @@ input {
   }
 
   &--subscription {
-    color: $color-quinary;
+    color: $color-secondary;
     background: $color-accent-prime;
     border-color: $color-accent-prime;
-    border-radius: 2rem;
+    border-radius: 0.25rem;
 
     &:hover,
     &:focus {
@@ -105,16 +105,17 @@ input {
   }
 
   &--info {
-    border-radius: 2rem;
+    border-radius: 0.25rem;
     background: transparent;
-    border-color: $color-secondary;
-    color: $color-secondary;
+    border-color: $color-tertiary;
+    color: $color-primary;
 
     &:hover,
     &:focus,
     &:active {
-      background: $color-secondary;
-      border-color: $color-secondary;
+      background: transparent;
+      border-color: $color-primary;
+      color: $color-primary;
     }
   }
 }

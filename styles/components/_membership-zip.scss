@@ -37,7 +37,7 @@
     &-code {
       background: lighten($color-tertiary, 15%);
       padding: 0.8125rem 3.4rem;
-      border-radius: 2rem;
+      border-radius: 0.25rem;
       border-top-right-radius: 0;
       border-bottom-right-radius: 0;
       border: 1px solid $color-tertiary;
@@ -48,8 +48,10 @@
 
     &-button {
       margin: 0;
-      padding: unset;
+      padding: 0 1rem;
       min-width: 8.5rem;
+      border-top-right-radius: 0.25rem;
+      border-bottom-right-radius: 0.25rem;
     }
   }
 

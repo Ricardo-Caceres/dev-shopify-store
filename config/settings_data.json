@@ -52,16 +52,16 @@
     "min_order_air": 50,
     "google_map_api_key": "AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc",
     "contact_url": "shopify:\/\/pages\/faq",
-    "subscription_product_monthly_prod": "wild-fork-unlimited-membership-monthly",
-    "subscription_product_yearly_prod": "wild-fork-unlimited-membership-1",
+    "subscription_product_monthly_prod": "meatme-unlimited-membership-monthly",
+    "subscription_product_yearly_prod": "meatme-unlimited-local-membership",
     "subscription_page_prod": "membership-tiers",
-    "subscription_product_monthly_dev": "wild-fork-unlimited-membership-monthly",
-    "subscription_product_yearly_dev": "wild-fork-unlimited-membership-1",
+    "subscription_product_monthly_dev": "meatme-unlimited-membership-monthly",
+    "subscription_product_yearly_dev": "meatme-unlimited-local-membership",
     "subscription_page_dev": "membership-tiers",
     "subscription_announcement": "Unlimited shipping anytime.",
     "subscription_announcement_link_text": "Join Now",
-    "storefront_api_access_token_prod": "cfe7af09ef0933b7f5321d22d6cfe238",
-    "storefront_api_access_token_dev": "911afe46fcb0484adcb4a61cbc371459",
+    "storefront_api_access_token_prod": "",
+    "storefront_api_access_token_dev": "971b1bac80cfdc078a92f88d0e64f3e6",
     "checkout_header_image": "",
     "checkout_logo_image": "shopify:\/\/shop_images\/email_logo_1_f38e3cb9-8ae9-4d04-b193-9c7c77834074.png",
     "checkout_logo_position": "left",
@@ -703,8 +703,6 @@
         ],
         "settings": {
           "critical": false,
-          "background_image": "shopify:\/\/shop_images\/banner-app_en21.jpg",
-          "background_image_mb": "shopify:\/\/shop_images\/banner-app_en21.jpg",
           "background_color": "#ffffff",
           "section_height": "custom",
           "section_height_custom": 575,
@@ -909,8 +907,6 @@
           "1635423521e5032c00-0": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/banner-web-mamas-foxpad_b3480810-b9d1-4d1a-9d35-c16b6f75209c.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/banner-mobile-mamas-foxpad_9acc296f-2e68-454a-bb07-8f0aaa4efb4d.jpg",
               "background_color": "rgba(0,0,0,0)",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -947,8 +943,6 @@
           "1635423521e5032c00-2": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/banner-web-500-foxpad_36c4c813-2ec0-4a7c-b3eb-2d64291e5c9c.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/banner-mobile-500-foxpad_f641ebb7-d840-419b-8bfd-cc72f7458698.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -985,8 +979,6 @@
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/banner-web-asado-foxpad_b709b515-a3b8-429e-834d-c50b25e56e4c.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/banner-mobile-asado-foxpad_0077088c-fc01-41ca-b743-a5e788bc135d.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
