@@ -993,6 +993,7 @@
       "sale_price": "Precio de venta",
       "quantity": "Cantidad",
       "add_to_cart": "Añadir al carrito",
+      "membership_button": "Aprende más",
       "back_to_collection": "Volver a {{ title }}",
       "type": "Tipo",
       "vendor": "Vendedor",

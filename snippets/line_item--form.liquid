@@ -26,21 +26,26 @@ Objects Referenced:
   <input type="hidden" name="properties[_price]" value="{{ display_price }}">
   <input type="hidden" name="handle" value="{{ line_item.product.handle }}">
   <input type="hidden" name="quantity" value="{{ line_item.quantity }}">
+  <input type="hidden" name="sku" value="{{ line_item.sku }}">
+
   {% if max_quantity != blank %}
     <input type="hidden" name="properties[_max_quantity]" value="{{ max_quantity }}">
   {% endif %}
   {%- if bundle_ids != blank -%}
     <input type="hidden" name="properties[_product_set]" value='{{ bundle_ids | json }}'>
   {%- endif -%}
-  <a :href="membershipPageUrl" class="action action--info" v-if="isProductMembership('{{ line_item.product.handle }}')">
+  <a v-if="isProductMembership('{{ line_item.product.handle }}')" :href="membershipPageUrl" class="action action--info">
       {{ 'products.product.membership_button' | t }}
   </a>
-  <button v-else type="submit" class="action action--primary" {% unless line_item.variant.available %} disabled{% endunless %}>
-    {% if line_item.variant.available %}
-      {{- 'products.product.add_to_cart' | t -}}
-    {% else %}
-      {{- 'products.product.back_soon' | t -}}
-    {% endif %}
+  <button v-else-if="inStock('{{ line_item.product.handle }}')" type="submit" class="action action--primary">
+    {{- 'products.product.add_to_cart' | t -}}
+  </button>
+  <button
+    v-else
+    class="action action--secondary quick-add__atc--secondary"
+    @click.prevent="showOOSRecommendations({ productHandle: '{{ line_item.product.handle }}', productTags: '{{ line_item.product.tags | join: ',' }}', variantId: '{{ line_item.variant.id }}'})"
+  >
+    <span>{{ 'products.product.find_similar_products' | t }}</span>
   </button>
 </form>
 
