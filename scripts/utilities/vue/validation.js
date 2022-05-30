@@ -18,7 +18,7 @@ export default {
     firstName: { required },
     lastName: { required },
     address1: { required },
-    address2: {},
+    address2: { required },
     city: { required },
     country: { required },
     province: { required },

@@ -8,7 +8,7 @@
   text-align: center;
 
   @include mq($until: tablet) {
-    display: block;
+    display: none;
   }
 
   &__close {
