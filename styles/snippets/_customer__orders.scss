@@ -506,10 +506,15 @@
       .wrapper {
         align-items: center;
         justify-content: space-between;
+        flex-wrap: nowrap;
 
         & > * {
-          flex: 0 0 auto;
           margin-right: 0.3125rem;
+        }
+
+        .quick-add__atc--secondary {
+          width: fit-content;
+          max-width: 150px;
         }
       }
 

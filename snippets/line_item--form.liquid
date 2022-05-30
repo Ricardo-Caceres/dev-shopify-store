@@ -45,7 +45,7 @@ Objects Referenced:
     class="action action--secondary quick-add__atc--secondary"
     @click.prevent="showOOSRecommendations({ productHandle: '{{ line_item.product.handle }}', productTags: '{{ line_item.product.tags | join: ',' }}', variantId: '{{ line_item.variant.id }}'})"
   >
-    <span>{{ 'products.product.find_similar_products' | t }}</span>
+    {{- 'products.product.find_similar_products' | t -}}
   </button>
 </form>
 
