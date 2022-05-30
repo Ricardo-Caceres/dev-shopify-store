@@ -116,7 +116,7 @@ export default {
       return url;
     },
     pricePerUnit() {
-      if (!this.product.price_per_unit) return '';
+      if (!this.product.price_per_unit || !this.product.variable_weight) return '';
       return `${this.$options.filters.money(this.product.price_per_unit)} / ${this.product.weight_unit}`;
     },
     isProductBundle() {
