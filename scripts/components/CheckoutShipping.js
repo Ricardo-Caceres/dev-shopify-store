@@ -113,7 +113,7 @@ export default {
       };
     },
     noteEnabled() {
-      return (this.selectedWindow && this.selectedWindow.fulfillment_type === 'local');
+      return (this.selectedWindow && !this.isPickup);
     },
     isPickup() {
       return this.fulfillmentType === 'in_store_pickup';
