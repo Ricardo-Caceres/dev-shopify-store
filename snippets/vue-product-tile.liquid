@@ -42,7 +42,12 @@
       <div class="product-tile__gallery-wrapper">
         <ul class="product-tile__gallery-track">
           <li class="product-tile__gallery-image" v-for="(image, index) in galleryImages">
-            <responsive-image :image-data="{ ...image, width: 2048 }" max-size="500x500" crop="center"></responsive-image>
+            <responsive-image
+              :image-data="{ ...image, width: 2048 }"
+              max-size="500x500"
+              crop="center"
+              data-availability="{{ 'products.product.back_soon' | t }}"
+            ></responsive-image>
           </li>
           <li v-if="!galleryImages.length">
             {{ 'product-1' | placeholder_svg_tag }}
