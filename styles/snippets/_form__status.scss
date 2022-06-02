@@ -14,8 +14,8 @@
   }
 
   &--success {
-    background-color: lighten($color-success, 20%);
+    background-color: $color-success--light;
     border-color: $color-success;
-    color: $color-secondary;
+    color: $color-success;
   }
 }
