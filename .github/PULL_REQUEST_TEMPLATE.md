@@ -8,7 +8,7 @@
 <!--- Ticket(s) to close when PR is merged -->
 <!--- https://help.github.com/en/github/managing-your-work-on-github/linking-a-pull-request-to-an-issue#linking-a-pull-request-to-an-issue-using-a-keyword -->
 
-* Closes WFF-XX
+* Closes MEAT-XX
 
 ## Testing
 <!--- If required, please describe in detail how to test your changes. -->
