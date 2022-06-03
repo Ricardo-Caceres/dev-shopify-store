@@ -19,6 +19,7 @@ Site footer.
           v-if="footerVisible"
           klaviyo-id="{{ settings.klaviyo_company_id }}"
           :hide-on-success="true"
+          :custom-success-message="true"
           inline-template
         >
           {%- render 'form--klaviyo-newsletter' -%}
