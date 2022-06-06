@@ -1,5 +1,7 @@
 import CartRepository from '../objects/Cart/Repository';
 import productFactory from '../objects/Product/Factory';
+import variantFactory from '../objects/Variant/Factory';
+import { oosSearchFactory as searchFactory } from '../objects/Search/Factory';
 import {
   MEMBERSHIP_HANDLES,
   MEMBERSHIP_PAGE_URL,
@@ -27,10 +29,23 @@ export default {
       const item = Object.fromEntries(new FormData(form));
       return this.normalizeItemProperties(item);
     });
+
+    this.setOrderItemsInventory();
   },
   methods: {
     toggleDetails() {
       this.showDetails = !this.showDetails;
+    },
+    setOrderItemsInventory() {
+      this.orderItems.forEach((item, index) => {
+        variantFactory.load({}, { sku: item.sku }).then(({ inventory_quantity: { quantity } }) => {
+          this.orderItems[index].properties.inventory = quantity;
+        });
+      });
+    },
+    inStock(handle) {
+      const lineItem = this.orderItems.find((item) => item.handle === handle);
+      return lineItem?.properties?.inventory ? lineItem.properties.inventory : 0;
     },
     isItemMembership(item) {
       return (MEMBERSHIP_HANDLES.includes(item.handle));
@@ -54,6 +69,7 @@ export default {
       const itemDetails = {
         id: item.id,
         handle: item.handle,
+        sku: item.sku,
         properties: { _price: parseInt(item['properties[_price]'], 10) },
         quantity: parseInt(item.quantity, 10),
       };
@@ -119,6 +135,28 @@ export default {
           window.dispatchEvent(toastEvent);
         });
       });
+    },
+    getCategoryTag(tagsStr) {
+      const tags = tagsStr.split(',');
+      return tags.filter((tag) => tag.includes('category_'))[0];
+    },
+    searchParams(prodDetails) {
+      const allDetailsAreDefined = Object.values(prodDetails).some((val) => !!val);
+      if (!allDetailsAreDefined) return {};
+
+      const { productHandle, productTags, variantId } = prodDetails;
+      return {
+        productHandle,
+        filters: `tags: "${this.getCategoryTag(productTags)}" AND NOT objectID: ${variantId}`,
+      };
+    },
+    showOOSRecommendations(prodDetails) {
+      searchFactory.load({}, this.searchParams(prodDetails))
+        .then(({ results }) => {
+          const detail = { results };
+          const getOOSRecommendations = new CustomEvent('get-oos-recommendations', { detail });
+          window.dispatchEvent(getOOSRecommendations);
+        });
     },
   },
 };
