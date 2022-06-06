@@ -400,6 +400,7 @@
     "back_to_cart": "Volver al Carrito",
     "help": "¿Necesitas ayuda? ",
     "contact": "Contactate con nosotros",
+    "notes": "Instrucciones para su repartidor (máximo 250 caracteres)",
     "navigation": {
       "customer": {
         "header": "Inicia sesión \/ Crea tu cuenta",

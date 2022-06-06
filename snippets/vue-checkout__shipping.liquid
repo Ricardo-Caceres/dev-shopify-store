@@ -131,7 +131,7 @@
               v-if="noteEnabled"
               name="note"
               id="Note"
-              placeholder="Instructions for your delivery driver (maximum 250 characters)"
+              placeholder="{{ 'checkout.notes' | t }}"
               maxlength="250"
               v-model="note"
             ></textarea>
