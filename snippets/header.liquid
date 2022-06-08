@@ -27,6 +27,10 @@ Objects Referenced:
       <div class="autocomplete-results"></div>
     </div>
 
+    <a href="/pages/encuentra-tu-tienda" class="site-header__main-item site-header__main-item--stores" title="Stores">
+      {% render 'icons' with 'pin' as icon %}
+      <span class="site-header__main-item-label">{{ 'layout.header.menu.stores.title' | t }}</span>
+    </a>
     {% if customer %}
       <div class="account-menu account-menu--desktop">
         <a href="/account" class="account-menu__trigger" :class="{ 'is-active': isAccountMenuOpen }" @click.prevent="toggleAccountMenu">
