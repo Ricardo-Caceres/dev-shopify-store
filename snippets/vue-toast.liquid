@@ -16,8 +16,10 @@
             <div class="toast__pricing">
               <div class="toast__price-details" v-if="!isProductBundle">
                 <span class="toast__weight" v-if="product.net_weight" v-text="`${ product.variable_weight ? $t('product.approx') : ''} ${ product.net_weight } ${ product.weight_unit }`"></span>
-                <span class="toast__separator"> | </span>
-                <span class="toast__price-lb" v-if="pricePerUnit" v-text="pricePerUnit"></span>
+                <template v-if="pricePerUnit">
+                  <span class="toast__separator"> | </span>
+                  <span class="toast__price-lb" v-text="pricePerUnit"></span>
+                </template>
               </div>
               <div class="toast__item-piece" v-if="pieces && !isProductBundle">
                 <span v-text="pieces"></span>
