@@ -19,7 +19,11 @@ Documentation: https://help.klaviyo.com/hc/en-us/articles/115005249588-How-to-Ad
   ref="form"
 >
   <div class="klaviyo_messages">
-    <div class="success_message form__status form__status--success" style="display:none;"></div>
+    <div class="success_message form__status form__status--success" style="display:none;">
+      <p class="form__message">
+        {{ 'general.newsletter_form.success_message' | t }}
+      </p>
+    </div>
     <div class="error_message form__status form__status--error" style="display:none;"></div>
   </div>
 

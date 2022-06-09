@@ -226,7 +226,7 @@
     &.hidden-on-desktop {
       // We always want to show and use the mobile
       // form for WFF's discount input
-      display: block !important;
+      display: none !important;
     }
 
     .btn[type="submit"] {
@@ -305,10 +305,6 @@
   .step[data-step="thank_you"] {
     .map__iframe {
       object-fit: unset;    // fixes map display on safari
-    }
-
-    .payment-method-list__item__amount {
-      display: none;
     }
 
     .step__footer {

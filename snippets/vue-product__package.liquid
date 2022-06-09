@@ -11,7 +11,7 @@
       <span v-if="product.net_weight"
         v-text="productNetWeight"></span>
     </div>
-    <div class="product-info__unit-price" v-if="product.price_per_unit"
+    <div class="product-info__unit-price" v-if="product.price_per_unit && product.variable_weight"
       v-text="`${ $options.filters.money(product.price_per_unit) } / ${ product.weight_unit }`"></div>
   </div>
   <div class="product-info__pricing  product-info__pricing--left-aligned">
