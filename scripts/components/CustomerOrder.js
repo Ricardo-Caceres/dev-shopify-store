@@ -38,14 +38,20 @@ export default {
     },
     setOrderItemsInventory() {
       this.orderItems.forEach((item, index) => {
-        variantFactory.load({}, { sku: item.sku }).then(({ inventory_quantity: { quantity } }) => {
-          this.orderItems[index].properties.inventory = quantity;
-        });
+        variantFactory.load({}, { sku: item.sku, product_set: item.properties.product_set })
+          .then(({ inventory_quantity: inventoryQuantity }) => {
+            this.orderItems[index].properties.inventory = inventoryQuantity;
+          });
       });
     },
     inStock(handle) {
       const lineItem = this.orderItems.find((item) => item.handle === handle);
-      return lineItem?.properties?.inventory ? lineItem.properties.inventory : 0;
+      if (lineItem && lineItem.properties && lineItem.properties.inventory) {
+        return lineItem.properties.inventory.inventories
+          ? lineItem.properties.inventory.inventories.every((quantity) => quantity > 0)
+          : lineItem.properties.inventory > 0;
+      }
+      return false;
     },
     isItemMembership(item) {
       return (MEMBERSHIP_HANDLES.includes(item.handle));
@@ -77,7 +83,7 @@ export default {
       const productSetData = item['properties[_product_set]'];
       if (productSetData) {
         // eslint-disable-next-line no-underscore-dangle
-        itemDetails.properties._product_set = productSetData;
+        itemDetails.properties.product_set = JSON.parse(productSetData);
       }
 
       if (item['properties[_max_quantity]']) {
