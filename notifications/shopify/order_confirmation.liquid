@@ -1130,15 +1130,9 @@
                 <br />
 
                 {% comment %} Price per weight calculation {% endcomment %}
-                {%- unless is_product_set -%}
-                  ({%- if product_max_weight == blank -%}
-                    {%- assign price_per_unit = line.price | money_without_currency | divided_by: item_weight -%}
-                    {{- price_per_unit | times: 100 | money -}}
-                  {%- else -%}
+                {%- unless is_product_set or product_max_weight == blank -%}
                     {{- item_product.metafields.wildfox.price_per_unit | money -}}
-                  {%- endif -%}
-
-                  {{- '/' | append: weight_unit -}})
+                    {{- '/' | append: weight_unit -}}
                 {%- endunless -%}
               </div>
               <div class="order-row__prices__reviews">
