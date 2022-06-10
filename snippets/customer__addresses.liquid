@@ -37,7 +37,7 @@
         <button
           type="button"
           class="action action--edit action--primary"
-          @click="addressToEdit = address"
+          @click="editAddress(address)"
         >
           {{ 'customer.addresses.edit'| t }}
         </button>
@@ -63,7 +63,7 @@
     <button
       type="button"
       class="action action--primary"
-      @click="addressToEdit = {}"
+      @click="editAddress({})"
     >
       {{ 'customer.addresses.add'| t }}
     </button>
