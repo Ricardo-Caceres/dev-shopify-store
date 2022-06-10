@@ -80,12 +80,9 @@ export default {
       return getMinDeliveryPrice(settings, this.customer.store);
     },
     pricePerUnit() {
-      let pricePerUnit = this.product.price_per_unit;
-      if (!pricePerUnit) {
-        pricePerUnit = this.product.price / this.product.net_weight;
-      }
+      if (!this.product.price_per_unit || !this.product.variable_weight) return '';
 
-      return `${this.$options.filters.money(pricePerUnit)} / ${this.product.weight_unit}`;
+      return `${this.$options.filters.money(this.product.price_per_unit)} / ${this.product.weight_unit}`;
     },
     isProductBundle() {
       return this.product.product_set;
