@@ -52,7 +52,7 @@ export default {
       const { _product_set: isProductBundle } = item.properties;
       return isProductBundle;
     },
-    variable_weight(item) {
+    isVariableWeight(item) {
       return !!item.product.max_weight;
     },
   },
