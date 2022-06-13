@@ -38,7 +38,11 @@ export default {
     },
     setOrderItemsInventory() {
       this.orderItems.forEach((item, index) => {
-        variantFactory.load({}, { sku: item.sku, product_set: item.properties.product_set })
+        variantFactory.load({}, {
+          sku: item.sku,
+          // eslint-disable-next-line no-underscore-dangle
+          product_set: item.properties._product_set && JSON.parse(item.properties._product_set),
+        })
           .then(({ inventory_quantity: inventoryQuantity }) => {
             this.orderItems[index].properties.inventory = inventoryQuantity;
           });
@@ -46,7 +50,7 @@ export default {
     },
     inStock(handle) {
       const lineItem = this.orderItems.find((item) => item.handle === handle);
-      if (lineItem && lineItem.properties && lineItem.properties.inventory) {
+      if (lineItem?.properties?.inventory) {
         return lineItem.properties.inventory.inventories
           ? lineItem.properties.inventory.inventories.every((quantity) => quantity > 0)
           : lineItem.properties.inventory > 0;
@@ -83,7 +87,7 @@ export default {
       const productSetData = item['properties[_product_set]'];
       if (productSetData) {
         // eslint-disable-next-line no-underscore-dangle
-        itemDetails.properties.product_set = JSON.parse(productSetData);
+        itemDetails.properties._product_set = productSetData;
       }
 
       if (item['properties[_max_quantity]']) {
