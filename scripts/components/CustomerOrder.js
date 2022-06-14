@@ -37,11 +37,10 @@ export default {
       this.showDetails = !this.showDetails;
     },
     setOrderItemsInventory() {
-      this.orderItems.forEach((item, index) => {
+      this.orderItems.forEach(({ sku, properties: { _product_set: productSet } }, index) => {
         variantFactory.load({}, {
-          sku: item.sku,
-          // eslint-disable-next-line no-underscore-dangle
-          product_set: item.properties._product_set && JSON.parse(item.properties._product_set),
+          sku,
+          product_set: productSet && JSON.parse(productSet),
         })
           .then(({ inventory_quantity: inventoryQuantity }) => {
             this.orderItems[index].properties.inventory = inventoryQuantity;
