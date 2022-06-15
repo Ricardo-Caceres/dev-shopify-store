@@ -52,5 +52,8 @@ export default {
       const { _product_set: isProductBundle } = item.properties;
       return isProductBundle;
     },
+    isProductMembership({ product: { requires_selling_plan: isMembershipProduct } }) {
+      return isMembershipProduct;
+    },
   },
 };
