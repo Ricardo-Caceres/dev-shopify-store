@@ -1232,6 +1232,8 @@
                         {% capture credit_card_url %}notifications/{{ transaction.payment_details.credit_card_company | downcase | replace: " ", "_" }}.png{% endcapture %}
                         <img src="{{ credit_card_url | shopify_asset_url }}" class="customer-info__item-credit" height="24">
                         <span class="customer-info-content">Termina en {{ transaction.payment_details.credit_card_last_four_digits }}</span>
+                      {% elsif transaction.gateway contains "(COD)" %}
+                        Envíos a Contra Reembolso (COD)
                       {% else %}
                         {{ transaction.gateway | replace: "_", " " | capitalize }}
                       {% endif %}
