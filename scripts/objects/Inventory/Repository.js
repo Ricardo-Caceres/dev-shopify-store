@@ -1,6 +1,7 @@
 import axios from 'axios';
 import InventoryItem from '../../utilities/inventoryItem';
 import Storage from '../../utilities/storage';
+import InventorySet from '../../utilities/inventorySet';
 
 /**
  * @constant {object} subscriptionProductHandle - Subscription product handle
@@ -99,15 +100,12 @@ const checkStoreInventory = (storeId, items) => getStoreInventory(storeId)
 
     const { _product_set: productSet } = item.properties || {};
     if (productSet) {
-      const products = JSON.parse(productSet).map(({ sku, quantity, product_id: productID }) => ({
-        sku, quantity, product_id: productID,
-      }));
-      const productSetStock = Math.min(...products
-        .map((variant) => Math.floor(variant.product_id in inventory
-          ? inventory[variant.product_id] / variant.quantity : 0)));
+      const products = JSON.parse(productSet);
+      const inventories = products.map((product) => inventory[product.product_id]);
+      const lowestStock = new InventorySet(products, inventories).getLowestStock();
 
-      if (item.quantity > productSetStock) {
-        problems.push({ item, unavailable: item.quantity - productSetStock, reason: 'out_of_stock' });
+      if (item.quantity > lowestStock) {
+        problems.push({ item, unavailable: item.quantity - lowestStock, reason: 'out_of_stock' });
       }
     } else {
       const { sku, quantity, max_quantity: maxQuantity } = item;
