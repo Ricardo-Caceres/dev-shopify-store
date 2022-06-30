@@ -18,5 +18,9 @@
 }
 
 [data-line-count='3'] {
-  flex-basis: 32%;
+  width: 100%;
+
+  @include mq($from: tablet) {
+    flex-basis: 32%;
+  }
 }
