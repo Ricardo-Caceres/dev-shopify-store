@@ -71,13 +71,13 @@
     font-size: 1.125rem;
   }
 
-  @include mq($from: tablet-w) {
-    &:focus,
-    &:hover,
-    &--active {
-      color: $color-quaternary;
-    }
+  &:focus,
+  &:hover,
+  &:active,
+  &--active {
+    color: $color-quaternary;
   }
+
 
   &--selected {
     color: $color-quaternary;
@@ -121,14 +121,13 @@
     transition: $transition;
 
     /* stylelint-disable selector-max-specificity */
-    @include mq($from: tablet-w) {
-      .account-nav__link:focus &,
-      .account-nav__link:hover &,
-      .account-nav__link--active & {
-        border-color: $color-quaternary;
-        transform: scaleX(1.5);
-      }
+    .account-nav__link:focus &,
+    .account-nav__link:hover &,
+    .account-nav__link--active & {
+      border-color: $color-quaternary;
+      transform: scaleX(1.5);
     }
+
 
     /* stylelint-enable selector-max-specificity */
   }
