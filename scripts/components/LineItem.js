@@ -50,11 +50,8 @@ export default {
      * @returns {string} with fillter and weight ($1.99/KG)
      */
     pricePerUnit() {
-      if (this.lineItem.price_per_unit) {
-        return `${this.$options.filters.money(this.lineItem.price_per_unit)}/${this.lineItem.weight_unit}`;
-      }
-
-      return `${this.$options.filters.money(parseFloat(this.lineItem.final_price, 10) / parseFloat(this.lineItem.net_weight, 10))}/${this.lineItem.weight_unit}`;
+      if (!this.lineItem.price_per_unit || !this.lineItem.variable_weight) return '';
+      return `${this.$options.filters.money(this.lineItem.price_per_unit)}/${this.lineItem.weight_unit}`;
     },
 
     /**

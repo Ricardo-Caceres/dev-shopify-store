@@ -32,6 +32,8 @@
       "load_more": "Carga más"
     },
     "password_page": {
+      "heading_html": "¡Hola!<br\/> Estamos en mantenimiento",
+      "subtitle": "En un momento más podrás seguir comprando.",
       "opening_soon": "Próximamente",
       "login_form_heading": "Ingrese a la tienda con contraseña",
       "login_form_password_label": "¿Tienes contraseña para ingresar?",
@@ -81,7 +83,8 @@
       "email_placeholder": "Ingresa tu Email",
       "confirmation": "Gracias por suscribirte",
       "submit": "Suscríbete",
-      "submit_desktop": "Vamos"
+      "submit_desktop": "Vamos",
+      "success_message": "Recibe deliciosas noticias, recetas y más. Ya estás registrado en mymeatme®. ¡Gracias!"
     },
     "cookies": {
       "body_html": "Nuestro sitio utiliza cookies. Al hacer clic en aceptar, acepta nuestra <a href=\"\/pages\/privacy-policy\">política de privacidad<\/a>",
@@ -397,6 +400,7 @@
     "back_to_cart": "Volver al Carrito",
     "help": "¿Necesitas ayuda? ",
     "contact": "Contactate con nosotros",
+    "notes": "Instrucciones para su repartidor (máximo 250 caracteres)",
     "navigation": {
       "customer": {
         "header": "Inicia sesión \/ Crea tu cuenta",
@@ -993,6 +997,7 @@
       "sale_price": "Precio de venta",
       "quantity": "Cantidad",
       "add_to_cart": "Añadir al carrito",
+      "membership_button": "Aprende más",
       "back_to_collection": "Volver a {{ title }}",
       "type": "Tipo",
       "vendor": "Vendedor",

@@ -23,6 +23,7 @@ export default [
   ['net_weight', 0],
   ['quantity_units_pieces', ''],
   ['price_per_unit', 0],
+  ['variable_weight', ({ max_weight: maxWeight }) => !!maxWeight],
   ['weight_unit', 'KG'],
   ['product_weight', (lineItem) => {
     let weight;

@@ -66,41 +66,14 @@ export default {
     OrderSummaryToggle,
     SubscriptionInfo,
   },
-  data() {
-    return {
-      checkout,
-      customer,
-      deliveryCost,
-      showSummary: false,
-      inventoryModalOpen: false,
-      stepIndex: 0,
-      steps: [
-        {
-          key: 'customer',
-          header: this.$t('navigation.customer.header'),
-          footer: this.$t('navigation.customer.footer'),
-          completed: Boolean(customer.id) || requestedStep > 0,
-          disabled: Boolean(customer.id) && customer.has_account,
-          action: null,
-        },
-        {
-          key: 'shipping',
-          header: this.$t('navigation.shipping.header'),
-          footer: this.$t('navigation.shipping.footer'),
-          completed: ShopifyCheckout.page,
-          disabled: !(customer.id) || checkoutComplete,
-          action: null,
-        },
-        {
-          key: 'payment',
-          header: this.$t('navigation.payment.header'),
-          footer: this.$t('navigation.payment.footer'),
-          completed: checkoutComplete,
-          disabled: !checkoutComplete,
-          action: null,
-        },
-      ],
-    };
+  data: {
+    checkout,
+    customer,
+    deliveryCost,
+    showSummary: false,
+    inventoryModalOpen: false,
+    stepIndex: 0,
+    steps: [],
   },
   computed: {
     currentStep() {
@@ -201,6 +174,31 @@ export default {
     },
   },
   created() {
+    this.steps = [{
+      key: 'customer',
+      header: this.$t('navigation.customer.header'),
+      footer: this.$t('navigation.customer.footer'),
+      completed: Boolean(customer.id) || requestedStep > 0,
+      disabled: Boolean(customer.id) && customer.has_account,
+      action: null,
+    },
+    {
+      key: 'shipping',
+      header: this.$t('navigation.shipping.header'),
+      footer: this.$t('navigation.shipping.footer'),
+      completed: ShopifyCheckout.page,
+      disabled: !(customer.id) || checkoutComplete,
+      action: null,
+    },
+    {
+      key: 'payment',
+      header: this.$t('navigation.payment.header'),
+      footer: this.$t('navigation.payment.footer'),
+      completed: checkoutComplete,
+      disabled: !checkoutComplete,
+      action: null,
+    }];
+
     this.stepIndex = this.steps.findIndex((step) => !step.completed);
     this.$on('go-to-step', (step) => this.onChangeStep(step));
     Bugsnag.leaveBreadcrumb('Checkout Loaded', {

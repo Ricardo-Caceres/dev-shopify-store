@@ -105,16 +105,16 @@ input {
   }
 
   &--info {
-    border-radius: 2rem;
-    background: transparent;
-    border-color: $color-secondary;
-    color: $color-secondary;
+    background: $color-secondary;
+    border-color: $color-primary;
+    color: $color-primary;
 
     &:hover,
     &:focus,
     &:active {
       background: $color-secondary;
-      border-color: $color-secondary;
+      border-color: $color-tertiary;
+      color: $color-primary;
     }
   }
 }
