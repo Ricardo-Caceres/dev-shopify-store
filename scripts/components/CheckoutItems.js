@@ -55,5 +55,8 @@ export default {
     isProductMembership({ product: { requires_selling_plan: isMembershipProduct } }) {
       return isMembershipProduct;
     },
+    isVariableWeight(item) {
+      return !!item.product.max_weight;
+    },
   },
 };

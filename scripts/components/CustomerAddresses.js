@@ -55,11 +55,6 @@ export default {
       return addresses;
     },
   },
-  watch: {
-    addressToEdit() {
-      this.showAddressForm = true;
-    },
-  },
   methods: {
     /**
      * Delete customer address
@@ -75,6 +70,11 @@ export default {
           window.location.reload();
         });
       }
+    },
+
+    editAddress(address) {
+      this.addressToEdit = address;
+      this.showAddressForm = true;
     },
     /**
      * Get an extra page of addresses

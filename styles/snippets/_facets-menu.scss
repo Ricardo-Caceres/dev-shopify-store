@@ -110,7 +110,7 @@
   align-self: stretch;
   font-family: $font-button;
   text-transform: uppercase;
-  color: $color-secondary;
+  color: $color-quaternary;
   font-size: 0.75rem;
 
   @include mq($from: tablet-w) {

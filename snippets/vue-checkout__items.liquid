@@ -64,7 +64,7 @@
             <span
               class="product__price__details"
               v-text="productPriceByWeight(item)"
-              v-if="!isProductBundle(item) && !isProductMembership(item)"
+              v-if="!isProductBundle(item) && !isProductMembership(item) && isVariableWeight(item)"
             ></span>
             <span
               class="product__price__details product__price__details--note"

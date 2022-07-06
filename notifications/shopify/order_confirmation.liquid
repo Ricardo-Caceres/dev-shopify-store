@@ -1121,21 +1121,12 @@
               <div class="order-row__info__title">
                 <a href="{{ shop.url }}/{{ line.product.url }}">{{ line.product.title }}</a>
               </div>
-<<<<<<< Updated upstream
-              {%- unless is_product_set -%}
-                <p class="order-row__info__details">
-                  {{ item_weight | append: weight_unit }}
-                </p>
-              {%- endunless -%}
-              <p class="order-row__info__qty">Cantidad: {{ line.quantity }}</p>
-=======
-              {%- unless is_membership -%}
+              {%- unless is_membership or is_product_set -%}
                 <p class="order-row__info__details">
                   {{ item_weight | append: weight_unit }}
                 </p>
                 <p class="order-row__info__qty">Cantidad: {{ line.quantity }}</p>
               {%- endunless -%}
->>>>>>> Stashed changes
             </td>
             <td align="right" class="order-row__prices">
               <div class="order-row__prices__price">
@@ -1153,14 +1144,8 @@
                 </strong>
 
                 <br />
-
-<<<<<<< Updated upstream
-                {% comment %} Price per weight calculation {% endcomment %}
-                {%- unless is_product_set -%}
-=======
-                {%- unless is_membership -%}
+                {%- unless is_membership or is_product_set -%}
                   {% comment %} Price per weight calculation {% endcomment %}
->>>>>>> Stashed changes
                   ({%- if product_max_weight == blank -%}
                     {%- assign price_per_unit = line.price | money_without_currency | divided_by: item_weight -%}
                     {{- price_per_unit | times: 100 | money -}}
@@ -1270,6 +1255,8 @@
                         {% capture credit_card_url %}notifications/{{ transaction.payment_details.credit_card_company | downcase | replace: " ", "_" }}.png{% endcapture %}
                         <img src="{{ credit_card_url | shopify_asset_url }}" class="customer-info__item-credit" height="24">
                         <span class="customer-info-content">Termina en {{ transaction.payment_details.credit_card_last_four_digits }}</span>
+                      {% elsif transaction.gateway contains "(COD)" %}
+                        Envíos a Contra Reembolso (COD)
                       {% else %}
                         {{ transaction.gateway | replace: "_", " " | capitalize }}
                       {% endif %}

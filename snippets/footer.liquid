@@ -31,9 +31,11 @@ Site footer.
     </div>
     {%- render 'footer-store' -%}
   </div>
-  <div class="site-footer__menu">
-    {% render 'linklist--footer' with linklists['footer-menu'] as linklist %}
-  </div>
+  {% if linklists['footer-menu'].links.size > 0 %}
+    <div class="site-footer__menu">
+      {% render 'linklist--footer' with linklists['footer-menu'] as linklist %}
+    </div>
+  {% endif %}
   {%- if settings.footer_logo != blank -%}
     <div class="site-footer__logo">
       <img src="{{ settings.footer_logo | img_url: '300x' }}">

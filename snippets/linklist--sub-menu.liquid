@@ -1,7 +1,16 @@
 {%- assign link_arr = linklist.title | split: '::' -%}
 
+{% assign has_submenu = false %}
+{% if linklist.links.size > 0 %}
+  {% assign has_submenu = true %}
+{% endif %}
+
 <div class="mega-nav__collection-nav">
-  <div class="mega-nav__collection-title" @click.stop="openSubmenu">
+  <div class="mega-nav__collection-title"
+    {% if has_submenu %}
+      @click.stop="openSubmenu"
+    {% endif %}
+  >
     <div class="mega-nav__collection-nav-icon">
       {% render 'icons', icon: link_arr[1] %}
     </div>
@@ -14,9 +23,11 @@
       {% endif %}
     {% endunless %}
 
-    <div class="mega-nav__submenu-button site-header__icon">
-      {% render 'icons', icon: 'chevron-right' %}
-    </div>
+    {% if has_submenu %}
+      <div class="mega-nav__submenu-button site-header__icon">
+        {% render 'icons', icon: 'chevron-right' %}
+      </div>
+    {% endif %}
   </div>
 
   <div class="mega-nav__submenu">

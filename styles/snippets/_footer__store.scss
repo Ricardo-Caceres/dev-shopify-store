@@ -1,4 +1,4 @@
-.store {
+.site-footer {
   &__icon {
     width: 4rem;
     height: 4rem;
@@ -14,9 +14,14 @@
     margin-bottom: 1rem;
   }
 
-  &__name {
+  &__name,
+  &__details, {
     font-size: 1.5rem;
     margin-top: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  &__details {
     margin-bottom: 2rem;
   }
 }

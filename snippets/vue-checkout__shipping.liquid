@@ -152,7 +152,7 @@
                   name="gift_message"
                   id="GiftMessage"
                   class="gift-option__textarea"
-                  placeholder="Enter a personalized gift message (maximum 340 characters)"
+                  placeholder="{{ 'checkout.gift.placeholder' | t }}"
                   maxlength="340"
                   v-model="giftMessage"
                   v-show="isGift"
