@@ -31,7 +31,7 @@
       {% elsif block.type == "map-block" %}
         {% include 'map-section-layout' with block.settings %}
       {% elsif block.type == "basic-block" %}
-        {% include 'basic-block-congelado' with block.settings %}
+        {% include 'basic-block' with block.settings %}
       {% endif %}
     </section>
   {% endfor %}
@@ -242,7 +242,7 @@
               "value": "feature--light",
               "label": "Feature Button - Light"
             },
-			{	
+			{
 			  "value":"none",
 			  "label":"No Button"
 			}
@@ -267,6 +267,12 @@
           "type": "image_picker",
           "id": "background_image_mb",
           "label": "Mobile: Background Image"
+        },
+        {
+          "type": "checkbox",
+          "id": "whole_image",
+          "label": "Show whole image",
+          "info": "If checked, entire image will be shown rather than being partially hidden as background image"
         },
         {
           "type": "select",
