@@ -914,7 +914,8 @@
         "stores": {
           "title": "Tiendas",
           "description": "Visita nuestras tiendas"
-        }
+        },
+        "login": "Ingresa"
       },
       "account": {
         "title": "Ingresa \/ Registrate",

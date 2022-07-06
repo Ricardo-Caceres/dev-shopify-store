@@ -1,13 +1,30 @@
-{%- assign link_arr = linklist.title | split: '::' -%}
+{% liquid
+  assign link_arr = linklist.title | split: '::'
 
-{% assign has_submenu = false %}
-{% if linklist.links.size > 0 %}
-  {% assign has_submenu = true %}
-{% endif %}
+  assign has_submenu = false
+  if linklist.links.size > 0
+    assign has_submenu = true
+  endif
+
+  assign is_login_section = false
+  if forloop.first and link_arr[2] == 'featured'
+    assign is_login_section = true
+  endif
+
+  assign allow_submenu = true
+  unless has_submenu
+    assign allow_submenu = false
+  endunless
+  unless customer
+    if is_login_section
+      assign allow_submenu = false
+    endif
+  endunless
+%}
 
 <div class="mega-nav__collection-nav">
   <div class="mega-nav__collection-title"
-    {% if has_submenu %}
+    {% if allow_submenu %}
       @click.stop="openSubmenu"
     {% endif %}
   >
@@ -18,8 +35,8 @@
     <a href="{{ linklist.url }}" class="mega-nav__link-level2" title="{{ link_arr[0] }}">{{ link_arr[0] }}</a>
 
     {% unless customer %}
-      {% if forloop.first and link_arr[2] == 'featured' %}
-        <a href="/account" class="mega-nav__featured-nav-cta">Log In</a>
+      {% if is_login_section %}
+        <a href="/account/login" class="mega-nav__featured-nav-cta">{{ 'layout.header.menu.login' | t }}</a>
       {% endif %}
     {% endunless %}
 
