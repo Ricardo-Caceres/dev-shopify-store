@@ -1,0 +1,74 @@
+.section {
+  &__background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    &--desktop {
+      display: none;
+    }
+  }
+
+  &__background-image {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    object-position: center center;
+  }
+
+  &__title {
+    display: block;
+    font-size: 1.5em;
+    text-align: center;
+    line-height: 1.42;
+    margin-top: 0;
+
+    &--hero {
+      font-weight: 700;
+
+      @include mq($from: tablet) {
+        font-size: 2.875em;
+        line-height: 1.3;
+      }
+    }
+  }
+}
+
+.blog-banner {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 11.25rem;
+
+  @include mq($from: tablet) {
+    min-height: 14.75rem;
+  }
+
+  &__content {
+    color: $color-secondary;
+    text-align: center;
+    z-index: 1;
+    text-shadow: 3px 2px 15px $color-primary;
+    padding: rem(0 20px);
+  }
+
+  &__title {
+    margin-bottom: 0;
+  }
+
+  &__subtitle {
+    font-size: 1.25em;
+    font-weight: 300;
+    margin: 0.5em 0 0;
+
+    @include mq($from: tablet) {
+      font-size: 1.5em;
+    }
+  }
+}
+
+
