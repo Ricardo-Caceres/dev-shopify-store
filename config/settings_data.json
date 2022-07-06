@@ -683,7 +683,7 @@
           "popout": false,
           "parallax": false,
           "light": false,
-          "icon": "leaf",
+          "icon": "none",
           "icon_size": 36,
           "heading": "CORTES PARA TU CARNITA ASADA",
           "featured_collection": "cortes-inspected",
@@ -1634,7 +1634,7 @@
               "map_side": "left",
               "heading": "Disfruta de los beneficios de nuestro programa de lealtad",
               "subtitle": "",
-              "paragraph": "Envíos gratis, historial de tus compras, contenido exclusivo y mucho más.",
+              "paragraph": "Envíos con costo preferencial, historial de tus compras, contenido exclusivo y mucho más.",
               "button_text": "Regístrate aquí",
               "button_link": "shopify:\/\/pages\/mymeatme",
               "button_style": "primary"
