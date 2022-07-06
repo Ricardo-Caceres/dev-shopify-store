@@ -573,7 +573,8 @@
       "pickup_content": "Su pedido está programado para ser recolectado el",
       "store_hours": "Horario de la tienda",
       "store_details": "Detalles de la tienda",
-      "before": "después",
+      "before": "antes de",
+      "after": "después",
       "between": "entre",
       "and": "y"
     }
