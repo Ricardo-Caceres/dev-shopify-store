@@ -146,6 +146,11 @@ export default {
       return this.product.is_membership;
     },
   },
+  watch: {
+    isReviewsShown(reviewModalState) {
+      this.$emit('modal-toggle', reviewModalState);
+    },
+  },
   methods: {
     trackSliderDrag() {
       const { slider } = this.$refs.tinySlider;
