@@ -37,7 +37,7 @@ export default {
       loading: false,
       autocomplete: null,
       autofillMapping: {
-        address1: ['street_number', 'route'],
+        address1: ['route', 'street_number'],
         address2: [],
         city: ['locality'],
         province: ['administrative_area_level_1'],
