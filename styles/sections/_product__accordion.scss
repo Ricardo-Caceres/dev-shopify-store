@@ -2,10 +2,7 @@
   width: 100%;
   padding: 2.5rem 1.25rem;
   grid-area: accordion;
-
-  @include mq($from: tablet-w) {
-    max-width: 44.0625rem;
-  }
+  overflow: hidden;
 
   &__item {
     position: relative;
@@ -20,7 +17,6 @@
       .product-accordion__content {
         height: 0;
         padding-top: 0;
-        overflow: hidden;
         visibility: hidden;
       }
 
@@ -49,6 +45,7 @@
     padding-top: 1.375rem;
     line-height: 1.5;
     font-weight: 400;
+    overflow-x: hidden;
   }
 
   &__icon {
@@ -92,6 +89,7 @@
     background: $color-secondary;
     cursor: pointer;
     height: 2.125rem;
+    color: $color-primary;
   }
 }
 

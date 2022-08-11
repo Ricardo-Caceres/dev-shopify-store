@@ -10,7 +10,9 @@
       },
       "refresh_page": "Elegir una selección da como resultado una actualización de página completa",
       "selection_help": "Presione la tecla de espacio y luego las teclas de flecha para hacer una selección",
-      "phone_format_info": "Información de formato de número de teléfono"
+      "phone_format_info": "Información de formato de número de teléfono",
+      "main_nav_title": "Navegación del sitio principal",
+      "shop_by_nav": "Comprar por navegación"
     },
     "meta": {
       "tags": "Etiquetado \"{{ tags }}\"",
@@ -344,6 +346,12 @@
       "min_delivery_html": "Agrega {0} para alcanzar el pedido mínimo de {1}.",
       "added_to_cart": "Agregado a tu carrito",
       "view_cart": "Ver carrito"
+    },
+    "ada": {
+      "close_cart": "Cerrar carrito",
+      "cart_page": "Página del carrito",
+      "decrement_quantity": "disminuir la cantidad",
+      "increment_quantity": "incrementar la cantidad"
     },
     "item": {
       "quantity": "Cantidad",

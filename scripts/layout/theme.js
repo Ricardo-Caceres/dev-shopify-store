@@ -40,7 +40,7 @@ const onFirstInteraction = customer.location ? Promise.resolve() : Promise.any([
 onFirstInteraction.then(() => {
   inputs(document.body);
   customTriggers(document.body);
-  import(/* webpackChunkName: "fresh-chat" */ '../partials/freshChat');
+  // import(/* webpackChunkName: "fresh-chat" */ '../partials/freshChat');
   // Identify the user for Klaviyo analytics
   if (customer.email) {
     import(/* webpackChunkName: "klaviyo" */ '../utilities/klaviyo').then(({ default: Klaviyo }) => {

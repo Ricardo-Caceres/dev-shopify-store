@@ -1,6 +1,7 @@
 import TinySlider from 'vue-tiny-slider';
 import { recommendedCollectionFactory as collectionFactory } from '../objects/Collection/Factory';
 import ProductTile from './ProductTile';
+import TrackSliderDrag from '../mixins/TrackSliderDrag';
 
 import '../../styles/components/_slider.scss';
 
@@ -16,6 +17,7 @@ const {
 } = window.theme;
 
 export default {
+  mixins: [TrackSliderDrag],
   components: {
     ProductTile,
     TinySlider,
@@ -76,16 +78,6 @@ export default {
             this.trackSliderDrag();
           });
         });
-    },
-    trackSliderDrag() {
-      const { slider } = this.$refs.tinySlider;
-
-      slider.events.on('dragMove', () => {
-        this.isDragging = true;
-      });
-      slider.events.on('dragEnd', () => {
-        this.isDragging = false;
-      });
     },
   },
 };

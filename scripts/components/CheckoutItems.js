@@ -48,9 +48,17 @@ export default {
       }
       return '';
     },
-    isProductBundle(item) {
-      const { _product_set: isProductBundle } = item.properties;
-      return isProductBundle;
+    isWeightedProduct(item) {
+      const {
+        properties: {
+          _product_set: isProductBundle,
+        },
+        product: {
+          requires_selling_plan: isMembershipProduct,
+        },
+      } = item;
+
+      return !isProductBundle && !isMembershipProduct;
     },
     isVariableWeight(item) {
       return !!item.product.max_weight;

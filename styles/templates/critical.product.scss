@@ -30,13 +30,12 @@
     grid-template-areas:
       'gallery gallery . info'
       '. accordion . .';
-    grid-template-columns: 7.5rem minmax(auto, 43rem) 8.75rem 0.5fr;
-    grid-template-rows: auto;
+    grid-template-columns: 7.5rem 40.5fr 1fr 22.5rem;
     padding: 2rem 1.25rem;
   }
 
-  @include mq($from: laptop-l) {
-    grid-template-columns: 7.5rem 43rem 8.75rem 1fr;
+  @include mq($from: laptop) {
+    grid-template-columns: 7.5rem minmax(auto, $pdp_gallery_max) 1fr 3fr;
   }
 }
 

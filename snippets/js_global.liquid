@@ -258,17 +258,16 @@
     yotpoAppKey: {{ settings.yotpo_app_key | json }},
     responsive_sizes: {{ settings.responsive_sizes | split: ',' | json }},
     articlesPerPage: {{ settings.articles_page_size | json }},
+    newProductsBadgeExpirationDays: {{ settings.new_products_badge_expiration_days | json }},
     algolia_config: {
       query_suggestions_index: {{ settings.query_suggestions_index | json }},
+      id: {{ settings.algolia_id | json }},
+      key: {{ settings.algolia_key | json }},
       {%- case shop.permanent_domain -%}
-        {%- when 'dev-meatme-mx.myshopify.com' -%}
-          prefix: {{ settings.dev_algolia_prefix | json }},
-          id: {{ settings.dev_algolia_id | json }},
-          key: {{ settings.dev_algolia_key | json }}
-        {%- else -%}
+        {%- when 'meatme-mx.myshopify.com' -%}
           prefix: {{ settings.prod_algolia_prefix | json }},
-          id: {{ settings.prod_algolia_id | json }},
-          key: {{ settings.prod_algolia_key | json }}
+        {%- else -%}
+          prefix: {{ settings.dev_algolia_prefix | json }},
       {%- endcase -%}
     },
     min_order_local: {{ settings.min_order_local | times: 100 | json }},
@@ -294,6 +293,24 @@
           {{ settings.subscription_product_yearly_prod | json }}
         ],
         subscription_page: {{ settings.subscription_page_prod | json }} || 'membership-tiers',
+      {%- when 'wildforkfoodsdev.myshopify.com' -%}
+          storefront_api_access_token: {{ settings.storefront_api_access_token_dev | json }},
+          subscription_product_monthly: {{ settings.subscription_product_monthly_dev | json }},
+          subscription_product_yearly: {{ settings.subscription_product_yearly_dev | json }},
+          subscriptionProducts: [
+            {{ settings.subscription_product_monthly_dev | json }},
+            {{ settings.subscription_product_yearly_dev | json }}
+          ],
+          subscription_page: {{ settings.subscription_page_dev | json }} || 'membership-tiers',
+      {%- else -%}
+        storefront_api_access_token: {{ settings.storefront_api_access_token_dev | json }},
+        subscription_product_monthly: {{ settings.subscription_product_monthly_dev | json }},
+        subscription_product_yearly: {{ settings.subscription_product_yearly_dev | json }},
+        subscriptionProducts: [
+          {{ settings.subscription_product_monthly_dev | json }},
+          {{ settings.subscription_product_yearly_dev | json }}
+        ],
+        subscription_page: {{ settings.subscription_page_dev | json }} || 'membership-tiers',
     {%- endcase -%}
   };
 

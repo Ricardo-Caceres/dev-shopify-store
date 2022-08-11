@@ -19,6 +19,7 @@
 @import '../snippets/form--search';
 @import '../components/subscription-bar';
 @import '../components/trade-bar';
+@import '../sections/shop_by';
 
 .mega-nav,
 .layout__footer { // Elements causing FOUC, hidden as patch

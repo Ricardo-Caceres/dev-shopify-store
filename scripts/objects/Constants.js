@@ -58,3 +58,24 @@ export const LOCAL_SHIPPING_ELIGIBILITY = 'qualifies_local';
 
 /** @constant {string} GROUND_SHIPPING_ELIGIBILITY - Qualifies for local unlimited membership */
 export const GROUND_SHIPPING_ELIGIBILITY = 'qualifies_ground';
+
+/** @constant {Array} PERMITTED_BADGES - All product grade or feature badges */
+export const PERMITTED_BADGES = [ // TODO: change badge names on meatme
+  'USDA Choice',
+  'USDA Prime',
+  'Kurobota',
+  'Berkshire',
+  'USDA Organic',
+  'Organic',
+  'Organic flame',
+  'Grass Fed',
+  'Wild Caught',
+  'Black Angus',
+  'Never Ever',
+  'Air Chilled',
+  'Wagyu',
+  'USDA Prime flame',
+];
+
+/** @constant {string} BADGE_PREFIX - badge prefix to match product tags */
+export const BADGE_PREFIX = 'badge_collection:';

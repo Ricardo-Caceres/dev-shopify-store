@@ -32,7 +32,7 @@
       {% render 'icons', icon: link_arr[1] %}
     </div>
 
-    <a href="{{ linklist.url }}" class="mega-nav__link-level2" title="{{ link_arr[0] }}">{{ link_arr[0] }}</a>
+    <a href="{{ linklist.url }}" class="mega-nav__link-level2" title="{{ link_arr[0] }}" aria-label="{{ linklist.object.title }}">{{ link_arr[0] }}</a>
 
     {% unless customer %}
       {% if is_login_section %}
@@ -62,7 +62,7 @@
     <ul class="mega-nav__submenu-list">
       {% for level3Links in linklist.links %}
         <li class="mega-nav__item-level3">
-          <a href="{{ level3Links.url }}" class="mega-nav__link-level3" title="{{ level3Links.title }}">{{ level3Links.title }}</a>
+          <a href="{{ level3Links.url }}" class="mega-nav__link-level3" title="{{ level3Links.title }}" aria-label="{{ level3Links.object.title }}">{{ level3Links.title }}</a>
         </li>
       {% endfor %}
     </ul>

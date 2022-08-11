@@ -5,26 +5,14 @@
   endif
 -%}
 
-<div class="shop-by">  
-  <div class="shop-by__links">
-    {%- for block in section.blocks -%}
-      {%- if block.type == 'category' -%}
-        <a class="shop-by__link" href="{{ block.settings.link }}">
-          <span class="shop-by__icon">
-            {%- render 'icons' with block.settings.icon as icon -%}
-          </span>
-          <span class="shop-by__label">
-            {{- block.settings.title -}}
-          </span>
-          <span class="shop-by__label shop-by__label--short">
-            {{- block.settings.title_short -}}
-          </span>
-        </a>
-      {% elsif block.type == 'subscription_button' %}
-        {%- unless isSubscribed -%}
-          <a href="/pages/membership-tiers" class="shop-by__link shop-by__link--subscription">
+<div class="shop-by" role="navigation" aria-label="{{ 'general.accessibility.shop_by_nav' | t }}">
+  <div class="shop-by__container" @scroll="showControls" ref="shopBy">
+    <div class="shop-by__links" ref="shopByLinks">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'category' -%}
+          <a class="shop-by__link" href="{{ block.settings.link }}" aria-label="{{ block.settings.title | strip_html | replace: '&', 'And ' }}">
             <span class="shop-by__icon">
-              {%- render 'icons' with 'delivery-prime' as icon -%}
+              {%- render 'icons' with block.settings.icon as icon -%}
             </span>
             <span class="shop-by__label">
               {{- block.settings.title -}}
@@ -33,12 +21,26 @@
               {{- block.settings.title_short -}}
             </span>
           </a>
-        {%- endunless -%}
-      {%- endif -%}
-    {%- endfor -%}
+        {% elsif block.type == 'subscription_button' %}
+          {%- unless isSubscribed -%}
+            <a href="/pages/membership-tiers" class="shop-by__link shop-by__link--subscription">
+              <span class="shop-by__icon">
+                {%- render 'icons' with 'delivery-prime' as icon -%}
+              </span>
+              <span class="shop-by__label">
+                {{- block.settings.title -}}
+              </span>
+              <span class="shop-by__label shop-by__label--short">
+                {{- block.settings.title_short -}}
+              </span>
+            </a>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
   </div>
-</div>
 {%- render 'slider__arrows', shop_by: true, disabled_prev: true, disabled_next: false  -%}
+</div>
 
 {% schema %}
   {

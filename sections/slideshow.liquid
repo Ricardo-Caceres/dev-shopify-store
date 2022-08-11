@@ -98,10 +98,10 @@
                 </div>
               {%- endunless -%}
               {%- unless block.settings.heading == blank and block.settings.heading_mb == blank  -%}
-                <h2 class="section__heading section__heading--{{ block.settings.heading_style }}">
+                <h1 class="section__heading section__heading--{{ block.settings.heading_style }}">
                   <span class="section__title">{{ block.settings.heading }}</span>
                   <span class="section__title section__title--mobile">{{ block.settings.heading_mb }}</span>
-                </h2>
+                </h1>
               {%- endunless -%}
               {%- unless block.settings.subtitle == blank and block.settings.subtitle_mb == blank -%}
                 <h3 class="section__heading section__heading--{{ block.settings.subtitle_style }}">

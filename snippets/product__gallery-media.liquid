@@ -11,15 +11,13 @@
     :mouse-drag="true"
     :touch="true"
     :loop="imagesArray.length > 2"
+    :gutter="1"
   >
     <div
       v-for="(media, index) in imagesArray"
       class="media-slider__wrapper"
     >
-      <div v-if="!inStock" class="badge badge--out-of-stock"><span class="badge__name">{{ 'products.product_details.badges.out_of_stock' | t }}</span></div>
-      <div v-else-if="previouslyOrderedDate" class="badge badge--previously-ordered"><span class="badge__name" v-text="previouslyOrderedDate"></span></div>
-      <div v-else-if="newProduct" class="badge badge--new-product"><span class="badge__name">{{ 'products.product_details.badges.new' | t }}</span></div>
-
+      <div v-if="badge" class="badge" :class="`badge--${ $options.filters.handleize(badge) }`"><span class="badge__name" v-text="badge"></span></div>
       <responsive-image
         class="media-slider__media js-media"
         :image-data="media"

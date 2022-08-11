@@ -21,7 +21,7 @@ const logError = (string) => { console.log(`\n${chalk.black.bgRed(' error ')}  $
 const {
   p: PASSWORD, s: STORE, n: THEME_NAME, k: KEY,
 } = argv;
-const THEMES_URL = `https://${STORE}/admin/api/2021-01/themes.json`;
+const THEMES_URL = `https://${STORE}/admin/api/2022-04/themes.json`;
 
 // Headers to authenticate Shopify requests
 const SHOPIFY_AUTH_HEADERS = {
@@ -111,6 +111,23 @@ const deleteTheme = async (id) => {
 
         // Build the theme code
         await runWebpack();
+
+        /**
+         * Deploy section and layout files first as themekit seems to error out
+         * as it does not seem to deploy the files in the correct order.
+         */
+        await themeKit.command('deploy', {
+          PASSWORD,
+          STORE,
+          themeid: theme.id,
+          files: [
+            'sections/',
+            'layout/',
+          ],
+        }, {
+          cwd: path.resolve(__dirname, 'dist'),
+          logLevel: 'error',
+        });
 
         // Deploy the code to the theme
         await themeKit.command('deploy', {

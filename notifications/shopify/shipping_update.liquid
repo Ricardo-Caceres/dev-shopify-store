@@ -1309,7 +1309,7 @@
 			{% endif %}
 			<tr class="order-total">
 				<td align="left" class="order-total__title">Total</td>
-				<td align="right" class="order-total__price">{{ cart_total | plus: tax_price | plus: shipping_price | plus: total_tip | money_with_currency }}</td>
+				<td align="right" class="order-total__price">{{ cart_total | plus: tax_price | plus: shipping_price | plus: total_tip | minus: discounts_amount | money_with_currency }}</td>
 			</tr>
 		</tbody>
 	</table>

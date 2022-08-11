@@ -59,6 +59,12 @@ assign recipes_title = 'products.product.accordion.recipes_title' | t
     </div>
   {%- endunless -%}
   {{ product.description }}
+  <br>
+  <br>
+  {% unless wildfox_product_fields['country_of_origin'] == blank %}
+    {% assign country_code = wildfox_product_fields['country_of_origin'] | prepend: 'products.product_details.nutrifacts.countries_of_origin.' %}
+    {{ 'products.product_details.nutrifacts.country_of_origin' | t }}: {{ country_code | t }}
+  {% endunless %}
 {%- endcapture -%}
 
 {%- capture weight_content -%}

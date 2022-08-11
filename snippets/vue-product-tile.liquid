@@ -71,6 +71,8 @@
     <div :id="`dots_${product.id}`" class="slider__dots" v-if="galleryImages.length > 1">
       <button class="slider__dot" type="button" v-for="image in galleryImages"></button>
     </div>
+    <div v-if="badge" class="badge" :class="`badge--${ $options.filters.handleize(badge) }`"><span class="badge__name" v-text="badge"></span></div>
+    {%- render 'product__square-badges' -%}
   </div>
   {% render 'vue-product-tile__footer' %}
 </article>

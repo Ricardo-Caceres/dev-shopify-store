@@ -17,7 +17,7 @@
         </span>
         <span v-else>
           <h2 class="inventory-problems__heading" v-text="$tc('checkout.validation.unavailable', problems.length)"></h2>
-          <p v-text="$t('checkout.validation.removal')"></p>
+          <p v-text="$t('checkout.validation.delivery.removal', { zipcode: shippingAddress.zip })"></p>
         </span>
       </template>
       <div class="inventory-problems__items">

@@ -9,7 +9,7 @@
   {%- if product.tags contains test_badge -%}
     {%- assign badge_name = badge | remove: 'flame' | strip -%}
     {%- assign badge_handle = badge | handleize -%}
-      <div class="badge badge--{{badge_handle}}"><span class="badge__name">{{badge_name}}</span></div>
+      <div class="badge badge--grade badge--{{badge_handle}}"><span class="badge__name">{{badge_name}}</span></div>
     {%- break -%}
   {%- endif -%}
 {%- endfor -%}

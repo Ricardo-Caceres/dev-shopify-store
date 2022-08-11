@@ -298,6 +298,16 @@
     "name": "Algolia",
     "settings": [
       {
+        "type": "text",
+        "id": "algolia_id",
+        "label": "Algolia ID"
+      },
+      {
+        "type": "text",
+        "id": "algolia_key",
+        "label": "Algolia Key"
+      },
+      {
         "type": "header",
         "content": "Dev store settings"
       },
@@ -308,16 +318,6 @@
         "default": "shopify_"
       },
       {
-        "type": "text",
-        "id": "dev_algolia_id",
-        "label": "Algolia ID"
-      },
-      {
-        "type": "text",
-        "id": "dev_algolia_key",
-        "label": "Algolia Key"
-      },
-      {
         "type": "header",
         "content": "Prod store settings"
       },
@@ -326,16 +326,6 @@
         "id": "prod_algolia_prefix",
         "label": "Algolia Prefix",
         "default": "shopify_"
-      },
-      {
-        "type": "text",
-        "id": "prod_algolia_id",
-        "label": "Algolia ID"
-      },
-      {
-        "type": "text",
-        "id": "prod_algolia_key",
-        "label": "Algolia Key"
       },
       {
         "type": "header",

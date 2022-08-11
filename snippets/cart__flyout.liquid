@@ -5,10 +5,10 @@
   <div class="cart-flyout__content">
     <nav class="cart-flyout__header">
       <div class="cart-flyout__back">
-        <button @click="closeCart" class="cart-flyout__back-button">{%- render 'icons' with 'x' as icon -%}</button>
+        <button @click="closeCart" class="cart-flyout__back-button" aria-label="{{ 'cart.ada.close_cart' | t }}">{%- render 'icons' with 'x' as icon -%}</button>
       </div>
       <div class="cart-flyout__title">
-        <a href="/cart" class="cart-flyout__basket">
+        <a href="/cart" class="cart-flyout__basket" aria-label="{{ 'cart.ada.cart_page' | t }}">
           <i class="cart-flyout__basket-icon">{%- render 'icons' with 'basket' as icon -%}</i>
           <i class="cart-flyout__basket-flame" v-if="displayCartCount" :data-count="displayCartCount">{%- render 'icons' with 'flame' as icon -%}</i>
         </a>

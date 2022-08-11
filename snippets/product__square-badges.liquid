@@ -1,0 +1,4 @@
+<div v-if="!inStock" class="badge badge--status badge--out-of-stock" v-cloak><span class="badge__name">{{ 'products.product_details.badges.out_of_stock' | t }}</span></div>
+<div v-else-if="previouslyOrderedDate" class="badge badge--status badge--previously-ordered" v-cloak><span class="badge__name" v-text="previouslyOrderedDate"></span></div>
+<div v-else-if="newProduct" class="badge badge--status badge--new-product"><span class="badge__name" v-cloak>{{ 'products.product_details.badges.new' | t }}</span></div>
+<div v-else-if="isOverstockPrice" class="badge badge--status badge--overstock-price" v-cloak><span class="badge__name">{{ 'products.product_details.badges.overstock_price' | t }}</span></div>

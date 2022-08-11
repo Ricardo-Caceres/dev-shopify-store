@@ -30,12 +30,10 @@
     "oos_recommendations_fallback_title": "We couldn't find anything similar, but you may enjoy these customer favorites",
     "oos_recommendations_fallback": "customer-favorites",
     "nosto_account_id": "shopify-7857307737",
+    "algolia_id": "BXPAJMX7R1",
+    "algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",
     "dev_algolia_prefix": "dev_",
-    "dev_algolia_id": "BXPAJMX7R1",
-    "dev_algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",
     "prod_algolia_prefix": "shopify_",
-    "prod_algolia_id": "BXPAJMX7R1",
-    "prod_algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",
     "klaviyo_company_id": "JbYAVp",
     "klaviyo_default_list_id": "L33exH",
     "klaviyo_trade_area_list_id": "LXDULg",
@@ -571,74 +569,6 @@
           "enable_top_view_menu": true
         }
       },
-      "1566313659684": {
-        "type": "shop_by",
-        "blocks": {
-          "1594923762659": {
-            "type": "category",
-            "settings": {
-              "title": "Res",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "angus-beef"
-            }
-          },
-          "1577105075911": {
-            "type": "category",
-            "settings": {
-              "title": "Pollo",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "chicken"
-            }
-          },
-          "82357e1e-22e4-4071-9a19-aa7af944d90d": {
-            "type": "category",
-            "settings": {
-              "title": "Pescado",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "fish"
-            }
-          },
-          "1566313667324": {
-            "type": "category",
-            "settings": {
-              "title": "Cerdo",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "pork"
-            }
-          },
-          "1566313766726": {
-            "type": "category",
-            "settings": {
-              "title": "Hamburguesas",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
-              "icon": "hamburger"
-            }
-          },
-          "1566313689489": {
-            "type": "category",
-            "settings": {
-              "title": "Platillos Listos",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/platillos-listos-2",
-              "icon": "pots"
-            }
-          }
-        },
-        "block_order": [
-          "1594923762659",
-          "1577105075911",
-          "82357e1e-22e4-4071-9a19-aa7af944d90d",
-          "1566313667324",
-          "1566313766726",
-          "1566313689489"
-        ],
-        "settings": {}
-      },
       "1573248649503": {
         "type": "featured_collection",
         "settings": {
@@ -705,8 +635,6 @@
         ],
         "settings": {
           "critical": false,
-          "background_image": "shopify:\/\/shop_images\/pbanner_parrillda_Mesa_de_trabajo_1.png",
-          "background_image_mb": "shopify:\/\/shop_images\/banner-usmeat-movil.jpg",
           "background_color": "#ffffff",
           "section_height": "custom",
           "section_height_custom": 575,
@@ -911,8 +839,6 @@
           "1635423521e5032c00-0": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/15na_Hamburguesas_Desk.png",
-              "background_image_mb": "shopify:\/\/shop_images\/15na_Hamburguesas_Movil.png",
               "background_color": "rgba(0,0,0,0)",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -949,8 +875,6 @@
           "1635423521e5032c00-2": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/banner-web-500-foxpad_36c4c813-2ec0-4a7c-b3eb-2d64291e5c9c.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/banner-mobile-500-foxpad_f641ebb7-d840-419b-8bfd-cc72f7458698.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -987,8 +911,6 @@
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/banner-resasado-desk_03e17df1-fb5f-435c-91df-b05e980e7c4d.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/banner-resasado-movil_f152b380-0763-4a2e-a669-34667d9db48c.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1373,10 +1295,57 @@
           "button_icon": "none",
           "product_limit": 12
         }
+      },
+      "shop_by": {
+        "type": "shop_by",
+        "blocks": {
+          "7b418e02-6da6-424e-8d3f-482ee4f6b36d": {
+            "type": "category",
+            "settings": {
+              "title": "Res",
+              "title_short": "Res",
+              "link": "shopify:\/\/collections\/carne-de-res",
+              "icon": "angus-beef"
+            }
+          },
+          "daa02372-666d-4e7c-8c3e-5861b2d2e5ed": {
+            "type": "category",
+            "settings": {
+              "title": "Pollo",
+              "title_short": "Pollo",
+              "link": "shopify:\/\/collections\/aves",
+              "icon": "chicken"
+            }
+          },
+          "5b241811-d669-4e47-99fb-5cd5e4ab5d6b": {
+            "type": "category",
+            "settings": {
+              "title": "Pescado",
+              "title_short": "Pescado",
+              "link": "shopify:\/\/collections\/pescados-y-mariscos",
+              "icon": "fish"
+            }
+          },
+          "f8fa1790-9a9b-4fb4-a56a-f148f031045e": {
+            "type": "category",
+            "settings": {
+              "title": "Cerdo",
+              "title_short": "Cerdo",
+              "link": "shopify:\/\/collections\/carne-de-cerdo",
+              "icon": "pork"
+            }
+          }
+        },
+        "block_order": [
+          "7b418e02-6da6-424e-8d3f-482ee4f6b36d",
+          "daa02372-666d-4e7c-8c3e-5861b2d2e5ed",
+          "5b241811-d669-4e47-99fb-5cd5e4ab5d6b",
+          "f8fa1790-9a9b-4fb4-a56a-f148f031045e"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": [
-      "1566313659684",
       "1635423521e5032c00",
       "1573248649503",
       "1610045624864fa348",

@@ -61,16 +61,16 @@
       checkout: {
         validation: {
           unavailable: "{{ 'checkout.validation.unavailable' | t }}",
-          removal: {{ 'checkout.validation.removal' | t | json }},
           pickup: {
             ineligible: {{ 'checkout.validation.pickup.ineligible' | t | json }},
+            removal: {{ 'checkout.validation.pickup.removal' | t | json }},
             deliver: {{ 'checkout.validation.pickup.deliver' | t | json }},
-            warning: {{ 'checkout.validation.pickup.warning' | t | json }},
             remove: {{ 'checkout.validation.pickup.remove' | t | json }},
             store: {{ 'checkout.validation.pickup.store' | t | json }}
           },
           delivery: {
             ineligible: {{ 'checkout.validation.delivery.ineligible' | t | json }},
+            removal: {{ 'checkout.validation.delivery.removal' | t | json }},
             remove: {{ 'checkout.validation.delivery.remove' | t | json }},
             zipcode: {{ 'checkout.validation.delivery.zipcode' | t | json }}
           }
@@ -202,12 +202,12 @@
           {{ settings.subscription_product_yearly_dev | json }}
         ],
       {%- else -%}
-        storefront_api_access_token: {{ settings.storefront_api_access_token_prod | json }},
-        subscription_product_monthly: {{ settings.subscription_product_monthly_prod | json }},
-        subscription_product_yearly: {{ settings.subscription_product_yearly_prod | json }},
+        storefront_api_access_token: {{ settings.storefront_api_access_token_dev | json }},
+        subscription_product_monthly: {{ settings.subscription_product_monthly_dev | json }},
+        subscription_product_yearly: {{ settings.subscription_product_yearly_dev | json }},
         subscriptionProducts: [
-          {{ settings.subscription_product_monthly_prod | json }},
-          {{ settings.subscription_product_yearly_prod | json }}
+          {{ settings.subscription_product_monthly_dev | json }},
+          {{ settings.subscription_product_yearly_dev | json }}
         ],
     {%- endcase -%}
   };
