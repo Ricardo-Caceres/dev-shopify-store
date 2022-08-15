@@ -22,6 +22,7 @@
     "products_page_size": 28,
     "results_page_size": 28,
     "articles_page_size": 12,
+    "new_products_badge_expiration_days": 30,
     "comments_page_size": 12,
     "addresses_page_size": 12,
     "orders_page_size": 12,

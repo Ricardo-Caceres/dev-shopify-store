@@ -181,6 +181,21 @@
     ]
   },
   {
+    "name": "Products",
+    "settings": [
+      {
+        "type": "range",
+        "id": "new_products_badge_expiration_days",
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "label": "New Products Badge Expires within",
+        "info": "Calculated in Days",
+        "default": 30
+      }
+    ]
+  },
+  {
     "name": "Pagination",
     "settings": [
       {
