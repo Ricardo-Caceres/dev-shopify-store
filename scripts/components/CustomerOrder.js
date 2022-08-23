@@ -122,6 +122,7 @@ export default {
             price_per_unit: pricePerUnit,
             final_price: price,
             properties,
+            product_set: productSet,
           } = cartLineItem;
 
           const { _price: propertyPrice } = properties || {};
@@ -136,6 +137,7 @@ export default {
             net_weight: netWeight,
             weight_unit: weightUnit,
             price_per_unit: pricePerUnit === null ? undefined : pricePerUnit,
+            product_set: productSet,
           });
 
           const toastEvent = new CustomEvent('toast-success', {
