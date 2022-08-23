@@ -14,13 +14,19 @@
     }
   }
 
+  &--flex {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
   &__background-image {
     display: block;
   }
 
   &__content {
-    &--margin {
-      margin: rem(50px 0);
+    &--absolute {
+      position: absolute;
     }
   }
 }

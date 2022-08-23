@@ -272,7 +272,7 @@
           "type": "checkbox",
           "id": "whole_image",
           "label": "Show whole image",
-          "info": "If checked, entire image will be shown rather than being partially hidden as background image"
+          "info": "If checked, entire image will be shown at all times rather than being partially hidden as background image. Avoid checking if 'Use custom height' is checked."
         },
         {
           "type": "select",
@@ -347,7 +347,8 @@
          "type": "checkbox",
          "id": "user_height",
          "label": "Use custom height",
-         "default": false
+         "default": false,
+         "info": "Avoid checking if 'Show whole image' is checked"
        }
       ]
     }

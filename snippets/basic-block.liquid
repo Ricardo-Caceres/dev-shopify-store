@@ -1,4 +1,4 @@
-<section {% if block.settings.user_height == true %} style="height: {{block.settings.section_height}}px;" {% endif %} class="{% if block.settings.whole_image == false %} section {% endif %} js-scroll-reveal {% if block.settings.light %} section--light{% endif %}">
+<section {% if block.settings.user_height == true %} style="height: {{block.settings.section_height}}px;" {% endif %} class="{% if block.settings.whole_image %} section--flex {% else %} section {% endif %} js-scroll-reveal {% if block.settings.light %} section--light{% endif %}">
   {% if block.settings.whole_image %}
 
     {% if block.settings.background_image %}
@@ -25,7 +25,7 @@
   {% endif %}
 
   {% if block.settings.title != blank or block.settings.button_link %}
-    <div class="section__content {% if block.settings.whole_image %} section__content--margin {% endif %} ">
+    <div class="section__content {% if block.settings.whole_image %} section__content--absolute {% endif %} ">
       <h2 class="section__title section__title--{{ block.settings.style }}">{{ block.settings.title }}</h2>
 
       {%- if block.settings.button_link and block.settings.button_text != blank -%}
