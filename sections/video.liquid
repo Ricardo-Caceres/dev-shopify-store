@@ -1,0 +1,157 @@
+{%- if section.settings.video -%}
+  {%- liquid
+    if section.settings.video.type == 'youtube'
+      assign video_embed = section.settings.video.id | prepend: 'https://www.youtube.com/embed/' | append: '?rel=0'
+    elsif section.settings.video.type == 'vimeo'
+      assign video_embed = section.settings.video.id | prepend: 'https://player.vimeo.com/video/'
+    endif
+
+    assign section_style = section.settings.title_color | append: ';' | prepend: '--title-color:'
+    assign section_style = section.settings.button_text_color | append: ';' | prepend: '--button-color:' | prepend: section_style
+    assign section_style = section.settings.button_background_color | append: ';' | prepend: '--button-background:' | prepend: section_style
+    assign section_style = section.settings.content_horizontal_alignment | append: ';' | prepend: '--horizontal-alignment:' | prepend: section_style
+    assign section_style = section.settings.content_vertical_alignment | append: ';' | prepend: '--vertical-alignment:' | prepend: section_style
+
+    if section.settings.cover_image != blank
+      assign cover_image = section.settings.cover_image | image_url: width: 700 | prepend: "--cover-image-mobile:url(" | append: ");"
+      assign cover_image = section.settings.cover_image | image_url: width: 1400 | prepend: "--cover-image-tablet:url(" | append: ");" | prepend: cover_image
+      assign cover_image = section.settings.cover_image | image_url: width: 2800 | prepend: "--cover-image-desktop:url(" | append: ");" | prepend: cover_image
+    endif
+  -%}
+
+  {%- capture video_content -%}
+    <div class="video-block__wrapper">
+      <div class="video-block__content">
+        {%- if section.settings.video_title != blank -%}
+          <h2 class="video-block__title">{{ section.settings.video_title }}</h2>
+        {%- endif -%}
+        <button @click="openModal" class="action video-block__button">
+          {{ section.settings.button_title | default: "Play" }}
+          {%- if section.settings.button_icon == true -%}
+            {%- render 'icons' with 'play' as icon -%}
+          {%- endif-%}
+        </button>
+      </div>
+    </div>
+  {%- endcapture -%}
+
+  <div class="video-block" style="{{ section_style }}" data-vue="video">
+    {%- if section.settings.cover_image != blank -%}
+      <div class="video-block__container" style="{{ cover_image }}">
+        {{ video_content }}
+      </div>
+    {%- else -%}
+      {{ video_content }}
+    {%- endif -%}
+
+    <modal
+      :can-close="true"
+      :bg-close="true"
+      v-cloak
+      class="video-modal"
+      v-model="isVideoModalOpen"
+    >
+      <div class="video-modal__container">
+        <iframe v-if="isVideoModalOpen" src="{{ video_embed }}" class="video-modal__video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" title="{{ section.settings.button_title }}" allowfullscreen></iframe>
+      </div>
+    </modal>
+  </div>
+{%- endif -%}
+
+{% schema %}
+  {
+    "name": "Video",
+    "settings": [
+      {
+        "type": "video_url",
+        "id": "video",
+        "label": "Video URL",
+        "accept": [
+          "youtube",
+          "vimeo"
+        ]
+      },
+      {
+        "type": "image_picker",
+        "id": "cover_image",
+        "label": "Video Cover Image"
+      },
+      {
+        "type": "text",
+        "id": "video_title",
+        "label": "Video Title"
+      },
+      {
+        "type": "color",
+        "id": "title_color",
+        "label": "Title Color",
+        "default": "#000000"
+      },
+      {
+        "type": "text",
+        "id": "button_title",
+        "label": "Button Text"
+      },
+      {
+        "type": "checkbox",
+        "label": "Show Video Icon in Button",
+        "id": "button_icon",
+        "default": false
+      },
+      {
+        "type": "color",
+        "id": "button_text_color",
+        "label": "Button Text Color",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "button_background_color",
+        "label": "Button Background Color",
+        "default": "#000000"
+      },
+      {
+        "type": "select",
+        "id": "content_horizontal_alignment",
+        "label": "Content Horizontal Alignment",
+        "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },{
+              "value": "center",
+              "label": "Center"
+            }, {
+              "value": "right",
+              "label": "Right"
+            }
+        ],
+        "default": "left"
+      },
+      {
+        "type": "select",
+        "id": "content_vertical_alignment",
+        "label": "Content Vertical Alignment",
+        "options": [
+            {
+              "value": "start",
+              "label": "Top"
+            },{
+              "value": "center",
+              "label": "Center"
+            }, {
+              "value": "flex-end",
+              "label": "Bottom"
+            }
+        ],
+        "default": "start"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Video",
+        "category": "Sections"
+      }
+    ]
+  }
+  {% endschema %}
