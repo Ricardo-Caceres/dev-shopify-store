@@ -75,7 +75,7 @@ assign recipes_title = 'products.product.accordion.recipes_title' | t
   <span class="product-accordion__subtitle">{{ 'products.product.accordion.nutrition_subtitle' | t }}</span>
   {{ wildfox_product_fields['ingredients'] }}
   {%- if nutritional_table -%}
-    <button @click="openNutritionModal" class="product-accordion__nutrition-modal-open" tabindex="0"><i class="attributes__icon">
+    <button @click="openNutritionModal" class="product-accordion__button" tabindex="0"><i class="attributes__icon">
       {% render 'icons' with 'table' as icon %}
     </i>{{ 'products.product.accordion.view_table' | t }}</button>
   {%- endif -%}

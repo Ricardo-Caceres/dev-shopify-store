@@ -22,3 +22,8 @@ $color-success--light: #ccffcc;
 $modal-overlay: rgba(0, 0, 0, 0.5);
 $modal-overlay-white: rgba(255, 255, 255, 0.5);
 $modal-overlay-prime: rgba(61, 57, 53, 0.6);
+
+// Gradients
+$gradient-button: linear-gradient(180deg, #a38c71 0%, #8f7b64 6.25%, #685642 100%);
+$gradient-button--dark: linear-gradient(180deg, #64615d 0%, #3d3935 6.25%, #181818 100%);
+$gradient-button--white: linear-gradient(180deg, darken($color-secondary, 5%), $color-secondary 10.42%, darken($color-secondary, 10%) 97.4%);
