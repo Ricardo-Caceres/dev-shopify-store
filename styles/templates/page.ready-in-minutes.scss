@@ -19,7 +19,7 @@
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  grid-template-columns: repeat(auto-fill, minmax(25em, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(35em, 1fr));
 }
 
 .grid-container .column {
@@ -32,7 +32,7 @@
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(25em, 1fr));
 }
 
 .column {
@@ -83,6 +83,18 @@
 
 .img-mobile {
   display: none;
+}
+
+@media only screen and (max-width: 93.75rem) {
+  .wrapper .grid-container { grid-template-columns: repeat(auto-fill, minmax(20em, 1fr)); }
+}
+
+@media only screen and (max-width: 75rem) {
+  .wrapper .grid-container { grid-template-columns: repeat(auto-fill, minmax(18em, 1fr)); }
+}
+
+@media only screen and (max-width: 70rem) {
+  .wrapper-full .grid-container { grid-template-columns: repeat(auto-fill, minmax(25em, 1fr)); }
 }
 
 @media only screen and (max-width: 50rem) {
