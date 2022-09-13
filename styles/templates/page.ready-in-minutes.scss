@@ -1,0 +1,152 @@
+@import '../common';
+@import '../sections/basic';
+@import '../ui/sections';
+@import '../components/anchor-menu';
+@import '../snippets/basic-block';
+
+.wrapper {
+  width: 80%;
+  margin: 0 auto;
+}
+
+.wrapper-full {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.wrapper-full .grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+
+.grid-container .column {
+  padding-top: 2.187rem;
+  padding-bottom: 2.187rem;
+}
+
+.wrapper .grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.column {
+  padding-top: 2.187rem;
+  padding-bottom: 2.187rem;
+}
+
+.img-columns {
+  max-width: 50%;
+}
+
+.title {
+  text-align: center;
+}
+
+.text {
+  text-align: justify;
+}
+
+.featured {
+  grid-column: span 3;
+}
+
+.box {
+  padding: 1.562rem;
+  text-align: center;
+}
+
+.center {
+  text-align: center;
+}
+
+.full-width {
+  width: 100% !important;
+  overflow: hidden;
+}
+
+.text-right {
+  padding: 20px;
+}
+
+.center-v {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.img-mobile {
+  display: none;
+}
+
+@media only screen and (max-width: 33.94rem) {
+  .img-right {
+    display: none;
+  }
+
+  .img-mobile {
+    display: flex;
+  }
+}
+
+.line {
+  margin: 0;
+  border: solid 0.125rem #d14125;
+}
+
+
+/******* Styles Modal *******/
+.img-video {
+  cursor: pointer;
+}
+
+.popup-wrap {
+  z-index: 1000;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+}
+
+.popup {
+  position: relative;
+  width: 35rem;
+  height: 19.69rem;
+  background-color: rgba(0, 0, 0, 1);
+  margin: 6.25rem auto;
+}
+
+.popup img { width: 100%; height: 100%; }
+
+.btn-close {
+  position: absolute;
+  background-color: $color-secondary;
+  top: -0.63rem;
+  right: -0.63rem;
+  width: 1.562rem;
+  height: 1.562rem;
+  text-align: center;
+  line-height: 1.38rem;
+  cursor: pointer;
+  transition: all 0.5s ease;
+  border-radius: 50%;
+}
+
+.btn-close:hover {
+  transform: rotate(360deg);
+}
+
+.full-line {
+  content: '';
+  position: absolute;
+  right: 0;
+  display: block;
+  margin: 0;
+  max-width: 100%;
+  width: 100%;
+  border: 0.125rem solid $color-quaternary;
+}
+
+.section__heading--hero { color: $color-secondary; }

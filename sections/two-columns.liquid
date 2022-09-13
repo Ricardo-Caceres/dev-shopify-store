@@ -1,0 +1,63 @@
+<div class="wrapper-full">
+	<h2 class="center">{{ section.settings.title }}</h2>
+	{% for block in section.blocks %}
+		<div class="grid-container">
+			<div class="{% if block.settings.totheright %}img-mobile {% else %} img-left {% endif %}center-v">
+				<img class="full-width" src="{{ block.settings.background_image | img_url: '1920x' }}" alt="meatmemob{{ block.id }}">
+			</div>
+			<div class="text-right center-v">
+				<div>
+				<h3 class="center">{{ block.settings.title }}</h3>
+				<p class="text">{{ block.settings.paragraph }}</p>
+				</div>
+			</div>
+			{% if block.settings.totheright %}
+				<div class="img-right center-v">
+					<img class="full-width" src="{{ block.settings.background_image | img_url: '1920x' }}" alt="meatmedesk{{block.id}}">
+				</div>
+			{% endif %}
+		</div>
+	{% endfor %}
+</div>
+
+{% schema %}
+  {
+    "name": "Two columns-text & image",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Titulo de la seccion"
+      }
+    ],
+    "blocks": [
+      {
+				"type": "twocolumns-block",
+        "name": "two columns block",
+        "settings": [
+					{
+							"type": "text",
+							"id": "title",
+							"label": "Titulo"
+						},
+						{
+							"type": "text",
+							"id": "paragraph",
+							"label": "Texto seccion"
+						},
+						{
+							"type": "image_picker",
+							"id": "background_image",
+							"label": "Imagen"
+						},
+						{
+							"type": "checkbox",
+							"id": "totheright",
+							"label": "Imagen a la derecha",
+							"default": true
+						}
+        ]
+      }
+    ]
+  }
+{% endschema %}
