@@ -16,7 +16,10 @@
 
 .wrapper-full .grid-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fill, minmax(25em, 1fr));
 }
 
 .grid-container .column {
@@ -26,7 +29,10 @@
 
 .wrapper .grid-container {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  grid-template-columns: repeat(auto-fill, minmax(15em, 1fr));
 }
 
 .column {
@@ -53,6 +59,7 @@
 .box {
   padding: 1.562rem;
   text-align: center;
+  align-self: center;
 }
 
 .center {
@@ -78,7 +85,7 @@
   display: none;
 }
 
-@media only screen and (max-width: 33.94rem) {
+@media only screen and (max-width: 50rem) {
   .img-right {
     display: none;
   }

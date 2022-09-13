@@ -2,7 +2,11 @@
 	<h2 class="center">{{ section.settings.title }}</h2>
 	{% for block in section.blocks %}
 		<div class="grid-container">
-			<div class="{% if block.settings.totheright %}img-mobile {% else %} img-left {% endif %}center-v">
+		{% if block.settings.totheright %}
+			<div class="img-mobile center-v">
+		{% else %}
+			<div class="img-left center-v">
+		{% endif %}
 				<img class="full-width" src="{{ block.settings.background_image | img_url: '1920x' }}" alt="meatmemob{{ block.id }}">
 			</div>
 			<div class="text-right center-v">
