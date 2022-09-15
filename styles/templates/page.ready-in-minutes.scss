@@ -19,7 +19,7 @@
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
-  grid-template-columns: repeat(auto-fill, minmax(35em, 1fr));
+  grid-template-columns: 1fr 1fr;
 }
 
 .grid-container .column {
@@ -109,7 +109,7 @@
 
 .line {
   margin: 0;
-  border: solid 0.125rem #d14125;
+  border: solid 0.125rem $color-quaternary;
 }
 
 
