@@ -28,8 +28,8 @@
     "orders_page_size": 12,
     "collection_navigation": "collection-navigation",
     "oos_recommendations_to_show": 6,
-    "oos_recommendations_fallback_title": "We couldn't find anything similar, but you may enjoy these customer favorites",
-    "oos_recommendations_fallback": "customer-favorites",
+    "oos_recommendations_fallback_title": "Lo más vendido",
+    "oos_recommendations_fallback": "alitas-y-botanas",
     "nosto_account_id": "shopify-7857307737",
     "algolia_id": "BXPAJMX7R1",
     "algolia_key": "4f9f2bc12d11216e691d44bb70c24c65",
@@ -40,15 +40,15 @@
     "klaviyo_trade_area_list_id": "LXDULg",
     "yotpo_app_key": "JFUcOzpzWT57kptH4XGwiYWt112oGxZcMfV8kbP6",
     "announcement_bar": true,
-    "announcement_text_logged_in_left": "<p>Aceptamos pagos con vales de despensa electrónicos (con chip) <\/p>",
+    "announcement_text_logged_in_left": "<p>Por la lluvia los pedidos pueden sufrir retrasos<\/p>",
     "announcement_text_logged_in_right": "",
-    "announcement_text_logged_out_left": "<p>Únete al equipo meatme <a href=\"https:\/\/meatme.viterbit.site\/?utm_source=bolsa-de-trabajo-rh&utm_medium=bolsa-de-trabajo-rh&utm_campaign=bolsa-de-trabajo-rh&utm_content=bolsa-de-trabajo-rh\" target=\"_blank\" title=\"https:\/\/meatme.viterbit.site\/?utm_source=bolsa-de-trabajo-rh&utm_medium=bolsa-de-trabajo-rh&utm_campaign=bolsa-de-trabajo-rh&utm_content=bolsa-de-trabajo-rh\">aquí<\/a>.<\/p>",
+    "announcement_text_logged_out_left": "<p>Por la lluvia los pedidos pueden sufrir retrasos<\/p>",
     "announcement_text_logged_out_right": "",
     "announcement_bg_color": "#d14124",
     "shipping_price": "9.95",
-    "min_order_local": 35,
-    "min_order_ground": 50,
-    "min_order_air": 50,
+    "min_order_local": 250,
+    "min_order_ground": 250,
+    "min_order_air": 250,
     "google_map_api_key": "AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc",
     "contact_url": "shopify:\/\/pages\/faq",
     "subscription_product_monthly_prod": "wild-fork-unlimited-membership-monthly",
@@ -570,6 +570,111 @@
           "enable_top_view_menu": true
         }
       },
+      "1566313659684": {
+        "type": "shop_by",
+        "blocks": {
+          "4629abe7-93fd-4406-9934-f3229c8a40e6": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "Papás",
+              "title_short": "Papás",
+              "link": "shopify:\/\/collections\/dia-del-padre",
+              "icon": "barbecue"
+            }
+          },
+          "cdc8c6cc-5e0d-4592-b579-d434e3bcf6d6": {
+            "type": "category",
+            "settings": {
+              "title": "Kits",
+              "title_short": "Kits",
+              "link": "shopify:\/\/collections\/kits",
+              "icon": "cart"
+            }
+          },
+          "1594923762659": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "Res",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "angus-beef"
+            }
+          },
+          "1577105075911": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "Pollo",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "chicken"
+            }
+          },
+          "82357e1e-22e4-4071-9a19-aa7af944d90d": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "Pescado",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "fish"
+            }
+          },
+          "1566313667324": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "Cerdo",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
+              "icon": "pork"
+            }
+          },
+          "1566313766726": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "Hamburguesas",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
+              "icon": "hamburger"
+            }
+          },
+          "1566313689489": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "Platillos Listos",
+              "title_short": "",
+              "link": "https:\/\/meatme.mx\/collections\/platillos-listos-2",
+              "icon": "pots"
+            }
+          },
+          "bc5bc770-c2c2-4008-a2ab-7777f2aad653": {
+            "type": "category",
+            "settings": {
+              "title": "Lo Nuevo",
+              "title_short": "Lo Nuevo",
+              "link": "shopify:\/\/collections\/nuevos-lanzamientos",
+              "icon": "award"
+            }
+          }
+        },
+        "block_order": [
+          "4629abe7-93fd-4406-9934-f3229c8a40e6",
+          "cdc8c6cc-5e0d-4592-b579-d434e3bcf6d6",
+          "1594923762659",
+          "1577105075911",
+          "82357e1e-22e4-4071-9a19-aa7af944d90d",
+          "1566313667324",
+          "1566313766726",
+          "1566313689489",
+          "bc5bc770-c2c2-4008-a2ab-7777f2aad653"
+        ],
+        "settings": {}
+      },
       "1573248649503": {
         "type": "featured_collection",
         "settings": {
@@ -577,52 +682,51 @@
           "popout": false,
           "parallax": false,
           "light": false,
-          "icon": "leaf",
+          "icon": "none",
           "icon_size": 36,
-          "heading": "Suave, delicioso y a un gran precio",
-          "featured_collection": "salmon",
-          "button_text": "Compra Salmón",
-          "button_link": "https:\/\/meatme.mx\/collections\/salmon",
-          "button_style": "secondary",
-          "button_icon": "leaf",
+          "heading": "¿Antojo de Bistecs?",
+          "featured_collection": "bistecs",
+          "button_text": "Comprar",
+          "button_link": "shopify:\/\/collections\/bistecs",
+          "button_style": "primary",
+          "button_icon": "none",
           "product_limit": 12
         }
       },
       "1599858266362": {
         "type": "featured_collection",
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "popout": false,
           "parallax": false,
           "light": false,
-          "icon": "chef",
+          "icon": "none",
           "icon_size": 36,
-          "heading": "Lo mejor de mar a tu mesa",
-          "featured_collection": "pescados-y-mariscos",
-          "button_text": "Compra Pescados y Mariscos",
-          "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
-          "button_style": "secondary",
-          "button_icon": "chef",
+          "heading": "Camarones para la Parrilla",
+          "featured_collection": "camarones-parrilla",
+          "button_text": "Comprar Camarones",
+          "button_link": "shopify:\/\/collections\/camarones-parrilla",
+          "button_style": "primary",
+          "button_icon": "none",
           "product_limit": 15
         }
       },
       "1517274513025": {
         "type": "basic",
-        "disabled": true,
         "blocks": {
           "1517274513025-0": {
             "type": "heading",
             "settings": {
-              "heading": "",
+              "heading": "¿Buscas algo nutritivo? Prueba nuestro Salmón",
               "style": "hero-title"
             }
           },
           "1517275722048": {
             "type": "button",
-            "disabled": true,
             "settings": {
               "button_text": "comprar",
-              "button_link": "shopify:\/\/collections\/us-meat",
+              "button_link": "shopify:\/\/collections\/salmon",
               "button_style": "primary",
               "button_inline": true,
               "button_icon": "none",
@@ -636,6 +740,8 @@
         ],
         "settings": {
           "critical": false,
+          "background_image": "shopify:\/\/shop_images\/Salmon_Desk.png",
+          "background_image_mb": "shopify:\/\/shop_images\/Salmon_Movil.png",
           "background_color": "#ffffff",
           "section_height": "custom",
           "section_height_custom": 575,
@@ -653,11 +759,12 @@
       },
       "1610045624864fa348": {
         "type": "product_suggestions",
+        "disabled": true,
         "settings": {
           "nosto_enabled": true,
           "placement_id": "frontpage-nosto-1",
           "suggestions_collection": "",
-          "title": "Nuevos Productos",
+          "title": "Carne de Res para tu semana",
           "more_suggestions_text": "",
           "more_suggestions_url": "",
           "more_suggestions_url_text": "",
@@ -667,6 +774,7 @@
       },
       "16100456351f54b32a": {
         "type": "product_suggestions",
+        "disabled": true,
         "settings": {
           "nosto_enabled": true,
           "placement_id": "frontpage-nosto-3",
@@ -819,27 +927,395 @@
           "popout": false,
           "parallax": false,
           "light": false,
-          "icon": "cart",
+          "icon": "none",
           "icon_size": 36,
-          "heading": "Prepara tus comidas de la semana",
-          "featured_collection": "res-dia-a-dia",
-          "button_text": "Compra Res Día a Día",
-          "button_link": "shopify:\/\/collections\/res-dia-a-dia",
-          "button_style": "secondary",
-          "button_icon": "account",
+          "heading": "Pollito para tu Semana",
+          "featured_collection": "aves",
+          "button_text": "Comprar",
+          "button_link": "shopify:\/\/collections\/aves",
+          "button_style": "primary",
+          "button_icon": "none",
           "product_limit": 12
         }
       },
       "collection__promo-tiles": {
         "type": "collection__promo-tiles",
+        "blocks": {
+          "58a491d3-ee03-4a2d-aa83-d03e82a41189": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "bistecs",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0.3,
+              "text_color": "#ffffff",
+              "tile_position": 5,
+              "tile_title": "Los mejores acompañamientos para tu asado",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Meat-Me-Dia-5-QUESO-PROVOLONE-CON-TOMATE-A-LA-CAZUELA_0223-F.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Meat-Me-Dia-5-QUESO-PROVOLONE-CON-TOMATE-A-LA-CAZUELA_0223-F.jpg",
+              "tile_link": "shopify:\/\/collections\/acompanamientos"
+            }
+          },
+          "e7af05af-1cf2-40af-85ea-3546406dbebb": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "pollo",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0.2,
+              "text_color": "#ffffff",
+              "tile_position": 8,
+              "tile_title": "Molidas y deshebradas, más opciones para tu comida",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Imagen3.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Imagen3.png",
+              "tile_link": "shopify:\/\/collections\/molidas-y-deshebradas"
+            }
+          },
+          "602f8fce-ef8b-4a6e-9a55-9e49b040d210": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "pescados",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0.3,
+              "text_color": "#ffffff",
+              "tile_position": 5,
+              "tile_title": "Deliciosas Guarniciones para tus comidas",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Imagen5.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Imagen5.png",
+              "tile_link": "shopify:\/\/collections\/guarniciones"
+            }
+          },
+          "33aac466-6590-4040-bd45-5b251d63f404": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "hamburguesas-100-musculo",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0.3,
+              "text_color": "#ffffff",
+              "tile_position": 5,
+              "tile_title": "¿Ya conoces nuestras botanas?",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Imagen6.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Imagen6.png",
+              "tile_link": "shopify:\/\/collections\/entradas-y-botanas"
+            }
+          },
+          "37f6bc2d-11ed-42bb-b2ed-319753cdbbb6": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "acompanamientos",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0.2,
+              "text_color": "#ffffff",
+              "tile_position": 5,
+              "tile_title": "¿Un Postrecito?",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Imagen7.png",
+              "tile_tablet_image": "shopify:\/\/shop_images\/Imagen7.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Imagen7.png",
+              "tile_link": "shopify:\/\/collections\/postres"
+            }
+          },
+          "c1da9ed9-836b-437c-b364-bbb603144db0": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "pollo",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#fafafa",
+              "tile_position": 1,
+              "tile_title": "¿Antojo de Res?",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/corte.jpg",
+              "tile_link": "https:\/\/meatme.mx\/collections\/top-sirloin"
+            }
+          },
+          "a885a7e1-788e-403c-96e7-13783806c72c": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 1,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_link": ""
+            }
+          },
+          "d155b8cd-da54-4565-a77e-c5450d4d4585": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "salmon",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0.2,
+              "text_color": "#fafafa",
+              "tile_position": 5,
+              "tile_title": "¿Un postre?",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Imagen7.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Imagen7.png",
+              "tile_link": "https:\/\/meatme.mx\/collections\/postres"
+            }
+          },
+          "79d8a5f4-14f8-42e9-bece-95a410c58527": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "pescados-y-mariscos",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0.3,
+              "text_color": "#FFFFFF",
+              "tile_position": 1,
+              "tile_title": "Complementa tu comida de la semana",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/80079-350-cowboy-res-prime-receta_980x1152_520x500_b9b931e5-b8b7-41bb-98c2-79e6fb6f2b28.webp",
+              "tile_mobile_image": "shopify:\/\/shop_images\/80079-350-cowboy-res-prime-receta_980x1152_520x500_b9b931e5-b8b7-41bb-98c2-79e6fb6f2b28.webp",
+              "tile_link": "https:\/\/meatme.mx\/collections\/res"
+            }
+          },
+          "a677c368-e475-4e82-ba66-0ce7c870d967": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "pescados-y-mariscos",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0.2,
+              "text_color": "#FFFFFF",
+              "tile_position": 13,
+              "tile_title": "¿Poco tiempo para cocinar?. Conoce nuestros platillos listos.",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/lasana.webp",
+              "tile_mobile_image": "shopify:\/\/shop_images\/lasana.webp",
+              "tile_link": "https:\/\/meatme.mx\/collections\/platillos-listos-2"
+            }
+          }
+        },
+        "block_order": [
+          "58a491d3-ee03-4a2d-aa83-d03e82a41189",
+          "e7af05af-1cf2-40af-85ea-3546406dbebb",
+          "602f8fce-ef8b-4a6e-9a55-9e49b040d210",
+          "33aac466-6590-4040-bd45-5b251d63f404",
+          "37f6bc2d-11ed-42bb-b2ed-319753cdbbb6",
+          "c1da9ed9-836b-437c-b364-bbb603144db0",
+          "a885a7e1-788e-403c-96e7-13783806c72c",
+          "d155b8cd-da54-4565-a77e-c5450d4d4585",
+          "79d8a5f4-14f8-42e9-bece-95a410c58527",
+          "a677c368-e475-4e82-ba66-0ce7c870d967"
+        ],
         "settings": {}
       },
       "1635423521e5032c00": {
         "type": "slideshow",
         "blocks": {
-          "1635423521e5032c00-0": {
+          "61782a08-261c-4ad0-89be-1f49a6034981": {
             "type": "slide",
             "settings": {
+              "background_image": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_de_Asado_Argentino_Cocido_0055_F1_desktop_opt_2127bad9-71bc-4f22-905a-083b0a57b3cc.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_de_Asado_Argentino_Cocido_0055_F1_desktop_opt_2127bad9-71bc-4f22-905a-083b0a57b3cc.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 100,
+              "horizontal_alignment_mb": 100,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "¿Carnita Asada? Encuentra aquí tus cortes",
+              "heading_mb": "¿Carnita Asada? Encuentra aquí tus cortes",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "hero-title",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/grandes-cortes-para-un-gran-asado",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "4e734047-2014-4ed6-8cdd-98a3917ea979": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/80565_COSTILLAS_DE_CERDO_CON_SALSA_BBQ_ESTILO_MEMPHIS_RECETA_banner-desk_f3e63400-1e9d-4544-9a2d-b3e6df769495.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/80565_COSTILLAS_DE_CERDO_CON_SALSA_BBQ_ESTILO_MEMPHIS_RECETA_banner-desk_f3e63400-1e9d-4544-9a2d-b3e6df769495.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 100,
+              "horizontal_alignment_mb": 100,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Costillitas para chuparse los dedos",
+              "heading_mb": "Costillitas para chuparse los dedos",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/costillas",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Hamburguesa_de_Picana_banner-desk_df5ee5cf-efc4-47a5-b573-93bda01dbdfa.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Hamburguesa_de_Picana_banner-desk_df5ee5cf-efc4-47a5-b573-93bda01dbdfa.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 100,
+              "horizontal_alignment_mb": 100,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "¿Ya probaste nuestras hamburguesas?",
+              "heading_mb": "¿Ya probaste nuestras hamburguesas?",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "title",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/hamburguesas-100-musculo",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "cbb3cfe2-be7e-4327-8331-b05a68cde055": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Kit_Hot_Dog_Desk.png",
+              "background_image_mb": "shopify:\/\/shop_images\/Kit_Hot_Dog_Movil.png",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/kits-hot-dog",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "1635423521e5032c00-0": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Kits_para_la_Semana_Desk.png",
+              "background_image_mb": "shopify:\/\/shop_images\/Kits_para_la_Semana_Movil.png",
               "background_color": "rgba(0,0,0,0)",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -864,7 +1340,7 @@
               "paragraph_style": "paragraph",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "https:\/\/meatme.mx\/collections\/kits-quincena-de-la-hamburguesa",
+              "button_link": "shopify:\/\/collections\/kits-para-la-semana-a-precio-especial",
               "button_color": "rgba(0,0,0,0)",
               "button_color_mb": "rgba(0,0,0,0)",
               "button_bg_color": "",
@@ -875,7 +1351,10 @@
           },
           "1635423521e5032c00-2": {
             "type": "slide",
+            "disabled": true,
             "settings": {
+              "background_image": "shopify:\/\/shop_images\/Banner_Kit_del_Dia_del_Padre_Bistec_Desk.png",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Kit_del_Dia_del_Padre_Bistec_Movil.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -900,7 +1379,7 @@
               "paragraph_style": "paragraph",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/proteina-para-la-semana-por-menos-de-500",
+              "button_link": "shopify:\/\/collections\/kits-dia-del-padre",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "",
@@ -909,63 +1388,39 @@
               "button_icon": "none"
             }
           },
-          "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
-            "type": "slide",
+          "369e9f21-5725-4c17-a7c7-9da503a4efdc": {
+            "type": "video",
+            "disabled": true,
             "settings": {
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 0,
-              "horizontal_alignment_mb": 0,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "title",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "paragraph",
-              "button_text": "Comprar",
-              "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/grandes-cortes-para-un-gran-asado",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "",
-              "button_bg_color_mb": "",
-              "button_style": "primary",
-              "button_icon": "none"
+              "video": "https:\/\/we.tl\/t-ibW7GaJCiH",
+              "video_mobile": "|https:\/\/we.tl\/t-ibW7GaJCiH"
             }
           }
         },
         "block_order": [
+          "61782a08-261c-4ad0-89be-1f49a6034981",
+          "4e734047-2014-4ed6-8cdd-98a3917ea979",
+          "e2c0ea9e-fff0-4137-8115-2a27dab77a55",
+          "cbb3cfe2-be7e-4327-8331-b05a68cde055",
           "1635423521e5032c00-0",
           "1635423521e5032c00-2",
-          "e2c0ea9e-fff0-4137-8115-2a27dab77a55"
+          "369e9f21-5725-4c17-a7c7-9da503a4efdc"
         ],
         "settings": {
           "background_color": "#ffffff",
           "background_size": "custom",
           "background_size_custom": 425,
-          "slider_arrows": false,
-          "light_arrow": false,
+          "slider_arrows": true,
+          "light_arrow": true,
           "slider_dots": true,
-          "autoplay": true,
+          "autoplay": false,
           "autoplay_speed": 5
         }
       },
       "header__logo": {
         "type": "header__logo",
         "settings": {
-          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/logoSVG_Mesa_de_trabajo_1.svg?v=1652824232"
+          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/MM_logo.svg?v=1651767251"
         }
       },
       "congelado-header": {
@@ -1178,7 +1633,7 @@
               "map_side": "left",
               "heading": "Disfruta de los beneficios de nuestro programa de lealtad",
               "subtitle": "",
-              "paragraph": "Envíos gratis, historial de tus compras, contenido exclusivo y mucho más.",
+              "paragraph": "Envíos con costo preferencial, historial de tus compras, contenido exclusivo y mucho más.",
               "button_text": "Regístrate aquí",
               "button_link": "shopify:\/\/pages\/mymeatme",
               "button_style": "primary"
@@ -1282,78 +1737,76 @@
       "featured_collection": {
         "type": "featured_collection",
         "settings": {
-          "background_color": "#fff",
+          "background_color": "#ffffff",
           "popout": false,
           "parallax": false,
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "Bacon Ipsum",
-          "featured_collection": "",
-          "button_text": "Bacon Ipsum",
-          "button_link": "",
+          "heading": "Los Mejores Cortes",
+          "featured_collection": "grandes-cortes-para-un-gran-asado",
+          "button_text": "Comprar",
+          "button_link": "shopify:\/\/collections\/grandes-cortes-para-un-gran-asado",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
         }
       },
-      "shop_by": {
-        "type": "shop_by",
-        "blocks": {
-          "7b418e02-6da6-424e-8d3f-482ee4f6b36d": {
-            "type": "category",
-            "settings": {
-              "title": "Res",
-              "title_short": "Res",
-              "link": "shopify:\/\/collections\/carne-de-res",
-              "icon": "angus-beef"
-            }
-          },
-          "daa02372-666d-4e7c-8c3e-5861b2d2e5ed": {
-            "type": "category",
-            "settings": {
-              "title": "Pollo",
-              "title_short": "Pollo",
-              "link": "shopify:\/\/collections\/aves",
-              "icon": "chicken"
-            }
-          },
-          "5b241811-d669-4e47-99fb-5cd5e4ab5d6b": {
-            "type": "category",
-            "settings": {
-              "title": "Pescado",
-              "title_short": "Pescado",
-              "link": "shopify:\/\/collections\/pescados-y-mariscos",
-              "icon": "fish"
-            }
-          },
-          "f8fa1790-9a9b-4fb4-a56a-f148f031045e": {
-            "type": "category",
-            "settings": {
-              "title": "Cerdo",
-              "title_short": "Cerdo",
-              "link": "shopify:\/\/collections\/carne-de-cerdo",
-              "icon": "pork"
-            }
-          }
-        },
-        "block_order": [
-          "7b418e02-6da6-424e-8d3f-482ee4f6b36d",
-          "daa02372-666d-4e7c-8c3e-5861b2d2e5ed",
-          "5b241811-d669-4e47-99fb-5cd5e4ab5d6b",
-          "f8fa1790-9a9b-4fb4-a56a-f148f031045e"
-        ],
-        "settings": {}
+      "16533227078f590990": {
+        "type": "featured_collection",
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "Del Mar a tu Mesa",
+          "featured_collection": "pescados-y-mariscos",
+          "button_text": "Comprar",
+          "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
+          "button_style": "primary",
+          "button_icon": "none",
+          "product_limit": 12
+        }
+      },
+      "165339891375040c94": {
+        "type": "featured_collection",
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "Carne de Cerdo para tus Recetas",
+          "featured_collection": "cerdo-1",
+          "button_text": "Comprar",
+          "button_link": "shopify:\/\/collections\/cerdo-1",
+          "button_style": "primary",
+          "button_icon": "none",
+          "product_limit": 6
+        }
+      },
+      "banner-blog": {
+        "type": "banner-blog",
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/banner-parrillometro.jpg",
+          "heading": "La manera más fácil de saber cuánta carne comprar para el asado*",
+          "subtitle": ""
+        }
       }
     },
     "content_for_index": [
       "1635423521e5032c00",
-      "1573248649503",
       "1610045624864fa348",
-      "1623340090d510617f",
-      "16100456351f54b32a",
       "1599858266362",
-      "1517274513025"
+      "1573248649503",
+      "16533227078f590990",
+      "1517274513025",
+      "1623340090d510617f",
+      "165339891375040c94",
+      "16100456351f54b32a"
     ]
   }
 }
