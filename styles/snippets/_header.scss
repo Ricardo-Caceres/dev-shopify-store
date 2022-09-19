@@ -141,6 +141,7 @@
     display: grid;
     height: 1.5625rem;
     width: 1.5625rem;
+    stroke: $color-primary;
 
     @include mq($from: laptop) {
       display: none;
