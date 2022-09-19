@@ -41,9 +41,9 @@
     "klaviyo_trade_area_list_id": "LXDULg",
     "yotpo_app_key": "JFUcOzpzWT57kptH4XGwiYWt112oGxZcMfV8kbP6",
     "announcement_bar": true,
-    "announcement_text_logged_in_left": "<p>Por la lluvia los pedidos pueden sufrir retrasos<\/p>",
+    "announcement_text_logged_in_left": "<p><strong>También pide por WhatsApp al 55 3233 4880<\/strong><\/p>",
     "announcement_text_logged_in_right": "",
-    "announcement_text_logged_out_left": "<p>Por la lluvia los pedidos pueden sufrir retrasos<\/p>",
+    "announcement_text_logged_out_left": "<p><strong>También pide por WhatsApp al 55 3233 4880<\/strong><\/p>",
     "announcement_text_logged_out_right": "",
     "announcement_bg_color": "#d14124",
     "shipping_price": "9.95",
@@ -212,7 +212,7 @@
           "1537826613595": {
             "type": "heading",
             "settings": {
-              "heading": "FAQ",
+              "heading": "",
               "style": "hero-title"
             }
           }
@@ -221,6 +221,8 @@
           "1537826613595"
         ],
         "settings": {
+          "background_image": "shopify:\/\/shop_images\/Banner_FAQS_Desk.png",
+          "background_image_mb": "shopify:\/\/shop_images\/Banner_FAQS_Movil.png",
           "lazy_load": true,
           "background_color": "#ffffff",
           "section_height": "custom",
@@ -338,7 +340,7 @@
           "0ae0bfb5-e618-4289-a9ae-b019772a28f1": {
             "type": "meta",
             "settings": {
-              "title": "Grado USDA",
+              "title": "PROGRAMA",
               "namespace": "wildfox",
               "key": "usda_grade"
             }
@@ -589,36 +591,42 @@
             "settings": {
               "title": "Kits",
               "title_short": "Kits",
-              "link": "shopify:\/\/collections\/kits",
+              "link": "shopify:\/\/collections\/kits-para-la-semana-a-precio-especial",
               "icon": "cart"
+            }
+          },
+          "bc5bc770-c2c2-4008-a2ab-7777f2aad653": {
+            "type": "category",
+            "settings": {
+              "title": "Lo Nuevo",
+              "title_short": "Lo Nuevo",
+              "link": "shopify:\/\/collections\/nuevos-lanzamientos",
+              "icon": "award"
             }
           },
           "1594923762659": {
             "type": "category",
-            "disabled": true,
             "settings": {
               "title": "Res",
-              "title_short": "",
+              "title_short": "Res",
               "link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
               "icon": "angus-beef"
             }
           },
           "1577105075911": {
             "type": "category",
-            "disabled": true,
             "settings": {
               "title": "Pollo",
-              "title_short": "",
+              "title_short": "Pollo",
               "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
               "icon": "chicken"
             }
           },
           "82357e1e-22e4-4071-9a19-aa7af944d90d": {
             "type": "category",
-            "disabled": true,
             "settings": {
               "title": "Pescado",
-              "title_short": "",
+              "title_short": "Pescado",
               "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
               "icon": "fish"
             }
@@ -645,34 +653,24 @@
           },
           "1566313689489": {
             "type": "category",
-            "disabled": true,
             "settings": {
-              "title": "Platillos Listos",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/platillos-listos-2",
+              "title": "Rápido y Fácil",
+              "title_short": "Rápido y Fácil",
+              "link": "shopify:\/\/collections\/rapido-y-facil",
               "icon": "pots"
-            }
-          },
-          "bc5bc770-c2c2-4008-a2ab-7777f2aad653": {
-            "type": "category",
-            "settings": {
-              "title": "Lo Nuevo",
-              "title_short": "Lo Nuevo",
-              "link": "shopify:\/\/collections\/nuevos-lanzamientos",
-              "icon": "award"
             }
           }
         },
         "block_order": [
           "4629abe7-93fd-4406-9934-f3229c8a40e6",
           "cdc8c6cc-5e0d-4592-b579-d434e3bcf6d6",
+          "bc5bc770-c2c2-4008-a2ab-7777f2aad653",
           "1594923762659",
           "1577105075911",
           "82357e1e-22e4-4071-9a19-aa7af944d90d",
           "1566313667324",
           "1566313766726",
-          "1566313689489",
-          "bc5bc770-c2c2-4008-a2ab-7777f2aad653"
+          "1566313689489"
         ],
         "settings": {}
       },
@@ -685,10 +683,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "¿Antojo de Bistecs?",
-          "featured_collection": "bistecs",
+          "heading": "Bistecs para la Parrilla a Precios Invencibles",
+          "featured_collection": "bistecs-asado",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/bistecs",
+          "button_link": "shopify:\/\/collections\/bistecs-asado",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
@@ -704,10 +702,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "Camarones para la Parrilla",
-          "featured_collection": "camarones-parrilla",
-          "button_text": "Comprar Camarones",
-          "button_link": "shopify:\/\/collections\/camarones-parrilla",
+          "heading": "El mejor Acompañamiento",
+          "featured_collection": "acompanamientos-para-tu-asado",
+          "button_text": "Comprar",
+          "button_link": "shopify:\/\/collections\/acompanamientos-para-tu-asado",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 15
@@ -719,7 +717,7 @@
           "1517274513025-0": {
             "type": "heading",
             "settings": {
-              "heading": "¿Buscas algo nutritivo? Prueba nuestro Salmón",
+              "heading": "",
               "style": "hero-title"
             }
           },
@@ -741,11 +739,11 @@
         ],
         "settings": {
           "critical": false,
-          "background_image": "shopify:\/\/shop_images\/Salmon_Desk.png",
-          "background_image_mb": "shopify:\/\/shop_images\/Salmon_Movil.png",
+          "background_image": "shopify:\/\/shop_images\/desksalmon.png",
+          "background_image_mb": "shopify:\/\/shop_images\/movilsalmon.png",
           "background_color": "#ffffff",
           "section_height": "custom",
-          "section_height_custom": 575,
+          "section_height_custom": 400,
           "fade_in": false,
           "popout": false,
           "parallax": false,
@@ -765,7 +763,7 @@
           "nosto_enabled": true,
           "placement_id": "frontpage-nosto-1",
           "suggestions_collection": "",
-          "title": "Carne de Res para tu semana",
+          "title": "DESAYUNO EN CASA A PRECIOS BAJOS",
           "more_suggestions_text": "",
           "more_suggestions_url": "",
           "more_suggestions_url_text": "",
@@ -930,10 +928,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "Pollito para tu Semana",
-          "featured_collection": "aves",
+          "heading": "¿Poco tiempo de cocinar?",
+          "featured_collection": "platillos-listos",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/aves",
+          "button_link": "shopify:\/\/collections\/platillos-listos",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
@@ -1109,7 +1107,7 @@
               "mobile_tile_span": "one_half",
               "tile_background": "#000000",
               "alpha": 0.3,
-              "text_color": "#FFFFFF",
+              "text_color": "#ffffff",
               "tile_position": 1,
               "tile_title": "Complementa tu comida de la semana",
               "tile_body": "",
@@ -1129,7 +1127,7 @@
               "mobile_tile_span": "one_half",
               "tile_background": "#000000",
               "alpha": 0.2,
-              "text_color": "#FFFFFF",
+              "text_color": "#ffffff",
               "tile_position": 13,
               "tile_title": "¿Poco tiempo para cocinar?. Conoce nuestros platillos listos.",
               "tile_body": "",
@@ -1158,87 +1156,11 @@
       "1635423521e5032c00": {
         "type": "slideshow",
         "blocks": {
-          "61782a08-261c-4ad0-89be-1f49a6034981": {
-            "type": "slide",
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_de_Asado_Argentino_Cocido_0055_F1_desktop_opt_2127bad9-71bc-4f22-905a-083b0a57b3cc.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Meat-Me_Bodeg_n-Dia_2_Bodeg_n_de_Asado_Argentino_Cocido_0055_F1_desktop_opt_2127bad9-71bc-4f22-905a-083b0a57b3cc.jpg",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 100,
-              "horizontal_alignment_mb": 100,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "¿Carnita Asada? Encuentra aquí tus cortes",
-              "heading_mb": "¿Carnita Asada? Encuentra aquí tus cortes",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "hero-subtitle",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "hero-title",
-              "button_text": "Comprar",
-              "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/grandes-cortes-para-un-gran-asado",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "",
-              "button_bg_color_mb": "",
-              "button_style": "primary",
-              "button_icon": "none"
-            }
-          },
-          "4e734047-2014-4ed6-8cdd-98a3917ea979": {
-            "type": "slide",
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/80565_COSTILLAS_DE_CERDO_CON_SALSA_BBQ_ESTILO_MEMPHIS_RECETA_banner-desk_f3e63400-1e9d-4544-9a2d-b3e6df769495.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/80565_COSTILLAS_DE_CERDO_CON_SALSA_BBQ_ESTILO_MEMPHIS_RECETA_banner-desk_f3e63400-1e9d-4544-9a2d-b3e6df769495.jpg",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 100,
-              "horizontal_alignment_mb": 100,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "Costillitas para chuparse los dedos",
-              "heading_mb": "Costillitas para chuparse los dedos",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "hero-subtitle",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "paragraph",
-              "button_text": "Comprar",
-              "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/costillas",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "",
-              "button_bg_color_mb": "",
-              "button_style": "primary",
-              "button_icon": "none"
-            }
-          },
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Hamburguesa_de_Picana_banner-desk_df5ee5cf-efc4-47a5-b573-93bda01dbdfa.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Hamburguesa_de_Picana_banner-desk_df5ee5cf-efc4-47a5-b573-93bda01dbdfa.jpg",
+              "background_image": "shopify:\/\/shop_images\/1409x425milanesas_5eef0880-341d-4f63-97e2-2da99f04869f.png",
+              "background_image_mb": "shopify:\/\/shop_images\/400x425BISTECS.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1252,8 +1174,8 @@
               "vertical_alignment_mb": "center",
               "icon": "none",
               "icon_size": 36,
-              "heading": "¿Ya probaste nuestras hamburguesas?",
-              "heading_mb": "¿Ya probaste nuestras hamburguesas?",
+              "heading": "",
+              "heading_mb": "",
               "heading_style": "hero-title",
               "subtitle": "",
               "subtitle_mb": "",
@@ -1263,7 +1185,45 @@
               "paragraph_style": "paragraph",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/hamburguesas-100-musculo",
+              "button_link": "shopify:\/\/collections\/nuevos-bistecs-delgados",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "61782a08-261c-4ad0-89be-1f49a6034981": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/1409x425cortes.png",
+              "background_image_mb": "shopify:\/\/shop_images\/400x425cortes.png",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 100,
+              "horizontal_alignment_mb": 100,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "hero-title",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/choice-sonora-black-angus-prime",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "",
@@ -1274,10 +1234,9 @@
           },
           "cbb3cfe2-be7e-4327-8331-b05a68cde055": {
             "type": "slide",
-            "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Kit_Hot_Dog_Desk.png",
-              "background_image_mb": "shopify:\/\/shop_images\/Kit_Hot_Dog_Movil.png",
+              "background_image": "shopify:\/\/shop_images\/1409x425cerdo.png",
+              "background_image_mb": "shopify:\/\/shop_images\/400x425cerdo_c117ed74-f843-4799-afdd-ea2bbd5ae427.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1302,7 +1261,46 @@
               "paragraph_style": "paragraph",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/kits-hot-dog",
+              "button_link": "shopify:\/\/collections\/nuevo-cerdo",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "4e734047-2014-4ed6-8cdd-98a3917ea979": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/1409x425cerdo.png",
+              "background_image_mb": "shopify:\/\/shop_images\/400x425cerdo_c117ed74-f843-4799-afdd-ea2bbd5ae427.png",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 100,
+              "horizontal_alignment_mb": 100,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/nuevo-cerdo",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "",
@@ -1399,10 +1397,10 @@
           }
         },
         "block_order": [
-          "61782a08-261c-4ad0-89be-1f49a6034981",
-          "4e734047-2014-4ed6-8cdd-98a3917ea979",
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55",
+          "61782a08-261c-4ad0-89be-1f49a6034981",
           "cbb3cfe2-be7e-4327-8331-b05a68cde055",
+          "4e734047-2014-4ed6-8cdd-98a3917ea979",
           "1635423521e5032c00-0",
           "1635423521e5032c00-2",
           "369e9f21-5725-4c17-a7c7-9da503a4efdc"
@@ -1413,7 +1411,7 @@
           "background_size_custom": 425,
           "slider_arrows": true,
           "light_arrow": true,
-          "slider_dots": true,
+          "slider_dots": false,
           "autoplay": false,
           "autoplay_speed": 5
         }
@@ -1674,11 +1672,18 @@
       "account__summary": {
         "type": "account__summary",
         "blocks": {
+          "4f547812-90c2-416f-ace3-4486862ec2d4": {
+            "type": "summary-list",
+            "settings": {
+              "heading": "Tus primeros 3 envíos gratis",
+              "description": ""
+            }
+          },
           "92abc672-4e76-4026-a324-2fb05c1bcc35": {
             "type": "summary-list",
             "settings": {
-              "heading": "Envíos con costo preferencial",
-              "description": ""
+              "heading": "Costo preferencial a partir del 4to envío",
+              "description": "$15"
             }
           },
           "5d787c7c-5cbc-4c40-9a6f-33279afb2b5f": {
@@ -1691,7 +1696,6 @@
           },
           "f7ec9cbb-c8c9-4c19-9078-516aa99e0e86": {
             "type": "summary-list",
-            "disabled": true,
             "settings": {
               "heading": "CONTENIDO EXCLUSIVO",
               "description": ""
@@ -1704,14 +1708,6 @@
               "description": ""
             }
           },
-          "4f547812-90c2-416f-ace3-4486862ec2d4": {
-            "type": "summary-list",
-            "disabled": true,
-            "settings": {
-              "heading": "CLASES CULINARIAS",
-              "description": "próximamente"
-            }
-          },
           "f9dd0420-7a74-4c48-a0eb-85783d4e6488": {
             "type": "summary-list",
             "settings": {
@@ -1721,11 +1717,11 @@
           }
         },
         "block_order": [
+          "4f547812-90c2-416f-ace3-4486862ec2d4",
           "92abc672-4e76-4026-a324-2fb05c1bcc35",
           "5d787c7c-5cbc-4c40-9a6f-33279afb2b5f",
           "f7ec9cbb-c8c9-4c19-9078-516aa99e0e86",
           "8029c295-f74d-4224-88ed-b60af32981bb",
-          "4f547812-90c2-416f-ace3-4486862ec2d4",
           "f9dd0420-7a74-4c48-a0eb-85783d4e6488"
         ],
         "settings": {
@@ -1762,10 +1758,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "Del Mar a tu Mesa",
-          "featured_collection": "pescados-y-mariscos",
+          "heading": "Del Mar a tu Mesa sin Gastar Demás",
+          "featured_collection": "mas-vendidos-pescados",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
+          "button_link": "shopify:\/\/collections\/mas-vendidos-pescados",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
@@ -1780,13 +1776,13 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "Carne de Cerdo para tus Recetas",
-          "featured_collection": "cerdo-1",
+          "heading": "EL POLLO QUE TANTO BUSCABAS AL MEJOR PRECIO",
+          "featured_collection": "nuevo-pollo",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/cerdo-1",
+          "button_link": "shopify:\/\/collections\/nuevo-pollo",
           "button_style": "primary",
           "button_icon": "none",
-          "product_limit": 6
+          "product_limit": 10
         }
       },
       "banner-blog": {
@@ -1796,19 +1792,69 @@
           "heading": "La manera más fácil de saber cuánta carne comprar para el asado*",
           "subtitle": ""
         }
+      },
+      "165850095208e7433d": {
+        "type": "basic",
+        "disabled": true,
+        "blocks": {
+          "165850095208e7433d-0": {
+            "type": "heading",
+            "settings": {
+              "heading": "",
+              "style": "hero-title"
+            }
+          },
+          "165850095208e7433d-1": {
+            "type": "paragraph",
+            "settings": {
+              "paragraph": ""
+            }
+          },
+          "165850095208e7433d-2": {
+            "type": "button",
+            "settings": {
+              "button_text": "Comprar",
+              "button_link": "https:\/\/meatme.mx\/collections\/guisados\/products\/chiles-en-nogada?algoliaHit=true&variant=41827647684783",
+              "button_style": "primary",
+              "button_inline": true,
+              "button_icon": "none",
+              "open-chat-box": false
+            }
+          }
+        },
+        "block_order": [
+          "165850095208e7433d-0",
+          "165850095208e7433d-1",
+          "165850095208e7433d-2"
+        ],
+        "settings": {
+          "critical": false,
+          "background_image": "shopify:\/\/shop_images\/deskchiles.png",
+          "background_image_mb": "shopify:\/\/shop_images\/movilchiles.png",
+          "background_color": "#ffffff",
+          "section_height": "custom",
+          "section_height_custom": 400,
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "tall": false,
+          "go-down-chevron": false
+        }
       }
     },
     "content_for_index": [
       "1566313659684",
       "1635423521e5032c00",
       "1610045624864fa348",
-      "1599858266362",
-      "1573248649503",
-      "16533227078f590990",
-      "1517274513025",
-      "1623340090d510617f",
       "165339891375040c94",
-      "16100456351f54b32a"
+      "165850095208e7433d",
+      "16533227078f590990",
+      "1623340090d510617f",
+      "1573248649503",
+      "1599858266362",
+      "16100456351f54b32a",
+      "1517274513025"
     ]
   }
 }
