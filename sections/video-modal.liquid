@@ -1,5 +1,5 @@
 <center>
-	<img id="showmodal" class="img-video" src="{{ section.settings.background_image_one | img_url: '1920x' }}" alt="video">
+	<img id="showmodal" class="img-video" src="{{ section.settings.background_image_one | img_url: '1920x' }}" alt="{{ section.settings.background_image_one.alt | escape }}">
 </center>
 <div class="popup-wrap" id="popup-wrap">
 	<div class="popup" id="popup" data-url_video="{{ section.settings.url_video }}">
