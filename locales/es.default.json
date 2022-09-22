@@ -951,7 +951,7 @@
         "pickup_available_html": "<strong>Recolección en {0}<\/strong><br>disponible.",
         "pickup_unavailable_html": "<strong>Recolección en {0}<\/strong><br>no disponible en este momento. Vuelve mañana o consulta otras ubicaciones.",
         "change_zip": "Cambiar código postal",
-        "find_store": "Encontrando una tienda",
+        "enter_zip": "Ingresa el código postal",
         "continue": "Continuar comprando"
       },
       "search": {

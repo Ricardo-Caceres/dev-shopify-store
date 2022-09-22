@@ -1,5 +1,6 @@
 import SlideUpDown from 'vue-slide-up-down';
 import { disableBodyScroll, enableBodyScroll } from 'body-scroll-lock';
+import { DEFAULT_ZIP_CODE } from '../objects/Constants';
 /**
  * Trade area header component definition
  * This component manages the data necessary for <trade-area-header />
@@ -43,7 +44,7 @@ export default {
      * @returns {?boolean} store from customer object
      */
     locationServed() {
-      if (!this.customer.location) {
+      if (!this.customer.location || this.customer.location === DEFAULT_ZIP_CODE) {
         return null;
       }
       return this.customer?.store?.shipping_eligibility;

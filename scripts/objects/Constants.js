@@ -79,3 +79,6 @@ export const PERMITTED_BADGES = [ // TODO: change badge names on meatme
 
 /** @constant {string} BADGE_PREFIX - badge prefix to match product tags */
 export const BADGE_PREFIX = 'badge_collection:';
+
+/** @constant {string} DEFAULT_ZIP_CODE - default zip code assigned on first site visit */
+export const DEFAULT_ZIP_CODE = '00000';
