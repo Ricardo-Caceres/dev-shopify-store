@@ -119,7 +119,7 @@ export default {
      * Add the product to cart
      */
     addToCart() {
-      if (this.cart.attributes.user_location === DEFAULT_ZIP_CODE) {
+      if (this.customer.location === DEFAULT_ZIP_CODE) {
         this.openTradeAreaModal();
       } else {
         CartRepository.addItems([{

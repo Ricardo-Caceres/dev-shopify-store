@@ -77,12 +77,9 @@ export default {
 
   mounted() {
     window.addEventListener('open-modal', this.openTradeModal, false);
-
-    CartRepository.getMinimalCartData().then(({ attributes }) => {
-      if (!attributes.user_location) {
-        this.setLocation(DEFAULT_ZIP_CODE);
-      }
-    });
+    if (!this.customer.location) {
+      this.setLocation(DEFAULT_ZIP_CODE);
+    }
   },
 
   destroyed() {

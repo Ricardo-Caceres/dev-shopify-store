@@ -1,4 +1,5 @@
 import CartRepository from '../objects/Cart/Repository';
+import CustomerRepository from '../objects/Customer/Repository';
 import productFactory from '../objects/Product/Factory';
 import variantFactory from '../objects/Variant/Factory';
 import { oosSearchFactory as searchFactory } from '../objects/Search/Factory';
@@ -23,11 +24,8 @@ export default {
       orderItems: [],
       membershipPageUrl: MEMBERSHIP_PAGE_URL,
       membershipHandles: MEMBERSHIP_HANDLES,
-      cart: null,
+      customer: CustomerRepository.getCustomer(),
     };
-  },
-  created() {
-    CartRepository.getCart().then((cart) => { this.cart = cart; });
   },
   mounted() {
     const productForms = Array.from(this.$el.querySelectorAll('.js-can-order'));
@@ -114,7 +112,7 @@ export default {
       else this.addToCart([normalizedItem]);
     },
     addToCart(items) {
-      if (this.cart.attributes.user_location === DEFAULT_ZIP_CODE) {
+      if (this.customer.location === DEFAULT_ZIP_CODE) {
         this.openTradeAreaModal(items);
       } else {
         CartRepository.addItems(items).then(([lineItem]) => {
