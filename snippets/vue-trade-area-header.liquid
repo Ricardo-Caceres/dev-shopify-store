@@ -3,15 +3,11 @@
   <!-- User hasn't entered location -->
   <div
     v-if="locationServed === null"
-    @click="toggleLocationSelector"
-    @keyup.enter="toggleLocationSelector"
+    @click="openTradeModal"
     :tabindex="0"
     class="trade-bar__find-store"
   >
-    <i class="trade-bar__target">
-      {% render 'icons' with 'target' as icon %}
-    </i>
-    <p class="trade-bar__find-store-message">{{- 'layout.header.store_locator.find_store' | t -}}</p>
+    <p class="trade-bar__find-store-message">{{- 'layout.header.store_locator.enter_zip' | t -}}</p>
   </div>
 
   <!-- Location entered isn't served -->

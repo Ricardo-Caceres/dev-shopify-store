@@ -1,11 +1,14 @@
 import CartRepository from '../objects/Cart/Repository';
+import CustomerRepository from '../objects/Customer/Repository';
 import productFactory from '../objects/Product/Factory';
 import variantFactory from '../objects/Variant/Factory';
 import { oosSearchFactory as searchFactory } from '../objects/Search/Factory';
 import {
+  DEFAULT_ZIP_CODE,
   MEMBERSHIP_HANDLES,
   MEMBERSHIP_PAGE_URL,
 } from '../objects/Constants';
+import OpenModalAddToCart from '../mixins/OpenModalAddToCart';
 
 /**
  * Customer order component definition
@@ -14,12 +17,14 @@ import {
  * @type {object}
  */
 export default {
+  mixins: [OpenModalAddToCart],
   data() {
     return {
       showDetails: false,
       orderItems: [],
       membershipPageUrl: MEMBERSHIP_PAGE_URL,
       membershipHandles: MEMBERSHIP_HANDLES,
+      customer: CustomerRepository.getCustomer(),
     };
   },
   mounted() {
@@ -107,45 +112,49 @@ export default {
       else this.addToCart([normalizedItem]);
     },
     addToCart(items) {
-      CartRepository.addItems(items).then(([lineItem]) => {
-        CartRepository.getCart().then((cart) => {
-          const cartLineItem = cart.items.find((item) => item.handle === lineItem.handle);
+      if (this.customer.location === DEFAULT_ZIP_CODE) {
+        this.openTradeAreaModal(items);
+      } else {
+        CartRepository.addItems(items).then(([lineItem]) => {
+          CartRepository.getCart().then((cart) => {
+            const cartLineItem = cart.items.find((item) => item.handle === lineItem.handle);
 
-          const {
-            handle,
-            product_title: title,
-            product_id: id,
-            quantity_units_pieces: pieces,
-            max_weight: maxWeight,
-            net_weight: netWeight,
-            weight_unit: weightUnit,
-            price_per_unit: pricePerUnit,
-            final_price: price,
-            properties,
-            product_set: productSet,
-          } = cartLineItem;
+            const {
+              handle,
+              product_title: title,
+              product_id: id,
+              quantity_units_pieces: pieces,
+              max_weight: maxWeight,
+              net_weight: netWeight,
+              weight_unit: weightUnit,
+              price_per_unit: pricePerUnit,
+              final_price: price,
+              properties,
+              product_set: productSet,
+            } = cartLineItem;
 
-          const { _price: propertyPrice } = properties || {};
+            const { _price: propertyPrice } = properties || {};
 
-          const product = productFactory.create({
-            handle,
-            id,
-            pieces,
-            title,
-            price: propertyPrice || price,
-            max_weight: maxWeight,
-            net_weight: netWeight,
-            weight_unit: weightUnit,
-            price_per_unit: pricePerUnit === null ? undefined : pricePerUnit,
-            product_set: productSet,
+            const product = productFactory.create({
+              handle,
+              id,
+              pieces,
+              title,
+              price: propertyPrice || price,
+              max_weight: maxWeight,
+              net_weight: netWeight,
+              weight_unit: weightUnit,
+              price_per_unit: pricePerUnit === null ? undefined : pricePerUnit,
+              product_set: productSet,
+            });
+
+            const toastEvent = new CustomEvent('toast-success', {
+              detail: { cart, lineItem, product },
+            });
+            window.dispatchEvent(toastEvent);
           });
-
-          const toastEvent = new CustomEvent('toast-success', {
-            detail: { cart, lineItem, product },
-          });
-          window.dispatchEvent(toastEvent);
         });
-      });
+      }
     },
     getCategoryTag(tagsStr) {
       const tags = tagsStr.split(',');
