@@ -19,10 +19,10 @@
     "collection_tile_image_max": 800,
     "line_item_image_max": 400,
     "responsive_sizes": "360,420,480,540,600,720,840,960,1080,1200,1440,1680,1920",
+    "new_products_badge_expiration_days": 30,
     "products_page_size": 28,
     "results_page_size": 28,
     "articles_page_size": 12,
-    "new_products_badge_expiration_days": 30,
     "comments_page_size": 12,
     "addresses_page_size": 12,
     "orders_page_size": 12,
@@ -572,107 +572,6 @@
           "enable_top_view_menu": true
         }
       },
-      "1566313659684": {
-        "type": "shop_by",
-        "blocks": {
-          "4629abe7-93fd-4406-9934-f3229c8a40e6": {
-            "type": "category",
-            "disabled": true,
-            "settings": {
-              "title": "Papás",
-              "title_short": "Papás",
-              "link": "shopify:\/\/collections\/dia-del-padre",
-              "icon": "barbecue"
-            }
-          },
-          "cdc8c6cc-5e0d-4592-b579-d434e3bcf6d6": {
-            "type": "category",
-            "settings": {
-              "title": "Kits",
-              "title_short": "Kits",
-              "link": "shopify:\/\/collections\/kits-para-la-semana-a-precio-especial",
-              "icon": "cart"
-            }
-          },
-          "bc5bc770-c2c2-4008-a2ab-7777f2aad653": {
-            "type": "category",
-            "settings": {
-              "title": "Lo Nuevo",
-              "title_short": "Lo Nuevo",
-              "link": "shopify:\/\/collections\/nuevos-lanzamientos",
-              "icon": "award"
-            }
-          },
-          "1594923762659": {
-            "type": "category",
-            "settings": {
-              "title": "Res",
-              "title_short": "Res",
-              "link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "angus-beef"
-            }
-          },
-          "1577105075911": {
-            "type": "category",
-            "settings": {
-              "title": "Pollo",
-              "title_short": "Pollo",
-              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "chicken"
-            }
-          },
-          "82357e1e-22e4-4071-9a19-aa7af944d90d": {
-            "type": "category",
-            "settings": {
-              "title": "Pescado",
-              "title_short": "Pescado",
-              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "fish"
-            }
-          },
-          "1566313667324": {
-            "type": "category",
-            "disabled": true,
-            "settings": {
-              "title": "Cerdo",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "pork"
-            }
-          },
-          "1566313766726": {
-            "type": "category",
-            "disabled": true,
-            "settings": {
-              "title": "Hamburguesas",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
-              "icon": "hamburger"
-            }
-          },
-          "1566313689489": {
-            "type": "category",
-            "settings": {
-              "title": "Rápido y Fácil",
-              "title_short": "Rápido y Fácil",
-              "link": "shopify:\/\/collections\/rapido-y-facil",
-              "icon": "pots"
-            }
-          }
-        },
-        "block_order": [
-          "4629abe7-93fd-4406-9934-f3229c8a40e6",
-          "cdc8c6cc-5e0d-4592-b579-d434e3bcf6d6",
-          "bc5bc770-c2c2-4008-a2ab-7777f2aad653",
-          "1594923762659",
-          "1577105075911",
-          "82357e1e-22e4-4071-9a19-aa7af944d90d",
-          "1566313667324",
-          "1566313766726",
-          "1566313689489"
-        ],
-        "settings": {}
-      },
       "1573248649503": {
         "type": "featured_collection",
         "settings": {
@@ -682,7 +581,7 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "Bistecs para la Parrilla a Precios Invencibles",
+          "heading": "Bistecs para la Parrilla a",
           "featured_collection": "bistecs-asado",
           "button_text": "Comprar",
           "button_link": "shopify:\/\/collections\/bistecs-asado",
@@ -1155,44 +1054,6 @@
       "1635423521e5032c00": {
         "type": "slideshow",
         "blocks": {
-          "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
-            "type": "slide",
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/1409x425milanesas_5eef0880-341d-4f63-97e2-2da99f04869f.png",
-              "background_image_mb": "shopify:\/\/shop_images\/400x425BISTECS.png",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 100,
-              "horizontal_alignment_mb": 100,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "title",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "paragraph",
-              "button_text": "Comprar",
-              "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/nuevos-bistecs-delgados",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "",
-              "button_bg_color_mb": "",
-              "button_style": "primary",
-              "button_icon": "none"
-            }
-          },
           "61782a08-261c-4ad0-89be-1f49a6034981": {
             "type": "slide",
             "settings": {
@@ -1269,12 +1130,11 @@
               "button_icon": "none"
             }
           },
-          "4e734047-2014-4ed6-8cdd-98a3917ea979": {
+          "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
             "type": "slide",
-            "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/1409x425cerdo.png",
-              "background_image_mb": "shopify:\/\/shop_images\/400x425cerdo_c117ed74-f843-4799-afdd-ea2bbd5ae427.png",
+              "background_image": "shopify:\/\/shop_images\/1409x425milanesas_5eef0880-341d-4f63-97e2-2da99f04869f.png",
+              "background_image_mb": "shopify:\/\/shop_images\/400x425BISTECS.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1293,124 +1153,34 @@
               "heading_style": "hero-title",
               "subtitle": "",
               "subtitle_mb": "",
-              "subtitle_style": "hero-subtitle",
+              "subtitle_style": "title",
               "paragraph": "",
               "paragraph_mb": "",
               "paragraph_style": "paragraph",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/nuevo-cerdo",
+              "button_link": "shopify:\/\/collections\/nuevos-bistecs-delgados",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "",
               "button_bg_color_mb": "",
               "button_style": "primary",
               "button_icon": "none"
-            }
-          },
-          "1635423521e5032c00-0": {
-            "type": "slide",
-            "disabled": true,
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/Kits_para_la_Semana_Desk.png",
-              "background_image_mb": "shopify:\/\/shop_images\/Kits_para_la_Semana_Movil.png",
-              "background_color": "rgba(0,0,0,0)",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 100,
-              "horizontal_alignment_mb": 100,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "hero-subtitle",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "paragraph",
-              "button_text": "Comprar",
-              "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/kits-para-la-semana-a-precio-especial",
-              "button_color": "rgba(0,0,0,0)",
-              "button_color_mb": "rgba(0,0,0,0)",
-              "button_bg_color": "",
-              "button_bg_color_mb": "",
-              "button_style": "primary",
-              "button_icon": "none"
-            }
-          },
-          "1635423521e5032c00-2": {
-            "type": "slide",
-            "disabled": true,
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Kit_del_Dia_del_Padre_Bistec_Desk.png",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Kit_del_Dia_del_Padre_Bistec_Movil.png",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 0,
-              "horizontal_alignment_mb": 0,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "hero-subtitle",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "paragraph",
-              "button_text": "Comprar",
-              "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/kits-dia-del-padre",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "",
-              "button_bg_color_mb": "",
-              "button_style": "primary",
-              "button_icon": "none"
-            }
-          },
-          "369e9f21-5725-4c17-a7c7-9da503a4efdc": {
-            "type": "video",
-            "disabled": true,
-            "settings": {
-              "video": "https:\/\/we.tl\/t-ibW7GaJCiH",
-              "video_mobile": "|https:\/\/we.tl\/t-ibW7GaJCiH"
             }
           }
         },
         "block_order": [
-          "e2c0ea9e-fff0-4137-8115-2a27dab77a55",
           "61782a08-261c-4ad0-89be-1f49a6034981",
           "cbb3cfe2-be7e-4327-8331-b05a68cde055",
-          "4e734047-2014-4ed6-8cdd-98a3917ea979",
-          "1635423521e5032c00-0",
-          "1635423521e5032c00-2",
-          "369e9f21-5725-4c17-a7c7-9da503a4efdc"
+          "e2c0ea9e-fff0-4137-8115-2a27dab77a55"
         ],
         "settings": {
           "background_color": "#ffffff",
           "background_size": "custom",
           "background_size_custom": 425,
           "slider_arrows": true,
-          "light_arrow": true,
-          "slider_dots": false,
+          "light_arrow": false,
+          "slider_dots": true,
           "autoplay": false,
           "autoplay_speed": 5
         }
@@ -1457,6 +1227,7 @@
             "settings": {
               "background_image": "shopify:\/\/shop_images\/congelado_desk.png",
               "background_image_mb": "shopify:\/\/shop_images\/congelado.png",
+              "whole_image": false,
               "background_alignment": "center",
               "light": false,
               "title": "",
@@ -1551,6 +1322,7 @@
             "type": "basic-block",
             "settings": {
               "background_image": "shopify:\/\/shop_images\/02_SHOT_0034.jpg",
+              "whole_image": false,
               "background_alignment": "center",
               "light": false,
               "title": "",
@@ -1641,6 +1413,7 @@
             "type": "basic-block",
             "settings": {
               "background_image": "shopify:\/\/shop_images\/banner-parrillometro_opt.jpg",
+              "whole_image": false,
               "background_alignment": "center",
               "light": true,
               "title": "Comienza a comprar",
@@ -1757,7 +1530,7 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "Del Mar a tu Mesa sin Gastar Demás",
+          "heading": "Del Mar a tu Mesa",
           "featured_collection": "mas-vendidos-pescados",
           "button_text": "Comprar",
           "button_link": "shopify:\/\/collections\/mas-vendidos-pescados",
@@ -1775,7 +1548,7 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "EL POLLO QUE TANTO BUSCABAS AL MEJOR PRECIO",
+          "heading": "EL POLLO QUE TANTO BUSCABAS",
           "featured_collection": "nuevo-pollo",
           "button_text": "Comprar",
           "button_link": "shopify:\/\/collections\/nuevo-pollo",
@@ -1840,6 +1613,84 @@
           "tall": false,
           "go-down-chevron": false
         }
+      },
+      "shop_by": {
+        "type": "shop_by",
+        "blocks": {
+          "1e123103-46cb-4615-ab23-1e7a7fbf6a76": {
+            "type": "category",
+            "settings": {
+              "title": "Lo nuevo",
+              "title_short": "Lo nuevo",
+              "link": "shopify:\/\/collections\/nuevos-lanzamientos",
+              "icon": "award"
+            }
+          },
+          "a4418644-a702-42d1-8988-ad79bde77c7f": {
+            "type": "category",
+            "settings": {
+              "title": "Kits",
+              "title_short": "Kits",
+              "link": "shopify:\/\/collections\/kits",
+              "icon": "basket"
+            }
+          },
+          "f037a2da-d93b-443b-92a3-21746d532999": {
+            "type": "category",
+            "settings": {
+              "title": "Res día día",
+              "title_short": "Res",
+              "link": "shopify:\/\/collections\/res-dia-a-dia",
+              "icon": "angus-beef"
+            }
+          },
+          "b0b75cca-eca3-4cfa-ad5d-49a021957725": {
+            "type": "category",
+            "settings": {
+              "title": "Res asado",
+              "title_short": "Res asado",
+              "link": "shopify:\/\/collections\/res-asado",
+              "icon": "barbecue"
+            }
+          },
+          "804f891f-4605-41b8-9095-0e53e388094f": {
+            "type": "category",
+            "settings": {
+              "title": "Pollo",
+              "title_short": "Pollo",
+              "link": "shopify:\/\/collections\/aves",
+              "icon": "chicken"
+            }
+          },
+          "6e12c599-ac38-4cab-9bd9-d30f2131bb80": {
+            "type": "category",
+            "settings": {
+              "title": "Pescado",
+              "title_short": "Pescado",
+              "link": "shopify:\/\/collections\/pescados-y-mariscos",
+              "icon": "fish"
+            }
+          },
+          "470f3889-915e-49c9-bc22-b974d9b70ed8": {
+            "type": "category",
+            "settings": {
+              "title": "Rápido y fácil",
+              "title_short": "Rápido y fácil",
+              "link": "shopify:\/\/collections\/rapido-y-facil",
+              "icon": "utensils"
+            }
+          }
+        },
+        "block_order": [
+          "1e123103-46cb-4615-ab23-1e7a7fbf6a76",
+          "a4418644-a702-42d1-8988-ad79bde77c7f",
+          "f037a2da-d93b-443b-92a3-21746d532999",
+          "b0b75cca-eca3-4cfa-ad5d-49a021957725",
+          "804f891f-4605-41b8-9095-0e53e388094f",
+          "6e12c599-ac38-4cab-9bd9-d30f2131bb80",
+          "470f3889-915e-49c9-bc22-b974d9b70ed8"
+        ],
+        "settings": {}
       }
     },
     "content_for_index": [
@@ -1847,9 +1698,9 @@
       "1610045624864fa348",
       "165339891375040c94",
       "165850095208e7433d",
+      "1573248649503",
       "16533227078f590990",
       "1623340090d510617f",
-      "1573248649503",
       "1599858266362",
       "16100456351f54b32a",
       "1517274513025"
