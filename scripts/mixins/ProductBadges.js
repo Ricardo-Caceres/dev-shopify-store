@@ -29,7 +29,7 @@ export default {
       if (this.previouslyOrderedProductDates.get(this.product.handle)) {
         const dateMilliseconds = this.previouslyOrderedProductDates.get(this.product.handle) * 1000;
         const date = new Date(dateMilliseconds);
-        const dateString = date.toLocaleString('es-MX', { month: 'short', day: 'numeric', year: 'numeric' });
+        const dateString = date.toLocaleString('es-MX', { month: '2-digit', day: 'numeric', year: 'numeric' });
         // purchaseDate = `Purchased on ${dateString}`;
         purchaseDate = `${this.$t('customer.previously_ordered.purchased_on')} ${dateString}`;
       }
