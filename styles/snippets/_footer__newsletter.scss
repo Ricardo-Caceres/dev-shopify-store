@@ -70,7 +70,7 @@
   }
 
   &__title {
-    color: $color-primary;
+    color: $color-quaternary;
     font-size: 1.875rem;
 
     @include mq($from:tablet) {
