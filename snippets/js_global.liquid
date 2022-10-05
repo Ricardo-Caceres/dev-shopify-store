@@ -105,6 +105,9 @@
         register: {
           password_mismatch: {{ 'customer.register.password_mismatch' | t | json }},
         },
+        previously_ordered: {
+          purchased_on: {{ 'customer.previously_ordered.purchased_on' | t | json }}
+        }
       },
       cart: {
         general: {

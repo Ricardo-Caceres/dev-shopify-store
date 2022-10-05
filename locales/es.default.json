@@ -848,7 +848,8 @@
     },
     "previously_ordered": {
       "title": "Mis productos",
-      "none": "¡No hay órdenes todavía!"
+      "none": "¡No hay órdenes todavía!",
+      "purchased_on": "Comprado el"
     },
     "favorites": {
       "title": "Mis favoritos",
