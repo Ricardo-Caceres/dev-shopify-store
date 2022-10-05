@@ -48,7 +48,7 @@ export default {
     autocomplete({
       container: '#autocomplete',
       panelContainer: '.autocomplete-results',
-      placeholder: 'Search',
+      placeholder: this.$t('search.placeholder'),
       openOnFocus: true,
       onSubmit: ({ state: { query } }) => search(query),
       classNames: {
