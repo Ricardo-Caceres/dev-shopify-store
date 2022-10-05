@@ -17,7 +17,7 @@
       v-for="(media, index) in imagesArray"
       class="media-slider__wrapper"
     >
-      <div v-if="badge" class="badge" :class="`badge--${ $options.filters.handleize(badge) }`"><span class="badge__name" v-text="badge"></span></div>
+      <div v-if="badge" class="badge"><span class="badge__name" v-text="badge"></span></div>
       <responsive-image
         class="media-slider__media js-media"
         :image-data="media"
