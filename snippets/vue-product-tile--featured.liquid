@@ -19,7 +19,6 @@
         :image-data="{ ...product.featured_image, width: 2048 }"
         max-size="500x500"
         crop="center"
-        data-availability="{{ 'products.product.back_soon' | t }}"
       ></responsive-image>
       <span v-else>
         {{ 'product-1' | placeholder_svg_tag }}
