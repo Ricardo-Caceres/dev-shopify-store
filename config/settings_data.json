@@ -1,17 +1,17 @@
 {
   "current": {
     "theme_color": "#d14124",
-    "favicon": "shopify:\/\/shop_images\/logo32x32_Mesa_de_trabajo_1.png",
+    "favicon": "shopify:\/\/shop_images\/Flama_Favicon_WFF.png",
     "share_facebook": true,
     "share_twitter": true,
     "share_pinterest": true,
-    "social_twitter_link": "https:\/\/twitter.com\/meatmemx",
-    "social_facebook_link": "https:\/\/www.facebook.com\/meatmemexico\/",
+    "social_twitter_link": "https:\/\/twitter.com\/wildforkmex?s=21&t=HDA5GccMSH6Vszc1lhj8PQ",
+    "social_facebook_link": "https:\/\/www.facebook.com\/WildForkMex",
     "social_pinterest_link": "",
-    "social_instagram_link": "https:\/\/www.instagram.com\/meatme.mx\/",
+    "social_instagram_link": "https:\/\/www.instagram.com\/wildfork.mx\/",
     "social_tumblr_link": "",
     "social_snapchat_link": "",
-    "social_youtube_link": "https:\/\/www.youtube.com\/channel\/UCltcUGw-6HqWzQX-rwlm1zQ",
+    "social_youtube_link": "https:\/\/www.youtube.com\/c\/meatmeM%C3%A9xico",
     "social_vimeo_link": "",
     "product_gallery_image_max": 800,
     "product_tile_image_max": 800,
@@ -623,7 +623,7 @@
             "type": "button",
             "settings": {
               "button_text": "comprar",
-              "button_link": "shopify:\/\/collections\/salmon",
+              "button_link": "https:\/\/wildfork.mx\/collections\/accesorios\/products\/bolsa-de-tela-rosa?algoliaHit=true&variant=42044509094063",
               "button_style": "primary",
               "button_inline": true,
               "button_icon": "none",
@@ -637,8 +637,8 @@
         ],
         "settings": {
           "critical": false,
-          "background_image": "shopify:\/\/shop_images\/desksalmon.png",
-          "background_image_mb": "shopify:\/\/shop_images\/movilsalmon.png",
+          "background_image": "shopify:\/\/shop_images\/Banner_Bolsa_Desk.png",
+          "background_image_mb": "shopify:\/\/shop_images\/Banner_Bolsa_Movil.png",
           "background_color": "#ffffff",
           "section_height": "custom",
           "section_height_custom": 400,
@@ -1057,8 +1057,8 @@
           "61782a08-261c-4ad0-89be-1f49a6034981": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/1409x425cortes.png",
-              "background_image_mb": "shopify:\/\/shop_images\/400x425cortes.png",
+              "background_image": "shopify:\/\/shop_images\/desk_1409x425cortes.png",
+              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425cortes.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1095,8 +1095,8 @@
           "cbb3cfe2-be7e-4327-8331-b05a68cde055": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/1409x425cerdo.png",
-              "background_image_mb": "shopify:\/\/shop_images\/400x425cerdo_c117ed74-f843-4799-afdd-ea2bbd5ae427.png",
+              "background_image": "shopify:\/\/shop_images\/Banner_Norteno_Desk.png",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Chicharron_Norteno_Movil.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1121,7 +1121,7 @@
               "paragraph_style": "paragraph",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/nuevo-cerdo",
+              "button_link": "https:\/\/wildfork.mx\/collections\/nuevo-cerdo\/products\/chicharron-de-cerdo-receta-nortena?algoliaHit=true&variant=41991474413743",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "",
@@ -1133,8 +1133,8 @@
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/1409x425milanesas_5eef0880-341d-4f63-97e2-2da99f04869f.png",
-              "background_image_mb": "shopify:\/\/shop_images\/400x425BISTECS.png",
+              "background_image": "shopify:\/\/shop_images\/Banner_Bistecs_y_Milanesas_Desk.png",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Bisteces_y_Milanesas_Movil.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1180,7 +1180,7 @@
           "background_size_custom": 425,
           "slider_arrows": true,
           "light_arrow": false,
-          "slider_dots": true,
+          "slider_dots": false,
           "autoplay": false,
           "autoplay_speed": 5
         }
@@ -1188,7 +1188,7 @@
       "header__logo": {
         "type": "header__logo",
         "settings": {
-          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/MM_logo.svg?v=1651767251"
+          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/logo_WF_sitio.svg?v=1665064321"
         }
       },
       "congelado-header": {
@@ -1567,7 +1567,6 @@
       },
       "165850095208e7433d": {
         "type": "basic",
-        "disabled": true,
         "blocks": {
           "165850095208e7433d-0": {
             "type": "heading",
@@ -1586,7 +1585,7 @@
             "type": "button",
             "settings": {
               "button_text": "Comprar",
-              "button_link": "https:\/\/meatme.mx\/collections\/guisados\/products\/chiles-en-nogada?algoliaHit=true&variant=41827647684783",
+              "button_link": "",
               "button_style": "primary",
               "button_inline": true,
               "button_icon": "none",
@@ -1601,8 +1600,8 @@
         ],
         "settings": {
           "critical": false,
-          "background_image": "shopify:\/\/shop_images\/deskchiles.png",
-          "background_image_mb": "shopify:\/\/shop_images\/movilchiles.png",
+          "background_image": "shopify:\/\/shop_images\/Banner_Salmn_Desk.png",
+          "background_image_mb": "shopify:\/\/shop_images\/Banner_Salmn_Movil.png",
           "background_color": "#ffffff",
           "section_height": "custom",
           "section_height_custom": 400,
