@@ -50,6 +50,14 @@ export default {
     };
   },
   computed: {
+    discountTotal() {
+      const total = this.totalPrice;
+      const subtotal = this.subtotalPrice;
+      const shipping = this.shippingPrice - this.shippingDiscounts;
+      const tip = this.totalTip;
+      const tax = this.taxPrice;
+      return (total - (subtotal + shipping + tip + tax)) * -1; // * -1 to get a positive number
+    },
     shippingDiscounted() {
       return this.shippingDiscounts.length > 0;
     },

@@ -4,6 +4,7 @@ import CartRepository from '../objects/Cart/Repository';
 import CustomerRepository from '../objects/Customer/Repository';
 import TradeAreaHeader from '../components/TradeAreaHeader';
 import Toast from '../components/Toast';
+import ShopBy from '../components/ShopBy';
 
 import '../../styles/components/_header-trade.scss';
 
@@ -24,6 +25,7 @@ export default {
     TradeAreaHeader,
     Toast,
     autocomplete: () => import(/* webpackChunkName: "autocomplete" */ '../components/Autocomplete'),
+    ShopBy,
   },
   data: {
     cart: CartRepository.setPartialCart(cartData),

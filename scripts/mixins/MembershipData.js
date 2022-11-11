@@ -40,6 +40,7 @@ export default {
       let isDisabled = false;
       if (
         !this.customer.store
+        || this.customer.store.subscription_eligible !== true
         || this.customer.store?.shipping_eligibility === 'unqualified'
         || this.customer.is_modern_member
         || (this.customer.is_legacy_member && !this.isExpiringMember)

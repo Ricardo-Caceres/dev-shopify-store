@@ -1,4 +1,79 @@
 @import '../common';
 @import '../ui/sections';
 @import '../sections/basic';
+@import '../sections/banner-blog';
 
+.container strong {
+  color: $color-quaternary;
+}
+
+.py-5 {
+  padding-top: 5%;
+  padding-bottom: 5%;
+}
+
+.py-3 {
+  padding-top: 3%;
+  padding-bottom: 3%;
+}
+
+.pt-3 {
+  padding-top: 3%;
+}
+
+.my-5 {
+  margin-top: 5%;
+  margin-bottom: 5%;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.bg-gray {
+  background-color: $color-tertiary;
+}
+
+.my-50px {
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.qty-spinner {
+  &__action {
+    border-radius: 100px;
+    border-width: 0.01px;
+    border-color: $color-quinary;
+    color: $color-quinary;
+    background: transparent;
+    box-shadow: none;
+    appearance: none;
+    display: inline-block;
+    cursor: pointer;
+  }
+
+  &__input {
+    padding: 0.25em;
+    text-align: center;
+    border: 0;
+    width: 2em;
+    appearance: textfield;
+    display: inline-block;
+  }
+}
+
+.button {
+  background: $color-quaternary;
+  border: 0.125em solid $color-quaternary;
+  border-radius: 1.563em;
+  color: $color-secondary;
+  cursor: pointer;
+  display: inline-block;
+  font-size: 0.938rem;
+  font-weight: 500;
+  line-height: 1;
+  padding: 1em 1.333em;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}

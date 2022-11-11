@@ -28,8 +28,16 @@ const createPromos = (promosData) => {
 
 export default (collection) => axios.get(`${collectionsUrl}/${collection.handle}?view=promos&action=parse`)
   .then(({ data }) => {
-    const promoRawData = new DOMParser().parseFromString(data, 'text/xml');
-    const promosParsed = JSON.parse(promoRawData.firstChild.innerHTML);
+    const promoRawData = new DOMParser().parseFromString(data, 'application/xml');
+    const promoData = promoRawData.documentElement.textContent;
+    let promosParsed = [];
+
+    try {
+      promosParsed = JSON.parse(promoData);
+    } catch (error) {
+      window.console.error('Could not parse promos XML:', error);
+    }
+
     const promosFiltered = promosParsed.filter((promo) => promo.collection === collection.handle);
     return { promos: createPromos(promosFiltered) };
   });

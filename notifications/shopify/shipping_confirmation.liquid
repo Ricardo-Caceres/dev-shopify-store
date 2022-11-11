@@ -1063,13 +1063,9 @@
 
 								<br />
 
-								{% comment %} Price per weight calculation {% endcomment %}
-								({%- if product_max_weight == blank -%}
-									{%- assign price_per_unit = line.price | money_without_currency | divided_by: item_weight -%}
-									{{- price_per_unit | times: 100 | money -}}
-								{%- else -%}
-									{{- item_product.metafields.wildfox.price_per_unit | times: 100 | money -}}
-								{%- endif -%}
+								{% comment %} Price per weight/ unit calculation {% endcomment %}
+								({%- assign price_per_weight_unit = line_price | money_without_currency | divided_by: item_weight -%}
+								{{- price_per_weight_unit | times: 100 | money -}}
 
 								{{- '/' | append: weight_unit -}})
 							</div>
@@ -1146,13 +1142,9 @@
 
 							<br />
 
-							{% comment %} Price per weight calculation {% endcomment %}
-							({%- if product_max_weight == blank -%}
-								{%- assign price_per_unit = line.price | money_without_currency | divided_by: item_weight -%}
-								{{- price_per_unit | times: 100 | money -}}
-							{%- else -%}
-								{{- item_product.metafields.wildfox.price_per_unit | times: 100 | money -}}
-							{%- endif -%}
+							{% comment %} Price per weight/ unit calculation {% endcomment %}
+							({%- assign price_per_weight_unit = line_price | money_without_currency | divided_by: item_weight -%}
+							{{- price_per_weight_unit | times: 100 | money -}}
 
 							{{- '/' | append: weight_unit -}})
 						</div>
@@ -1236,7 +1228,7 @@
 				{% endif %}
 				<tr class="order-total">
 					<td align="left" class="order-total__title">Total</td>
-					<td align="right" class="order-total__price">{{ cart_total | plus: tax_price | plus: shipping_price | plus: total_tip | money_with_currency }}</td>
+					<td align="right" class="order-total__price">{{ cart_total | plus: tax_price | plus: shipping_price | plus: total_tip | minus: discounts_amount | money_with_currency }}</td>
 				</tr>
 			</tbody>
 		</table>

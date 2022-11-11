@@ -26,7 +26,7 @@ export default {
     document.addEventListener('request-tip', this.onError);
 
     if (!this.tipSelected) {
-      return;
+      this.setTip(0);
     }
 
     this.currentTip = parseFloat(this.shopifyCustomTipEl.dataset.applied);
@@ -64,14 +64,22 @@ export default {
       this.applyTip(this.customTipAmount);
     },
     /**
+     * sets a tip amount.
+     *
+     * @param {number} tip - Tip amount
+     */
+    setTip(tip) {
+      window.sessionStorage.setItem('last_tip_checkout', window.Shopify.Checkout.token);
+      this.requestTip = false;
+      this.shopifyCustomTipEl.value = tip;
+    },
+    /**
      * apply the tip to shopify's native tip and submit it.
      *
      * @param {number} tip - Tip amount
      */
     applyTip(tip) {
-      window.sessionStorage.setItem('last_tip_checkout', window.Shopify.Checkout.token);
-      this.requestTip = false;
-      this.shopifyCustomTipEl.value = tip;
+      this.setTip(tip);
       this.shopifyCustomTipEl.closest('form').submit();
     },
     onError() {

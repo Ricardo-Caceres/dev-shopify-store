@@ -13,11 +13,10 @@
       </i>
     {% endif %}
     <div class="section__flex-wrapper">
-      {%- if nosto_enabled -%}
-        <h2 class="section__heading" v-if="title" v-text="title"></h2>
-        <h2 class="section__heading" v-else>{{- heading -}}</h2>
-      {%- elsif heading -%}
+      {%- if heading != blank -%}
         <h2 class="section__heading">{{- heading -}}</h2>
+      {%- elsif nosto_enabled -%}
+        <h2 class="section__heading" v-if="title" v-text="title"></h2>
       {%- endif -%}
       {% if button_text != blank and button_link != blank and nosto_enabled == false  %}
         {%- render 'vue-nosto--suggestions-button' with

@@ -9,8 +9,11 @@
   height: 100vh;
   width: 88%;
   max-width: 37rem;
-  overflow-y: auto;
   padding: 1rem 1.25rem 2rem;
+
+  &.scrollable {
+    overflow-y: auto;
+  }
 
   @include mq($from: tablet-w) {
     padding: 1.5rem 1.5rem 2rem;

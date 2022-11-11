@@ -93,6 +93,12 @@ Objects Referenced:
 
   <div class="site-header__backdrop" :class="{ 'site-header__backdrop--active': isMobileNavOpen }" @click="toggleMobileNav(false)"></div>
 
+  <shop-by
+    inline-template
+  >
+    {% section 'shop_by' %}
+  </shop-by>
+
   <toast inline-template>
     {% render 'vue-toast' %}
   </toast>

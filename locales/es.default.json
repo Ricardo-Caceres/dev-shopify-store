@@ -10,7 +10,9 @@
       },
       "refresh_page": "Elegir una selección da como resultado una actualización de página completa",
       "selection_help": "Presione la tecla de espacio y luego las teclas de flecha para hacer una selección",
-      "phone_format_info": "Información de formato de número de teléfono"
+      "phone_format_info": "Información de formato de número de teléfono",
+      "main_nav_title": "Navegación del sitio principal",
+      "shop_by_nav": "Comprar por navegación"
     },
     "meta": {
       "tags": "Etiquetado \"{{ tags }}\"",
@@ -84,7 +86,7 @@
       "confirmation": "Gracias por suscribirte",
       "submit": "Suscríbete",
       "submit_desktop": "Vamos",
-      "success_message": "Recibe deliciosas noticias, recetas y más. Ya estás registrado en mymeatme®. ¡Gracias!"
+      "success_message": "Ya estás registrado en mymeatme®. ¡Gracias!"
     },
     "cookies": {
       "body_html": "Nuestro sitio utiliza cookies. Al hacer clic en aceptar, acepta nuestra <a href=\"\/pages\/privacy-policy\">política de privacidad<\/a>",
@@ -345,6 +347,12 @@
       "added_to_cart": "Agregado a tu carrito",
       "view_cart": "Ver carrito"
     },
+    "ada": {
+      "close_cart": "Cerrar carrito",
+      "cart_page": "Página del carrito",
+      "decrement_quantity": "disminuir la cantidad",
+      "increment_quantity": "incrementar la cantidad"
+    },
     "item": {
       "quantity": "Cantidad",
       "max_quantity": "Cantidad máxima alcanzada",
@@ -573,7 +581,8 @@
       "pickup_content": "Su pedido está programado para ser recolectado el",
       "store_hours": "Horario de la tienda",
       "store_details": "Detalles de la tienda",
-      "before": "después",
+      "before": "antes de",
+      "after": "después",
       "between": "entre",
       "and": "y"
     }
@@ -839,7 +848,8 @@
     },
     "previously_ordered": {
       "title": "Mis productos",
-      "none": "¡No hay órdenes todavía!"
+      "none": "¡No hay órdenes todavía!",
+      "purchased_on": "Comprado el"
     },
     "favorites": {
       "title": "Mis favoritos",
@@ -913,7 +923,8 @@
         "stores": {
           "title": "Tiendas",
           "description": "Visita nuestras tiendas"
-        }
+        },
+        "login": "Ingresa"
       },
       "account": {
         "title": "Ingresa \/ Registrate",
@@ -941,7 +952,7 @@
         "pickup_available_html": "<strong>Recolección en {0}<\/strong><br>disponible.",
         "pickup_unavailable_html": "<strong>Recolección en {0}<\/strong><br>no disponible en este momento. Vuelve mañana o consulta otras ubicaciones.",
         "change_zip": "Cambiar código postal",
-        "find_store": "Encontrando una tienda",
+        "enter_zip": "Ingresa el código postal",
         "continue": "Continuar comprando"
       },
       "search": {
@@ -989,7 +1000,6 @@
       "in_stock": "En stock",
       "find_similar_products": "Encontrar productos similares",
       "sold_out": "Agotado",
-      "back_soon": "Regreso pronto",
       "not_served": "Cambiar el código postal para comprar",
       "available": "Disponible",
       "unavailable": "No disponible",
@@ -1066,6 +1076,45 @@
         "diet": "Dieta",
         "religion": "Consideración religiosa",
         "country_of_origin": "País de origen",
+        "countries_of_origin": {
+          "AR": "Argentina",
+          "AU": "Australia",
+          "BE": "Bélgica",
+          "BR": "Brasil",
+          "BS": "Bahamas",
+          "CA": "Canadá",
+          "CL": "Chile",
+          "CO": "Colombia",
+          "CR": "Costa Rica",
+          "DE": "Alemania",
+          "EC": "Ecuador",
+          "ES": "España",
+          "FR": "Francia",
+          "GB": "Reino Unido de Gran Bretaña e Irlanda del Norte",
+          "GT": "Guatemala",
+          "HN": "Honduras",
+          "ID": "Indonesia",
+          "IL": "Israel",
+          "IN": "India",
+          "IS": "Islandia",
+          "IT": "Italia",
+          "JP": "Japón",
+          "MV": "Maldivas",
+          "MX": "México",
+          "MZ": "Mozambique",
+          "NO": "Noruega",
+          "NZ": "Nueva Zelanda",
+          "PE": "Perú",
+          "PH": "Filipinas",
+          "PT": "Portugal",
+          "RU": "Federación Rusa",
+          "SV": "El Salvador",
+          "TH": "Tailandia",
+          "TR": "Turquía",
+          "TW": "Taiwán",
+          "US": "Estados Unidos de América",
+          "VN": "Vietnam"
+        },
         "package_type": "Tipo de paquete",
         "package_dimensions": "Dimensiones del Paquete",
         "view_full_table": "Ver tabla nutricional completa"

@@ -29,7 +29,6 @@ export default {
   /**
    * @typedef {object} TradeArea
    * @property {string} tradeAreaLocation - Component level location
-   * @property {boolean} showCloseModal - Show close button
    */
   /**
    * Trade area data
@@ -39,19 +38,8 @@ export default {
   data() {
     return {
       formShown: false,
-      tradeAreaLocation: this.location,
+      tradeAreaLocation: this.locationServed ? this.location : '',
     };
-  },
-
-  computed: {
-    /**
-     * Check when to show close button
-     *
-     * @returns {boolean} Location from customer object
-     */
-    showCloseModal() {
-      return this.location !== '';
-    },
   },
 
   methods: {

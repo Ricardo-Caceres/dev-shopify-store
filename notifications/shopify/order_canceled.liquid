@@ -627,7 +627,7 @@
 		}
 
 		.order-delivery__title,
-		.order-tip__title {
+		.order-discount__title {
 			font-family: Arial, sans-serif;
 			font-size: 14px;
 			font-weight: 300;
@@ -641,7 +641,8 @@
 		}
 
 		.order-delivery__price,
-		.order-tip__price {
+		.order-tip__price,
+		.order-discount__price {
 			font-weight: 500;
 			padding-bottom: 20px;
 			font-size: 16px;
@@ -1053,6 +1054,14 @@
 					</td>
 				</tr>
 			{% endif %}
+			{% if discounts_savings %}
+				<tr class="order-discount">
+					<td align="left" class="order-discount__title">Discount</td>
+					<td align="right" class="order-discount__price">
+						{{ discounts_savings | money }}
+					</td>
+				</tr>
+			{% endif %}
 			{% if total_tip and total_tip > 0 %}
 				<tr class="order-tip">
 					<td align="left" class="order-tip__title">Tip</td>
@@ -1063,7 +1072,7 @@
 			{% endif %}
 			<tr class="order-total">
 				<td align="left" class="order-total__title">Total</td>
-				<td align="right" class="order-total__price">{{ cart_total | plus: tax_price | plus: shipping_price | plus: total_tip | money_with_currency }}</td>
+				<td align="right" class="order-total__price">{{ cart_total | plus: tax_price | plus: shipping_price | plus: total_tip | minus: discounts_amount | money_with_currency }}</td>
 			</tr>
 		</tbody>
 	</table>

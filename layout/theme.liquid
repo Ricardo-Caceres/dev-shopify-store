@@ -43,6 +43,26 @@ Objects Referenced:
 
   {% render 'shogun-head' %}
   {% include 'bing_tag' %}
+
+  <script type="text/javascript">
+    var lotameClientId = '16241';
+     // Lotame Config
+    var lotameTagInput = {
+      data: {
+        behaviors: {
+          int: ["variable_name1: {{variable_test1}}"]
+        }
+      },
+      config: {
+      }
+    };
+
+     // Lotame initialization
+     var namespace = window['lotame_' + lotameClientId] = {};
+     namespace.config = lotameTagInput.config || {};
+     namespace.data = lotameTagInput.data || {};
+     namespace.cmd = namespace.cmd || [];
+    </script>
 </head>
 {%- liquid
 assign body_classes = 'layout' | split: ' '

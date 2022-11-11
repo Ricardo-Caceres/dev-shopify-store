@@ -62,7 +62,7 @@ Objects Referenced:
       type="tel"
       name="contact[phone-number]"
       id="{{ field_id }}"
-      value="{{ form.phone | default: customer.phone }}"
+      value="{{ form.phone | default: customer.default_address.phone }}"
       maxlength="14"
       pattern="^((\(\d{3}\))|(\d{3})){1}[-\s]?\d{3}[-\s]?\d{4}$"
       v-floating-label

@@ -4,15 +4,14 @@ import ProductRating from './ProductRating';
 import ConversionTracking from './ConversionTracking';
 import { persistTrackingData } from '../utilities/algoliaTracking';
 import Favorites from './Favorites';
-import PreviouslyOrderedDates from '../mixins/PreviouslyOrderedDates';
+import TrackSliderDrag from '../mixins/TrackSliderDrag';
+import ProductBadges from '../mixins/ProductBadges';
 
 import '../../styles/components/_product-tile.scss';
 import '../../styles/components/_slider.scss';
 
-const BADGE_PREFIX = 'badge_collection:';
-
 export default {
-  mixins: [PreviouslyOrderedDates],
+  mixins: [TrackSliderDrag, ProductBadges],
   components: {
     modal: () => import(/* webpackChunkName: "modal" */ '../components/Modal'),
     ProductPricing,
@@ -29,6 +28,11 @@ export default {
      */
     product: Object,
     collection: Object,
+    // TODO: bring isTouch back into use
+    // isTouch: {
+    //   type: Boolean,
+    //   default: true,
+    // },
     index: Number,
   },
   data() {
@@ -70,28 +74,6 @@ export default {
         return NaN;
       }
       return parseInt(this.pieces, 10);
-    },
-    /**
-     * @returns {string} - The badge to show for this tile
-     */
-    badge() {
-      const collectionBadge = this.product.tags.find((tag) => tag.startsWith(BADGE_PREFIX));
-      return collectionBadge ? collectionBadge.substr(BADGE_PREFIX.length) : '';
-    },
-    /**
-     * @returns {boolean} - New products badge to show for this tile
-     */
-    newProduct() {
-      const publishedAtDate = new Date(this.product.published_at);
-      const msElapsedSincePublish = Math.abs(new Date() - publishedAtDate);
-      const daysElapsedSincePublish = Math.ceil(msElapsedSincePublish / (1000 * 60 * 60 * 24));
-      return daysElapsedSincePublish <= 60;
-    },
-    /**
-     * @returns {string} - Overstock price badge to show on this tile
-     */
-    isOverstockPrice() {
-      return this.product?.tags?.includes('overstock_price');
     },
     /**
      * @returns {object[]} - At most 4 images to show on the tile
@@ -146,23 +128,27 @@ export default {
       return this.product.is_membership;
     },
   },
-  methods: {
-    trackSliderDrag() {
-      const { slider } = this.$refs.tinySlider;
-
-      slider.events.on('dragMove', () => {
-        this.isDragging = true;
-      });
-      slider.events.on('dragEnd', () => {
-        this.isDragging = false;
-      });
+  watch: {
+    isReviewsShown(reviewModalState) {
+      this.$emit('modal-toggle', reviewModalState);
     },
+  },
+  methods: {
     handleProductClick(e) {
-      if (!this.$el.classList.contains('slider-drag')) {
+      if (!this.$el.closest('.slider-drag')) {
         persistTrackingData(this.product);
         window.location.href = e.currentTarget.href;
       }
     },
+    // TODO: bring back into use with isTouch()
+    // showAlternateImage() {
+    //   if (!this.isTouch) return;
+    //   this.isAlternateImageShown = true;
+    // },
+    // hideAlternateImage() {
+    //   if (!this.isTouch) return;
+    //   this.isAlternateImageShown = false;
+    // },
     /**
      * This method opens the YOTPO reviews modal for a product
      *

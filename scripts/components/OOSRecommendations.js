@@ -19,7 +19,13 @@ export default {
     return {
       OOSRecommendations: [],
       indexOfFallbackRecommendations: -1,
+      isReviewModalOpen: false,
     };
+  },
+  computed: {
+    wrapperClasses() {
+      return { scrollable: !this.isReviewModalOpen };
+    },
   },
   methods: {
     openOOSRecommendations(e) {
@@ -40,6 +46,9 @@ export default {
       // Index of first fallback recommendation, to know where to add a notice in the flyout
       // (-1 is returned if no fallbacks)
       return recommendations.findIndex((item) => item.fallback_recommendation);
+    },
+    handleModalToggle(reviewModalState) {
+      this.isReviewModalOpen = reviewModalState;
     },
   },
   mounted() {

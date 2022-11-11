@@ -48,6 +48,14 @@
           ></span>
         </td>
       </tr>
+      <tr class="total-line" v-if="discountTotal > 0">
+        <th class="total-line__name" scope="row">{{ 'checkout.discount' | t }}</th>
+        <td class="total-line__price">
+          -<span class="order-summary__emphasis"
+            v-text="$options.filters.money(discountTotal)"
+          ></span>
+        </td>
+      </tr>
       <tr class="total-line" v-if="showTip">
         <th class="total-line__name" scope="row">{{ 'checkout.summary.tip' | t }}</th>
         <td class="total-line__price">

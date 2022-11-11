@@ -58,3 +58,23 @@ export const LOCAL_SHIPPING_ELIGIBILITY = 'qualifies_local';
 
 /** @constant {string} GROUND_SHIPPING_ELIGIBILITY - Qualifies for local unlimited membership */
 export const GROUND_SHIPPING_ELIGIBILITY = 'qualifies_ground';
+
+/** @constant {Array} PERMITTED_BADGES - All product grade or feature badges */
+export const PERMITTED_BADGES = [
+  'KOSHER',
+  'BLACK ANGUS',
+  'USDA CHOICE',
+  'USDA PRIME',
+  'BERKSHIRE',
+  'SONORA',
+  'LIBRE DE ANTIBIÓTICOS',
+  'ORGANICO',
+  'WAGYU',
+  'LIBRE PASTOREO',
+];
+
+/** @constant {string} BADGE_PREFIX - badge prefix to match product tags */
+export const BADGE_PREFIX = 'badge_collection:';
+
+/** @constant {string} DEFAULT_ZIP_CODE - default zip code assigned on first site visit */
+export const DEFAULT_ZIP_CODE = '17777';

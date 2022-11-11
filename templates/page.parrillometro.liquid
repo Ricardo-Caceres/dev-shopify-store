@@ -1,231 +1,191 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-grid-only@1.0.0/bootstrap.css">
-<style>
-  .container strong{
-  color:#d22630;
-  }
-  .py-5{
-  	padding-top:5%;
-    padding-bottom:5%;
-  }
-   .py-3{
-  	padding-top:3%;
-    padding-bottom:3%;
-  }
-  .pt-3{
-  	padding-top:3%;
-  }
-  .my-5{
-  	margin-top:5%;
-    margin-bottom:5%;
-  }
-  .text-center{
-  	text-align:center
-  }
-  .bg-gray{
-  background-color:#f4f4f4;
-  }
-  .my-50px{
-  	margin-top:50px;
-    margin-bottom:50px;
-  }
-</style>
+
 <span style="color:white;">
-{% section 'banner-blog' %}
+  {% section 'banner-blog' %}
 </span>
 <div class="container text-center">
-        <h2 style="padding-top:5%;">¿Cu&aacute;ntos invitados esperas?</h2>
-        <div class="py-5 row">
-            <div class="col-xs-6 col-md-4">
-                    <div class="py-3 col-12">
-                        <img width="25%" src="{{'hombre.svg'|asset_url}}" alt="">
-                    </div>
-                    <div class="py-3 col-12 qty-spinner">
-                        <button type="button" onclick="substract('hombres');" class="qty-spinner__action qty-spinner__action--minus"></button>
-                        <input type="number" id="input-hombres" value="0" pattern="[0-9]*"
-                            class="qty-spinner__input">
-                        <button type="button" onclick="add('hombres');" class="qty-spinner__action qty-spinner__action--plus"></button>
-                    </div>
-                    <div class="py-3 col-12">
-                        <strong>Hombres</strong>
-                </div>
-            </div>
-            <div class="col-xs-6 col-md-4">
-                <div class="py-3 col-12">
-                    <img width="25%" src="{{'mujer.svg'|asset_url}}" alt="">
-                </div>
-                <div class="py-3 col-12 qty-spinner">
-                    <button type="button" onclick="substract('mujeres');" class="qty-spinner__action qty-spinner__action--minus"></button>
-                    <input type="number" id="input-mujeres" value="0" pattern="[0-9]*" class="qty-spinner__input">
-                    <button type="button" onclick="add('mujeres');" class="qty-spinner__action qty-spinner__action--plus"></button>
-                </div>
-                <div class="py-3 col-12">
-                    <strong>
-                        Mujeres
-                    </strong>
-                </div>
-
-            </div>
-            <div class="col-xs-offset-3 col-md-offset-0 col-xs-6 col-md-4">
-                <div class="py-3 col-12">
-                    <img width="25%" src="{{'nino.svg'|asset_url}}" alt="">
-                </div>
-                <div class="py-3 col-12 qty-spinner">
-                    <button type="button" onclick="substract('ninios');" class="qty-spinner__action qty-spinner__action--minus"></button>
-                    <input type="number" id="input-ninios" value="0" pattern="[0-9]*" class="qty-spinner__input">
-                    <button type="button" onclick="add('ninios');" class="qty-spinner__action qty-spinner__action--plus"></button>
-                </div>
-                <div class="py-3 col-12">
-                    <strong>
-                        Ni&ntilde;os
-                    </strong>
-                </div>
-            </div>
-          </div>
-  <div class="col-12">
-            <button id="boton-calculo" onclick="showCalculo();" class="button button__primary--light">
-        Calcular asado
-      </button>
-        </div>
-
-
+  <h2 style="padding-top:5%;">¿Cu&aacute;ntos invitados esperas?</h2>
+  <div class="py-5 row">
+    <div class="col-xs-6 col-md-4">
+      <div class="py-3 col-12">
+        <img width="25%" src="{{'hombre.svg'|asset_url}}" alt="">
+      </div>
+      <div class="py-3 col-12 qty-spinner">
+        <button type="button" onclick="substract('hombres');" class="qty-spinner__action qty-spinner__action--minus">-</button>
+        <input id="input-hombres" value="0" pattern="[0-9]*" class="qty-spinner__input">
+        <button type="button" onclick="add('hombres');" class="qty-spinner__action qty-spinner__action--plus">+</button>
+      </div>
+      <div class="py-3 col-12">
+        <strong>Hombres</strong>
+      </div>
     </div>
+    <div class="col-xs-6 col-md-4">
+      <div class="py-3 col-12">
+        <img width="25%" src="{{'mujer.svg'|asset_url}}" alt="">
+      </div>
+      <div class="py-3 col-12 qty-spinner">
+        <button type="button" onclick="substract('mujeres');" class="qty-spinner__action qty-spinner__action--minus">-</button>
+        <input id="input-mujeres" value="0" pattern="[0-9]*" class="qty-spinner__input">
+        <button type="button" onclick="add('mujeres');" class="qty-spinner__action qty-spinner__action--plus">+</button>
+      </div>
+      <div class="py-3 col-12">
+        <strong>Mujeres</strong>
+      </div>
+    </div>
+    <div class="col-xs-offset-3 col-md-offset-0 col-xs-6 col-md-4">
+      <div class="py-3 col-12">
+        <img width="25%" src="{{'nino.svg'|asset_url}}" alt="">
+      </div>
+      <div class="py-3 col-12 qty-spinner">
+        <button type="button" onclick="substract('ninios');" class="qty-spinner__action qty-spinner__action--minus">-</button>
+        <input id="input-ninios" value="0" pattern="[0-9]*" class="qty-spinner__input">
+        <button type="button" onclick="add('ninios');" class="qty-spinner__action qty-spinner__action--plus">+</button>
+      </div>
+      <div class="py-3 col-12">
+        <strong>Ni&ntilde;os</strong>
+      </div>
+    </div>
+  </div>
+  <div class="col-12">
+    <button id="boton-calculo" onclick="showCalculo();" class="button button__primary--light">
+      Calcular asado
+    </button>
+  </div>
+</div>
 <div class="container row py-5 text-center" id="total-calculo" style="display:none;">
   <div class="col-xs-12 col-md-6 col-md-offset-3 bg-gray" style="padding-top:20px; border-radius:3em;">
     <div class="col-xs-12">
-      <h2 style="color:#d22630;">Para tu asado necesitar&aacute;s</h2>
-    </div>
-    <div class="col-xs-12 col-md-6" style=" margin-top:20px; margin-bottom:50px;">
-       <div class="py-3 col-12">
-                    <img width="25%" src="{{'res.svg'|asset_url}}" alt="">
-                </div>
-      <div class="col-12">
-        <h1 style="margin-bottom:0;color:#d22630;"><span id="total-carne"></span> kg</h1>
-        <h3 style="margin-top:0">de carne</h3>
-        </div>
-
-      <div class="col-12">
-            <a href="https://meatme.mx/collections/res?sort=shopify_products_recently_ordered_count_desc" class="button button__primary--light">
-        Compra aqu&iacute;
-      </a>
-        </div>
+      <h2 style="color:#d14124;">Para tu asado necesitar&aacute;s</h2>
     </div>
     <div class="col-xs-12 col-md-6" style=" margin-top:20px; margin-bottom:50px;">
       <div class="py-3 col-12">
-                    <img width="25%" src="{{'acomp.svg'|asset_url}}" alt="">
-                </div>
-      <div class="col-12">
-        <h1 style="margin-bottom:0; color:#d22630;"><span id="total-acompanamientos"></span> kg</h1>
-                      <h3 style="margin-top:0;">de Acompa&ntilde;amientos</h3>
+        <img width="25%" src="{{'res.svg'|asset_url}}" alt="">
       </div>
-
       <div class="col-12">
-            <a href="https://meatme.mx/collections/acompanamientos" class="button button__primary--light">
-        Compra aqu&iacute;
-      </a>
-        </div>
+        <h1 style="margin-bottom:0;color:#d14124;"><span id="total-carne"></span> kg</h1>
+        <h3 style="margin-top:0">de carne</h3>
+      </div>
+      <div class="col-12">
+        <a href="https://meatme.mx/collections/res?sort=shopify_products_recently_ordered_count_desc" class="button button__primary--light">
+          Compra aqu&iacute;
+        </a>
+      </div>
+    </div>
+    <div class="col-xs-12 col-md-6" style=" margin-top:20px; margin-bottom:50px;">
+      <div class="py-3 col-12">
+        <img width="25%" src="{{'acomp.svg'|asset_url}}" alt="">
+      </div>
+      <div class="col-12">
+        <h1 style="margin-bottom:0; color:#d14124;"><span id="total-acompanamientos"></span> kg</h1>
+        <h3 style="margin-top:0;">de Acompa&ntilde;amientos</h3>
+      </div>
+      <div class="col-12">
+        <a href="https://meatme.mx/collections/acompanamientos" class="button button__primary--light">
+          Compra aqu&iacute;
+        </a>
+       </div>
     </div>
   </div>
 </div>
 <div class="pt-3">
-{% section 'featured_collection' %}
+  {% section 'featured_collection' %}
 </div>
 <div class="row text-center">
-   <div class="col-12">
-            <a style="z-index:200; position:relative;" href="https://meatme.mx/collections/todo-para-tu-asado" class="button button__primary--light">
-        Pide aqu&iacute;
-      </a>
-        </div>
+  <div class="col-12">
+    <a style="z-index:200; position:relative;" href="https://meatme.mx/collections/todo-para-tu-asado" class="button button__primary--light">
+      Pide aqu&iacute;
+    </a>
+  </div>
   <div class="col-12 my-50px">
     <small>
-      *El contenido y uso de "la Calculadora" se proporcionan &uacute;nicamente con fines meramente informativos y solamente para dar una referencia gen&eacute;rica. Consulta t&eacute;rminos y condiciones <a href="https://meatme.mx/pages/terminos-y-condiciones" style="color:#d22630">aqu&iacute;</a>
+      *El contenido y uso de "la Calculadora" se proporcionan &uacute;nicamente con fines meramente informativos y solamente para dar una referencia gen&eacute;rica. Consulta t&eacute;rminos y condiciones <a href="https://meatme.mx/pages/terminos-y-condiciones" style="color:#d14124">aqu&iacute;</a>
     </small>
   </div>
 </div>
-  <script>
-        var input_hombres = document.getElementById("input-hombres");
-        var input_mujeres = document.getElementById("input-mujeres");
-        var input_ninios = document.getElementById("input-ninios");
-        function add(tipo) {
-            var input = document.getElementById('input-' + tipo);
-            input.value = parseInt(input.value) + 1;
-            calculate();
-        }
 
-        function substract(tipo) {
-            var input = document.getElementById('input-' + tipo);
-            if (parseInt(input.value) > 0) {
-                input.value = parseInt(input.value) - 1;
-                calculate();
-            }
-        }
+<script>
+  var input_hombres = document.getElementById("input-hombres");
+  var input_mujeres = document.getElementById("input-mujeres");
+  var input_ninios = document.getElementById("input-ninios");
+  function add(tipo) {
+    var input = document.getElementById('input-' + tipo);
+    input.value = parseInt(input.value) + 1;
+    calculate();
+  }
 
+  function substract(tipo) {
+    var input = document.getElementById('input-' + tipo);
+    if (parseInt(input.value) > 0) {
+      input.value = parseInt(input.value) - 1;
+      calculate();
+    }
+  }
 
-        function calculate() {
-            var carne_hombre = 250;
-            var carne_mujer = 200;
-            var carne_ninio = 100;
-            var acompanamiento_hombre = 100;
-            var acompanamiento_mujer = 50;
-            var acompanamiento_ninio = 50;
-            var numero_hombres = document.getElementById("input-hombres").value;
-            var numero_mujeres = document.getElementById("input-mujeres").value;
-            var numero_ninios = document.getElementById("input-ninios").value;
-            var peso_carne = (numero_hombres * carne_hombre + numero_mujeres * carne_mujer + numero_ninios * carne_ninio)/1000;
-            var peso_acompanamientos = (numero_hombres * acompanamiento_hombre + numero_mujeres * acompanamiento_mujer + numero_ninios * acompanamiento_ninio)/1000;
-            paintTotal(peso_carne, peso_acompanamientos);
-          	var men_per_roast_dmp='';
-          	var women_per_roast_dmp='';
-          	var kids_per_roast_dmp='';
-          	var round_top=0;
-      		if (numero_hombres < 21) {
-      			round_top = Math.ceil(numero_hombres / 5) * 5;
-              men_per_roast_dmp =round_top>0? round_top - 5 + '-' + round_top:'0-5';
-    		} else {
-      			men_per_roast_dmp = '20+';
-    		}
-    		if (numero_mujeres < 21) {
-      			round_top = Math.ceil(numero_mujeres / 5) * 5;
-              women_per_roast_dmp = round_top>0?round_top - 5 + '-' + round_top:'0-5';
-    		} else {
-      			women_per_roast_dmp = '20+';
-    		}
-    		if (numero_ninios < 21) {
-      			round_top = Math.ceil(numero_ninios / 5) * 5;
-              kids_per_roast_dmp = round_top>0?round_top - 5 + '-' + round_top:'0-5';
-    		} else {
-      			kids_per_roast_dmp = '20+';
-    		}
-        	  	window.lotame_16241.cmd.push(function() {
-    			window.lotame_16241.collect({
-      				behaviors: {
-        				act: [
-        					"roast_calculated : true"+
-        					"men_per_roast : " + men_per_roast_dmp +"," +
-        					"women_per_roast : " + women_per_roast_dmp +","+
-        					"kids_per_roast : " + kids_per_roast_dmp
-	  					]
-  					}
-    			});
-  			});
-  			window.dataLayer.push({
-    			'event' : 'roast_calculated',
-   				"men_per_roast": men_per_roast_dmp,
-  				"women_per_roast" : women_per_roast_dmp,
-  				"kids_per_roast" : kids_per_roast_dmp
-  			});
-        }
+  function calculate() {
+    var carne_hombre = 250;
+    var carne_mujer = 200;
+    var carne_ninio = 100;
+    var acompanamiento_hombre = 100;
+    var acompanamiento_mujer = 50;
+    var acompanamiento_ninio = 50;
+    var numero_hombres = document.getElementById("input-hombres").value;
+    var numero_mujeres = document.getElementById("input-mujeres").value;
+    var numero_ninios = document.getElementById("input-ninios").value;
+    var peso_carne = (numero_hombres * carne_hombre + numero_mujeres * carne_mujer + numero_ninios * carne_ninio)/1000;
+    var peso_acompanamientos = (numero_hombres * acompanamiento_hombre + numero_mujeres * acompanamiento_mujer + numero_ninios * acompanamiento_ninio)/1000;
+    paintTotal(peso_carne, peso_acompanamientos);
+    var men_per_roast_dmp='';
+    var women_per_roast_dmp='';
+    var kids_per_roast_dmp='';
+    var round_top=0;
+    if (numero_hombres < 21) {
+      round_top = Math.ceil(numero_hombres / 5) * 5;
+      men_per_roast_dmp =round_top>0? round_top - 5 + '-' + round_top:'0-5';
+    } else {
+      men_per_roast_dmp = '20+';
+    }
+    if (numero_mujeres < 21) {
+      round_top = Math.ceil(numero_mujeres / 5) * 5;
+      women_per_roast_dmp = round_top>0?round_top - 5 + '-' + round_top:'0-5';
+    } else {
+      women_per_roast_dmp = '20+';
+    }
+    if (numero_ninios < 21) {
+      round_top = Math.ceil(numero_ninios / 5) * 5;
+      kids_per_roast_dmp = round_top>0?round_top - 5 + '-' + round_top:'0-5';
+    } else {
+      kids_per_roast_dmp = '20+';
+    }
+    window.lotame_16241.cmd.push(function() {
+      window.lotame_16241.collect({
+        behaviors: {
+          act: [
+        	  "roast_calculated : true"+
+        		"men_per_roast : " + men_per_roast_dmp +"," +
+        		"women_per_roast : " + women_per_roast_dmp +","+
+        		"kids_per_roast : " + kids_per_roast_dmp
+	  			]
+  			}
+    	});
+  	});
+  	window.dataLayer.push({
+      'event' : 'roast_calculated',
+   	  "men_per_roast": men_per_roast_dmp,
+  	  "women_per_roast" : women_per_roast_dmp,
+  	  "kids_per_roast" : kids_per_roast_dmp
+  	});
+  }
 
-        function paintTotal(peso_carne, peso_acompanamientos) {
-            document.getElementById('total-carne').innerHTML = parseFloat(peso_carne);
-            document.getElementById('total-acompanamientos').innerHTML = parseFloat(peso_acompanamientos);
-        }
+  function paintTotal(peso_carne, peso_acompanamientos) {
+    document.getElementById('total-carne').innerHTML = parseFloat(peso_carne);
+    document.getElementById('total-acompanamientos').innerHTML = parseFloat(peso_acompanamientos);
+  }
 
-        function showCalculo(){
-          document.getElementById("total-calculo").style="display:flex;";
-            calculate();
-          document.getElementById('boton-calculo').scrollIntoView({
-  behavior: 'smooth'
-});
-        }
-
-    </script>
+  function showCalculo(){
+    document.getElementById("total-calculo").style="display:flex;";
+    calculate();
+    document.getElementById('boton-calculo').scrollIntoView({
+      behavior: 'smooth'
+    });
+  }
+</script>

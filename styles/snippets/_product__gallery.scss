@@ -1,8 +1,10 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
 @import '../ui/slider'; /* stylelint-disable-line scss/partial-no-import */
 
+$pdp_gallery_max: 43rem;
+
 .product__gallery {
-  max-height: 43rem;
+  max-height: $pdp_gallery_max;
   grid-area: gallery;
   display: grid;
 
@@ -58,7 +60,7 @@
   align-content: center;
   width: 100%;
   height: inherit;
-  max-width: 43rem;
+  max-width: $pdp_gallery_max;
 
   @include mq($until: tablet) {
     min-height: 100vw;
@@ -87,11 +89,13 @@
       display: none;
     }
     position: absolute;
-    top: 0.9375rem;
+    bottom: 0.9375rem;
     right: 0.9375rem;
     cursor: zoom-in;
     display: flex;
-    border-radius: 50%;
+    border-radius: 50% 50% 0;
+    background: $color-secondary;
+    overflow: hidden;
     box-shadow: 0 0.25rem 1.25rem rgba(0, 0, 0, 0.2);
   }
 
@@ -123,6 +127,10 @@
     }
   }
   /* stylelint-enable selector-max-combinators, selector-max-class */
+
+  .badge {
+    z-index: 1;
+  }
 }
 
 .thumbnail-slider {

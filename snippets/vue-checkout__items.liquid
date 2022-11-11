@@ -48,7 +48,7 @@
             <span
               class="product__description__variant order-summary__small-text"
               v-text="productWeight(item.product)"
-              v-if="!isProductBundle(item) && !isProductMembership(item)"
+              v-if="isWeightedProduct(item)"
             >
             </span>
           </th>
@@ -69,7 +69,7 @@
             <span
               class="product__price__details product__price__details--note"
               v-text="$options.filters.pieces(item.product)"
-              v-if="item.product.quantity_units_pieces && !isProductBundle(item) && !isProductMembership(item)"
+              v-if="item.product.quantity_units_pieces && isWeightedProduct(item)"
             ></span>
           </td>
         </tr>

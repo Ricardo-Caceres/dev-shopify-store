@@ -33,7 +33,7 @@
     >
       <div v-for="image in galleryImages">
         <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="handleProductClick" v-bind:aria-label=" product.title + ' Product Page'">
-          <responsive-image :image-data="{ ...image, width: 500 }" max-size="500x500" crop="center" data-availability="{{ 'products.product.back_soon' | t }}" class="product-tile__image"></responsive-image>
+          <responsive-image :image-data="{ ...image, width: 500 }" max-size="500x500" crop="center" class="product-tile__image"></responsive-image>
         </a>
       </div>
     </tiny-slider>
@@ -46,7 +46,6 @@
               :image-data="{ ...image, width: 2048 }"
               max-size="500x500"
               crop="center"
-              data-availability="{{ 'products.product.back_soon' | t }}"
             ></responsive-image>
           </li>
           <li v-if="!galleryImages.length">
@@ -71,6 +70,8 @@
     <div :id="`dots_${product.id}`" class="slider__dots" v-if="galleryImages.length > 1">
       <button class="slider__dot" type="button" v-for="image in galleryImages"></button>
     </div>
+    <div v-if="badge" class="badge"><span class="badge__name" v-text="badge"></span></div>
+    {%- render 'product__square-badges' -%}
   </div>
   {% render 'vue-product-tile__footer' %}
 </article>

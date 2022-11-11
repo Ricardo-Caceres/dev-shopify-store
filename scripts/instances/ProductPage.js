@@ -16,6 +16,7 @@ import '../../styles/ui/_slider.scss';
 import '../../styles/sections/_product-suggestions.scss';
 import { trackProductViewed } from '../utilities/algoliaTracking';
 import scrollTo from '../utilities/scrollTo';
+import ProductBadges from '../mixins/ProductBadges';
 
 /**
  * @constant {object} productData - Product data
@@ -32,6 +33,7 @@ const lazyLoadSections = !!window.Shopify.designMode;
  */
 export default {
   name: 'ProductPage',
+  mixins: [ProductBadges],
   components: {
     Favorites,
     modal: () => import(/* webpackChunkName: "modal" */ '../components/Modal'),
@@ -62,6 +64,7 @@ export default {
     isVideoModalOpen: false,
     isNutritionModalOpen: false,
     bundleOpen: false,
+    inventoryLoaded: false,
   },
   computed: {
     subscriptionServed() {
@@ -96,6 +99,9 @@ export default {
     isProductBundle() {
       return this.product.product_set;
     },
+    inStock() {
+      return this.product.selected_or_first_available_variant.inventory_quantity > 0;
+    },
   },
   watch: {
     'product.selected_variant': ['updateClasses', 'updateHistory'],
@@ -117,6 +123,7 @@ export default {
         .map((variantData) => variantFactory
           .load(variantData, { sku: variantData.sku, product_set: this.product.product_set })
           .then((variant) => Object.assign(variantData, variant))));
+      this.inventoryLoaded = true;
     });
   },
   /**

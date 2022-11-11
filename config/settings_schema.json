@@ -181,6 +181,21 @@
     ]
   },
   {
+    "name": "Products",
+    "settings": [
+      {
+        "type": "range",
+        "id": "new_products_badge_expiration_days",
+        "min": 1,
+        "max": 60,
+        "step": 1,
+        "label": "New Products Badge Expires within",
+        "info": "Calculated in Days",
+        "default": 30
+      }
+    ]
+  },
+  {
     "name": "Pagination",
     "settings": [
       {
@@ -298,6 +313,16 @@
     "name": "Algolia",
     "settings": [
       {
+        "type": "text",
+        "id": "algolia_id",
+        "label": "Algolia ID"
+      },
+      {
+        "type": "text",
+        "id": "algolia_key",
+        "label": "Algolia Key"
+      },
+      {
         "type": "header",
         "content": "Dev store settings"
       },
@@ -308,16 +333,6 @@
         "default": "shopify_"
       },
       {
-        "type": "text",
-        "id": "dev_algolia_id",
-        "label": "Algolia ID"
-      },
-      {
-        "type": "text",
-        "id": "dev_algolia_key",
-        "label": "Algolia Key"
-      },
-      {
         "type": "header",
         "content": "Prod store settings"
       },
@@ -326,16 +341,6 @@
         "id": "prod_algolia_prefix",
         "label": "Algolia Prefix",
         "default": "shopify_"
-      },
-      {
-        "type": "text",
-        "id": "prod_algolia_id",
-        "label": "Algolia ID"
-      },
-      {
-        "type": "text",
-        "id": "prod_algolia_key",
-        "label": "Algolia Key"
       },
       {
         "type": "header",

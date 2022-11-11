@@ -46,8 +46,21 @@
     visibility: hidden;
   }
 
+  @include mq($from: mobile-w, $until: tablet-w) {
+    &.tns-slide-active + article {
+      visibility: visible;
+    }
+  }
+
   &__image {
     pointer-events: none;
+  }
+
+  .badge--status {
+    position: absolute;
+    top: auto;
+    bottom: 0;
+    left: 0;
   }
 }
 

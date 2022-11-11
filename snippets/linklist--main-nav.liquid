@@ -8,7 +8,7 @@ Objects Referenced:
 
 {%- endcomment -%}
 
-<nav class="main-nav scroll-lock" :class="{ 'main-nav--active': isMobileNavOpen, 'main-nav--current': isMegaNavOpen == false }" ref="mainNav">
+<nav class="main-nav scroll-lock" title="{{ 'general.accessibility.main_nav_title' | t }}" :class="{ 'main-nav--active': isMobileNavOpen, 'main-nav--current': isMegaNavOpen == false }" ref="mainNav">
   <div class="main-nav__mobile-buttons">
     {% if customer %}
       <div class="account-menu account-menu--mobile">

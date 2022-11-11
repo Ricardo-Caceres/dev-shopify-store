@@ -1,8 +1,13 @@
-<div class="product-info sticky-atc__target">
+<div class="product-info sticky-atc__target" id="product-info" data-intersect-element>
   <div class="product-breadcrumb--desktop">
     {%- render 'breadcrumbs', aria_label: 'primary breadcrumb' -%}
   </div>
   {%- assign servings = product.metafields.wildfox.servings | default: product.metafields.wildfox.product_set.servings -%}
+
+  <div class="product-info__badges" v-show="inventoryLoaded">
+    {%- render 'product__square-badges' -%}
+  </div>
+
   {%- unless servings == blank -%}
     <div class="product-info__servings">
       {{ 'products.bundle.serves' | prepend: lang_var | t: servings: servings }}
@@ -27,6 +32,7 @@
       :product="product"
       v-cloak
       inline-template
+      v-show="inventoryLoaded"
     >
       {%- render 'form--product' -%}
     </product-form>

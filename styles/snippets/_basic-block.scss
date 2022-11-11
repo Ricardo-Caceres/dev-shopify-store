@@ -1,0 +1,33 @@
+.section {
+  &__background {
+    &--desktop {
+      @include mq($until: tablet-w) {
+        display: none;
+      }
+    }
+
+    &--mobile {
+      @include mq($until: tablet-w) {
+        display: flex;
+        justify-content: center;
+      }
+    }
+  }
+
+  &--flex {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__background-image {
+    display: block;
+  }
+
+  &__content {
+    &--absolute {
+      position: absolute;
+    }
+  }
+}
+
