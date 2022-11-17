@@ -140,7 +140,7 @@ const setLocation = (location) => {
 const getMembershipDetails = () => {
   if (!singleton.id) return Promise.reject(new Error('Customer id not defined.'));
 
-  return axios.get('/apps/wildfox/active_membership', { params: { customer_id: singleton.id } })
+  return axios.get('/apps/meat-me/active_membership', { params: { customer_id: singleton.id } })
     .then(({ data: membershipDetails }) => membershipDetails)
     .catch((err) => window.console.warn(err));
 };
@@ -187,7 +187,7 @@ const sendPaymentUpdateEmail = () => {
     customer_id: singleton.id,
   };
 
-  return axios.post('/apps/wildfox/send_payment_method_update_email', data);
+  return axios.post('/apps/meat-me/send_payment_method_update_email', data);
 };
 
 /**
@@ -243,7 +243,7 @@ const cancelMembership = () => {
   if (!singleton.id) return Promise.reject(new Error('Customer id not defined.'));
   if (!singleton.active_membership_id) return Promise.reject(new Error('Customer is not a member.'));
 
-  return axios.get('/apps/wildfox/cancel_membership',
+  return axios.get('/apps/meat-me/cancel_membership',
     {
       params: {
         customer_id: singleton.id,

@@ -14,7 +14,30 @@
     },
     "widget": {
       "type": "membership-tiers__widget",
-      "settings": {}
+      "blocks": {
+        "20956f06-0b05-422d-97c0-154e2ff4156b": {
+          "type": "yearly_membership",
+          "settings": {
+            "title": "Membresía anual",
+            "button_style": "membership-form__submit--light"
+          }
+        },
+        "ac56133c-902f-42f0-bc80-04eaef189ae4": {
+          "type": "monthly_membership",
+          "settings": {
+            "title": "Membresía mensual",
+            "button_style": "membership-form__submit--dark"
+          }
+        }
+      },
+      "block_order": [
+        "20956f06-0b05-422d-97c0-154e2ff4156b",
+        "ac56133c-902f-42f0-bc80-04eaef189ae4"
+      ],
+      "settings": {
+        "title": "Become a member today",
+        "title_color": "membership-forms__heading--light"
+      }
     },
     "table": {
       "type": "membership-tiers__table",

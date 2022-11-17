@@ -137,6 +137,12 @@
           saturday: {{ 'find_a_store.days_abbr.saturday' | t | json }},
           sunday: {{ 'find_a_store.days_abbr.sunday' | t | json }}
         }
+      },
+      membership: {
+        monthly_suffix: {{ 'membership_tiers.form.monthly_suffix' | t | json }},
+        yearly_suffix: {{ 'membership_tiers.form.yearly_suffix' | t | json }},
+        monthly_billing_info: {{ 'membership_tiers.form.monthly_billing_info' | t | json }},
+        yearly_billing_info: {{ 'membership_tiers.form.yearly_billing_info' | t | json }},
       }
     },
   };

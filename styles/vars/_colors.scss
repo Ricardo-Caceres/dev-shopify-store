@@ -1,4 +1,5 @@
 // Basic colors
+$color-black: #000000;
 $color-white: #ffffff;
 $color-grey: #666666;
 $color-grey-medium: #c6c6c6;
@@ -6,6 +7,7 @@ $color-greyish-brown: #3d3935;
 $color-red: #d14124;
 $color-accent-prime: #7e6a54;
 $color-beige: #f3dab2;
+$color-grey-light: #e0e0e0;
 
 $color-primary: $color-greyish-brown;
 $color-secondary: $color-white;
@@ -13,6 +15,9 @@ $color-tertiary: $color-grey-medium;
 $color-quaternary: $color-red;
 $color-quinary: $color-grey;
 $color-senary: $color-beige;
+
+// Backgrounds
+$color-background: $color-grey-light;
 
 // Validation colors
 $color-success: #006600;
@@ -26,4 +31,4 @@ $modal-overlay-prime: rgba(61, 57, 53, 0.6);
 // Gradients
 $gradient-button: linear-gradient(180deg, #a38c71 0%, #8f7b64 6.25%, #685642 100%);
 $gradient-button--dark: linear-gradient(180deg, #64615d 0%, #3d3935 6.25%, #181818 100%);
-$gradient-button--white: linear-gradient(180deg, darken($color-secondary, 5%), $color-secondary 10.42%, darken($color-secondary, 10%) 97.4%);
+$gradient-button--white: linear-gradient(180deg, #f5f5f5 0%, #ffffff 10.42%, #ececec 97.4%);

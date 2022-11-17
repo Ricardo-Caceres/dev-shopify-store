@@ -1,0 +1,65 @@
+<section class="membership-forms" >
+  <h1 class="membership-forms__heading {{ section.settings.title_color }}">{{ section.settings.title }}</h1>
+  <form class="membership-form">
+    {%- for block in section.blocks -%}
+      <div class="membership-form__content">
+        <h2 class="membership-form__title">{{ block.settings.title }}</h2>
+        {%- if block.type == 'yearly_membership' -%}
+          <p class="membership-form__price" v-text="yearlyPrice"></p>
+          <p class="membership-form__info" v-text="yearlyInfo"></p>
+          <button
+            class="membership-form__submit {{ block.settings.button_style }} loadable"
+            @click.prevent="checkoutSubscription('yearly')"
+            :class="[{ disabled: isWidgetDisabled }, { 'is-loading':  loadingCheckoutYearly }]"
+          >
+            <template v-if="customer.is_legacy_member && isExpiringMember">
+              <span :class="['membership-form__btn-text', {'membership-form__btn-text--hidden' : loadingCheckoutYearly }]">{{ "membership_tiers.form.renew" | t }}</span>
+            </template>
+            <template v-else>
+              <span v-if="!isZipServed" class="membership-zip__notice">
+                {{ "membership_tiers.form.not_served" | t }}
+              </span>
+              <span v-else-if="isAlreadySubscribed" class="membership-zip__notice">
+                {{ "membership_tiers.form.already_subscribed" | t }}
+              </span>
+              <span v-else :class="['membership-form__btn-text', {'membership-form__btn-text--hidden' : loadingCheckoutYearly }]">
+                {% unless customer %}
+                  {{ "membership_tiers.form.subscribe_login_prefix" | t }}
+                {% endunless %}
+                {{ "membership_tiers.form.subscribe" | t }}
+              </span>
+            </template>
+          </button>
+        {%- else -%}
+          <p class="membership-form__price" v-text="monthlyPrice"></p>
+          <p class="membership-form__info" v-text="monthlyInfo"></p>
+          <button
+            class="membership-form__submit {{ block.settings.button_style }} loadable"
+            @click.prevent="checkoutSubscription('monthly')"
+            :class="[{ disabled: isWidgetDisabled }, { 'is-loading': loadingCheckoutMonthly }]"
+          >
+            <template v-if="customer.is_legacy_member && isExpiringMember">
+              <span :class="['membership-form__btn-text', {'membership-form__btn-text--hidden' : loadingCheckoutMonthly }]">
+                {{ "membership_tiers.form.renew" | t }}
+              </span>
+            </template>
+            <template v-else>
+              <span v-if="!isZipServed" class="membership-zip__notice">
+                {{ "membership_tiers.form.not_served" | t }}
+              </span>
+              <span v-else-if="isAlreadySubscribed" class="membership-zip__notice">
+                {{ "membership_tiers.form.already_subscribed" | t }}
+              </span>
+              <span v-else :class="['membership-form__btn-text', {'membership-form__btn-text--hidden' : loadingCheckoutMonthly }]">
+                {% unless customer %}
+                  {{ "membership_tiers.form.subscribe_login_prefix" | t }}
+                {% endunless %}
+                {{ "membership_tiers.form.subscribe" | t }}
+              </span>
+            </template>
+          </button>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </form>
+</section>

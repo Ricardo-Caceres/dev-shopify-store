@@ -19,10 +19,10 @@
     "collection_tile_image_max": 800,
     "line_item_image_max": 400,
     "responsive_sizes": "360,420,480,540,600,720,840,960,1080,1200,1440,1680,1920",
+    "new_products_badge_expiration_days": 30,
     "products_page_size": 28,
     "results_page_size": 28,
     "articles_page_size": 12,
-    "new_products_badge_expiration_days": 30,
     "comments_page_size": 12,
     "addresses_page_size": 12,
     "orders_page_size": 12,
@@ -572,107 +572,6 @@
           "enable_top_view_menu": true
         }
       },
-      "1566313659684": {
-        "type": "shop_by",
-        "blocks": {
-          "4629abe7-93fd-4406-9934-f3229c8a40e6": {
-            "type": "category",
-            "disabled": true,
-            "settings": {
-              "title": "Papás",
-              "title_short": "Papás",
-              "link": "shopify:\/\/collections\/dia-del-padre",
-              "icon": "barbecue"
-            }
-          },
-          "cdc8c6cc-5e0d-4592-b579-d434e3bcf6d6": {
-            "type": "category",
-            "settings": {
-              "title": "Kits",
-              "title_short": "Kits",
-              "link": "shopify:\/\/collections\/kits-para-la-semana-a-precio-especial",
-              "icon": "cart"
-            }
-          },
-          "bc5bc770-c2c2-4008-a2ab-7777f2aad653": {
-            "type": "category",
-            "settings": {
-              "title": "Lo Nuevo",
-              "title_short": "Lo Nuevo",
-              "link": "shopify:\/\/collections\/nuevos-lanzamientos",
-              "icon": "award"
-            }
-          },
-          "1594923762659": {
-            "type": "category",
-            "settings": {
-              "title": "Res",
-              "title_short": "Res",
-              "link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "angus-beef"
-            }
-          },
-          "1577105075911": {
-            "type": "category",
-            "settings": {
-              "title": "Pollo",
-              "title_short": "Pollo",
-              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "chicken"
-            }
-          },
-          "82357e1e-22e4-4071-9a19-aa7af944d90d": {
-            "type": "category",
-            "settings": {
-              "title": "Pescado",
-              "title_short": "Pescado",
-              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "fish"
-            }
-          },
-          "1566313667324": {
-            "type": "category",
-            "disabled": true,
-            "settings": {
-              "title": "Cerdo",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/cerdo?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "pork"
-            }
-          },
-          "1566313766726": {
-            "type": "category",
-            "disabled": true,
-            "settings": {
-              "title": "Hamburguesas",
-              "title_short": "",
-              "link": "https:\/\/meatme.mx\/collections\/hamburguesas-1",
-              "icon": "hamburger"
-            }
-          },
-          "1566313689489": {
-            "type": "category",
-            "settings": {
-              "title": "Rápido y Fácil",
-              "title_short": "Rápido y Fácil",
-              "link": "shopify:\/\/collections\/rapido-y-facil",
-              "icon": "pots"
-            }
-          }
-        },
-        "block_order": [
-          "4629abe7-93fd-4406-9934-f3229c8a40e6",
-          "cdc8c6cc-5e0d-4592-b579-d434e3bcf6d6",
-          "bc5bc770-c2c2-4008-a2ab-7777f2aad653",
-          "1594923762659",
-          "1577105075911",
-          "82357e1e-22e4-4071-9a19-aa7af944d90d",
-          "1566313667324",
-          "1566313766726",
-          "1566313689489"
-        ],
-        "settings": {}
-      },
       "1573248649503": {
         "type": "featured_collection",
         "settings": {
@@ -738,8 +637,6 @@
         ],
         "settings": {
           "critical": false,
-          "background_image": "shopify:\/\/shop_images\/desksalmon.png",
-          "background_image_mb": "shopify:\/\/shop_images\/movilsalmon.png",
           "background_color": "#ffffff",
           "section_height": "custom",
           "section_height_custom": 400,
@@ -1169,8 +1066,6 @@
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/1409x425milanesas_5eef0880-341d-4f63-97e2-2da99f04869f.png",
-              "background_image_mb": "shopify:\/\/shop_images\/400x425BISTECS.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1207,8 +1102,6 @@
           "61782a08-261c-4ad0-89be-1f49a6034981": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/1409x425cortes.png",
-              "background_image_mb": "shopify:\/\/shop_images\/400x425cortes.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1245,8 +1138,6 @@
           "cbb3cfe2-be7e-4327-8331-b05a68cde055": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/1409x425cerdo.png",
-              "background_image_mb": "shopify:\/\/shop_images\/400x425cerdo_c117ed74-f843-4799-afdd-ea2bbd5ae427.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1284,8 +1175,6 @@
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/1409x425cerdo.png",
-              "background_image_mb": "shopify:\/\/shop_images\/400x425cerdo_c117ed74-f843-4799-afdd-ea2bbd5ae427.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1323,8 +1212,6 @@
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Kits_para_la_Semana_Desk.png",
-              "background_image_mb": "shopify:\/\/shop_images\/Kits_para_la_Semana_Movil.png",
               "background_color": "rgba(0,0,0,0)",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1362,8 +1249,6 @@
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Kit_del_Dia_del_Padre_Bistec_Desk.png",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Kit_del_Dia_del_Padre_Bistec_Movil.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1839,8 +1724,6 @@
         ],
         "settings": {
           "critical": false,
-          "background_image": "shopify:\/\/shop_images\/deskchiles.png",
-          "background_image_mb": "shopify:\/\/shop_images\/movilchiles.png",
           "background_color": "#ffffff",
           "section_height": "custom",
           "section_height_custom": 400,
@@ -1850,6 +1733,37 @@
           "light": false,
           "tall": false,
           "go-down-chevron": false
+        }
+      },
+      "shop_by": {
+        "type": "shop_by",
+        "settings": {}
+      },
+      "membership-tiers__widget": {
+        "type": "membership-tiers__widget",
+        "blocks": {
+          "a3b27f67-e1e3-4b3a-811d-7d6c7bbdd7bb": {
+            "type": "yearly_membership",
+            "settings": {
+              "title": "Membresía anual",
+              "button_style": "membership-form__submit--light"
+            }
+          },
+          "8fd55ce6-5425-4ab8-a979-6d2053563ff7": {
+            "type": "monthly_membership",
+            "settings": {
+              "title": "Membresía mensual",
+              "button_style": "membership-form__submit--dark"
+            }
+          }
+        },
+        "block_order": [
+          "a3b27f67-e1e3-4b3a-811d-7d6c7bbdd7bb",
+          "8fd55ce6-5425-4ab8-a979-6d2053563ff7"
+        ],
+        "settings": {
+          "title": "Become a member today",
+          "title_color": "membership-forms__heading--light"
         }
       }
     },

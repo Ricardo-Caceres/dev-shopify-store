@@ -34,7 +34,7 @@ export default {
   },
   methods: {
     scrollToMembership() {
-      scrollTo('.membership-form');
+      scrollTo('#membershipwidget');
     },
     togglePaymentUpdateNotice(isEmailSent) {
       if (isEmailSent) {

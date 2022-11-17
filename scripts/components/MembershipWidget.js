@@ -1,4 +1,4 @@
-import MembershipForm from './MembershipForm';
+import MembershipForms from './MembershipForms';
 import MembershipData from '../mixins/MembershipData';
 import productFactory from '../objects/Product/Factory';
 import '../../styles/components/_membership-widget.scss';
@@ -7,7 +7,7 @@ export default {
   name: 'MembershipWidget',
   mixins: [MembershipData],
   components: {
-    MembershipForm,
+    MembershipForms,
   },
   data() {
     return {
@@ -17,24 +17,6 @@ export default {
         yearly: null,
       },
     };
-  },
-  computed: {
-    sellingPlanOptionsWithValues() {
-      return [
-        {
-          name: 'monthly',
-          displayName: `${this.$options.filters.money(this.membershipPrices.monthly)} / mes`,
-          info: 'Facturado mensualmente',
-          disabled: false,
-        },
-        {
-          name: 'yearly',
-          displayName: `${this.$options.filters.money(this.membershipPrices.yearly)} / año`,
-          info: `${this.$options.filters.money(this.membershipPrices.yearly / 12)} / mes, facturado anualmente`,
-          disabled: false,
-        },
-      ];
-    },
   },
   methods: {
     setProductPrices() {

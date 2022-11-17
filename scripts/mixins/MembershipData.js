@@ -48,5 +48,13 @@ export default {
 
       return isDisabled;
     },
+    isAlreadySubscribed() {
+      return (
+        this.customer.is_modern_member || (this.customer.is_legacy_member && !this.isExpiringMember)
+      );
+    },
+    isZipServed() {
+      return this.customer.store && this.customer.store?.subscription_eligible;
+    },
   },
 };

@@ -1,18 +1,20 @@
-{%- assign class_name = ' membership-widget' -%}
-{%- if modifier != blank -%}
-  {%- assign class_name = class_name | append: '--' | append: modifier | prepend: class_name -%}
-{%- endif -%}
-
 <div
-  class="{{- class_name | lstrip -}}"
+  class="membership-widget"
   :class="{ disabled: isWidgetDisabled }"
 >
-  <membership-form
-  inline-template
-  :selling-plan-options-with-values="sellingPlanOptionsWithValues"
-  :is-widget-disabled="isWidgetDisabled"
-  :are-prices-set="arePricesSet"
+  {% render 'image--responsive' with
+      image: section.settings.background_image,
+      wrapper_class: "membership-widget__background",
+      image_class: "membership-widget__background-img",
+      alt_text: {{ section.settings.background_image.alt }},
+      crop: 'center'
+  %}
+  <membership-forms
+    inline-template
+    :is-widget-disabled="isWidgetDisabled"
+    :are-prices-set="arePricesSet"
+    :membership-prices="membershipPrices"
   >
-    {% render 'form--membership', modifier: modifier %}
-  </membership-form>
+    {% render 'forms--membership' %}
+  </membership-forms>
 </div>

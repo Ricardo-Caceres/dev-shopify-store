@@ -1,5 +1,97 @@
 <membership-widget inline-template>
-  {% render 'membership-tiers__widget', modifier: 'stacked' %}
+  {% render 'membership-tiers__widget' %}
 </membership-widget>
 
-
+{% schema %}
+  {
+    "name": "Membership Widget",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "Become a member today"
+      },
+      {
+        "type": "select",
+        "id": "title_color",
+        "label": "Title Color",
+        "options": [
+          {
+            "value": "membership-forms__heading--light",
+            "label": "Light"
+          },
+          {
+            "value": "membership-forms__heading--dark",
+            "label": "Dark"
+          }
+        ],
+        "default": "membership-forms__heading--light"
+      },
+      {
+        "type": "image_picker",
+        "id": "background_image",
+        "label": "Background Image",
+        "info": "Recommended image dimensions: 1440x544"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "yearly_membership",
+        "name": "Yearly Membership",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "select",
+            "id": "button_style",
+            "label": "Button Style",
+            "options": [
+              {
+                "value": "membership-form__submit--light",
+                "label": "Light"
+              },
+              {
+                "value": "membership-form__submit--dark",
+                "label": "Dark"
+              }
+            ],
+            "default": "membership-form__submit--light"
+          }
+        ]
+      },
+      {
+        "type": "monthly_membership",
+        "name": "Monthly Membership",
+        "limit": 1,
+        "settings": [
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title"
+          },
+          {
+            "type": "select",
+            "id": "button_style",
+            "label": "Button Style",
+            "options": [
+              {
+                "value": "membership-form__submit--light",
+                "label": "Light"
+              },
+              {
+                "value": "membership-form__submit--dark",
+                "label": "Dark"
+              }
+            ],
+            "default": "membership-form__submit--light"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}
