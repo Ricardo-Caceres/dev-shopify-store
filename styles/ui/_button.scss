@@ -93,12 +93,12 @@ input {
   &--tertiary {
     display: inline-block;
     margin: 1rem;
-    color: $color-white;
+    color: $color-secondary;
     background: $gradient-button--dark;
     font-size: 0.75rem;
     padding: 0.95rem;
-    border: 1px solid $color-black;
-    box-shadow: 0 0.25rem 0.25rem rgba($color-black, 0.1);
+    border: 1px solid $color-primary;
+    box-shadow: 0 0.25rem 0.25rem rgba($color-primary, 0.1);
     border-radius: 0.25rem;
     text-transform: uppercase;
     line-height: 1.5;
@@ -111,7 +111,7 @@ input {
     border-radius: 0.25rem;
     background: $gradient-button--white;
     color: $color-primary;
-    border: 1px solid $color-background;
+    border: 1px solid lighten($color-tertiary, 10%);
   }
 }
 

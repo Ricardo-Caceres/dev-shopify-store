@@ -30,7 +30,7 @@
   }
 
   &__heading--light {
-    color: $color-white;
+    color: $color-secondary;
   }
 
   &__heading--dark {
@@ -61,7 +61,7 @@
 
   &__content {
     width: 100%;
-    background: $color-white;
+    background: $color-secondary;
     color: $color-primary;
     display: flex;
     flex-direction: column;
@@ -106,30 +106,30 @@
   }
 
   &__submit.disabled {
-    background: $color-grey-medium;
-    border: $color-grey-medium;
+    background: $color-tertiary;
+    border: $color-tertiary;
     color: lighten($color-primary, 20%);
   }
 
   &__submit--light {
-    background: $color-white;
+    background: $color-secondary;
     border: 1px solid $color-primary;
     color: $color-primary;
   }
 
   &__submit--light:hover {
     background: $color-primary;
-    color: $color-white;
+    color: $color-secondary;
   }
 
   &__submit--dark {
     background: $color-primary;
     border: 1px solid $color-primary;
-    color: $color-white;
+    color: $color-secondary;
   }
 
   &__submit--dark:hover {
-    background: $color-white;
+    background: $color-secondary;
     color: $color-primary;
   }
 
