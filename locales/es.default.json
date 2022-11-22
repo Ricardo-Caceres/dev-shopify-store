@@ -608,7 +608,7 @@
     "sorting": {
       "title": "Ordenar por",
       "submit": "Ordenar",
-      "active_filters": "filtros aplicados",
+      "active_filters": "Filtros aplicados",
       "manual": "Destacado",
       "best-selling": "Más popular",
       "price-ascending": "Precio (bajo - alto)",
