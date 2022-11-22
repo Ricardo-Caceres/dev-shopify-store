@@ -61,12 +61,17 @@ export default {
       openedSubMenu: '', // The currently opened submenu
       isNavOpen: false,
       resultsCache: [],
-      productsCount: this.collection.products_count,
+      itemsCount: this.collection.products_count,
       page: 1,
       sortBy: this.collection.sort_by || this.collection.default_sort_by,
     };
   },
   computed: {
+    activeFacetsValues() {
+      return Object.values(this.activeFacets).reduce(
+        (previousValue, currentValue) => previousValue.concat(currentValue), [],
+      );
+    },
     activeFacetsCount() {
       return Object.values(this.activeFacets).reduce((count, values) => count + values.length, 0);
     },
@@ -158,10 +163,6 @@ export default {
    */
   created() {
     this.initFacets();
-
-    if (this.$mq.desktop || (this.$mq.tablet_w && !this.$mq.tablet)) {
-      this.isNavOpen = true;
-    }
   },
   watch: {
     /**
@@ -191,6 +192,40 @@ export default {
     },
   },
   methods: {
+    removeFilter(value) { // TODO: Re-engineer this naive solution. It is very messy.
+      const facetsWithActiveValues = Object.entries(this.activeFacets).filter(
+        (entry) => entry[1].length > 0,
+      );
+      let facetName = '';
+      let facetIndex = -1;
+
+      // eslint-disable-next-line no-plusplus
+      for (let i = 0; i < facetsWithActiveValues.length; i++) {
+        const currentFacet = facetsWithActiveValues[i];
+        const indexOfValue = currentFacet[1].indexOf(value);
+
+        if (indexOfValue > -1) {
+          [facetName] = currentFacet;
+          facetIndex = indexOfValue;
+          break;
+        }
+      }
+
+      this.activeFacets[facetName].splice(facetIndex, 1);
+    },
+    /**
+     * Look through the url search params and apply any filters that might be set
+     */
+    loadFiltersFromParams() {
+      const searchParams = new URLSearchParams(window.location.search);
+
+      searchParams.forEach((value, key) => {
+        if (!this.activeFacets[key]) return;
+
+        const facetValues = value.split(',');
+        facetValues.forEach((val) => this.activeFacets[key].push(val));
+      });
+    },
     /**
      * Search Algolia for the list of facet and values that
      * can be applied to the current collection.
@@ -198,6 +233,7 @@ export default {
     initFacets() {
       this.search().then(({ facets }) => {
         this.allFacets = facets;
+        this.loadFiltersFromParams();
       });
     },
     /**
@@ -218,7 +254,7 @@ export default {
         .then((collection) => {
           const { facets, products_count: count } = collection;
           this.currentFacets = facets;
-          this.productsCount = count;
+          this.itemsCount = count;
           this.$set(this.resultsCache, cacheKey, collection);
           this.loaded = true;
           return collection;
@@ -255,8 +291,7 @@ export default {
     openSubMenu(menu) {
       this.openedSubMenu = menu;
 
-      // close nav menu on mobile when opening submenu
-      if (menu && (this.$mq.tablet || this.$mq.phone)) {
+      if (menu) {
         this.isNavOpen = false;
       }
     },
@@ -265,8 +300,21 @@ export default {
      * Reset to the first page
      */
     resetResults() {
+      this.updateUrlParams();
       this.resultsCache = [];
       this.page = 1;
+    },
+    /**
+     * Check what facets are active and update the url params to reflect that
+     */
+    updateUrlParams() {
+      const url = new URL(window.location);
+
+      Object.entries(this.activeFacets).forEach(([key, val]) => {
+        val.length ? url.searchParams.set(key, val) : url.searchParams.delete(key);
+      });
+
+      window.history.replaceState({}, '', url.toString());
     },
     openFilters() {
       this.isFacetsOpen = true;

@@ -2,6 +2,7 @@ import CustomerRepository from '../objects/Customer/Repository';
 import { PERMITTED_BADGES, BADGE_PREFIX } from '../objects/Constants';
 
 const { settings } = window.theme;
+const customer = CustomerRepository.getCustomer();
 
 export default {
   computed: {
@@ -19,6 +20,9 @@ export default {
       const badge = PERMITTED_BADGES.find((tag) => tag === badgeString);
 
       return badge;
+    },
+    hasStore() {
+      return customer.store;
     },
     previouslyOrderedProductDates() {
       return CustomerRepository.getPreviouslyOrderedProductDates();

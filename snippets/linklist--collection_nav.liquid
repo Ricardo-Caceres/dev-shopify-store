@@ -1,16 +1,39 @@
-<slide-up-down tag="nav" class="collection-navigation" :active="isNavOpen" v-cloak>
-  <ul class="collection-navigation__items">
-    {%- for link in navigation.links -%}
+<div class="search-facet" :class="{ 'search-facet--open': isNavOpen }">
+  <button class="search-facet__toggle" type="button" @click="toggleNavMenu">
+    <span class="search-facet__toggle-content">
+      <span>{{ 'collections.navigation.title' | t }}</span>
+    </span>
+    <span class="search-facet__toggle-icon">{% render 'icons' with 'chevron-down-heavy' as icon -%}</span>
+  </button>
+  <slide-up-down tag="nav" class="collection-navigation" :active="isNavOpen" v-cloak>
+    <ul class="collection-navigation__items">
+      {% comment %} Adds an 'All' menu to all collections with navigation links set {% endcomment %}
       <li class="collection-navigation__item">
         <a class="collection-navigation__link"
-          href="{{ link.url }}"
-          title="{{ link.object.title | escape }}"
-          :class="{ 'collection-navigation__link--active': collection.handle == '{{ link.object.handle }}' }"
+          href="{{ collection.url }}"
+          title="{{ collection.title }}"
+          :class="{ 'collection-navigation__link--active': collection.handle == '{{ collection.handle }}' }"
           @click.prevent="updateCollection({
+            title: 'All {{ collection.title }}',
+            handle: '{{ collection.handle }}',
+          })"
+        >
+          {{ 'collections.navigation.see_all' | t: collection_title: collection.title }}
+        </a>
+      </li>
+
+      {%- for link in navigation.links -%}
+        <li class="collection-navigation__item">
+          <a class="collection-navigation__link"
+            href="{{ link.url }}"
+            title="{{ link.object.title | escape }}"
+            :class="{ 'collection-navigation__link--active': collection.handle == '{{ link.object.handle }}' }"
+            @click.prevent="updateCollection({
               title: '{{ link.object.title }}',
               handle: '{{ link.object.handle }}',
             })">{{ link.title }}</a>
-      </li>
-    {%- endfor -%}
-  </ul>
-</slide-up-down>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </slide-up-down>
+</div>
