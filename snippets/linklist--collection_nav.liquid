@@ -14,7 +14,7 @@
           title="{{ collection.title }}"
           :class="{ 'collection-navigation__link--active': collection.handle == '{{ collection.handle }}' }"
           @click.prevent="updateCollection({
-            title: 'All {{ collection.title }}',
+            title: '{{ 'collections.navigation.see_all' | t: collection_title: collection.title }}',
             handle: '{{ collection.handle }}',
           })"
         >

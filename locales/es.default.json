@@ -599,16 +599,16 @@
         "other": "{{ count }} productos"
       },
       "collection_label": "Colección",
-      "breadcrumb_title": "Home"
+      "breadcrumb_title": "Hogar"
     },
     "navigation": {
-      "title": "Type",
-      "see_all": "All {{ collection_title }}"
+      "title": "Escribe",
+      "see_all": "Todos {{ collection_title }}"
     },
     "sorting": {
       "title": "Ordenar por",
       "submit": "Ordenar",
-      "active_filters": "Applied filters",
+      "active_filters": "filtros aplicados",
       "manual": "Destacado",
       "best-selling": "Más popular",
       "price-ascending": "Precio (bajo - alto)",
@@ -619,14 +619,14 @@
       "title-descending": "Título (Z - A)"
     },
     "filters": {
-      "filter_sort": "Filter and sort",
+      "filter_sort": "Filtrar y ordenar",
       "filter": "Filtro",
       "title_tags": "Filtrar por",
       "all_tags": "Todos los productos",
-      "apply": "Apply",
-      "clear": "Clear",
+      "apply": "Aplicar",
+      "clear": "Borrar",
       "clear_all": "Borrar todo",
-      "back": "Back",
+      "back": "Atrás",
       "see_products": {
         "one": "Ver {n} producto",
         "other": "Ver {n} productos"
