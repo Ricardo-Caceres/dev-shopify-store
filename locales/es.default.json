@@ -1059,6 +1059,9 @@
         "recipes_subtitle": "Métodos de cocina",
         "recipes_blog": "recetas",
         "recipes_video_button": "Ver consejos de cocina"
+      },
+      "accessibility": {
+        "url_label": "página del producto"
       }
     },
     "product_details": {

@@ -32,7 +32,7 @@
       :responsive="{ 996: { edgePadding: 0, gutter: 0 } }"
     >
       <div v-for="image in galleryImages">
-        <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="handleProductClick" :aria-label=" product.title + ' Product Page'">
+        <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="handleProductClick" :aria-label="`${product.title} {{ 'products.product.accessibility.url_label' | t }}`">
           <responsive-image :image-data="{ ...image, width: 500 }" max-size="500x500" crop="center" class="product-tile__image"></responsive-image>
         </a>
       </div>
