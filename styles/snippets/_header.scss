@@ -28,19 +28,14 @@
 }
 
 .site-header__logo {
-  min-width: 6.5rem;
+  min-width: rem(110px);
+
+  @include mq($from: mobile-l) {
+    min-width: rem(130px);
+  }
 
   @include mq($until: laptop) {
     margin-right: auto;
-  }
-
-  @include mq($from: mobile-w) {
-    min-width: 8.5rem;
-  }
-
-  @include mq($from: laptop) {
-    flex-basis: 9.375rem;
-    min-width: fit-content;
   }
 }
 
