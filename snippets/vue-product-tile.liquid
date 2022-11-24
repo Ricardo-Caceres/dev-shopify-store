@@ -32,7 +32,7 @@
       :responsive="{ 996: { edgePadding: 0, gutter: 0 } }"
     >
       <div v-for="image in galleryImages">
-        <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="handleProductClick" v-bind:aria-label=" product.title + ' Product Page'">
+        <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="handleProductClick" :aria-label="`${product.title} {{ 'products.product.accessibility.url_label' | t }}`">
           <responsive-image :image-data="{ ...image, width: 500 }" max-size="500x500" crop="center" class="product-tile__image"></responsive-image>
         </a>
       </div>
@@ -41,7 +41,7 @@
     <a v-else class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="handleProductClick">
       <div class="product-tile__gallery-wrapper">
         <ul class="product-tile__gallery-track">
-          <li class="product-tile__gallery-image" v-for="(image, index) in galleryImages">
+          <li v-for="(image, index) in galleryImages" class="product-tile__gallery-image" >
             <responsive-image
               :image-data="{ ...image, width: 2048 }"
               max-size="500x500"
@@ -58,7 +58,7 @@
     {% assign prev_icon = prev_icon | default: 'chevron-left' %}
     {% assign next_icon = next_icon | default: 'chevron-right' %}
 
-    <div :id="`arrows_${product.id}`" class="slider__arrows {% if light %}slider__arrows--light{% endif %} {% if shop_by %}slider__arrows--shop_by{% endif %} " v-if="galleryImages.length > 1">
+    <div v-if="galleryImages.length > 1" :id="`arrows_${product.id}`" class="slider__arrows {% if light %}slider__arrows--light{% endif %} {% if shop_by %}slider__arrows--shop_by{% endif %} " >
       <button class="slider__arrow slider__arrow--prev{% if shop_by %} slider__arrow--shop_by{% endif %}" type="button" {% if disabled_prev %}disabled{% endif %}  aria-label="{{ 'products.product_details.slider.prev' | t }}" tabindex="0">
         {%- render 'icons' with prev_icon as icon -%}
       </button>
@@ -67,8 +67,8 @@
       </button>
     </div>
 
-    <div :id="`dots_${product.id}`" class="slider__dots" v-if="galleryImages.length > 1">
-      <button class="slider__dot" type="button" v-for="image in galleryImages"></button>
+    <div v-if="galleryImages.length > 1" :id="`dots_${product.id}`" class="slider__dots" >
+      <button v-for="image in galleryImages" class="slider__dot" type="button" ></button>
     </div>
     <div v-if="badge" class="badge"><span class="badge__name" v-text="badge"></span></div>
     {%- render 'product__square-badges' -%}

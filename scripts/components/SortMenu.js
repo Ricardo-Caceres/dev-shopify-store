@@ -48,17 +48,6 @@ export default {
     toggleDropdown() {
       this.$emit('open-sub-menu', this.menuExpanded ? '' : MENU_KEY);
     },
-    outClick(event) {
-      if (this.menuExpanded && !this.$el.contains(event.target)) {
-        this.$emit('open-sub-menu', '');
-      }
-    },
-  },
-  mounted() {
-    document.getElementById('MainContent').addEventListener('click', this.outClick);
-  },
-  destroyed() {
-    document.getElementById('MainContent').removeEventListener('click', this.outClick);
   },
   template: '#vue-sort-menu',
 };

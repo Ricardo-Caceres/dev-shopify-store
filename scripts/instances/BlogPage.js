@@ -22,7 +22,7 @@ export default {
   },
   data: {
     resultsCache: [],
-    articlesCount: 0,
+    itemsCount: 0,
     blog: blogFactory.create(blogData),
     limit: articlesPerPage,
     page: 1,
@@ -95,7 +95,7 @@ export default {
       return blogFactory.load(this.blog, this.searchParams)
         .then((blog) => {
           const { articles_count: count } = blog;
-          this.articlesCount = count;
+          this.itemsCount = count;
           this.$set(this.resultsCache, cacheKey, blog);
           return blog;
         });

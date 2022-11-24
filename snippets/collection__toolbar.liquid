@@ -1,50 +1,23 @@
-{%- comment -%}
-
-Collection toolbar, including product count, filters, and sorting.
-
-Objects Referenced:
- • collection https://help.shopify.com/en/themes/liquid/objects/collection
-
-{%- endcomment -%}
-{%- liquid
-  assign menu = linklists[settings.collection_navigation]
-  for link in menu.links
-    unless link.object.handle == collection.handle
-      for sublink in link.links
-        if sublink.object.handle == collection.handle
-          assign collection_navigation = link
-          assign isSubcollection = true
-          break
-        endif
-      endfor
-    else
-      assign collection_navigation = link
-      break
-    endunless
-    if isSubcollection
-      break
-    endif
-  endfor
--%}
-
-<div class="collection__toolbar {%- if collection_navigation %} collection__toolbar--has-nav {%- endif -%}" :class="{ 'collection__toolbar--nav-open': isNavOpen }">
-
-  {%- if collection_navigation -%}
-    <button class="collection__nav-toggle" @click="toggleNavMenu">
-      <h1 class="collection__title"><span v-text="collection.title">{{ collection.title }}</span> {% render 'icons' with 'chevron-down-heavy' as icon -%}</h1>
-    </button>
-    {%- render 'linklist--collection_nav', navigation: collection_navigation -%}
-  {%- else -%}
-    <h1 class="collection__title">{{ collection.title }}</h1>
-  {%- endif -%}
-
-  <button class="collection__filter-toggle" :class="{ 'collection__filter-toggle--active': isFilterActive }" @click="openFilters">
-    {% render 'icons' with 'filters' as icon -%}
-    {{ 'collections.filters.filter' | t }}
-    <span class="collection__filter-toggle-count" v-text="activeFacetsCount"></span>
-  </button>
-  {%- render 'collection__facets' -%}
-
-  {%- render 'vue-search-facet' -%}
-  {%- render 'vue-sort-menu' -%}
+<div class="collection-toolbar">
+  <div class="collection-toolbar__facets">
+    <p class="collection-toolbar__prefix">{{- 'collections.sorting.active_filters' | t -}}</p>
+    <div v-if="activeFacetsValues.length" class="collection-toolbar__facet-values">
+      <button
+        v-for="facet in activeFacetsValues"
+        class="collection-toolbar__facet"
+        @click="removeFilter(facet)"
+      >
+        <span class="collection-toolbar__icon">{% render 'icons' with 'x' as icon -%}</span>
+        <span class="collection-toolbar__text" v-text="facet"></span>
+      </button>
+    </div>
+  </div>
+  <sort-menu
+    v-model="sortBy"
+    :options="collection.sort_options"
+    :opened-sub-menu="openedSubMenu"
+    @open-sub-menu="openSubMenu"
+  >
+    {% render 'vue-sort-menu' -%}
+  </sort-menu>
 </div>

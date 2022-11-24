@@ -598,11 +598,17 @@
         "one": "{{ count }} producto",
         "other": "{{ count }} productos"
       },
-      "collection_label": "Colección"
+      "collection_label": "Colección",
+      "breadcrumb_title": "Hogar"
+    },
+    "navigation": {
+      "title": "Escribe",
+      "see_all": "Todos {{ collection_title }}"
     },
     "sorting": {
       "title": "Ordenar por",
       "submit": "Ordenar",
+      "active_filters": "Filtros aplicados",
       "manual": "Destacado",
       "best-selling": "Más popular",
       "price-ascending": "Precio (bajo - alto)",
@@ -613,11 +619,14 @@
       "title-descending": "Título (Z - A)"
     },
     "filters": {
+      "filter_sort": "Filtrar y ordenar",
       "filter": "Filtro",
       "title_tags": "Filtrar por",
       "all_tags": "Todos los productos",
-      "back": "Volver a Productos",
+      "apply": "Aplicar",
+      "clear": "Borrar",
       "clear_all": "Borrar todo",
+      "back": "Atrás",
       "see_products": {
         "one": "Ver {n} producto",
         "other": "Ver {n} productos"
@@ -1050,6 +1059,9 @@
         "recipes_subtitle": "Métodos de cocina",
         "recipes_blog": "recetas",
         "recipes_video_button": "Ver consejos de cocina"
+      },
+      "accessibility": {
+        "url_label": "página del producto"
       }
     },
     "product_details": {
