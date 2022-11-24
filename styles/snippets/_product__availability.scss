@@ -1,10 +1,8 @@
 .availability {
   &--out-of-stock {
     .responsive-image::after {
-      content: attr(data-availability);
       position: absolute;
       inset: 0;
-      background: rgba($color-tertiary, 0.7);
       z-index: 5;
       display: flex;
       align-items: center;

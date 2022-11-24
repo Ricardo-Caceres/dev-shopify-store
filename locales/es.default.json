@@ -848,7 +848,8 @@
     },
     "previously_ordered": {
       "title": "Mis productos",
-      "none": "¡No hay órdenes todavía!"
+      "none": "¡No hay órdenes todavía!",
+      "purchased_on": "Comprado el"
     },
     "favorites": {
       "title": "Mis favoritos",
@@ -999,7 +1000,6 @@
       "in_stock": "En stock",
       "find_similar_products": "Encontrar productos similares",
       "sold_out": "Agotado",
-      "back_soon": "Regreso pronto",
       "not_served": "Cambiar el código postal para comprar",
       "available": "Disponible",
       "unavailable": "No disponible",
