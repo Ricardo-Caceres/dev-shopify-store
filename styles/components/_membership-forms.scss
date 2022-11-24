@@ -1,0 +1,142 @@
+@import '../common'; /* stylelint-disable-line scss/partial-no-import */
+@import '../ui/loader'; /* stylelint-disable-line scss/partial-no-import */
+
+.membership-forms {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  .account-section & {
+    padding: 2rem 0;
+  }
+
+  @include mq($until: tablet-w) {
+    padding: 3rem 0;
+  }
+
+  &__heading {
+    text-align: center;
+    font-size: rem(48px);
+    position: relative;
+    margin: 0 0 rem(60px);
+    font-weight: 500;
+
+    @include mq($until: tablet-w) {
+      font-size: rem(40px);
+    }
+  }
+
+  &__heading--light {
+    color: $color-secondary;
+  }
+
+  &__heading--dark {
+    color: $color-primary;
+  }
+}
+
+.membership-form {
+  position: relative;
+  display: flex;
+  width: 100%;
+  justify-content: center;
+  column-gap: rem(45px);
+
+  @include mq($until: tablet-w) {
+    flex-direction: column;
+    align-items: center;
+    row-gap: rem(45px);
+  }
+
+  .account-section & {
+    @include mq($until: laptop) {
+      flex-direction: column;
+      align-items: center;
+      row-gap: rem(45px);
+    }
+  }
+
+  &__content {
+    width: 100%;
+    background: $color-secondary;
+    color: $color-primary;
+    display: flex;
+    flex-direction: column;
+    padding: rem(32px 20px);
+    border-radius: rem(10px);
+    max-width: rem(317px);
+    border: 3px solid $color-primary;
+  }
+
+  &__title {
+    font-size: rem(28px);
+    margin: rem(0 0 10px 0);
+    font-weight: 500;
+  }
+
+  &__price,
+  &__info {
+    margin: 0;
+  }
+
+  &__price {
+    font-weight: 500;
+    margin-bottom: rem(4px);
+  }
+
+  &__info {
+    font-style: italic;
+    margin-bottom: rem(20px);
+  }
+
+  // TODO: Use button variable once refactor for WFF-3074 is completed
+  &__submit {
+    width: 100%;
+    padding: rem(12px);
+    border-radius: rem(25px);
+    font-family: $font-oswald;
+    text-transform: uppercase;
+    margin-top: auto;
+    cursor: pointer;
+    transition: background 0.25s;
+    transition: color 0.25s;
+  }
+
+  &__submit.disabled {
+    background: $color-tertiary;
+    border: $color-tertiary;
+    color: lighten($color-primary, 20%);
+  }
+
+  &__submit--light {
+    background: $color-secondary;
+    border: 1px solid $color-primary;
+    color: $color-primary;
+  }
+
+  &__submit--light:hover {
+    background: $color-primary;
+    color: $color-secondary;
+  }
+
+  &__submit--dark {
+    background: $color-primary;
+    border: 1px solid $color-primary;
+    color: $color-secondary;
+  }
+
+  &__submit--dark:hover {
+    background: $color-secondary;
+    color: $color-primary;
+  }
+
+  &__btn-text {
+    visibility: visible;
+  }
+
+  &__btn-text--hidden {
+    visibility: hidden;
+  }
+}

@@ -1,48 +1,54 @@
 {%- liquid
-assign order_subtotal_price = order.subtotal_price
-assign order_shipping_price = order.shipping_price
-assign order_tax_price = order.tax_price
-assign order_total_price = order.total_price
-assign order_total_tip = order.total_tip
-assign captures = order.transactions | where: 'kind', 'capture'
-assign refunds = order.transactions | where: 'kind', 'refund'
-for discount_application in order.discount_applications
-  if discount_application.target_type == 'shipping_line'
-    assign shipping_discount = discount_application.total_allocated_amount
-    break
-  endif
-endfor
-
-assign captured_transactions = '' | split: ''
-if captures.size > 0
-  assign captured_transactions = captures
-else
-  assign captured_transactions = refunds
-endif
-
-if captured_transactions.size > 0
-  assign order_total_price = 0
-  for transaction in captured_transactions
-    assign order_total_price = transaction.amount | plus: order_total_price
-  endfor
-  assign order_subtotal_price = 0
-  for line_item in order.line_items
-    assign actual_price_key = line_item.id | prepend: 'actual_price_'
-    assign order_subtotal_price = order.attributes[actual_price_key] | times: 100 | plus: order_subtotal_price
-  endfor
-  assign order_tax_price = order_total_price | minus: order_subtotal_price | minus: order_shipping_price | minus: order_total_tip
-else
-  assign order_subtotal_price = 0
-  for line_item in order.line_items
-    if line_item.properties['_price'] != blank
-      assign item_price = line_item.properties['_price'] | times: line_item.quantity
-    else
-      assign item_price = line_item.properties['_display_price'] | times: line_item.quantity
+  assign order_subtotal_price = order.subtotal_price
+  assign order_shipping_price = order.shipping_price
+  assign order_tax_price = order.tax_price
+  assign order_total_price = order.total_price
+  assign order_total_tip = order.total_tip
+  assign captures = order.transactions | where: 'kind', 'capture'
+  assign refunds = order.transactions | where: 'kind', 'refund'
+  assign is_membership_order = false
+  for discount_application in order.discount_applications
+    if discount_application.target_type == 'shipping_line'
+      assign shipping_discount = discount_application.total_allocated_amount
+      break
     endif
-    assign order_subtotal_price = order_subtotal_price | plus: item_price
   endfor
-  assign order_total_price = order.total_price | minus: order.line_items_subtotal_price | plus: order_subtotal_price
-endif
+
+  assign captured_transactions = captures | default: refunds
+
+  if captured_transactions.size > 0
+    assign order_total_price = 0
+    for transaction in captured_transactions
+      assign order_total_price = transaction.amount | plus: order_total_price
+    endfor
+
+    assign order_subtotal_price = 0
+    for line_item in order.line_items
+      assign actual_price_key = line_item.id | prepend: 'actual_price_'
+      assign order_subtotal_price = order.attributes[actual_price_key] | times: 100 | plus: order_subtotal_price
+    endfor
+
+    assign order_tax_price = order_total_price | minus: order_subtotal_price | minus: order_shipping_price | minus: order_total_tip
+  else
+    assign order_subtotal_price = 0
+    for line_item in order.line_items
+      if line_item.properties['_price'] != blank
+        assign item_price = line_item.properties['_price'] | times: line_item.quantity
+      else
+        assign item_price = line_item.properties['_display_price'] | times: line_item.quantity
+      endif
+
+      assign order_subtotal_price = order_subtotal_price | plus: item_price
+    endfor
+
+    assign order_total_price = order.total_price | minus: order.line_items_subtotal_price | plus: order_subtotal_price
+  endif
+
+  unless order.line_items[0].requires_shipping
+    assign is_membership_order = true
+    assign order_subtotal_price = order.subtotal_price
+    assign order_total_price = order.total_price
+  endunless
 -%}
 
 <div
@@ -56,9 +62,13 @@ endif
     <div class="flex-td one-eighth">
       {% render 'order__status' with order as order %}
     </div>
-    <div class="flex-td one-sixth account__order--fulfillment">
-      {% render 'order__fulfillment' with order as order %}
-    </div>
+
+    {%- unless is_membership_order -%}
+      <div class="flex-td one-sixth account__order--fulfillment">
+        {% render 'order__fulfillment' with order as order %}
+      </div>
+    {%- endunless -%}
+
     <div class="flex-td fill align-right order__actions">
       <button type="button"
         class="action action--primary"

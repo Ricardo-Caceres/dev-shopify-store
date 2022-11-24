@@ -43,7 +43,7 @@
 
 <div class="customer-membership__tiers" id="membershipwidget">
   <membership-widget inline-template>
-    {% render 'membership-tiers__widget' %}
+    {% section 'membership-tiers__widget' %}
   </membership-widget>
   {% section 'membership-tiers__table' %}
 </div>
@@ -51,4 +51,4 @@
 <h2 class="customer-membership__questions">
   {{- 'customer.membership.have_questions' | t -}}
 </h2>
-<a href="/pages/membership-tiers" class="action action--secondary">{{ 'customer.membership.learn_more' | t }}</a>
+<a href="/pages/membership-tiers" class="action action--tertiary">{{ 'customer.membership.learn_more' | t }}</a>

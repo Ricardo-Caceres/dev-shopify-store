@@ -70,9 +70,6 @@
 
   &__tiers {
     display: flex;
-
-    @include mq($until: 1250px) {
-      flex-direction: column;
-    }
+    flex-direction: column;
   }
 }

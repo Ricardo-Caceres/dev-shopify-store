@@ -1281,13 +1281,8 @@
       "renew": "Renovar Membresía Ilimitada",
       "membership_id_title": "Mi ID de membresía",
       "my_membership": "Mi membresía",
-      "learn_more": "Más información"
-    },
-    "zip_picker": {
-      "title": "Ingrese su código postal",
-      "subtitle": "Para ver opciones en tu área",
-      "already_subscribed": "Ya estás suscrito",
-      "not_served": "Meat Me Unlimited aún no está disponible en tu área"
+      "learn_more": "Más información",
+      "cancel": "Cancelar membresía"
     },
     "form": {
       "payment_group_title": "Calendario de pago",
@@ -1295,7 +1290,13 @@
       "expiration_notice_prefix": "Su membresía vence el ",
       "renew": "Renovar",
       "subscribe_login_prefix": "Iniciar sesión en ",
-      "subscribe": "Suscribirse"
+      "subscribe": "Únete ahora",
+      "not_served": "Zip no servido",
+      "already_subscribed": "Ya suscrito",
+      "monthly_suffix": "/ mes",
+      "yearly_suffix": "/ año",
+      "monthly_billing_info": "Facturado mensualmente",
+      "yearly_billing_info": "/ mes, facturado anualmente"
     },
     "summary": {
       "tiers": {
@@ -1322,6 +1323,15 @@
         "title": "Método de pago",
         "action": "Actualizar método de pago"
       }
+    },
+    "cancel": {
+      "notice": "¿Estás seguro de que deseas cancelar tu membresía?",
+      "decline": "Mantenme suscrito",
+      "confirm": "Cancelar mi membresía",
+      "success": "Membresía cancelada con éxito!",
+      "success_notice": "Es posible que el cambio tarde unos minutos en reflejarse en su cuenta.",
+      "return": "Volver a mi membresía",
+      "error": "Algo salió mal al intentar cancelar su membresía. Póngase en contacto con el servicio de atención al cliente."
     },
     "membership_modal": {
       "title": "ENVÍO ILIMITADO, RÁPIDO Y GRATUITO",

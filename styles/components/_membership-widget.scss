@@ -1,19 +1,30 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
 
 .membership-widget {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  flex-basis: 38%;
-  margin: 0;
-  text-align: initial;
+  justify-content: center;
 
-  &--stacked {
-    margin: 2rem 0 0;
+  @include mq($from: tablet-w) {
+    height: rem(544px);
+  }
+
+  &__background {
+    position: absolute;
+    height: 100%;
+  }
+
+  &__background-img {
+    object-fit: cover;
   }
 
   &.disabled,
   &.local-disabled {
-    color: $color-quaternary;
+    color: $color-tertiary;
     pointer-events: none;
+  }
+
+  .account-section & {
+    height: unset;
   }
 }

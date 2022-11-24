@@ -51,16 +51,16 @@
     "min_order_air": 250,
     "google_map_api_key": "AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc",
     "contact_url": "shopify:\/\/pages\/faq",
-    "subscription_product_monthly_prod": "wild-fork-unlimited-membership-monthly",
-    "subscription_product_yearly_prod": "wild-fork-unlimited-membership-1",
+    "subscription_product_monthly_prod": "meatme-unlimited-membership-monthly",
+    "subscription_product_yearly_prod": "meatme-unlimited-local-membership",
     "subscription_page_prod": "membership-tiers",
     "subscription_product_monthly_dev": "meatme-unlimited-membership-monthly",
-    "subscription_product_yearly_dev": "meatme-unlimited-local-membership",
+    "subscription_product_yearly_dev": "meatme-unlimited-membership-1",
     "subscription_page_dev": "membership-tiers",
     "subscription_announcement": "Unlimited shipping anytime.",
     "subscription_announcement_link_text": "Join Now",
-    "storefront_api_access_token_prod": "cfe7af09ef0933b7f5321d22d6cfe238",
-    "storefront_api_access_token_dev": "911afe46fcb0484adcb4a61cbc371459",
+    "storefront_api_access_token_prod": "",
+    "storefront_api_access_token_dev": "971b1bac80cfdc078a92f88d0e64f3e6",
     "checkout_header_image": "",
     "checkout_logo_image": "shopify:\/\/shop_images\/email_logo_1_f38e3cb9-8ae9-4d04-b193-9c7c77834074.png",
     "checkout_logo_position": "left",
@@ -799,30 +799,40 @@
           "104bd22e-3ca1-47b8-8545-ee06afa3dfec": {
             "type": "benefit",
             "settings": {
-              "benefit": "Membership Fees",
-              "guest_benefit": "$0\/year",
+              "benefit": "Cuotas de afiliación",
+              "guest_benefit": "$0\/año",
               "guest_checkmark": false,
-              "member_benefit": "$29\/year <br> *taxes apply at checkout",
+              "member_benefit": "$29\/año <br> (Impuestos excluidos)",
               "member_checkmark": false
             }
           },
           "c0254f94-4611-46f6-a056-c2f5b770bf36": {
             "type": "benefit",
             "settings": {
-              "benefit": "Same Day Delivery*",
+              "benefit": "Entrega el mismo día*",
               "guest_benefit": "$4.95",
               "guest_checkmark": false,
-              "member_benefit": "Free",
+              "member_benefit": "Gratis*",
               "member_checkmark": false
             }
           },
           "e3b1a657-3bca-4821-8776-09510e7d2e7a": {
             "type": "benefit",
             "settings": {
-              "benefit": "National Shipping",
+              "benefit": "Envíos Nacionales",
               "guest_benefit": "$9.95 - $14.95",
               "guest_checkmark": false,
-              "member_benefit": "Free",
+              "member_benefit": "Gratis*",
+              "member_checkmark": false
+            }
+          },
+          "ae4b78e3-72df-4273-b6c6-51e33bc07e46": {
+            "type": "benefit",
+            "settings": {
+              "benefit": "",
+              "guest_benefit": "",
+              "guest_checkmark": false,
+              "member_benefit": "*Se aplican mínimos de pedido para todos los pedidos.",
               "member_checkmark": false
             }
           }
@@ -830,13 +840,14 @@
         "block_order": [
           "104bd22e-3ca1-47b8-8545-ee06afa3dfec",
           "c0254f94-4611-46f6-a056-c2f5b770bf36",
-          "e3b1a657-3bca-4821-8776-09510e7d2e7a"
+          "e3b1a657-3bca-4821-8776-09510e7d2e7a",
+          "ae4b78e3-72df-4273-b6c6-51e33bc07e46"
         ],
         "settings": {
-          "table_title": "Membership Benefits",
-          "benefit_title": "Benefit",
-          "guest_title": "Non-Member",
-          "member_title": "Wild Fork Unlimited"
+          "table_title": "Beneficios de la Membresía",
+          "benefit_title": "Beneficio",
+          "guest_title": "No es miembro",
+          "member_title": "MeatMe Ilimitado"
         }
       },
       "membership-tiers__video": {
@@ -1839,6 +1850,33 @@
           "light": false,
           "tall": false,
           "go-down-chevron": false
+        }
+      },
+      "membership-tiers__widget": {
+        "type": "membership-tiers__widget",
+        "blocks": {
+          "a3b27f67-e1e3-4b3a-811d-7d6c7bbdd7bb": {
+            "type": "yearly_membership",
+            "settings": {
+              "title": "Membresía anual",
+              "button_style": "membership-form__submit--light"
+            }
+          },
+          "8fd55ce6-5425-4ab8-a979-6d2053563ff7": {
+            "type": "monthly_membership",
+            "settings": {
+              "title": "Membresía mensual",
+              "button_style": "membership-form__submit--dark"
+            }
+          }
+        },
+        "block_order": [
+          "a3b27f67-e1e3-4b3a-811d-7d6c7bbdd7bb",
+          "8fd55ce6-5425-4ab8-a979-6d2053563ff7"
+        ],
+        "settings": {
+          "title": "Hazte miembro hoy",
+          "title_color": "membership-forms__heading--light"
         }
       }
     },

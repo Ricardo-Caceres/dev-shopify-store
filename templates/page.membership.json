@@ -5,16 +5,39 @@
     "hero": {
       "type": "membership-tiers__hero",
       "settings": {
-        "image": "shopify:\/\/shop_images\/Membership_HERO.jpg",
+        "image": "shopify:\/\/shop_images\/test123.png",
         "background_overlay_color": "#7e6a54",
         "background_position": "right",
-        "title": "GET FREE DELIVERY",
-        "subtitle": "on all orders over $35 with wild fork unlimited membership"
+        "title": "OBTÉN ENVÍO GRATIS",
+        "subtitle": "en todos los pedidos superiores a $35 con membresía ilimitada Meatme"
       }
     },
     "widget": {
       "type": "membership-tiers__widget",
-      "settings": {}
+      "blocks": {
+        "20956f06-0b05-422d-97c0-154e2ff4156b": {
+          "type": "yearly_membership",
+          "settings": {
+            "title": "Membresía anual",
+            "button_style": "membership-form__submit--light"
+          }
+        },
+        "ac56133c-902f-42f0-bc80-04eaef189ae4": {
+          "type": "monthly_membership",
+          "settings": {
+            "title": "Membresía mensual",
+            "button_style": "membership-form__submit--dark"
+          }
+        }
+      },
+      "block_order": [
+        "20956f06-0b05-422d-97c0-154e2ff4156b",
+        "ac56133c-902f-42f0-bc80-04eaef189ae4"
+      ],
+      "settings": {
+        "title": "Hazte miembro hoy",
+        "title_color": "membership-forms__heading--light"
+      }
     },
     "table": {
       "type": "membership-tiers__table",
@@ -22,30 +45,30 @@
         "104bd22e-3ca1-47b8-8545-ee06afa3dfec": {
           "type": "benefit",
           "settings": {
-            "benefit": "Membership Fees",
-            "guest_benefit": "$0\/year",
+            "benefit": "Cuotas de afiliación",
+            "guest_benefit": "$0\/ańo",
             "guest_checkmark": false,
-            "member_benefit": "$29\/year <br> (Taxes apply at checkout)",
+            "member_benefit": "$29\/ańo <br> (Impuestos excluidos)",
             "member_checkmark": false
           }
         },
         "c0254f94-4611-46f6-a056-c2f5b770bf36": {
           "type": "benefit",
           "settings": {
-            "benefit": "Same Day Delivery*",
+            "benefit": "Entrega el mismo día*",
             "guest_benefit": "$4.95",
             "guest_checkmark": false,
-            "member_benefit": "Free*",
+            "member_benefit": "Gratis*",
             "member_checkmark": false
           }
         },
         "e3b1a657-3bca-4821-8776-09510e7d2e7a": {
           "type": "benefit",
           "settings": {
-            "benefit": "National Shipping",
+            "benefit": "Envíos Nacionales",
             "guest_benefit": "$9.95 - $19.95",
             "guest_checkmark": false,
-            "member_benefit": "Free*",
+            "member_benefit": "Gratis*",
             "member_checkmark": false
           }
         },
@@ -55,7 +78,7 @@
             "benefit": "",
             "guest_benefit": "",
             "guest_checkmark": false,
-            "member_benefit": "*Order minimums apply for all orders.",
+            "member_benefit": "*Se aplican mínimos de pedido para todos los pedidos.",
             "member_checkmark": false
           }
         }
@@ -67,21 +90,21 @@
         "7b52ca29-1a53-49cc-9e40-45975b4a4740"
       ],
       "settings": {
-        "table_title": "Membership Benefits",
-        "benefit_title": "Benefit",
-        "guest_title": "Non-Member",
-        "member_title": "Wild Fork Unlimited"
+        "table_title": "Beneficios de la Membresía",
+        "benefit_title": "Beneficio",
+        "guest_title": "No es miembro",
+        "member_title": "MeatMe Ilimitado"
       }
     },
     "perks": {
       "type": "membership-tiers__perks",
       "settings": {
         "title_1": "",
-        "text_1": "Free delivery on all online orders over $35. Ship locally or across the U.S.",
+        "text_1": "Entrega gratuita en todos los pedidos en línea superiores a $ 35. Envíe localmente o a través de los Estados Unidos",
         "title_2": "",
-        "text_2": "Shop from anywhere. Fast shipping, save on shipping costs, and get more free time.    What are you waiting for?",
+        "text_2": "Compra desde cualquier lugar. Envío rápido, ahorre en costos de envío y obtenga más tiempo libre. ¿Que estas esperando?",
         "title_3": "",
-        "text_3": "Call, email or chat with us anytime.  Get expert cooking tips and    recipes from our team of personal chefs."
+        "text_3": "Compra desde cualquier lugar. Envío rápido, ahorre en costos de envío y obtenga más tiempo libre. ¿Que estas esperando?"
       }
     },
     "faq": {
@@ -90,7 +113,7 @@
         "d8b22453-c78f-4432-acba-a206760a2b20": {
           "type": "faq-block",
           "settings": {
-            "faq-blog": "account",
+            "faq-blog": "faq-test",
             "number_of_articles": 5,
             "title": "",
             "blog-text": ""
@@ -101,7 +124,7 @@
         "d8b22453-c78f-4432-acba-a206760a2b20"
       ],
       "settings": {
-        "faq_title": "FAQ"
+        "faq_title": "Preguntas más frecuentes"
       }
     },
     "cta": {
@@ -110,14 +133,14 @@
         "10e6f5b2-b575-4fa6-b233-92674df30c30": {
           "type": "membership-cta",
           "settings": {
-            "title": "See our FAQ Page",
+            "title": "Vea Preguntas frecuentes",
             "url": "shopify:\/\/pages\/faq"
           }
         },
         "7e1697a4-c7bb-4ff9-a828-3d8c9e642ee3": {
           "type": "membership-cta",
           "settings": {
-            "title": "Contact Us",
+            "title": "Contacta con nosotros",
             "url": "shopify:\/\/pages\/contact-us"
           }
         }
@@ -127,7 +150,7 @@
         "7e1697a4-c7bb-4ff9-a828-3d8c9e642ee3"
       ],
       "settings": {
-        "cta_title": "Still have Questions?"
+        "cta_title": "¿Todavía tienes preguntas?"
       }
     }
   },

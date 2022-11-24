@@ -78,10 +78,10 @@ input {
   }
 
   &--subscription {
-    color: $color-quinary;
+    color: $color-secondary;
     background: $color-accent-prime;
     border-color: $color-accent-prime;
-    border-radius: 2rem;
+    border-radius: 0.25rem;
 
     &:hover,
     &:focus {
@@ -93,8 +93,8 @@ input {
   &--tertiary {
     display: inline-block;
     margin: 1rem;
-    color: $color-quinary;
-    background: $color-primary;
+    color: $color-secondary;
+    background: $gradient-button--dark;
     font-size: 0.75rem;
     padding: 0.95rem;
     border: 1px solid $color-primary;
@@ -104,18 +104,14 @@ input {
     line-height: 1.5;
   }
 
-  &--info {
-    background: $color-secondary;
-    border-color: $color-primary;
+  &--info,
+  &--info:hover,
+  &--info:focus,
+  &--info:active {
+    border-radius: 0.25rem;
+    background: $gradient-button--white;
     color: $color-primary;
-
-    &:hover,
-    &:focus,
-    &:active {
-      background: $color-secondary;
-      border-color: $color-tertiary;
-      color: $color-primary;
-    }
+    border: 1px solid lighten($color-tertiary, 10%);
   }
 }
 
