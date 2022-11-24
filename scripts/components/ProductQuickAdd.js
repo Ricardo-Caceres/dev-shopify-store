@@ -3,8 +3,10 @@ import CustomerRepository from '../objects/Customer/Repository';
 import QuantitySelector from './QuantitySelector';
 import createLineItemProperties from '../utilities/productLineItemProperties';
 import { oosSearchFactory as searchFactory } from '../objects/Search/Factory';
+import OpenModalAddToCart from '../mixins/OpenModalAddToCart';
 
 import {
+  DEFAULT_ZIP_CODE,
   MEMBERSHIP_PAGE_URL,
 } from '../objects/Constants';
 
@@ -20,6 +22,7 @@ import '../../styles/components/_quick-add.scss';
  */
 
 export default {
+  mixins: [OpenModalAddToCart],
   components: {
     QuantitySelector,
   },
@@ -116,19 +119,23 @@ export default {
      * Add the product to cart
      */
     addToCart() {
-      CartRepository.addItems([{
-        id: this.variant.id,
-        quantity: 1,
-        properties: this.properties,
-      }]).then(([lineItem]) => {
-        this.$emit('product-added');
-        CartRepository.getCart().then((cart) => {
-          const toastEvent = new CustomEvent('toast-success', {
-            detail: { cart, lineItem, product: this.product },
+      if (this.customer.location === DEFAULT_ZIP_CODE) {
+        this.openTradeAreaModal();
+      } else {
+        CartRepository.addItems([{
+          id: this.variant.id,
+          quantity: 1,
+          properties: this.properties,
+        }]).then(([lineItem]) => {
+          this.$emit('product-added');
+          CartRepository.getCart().then((cart) => {
+            const toastEvent = new CustomEvent('toast-success', {
+              detail: { cart, lineItem, product: this.product },
+            });
+            window.dispatchEvent(toastEvent);
           });
-          window.dispatchEvent(toastEvent);
         });
-      });
+      }
     },
     showOOSRecommendations() {
       searchFactory.load({}, this.searchParams)

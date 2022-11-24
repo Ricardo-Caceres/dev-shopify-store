@@ -3,6 +3,7 @@ import CustomerRepository from '../objects/Customer/Repository';
 import InventoryRepository from '../objects/Inventory/Repository';
 import Modal from '../components/Modal';
 import TradeAreaModal from '../components/TradeAreaModal';
+import { DEFAULT_ZIP_CODE } from '../objects/Constants';
 
 const customer = CustomerRepository.getCustomer();
 
@@ -28,7 +29,7 @@ export default {
   data: {
     customer,
     locationServed: null,
-    isModalOpen: !customer.location,
+    isModalOpen: false,
     isTradeSectionOpen: false,
   },
 
@@ -47,6 +48,9 @@ export default {
           CartRepository.updateAttributes({
             store_id: storeId || null,
             user_location: location,
+          }).then(() => {
+            const zipCodeAdded = new CustomEvent('zip-code-added');
+            window.dispatchEvent(zipCodeAdded);
           });
         });
     },
@@ -73,6 +77,9 @@ export default {
 
   mounted() {
     window.addEventListener('open-modal', this.openTradeModal, false);
+    if (!this.customer.location) {
+      this.setLocation(DEFAULT_ZIP_CODE);
+    }
   },
 
   destroyed() {
