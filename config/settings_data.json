@@ -588,28 +588,28 @@
           "cdc8c6cc-5e0d-4592-b579-d434e3bcf6d6": {
             "type": "category",
             "settings": {
-              "title": "Kits",
-              "title_short": "Kits",
-              "link": "shopify:\/\/collections\/kits-para-la-semana-a-precio-especial",
-              "icon": "cart"
+              "title": "Cerdo",
+              "title_short": "Cerdo",
+              "link": "shopify:\/\/collections\/cerdo",
+              "icon": "pork"
             }
           },
           "bc5bc770-c2c2-4008-a2ab-7777f2aad653": {
             "type": "category",
             "settings": {
-              "title": "Lo Nuevo",
-              "title_short": "Lo Nuevo",
-              "link": "shopify:\/\/collections\/nuevos-lanzamientos",
-              "icon": "award"
+              "title": "Salsas y condimentos",
+              "title_short": "Salsas y condimentos",
+              "link": "shopify:\/\/collections\/salsas-y-condimentos",
+              "icon": "sauce"
             }
           },
           "1594923762659": {
             "type": "category",
             "settings": {
-              "title": "Res",
-              "title_short": "Res",
-              "link": "https:\/\/meatme.mx\/collections\/res?sort=shopify_products_recently_ordered_count_desc",
-              "icon": "angus-beef"
+              "title": "Frutas y verduras",
+              "title_short": "Frutas y verduras",
+              "link": "shopify:\/\/collections\/frutas-y-verduras",
+              "icon": "vegetables"
             }
           },
           "1577105075911": {
@@ -617,7 +617,7 @@
             "settings": {
               "title": "Pollo",
               "title_short": "Pollo",
-              "link": "https:\/\/meatme.mx\/collections\/aves?sort=shopify_products_recently_ordered_count_desc",
+              "link": "shopify:\/\/collections\/aves",
               "icon": "chicken"
             }
           },
@@ -626,7 +626,7 @@
             "settings": {
               "title": "Pescado",
               "title_short": "Pescado",
-              "link": "https:\/\/meatme.mx\/collections\/pescados-y-mariscos?sort=shopify_products_recently_ordered_count_desc",
+              "link": "shopify:\/\/collections\/pescados-y-mariscos",
               "icon": "fish"
             }
           },
@@ -653,9 +653,9 @@
           "1566313689489": {
             "type": "category",
             "settings": {
-              "title": "Rápido y Fácil",
-              "title_short": "Rápido y Fácil",
-              "link": "shopify:\/\/collections\/rapido-y-facil",
+              "title": "Hamburguesas",
+              "title_short": "Hamburguesas",
+              "link": "shopify:\/\/collections\/hamburguesas",
               "icon": "pots"
             }
           }
