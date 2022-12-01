@@ -27,7 +27,11 @@ Objects Referenced:
   endfor
 -%}
 
-<div class="collection__facets">
+<div
+  class="collection__facets"
+  :class="{ 'collection__facets--open': isFacetsOpen }"
+  :style="{'--site-header-height': siteHeaderHeight}"
+>
   <div class="collection__heading--desktop">
     <h2 class="heading-content">{{ 'collections.filters.filter' | t }}</h2>
     <button type="button" class="collection__facets-clear" @click="clearRefinements">

@@ -1,4 +1,5 @@
 import SlideUpDown from 'vue-slide-up-down';
+import debounce from 'lodash/debounce';
 import Pagination from './Pagination';
 import ProductTile from './ProductTile';
 import SearchFacet from './SearchFacet';
@@ -64,6 +65,7 @@ export default {
       itemsCount: this.collection.products_count,
       page: 1,
       sortBy: this.collection.sort_by || this.collection.default_sort_by,
+      siteHeaderHeight: '200px',
     };
   },
   computed: {
@@ -163,6 +165,17 @@ export default {
    */
   created() {
     this.initFacets();
+
+    if (this.$mq.desktop || (this.$mq.tablet_w && !this.$mq.tablet)) {
+      this.isNavOpen = true;
+    }
+  },
+  mounted() {
+    this.setHeaderHeight();
+    window.addEventListener('resize', this.setHeaderHeight);
+  },
+  destroyed() {
+    window.removeEventListener('resize', this.setHeaderHeight);
   },
   watch: {
     /**
@@ -324,5 +337,9 @@ export default {
       this.isFacetsOpen = false;
       document.body.classList.remove('layout--no-scroll');
     },
+    // eslint-disable-next-line func-names
+    setHeaderHeight: debounce(function () {
+      this.siteHeaderHeight = `${document.querySelector('.site-header').offsetHeight}px`;
+    }, 20),
   },
 };
