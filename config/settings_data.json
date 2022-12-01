@@ -364,7 +364,7 @@
           "e9460503-42a2-4120-b74f-702a9b1ba359"
         ],
         "settings": {
-          "manual": false,
+          "manual": true,
           "best-selling": true,
           "title-ascending": true,
           "title-descending": true,
@@ -581,10 +581,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "Bistecs para la Parrilla a",
-          "featured_collection": "bistecs-asado",
+          "heading": "TUS FAVORITOS DE POLLO AL MEJOR PRECIO",
+          "featured_collection": "mas-vendidos-pollo",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/bistecs-asado",
+          "button_link": "shopify:\/\/collections\/mas-vendidos-pollo",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
@@ -622,8 +622,8 @@
           "1517275722048": {
             "type": "button",
             "settings": {
-              "button_text": "comprar",
-              "button_link": "https:\/\/wildfork.mx\/collections\/accesorios\/products\/bolsa-de-tela-rosa?algoliaHit=true&variant=42044509094063",
+              "button_text": "Registra tu compra aquí",
+              "button_link": "https:\/\/100kilos.wildfork.mx\/?utm_source=SAPHybris&utm_medium=email&utm_campaign=3004&utm_term=081122-lo%20nuevo___Enlace___Z08&utm_content=ES",
               "button_style": "primary",
               "button_inline": true,
               "button_icon": "none",
@@ -637,8 +637,8 @@
         ],
         "settings": {
           "critical": false,
-          "background_image": "shopify:\/\/shop_images\/Banner_Bolsa_Desk.png",
-          "background_image_mb": "shopify:\/\/shop_images\/Banner_Bolsa_Movil.png",
+          "background_image": "shopify:\/\/shop_images\/Middle_Banner_100_Kilos_Desk.png",
+          "background_image_mb": "shopify:\/\/shop_images\/Middle_Banner_100_Kilos_Movil.png",
           "background_color": "#ffffff",
           "section_height": "custom",
           "section_height_custom": 400,
@@ -826,10 +826,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "¿Poco tiempo de cocinar?",
-          "featured_collection": "platillos-listos",
+          "heading": "LOS MÁS POPULARES DE RES DÍA A DÍA",
+          "featured_collection": "mas-vendidos-res",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/platillos-listos",
+          "button_link": "shopify:\/\/collections\/mas-vendidos-res",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
@@ -1054,49 +1054,12 @@
       "1635423521e5032c00": {
         "type": "slideshow",
         "blocks": {
-          "61782a08-261c-4ad0-89be-1f49a6034981": {
+          "0fa8ecd8-7b9c-4cdd-bb26-764b6051a75d": {
             "type": "slide",
+            "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/desk_1409x425cortes.png",
-              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425cortes.png",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 100,
-              "horizontal_alignment_mb": 100,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "hero-subtitle",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "hero-title",
-              "button_text": "Comprar",
-              "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/choice-sonora-black-angus-prime",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "",
-              "button_bg_color_mb": "",
-              "button_style": "primary",
-              "button_icon": "none"
-            }
-          },
-          "cbb3cfe2-be7e-4327-8331-b05a68cde055": {
-            "type": "slide",
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Norteno_Desk.png",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Chicharron_Norteno_Movil.png",
+              "background_image": "shopify:\/\/shop_images\/Muertos_Desk.png",
+              "background_image_mb": "shopify:\/\/shop_images\/Muertos_Movil.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1121,7 +1084,45 @@
               "paragraph_style": "paragraph",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "https:\/\/wildfork.mx\/collections\/nuevo-cerdo\/products\/chicharron-de-cerdo-receta-nortena?algoliaHit=true&variant=41991474413743",
+              "button_link": "shopify:\/\/collections\/dia-de-muertos",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "61782a08-261c-4ad0-89be-1f49a6034981": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Platillos_Navidenos_Desk.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Platillos_Navidenos_Movil.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 100,
+              "horizontal_alignment_mb": 100,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "hero-title",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/platillos-navidenos",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "",
@@ -1133,8 +1134,8 @@
           "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Bistecs_y_Milanesas_Desk.png",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Bisteces_y_Milanesas_Movil.png",
+              "background_image": "shopify:\/\/shop_images\/Semana_Desk.png",
+              "background_image_mb": "shopify:\/\/shop_images\/Semana_Movil.png",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1159,7 +1160,83 @@
               "paragraph_style": "paragraph",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/nuevos-bistecs-delgados",
+              "button_link": "shopify:\/\/collections\/dia-a-dia-res-pollo-pescado-cerdo",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "35c1acb7-6441-42dc-b896-75ac751ceb67": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Banner_Ribeye_y_NY_Desk.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Ribeye_y_NY_Movil.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/ribeye-y-new-york",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "primary",
+              "button_icon": "none"
+            }
+          },
+          "cbb3cfe2-be7e-4327-8331-b05a68cde055": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Mundial_Desk.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Mundial_Movil.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/mundial",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "",
@@ -1170,9 +1247,11 @@
           }
         },
         "block_order": [
+          "0fa8ecd8-7b9c-4cdd-bb26-764b6051a75d",
           "61782a08-261c-4ad0-89be-1f49a6034981",
-          "cbb3cfe2-be7e-4327-8331-b05a68cde055",
-          "e2c0ea9e-fff0-4137-8115-2a27dab77a55"
+          "e2c0ea9e-fff0-4137-8115-2a27dab77a55",
+          "35c1acb7-6441-42dc-b896-75ac751ceb67",
+          "cbb3cfe2-be7e-4327-8331-b05a68cde055"
         ],
         "settings": {
           "background_color": "#ffffff",
@@ -1180,7 +1259,7 @@
           "background_size_custom": 425,
           "slider_arrows": true,
           "light_arrow": false,
-          "slider_dots": false,
+          "slider_dots": true,
           "autoplay": false,
           "autoplay_speed": 5
         }
@@ -1530,7 +1609,7 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "Del Mar a tu Mesa",
+          "heading": "PESCADOS Y MARISCOS SIN GASTAR DE MÁS",
           "featured_collection": "mas-vendidos-pescados",
           "button_text": "Comprar",
           "button_link": "shopify:\/\/collections\/mas-vendidos-pescados",
@@ -1548,10 +1627,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "EL POLLO QUE TANTO BUSCABAS",
-          "featured_collection": "nuevo-pollo",
+          "heading": "LOS MEJORES CORTES PARA TU ASADO",
+          "featured_collection": "grandes-cortes-para-un-gran-asado",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/nuevo-pollo",
+          "button_link": "shopify:\/\/collections\/grandes-cortes-para-un-gran-asado",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 10
@@ -1567,6 +1646,7 @@
       },
       "165850095208e7433d": {
         "type": "basic",
+        "disabled": true,
         "blocks": {
           "165850095208e7433d-0": {
             "type": "heading",
@@ -1616,13 +1696,13 @@
       "shop_by": {
         "type": "shop_by",
         "blocks": {
-          "1e123103-46cb-4615-ab23-1e7a7fbf6a76": {
+          "fc369b82-e24c-4a57-825a-b6e679982e0a": {
             "type": "category",
             "settings": {
-              "title": "Lo nuevo",
-              "title_short": "Lo nuevo",
-              "link": "shopify:\/\/collections\/nuevos-lanzamientos",
-              "icon": "award"
+              "title": "Navideños",
+              "title_short": "Navideños",
+              "link": "shopify:\/\/collections\/platillos-navidenos",
+              "icon": "heart-outline"
             }
           },
           "a4418644-a702-42d1-8988-ad79bde77c7f": {
@@ -1632,6 +1712,15 @@
               "title_short": "Kits",
               "link": "shopify:\/\/collections\/kits",
               "icon": "basket"
+            }
+          },
+          "1e123103-46cb-4615-ab23-1e7a7fbf6a76": {
+            "type": "category",
+            "settings": {
+              "title": "Lo nuevo",
+              "title_short": "Lo nuevo",
+              "link": "shopify:\/\/collections\/nuevos-lanzamientos",
+              "icon": "award"
             }
           },
           "f037a2da-d93b-443b-92a3-21746d532999": {
@@ -1681,8 +1770,9 @@
           }
         },
         "block_order": [
-          "1e123103-46cb-4615-ab23-1e7a7fbf6a76",
+          "fc369b82-e24c-4a57-825a-b6e679982e0a",
           "a4418644-a702-42d1-8988-ad79bde77c7f",
+          "1e123103-46cb-4615-ab23-1e7a7fbf6a76",
           "f037a2da-d93b-443b-92a3-21746d532999",
           "b0b75cca-eca3-4cfa-ad5d-49a021957725",
           "804f891f-4605-41b8-9095-0e53e388094f",
@@ -1690,19 +1780,202 @@
           "470f3889-915e-49c9-bc22-b974d9b70ed8"
         ],
         "settings": {}
+      },
+      "ready-in-minutes-header": {
+        "type": "ready-in-minutes-header",
+        "blocks": {
+          "5c8397cb-d375-42c9-b29a-5f2f3e5c2283": {
+            "type": "heading",
+            "settings": {
+              "heading": "Beneficios del congelado",
+              "style": "default"
+            }
+          }
+        },
+        "block_order": [
+          "5c8397cb-d375-42c9-b29a-5f2f3e5c2283"
+        ],
+        "settings": {
+          "critical": false,
+          "background_image": "shopify:\/\/shop_images\/banner1.jpg",
+          "section_height": 300,
+          "user_height": false,
+          "background_alignment": "center",
+          "background_color": "#ffffff",
+          "fade_in": true,
+          "popout": false,
+          "parallax": false,
+          "light": false
+        }
+      },
+      "text-3-columns": {
+        "type": "text-3-columns",
+        "settings": {
+          "heading": "¿Por qué congelado?",
+          "paragraph": "Descubre todos los beneficios que nuestros productos tienen para ti y únete a la familia Wild Fork para disfrutar de la mejor calidad, variedad y sabor en tus alimentos al mejor precio. ¡Recuerda que congelado es más fresco!",
+          "paragraph_one": "image one",
+          "background_image_one": "shopify:\/\/shop_images\/Comp_5.gif",
+          "paragraph_two": "image two",
+          "background_image_two": "shopify:\/\/shop_images\/Comp_4.gif",
+          "paragraph_three": "image three",
+          "background_image_three": "shopify:\/\/shop_images\/1.gif"
+        }
+      },
+      "two-columns": {
+        "type": "two-columns",
+        "blocks": {
+          "da9cda40-2f10-40f5-8c37-491a4d7c322d": {
+            "type": "twocolumns-block",
+            "settings": {
+              "title": "MEJOR SABOR",
+              "paragraph": "La congelación inmediata a -40°C minimiza la cristalización y conserva el sabor de la carne, además de mantener las propiedades nutricionales como vitaminas y minerales.",
+              "background_image": "shopify:\/\/shop_images\/Comp_2_e534548b-0620-4b72-adb1-01e287d1a337.gif",
+              "totheright": true
+            }
+          },
+          "0a5c6c20-24ae-4c8b-8f8f-99119ee6385a": {
+            "type": "twocolumns-block",
+            "settings": {
+              "title": "SIN DESPERDICIOS",
+              "paragraph": "Usa la cantidad de producto que necesites en ese momento, el resto guárdalo sin desperdiciar nada.",
+              "background_image": "shopify:\/\/shop_images\/Comp_3.gif",
+              "totheright": false
+            }
+          },
+          "824e2e57-9817-4d8f-a755-f8a483f282d5": {
+            "type": "twocolumns-block",
+            "settings": {
+              "title": "MANEJO SEGURO",
+              "paragraph": "Manejo seguro de productos garantizado de la granja a tu mesa",
+              "background_image": "shopify:\/\/shop_images\/Comp_4.gif",
+              "totheright": true
+            }
+          },
+          "53894b5f-e62d-4d95-8c35-30434795733e": {
+            "type": "twocolumns-block",
+            "settings": {
+              "title": "FRESCURA",
+              "paragraph": "La frescura y el sabor se conservan por más tiempo, mantiene hasta 1 año su sabor.",
+              "background_image": "shopify:\/\/shop_images\/Comp_5.gif",
+              "totheright": false
+            }
+          },
+          "7d077cc0-bd38-4647-a62a-797d9ed1bb8b": {
+            "type": "twocolumns-block",
+            "settings": {
+              "title": "X 10",
+              "paragraph": "En Wild Fork congelamos 10x veces más rápido que un congelador común.",
+              "background_image": "shopify:\/\/shop_images\/Comp_1.gif",
+              "totheright": true
+            }
+          }
+        },
+        "block_order": [
+          "da9cda40-2f10-40f5-8c37-491a4d7c322d",
+          "0a5c6c20-24ae-4c8b-8f8f-99119ee6385a",
+          "824e2e57-9817-4d8f-a755-f8a483f282d5",
+          "53894b5f-e62d-4d95-8c35-30434795733e",
+          "7d077cc0-bd38-4647-a62a-797d9ed1bb8b"
+        ],
+        "settings": {
+          "title": ""
+        }
+      },
+      "video": {
+        "type": "video",
+        "settings": {
+          "video": "",
+          "video_title": "",
+          "title_color": "#000000",
+          "button_title": "",
+          "button_icon": false,
+          "button_text_color": "#ffffff",
+          "button_background_color": "#000000",
+          "content_horizontal_alignment": "left",
+          "content_vertical_alignment": "start"
+        }
+      },
+      "57be0489-7ece-4aa7-8109-b3ee4e0f9174": {
+        "type": "basic",
+        "blocks": {
+          "57be0489-7ece-4aa7-8109-b3ee4e0f9174-16667264080ed1b0c9-0": {
+            "type": "heading",
+            "disabled": true,
+            "settings": {
+              "heading": "Heading",
+              "style": "hero-title"
+            }
+          },
+          "57be0489-7ece-4aa7-8109-b3ee4e0f9174-16667264080ed1b0c9-1": {
+            "type": "paragraph",
+            "disabled": true,
+            "settings": {
+              "paragraph": "Paragraph text describing your section."
+            }
+          },
+          "57be0489-7ece-4aa7-8109-b3ee4e0f9174-16667264080ed1b0c9-2": {
+            "type": "button",
+            "disabled": true,
+            "settings": {
+              "button_text": "Button Text",
+              "button_link": "",
+              "button_style": "primary",
+              "button_inline": true,
+              "button_icon": "account",
+              "open-chat-box": false
+            }
+          }
+        },
+        "block_order": [
+          "57be0489-7ece-4aa7-8109-b3ee4e0f9174-16667264080ed1b0c9-0",
+          "57be0489-7ece-4aa7-8109-b3ee4e0f9174-16667264080ed1b0c9-1",
+          "57be0489-7ece-4aa7-8109-b3ee4e0f9174-16667264080ed1b0c9-2"
+        ],
+        "settings": {
+          "critical": false,
+          "background_image": "shopify:\/\/shop_images\/Cambio_de_Marca_Desk.png",
+          "background_image_mb": "shopify:\/\/shop_images\/Cambio_de_Marca_Movil.png",
+          "background_color": "#ffffff",
+          "section_height": "fit_content",
+          "section_height_custom": 225,
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "tall": false,
+          "go-down-chevron": false
+        }
+      },
+      "42ffeba4-b178-40ac-a3d3-3f6ee07a1bce": {
+        "type": "full-width-clickeable-image",
+        "disabled": true,
+        "settings": {
+          "background_image": "shopify:\/\/shop_images\/Cambio_de_Marca_Desk.png",
+          "background_image_mb": "shopify:\/\/shop_images\/Cambio_de_Marca_Movil.png",
+          "cta": ""
+        }
       }
     },
     "content_for_index": [
       "1635423521e5032c00",
       "1610045624864fa348",
-      "165339891375040c94",
-      "165850095208e7433d",
       "1573248649503",
-      "16533227078f590990",
       "1623340090d510617f",
+      "42ffeba4-b178-40ac-a3d3-3f6ee07a1bce",
+      "1517274513025",
+      "16533227078f590990",
+      "165850095208e7433d",
+      "165339891375040c94",
+      "57be0489-7ece-4aa7-8109-b3ee4e0f9174",
       "1599858266362",
-      "16100456351f54b32a",
-      "1517274513025"
-    ]
+      "16100456351f54b32a"
+    ],
+    "blocks": {
+      "14711690986060581022": {
+        "type": "shopify:\/\/apps\/indigitall-push\/blocks\/indigital-web-push\/6c93b697-db87-48d2-a442-ddf74785b6ed",
+        "disabled": false,
+        "settings": {}
+      }
+    }
   }
 }
