@@ -21,10 +21,11 @@
         <span class="account-nav__label">{{ 'customer.navigation.favorites' | t }}</span>
       </div>
 
-       <div class="account-nav__link--selected account-nav__link" v-if="activeSection == 'membership'">
+      {% comment %} TODO: Bring back once membership is enabled {% endcomment %}
+       {% comment %} <div class="account-nav__link--selected account-nav__link" v-if="activeSection == 'membership'">
         <span class="account-nav__icon">{% render 'icons' with 'membership' as icon %}</span>
         <span class="account-nav__label">{{ 'customer.navigation.membership' | t }}</span>
-       </div>
+       </div> {% endcomment %}
 
        <div class="account-nav__link--selected account-nav__link" v-if="activeSection == 'communication'">
         <span class="account-nav__icon">{% render 'icons' with 'envelope' as icon %}</span>
@@ -55,10 +56,11 @@
         <span class="account-nav__icon">{% render 'icons' with 'heart-outline' as icon %}</span>
         <span class="account-nav__label">{{ 'customer.navigation.favorites' | t }}</span>
       </li>
-      <li is="account-link" section-id="membership" v-model="activeSection">
+      {% comment %} TODO: Bring back once membership is enabled {% endcomment %}
+      {% comment %} <li is="account-link" section-id="membership" v-model="activeSection">
         <span class="account-nav__icon">{% render 'icons' with 'membership' as icon %}</span>
         <span class="account-nav__label">{{ 'customer.navigation.membership' | t }}</span>
-      </li>
+      </li> {% endcomment %}
       <li is="account-link" section-id="communication" v-model="activeSection">
         <span class="account-nav__icon">{% render 'icons' with 'envelope' as icon %}</span>
         <span class="account-nav__label">{{ 'customer.navigation.communication' | t }}</span>

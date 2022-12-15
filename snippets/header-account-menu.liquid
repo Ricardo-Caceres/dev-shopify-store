@@ -19,21 +19,23 @@
       {{ 'layout.header.account.dropdown.favorites' | t }}
     </a>
   </li>
-  <li class="account-menu__list-item">
+  {% comment %} TODO: Bring back once membership is enabled {% endcomment %}
+  {% comment %} <li class="account-menu__list-item">
     <a href="/account?tab=membership" class="account-menu__link" title="{{ 'layout.header.account.dropdown.membership' | t }}">
       {{ 'layout.header.account.dropdown.membership' | t }}
     </a>
-  </li>
+  </li> {% endcomment %}
   <li class="account-menu__list-item">
     <a href="/account?tab=communication" class="account-menu__link" title="{{ 'layout.header.account.dropdown.communication' | t }}">
       {{ 'layout.header.account.dropdown.communication' | t }}
     </a>
   </li>
-  <li class="account-menu__list-item account-menu__list-item--subscription" v-if="!customer.is_member && subscriptionServed">
+  {% comment %} TODO: Bring back once membership is enabled {% endcomment %}
+  {% comment %} <li class="account-menu__list-item account-menu__list-item--subscription" v-if="!customer.is_member && subscriptionServed">
     <a href="/pages/membership-tiers" class="action action--subscription">
       {{ 'layout.header.account.dropdown.subscription' | t }}
     </a>
-  </li>
+  </li> {% endcomment %}
   <li class="account-menu__list-item account-menu__list-item--logout">
     <a href="/account/logout" class="account-menu__link" title="{{ 'layout.header.account.dropdown.log_out' | t }}">
       {{ 'layout.header.account.dropdown.log_out' | t }}

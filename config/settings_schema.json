@@ -518,50 +518,6 @@
     "settings": [
       {
         "type": "header",
-        "content": "PROD"
-      },
-      {
-        "type": "product",
-        "id": "subscription_product_monthly_prod",
-        "label": "Monthly Membership Product",
-        "info": "The product to signup for the monthly unlimited Membership"
-      },
-      {
-        "type": "product",
-        "id": "subscription_product_yearly_prod",
-        "label": "Yearly Membership Product",
-        "info": "The product to signup for the yearly unlimited Membership"
-      },
-      {
-        "type": "page",
-        "id": "subscription_page_prod",
-        "label": "Subscription product landing page",
-        "info": "Used to redirect users to the membership landing page when clicking on the membership product in the cart."
-      },
-      {
-        "type": "header",
-        "content": "DEV"
-      },
-      {
-        "type": "product",
-        "id": "subscription_product_monthly_dev",
-        "label": "Monthly Membership Product",
-        "info": "The product to signup for the monthly unlimited Membership"
-      },
-      {
-        "type": "product",
-        "id": "subscription_product_yearly_dev",
-        "label": "Yearly Membership Product",
-        "info": "The product to signup for the yearly unlimited Membership"
-      },
-      {
-        "type": "page",
-        "id": "subscription_page_dev",
-        "label": "Subscription product landing page",
-        "info": "Used to redirect users to the membership landing page when clicking on the membership product in the cart."
-      },
-      {
-        "type": "header",
         "content": "Announcement bar"
       },
       {

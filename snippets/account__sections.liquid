@@ -67,7 +67,7 @@
       {%- render 'collection--customer' -%}
     </faceted-collection>
   </account-section>
-  <account-section
+  {% comment %} <account-section
     v-if="activeSection === 'membership'"
     :key="'membership'"
     section-id="membership"
@@ -80,7 +80,7 @@
       </div>
     </template>
     {%- render 'customer__membership' -%}
-  </account-section>
+  </account-section> {% endcomment %}
   <account-section
     v-if="activeSection === 'communication'"
     :key="'communication'"
