@@ -43,11 +43,27 @@ const instance = {
   mounted() {
     this.$nextTick(() => this.$refs.login.focus());
 
+    const lastSubmitted = window.localStorage.getItem('lastLoginFormSubmit');
+    if (lastSubmitted === 'register') {
+      const loginError = this.$refs.loginForm.querySelector('.form__status--error');
+      if (loginError) {
+        loginError.classList.add('hide-error');
+      }
+    } else if (lastSubmitted === 'login') {
+      const registerError = this.$refs.registerForm.querySelector('.form__status--error');
+      if (registerError) {
+        registerError.classList.add('hide-error');
+      }
+    }
+
     if (this.$refs.loginForm && this.$refs.recoverForm) {
       const successMessage = this.$refs.recoverForm.querySelector('.form__status--success');
       if (successMessage) {
         this.$refs.loginForm.insertBefore(successMessage, this.$refs.loginForm.firstChild);
       }
+      this.$refs.loginForm.addEventListener('submit', () => {
+        window.localStorage.setItem('lastLoginFormSubmit', 'login');
+      });
     }
     if (this.$refs.registerForm) {
       const [password, confirm] = this.$refs.registerForm.querySelectorAll('[type="password"]');
@@ -61,6 +77,7 @@ const instance = {
             confirm.classList.add('input-error');
             event.preventDefault();
           }
+          window.localStorage.setItem('lastLoginFormSubmit', 'register');
         });
       }
     }
