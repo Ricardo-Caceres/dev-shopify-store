@@ -43,11 +43,16 @@ const instance = {
   mounted() {
     this.$nextTick(() => this.$refs.login.focus());
 
+    this.hideDuplicateError();
+
     if (this.$refs.loginForm && this.$refs.recoverForm) {
       const successMessage = this.$refs.recoverForm.querySelector('.form__status--success');
       if (successMessage) {
         this.$refs.loginForm.insertBefore(successMessage, this.$refs.loginForm.firstChild);
       }
+      this.$refs.loginForm.addEventListener('submit', () => {
+        window.localStorage.setItem('lastLoginFormSubmit', 'login');
+      });
     }
     if (this.$refs.registerForm) {
       const [password, confirm] = this.$refs.registerForm.querySelectorAll('[type="password"]');
@@ -61,6 +66,7 @@ const instance = {
             confirm.classList.add('input-error');
             event.preventDefault();
           }
+          window.localStorage.setItem('lastLoginFormSubmit', 'register');
         });
       }
     }
@@ -69,6 +75,20 @@ const instance = {
     resetField(element) {
       element.setCustomValidity('');
       element.classList.remove('input-error');
+    },
+    hideDuplicateError() {
+      const lastSubmitted = window.localStorage.getItem('lastLoginFormSubmit');
+      if (lastSubmitted === 'register') {
+        const registerError = this.$refs.registerForm.querySelector('.form__status--error');
+        if (registerError) {
+          registerError.classList.remove('form__status--hidden');
+        }
+      } else {
+        const loginError = this.$refs.loginForm.querySelector('.form__status--error');
+        if (loginError) {
+          loginError.classList.remove('form__status--hidden');
+        }
+      }
     },
   },
 };

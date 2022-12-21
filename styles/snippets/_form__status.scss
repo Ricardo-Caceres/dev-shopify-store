@@ -18,4 +18,8 @@
     border-color: $color-success;
     color: $color-success;
   }
+
+  &--hidden {
+    display: none;
+  }
 }
