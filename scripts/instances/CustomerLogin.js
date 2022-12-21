@@ -43,18 +43,7 @@ const instance = {
   mounted() {
     this.$nextTick(() => this.$refs.login.focus());
 
-    const lastSubmitted = window.localStorage.getItem('lastLoginFormSubmit');
-    if (lastSubmitted === 'register') {
-      const loginError = this.$refs.loginForm.querySelector('.form__status--error');
-      if (loginError) {
-        loginError.classList.add('hide-error');
-      }
-    } else if (lastSubmitted === 'login') {
-      const registerError = this.$refs.registerForm.querySelector('.form__status--error');
-      if (registerError) {
-        registerError.classList.add('hide-error');
-      }
-    }
+    this.hideDuplicateError();
 
     if (this.$refs.loginForm && this.$refs.recoverForm) {
       const successMessage = this.$refs.recoverForm.querySelector('.form__status--success');
@@ -86,6 +75,20 @@ const instance = {
     resetField(element) {
       element.setCustomValidity('');
       element.classList.remove('input-error');
+    },
+    hideDuplicateError() {
+      const lastSubmitted = window.localStorage.getItem('lastLoginFormSubmit');
+      if (lastSubmitted === 'register') {
+        const loginError = this.$refs.loginForm.querySelector('.form__status--error');
+        if (loginError) {
+          loginError.classList.add('hide-error');
+        }
+      } else {
+        const registerError = this.$refs.registerForm.querySelector('.form__status--error');
+        if (registerError) {
+          registerError.classList.add('hide-error');
+        }
+      }
     },
   },
 };
