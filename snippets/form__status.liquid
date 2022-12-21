@@ -16,7 +16,7 @@ Objects Referenced:
 {%- comment -%} We need to add this so the errors are output in the right order {%- endcomment -%}
 {%- assign error_order = "author, email, body, password, form" | split: ", " -%}
 {% if form.errors %}
-  <div class="form__status form__status--error">
+  <div class="form__status form__status--error form__status--hidden">
     <p class="form__message" tabindex="-1">{{ 'contact.form.error_heading' | t }}</p>
     <ul class="form__errors">
       {% for error in error_order %}

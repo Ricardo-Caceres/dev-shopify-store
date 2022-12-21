@@ -18,8 +18,8 @@
     border-color: $color-success;
     color: $color-success;
   }
-}
 
-.hide-error {
-  display: none;
+  &--hidden {
+    display: none;
+  }
 }
