@@ -19,7 +19,7 @@ Objects Referenced:
     assign display_price = variant_meta.net_weight | times: price_per_unit_cents | round
   endif
 
-  assign bundle_ids = product_meta.bundle_product_ids
+  assign bundle_ids = product_meta.bundle_product_ids.value | default: product_meta.bundle_product_ids
   assign max_quantity = product_meta.max_quantity
   -%}
   <input type="hidden" name="id" value="{{ line_item.variant_id }}">

@@ -1094,9 +1094,9 @@
           {%- assign product_net_weight = item_product.selected_or_first_available_variant.metafields.wildfox.net_weight -%}
           {%- assign product_max_weight = item_product.metafields.wildfox.max_weight -%}
           {%- assign weight_unit = item_product.metafields.wildfox.weight_unit | default: 'KG' -%}
-          {%- assign is_product_set = false -%}
-          {% if item_product.metafields.wildfox.bundle_product_ids != blank or item_product.metafields.wildfox.product_set != blank %}
-            {%- assign is_product_set = true -%}
+          {%- assign is_product_bundle = false -%}
+          {% if item_product.metafields.wildfox.bundle_product_ids != blank %}
+            {%- assign is_product_bundle = true -%}
           {% endif %}
 
           {%- if product_max_weight != blank -%}
@@ -1121,7 +1121,7 @@
               <div class="order-row__info__title">
                 <a href="{{ shop.url }}/{{ line.product.url }}">{{ line.product.title }}</a>
               </div>
-              {%- unless is_membership or is_product_set -%}
+              {%- unless is_membership or is_product_bundle -%}
                 <p class="order-row__info__details">
                   {{ item_weight | append: weight_unit }}
                 </p>
@@ -1144,7 +1144,7 @@
                 </strong>
 
                 <br />
-                {%- unless is_membership or is_product_set -%}
+                {%- unless is_membership or is_product_bundle -%}
                   {% comment %} Price per weight calculation {% endcomment %}
                   ({%- if product_max_weight == blank -%}
                     {%- assign price_per_unit = line.price | money_without_currency | divided_by: item_weight -%}

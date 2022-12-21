@@ -2,7 +2,7 @@
   <div class="product-breadcrumb--desktop">
     {%- render 'breadcrumbs', aria_label: 'primary breadcrumb' -%}
   </div>
-  {%- assign servings = product.metafields.wildfox.servings | default: product.metafields.wildfox.product_set.servings -%}
+  {%- assign servings = product.metafields.wildfox.servings -%}
 
   <div class="product-info__badges" v-show="inventoryLoaded">
     {%- render 'product__square-badges' -%}

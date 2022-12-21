@@ -1,2 +1,9 @@
 {%- layout none -%}
-{{- shop.metafields.stores[search.terms] | json -}}
+{%- liquid
+  if shop.metafields.stores[search.terms]
+    assign stores = shop.metafields.stores[search.terms].value | default: shop.metafields.stores[search.terms]
+    echo stores | json
+  else
+    echo '' | split: '' | json
+  endif
+-%}
