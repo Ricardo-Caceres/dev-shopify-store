@@ -4,9 +4,6 @@ if product_meta.bundle
   assign bundle_items = product_meta.bundle
   assign pieces = product_meta.pieces
   assign bundle_items = bundle_items | split: ';;'
-elsif product_meta.product_set
-  assign bundle_items = product_meta.product_set.product_set | map: "title"
-  assign pieces = product_meta.product_set.pieces
 endif
 -%}
 

@@ -5,40 +5,30 @@ Product pricing renderer.
 {%- endcomment -%}
 
 {%- liquid
-  if product.metafields.wildfox.product_set != blank
-    assign is_product_set = true
+  assign variant = product.selected_or_first_available_variant
+  assign net_weight = variant.metafields.wildfox.net_weight
+  assign weight_unit = product.metafields.wildfox.weight_unit | default: 'KG'
+  assign max_weight = product.metafields.wildfox.max_weight
+  assign product_weight = net_weight | default: max_weight | minus: 0
+
+  assign variable_weight = false
+  if max_weight != blank
+    assign variable_weight = true
+  endif
+
+  assign price_per_unit = product.metafields.wildfox.price_per_unit
+  if product_weight > 0 and variable_weight == false
+    assign price_per_unit = variant.price | divided_by: product_weight
   endif
 
   if product.metafields.wildfox.bundle != blank
     assign is_product_bundle = true
   endif
 
-  unless is_product_set
-    assign variant = product.selected_or_first_available_variant
-    assign net_weight = variant.metafields.wildfox.net_weight
-    assign weight_unit = product.metafields.wildfox.weight_unit | default: 'KG'
-    assign max_weight = product.metafields.wildfox.max_weight
-    assign product_weight = net_weight | default: max_weight | minus: 0
-
-
-    assign variable_weight = false
-    if max_weight != blank
-      assign variable_weight = true
-    endif
-
-    assign price_per_unit = product.metafields.wildfox.price_per_unit
-    if product_weight > 0 and variable_weight == false
-      assign price_per_unit = variant.price | divided_by: product_weight
-    endif
-  endunless
-
   assign price = product.price
-
   unless is_product_bundle
     if product_weight > 0 and variable_weight
       assign price = net_weight | times: price_per_unit
-    elsif is_product_set
-      assign price = product.metafields.wildfox.product_set.display_price
     endif
   endunless
 -%}

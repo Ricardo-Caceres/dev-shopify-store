@@ -218,7 +218,8 @@
     {%- else -%}
       theme.product.price_per_unit = {{ product.metafields.wildfox.price_per_unit | plus: 0.0 | json }};
     {%- endif -%}
-    theme.product.product_set = {{ product.metafields.wildfox.bundle_product_ids | json }};
+    theme.product.product_set = {{ product.metafields.wildfox.bundle_product_ids.value | default: product.metafields.wildfox.bundle_product_ids | json }};
+
     // If product is a set, we must overwrite the default price field with the price set in wildfox
     {% if product.metafields.wildfox.product_set.display_price and product.metafields.wildfox.bundle == blank %}
       theme.product.price = {{ product.metafields.wildfox.product_set.display_price }}

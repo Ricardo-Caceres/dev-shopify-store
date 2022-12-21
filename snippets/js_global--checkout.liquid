@@ -177,7 +177,19 @@
     null;
   {% endif %}
 
-  theme.stores = {{ shop.metafields.stores | json }};
+  theme.stores = {
+    {% liquid
+      for entries in shop.metafields.stores
+        assign key = entries | first | json
+        assign metafield = entries | last
+        assign metafield = metafield.value | default: metafield
+        echo metafield | json | prepend: ':' | prepend: key
+        unless forloop.last
+          echo ','
+        endunless
+      endfor
+    %}
+  };
 
   theme.assets = {
     pin: "{{ 'pin.svg' | asset_url }}",

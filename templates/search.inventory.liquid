@@ -1,8 +1,9 @@
 {%- layout none -%}
 {%- liquid
-if shop.metafields.inventory[search.terms]
-  echo shop.metafields.inventory[search.terms] | json
-else
-  echo '' | split: '' | json
-endif
+  if shop.metafields.inventory[search.terms]
+    assign inventory = shop.metafields.inventory[search.terms].value | default: shop.metafields.inventory[search.terms]
+    echo inventory | json
+  else
+    echo '' | split: '' | json
+  endif
 -%}
