@@ -18,7 +18,7 @@
     "article_tile_image_max": 800,
     "collection_tile_image_max": 800,
     "line_item_image_max": 400,
-    "responsive_sizes": "360,420,480,540,600,720,840,960,1080,1200,1440,1680,1920",
+    "responsive_sizes": "360,420,480,540,600,720,840,960,1080,1200",
     "new_products_badge_expiration_days": 30,
     "products_page_size": 28,
     "results_page_size": 28,
@@ -40,9 +40,9 @@
     "klaviyo_trade_area_list_id": "LXDULg",
     "yotpo_app_key": "JFUcOzpzWT57kptH4XGwiYWt112oGxZcMfV8kbP6",
     "announcement_bar": true,
-    "announcement_text_logged_in_left": "<p><strong>Por temporada navideña algunas entregas pueden tener retrasos<\/strong><\/p>",
+    "announcement_text_logged_in_left": "<p><strong>¡Entregamos el mismo día! | ahora puedes pedir también por POR WHATSAPP AL 55 32 33 48 80<\/strong><\/p>",
     "announcement_text_logged_in_right": "",
-    "announcement_text_logged_out_left": "<p><strong>Por temporada navideña algunas entregas pueden tener retrasos<\/strong><\/p>",
+    "announcement_text_logged_out_left": "<p><strong>¡Entregamos el mismo día! | ahora puedes pedir también por POR WHATSAPP AL 55 32 33 48 80<\/strong><\/p>",
     "announcement_text_logged_out_right": "",
     "announcement_bg_color": "#d14124",
     "shipping_price": "9.95",
@@ -51,18 +51,12 @@
     "min_order_air": 250,
     "google_map_api_key": "AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc",
     "contact_url": "shopify:\/\/pages\/faq",
-    "subscription_product_monthly_prod": "meatme-unlimited-membership-monthly",
-    "subscription_product_yearly_prod": "meatme-unlimited-local-membership",
-    "subscription_page_prod": "membership-tiers",
-    "subscription_product_monthly_dev": "meatme-unlimited-membership-monthly",
-    "subscription_product_yearly_dev": "meatme-unlimited-membership-1",
-    "subscription_page_dev": "membership-tiers",
     "subscription_announcement": "Unlimited shipping anytime.",
     "subscription_announcement_link_text": "Join Now",
     "storefront_api_access_token_prod": "",
     "storefront_api_access_token_dev": "971b1bac80cfdc078a92f88d0e64f3e6",
     "checkout_header_image": "",
-    "checkout_logo_image": "shopify:\/\/shop_images\/email_logo_1_f38e3cb9-8ae9-4d04-b193-9c7c77834074.png",
+    "checkout_logo_image": "shopify:\/\/shop_images\/Captura_de_Pantalla_2023-01-02_a_la_s_9.51.20_a.m..png",
     "checkout_logo_position": "left",
     "checkout_logo_size": "medium",
     "checkout_body_background_image": "",
@@ -75,6 +69,12 @@
     "checkout_accent_color": "#d14124",
     "checkout_button_color": "#3d3935",
     "checkout_error_color": "#ff6d6d",
+    "subscription_product_monthly_prod": "meatme-unlimited-membership-monthly",
+    "subscription_product_yearly_prod": "meatme-unlimited-local-membership",
+    "subscription_page_prod": "membership-tiers",
+    "subscription_product_monthly_dev": "meatme-unlimited-membership-monthly",
+    "subscription_product_yearly_dev": "meatme-unlimited-membership-1",
+    "subscription_page_dev": "membership-tiers",
     "subscription_product": "wild-fork-unlimited-local-membership",
     "subscription_product_ground": "wild-fork-unlimited-ground-membership",
     "min_order": 35,
@@ -88,7 +88,7 @@
         "settings": {
           "enabled": true,
           "title": "You may also like",
-          "placement_id": "cartpage-nosto-4-wff-2"
+          "placement_id": "frontpage-nosto-9"
         }
       },
       "collection_nosto": {
@@ -339,7 +339,7 @@
           "0ae0bfb5-e618-4289-a9ae-b019772a28f1": {
             "type": "meta",
             "settings": {
-              "title": "PROGRAMA",
+              "title": "Calidad",
               "namespace": "wildfox",
               "key": "usda_grade"
             }
@@ -574,6 +574,7 @@
       },
       "1573248649503": {
         "type": "featured_collection",
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "popout": false,
@@ -581,10 +582,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "PRODUCTOS DE CERDO PARA TUS FIESTAS",
-          "featured_collection": "cerdo-navideno",
+          "heading": "TUS HAMBURGUESAS FAVORITAS",
+          "featured_collection": "hamburguesas-100-musculo",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/cerdo-navideno",
+          "button_link": "shopify:\/\/collections\/hamburguesas-100-musculo",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
@@ -592,6 +593,7 @@
       },
       "1599858266362": {
         "type": "featured_collection",
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "popout": false,
@@ -599,92 +601,18 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "PLATILLOS LISTOS NAVIDEÑOS, FÁCIL Y RÁPIDO",
-          "featured_collection": "platillos-listos-navidenos",
+          "heading": "DELICIOSOS ACOMPAÑAMIENTOS PARA LA PARRILLA",
+          "featured_collection": "acompanamientos",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/platillos-listos-navidenos",
+          "button_link": "shopify:\/\/collections\/acompanamientos",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 15
         }
       },
-      "1517274513025": {
-        "type": "basic",
-        "disabled": true,
-        "blocks": {
-          "1517274513025-0": {
-            "type": "heading",
-            "disabled": true,
-            "settings": {
-              "heading": "",
-              "style": "hero-title"
-            }
-          },
-          "1517275722048": {
-            "type": "button",
-            "disabled": true,
-            "settings": {
-              "button_text": "Comprar",
-              "button_link": "shopify:\/\/collections\/ribeye-y-new-york",
-              "button_style": "primary",
-              "button_inline": true,
-              "button_icon": "none",
-              "open-chat-box": false
-            }
-          }
-        },
-        "block_order": [
-          "1517274513025-0",
-          "1517275722048"
-        ],
-        "settings": {
-          "critical": false,
-          "background_image": "shopify:\/\/shop_images\/Mid_Banner_35_Variedades_Desk.png",
-          "background_image_mb": "shopify:\/\/shop_images\/Mid_Banner_35_Variedades_Movil.png",
-          "background_color": "#ffffff",
-          "section_height": "custom",
-          "section_height_custom": 400,
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": false,
-          "tall": false,
-          "go-down-chevron": false
-        }
-      },
       "product__accreditation": {
         "type": "product__accreditation",
         "settings": {}
-      },
-      "1610045624864fa348": {
-        "type": "product_suggestions",
-        "disabled": true,
-        "settings": {
-          "nosto_enabled": true,
-          "placement_id": "frontpage-nosto-1",
-          "suggestions_collection": "",
-          "title": "DESAYUNO EN CASA A PRECIOS BAJOS",
-          "more_suggestions_text": "",
-          "more_suggestions_url": "",
-          "more_suggestions_url_text": "",
-          "icon": "account",
-          "icon_size": 36
-        }
-      },
-      "16100456351f54b32a": {
-        "type": "product_suggestions",
-        "disabled": true,
-        "settings": {
-          "nosto_enabled": true,
-          "placement_id": "frontpage-nosto-3",
-          "suggestions_collection": "",
-          "title": "Popular near you",
-          "more_suggestions_text": "",
-          "more_suggestions_url": "",
-          "more_suggestions_url_text": "",
-          "icon": "account",
-          "icon_size": 36
-        }
       },
       "membership-tiers__intro": {
         "type": "membership-tiers__intro",
@@ -832,6 +760,7 @@
       },
       "1623340090d510617f": {
         "type": "featured_collection",
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "popout": false,
@@ -839,10 +768,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "Pavo y Pollo para tu cena de Navidad",
-          "featured_collection": "pavos-y-pollos-navidenos-1",
+          "heading": "TODO EL SABOR DEL CERDO",
+          "featured_collection": "ahorra-con-nuestros-productos-de-cerdo",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/pavos-y-pollos-navidenos-1",
+          "button_link": "shopify:\/\/collections\/ahorra-con-nuestros-productos-de-cerdo",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
@@ -861,9 +790,9 @@
               "tile_background": "#000000",
               "alpha": 0.3,
               "text_color": "#ffffff",
-              "tile_position": 5,
+              "tile_position": 4,
               "tile_title": "Los mejores acompañamientos para tu asado",
-              "tile_body": "<p><\/p>",
+              "tile_body": "",
               "text_alignment": "center",
               "vertical_alignment": "center",
               "tile_desktop_image": "shopify:\/\/shop_images\/Meat-Me-Dia-5-QUESO-PROVOLONE-CON-TOMATE-A-LA-CAZUELA_0223-F.jpg",
@@ -1067,12 +996,12 @@
       "1635423521e5032c00": {
         "type": "slideshow",
         "blocks": {
-          "35c1acb7-6441-42dc-b896-75ac751ceb67": {
+          "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5": {
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Ribeye_y_New_York_Navidad_Desk.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Ribeye_y_New_York_Navidad_Movil.jpg",
+              "background_image": "shopify:\/\/shop_images\/Banner_Precios_Bajos_DD_Envio_Gratis_Desk.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Precios_Bajos_DD_Envio_Gratis_Movil.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1091,13 +1020,13 @@
               "heading_style": "hero-title",
               "subtitle": "",
               "subtitle_mb": "",
-              "subtitle_style": "hero-subtitle",
+              "subtitle_style": "subtitle",
               "paragraph": "",
               "paragraph_mb": "",
               "paragraph_style": "paragraph",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/ribeye-y-new-york",
+              "button_link": "shopify:\/\/collections\/dia-a-dia-res-pollo-pescado-cerdo",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "",
@@ -1109,8 +1038,8 @@
           "61782a08-261c-4ad0-89be-1f49a6034981": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Pavos_y_Pollos_desk.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Pavos_y_Pollos_movil.jpg",
+              "background_image": "shopify:\/\/shop_images\/Banner_SA_Feb_Desk.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_SA_Feb_Movil.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1135,20 +1064,21 @@
               "paragraph_style": "hero-title",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/pavos-y-pollos-navidenos-1",
+              "button_link": "shopify:\/\/collections\/super-asadon",
               "button_color": "",
               "button_color_mb": "",
-              "button_bg_color": "",
-              "button_bg_color_mb": "",
-              "button_style": "primary",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
               "button_icon": "none"
             }
           },
-          "0fa8ecd8-7b9c-4cdd-bb26-764b6051a75d": {
+          "35c1acb7-6441-42dc-b896-75ac751ceb67": {
             "type": "slide",
+            "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Cerdo_Navidad_Desk.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Cerdo_Navidad_Movil.jpg",
+              "background_image": "shopify:\/\/shop_images\/Banner_Canada_Envio_Gratis_Desk.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Canada_Envio_Gratis_Movil.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1173,83 +1103,7 @@
               "paragraph_style": "paragraph",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/cerdo-navideno",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "",
-              "button_bg_color_mb": "",
-              "button_style": "primary",
-              "button_icon": "none"
-            }
-          },
-          "e2c0ea9e-fff0-4137-8115-2a27dab77a55": {
-            "type": "slide",
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Platillos_Listos_Navidenos_Desk.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Platillos_Listos_Navidenos_Movil.jpg",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 100,
-              "horizontal_alignment_mb": 100,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "title",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "paragraph",
-              "button_text": "Comprar",
-              "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/platillos-listos-navidenos",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "",
-              "button_bg_color_mb": "",
-              "button_style": "primary",
-              "button_icon": "none"
-            }
-          },
-          "cbb3cfe2-be7e-4327-8331-b05a68cde055": {
-            "type": "slide",
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Navidad_Mkt_Desk.png",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Navidad_Mkt_Movil.png",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 0,
-              "horizontal_alignment_mb": 0,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "hero-subtitle",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "paragraph",
-              "button_text": "Comprar",
-              "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/sugerencias-navidenas",
+              "button_link": "shopify:\/\/collections\/canada",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "",
@@ -1260,11 +1114,9 @@
           }
         },
         "block_order": [
-          "35c1acb7-6441-42dc-b896-75ac751ceb67",
+          "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5",
           "61782a08-261c-4ad0-89be-1f49a6034981",
-          "0fa8ecd8-7b9c-4cdd-bb26-764b6051a75d",
-          "e2c0ea9e-fff0-4137-8115-2a27dab77a55",
-          "cbb3cfe2-be7e-4327-8331-b05a68cde055"
+          "35c1acb7-6441-42dc-b896-75ac751ceb67"
         ],
         "settings": {
           "background_color": "#ffffff",
@@ -1272,7 +1124,7 @@
           "background_size_custom": 425,
           "slider_arrows": true,
           "light_arrow": false,
-          "slider_dots": true,
+          "slider_dots": false,
           "autoplay": false,
           "autoplay_speed": 5
         }
@@ -1280,7 +1132,7 @@
       "header__logo": {
         "type": "header__logo",
         "settings": {
-          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/logo_chrismas.svg?v=1669925604"
+          "logo": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/logo_WF_sitio.svg?v=1665064321"
         }
       },
       "congelado-header": {
@@ -1475,30 +1327,14 @@
               "title": "¿Cómo comprar?",
               "background_color": "#f0f0f0",
               "light": false,
-              "map_image": "shopify:\/\/shop_images\/bienvenido_a_meatme_ec974dc6-7b2e-4b92-b1ff-c604bfd27664.png",
+              "map_image": "shopify:\/\/shop_images\/Captura_de_pantalla_2022-12-26_a_la_s_14.54.39.png",
               "map_side": "right",
-              "heading": "¿Cómo comprar en meatme.mx?",
+              "heading": "¿Cómo comprar en wildfork.mx?",
               "subtitle": "",
               "paragraph": "<span style=\"line-height:1.5em;\">¡No salgas de casa! Haz tu pedido desde nuestro sitio, aquí te decimos cómo hacerlo. <\/span>",
               "button_text": "Ver video",
-              "button_link": "https:\/\/www.youtube.com\/watch?v=3ZPP5eXgEG8&feature=youtu.be",
+              "button_link": "https:\/\/www.youtube.com\/watch?v=XQfpznRHDJk",
               "button_style": "primary--light"
-            }
-          },
-          "f9fb43b5-838c-4663-a5aa-98ce9d2f244c": {
-            "type": "map-block",
-            "settings": {
-              "title": "Regístrate en mymeatme®",
-              "background_color": "#ffffff",
-              "light": false,
-              "map_image": "shopify:\/\/shop_images\/mymeatme-como-comprar_5.jpg",
-              "map_side": "left",
-              "heading": "Disfruta de los beneficios de nuestro programa de lealtad",
-              "subtitle": "",
-              "paragraph": "Envíos con costo preferencial, historial de tus compras, contenido exclusivo y mucho más.",
-              "button_text": "Regístrate aquí",
-              "button_link": "shopify:\/\/pages\/mymeatme",
-              "button_style": "primary"
             }
           },
           "6399bf6c-b02e-4fdf-97f2-a275a7ffa88a": {
@@ -1519,7 +1355,6 @@
         },
         "block_order": [
           "5246b0d3-3590-402c-842e-f20f2bbbea63",
-          "f9fb43b5-838c-4663-a5aa-98ce9d2f244c",
           "6399bf6c-b02e-4fdf-97f2-a275a7ffa88a"
         ],
         "settings": {
@@ -1529,8 +1364,8 @@
       "account-header": {
         "type": "account-header",
         "settings": {
-          "account_header_title": "Bienvenido a mymeatme®",
-          "account_header_body": "<p>Disfruta de los beneficios exclusivos de nuestro programa de lealtad sin costo.<\/p>"
+          "account_header_title": "¡Bienvenido a amigos Wild Fork!",
+          "account_header_body": "<p>meatme ahora es Wild Fork<\/p>"
         }
       },
       "account__summary": {
@@ -1615,6 +1450,7 @@
       },
       "16533227078f590990": {
         "type": "featured_collection",
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "popout": false,
@@ -1622,10 +1458,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "SUGERENCIAS NAVIDEÑAS",
-          "featured_collection": "sugerencias-navidenas",
+          "heading": "VARIEDAD DE POLLO CON GRAN SABOR",
+          "featured_collection": "aves",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/sugerencias-navidenas",
+          "button_link": "shopify:\/\/collections\/aves",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
@@ -1633,6 +1469,7 @@
       },
       "165339891375040c94": {
         "type": "featured_collection",
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "popout": false,
@@ -1640,10 +1477,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "Cordero para tus recetas de temporada",
-          "featured_collection": "cordero",
+          "heading": "DEL MAR A TU MESA",
+          "featured_collection": "pescados-y-mariscos",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/cordero",
+          "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 10
@@ -1657,62 +1494,97 @@
           "subtitle": ""
         }
       },
-      "165850095208e7433d": {
-        "type": "basic",
-        "blocks": {
-          "165850095208e7433d-0": {
-            "type": "heading",
-            "disabled": true,
-            "settings": {
-              "heading": "",
-              "style": "hero-title"
-            }
-          },
-          "165850095208e7433d-1": {
-            "type": "paragraph",
-            "disabled": true,
-            "settings": {
-              "paragraph": ""
-            }
-          },
-          "165850095208e7433d-2": {
-            "type": "button",
-            "disabled": true,
-            "settings": {
-              "button_text": "Comprar",
-              "button_link": "",
-              "button_style": "primary",
-              "button_inline": true,
-              "button_icon": "none",
-              "open-chat-box": false
-            }
-          }
-        },
-        "block_order": [
-          "165850095208e7433d-0",
-          "165850095208e7433d-1",
-          "165850095208e7433d-2"
-        ],
-        "settings": {
-          "critical": false,
-          "background_image": "shopify:\/\/shop_images\/Banner_Calendario_Navidad_Desk.png",
-          "background_image_mb": "shopify:\/\/shop_images\/movil12_002.png",
-          "background_color": "#ffffff",
-          "section_height": "fit_content",
-          "section_height_custom": 525,
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": false,
-          "tall": false,
-          "go-down-chevron": false
-        }
-      },
       "shop_by": {
         "type": "shop_by",
         "blocks": {
+          "b0b75cca-eca3-4cfa-ad5d-49a021957725": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "Res asado",
+              "title_short": "Res asado",
+              "link": "shopify:\/\/collections\/res-asado",
+              "icon": "barbecue"
+            }
+          },
+          "5c41b5da-5c57-4dd3-a9b8-8c7899f8327e": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "Costillas",
+              "title_short": "Costillas",
+              "link": "shopify:\/\/collections\/costillas",
+              "icon": "pork"
+            }
+          },
+          "0e7f673d-fbc1-48a7-9430-75eea5f4b8a5": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "Acompañamientos",
+              "title_short": "Acompañamientos",
+              "link": "shopify:\/\/collections\/acompanamientos",
+              "icon": "sausage"
+            }
+          },
+          "9147aa2f-1ca2-4585-8023-8a36b02b8a57": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "Hamburguesas",
+              "title_short": "Hamburguesas",
+              "link": "shopify:\/\/collections\/hamburguesas-100-musculo",
+              "icon": "hamburger"
+            }
+          },
+          "804f891f-4605-41b8-9095-0e53e388094f": {
+            "type": "category",
+            "settings": {
+              "title": "Pollo",
+              "title_short": "Pollo",
+              "link": "shopify:\/\/collections\/aves",
+              "icon": "chicken"
+            }
+          },
+          "f037a2da-d93b-443b-92a3-21746d532999": {
+            "type": "category",
+            "settings": {
+              "title": "Res día día",
+              "title_short": "Res",
+              "link": "shopify:\/\/collections\/res-dia-a-dia",
+              "icon": "angus-beef"
+            }
+          },
+          "6e12c599-ac38-4cab-9bd9-d30f2131bb80": {
+            "type": "category",
+            "settings": {
+              "title": "Pescado",
+              "title_short": "Pescado",
+              "link": "shopify:\/\/collections\/pescados-y-mariscos",
+              "icon": "fish"
+            }
+          },
+          "553779e3-b0b2-4778-a3f3-fecce5882d40": {
+            "type": "category",
+            "settings": {
+              "title": "Cerdo",
+              "title_short": "Cerdo",
+              "link": "shopify:\/\/collections\/cerdo",
+              "icon": "pork"
+            }
+          },
+          "470f3889-915e-49c9-bc22-b974d9b70ed8": {
+            "type": "category",
+            "settings": {
+              "title": "Rápido y fácil",
+              "title_short": "Rápido y fácil",
+              "link": "shopify:\/\/collections\/rapido-y-facil",
+              "icon": "utensils"
+            }
+          },
           "fc369b82-e24c-4a57-825a-b6e679982e0a": {
             "type": "category",
+            "disabled": true,
             "settings": {
               "title": "Navideños",
               "title_short": "Navideños",
@@ -1737,62 +1609,21 @@
               "link": "shopify:\/\/collections\/lanzamientos",
               "icon": "award"
             }
-          },
-          "f037a2da-d93b-443b-92a3-21746d532999": {
-            "type": "category",
-            "settings": {
-              "title": "Res día día",
-              "title_short": "Res",
-              "link": "shopify:\/\/collections\/res-dia-a-dia",
-              "icon": "angus-beef"
-            }
-          },
-          "b0b75cca-eca3-4cfa-ad5d-49a021957725": {
-            "type": "category",
-            "settings": {
-              "title": "Res asado",
-              "title_short": "Res asado",
-              "link": "shopify:\/\/collections\/res-asado",
-              "icon": "barbecue"
-            }
-          },
-          "804f891f-4605-41b8-9095-0e53e388094f": {
-            "type": "category",
-            "settings": {
-              "title": "Pollo",
-              "title_short": "Pollo",
-              "link": "shopify:\/\/collections\/aves",
-              "icon": "chicken"
-            }
-          },
-          "6e12c599-ac38-4cab-9bd9-d30f2131bb80": {
-            "type": "category",
-            "settings": {
-              "title": "Pescado",
-              "title_short": "Pescado",
-              "link": "shopify:\/\/collections\/pescados-y-mariscos",
-              "icon": "fish"
-            }
-          },
-          "470f3889-915e-49c9-bc22-b974d9b70ed8": {
-            "type": "category",
-            "settings": {
-              "title": "Rápido y fácil",
-              "title_short": "Rápido y fácil",
-              "link": "shopify:\/\/collections\/rapido-y-facil",
-              "icon": "utensils"
-            }
           }
         },
         "block_order": [
+          "b0b75cca-eca3-4cfa-ad5d-49a021957725",
+          "5c41b5da-5c57-4dd3-a9b8-8c7899f8327e",
+          "0e7f673d-fbc1-48a7-9430-75eea5f4b8a5",
+          "9147aa2f-1ca2-4585-8023-8a36b02b8a57",
+          "804f891f-4605-41b8-9095-0e53e388094f",
+          "f037a2da-d93b-443b-92a3-21746d532999",
+          "6e12c599-ac38-4cab-9bd9-d30f2131bb80",
+          "553779e3-b0b2-4778-a3f3-fecce5882d40",
+          "470f3889-915e-49c9-bc22-b974d9b70ed8",
           "fc369b82-e24c-4a57-825a-b6e679982e0a",
           "a4418644-a702-42d1-8988-ad79bde77c7f",
-          "1e123103-46cb-4615-ab23-1e7a7fbf6a76",
-          "f037a2da-d93b-443b-92a3-21746d532999",
-          "b0b75cca-eca3-4cfa-ad5d-49a021957725",
-          "804f891f-4605-41b8-9095-0e53e388094f",
-          "6e12c599-ac38-4cab-9bd9-d30f2131bb80",
-          "470f3889-915e-49c9-bc22-b974d9b70ed8"
+          "1e123103-46cb-4615-ab23-1e7a7fbf6a76"
         ],
         "settings": {}
       },
@@ -1910,66 +1741,6 @@
           "content_vertical_alignment": "start"
         }
       },
-      "57be0489-7ece-4aa7-8109-b3ee4e0f9174": {
-        "type": "basic",
-        "blocks": {
-          "57be0489-7ece-4aa7-8109-b3ee4e0f9174-16667264080ed1b0c9-0": {
-            "type": "heading",
-            "disabled": true,
-            "settings": {
-              "heading": "Heading",
-              "style": "hero-title"
-            }
-          },
-          "57be0489-7ece-4aa7-8109-b3ee4e0f9174-16667264080ed1b0c9-1": {
-            "type": "paragraph",
-            "disabled": true,
-            "settings": {
-              "paragraph": "Paragraph text describing your section."
-            }
-          },
-          "57be0489-7ece-4aa7-8109-b3ee4e0f9174-16667264080ed1b0c9-2": {
-            "type": "button",
-            "disabled": true,
-            "settings": {
-              "button_text": "Button Text",
-              "button_link": "",
-              "button_style": "primary",
-              "button_inline": true,
-              "button_icon": "account",
-              "open-chat-box": false
-            }
-          }
-        },
-        "block_order": [
-          "57be0489-7ece-4aa7-8109-b3ee4e0f9174-16667264080ed1b0c9-0",
-          "57be0489-7ece-4aa7-8109-b3ee4e0f9174-16667264080ed1b0c9-1",
-          "57be0489-7ece-4aa7-8109-b3ee4e0f9174-16667264080ed1b0c9-2"
-        ],
-        "settings": {
-          "critical": false,
-          "background_image": "shopify:\/\/shop_images\/Cambio_de_Marca_Desk.png",
-          "background_image_mb": "shopify:\/\/shop_images\/Cambio_de_Marca_Movil.png",
-          "background_color": "#ffffff",
-          "section_height": "fit_content",
-          "section_height_custom": 225,
-          "fade_in": false,
-          "popout": false,
-          "parallax": false,
-          "light": false,
-          "tall": false,
-          "go-down-chevron": false
-        }
-      },
-      "42ffeba4-b178-40ac-a3d3-3f6ee07a1bce": {
-        "type": "full-width-clickeable-image",
-        "disabled": true,
-        "settings": {
-          "background_image": "shopify:\/\/shop_images\/Cambio_de_Marca_Desk.png",
-          "background_image_mb": "shopify:\/\/shop_images\/Cambio_de_Marca_Movil.png",
-          "cta": ""
-        }
-      },
       "membership-tiers__widget": {
         "type": "membership-tiers__widget",
         "blocks": {
@@ -1996,28 +1767,705 @@
           "title": "Hazte miembro hoy",
           "title_color": "membership-forms__heading--light"
         }
+      },
+      "how-it-works-hero": {
+        "type": "how-it-works-hero",
+        "settings": {
+          "heading": "",
+          "cta_title": "",
+          "cta_url": "",
+          "shop_title": "",
+          "shop_url": ""
+        }
+      },
+      "how-it-works-delivery": {
+        "type": "how-it-works-delivery",
+        "settings": {}
+      },
+      "how-it-works-shopper": {
+        "type": "how-it-works-shopper",
+        "settings": {}
+      },
+      "how-it-works__insulated-delivery": {
+        "type": "how-it-works__insulated-delivery",
+        "settings": {}
+      },
+      "how-it-works__enjoy": {
+        "type": "how-it-works__enjoy",
+        "settings": {}
+      },
+      "295279ee-6fac-4247-9ed9-7f0040cf3ebd": {
+        "type": "featured_collection",
+        "disabled": true,
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "RES PARA LOS PLATILLOS DE LA SEMANA",
+          "featured_collection": "res-dia-a-dia",
+          "button_text": "COMPRAR",
+          "button_link": "shopify:\/\/collections\/res-dia-a-dia",
+          "button_style": "primary",
+          "button_icon": "none",
+          "product_limit": 12
+        }
+      },
+      "c7f924c1-efa7-40ee-844b-6b23ee8172aa": {
+        "type": "featured_collection",
+        "disabled": true,
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "COSTILLITAS PARA CHUPARSE LOS DEDOS",
+          "featured_collection": "costillas",
+          "button_text": "COMPRAR",
+          "button_link": "shopify:\/\/collections\/costillas",
+          "button_style": "primary",
+          "button_icon": "none",
+          "product_limit": 12
+        }
+      },
+      "58e1ff27-a73f-4c85-956a-84f930b0890c": {
+        "type": "featured_collection",
+        "disabled": true,
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "El Mejor Asado con El Mejor Precio",
+          "featured_collection": "el-mejor-asado-con-el-mejor-precio",
+          "button_text": "COMPRAR",
+          "button_link": "shopify:\/\/collections\/el-mejor-asado-con-el-mejor-precio",
+          "button_style": "primary",
+          "button_icon": "none",
+          "product_limit": 12
+        }
+      },
+      "fd41f35c-571d-43ef-b0c4-4347eb52555f": {
+        "type": "basic-section-responsive",
+        "blocks": {
+          "fd41f35c-571d-43ef-b0c4-4347eb52555f-16733818429e87d8fc-0": {
+            "type": "heading",
+            "disabled": true,
+            "settings": {
+              "heading": "meatme ahora es Wild Fork",
+              "style": "hero-title"
+            }
+          },
+          "fd41f35c-571d-43ef-b0c4-4347eb52555f-16733818429e87d8fc-1": {
+            "type": "paragraph",
+            "disabled": true,
+            "settings": {
+              "paragraph": "Paragraph text describing your section."
+            }
+          },
+          "fd41f35c-571d-43ef-b0c4-4347eb52555f-16733818429e87d8fc-2": {
+            "type": "button",
+            "disabled": true,
+            "settings": {
+              "button_text": "Button Text",
+              "button_link": "",
+              "button_style": "primary",
+              "button_inline": true,
+              "button_icon": "account",
+              "open-chat-box": false
+            }
+          }
+        },
+        "block_order": [
+          "fd41f35c-571d-43ef-b0c4-4347eb52555f-16733818429e87d8fc-0",
+          "fd41f35c-571d-43ef-b0c4-4347eb52555f-16733818429e87d8fc-1",
+          "fd41f35c-571d-43ef-b0c4-4347eb52555f-16733818429e87d8fc-2"
+        ],
+        "settings": {
+          "critical": false,
+          "background_image": "shopify:\/\/shop_images\/desk_meatme_es_Wild_Fork.png",
+          "background_image_mb": "shopify:\/\/shop_images\/movil_meatme_es_Wild_Fork.png",
+          "background_color": "#ffffff",
+          "section_height": "fit_content",
+          "section_height_custom": 300,
+          "fade_in": false,
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "tall": false,
+          "go-down-chevron": false
+        }
+      },
+      "103ac2d0-1cb9-4b31-bd29-1b356e63932f": {
+        "type": "featured_collection",
+        "disabled": true,
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "BOTANITAS PARA COMPARTIR",
+          "featured_collection": "papas-y-botanas",
+          "button_text": "COMPRAR",
+          "button_link": "shopify:\/\/collections\/papas-y-botanas",
+          "button_style": "primary",
+          "button_icon": "none",
+          "product_limit": 12
+        }
+      },
+      "4e4feb32-6ab4-445e-a353-ff227d42d331": {
+        "type": "slideshow",
+        "blocks": {
+          "4e4feb32-6ab4-445e-a353-ff227d42d331-1675781974eeecf5fe-0": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Banner_RESDD_Feb_EG_Desk.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_RESDD_Feb_EG_Movil.jpg",
+              "background_color": "#fff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "COMPRAR",
+              "button_text_mb": "COMPRAR",
+              "button_link": "shopify:\/\/collections\/res-dia-a-dia",
+              "button_color": "#3d3935",
+              "button_color_mb": "#3d3935",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "4e4feb32-6ab4-445e-a353-ff227d42d331-1675781974eeecf5fe-1": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_color": "#fff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Bacon Ipsum",
+              "heading_mb": "Bacon Ipsum",
+              "heading_style": "hero-title",
+              "subtitle": "Bacon Ipsum",
+              "subtitle_mb": "Bacon Ipsum",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_mb": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_style": "paragraph",
+              "button_text": "Bacon Ipsum",
+              "button_text_mb": "Bacon Ipsum",
+              "button_link": "",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "4e4feb32-6ab4-445e-a353-ff227d42d331-1675781974eeecf5fe-2": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_color": "#fff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Bacon Ipsum",
+              "heading_mb": "Bacon Ipsum",
+              "heading_style": "hero-title",
+              "subtitle": "Bacon Ipsum",
+              "subtitle_mb": "Bacon Ipsum",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_mb": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_style": "paragraph",
+              "button_text": "Bacon Ipsum",
+              "button_text_mb": "Bacon Ipsum",
+              "button_link": "",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          }
+        },
+        "block_order": [
+          "4e4feb32-6ab4-445e-a353-ff227d42d331-1675781974eeecf5fe-0",
+          "4e4feb32-6ab4-445e-a353-ff227d42d331-1675781974eeecf5fe-1",
+          "4e4feb32-6ab4-445e-a353-ff227d42d331-1675781974eeecf5fe-2"
+        ],
+        "settings": {
+          "background_color": "#fff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "slider_arrows": false,
+          "light_arrow": false,
+          "slider_dots": false,
+          "autoplay": false,
+          "autoplay_speed": 3
+        }
+      },
+      "5c7c182c-b089-449d-86d3-502fc9de29b3": {
+        "type": "slideshow",
+        "blocks": {
+          "5c7c182c-b089-449d-86d3-502fc9de29b3-1675781974eeecf5fe-0": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Banner_Pollo_Feb_EG_Desk.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Pollo_Feb_EG_Movil.jpg",
+              "background_color": "#fff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "COMPRAR",
+              "button_text_mb": "COMPRAR",
+              "button_link": "shopify:\/\/collections\/aves",
+              "button_color": "#35312d",
+              "button_color_mb": "#35312d",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "5c7c182c-b089-449d-86d3-502fc9de29b3-1675781974eeecf5fe-1": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_color": "#fff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Bacon Ipsum",
+              "heading_mb": "Bacon Ipsum",
+              "heading_style": "hero-title",
+              "subtitle": "Bacon Ipsum",
+              "subtitle_mb": "Bacon Ipsum",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_mb": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_style": "paragraph",
+              "button_text": "Bacon Ipsum",
+              "button_text_mb": "Bacon Ipsum",
+              "button_link": "",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "5c7c182c-b089-449d-86d3-502fc9de29b3-1675781974eeecf5fe-2": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_color": "#fff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Bacon Ipsum",
+              "heading_mb": "Bacon Ipsum",
+              "heading_style": "hero-title",
+              "subtitle": "Bacon Ipsum",
+              "subtitle_mb": "Bacon Ipsum",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_mb": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_style": "paragraph",
+              "button_text": "Bacon Ipsum",
+              "button_text_mb": "Bacon Ipsum",
+              "button_link": "",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          }
+        },
+        "block_order": [
+          "5c7c182c-b089-449d-86d3-502fc9de29b3-1675781974eeecf5fe-0",
+          "5c7c182c-b089-449d-86d3-502fc9de29b3-1675781974eeecf5fe-1",
+          "5c7c182c-b089-449d-86d3-502fc9de29b3-1675781974eeecf5fe-2"
+        ],
+        "settings": {
+          "background_color": "#fff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "slider_arrows": false,
+          "light_arrow": false,
+          "slider_dots": false,
+          "autoplay": false,
+          "autoplay_speed": 3
+        }
+      },
+      "726880af-e5f8-401e-b1d1-6901148b270e": {
+        "type": "slideshow",
+        "blocks": {
+          "726880af-e5f8-401e-b1d1-6901148b270e-1675781974eeecf5fe-0": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Banner_Pez_Feb_EG_Desk_97641907-269b-4c01-98dc-b09a3efad09a.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Pez_Feb_EG_Movil_02b4f21b-2df8-4f70-9780-b88bccdd3440.jpg",
+              "background_color": "#fff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "COMPRAR",
+              "button_text_mb": "COMPRAR",
+              "button_link": "shopify:\/\/collections\/pescados-y-mariscos",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "726880af-e5f8-401e-b1d1-6901148b270e-1675781974eeecf5fe-1": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_color": "#fff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Bacon Ipsum",
+              "heading_mb": "Bacon Ipsum",
+              "heading_style": "hero-title",
+              "subtitle": "Bacon Ipsum",
+              "subtitle_mb": "Bacon Ipsum",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_mb": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_style": "paragraph",
+              "button_text": "Bacon Ipsum",
+              "button_text_mb": "Bacon Ipsum",
+              "button_link": "",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "726880af-e5f8-401e-b1d1-6901148b270e-1675781974eeecf5fe-2": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_color": "#fff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Bacon Ipsum",
+              "heading_mb": "Bacon Ipsum",
+              "heading_style": "hero-title",
+              "subtitle": "Bacon Ipsum",
+              "subtitle_mb": "Bacon Ipsum",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_mb": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_style": "paragraph",
+              "button_text": "Bacon Ipsum",
+              "button_text_mb": "Bacon Ipsum",
+              "button_link": "",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          }
+        },
+        "block_order": [
+          "726880af-e5f8-401e-b1d1-6901148b270e-1675781974eeecf5fe-0",
+          "726880af-e5f8-401e-b1d1-6901148b270e-1675781974eeecf5fe-1",
+          "726880af-e5f8-401e-b1d1-6901148b270e-1675781974eeecf5fe-2"
+        ],
+        "settings": {
+          "background_color": "#fff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "slider_arrows": false,
+          "light_arrow": false,
+          "slider_dots": false,
+          "autoplay": false,
+          "autoplay_speed": 3
+        }
+      },
+      "d57ee9c2-eb4e-4d04-949a-01282b6c7727": {
+        "type": "slideshow",
+        "blocks": {
+          "d57ee9c2-eb4e-4d04-949a-01282b6c7727-1675781974eeecf5fe-0": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Banner_Cerdo_Feb_EG_Desk_eb813629-5671-4f06-b5e8-8c363b9b4227.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Cerdo_Feb_EG_Movil_c0001f14-4c19-4c07-a2b6-38472ff10865.jpg",
+              "background_color": "#fff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "COMPRAR",
+              "button_text_mb": "COMPRAR",
+              "button_link": "shopify:\/\/collections\/cerdo-tradicional",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "d57ee9c2-eb4e-4d04-949a-01282b6c7727-1675781974eeecf5fe-1": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_color": "#fff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Bacon Ipsum",
+              "heading_mb": "Bacon Ipsum",
+              "heading_style": "hero-title",
+              "subtitle": "Bacon Ipsum",
+              "subtitle_mb": "Bacon Ipsum",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_mb": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_style": "paragraph",
+              "button_text": "Bacon Ipsum",
+              "button_text_mb": "Bacon Ipsum",
+              "button_link": "",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "d57ee9c2-eb4e-4d04-949a-01282b6c7727-1675781974eeecf5fe-2": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_color": "#fff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "Bacon Ipsum",
+              "heading_mb": "Bacon Ipsum",
+              "heading_style": "hero-title",
+              "subtitle": "Bacon Ipsum",
+              "subtitle_mb": "Bacon Ipsum",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_mb": "Bacon ipsum dolor amet tail tongue tri-tip pastrami, meatloaf buffalo corned beef doner ham venison bacon ham hock pork.",
+              "paragraph_style": "paragraph",
+              "button_text": "Bacon Ipsum",
+              "button_text_mb": "Bacon Ipsum",
+              "button_link": "",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "",
+              "button_bg_color_mb": "",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          }
+        },
+        "block_order": [
+          "d57ee9c2-eb4e-4d04-949a-01282b6c7727-1675781974eeecf5fe-0",
+          "d57ee9c2-eb4e-4d04-949a-01282b6c7727-1675781974eeecf5fe-1",
+          "d57ee9c2-eb4e-4d04-949a-01282b6c7727-1675781974eeecf5fe-2"
+        ],
+        "settings": {
+          "background_color": "#fff",
+          "background_size": "fit_content",
+          "background_size_custom": 300,
+          "slider_arrows": false,
+          "light_arrow": false,
+          "slider_dots": false,
+          "autoplay": false,
+          "autoplay_speed": 3
+        }
       }
     },
     "content_for_index": [
-      "1635423521e5032c00",
-      "1610045624864fa348",
+      "c7f924c1-efa7-40ee-844b-6b23ee8172aa",
       "1573248649503",
-      "1623340090d510617f",
-      "165850095208e7433d",
-      "42ffeba4-b178-40ac-a3d3-3f6ee07a1bce",
-      "1517274513025",
-      "1599858266362",
       "16533227078f590990",
+      "295279ee-6fac-4247-9ed9-7f0040cf3ebd",
+      "1599858266362",
+      "103ac2d0-1cb9-4b31-bd29-1b356e63932f",
       "165339891375040c94",
-      "57be0489-7ece-4aa7-8109-b3ee4e0f9174",
-      "16100456351f54b32a"
-    ],
-    "blocks": {
-      "14711690986060581022": {
-        "type": "shopify:\/\/apps\/indigitall-push\/blocks\/indigital-web-push\/6c93b697-db87-48d2-a442-ddf74785b6ed",
-        "disabled": false,
-        "settings": {}
-      }
-    }
+      "1623340090d510617f",
+      "58e1ff27-a73f-4c85-956a-84f930b0890c",
+      "4e4feb32-6ab4-445e-a353-ff227d42d331",
+      "5c7c182c-b089-449d-86d3-502fc9de29b3",
+      "1635423521e5032c00",
+      "726880af-e5f8-401e-b1d1-6901148b270e",
+      "d57ee9c2-eb4e-4d04-949a-01282b6c7727",
+      "fd41f35c-571d-43ef-b0c4-4347eb52555f"
+    ]
   }
 }
