@@ -179,8 +179,32 @@
           "5972ed6d-b0d5-494f-84c1-03f8e0495b03": {
             "type": "nosto_div_id",
             "settings": {
-              "placement_id": "cartpage-nosto-1-wff-2",
+              "placement_id": "cartpage-nosto-1",
               "title": "Did you forget"
+            }
+          },
+          "7fd5beb9-fb66-4343-8570-fcd4e8c00c44": {
+            "type": "nosto_div_id",
+            "disabled": true,
+            "settings": {
+              "placement_id": "cartpage-nosto-2",
+              "title": "Still Interested In These?"
+            }
+          },
+          "c393840e-ae8c-47c7-aa03-4733891d87ce": {
+            "type": "nosto_div_id",
+            "disabled": true,
+            "settings": {
+              "placement_id": "",
+              "title": ""
+            }
+          },
+          "26bd8bf2-70c1-4466-808b-69bba12b3252": {
+            "type": "nosto_div_id",
+            "disabled": true,
+            "settings": {
+              "placement_id": "",
+              "title": ""
             }
           },
           "f8afd619-9dcd-4dde-a494-b3d2076905c1": {
@@ -189,19 +213,14 @@
               "placement_id": "cartpage-nosto-1",
               "title": "Customers Who Bought These Also Bought"
             }
-          },
-          "7fd5beb9-fb66-4343-8570-fcd4e8c00c44": {
-            "type": "nosto_div_id",
-            "settings": {
-              "placement_id": "cartpage-nosto-2",
-              "title": "Still Interested In These?"
-            }
           }
         },
         "block_order": [
           "5972ed6d-b0d5-494f-84c1-03f8e0495b03",
-          "f8afd619-9dcd-4dde-a494-b3d2076905c1",
-          "7fd5beb9-fb66-4343-8570-fcd4e8c00c44"
+          "7fd5beb9-fb66-4343-8570-fcd4e8c00c44",
+          "c393840e-ae8c-47c7-aa03-4733891d87ce",
+          "26bd8bf2-70c1-4466-808b-69bba12b3252",
+          "f8afd619-9dcd-4dde-a494-b3d2076905c1"
         ],
         "settings": {}
       },
@@ -1929,7 +1948,7 @@
             "settings": {
               "background_image": "shopify:\/\/shop_images\/Banner_RESDD_Feb_EG_Desk.jpg",
               "background_image_mb": "shopify:\/\/shop_images\/Banner_RESDD_Feb_EG_Movil.jpg",
-              "background_color": "#fff",
+              "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -1966,7 +1985,7 @@
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_color": "#fff",
+              "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -2003,7 +2022,7 @@
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_color": "#fff",
+              "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -2043,7 +2062,7 @@
           "4e4feb32-6ab4-445e-a353-ff227d42d331-1675781974eeecf5fe-2"
         ],
         "settings": {
-          "background_color": "#fff",
+          "background_color": "#ffffff",
           "background_size": "fit_content",
           "background_size_custom": 300,
           "slider_arrows": false,
@@ -2061,7 +2080,7 @@
             "settings": {
               "background_image": "shopify:\/\/shop_images\/Banner_Pollo_Feb_EG_Desk.jpg",
               "background_image_mb": "shopify:\/\/shop_images\/Banner_Pollo_Feb_EG_Movil.jpg",
-              "background_color": "#fff",
+              "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -2098,7 +2117,7 @@
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_color": "#fff",
+              "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -2135,7 +2154,7 @@
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_color": "#fff",
+              "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -2175,7 +2194,7 @@
           "5c7c182c-b089-449d-86d3-502fc9de29b3-1675781974eeecf5fe-2"
         ],
         "settings": {
-          "background_color": "#fff",
+          "background_color": "#ffffff",
           "background_size": "fit_content",
           "background_size_custom": 300,
           "slider_arrows": false,
@@ -2193,7 +2212,7 @@
             "settings": {
               "background_image": "shopify:\/\/shop_images\/Banner_Pez_Feb_EG_Desk_97641907-269b-4c01-98dc-b09a3efad09a.jpg",
               "background_image_mb": "shopify:\/\/shop_images\/Banner_Pez_Feb_EG_Movil_02b4f21b-2df8-4f70-9780-b88bccdd3440.jpg",
-              "background_color": "#fff",
+              "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -2230,7 +2249,7 @@
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_color": "#fff",
+              "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -2267,7 +2286,7 @@
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_color": "#fff",
+              "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -2307,7 +2326,7 @@
           "726880af-e5f8-401e-b1d1-6901148b270e-1675781974eeecf5fe-2"
         ],
         "settings": {
-          "background_color": "#fff",
+          "background_color": "#ffffff",
           "background_size": "fit_content",
           "background_size_custom": 300,
           "slider_arrows": false,
@@ -2325,7 +2344,7 @@
             "settings": {
               "background_image": "shopify:\/\/shop_images\/Banner_Cerdo_Feb_EG_Desk_eb813629-5671-4f06-b5e8-8c363b9b4227.jpg",
               "background_image_mb": "shopify:\/\/shop_images\/Banner_Cerdo_Feb_EG_Movil_c0001f14-4c19-4c07-a2b6-38472ff10865.jpg",
-              "background_color": "#fff",
+              "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -2362,7 +2381,7 @@
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_color": "#fff",
+              "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -2399,7 +2418,7 @@
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_color": "#fff",
+              "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
               "text_alignment": "center",
@@ -2439,7 +2458,7 @@
           "d57ee9c2-eb4e-4d04-949a-01282b6c7727-1675781974eeecf5fe-2"
         ],
         "settings": {
-          "background_color": "#fff",
+          "background_color": "#ffffff",
           "background_size": "fit_content",
           "background_size_custom": 300,
           "slider_arrows": false,
@@ -2461,11 +2480,11 @@
       "1623340090d510617f",
       "58e1ff27-a73f-4c85-956a-84f930b0890c",
       "4e4feb32-6ab4-445e-a353-ff227d42d331",
+      "fd41f35c-571d-43ef-b0c4-4347eb52555f",
       "5c7c182c-b089-449d-86d3-502fc9de29b3",
       "1635423521e5032c00",
       "726880af-e5f8-401e-b1d1-6901148b270e",
-      "d57ee9c2-eb4e-4d04-949a-01282b6c7727",
-      "fd41f35c-571d-43ef-b0c4-4347eb52555f"
+      "d57ee9c2-eb4e-4d04-949a-01282b6c7727"
     ]
   }
 }
