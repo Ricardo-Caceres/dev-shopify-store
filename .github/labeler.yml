@@ -1,4 +1,0 @@
-feature: ["feature/*", "feat/*", "story/*"]
-hotfix: hotfix/*
-bugfix: bugfix/*
-chore: ["chore/*", "task/*"]
