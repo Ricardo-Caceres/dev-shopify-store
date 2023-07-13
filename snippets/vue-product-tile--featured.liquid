@@ -1,29 +1,43 @@
-<article class="product-tile product-tile--featured" :class="{
-    'availability--in-stock': inStock,
-    'availability--out-of-stock': !inStock,
-    'price--sale': product.compare_at_price_min > product.price_min,
-    'price--regular': product.compare_at_price_min <= product.price_min,
-    'price--varies': product.price_varies,
-    'price--same': !product.price_varies,
-    'product-tile--gallery': galleryImages.length > 1,
-  }"
-  :data-insights-object-id="product.objectID"
+<article
+  class="product-tile product-tile--featured"
+  :class="{'availability--in-stock': inStock,
+                        'availability--out-of-stock': !inStock,
+                        'price--sale': product.compare_at_price_min > product.price_min,
+                        'price--regular': product.compare_at_price_min <= product.price_min,
+                        'price--varies': product.price_varies,
+                        'price--same': !product.price_varies,
+                        'product-tile--gallery': galleryImages.length > 1,}":data-insights-object-id="product.objectID"
   :data-insights-position="index"
   :data-insights-query-id="queryID"
-  :data-insights-index="algoliaIndexName"
->
+  :data-insights-index="algoliaIndexName">
+
   <div class="product-tile__gallery">
-    <a class="product-tile__link" :href="algoliaTrackingUrl" @click.prevent="handleProductClick" v-bind:aria-label="product.title + ' Product Page'">
+    <a
+      :data-product-title="product.title"
+      :data-product-sku="product.variants[0].sku"
+      :data-product-id="product.variants[0].id"
+      :data-product-price="product.display_price"
+      :data-product-category="product.named_tags.class"
+      :data-product-category-2="product.named_tags.badge_collection"
+      :data-product-category-3="product.reviews_average"
+      :data-product-category-4="product.reviews_count"
+      :data-product-brand="product.vendor"
+      :data-product-variant="product.options.weight"
+      class="product-tile__link"
+      :href="algoliaTrackingUrl"
+      @click.prevent="handleProductClick"
+      v-bind:aria-label="product.title + ' Product Page'">
       <responsive-image
         v-if="product.featured_image"
         :image-data="{ ...product.featured_image, width: 2048 }"
         max-size="500x500"
-        crop="center"
-      ></responsive-image>
+        crop="center"></responsive-image>
       <span v-else>
         {{ 'product-1' | placeholder_svg_tag }}
       </span>
-      <div v-if="badge" class="badge"><span class="badge__name" v-text="badge"></span></div>
+      <div v-if="badge" class="badge">
+        <span class="badge__name" v-text="badge"></span>
+      </div>
       {%- render 'product__square-badges' -%}
     </a>
   </div>

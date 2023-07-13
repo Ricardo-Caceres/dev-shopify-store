@@ -105,6 +105,40 @@ export default {
       // quantity immediately for visual feedback
       if (this.lineItem) {
         this.lineItem.quantity = quantity;
+        const getURL = window.location.href;
+        const indexVal = this.cart.items.map((item, i) => i);
+        const [indexPosition] = indexVal.slice(-1);
+        const toNumber = this.lineItem.final_price / 100;
+        const convertedPrice = toNumber.toFixed(2);
+
+        window.dataLayer.push({
+          event: 'select_item_wf',
+          ecommerce: {
+            item_list_name: '',
+            items: [
+              {
+                item_id: this.lineItem.sku,
+                item_name: this.lineItem.product_title,
+                affiliation: 'Wild Fork Web',
+                currency: 'MXN',
+                discount: this.lineItem?.discount_allocations[0],
+                index: indexPosition,
+                item_brand: 'Wild Fork',
+                item_category: this.product.tags[0].replace('class__', ''),
+                item_category2: this.product.subtitle,
+                item_category3: this.product.reviews_average,
+                item_category4: this.product.reviews_count,
+                item_category5: '',
+                item_list_id: '',
+                item_list_name: '',
+                item_variant: this.lineItem.product_weight,
+                location_id: getURL,
+                price: convertedPrice,
+                quantity: this.lineItem.quantity,
+              },
+            ],
+          },
+        });
       }
       CartRepository.change({
         id: `${this.variant.id}`,
@@ -132,6 +166,36 @@ export default {
             const toastEvent = new CustomEvent('toast-success', {
               detail: { cart, lineItem, product: this.product },
             });
+            const indexVal = cart.items.map((item, i) => i);
+            const [indexPosition] = indexVal.slice(-1);
+            const getURL = window.location.href;
+            const notification = {
+              event: 'add_to_cart_wf',
+              ecommerce: {
+                currency: cart.currency,
+                value: (cart.total_price / 100).toFixed(2),
+                items: [
+                  {
+                    item_id: cart.items[0].sku,
+                    item_name: cart.items[0].product_title,
+                    affiliation: 'Wild Fork Web',
+                    currency: cart.currency,
+                    discount: cart.items[0]?.discount_allocations[0],
+                    index: indexPosition,
+                    item_brand: cart.items[0].vendor,
+                    item_category: cart.items[0].product_type,
+                    item_category2: this.product.subtitle,
+                    item_category3: this.product.reviews_average,
+                    item_category4: this.product.reviews_count,
+                    item_list_name: getURL,
+                    item_variant: cart.items[0].product_weight,
+                    price: (cart.items[0].original_price / 100).toFixed(2),
+                    quantity: cart.items[0].quantity,
+                  }],
+              },
+            };
+
+            window.dataLayer.push(notification);
             window.dispatchEvent(toastEvent);
           });
         });

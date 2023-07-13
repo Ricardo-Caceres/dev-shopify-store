@@ -16,14 +16,16 @@
 -%}
 {% for block in section.blocks %}
   {% comment %} TODO: downsize master {% endcomment %}
-  {% if section.settings.background_image == blank and block.settings.background_image != blank or block.settings.background_image_mb != blank or block.settings.background_color != blank %}
+  {% if section.settings.background_image == blank and block.settings.background_image != blank or block.settings.background_image_mb != blank or block.settings.background_image_tb != blank or block.settings.background_color != blank %}
     {%- liquid
       assign desktop_background = block.settings.background_image | default: false
+      assign tablet_background = block.settings.background_image_tb | default: false
       assign mobile_background = block.settings.background_image_mb | default: false
       assign background_images = '' | split: ''
-      assign background_images = mobile_background | concat: background_images
       assign background_images = desktop_background | concat: background_images
-      assign media_queries = 'min-width: 960px, max-width: 960px' | split: ','
+      assign background_images = tablet_background | concat: background_images
+      assign background_images = mobile_background | concat: background_images
+      assign media_queries = '  , min-width: 678px , min-width: 1025px' | split: ','
       assign show_button = false
 
       if block.settings.button_text != blank or block.settings.button_text_mb != blank
@@ -39,14 +41,24 @@
     {% style %}
       {% for i in media_queries %}
         {%- if background_images[forloop.index0] -%}
+        {%- if forloop.index0 == 0 -%}
+            #block--{{ block.id }} {
+              {% assign img = background_images[forloop.index0] | img_url: 'master' %}
+              background-image: url({{ img }});
+              background-repeat: no-repeat;
+              background-size: 100% 100%;
+            }
+
+          {% else %}
           @media screen and ({{ media_queries[forloop.index0] }}) {
             #block--{{ block.id }} {
               {% assign img = background_images[forloop.index0] | img_url: 'master' %}
               background-image: url({{ img }});
-              background-position: center;
-              background-size: cover;
+              background-repeat: no-repeat;
+              background-size: 100% 100%;
             }
           }
+        {%- endif -%}
         {% else %}
           {% assign background_color = block.settings.background_color %}
           #block--{{ block.id }} {
@@ -166,6 +178,10 @@
   {%- if section.settings.background_image_mb != blank -%}
     {% comment %} TODO: add alt {% endcomment %}
     {% render 'image--responsive' with section.settings.background_image_mb as image, wrapper_class: 'section__background section__background--mobile' %}
+  {%- endif -%}
+  {%- if section.settings.background_image_tb != blank -%}
+    {% comment %} TODO: add alt {% endcomment %}
+    {% render 'image--responsive' with section.settings.background_image_tb as image, wrapper_class: 'section__background section__background--table' %}
   {%- endif -%}
   {%- if section.settings.background_image != blank -%}
     {% comment %} TODO: add alt {% endcomment %}
@@ -311,6 +327,12 @@
             "type": "image_picker",
             "id": "background_image",
             "label": "Desktop: Background Image"
+          },
+          {
+            "type": "image_picker",
+            "id": "background_image_tb",
+            "label": "Background Image",
+            "info": "Tablet: This image will overwrite all block images set for Tablet"
           },
           {
             "type": "image_picker",

@@ -21,9 +21,10 @@
         v-text="label"
       ></option>
     </select>
-    <div class="error"
+    <div class="error-span"
       v-for="(message, key) in messages"
       v-if="!validation[key]"
+      v-if="!validation[key] && validation.$error"
       v-text="message"
     ></div>
   </div>

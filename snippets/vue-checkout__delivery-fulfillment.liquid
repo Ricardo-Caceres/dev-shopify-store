@@ -29,6 +29,7 @@
         </div>
       </div>
       <div class="checkout-fulfillment__addresses-new" v-show="showAddressForm">
+      <div v-if="validated" class="error-message">Por favor, completa todos los campos.</div>
         <div id="CheckoutNewAddress" class="form form--delivery-address">
           <form-input
             v-if="!customer.id"
@@ -37,36 +38,42 @@
             :label="'Correo electrónico'"
             :validation="$v.address.email"
             :messages="{ format: 'El correo electrónico no es válido' }"
+            :messages="{ format: 'Introduce un email válido' }"
             v-model.trim.lazy="$v.address.email.$model"
           />
           <form-input
             :id="'ShippingFirstName'"
             :label="'Nombre'"
             :validation="$v.address.firstName"
+            :messages="{ format: 'Introduce un nombre válido' }"
             v-model.trim.lazy="$v.address.firstName.$model"
           />
           <form-input
             :id="'ShippingLastName'"
             :label="'Apellido'"
             :validation="$v.address.lastName"
+            :messages="{ format: 'Introduce un apellido válido' }"
             v-model.trim.lazy="$v.address.lastName.$model"
           />
           <form-input
             :id="'ShippingAddress1'"
             :label="'Calle, número interior y exterior'"
             :validation="$v.address.address1"
+            :messages="{ format: 'Introduce una dirección válida' }"
             v-model.trim.lazy="$v.address.address1.$model"
           />
           <form-input
             :id="'ShippingAddress2'"
             :label="'Colonia'"
             :validation="$v.address.address2"
+            :messages="{ format: 'Introduce una dirección válida' }"
             v-model.trim.lazy="$v.address.address2.$model"
           />
           <form-input
             :id="'ShippingCity'"
             :label="'Ciudad'"
             :validation="$v.address.city"
+            :messages="{ format: 'Introduce una ciudad válida' }"
             v-model.trim.lazy="$v.address.city.$model"
           />
           <form-select
@@ -74,6 +81,7 @@
             :id="'ShippingCountry'"
             :label="'País'"
             :validation="$v.address.country"
+            :messages="{ format: 'El país no es válido' }"
             v-model.trim.lazy="$v.address.country.$model"
           />
           <form-select
@@ -114,6 +122,7 @@
             :id="'ShippingProvince'"
             :label="'Estado'"
             :validation="$v.address.province"
+            :messages="{ format: 'Selecciona un estado válido' }"
             v-model.trim.lazy="$v.address.province.$model"
           />
           <form-input
@@ -121,6 +130,7 @@
             :label="'Código postal'"
             :validation="$v.address.zip"
             :messages="{ format: 'El código postal no es válido' }"
+            :messages="{ format: 'Introduce un código postal válido' }"
             v-model.trim.lazy="$v.address.zip.$model"
           />
           <form-input
@@ -129,6 +139,7 @@
             :label="'Número telefónico'"
             :validation="$v.address.phone"
             :messages="{ format: 'El número de teléfono no es válido' }"
+            :messages="{ format: 'Introduce un número telefónico válido' }"
             :maxlength="14"
             v-model.trim.lazy="$v.address.phone.$model"
           />

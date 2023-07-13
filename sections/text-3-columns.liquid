@@ -4,22 +4,24 @@
 	  <p class="text">{{ section.settings.paragraph }}</p>
   </div>
 </div>
-<div class="wrapper">
-  <div class="grid-container">
-    <div class="box center">
-      <img class="img-columns" src="{{ section.settings.background_image_one | img_url: '1920x' }}" alt="{{ section.settings.background_image_one.alt | escape }}">
-      <p>{{ section.settings.paragraph_one }}</p>
-    </div>
-    <div class="box center">
-      <img class="img-columns" src="{{ section.settings.background_image_two | img_url: '1920x' }}" alt="{{ section.settings.background_image_two.alt | escape }}">
-      <p>{{ section.settings.paragraph_two }}</p>
-    </div>
-    <div class="box center" style="margin:0px auto;">
-      <img class="img-columns" src="{{ section.settings.background_image_three | img_url: '1920x' }}" alt="{{ section.settings.background_image_three.alt | escape }}">
-      <p>{{ section.settings.paragraph_three }}</p>
+{% for block in section.blocks %}
+  <div class="wrapper">
+    <div class="grid-container">
+      <div class="box center">
+        <img class="img-columns" src="{{ block.settings.background_image_one | img_url: '1920x' }}" alt="{{ block.settings.background_image_one.alt | escape }}">
+        <p>{{ block.settings.paragraph_one }}</p>
+      </div>
+      <div class="box center">
+        <img class="img-columns" src="{{ block.settings.background_image_two | img_url: '1920x' }}" alt="{{ block.settings.background_image_two.alt | escape }}">
+        <p>{{ block.settings.paragraph_two }}</p>
+      </div>
+      <div class="box center" style="margin:0px auto;">
+        <img class="img-columns" src="{{ block.settings.background_image_three | img_url: '1920x' }}" alt="{{ block.settings.background_image_three.alt | escape }}">
+        <p>{{ block.settings.paragraph_three }}</p>
+      </div>
     </div>
   </div>
-</div>
+{% endfor %}
 
 {% schema %}
   {
@@ -34,38 +36,46 @@
       "type": "text",
       "id": "paragraph",
       "label": "Text"
-    },
-    {
-      "type": "text",
-      "id": "paragraph_one",
-      "label": "Section one text"
-    },
-	  {
-      "type": "image_picker",
-      "id": "background_image_one",
-      "label": "Image one"
-    },
-    {
-      "type": "text",
-      "id": "paragraph_two",
-      "label": "Section two text"
-    },
-	  {
-      "type": "image_picker",
-      "id": "background_image_two",
-      "label": "Image two"
-    },
-    {
-      "type": "text",
-      "id": "paragraph_three",
-      "label": "Section three text"
-    },
-	  {
-      "type": "image_picker",
-      "id": "background_image_three",
-      "label": "Image three"
     }
-	]
+	],
+  "blocks": [
+      {
+				"type": "three-columns-block",
+        "name": "three columns block",
+        "settings": [
+                      {
+                        "type": "text",
+                        "id": "paragraph_one",
+                        "label": "Section one text"
+                      },
+                      {
+                        "type": "image_picker",
+                        "id": "background_image_one",
+                        "label": "Image one"
+                      },
+                      {
+                        "type": "text",
+                        "id": "paragraph_two",
+                        "label": "Section two text"
+                      },
+                      {
+                        "type": "image_picker",
+                        "id": "background_image_two",
+                        "label": "Image two"
+                      },
+                      {
+                        "type": "text",
+                        "id": "paragraph_three",
+                        "label": "Section three text"
+                      },
+                      {
+                        "type": "image_picker",
+                        "id": "background_image_three",
+                        "label": "Image three"
+                      }
+        ]
+      }
+    ]
   }
 {% endschema %}
 

@@ -5,7 +5,6 @@
     </span>
     <div class="store__pin-text" v-text="`${store.distance} KM`"></div>
   </div>
-
   <div class="store__content">
     <h3 class="store__title" v-text="`${store.name} - ${store.address.address1}`"></h3>
     <div class="store__today" v-text="`{{ 'find_a_store.listing.open_today' | t }} ${todayHours}`"></div>
@@ -13,10 +12,6 @@
 
     <div class="store__actions">
       <div class="store__buttons">
-        <button href="#" class="store__button" title="{{ 'find_a_store.listing.360_button_text' | t }}" v-if="store.google_360_url" @click="openModal">
-          {% render 'icons' with '360' as icon %}
-          <span>{{ 'find_a_store.listing.360_button_text' | t }}</span>
-        </button>
         <a :href="directionLink" class="store__button" target="_blank" title="{{ 'find_a_store.listing.directions_button_text' | t }}">
           {% render 'icons' with 'location' as icon %}
           <span>{{ 'find_a_store.listing.directions_button_text' | t }}</span>
@@ -26,7 +21,6 @@
           <span v-text="store.address.phone"></span>
         </a>
       </div>
-
       <div class="store__details" :class="{ 'store__details--opened': detailsOpened }">
         {% render 'icons' with 'pin' as icon %}
         <div class="store__details-info">
@@ -50,7 +44,6 @@
       </button>
     </div>
   </div>
-
   <modal
     :can-close="true"
     :bg-close="true"

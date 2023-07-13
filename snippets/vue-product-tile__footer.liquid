@@ -1,6 +1,23 @@
 <h2 class="product-tile__title">
-  <a :aria-label="algoliaTrackingUrl" class="product-tile__link" :href="algoliaTrackingUrl" v-text="product.title"></a>
-  <small v-if="product.subtitle" class="product-tile__subtitle" v-text="product.subtitle"></small>
+  <a
+    :data-product-title="product.title"
+    :data-product-sku="product.variants[0].sku"
+    :data-product-id="product.variants[0].id"
+    :data-product-price="product.display_price"
+    :data-product-category="product.named_tags.class"
+    :data-product-category-2="product.named_tags.badge_collection"
+    :data-product-category-3="product.reviews_average"
+    :data-product-category-4="product.reviews_count"
+    :data-product-brand="product.vendor"
+    :data-product-variant="product.options.weight"
+    :aria-label="algoliaTrackingUrl"
+    class="product-tile__link"
+    :href="algoliaTrackingUrl"
+    v-text="product.title"></a>
+  <small
+    v-if="product.subtitle"
+    class="product-tile__subtitle"
+    v-text="product.subtitle"></small>
 </h2>
 <div class="product-tile__rating">
   <product-rating @show-reviews="openReviewsModal(product)" :product="product"></product-rating>
@@ -8,21 +25,30 @@
     v-if="isReviewsShown"
     v-model="isReviewsShown"
     :bg-close="true"
-    v-cloak
-  >
+    v-cloak>
     <product-reviews :product="product"></product-reviews>
   </modal>
 </div>
 <div class="product-tile__footer">
   <div class="product-tile__packaging" v-if="!isProductBundle && !isMembershipProduct">
-    <span class="product-pieces" v-if="pieces" :class="{ 'product-pieces--range': Number.isNaN(piecesCount) }">
+    <span
+      class="product-pieces"
+      v-if="pieces"
+      :class="{ 'product-pieces--range': Number.isNaN(piecesCount) }">
       <span v-text="pieces"></span>
       <span class="product-pieces__label" v-text="$tc('product.pieces', piecesCount || 2)"></span>
-      <span class="product-pieces__label-short" v-if="Number.isNaN(piecesCount)" v-text="$t('product.pieces_short')"></span> |
+      <span
+        class="product-pieces__label-short"
+        v-if="Number.isNaN(piecesCount)"
+        v-text="$t('product.pieces_short')"></span>
+      |
     </span>
     <span v-if="product.net_weight" v-text="`${ product.variable_weight ? $t('product.approx') : ''} ${ product.net_weight } ${ product.weight_unit }`"></span>
   </div>
-  <div class="product-tile__price-per-unit" v-if="product.price_per_unit && !isProductBundle && !isMembershipProduct" v-text="pricePerUnit"></div>
+  <div
+    class="product-tile__price-per-unit"
+    v-if="product.price_per_unit && !isProductBundle && !isMembershipProduct"
+    v-text="pricePerUnit"></div>
   <div class="product-tile__pricing">
     <product-pricing :product="product" inline-template>
       {% render 'product__pricing' %}
@@ -33,8 +59,7 @@
         aria-label="price estimate trigger button"
         class="product-tile__price-estimate-trigger"
         @click="isPriceEstimateShown = true"
-        ref="priceEstimateTrigger"
-      >
+        ref="priceEstimateTrigger">
         {%- render 'icons' with 'help-left' as icon -%}
       </button>
       <tippy
@@ -44,18 +69,17 @@
         interactive
         theme="light"
         :to-element="$refs.priceEstimateTrigger"
-        :show-on-init="true"
-      >
+        :show-on-init="true">
         <div class="price-estimate-notice">
           <h3 class="price-estimate-notice__title">{{ 'products.product.price_notice_title' | t }}</h3>
           <p class="price-estimate-notice__body">
             {{ 'products.product.price_notice_body' | t }}<br>
             <strong v-text="$t('product.price_estimate', {
-              price: $options.filters.money(product.display_price),
-              price_per_unit: $options.filters.money(product.price_per_unit),
-              unit: product.weight_unit,
-              weight: product.net_weight
-            })"></strong>
+                            price: $options.filters.money(product.display_price),
+                            price_per_unit: $options.filters.money(product.price_per_unit),
+                            unit: product.weight_unit,
+                            weight: product.net_weight
+                          })"></strong>
           </p>
         </div>
       </tippy>
@@ -63,13 +87,19 @@
   </div>
   <div class="product-tile__quick-add">
     <conversion-tracking :product="product" inline-template>
-      <quick-add :product="product" @product-added="trackConversion" inline-template>
+      <quick-add
+        :product="product"
+        @product-added="trackConversion"
+        inline-template>
         {%- render 'vue-quick-add' -%}
       </quick-add>
     </conversion-tracking>
   </div>
   <div class="product-tile__favorite" v-if="isProductFavorite">
-    <favorites :handle="product.handle" v-cloak inline-template>
+    <favorites
+      :handle="product.handle"
+      v-cloak
+      inline-template>
       {% render 'vue-favorites' %}
     </favorites>
   </div>

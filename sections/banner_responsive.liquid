@@ -1,0 +1,140 @@
+<!-- banner section starts -->
+<section class="banner-responsive">
+  <div class="wrapper-full">
+    <div class="grid-container">
+      <div class="img-full">
+        <img class="img-desk" src="{{ section.settings.background_image | img_url: '1920x' }}" alt="{{ section.settings.background_image.alt | escape }}">
+        <img class="img-mobile" src="{{ section.settings.background_mobile_image | img_url: '1920x' }}" alt="{{ section.settings.background_image.alt | escape }}">
+      </div>
+      <div class="txt-center">
+        <h2>{{ section.settings.title }}</h2>
+        <p class="text">{{ section.settings.paragraph }}</p>
+        {% if section.settings.totheright %}
+          <a href="{{section.settings.btn_url}}" class="action action--primary">{{section.settings.btn_title}}</a>
+			  {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+<!-- banner section ends -->
+{% schema %}
+{
+"name": "Banner responsive",
+"settings": [
+            {
+							"type": "text",
+							"id": "title",
+							"label": "Title"
+						},
+						{
+							"type": "text",
+							"id": "paragraph",
+							"label": "Sub titulo"
+						},
+						{
+							"type": "image_picker",
+							"id": "background_image",
+							"label": "Imagen"
+						},
+						{
+							"type": "image_picker",
+							"id": "background_mobile_image",
+							"label": "Imagen mobile"
+						},
+            {
+							"type": "text",
+							"id": "btn_title",
+							"label": "Titulo del botón"
+						},
+            {
+							"type": "text",
+							"id": "btn_url",
+							"label": "link del botón"
+						},
+            {
+							"type": "checkbox",
+							"id": "totheright",
+							"label": "mostrar botón",
+							"default": true
+						}
+],
+"presets": [
+{
+"name": "Banner responsive",
+"category": "ADVANCED LAYOUT"
+}
+]
+}
+{% endschema %}
+{% stylesheet %}
+
+.wrapper-full {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.grid-container {
+  max-width: 90rem;
+  margin: 0 auto;
+}
+
+.txt-center{
+  color: #fff;
+  left: 0;
+  position: absolute;
+  text-align: center !important;
+  top: 30%;
+  width: 100%;
+}
+
+.img-full {
+  max-width: 100%;
+}
+
+.center {
+  text-align: center;
+}
+
+.img-desk {
+  overflow: hidden;
+  padding: 20px 0;
+  width: 100% !important;
+}
+
+.action_btn{
+    background-color: #3d3935 !important;
+    border-color: #3d3935 !important;
+    color:#fff !important;
+    line-height: 1;
+    padding: 10px 20px;
+    text-decoration: none;
+}
+
+.img-mobile {
+  display: none;
+}
+
+p.text{
+  font-size: 22px !important;
+  font-weight: 400 !important;
+}
+
+@media only screen and (max-width: 50rem) {
+
+  .img-mobile {
+    display: flex;
+    overflow: hidden;
+    padding: 20px 0 !important;
+    width: 100% !important;
+  }
+
+  .img-desk{
+    display:none;
+  }
+
+  .text{
+    font-size: 19px;
+  }
+}
+
+{% endstylesheet %}

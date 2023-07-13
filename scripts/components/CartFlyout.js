@@ -42,6 +42,7 @@ export default {
   },
   computed: {
     canCheckout() {
+      window.cartItems = this.cart;
       return this.cart.items.filter(
         (item) => !settings.subscriptionProducts.includes(item.handle),
       ).length > 0;

@@ -42,6 +42,42 @@ export default {
         } else {
           pages = pages.concat(new Array(this.limit).fill());
         }
+
+        if ((this.search.types[0] === 'product') && (pages.length > 0)) {
+          const items = [];
+          pages.forEach((item, ind) => {
+            const convertedPrice = item.price / 100;
+            const numberPrice = Number.parseFloat(convertedPrice).toFixed(2);
+            items.push({
+              item_id: item?.variants[0].sku,
+              item_name: item.title,
+              affiliation: 'Wild Fork Web',
+              coupon: '',
+              currency: 'MX',
+              discount: 0,
+              index: ind,
+              item_brand: item.vendor || 'Wild Fork',
+              item_category: item?.tags[0].split('category_').join(''),
+              item_category2: item?.tags[1].split('class_').join(''),
+              item_category3: item.reviews_average,
+              item_category4: item.reviews_count,
+              item_variant: item.product_weight,
+              location_id: '',
+              price: numberPrice,
+              quantity: 1,
+            });
+          });
+
+          const notification = {
+            event: 'view_item_list_wf',
+            ecommerce: {
+              item_list_name: 'search products',
+              items,
+            },
+          };
+
+          window.dataLayer.push(notification);
+        }
       }
       return pages;
     },

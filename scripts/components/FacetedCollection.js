@@ -149,6 +149,29 @@ export default {
      * @returns {object} Search parameters
      */
     searchParams() {
+      window.dataLayer.push({
+        event: 'view_item_list_wf',
+        ecommerce: {
+          item_list_name: this.collection.title,
+          items: this.products.map((product) => ({
+            item_id: product?.variants[0].sku,
+            item_name: product.title,
+            affiliation: 'Wild Fork Web',
+            currency: 'MXN',
+            discount: 0,
+            index: product.position,
+            item_brand: 'Wild Fork',
+            item_category: product.tags[0].replace('category_', ''),
+            item_category2: product.tags[0].replace('class_'),
+            item_category3: product.reviews_average,
+            item_category4: product.reviews_count,
+            item_list_name: this.collection.title,
+            item_variant: `${product.net_weight} ${product.weight_unit}`,
+            price: product.price.toFixed(2) / 100,
+          })),
+        },
+      });
+
       return {
         handle: this.collection.handle,
         products: this.productHandles,

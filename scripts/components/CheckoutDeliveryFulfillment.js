@@ -44,6 +44,7 @@ export default {
         country: ['country'],
         zip: ['postal_code'],
       },
+      isValidationAllowed: false,
     };
   },
   computed: {
@@ -52,6 +53,9 @@ export default {
     },
     busy() {
       return this.loading || this.validating;
+    },
+    validated() {
+      return this.isValidationAllowed;
     },
   },
   watch: {
@@ -62,7 +66,7 @@ export default {
             this.address[key] = null;
           });
           this.address.phone = null;
-          this.address.country = 'US';
+          this.address.country = 'MX';
         }
         this.triggerAsyncValidation();
       },
@@ -70,7 +74,7 @@ export default {
     },
   },
   created() {
-    this.address.country = 'US';
+    this.address.country = 'MX';
   },
   mounted() {
     GoogleRepository.getMapsApi().then(this.initAutocomplete);
@@ -83,6 +87,7 @@ export default {
      * Save the currently filled address as the shipping address
      */
     saveAddress() {
+      this.isValidationAllowed = true;
       this.$v.$touch();
       if (this.$v.$invalid) {
         return;

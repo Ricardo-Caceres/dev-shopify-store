@@ -130,6 +130,35 @@ export default {
    * Update Liquid-rendered template
    */
   mounted() {
+    const payloadDL = {
+      event: 'view_item_wf',
+      ecommerce: {
+        currency: 'MXN',
+        value: this.product.price_per_unit / 100,
+        items: [
+          {
+            item_id: this.product.variants[0].sku,
+            item_name: this.product.title,
+            affiliation: 'Wild Fork Web',
+            coupon: '',
+            currency: 'MXN',
+            discount: 0,
+            index: 1,
+            item_brand: this.product.vendor || 'Wild Fork',
+            item_category: this.product.tags[0].split('category_').join(''),
+            item_category2: this.product.tags[1].split('class:').join(''),
+            item_category3: this.product.reviews_average,
+            item_category4: this.product.reviews_count,
+            item_list_name: 'Product page',
+            item_variant: this.product.variants[0].title,
+            price: this.product.price_per_unit / 100,
+            quantity: 1,
+          },
+        ],
+      },
+    };
+    window.dataLayer.push(payloadDL);
+
     document.addEventListener('openReviewsModal', this.openReviews);
     this.updateClasses(this.product.selected_variant);
 

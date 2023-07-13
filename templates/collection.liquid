@@ -102,3 +102,36 @@ Objects Referenced:
 
 
 {{collection.metafields.shogun.below}}
+
+<script>
+  window.addEventListener('load', function() {
+    let products = {{collection.products | json}};
+    let collection_title = "{{collection.title}}";
+
+    let dataLayer = window.dataLayer || [];
+    dataLayer.push({
+      event: 'view_promotion_wf',
+      ecommerce: {
+        item_list_name: products[0].type,
+        items: products.map((product, index) => {
+          return {
+            item_id: product?.variants[0].sku,
+            item_name: product.title,
+            affiliation: "Wild Fork Web",
+            currency: "MXN",
+            discount: 0,
+            index,
+            item_brand:'Wild Fork',
+            item_category: product.type,
+            item_category2: product?.tags[1] || '',
+            item_category3: '',
+            item_category4: '',
+            item_list_name: products[0].type,
+            item_variant: product.variants[0].title,
+            price: product.price / 100,
+          }
+        })
+      }
+    });
+  });
+</script>

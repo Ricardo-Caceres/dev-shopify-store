@@ -71,6 +71,7 @@ export const PERMITTED_BADGES = [
   'ORGANICO',
   'WAGYU',
   'LIBRE PASTOREO',
+  'CANADA AAA',
 ];
 
 /** @constant {string} BADGE_PREFIX - badge prefix to match product tags */

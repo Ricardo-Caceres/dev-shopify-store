@@ -51,8 +51,16 @@ export default {
      */
     sortedAddresses() {
       const addresses = this.allAddresses.slice(0);
-      addresses.sort((address) => (address.default ? -1 : 1));
-      return addresses;
+      const uniqueAddresses = addresses.filter((address, index, self) => {
+        const { address1 } = address;
+        const { zip } = address;
+        const found = self.findIndex((a) => a.address1 === address1 && a.zip === zip);
+        if (found !== index) {
+          this.deleteAddressHidden(address.id);
+        }
+        return found === index;
+      });
+      return uniqueAddresses;
     },
   },
   methods: {
@@ -70,6 +78,13 @@ export default {
           window.location.reload();
         });
       }
+    },
+
+    deleteAddressHidden(addressId) {
+      // eslint-disable-next-line no-alert
+      const data = new FormData();
+      data.set('_method', 'delete');
+      axios.post(`${accountAddressesUrl}/${addressId}`, data);
     },
 
     editAddress(address) {

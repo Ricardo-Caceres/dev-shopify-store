@@ -1,3 +1,4 @@
+/* eslint-disable no-new */
 import { load } from '../utilities/vue';
 import HowItWorksNavigation from '../partials/HiwNav';
 import HowItWorksScroll from '../partials/HiwScroll';
@@ -10,9 +11,9 @@ import HiwDelivery from '../instances/HiwDelivery';
 import '../../styles/templates/how-it-works.scss';
 
 /**
- *
+ * @param {HTMLElement} howItWorksContainer
  */
-function init() {
+const init = () => {
   const howItWorksContainer = document.querySelector('.js-how-it-works');
 
   if (!howItWorksContainer) {
@@ -33,19 +34,18 @@ function init() {
     }
   });
 
-  const tabbers = howItWorksContainer.querySelectorAll('.js-how-it-works-tabber');
+  const tabbers = Array.from(howItWorksContainer.querySelectorAll('.js-how-it-works-tabber'));
   tabbers.forEach((tabber) => new HowItWorksTabber(tabber));
 
-  // eslint-disable-next-line no-new
   new HowItWorksScroll(howItWorksContainer);
 
   const enjoySection = howItWorksContainer.querySelector('.js-enjoy');
-  // eslint-disable-next-line no-new
   new HowItWorksEnjoyTabs(enjoySection);
-}
+};
 
 load({
   hiwDelivery: () => Promise.resolve(HiwDelivery),
-});
-
-init();
+})
+  .then(() => {
+    init();
+  });

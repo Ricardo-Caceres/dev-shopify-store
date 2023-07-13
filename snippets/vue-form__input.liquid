@@ -39,9 +39,10 @@
     >
       <p>{{ 'customer.addresses.format_notice' | t }}</p>
     </tippy>
-    <div class="error"
+    <div class="error-span"
       v-for="(message, key) in messages"
       v-if="!validation[key]"
+      v-if="!validation[key] && validation.$error"
       v-text="message"
     ></div>
   </div>

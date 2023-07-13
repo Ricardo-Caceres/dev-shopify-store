@@ -150,6 +150,44 @@ export default {
     openCart(e) {
       if (!this.isCartOpen) {
         e.preventDefault();
+        const getURL = window.location.href;
+        const cartItemsArr = [];
+        if (sessionStorage.itemCategories !== undefined) {
+          const categories = JSON.parse(sessionStorage.itemCategories);
+          const itemCategory3 = categories.map((item) => item.item_category3);
+          const itemCategory4 = categories.map((item) => item.item_category4);
+
+          for (let i = 0; i < this.cart.items.length; i += 1) {
+            const item = this.cart.items[i];
+            cartItemsArr.push({
+              item_id: item.sku,
+              item_name: item.product_title,
+              affiliation: 'Wild Fork Web',
+              currency: this.cart.currency,
+              discount: this.cart?.total_discount,
+              index: i,
+              item_brand: 'Wild Fork',
+              item_category: item.product_type,
+              item_category2: '',
+              item_category3: itemCategory3[i] || '',
+              item_category4: itemCategory4[i] || '',
+              item_list_name: getURL,
+              item_variant: item.product_weight,
+              price: item.original_price,
+              quantity: item.quantity,
+            });
+          }
+          window.dataLayer.push({
+            event: 'view_cart_wf',
+            ecommerce: {
+              item_list_name: getURL,
+              currency: this.cart.currency,
+              value: this.cart.total_price,
+              items: cartItemsArr,
+            },
+          });
+        }
+
         this.isCartOpen = true;
         document.body.classList.add('cart-flyout--is-opened');
       }

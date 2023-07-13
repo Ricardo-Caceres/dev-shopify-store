@@ -15,7 +15,7 @@ import ResponsiveImage from '../components/ResponsiveImage';
 const { customer } = window.theme;
 
 Bugsnag.start({
-  apiKey: 'a135a9e0a82f0a0789fcd91a443d9d16',
+  apiKey: '6005c33459475f7e81c4157c78874137',
   appType: window.localStorage.getItem('custom_view') === 'applabb' ? 'mobile' : 'theme',
   plugins: [new BugsnagPluginVue()],
   releaseStage: process.env.NODE_ENV,

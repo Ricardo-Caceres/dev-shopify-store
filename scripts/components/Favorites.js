@@ -49,6 +49,36 @@ export default {
         .finally(() => {
           this.loading = false;
         });
+
+      window.dataLayer.push({
+        event: 'add_to_wishlist',
+        ecommerce: {
+          currency: 'MXN',
+          value: this.$parent.lineItem.original_line_price,
+          items: [
+            {
+              item_id: this.$parent.lineItem.sku,
+              item_name: this.$parent.lineItem.product_title,
+              affiliation: 'Wild Fork Web',
+              coupon: '',
+              currency: 'MXN',
+              discount: this.$parent.lineItem.line_level_total_discount,
+              index: 0,
+              item_brand: 'Wild Fork',
+              item_category: this.$parent.lineItem.product_type,
+              item_category2: '',
+              item_category3: '',
+              item_category4: '',
+              item_category5: '',
+              item_list_id: this.$parent.lineItem.handle,
+              item_list_name: this.$parent.lineItem.title,
+              item_variant: '',
+              location_id: this.$parent.lineItem.url,
+              price: this.$parent.lineItem.price_per_unit,
+              quantity: this.$parent.lineItem.quantity,
+            }],
+        },
+      });
     },
   },
 };

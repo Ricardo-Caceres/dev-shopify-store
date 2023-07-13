@@ -1,3 +1,4 @@
+/* eslint-disable camelcase */
 import validateCheckout from './validateCheckout';
 import { load } from '../utilities/vue';
 import CheckoutTipping from '../instances/CheckoutTipping';
@@ -155,6 +156,43 @@ if (Shopify.Checkout) {
     }
 
     if ((isShowPage || isUpdatePage) && isPaymentStep) {
+      if (theme.checkout.attributes.fulfillment_type === 'delivery' || theme.checkout.attributes.fulfillment_type === 'in_store_pickup') {
+        const categories = JSON.parse(sessionStorage.itemCategories);
+        const itemCategory3 = categories.map((item) => item.item_category3);
+        const itemCategory4 = categories.map((item) => item.item_category4);
+        const toNumber = theme.checkout.total_price / 100;
+        const convertedPrice = toNumber.toFixed(2);
+
+        const lineItems = theme.checkout.line_items.map((item, i) => ({
+          item_id: item.sku,
+          item_name: item.product.title,
+          affiliation: 'Wild Fork Web',
+          currency: 'MXN',
+          discount: theme.checkout.discounts_amount,
+          index: i,
+          item_brand: 'WildFork',
+          item_category: item.product.type,
+          item_category2: item.product.tags?.[6] || item.product.tags?.[7],
+          item_category3: itemCategory3[i],
+          item_category4: itemCategory4[i],
+          item_list_name: '',
+          item_variant: `${item.product.net_weight} ${item.product.weight_unit}`,
+          price: item.product.price.toFixed(2) / 100,
+          quantity: item.quantity,
+        }));
+
+        window.dataLayer.push({
+          event: 'add_shipping_info_wf',
+          shipping_method: theme.checkout.attributes.fulfillment_type,
+          ecommerce: {
+            currency: 'MXN',
+            value: convertedPrice,
+            shipping_tier: 'Entrega a domicilio',
+            items: lineItems,
+          },
+        });
+      }
+
       updateLinks();
       updatePaymentSubmit();
       if (isLocal) loadTipping();

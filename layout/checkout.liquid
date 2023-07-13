@@ -3,6 +3,25 @@
   class="{{ checkout_html_classes }} {% if template.suffix == 'delivery' %}js page--no-banner page--logo-main page--show page--show cors svg opacity csspointerevents placeholder displaytable display-table cssanimations boxshadow flexbox flexboxlegacy no-flexboxtweener anyflexbox floating-labels{% endif %}"
 >
 <head>
+  <link rel='preconnect dns-prefetch' href='https://triplewhale-pixel.web.app/' crossorigin />
+  <link rel='preconnect dns-prefetch' href='https://api.config-security.com/' crossorigin />
+  <script>
+  /* >> TriplePixel :: start*/
+  ~function(W,H,A,L,E,_,B,N){function O(U,T,H,R){void 0===R&&(R=!1),H=new XMLHttpRequest,H.open("GET",U,!0),H.send(null),H.onreadystatechange=function(){4===H.readyState&&200===H.status?(R=H.responseText,U.includes(".txt")?eval(R):N[B]=R):(299<H.status||H.status<200)&&T&&!R&&(R=!0,O(U,T-1))}}if(N=window,!N[H+"sn"]){N[H+"sn"]=1;try{A.setItem(H,1+(0|A.getItem(H)||0)),(E=JSON.parse(A.getItem(H+"U")||"[]")).push(location.href),A.setItem(H+"U",JSON.stringify(E))}catch(e){}A.getItem('"!nC`')||(A=N,A[H]||(L=function(){return Date.now().toString(36)+"_"+Math.random().toString(36)},E=A[H]=function(t,e){return W=L(),(E._q=E._q||[]).push([W,t,e]),W},E.ch=W,B="configSecurityConfModel",N[B]=1,O("//conf.config-security.com/model",0),O("//triplewhale-pixel.web.app/triplefw.txt?",5)))}}("","TriplePixel",localStorage);
+  /* << TriplePixel :: end*/
+  </script>
+
+  <!-- Google Tag Manager -->
+    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-WRXN7DM');</script>
+  <!-- End Google Tag Manager -->
+
+  <!-- Facebook verification -->
+  <meta name="facebook-domain-verification" content="jgrzrthdoltafrnv2ot2jit4w5v55m" />
+
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="{{ settings.theme_color }}">
   {% render 'favicon' %}
@@ -16,13 +35,11 @@
   {% endif %}
   {{ checkout_scripts }}
   {% comment %} https://css-tricks.com/the-fastest-google-fonts/ {% endcomment %}
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css?family=Montserrat:300,500,700|Oswald:300,500,700&display=swap" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,500,700|Oswald:300,500,700&display=swap" media="print" onload="this.media='all'" />
+
   {%- render 'js_global--checkout' -%}
   {%- render 'webpack-path' -%}
   {%- render 'style-tags', layout: 'checkout' -%}
-  <script src="{{ 'lazysizes.min.js' | asset_url }}" async></script>
+ 
 
   {% render 'shogun-head' %}
 </head>
@@ -43,6 +60,11 @@
 {%- endif -%}
 
 <body data-payment-update-page="{{is_payment_update_page}}" class="layout layout--checkout {% if is_membership_checkout %}membership-checkout{% endif %}">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WRXN7DM"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+
   <div {% unless checkout %}data-vue="checkout"{% endunless %}>
     <header class="banner" data-header role="banner" {% if checkout %}data-vue="checkout"{% endif %}>
       <div class="wrap">
@@ -177,5 +199,117 @@
 
 
   {%- render 'script-tags', layout: 'checkout' -%}
+
+{% if checkout %}
+    <script type="text/javascript">
+      const categories = JSON.parse(sessionStorage.itemCategories);
+      const itemCategory3 = categories.map((item) => item.item_category3);
+      const itemCategory4 = categories.map((item) => item.item_category4);
+
+      var items = [];
+      {% for item in checkout.line_items %}
+        items.push({
+          item_id: '{{item.product.variants[0].sku}}',
+          item_name: '{{item.product.title}}',
+          affiliation: "Wild Fork WEB",
+          coupon: "",
+          currency: "MXN",
+          discount: 0.0,
+          index: {{forloop.index}},
+          item_brand: 'Wild Fork',
+          item_category: "{{item.product.type}}",
+          item_category2: "",
+          item_category3: itemCategory3[{{forloop.index}}] || "",
+          item_category4: itemCategory4[{{forloop.index}}] || "",
+          item_list_id: "",
+          item_list_name: "",
+          item_variant: "{{item.product.variants[0].title}}",
+          location_id: "",
+          price: ({{item.product.price}} / 100).toFixed(2),
+          quantity: {{item.quantity}}
+        });
+      {% endfor %}
+      let radios = document.querySelectorAll('.edit_checkout .section--payment-method input[type="radio"]');
+      let payment = '';
+      document.addEventListener('click', function (event) {
+      const paymentMetods = ['Credit Card', 'PayPal', 'Cash'];
+      if (event.target.classList.contains('step__footer__continue-btn')) {
+          radios.forEach(function(radio, index) {
+              if (radio.checked) {
+                payment = paymentMetods[index];
+              }
+          });
+          let notification = {
+            event: "add_payment_info_wf",
+              ecommerce: {
+                value: ({{ checkout.total_price }} / 100).toFixed(2),
+                coupon: "",
+                payment_type: payment,
+                items: items,
+              }
+          };
+          window.dataLayer.push(notification);
+        }
+      }, false);
+    </script>
+    <script type="text/javascript">
+  const step = Shopify.Checkout?.page;
+
+  if(step === 'thank_you'){
+    var items = [];
+    {% for item in checkout.line_items %}
+          items.push({
+            item_id: '{{item.product.variants[0].sku}}',
+            item_name: '{{item.product.title}}',
+            affiliation: "Wild Fork WEB",
+            coupon: "",
+            currency: "MXN",
+            discount: 0.0,
+            index: {{forloop.index}},
+            item_brand: "{{item.product.vendor}}",
+            item_category: "{{item.product.type}}",
+            item_category2: "",
+            item_list_id: "",
+            item_list_name: "",
+            item_variant: "{{item.product.variants[0].title}}",
+            location_id: "WEB",
+            price: ({{item.product.price}} / 100).toFixed(2),
+            quantity: {{item.quantity}}
+          });
+      {% endfor %}
+    let tr = document.querySelector('span.os-order-number').innerHTML.trim().split(" ").pop();
+    let total = {{ checkout.total_price }}
+
+    let notification = {
+      event: "purchase_wf",
+        ecommerce: {
+          currency: "MXN",
+          transaction_id: tr,
+          value: (total / 100).toFixed(2),
+          affiliation: "Wildfork web",
+          coupon: "",
+          shipping: '',
+          tax: '',
+          items: items,
+        }
+    };
+    console.log(notification);
+    window.dataLayer.push(notification);
+  }
+</script>
+{% endif %}
+
+  <script>
+    const selectElement = document.getElementById("checkout_billing_address_country");
+
+    while (selectElement.options.length > 0) {
+      selectElement.remove(0);
+    }
+    const mexOpt = document.createElement('option');
+    mexOpt.value='Mexico';
+    mexOpt.text='México';
+    selectElement.add(mexOpt,null);
+
+  </script>
+
 </body>
-</html>

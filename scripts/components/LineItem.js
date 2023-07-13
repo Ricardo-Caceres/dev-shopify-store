@@ -51,6 +51,7 @@ export default {
      */
     pricePerUnit() {
       if (!this.lineItem.price_per_unit || !this.lineItem.variable_weight) return '';
+      this.lineItem.price_per_unit = Math.round(this.lineItem.price_per_unit * 100) / 100;
       return `${this.$options.filters.money(this.lineItem.price_per_unit)}/${this.lineItem.weight_unit}`;
     },
 
@@ -70,7 +71,7 @@ export default {
 
     /**
      * Max quantity value
-     * Calcuates when user input has reached maxium limit
+     * Calculates when user input has reached maximum limit
      *
      * @returns {number} remaining items
      */
@@ -126,6 +127,43 @@ export default {
      */
     updateQuantity(quantity) {
       this.$emit('update-item', { quantity: Math.min(parseInt(quantity, 10), this.maxQuantity) });
+
+      if (quantity === 0) {
+        const getURL = window.location.href;
+
+        const convertedPrice = this.lineItem.final_price / 100;
+        const numberPrice = Number.parseFloat(convertedPrice).toFixed(2);
+
+        window.dataLayer.push({
+          event: 'remove_from_cart_wf',
+          ecommerce: {
+            currency: 'MXN',
+            value: numberPrice,
+            items: [
+              {
+                item_id: this.lineItem.variant.sku,
+                item_name: this.lineItem.product_title,
+                affiliation: 'Wild Fork Web',
+                coupon: '',
+                currency: 'MXN',
+                discount: '',
+                index: 0,
+                item_brand: 'Wild Fork',
+                item_category: this.lineItem.product_type,
+                item_category2: '',
+                item_category3: '',
+                item_category4: '',
+                item_category5: '',
+                item_list_id: '',
+                item_list_name: getURL,
+                item_variant: this.lineItem.product_weight,
+                location_id: '',
+                price: numberPrice,
+                quantity: this.lineItem.quantity,
+              }],
+          },
+        });
+      }
     },
   },
 

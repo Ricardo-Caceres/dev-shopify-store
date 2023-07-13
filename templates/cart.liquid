@@ -22,3 +22,67 @@ Objects Referenced:
   </div>
   {%- section 'cart_nosto' -%}
 </article>
+
+<script type="text/javascript">
+let items = [];
+ const getURL = window.location.href;
+{% for item in cart.items %}
+      items.push({
+        item_id: '{{item.sku}}',
+        item_name: '{{item.title}}',
+        affiliation: "Wild Fork Web",
+        coupon: "",
+        currency: "MXN",
+        discount: 0.0,
+        index: {{forloop.index}},
+        item_brand: "{{item.vendor}}" || "Wild Fork",
+        item_category: "{{item.named_tags.class}}",
+        item_category2: "{{item.named_tags.badge_collection}}",
+        item_list_id: "",
+        item_list_name: "",
+        item_variant: "{{item.variant.title}}",
+        location_id: getURL,
+        price: ({{item.final_price}} / 100).toFixed(2),
+        quantity: {{item.quantity}}
+      });
+{% endfor %}
+
+let totalCartHtml = document.querySelector("span.total__value").innerHTML;
+let totalCart = totalCartHtml.split('$').join("")
+
+let notification = {
+  event: "begin_checkout_wf",
+    ecommerce: {
+      currency: "MXN",
+      value: totalCart,
+      coupon: "",
+      items: items,
+    }
+};
+
+let notification_cart = {
+  event: "view_cart_wf",
+    ecommerce: {
+      currency: "MXN",
+      value: totalCart,
+      coupon: "",
+      items: items,
+    }
+};
+
+window.dataLayer.push(notification_cart);
+
+document.addEventListener('click', function (event) {
+      if (event.target.classList.contains('continue-checkout')) {
+        window.dataLayer.push(notification);
+      }
+
+      if (event.target.id === 'Cart-Checkout') {
+
+        window.dataLayer.push(notification);
+      }
+  }, false);
+
+
+
+</script>
