@@ -34,7 +34,7 @@
       "load_more": "Carga más"
     },
     "password_page": {
-      "heading_html": "¡Hola!<br\/> Estamos en mantenimiento",
+      "heading_html": "¡Hola!<br/> Estamos en mantenimiento",
       "subtitle": "En un momento más podrás seguir comprando.",
       "opening_soon": "Próximamente",
       "login_form_heading": "Ingrese a la tienda con contraseña",
@@ -43,7 +43,7 @@
       "login_form_submit": "Entrar",
       "signup_form_email_label": "Correo electrónico",
       "signup_form_success": "¡Te enviaremos un correo electrónico justo antes de abrir!",
-      "admin_link_html": "¿Eres el dueño de la tienda? <a class=\"link\" href=\"\/admin\">Ingresa aquí<\/a>",
+      "admin_link_html": "¿Eres el dueño de la tienda? <a class=\"link\" href=\"/admin\">Ingresa aquí</a>",
       "password_link": "Ingresa usando contraseña",
       "powered_by_shopify_html": "Esta tienda estará impulsada por {{ shopify }}"
     },
@@ -58,7 +58,7 @@
       }
     },
     "search": {
-      "no_results_html": "Intente con un término de búsqueda diferente o regrese a la <a href=\"\/\">página de inicio<\/a>.",
+      "no_results_html": "Intente con un término de búsqueda diferente o regrese a la <a href=\"/\">página de inicio</a>.",
       "empty_search_message": "El campo de búsqueda no puede estar vacío",
       "results_with_count": {
         "one": "{{ count }} resultado para \"{{ terms }}\"",
@@ -89,7 +89,7 @@
       "success_message": "Ya estás registrado en amigos Wild Fork. ¡Gracias!"
     },
     "cookies": {
-      "body_html": "Nuestro sitio utiliza cookies. Al hacer clic en aceptar, acepta nuestra <a href=\"\/pages\/privacy-policy\">política de privacidad<\/a>",
+      "body_html": "Nuestro sitio utiliza cookies. Al hacer clic en aceptar, acepta nuestra <a href=\"/pages/privacy-policy\">política de privacidad</a>",
       "button": "Aceptar"
     },
     "filters": {
@@ -190,8 +190,8 @@
         "local_price": "$4.95",
         "one_day_price": "$9.95",
         "other_price": "$14.95",
-        "for_others": "para invitados \/ no miembros",
-        "minimum_order_price": "$35 local\/ $50 nacional",
+        "for_others": "para invitados / no miembros",
+        "minimum_order_price": "$35 local/ $50 nacional",
         "mimimum_order": "pedido mínimo",
         "order_by": "Ordenar por",
         "get_it": "Consíguelo",
@@ -228,7 +228,7 @@
         "map": {
           "title": "Gratis para miembros ilimitados de Meat Me",
           "membership_member": "La membresía cuesta $29",
-          "membership_non_member": "*9.95 para invitados\/no miembros",
+          "membership_non_member": "*9.95 para invitados/no miembros",
           "button": "Únete gratis"
         }
       },
@@ -268,7 +268,7 @@
         "box": "Caja"
       },
       "bag": {
-        "subtitle": "Recolección\/Entrega el mismo día",
+        "subtitle": "Recolección/Entrega el mismo día",
         "title": "Bolsa aislada",
         "content": "Nuestras bolsas se empaquetan cuidadosamente con hielo seco para que duren hasta 4 horas en la puerta de tu casa."
       },
@@ -305,7 +305,7 @@
       },
       "side_box": {
         "title": "Garantía de calidad",
-        "text_html": "Tenemos una garantía de satisfacción del 100%. No hay excusas. Si no está satisfecho por algún motivo, <a href='\/pages\/contact-us'>comunícate con el servicio de atención al cliente<\/a> y te daremos un reembolso completo."
+        "text_html": "Tenemos una garantía de satisfacción del 100%. No hay excusas. Si no está satisfecho por algún motivo, <a href='/pages/contact-us'>comunícate con el servicio de atención al cliente</a> y te daremos un reembolso completo."
       }
     },
     "membership": {
@@ -313,7 +313,7 @@
       "title": "Envío gratis en todos los pedidos",
       "text_html": "Desde $2.50 al mes, obtén envíos gratuitos ilimitados durante todo el año.<br>Además, obtén recetas exclusivas, promociones y más.",
       "button": "Más información",
-      "button_link": "\/páginas\/niveles de membresía"
+      "button_link": "/páginas/niveles de membresía"
     },
     "questions": {
       "title": "¿Aún tienes preguntas?",
@@ -329,9 +329,9 @@
       "subtotal": "Total parcial",
       "savings": "Estás ahorrando",
       "taxes_and_shipping_at_checkout": "Impuestos y envío calculados al finalizar la compra",
-      "taxes_and_shipping_policy_at_checkout_html": "Impuestos y <a href=\"{{ link }}\">envío<\/a> cal finalizar la compra",
+      "taxes_and_shipping_policy_at_checkout_html": "Impuestos y <a href=\"{{ link }}\">envío</a> cal finalizar la compra",
       "taxes_included_but_shipping_at_checkout": "Impuestos incluidos y envío calculado al finalizar la compra",
-      "taxes_included_and_shipping_policy_html": "Impuestos incluidos. <a href=\"{{ link }}\">Envío<\/a> al finalizar la compra.",
+      "taxes_included_and_shipping_policy_html": "Impuestos incluidos. <a href=\"{{ link }}\">Envío</a> al finalizar la compra.",
       "update": "Actualizar",
       "checkout": "Continuar",
       "subscription_error": "No puedes pagar solo con la suscripción. Agrega un producto físico para continuar.",
@@ -411,8 +411,8 @@
     "notes": "Instrucciones para su repartidor (máximo 250 caracteres)",
     "navigation": {
       "customer": {
-        "header": "Inicia sesión \/ Crea tu cuenta",
-        "footer": "Inicia sesión \/ Crea tu cuenta"
+        "header": "Inicia sesión / Crea tu cuenta",
+        "footer": "Inicia sesión / Crea tu cuenta"
       },
       "shipping": {
         "header": "Tu pedido",
@@ -433,7 +433,7 @@
       "pick_up": "Recolección",
       "pick_up_subtitle": "Recolección gratuita en tiendas",
       "heading": "Recolección en tienda",
-      "login": "Únete \/ Iniciar sesión",
+      "login": "Únete / Iniciar sesión",
       "join": "a wild Fork ilimitado y obtén beneficios",
       "location_heading": "Ubicación de recolección",
       "change_link_txt": "Cambiar tienda de recolección",
@@ -485,7 +485,7 @@
     },
     "ground": {
       "heading": "Entrega",
-      "next_day_html": "Entrega al día siguiente - <span class=\"entrega-precio\">$9.95<\/span>",
+      "next_day_html": "Entrega al día siguiente - <span class=\"entrega-precio\">$9.95</span>",
       "estimated_date": "Fecha de entrega estimada",
       "confirm": "Confirmar entrega y continuar"
     },
@@ -499,7 +499,7 @@
     },
     "shipping_error_modal": {
       "heading": "Gracias por tu interés en Meat Me",
-      "cta_text_html": "te avisaremos cuando nuestros productos estén disponibles en su área.<br\/><br\/>Siéntete libre de navegar por el sitio mientras tanto (pero no podrá comprar productos).",
+      "cta_text_html": "te avisaremos cuando nuestros productos estén disponibles en su área.<br/><br/>Siéntete libre de navegar por el sitio mientras tanto (pero no podrá comprar productos).",
       "btn_text": "Continuar"
     },
     "store_change_modal": {
@@ -643,7 +643,7 @@
       "local_store": "Visita tu tienda local",
       "address_html": "833 300-9453 <br> 7 NW 25TH ST, <br> DORAL, FL",
       "customer_service": "Llamar al servicio de atención al cliente",
-      "toll_info_html": "Toll free <a href=\"tel:8333009453\" class=\"desktop--hidden\">+1 (833) 300-9453<\/a><span class=\"mobile--hidden\">+1 (833) 300-9453<\/span>"
+      "toll_info_html": "Toll free <a href=\"tel:8333009453\" class=\"desktop--hidden\">+1 (833) 300-9453</a><span class=\"mobile--hidden\">+1 (833) 300-9453</span>"
     },
     "form": {
       "post_success": "Gracias por contactarnos. Nos pondremos en contacto contigo lo antes posible",
@@ -663,7 +663,7 @@
         "placeholder": "Select one...",
         "options": {
           "shipping": "tengo una pregunta sobre el envio",
-          "box": "Problema con una caja (es decir, descongelada\/dañada)",
+          "box": "Problema con una caja (es decir, descongelada/dañada)",
           "product": "Problema con un producto(s)",
           "missing_item": "Me falta un artículo(s)",
           "billing": "Facturación",
@@ -795,8 +795,8 @@
       "status_refunded": "Reembolsado",
       "status_in_progress": "En Progreso",
       "status_delivered": "Entregado",
-      "pickup_fulfillment": "Fecha\/hora de recolección",
-      "delivery_fulfillment": "Fecha\/Hora de Entrega",
+      "pickup_fulfillment": "Fecha/hora de recolección",
+      "delivery_fulfillment": "Fecha/Hora de Entrega",
       "delivery_window": "Entre {{ window_start }} - {{ window_end }}",
       "reorder": "Reordenar",
       "reorder_items": "Reordenar estos artículos",
@@ -817,7 +817,7 @@
       "delivery": "Entrega",
       "home_address": "Dirección de casa",
       "get_directions": "Obtener direcciones",
-      "contact": "¿Problemas\/Preguntas?"
+      "contact": "¿Problemas/Preguntas?"
     },
     "recover_password": {
       "title": "Recupera tu contraseña",
@@ -847,8 +847,8 @@
       "submit": "Registrarse",
       "login": "¿Ya tienes una cuenta?",
       "newsletter": "Suscríbete para disfrutar de todos los beneficios de amigo Wild Fork.",
-      "policy_html": "Acepto el <a href='https:\/\/Wildfork-mx.myshopify.com\/pages\/aviso-de-privacidad' target=\"_blank\">aviso de privacidad<\/a> y <a href='https:\/\/Wildfork-mx.myshopify.com\/pages\/terminos-y-condiciones' target=\"_blank\">los términos y condiciones<\/a>.",
-      "unlimited_html": "<strong>¡Suscríbase para obtener una entrega rápida, ilimitada y GRATUITA!<\/strong><br> La suscripción anual ilimitada de Meat Me se mostrará en su carrito y se agregarán <strong>$29<\/strong> a su pago total."
+      "policy_html": "Acepto el <a href='https://Wildfork-mx.myshopify.com/pages/aviso-de-privacidad' target=\"_blank\">aviso de privacidad</a> y <a href='https://Wildfork-mx.myshopify.com/pages/terminos-y-condiciones' target=\"_blank\">los términos y condiciones</a>.",
+      "unlimited_html": "<strong>¡Suscríbase para obtener una entrega rápida, ilimitada y GRATUITA!</strong><br> La suscripción anual ilimitada de Meat Me se mostrará en su carrito y se agregarán <strong>$29</strong> a su pago total."
     },
     "welcome": {
       "title": "Bienvenido a amigos Wild fork ",
@@ -902,7 +902,7 @@
     },
     "form_errors": {
       "invalid_email": "La dirección de correo electrónico que ingresaste es incorrecta.",
-      "existing_account_html": "Esta dirección de correo electrónico ya está asociada con una cuenta. Si esta cuenta es tuya, puedes <a href=\"\/account\/login#recover\"> restablecer tu contraseña<\/a>.",
+      "existing_account_html": "Esta dirección de correo electrónico ya está asociada con una cuenta. Si esta cuenta es tuya, puedes <a href=\"/account/login#recover\"> restablecer tu contraseña</a>.",
       "short_password": "Tu contraseña debe tener al menos 5 caracteres.",
       "blank_email": "Ingrese una dirección de correo electrónico válida.",
       "blank_password": "Por favor ingrese una contraseña válida.",
@@ -937,7 +937,7 @@
         "login": "Ingresa"
       },
       "account": {
-        "title": "Ingresa \/ Registrate",
+        "title": "Ingresa / Registrate",
         "dropdown": {
           "orders": "Mis pedidos",
           "addresses": "Mis direcciones",
@@ -957,10 +957,10 @@
         "available_abrev": "Disp",
         "unavailable": "No disponible",
         "unavailable_abrev": "No disp",
-        "delivery_available_html": "<strong>Los plazos de entrega están sujetos a disponibilidad.<\/strong><br>Puedes programar una entrega con hasta siete días de anticipación.",
-        "delivery_unavailable_html": "<strong>Se agregan nuevas ventanas de entrega todos los días.<\/strong><br>Verifique mañana la disponibilidad.",
-        "pickup_available_html": "<strong>Recolección en {0}<\/strong><br>disponible.",
-        "pickup_unavailable_html": "<strong>Recolección en {0}<\/strong><br>no disponible en este momento. Vuelve mañana o consulta otras ubicaciones.",
+        "delivery_available_html": "<strong>Los plazos de entrega están sujetos a disponibilidad.</strong><br>Puedes programar una entrega con hasta siete días de anticipación.",
+        "delivery_unavailable_html": "<strong>Se agregan nuevas ventanas de entrega todos los días.</strong><br>Verifique mañana la disponibilidad.",
+        "pickup_available_html": "<strong>Recolección en {0}</strong><br>disponible.",
+        "pickup_unavailable_html": "<strong>Recolección en {0}</strong><br>no disponible en este momento. Vuelve mañana o consulta otras ubicaciones.",
         "change_zip": "Cambiar código postal",
         "enter_zip": "Ingresa el código postal",
         "continue": "Continuar comprando"
@@ -1023,7 +1023,7 @@
       "vendor": "Vendedor",
       "quantity_minimum_message": "La cantidad debe ser 1 o más",
       "include_taxes": "Impuestos incluidos.",
-      "shipping_policy_html": "<a href=\"{{ link }}\">Envío<\/a> calculado al finalizar la compra.",
+      "shipping_policy_html": "<a href=\"{{ link }}\">Envío</a> calculado al finalizar la compra.",
       "starting_at": "A partir de",
       "variant_label": "Variante",
       "select_option": "Seleccione un {name}",
@@ -1036,8 +1036,8 @@
       "approx": "aprox",
       "price_notice_title": "Precio estimado",
       "price_notice_body": "El precio de los productos individuales puede variar según el peso. Sin embargo, a tu tarjeta de crédito solo se le cobrará el peso real del producto.",
-      "price_estimate": "Precio estimado: {{ price }} = ({{ price_per_unit }}\/{{ unit }} X {{ weight }}{{ unit }})",
-      "price_estimate_vue": "Precio estimado: {price} = ({price_per_unit}\/{unit} X {weight}{unit})",
+      "price_estimate": "Precio estimado: {{ price }} = ({{ price_per_unit }}/{{ unit }} X {{ weight }}{{ unit }})",
+      "price_estimate_vue": "Precio estimado: {price} = ({price_per_unit}/{unit} X {weight}{unit})",
       "guarantee_title": "Calidad o le devolvemos su dinero",
       "guarantee_link": "Más información",
       "quantity_unit": {
@@ -1080,7 +1080,7 @@
       "nutrifacts_title": "Datos Nutricionales",
       "nutrifacts": {
         "calories": "Calorías (por porción de #g)",
-        "quantity": "Cantidad\/Piezas",
+        "quantity": "Cantidad/Piezas",
         "ingredients": "Ingredientes",
         "enhancement": "Mejora",
         "aging": "Envejecimiento",
@@ -1168,7 +1168,7 @@
       "message": "Entregamos en CDMX y área metropolitana. Ingresa tu Código Postal para confirmar si llegamos a tu zona.",
       "zip": "Ingresa el código postal para entrega",
       "primary_action": "Continuar",
-      "unavailable_html": "Por el momento estás fuera de nuestra zona, muy pronto estaremos cerca de ti. <strong>Change zip code<\/strong>"
+      "unavailable_html": "Por el momento estás fuera de nuestra zona, muy pronto estaremos cerca de ti. <strong>Change zip code</strong>"
     },
     "inside": {
       "title": "Entregamos en",
@@ -1182,7 +1182,7 @@
       "secondary_action": "Notificarme cuando entreguen en mi zona",
       "signup": {
         "success": "Gracias, te notificaremos por correo electrónico cuando lleguemos a tu zona.",
-        "fail_html": "Hubo un error y no pudimos agregar tu correo Para más información por favor <a href=\"\/pages\/contact-us\">contact us<\/a>."
+        "fail_html": "Hubo un error y no pudimos agregar tu correo Para más información por favor <a href=\"/pages/contact-us\">contact us</a>."
       }
     },
     "email": "Correo electrónico",
@@ -1205,7 +1205,7 @@
     "title": "Encontrar una tienda Wild Fork",
     "distance": "Distancia",
     "go": "Ir",
-    "distance_unit": "kilometros",
+    "distance_unit": "Km",
     "no_limit": "Sin límite",
     "show_map": "Mostrar mapa",
     "hide_map": "Ocultar Mapa",
@@ -1272,7 +1272,7 @@
         "unfulfilled_items_description": "Comuníquese con el servicio de atención al cliente si necesita ayuda con su pedido."
       },
       "payment_gateway": {
-        "cash_on_delivery_label": "Pago en efectivo \/ Vales de despensa electrónicos (pago a la entrega, una vez seleccionada esta forma de pago no es posible hacer cambios ni combinaciones)"
+        "cash_on_delivery_label": "Pago en efectivo / Vales de despensa electrónicos (pago a la entrega, una vez seleccionada esta forma de pago no es posible hacer cambios ni combinaciones)"
       }
     }
   },
@@ -1294,10 +1294,10 @@
       "subscribe": "Únete ahora",
       "not_served": "Zip no servido",
       "already_subscribed": "Ya suscrito",
-      "monthly_suffix": "\/ mes",
-      "yearly_suffix": "\/ año",
+      "monthly_suffix": "/ mes",
+      "yearly_suffix": "/ año",
       "monthly_billing_info": "Facturado mensualmente",
-      "yearly_billing_info": "\/ mes, facturado anualmente"
+      "yearly_billing_info": "/ mes, facturado anualmente"
     },
     "summary": {
       "tiers": {
