@@ -38,6 +38,7 @@ export default {
    * @returns {StoreLocator} Component instance data
    */
   data() {
+    console.log('this', this.$t);
     return {
       address: customer.location,
       mapsApi: null,
@@ -46,9 +47,17 @@ export default {
       position: {
         latitude: '',
         longitude: '',
-        radius: 300000,
+        radius: 3,
       },
       distances: [
+        {
+          value: 3,
+          label: `3 ${this.$t('locator.distance_unit')}`,
+        },
+        {
+          value: 5,
+          label: `5 ${this.$t('locator.distance_unit')}`,
+        },
         {
           value: 10,
           label: `10 ${this.$t('locator.distance_unit')}`,
@@ -60,10 +69,6 @@ export default {
         {
           value: 50,
           label: `50 ${this.$t('locator.distance_unit')}`,
-        },
-        {
-          value: 300000,
-          label: `${this.$t('locator.no_limit')}`,
         },
       ],
       distanceShown: false,
