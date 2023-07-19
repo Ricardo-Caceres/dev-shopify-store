@@ -38,7 +38,6 @@ export default {
    * @returns {StoreLocator} Component instance data
    */
   data() {
-    console.log('this', this.$t);
     return {
       address: customer.location,
       mapsApi: null,
