@@ -58,7 +58,7 @@
       }
     },
     "search": {
-      "no_results_html": "Intente con un término de búsqueda diferente o regrese a la <a href=\"/\">página de inicio</a>.",
+      "no_results_html": "Intente con un término de búsqueda diferente o regrese a la <a href=\"\/\">página de inicio<\/a>.",
       "empty_search_message": "El campo de búsqueda no puede estar vacío",
       "results_with_count": {
         "one": "{{ count }} resultado para \"{{ terms }}\"",
@@ -643,7 +643,7 @@
       "local_store": "Visita tu tienda local",
       "address_html": "833 300-9453 <br> 7 NW 25TH ST, <br> DORAL, FL",
       "customer_service": "Llamar al servicio de atención al cliente",
-      "toll_info_html": "Toll free <a href=\"tel:8333009453\" class=\"desktop--hidden\">+1 (833) 300-9453<\/a><span class=\"mobile--hidden\">+1 (833) 300-9453</span>"
+      "toll_info_html": "Toll free <a href=\"tel:8333009453\" class=\"desktop--hidden\">+1 (833) 300-9453<\/a><span class=\"mobile--hidden\">+1 (833) 300-9453<\/span>"
     },
     "form": {
       "post_success": "Gracias por contactarnos. Nos pondremos en contacto contigo lo antes posible",
