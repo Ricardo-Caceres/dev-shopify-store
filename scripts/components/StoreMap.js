@@ -16,7 +16,7 @@ export default {
     },
     defaultZoom: {
       type: Number,
-      default: 10,
+      default: 15,
     },
   },
   data() {
