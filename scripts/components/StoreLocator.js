@@ -61,14 +61,6 @@ export default {
           value: 10,
           label: `10 ${this.$t('locator.distance_unit')}`,
         },
-        {
-          value: 25,
-          label: `25 ${this.$t('locator.distance_unit')}`,
-        },
-        {
-          value: 50,
-          label: `50 ${this.$t('locator.distance_unit')}`,
-        },
       ],
       distanceShown: false,
       usedGeolocation: false,
