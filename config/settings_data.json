@@ -1,7 +1,7 @@
 {
   "current": {
     "theme_color": "#d14124",
-    "favicon": "shopify:\/\/shop_images\/Flama_Favicon_WFF.png",
+    "favicon": "shopify:\/\/shop_images\/favicon.svg",
     "share_facebook": true,
     "share_twitter": true,
     "share_pinterest": true,
@@ -608,10 +608,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "DEL MAR POR MENOS DE $268",
-          "featured_collection": "mas-vendidos-pescados",
+          "heading": "DEL MAR POR MENOS DE $198",
+          "featured_collection": "pescados-por-menos-de-198",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/mas-vendidos-pescados",
+          "button_link": "shopify:\/\/collections\/pescados-por-menos-de-198",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
@@ -1063,9 +1063,9 @@
           "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/hero_deskverano.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/hero_tabletverano.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/hero_movilverano.jpg",
+              "background_image": "shopify:\/\/shop_images\/desk_1409x425picana_8b991075-ddef-4e4a-b328-e8ee07a24c1d.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408picana_bcaacedf-f8a8-4266-9855-d4fbb7c5e2d7.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425picana_70939709-1c34-44b2-8009-ecfff82b9539.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1090,7 +1090,7 @@
               "paragraph_style": "paragraph",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/verano-delicioso",
+              "button_link": "shopify:\/\/collections\/picanas",
               "button_color": "#3d3935",
               "button_color_mb": "",
               "button_bg_color": "#ffffff",
@@ -1102,9 +1102,9 @@
           "61782a08-261c-4ad0-89be-1f49a6034981": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Kits_Verano_Desk.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/Banner_Kits_Verano_Tablet.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Kits_Verano_Movil.jpg",
+              "background_image": "shopify:\/\/shop_images\/desk_1409x425chiles.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408chiles.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425chiles.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1129,7 +1129,164 @@
               "paragraph_style": "hero-title",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/platillos-listos-mexicanos",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "63875a1f-068e-4143-9c23-c22886144921": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/hero_deskproducto_ver.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/hero_tabletproducto_ver.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/hero_movilproducto_ver.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "COMPRAR",
+              "button_text_mb": "COMPRAR",
+              "button_link": "shopify:\/\/collections\/dia-a-dia-res-pollo-pescado-cerdo",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "29a4fb88-a3a5-41fa-b9c5-b13a450041f3": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Kits_Verano.png",
+              "background_image_tb": "shopify:\/\/shop_images\/Kits_Verano_Tablet.png",
+              "background_image_mb": "shopify:\/\/shop_images\/Kits_Verano_Movil.png",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "COMPRAR",
+              "button_text_mb": "COMPRAR",
               "button_link": "shopify:\/\/collections\/combos",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "14091f1e-5014-4eeb-b886-f27b78222107": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Banner_Cortes_Julio_Desk.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/Banner_Cortes_Julio_App.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Cortes_Julio_Movil.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "COMPRAR",
+              "button_text_mb": "COMPRAR",
+              "button_link": "shopify:\/\/collections\/grandes-cortes-para-un-gran-asado",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "fb5321e0-f371-40e1-bbb4-a0f990a99cb8": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/desk_1409x425alitas_3x2_8457e4a5-3a2e-4658-a012-f3b878fbd38b.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408alitas_3x2_adf143db-6a24-4d52-b8db-d67f73d0640c.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425alitas_3x2_2939eba9-f124-44bf-b8c8-631771f1fe81.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 100,
+              "horizontal_alignment_mb": 100,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "hero-title",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/3x2-alitas",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "#ffffff",
@@ -1142,7 +1299,11 @@
         "block_order": [
           "35c1acb7-6441-42dc-b896-75ac751ceb67",
           "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5",
-          "61782a08-261c-4ad0-89be-1f49a6034981"
+          "61782a08-261c-4ad0-89be-1f49a6034981",
+          "63875a1f-068e-4143-9c23-c22886144921",
+          "29a4fb88-a3a5-41fa-b9c5-b13a450041f3",
+          "14091f1e-5014-4eeb-b886-f27b78222107",
+          "fb5321e0-f371-40e1-bbb4-a0f990a99cb8"
         ],
         "settings": {
           "background_color": "#ffffff",
@@ -1150,7 +1311,7 @@
           "background_size_custom": 425,
           "slider_arrows": true,
           "light_arrow": false,
-          "slider_dots": false,
+          "slider_dots": true,
           "autoplay": false,
           "autoplay_speed": 5
         }
@@ -1484,9 +1645,9 @@
           "icon": "none",
           "icon_size": 36,
           "heading": "RES PARA TUS COMIDAS POR MENOS DE $198",
-          "featured_collection": "mas-vendidos-res",
+          "featured_collection": "res-dia-a-dia-por-menos-de-198",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/mas-vendidos-res",
+          "button_link": "shopify:\/\/collections\/res-dia-a-dia-por-menos-de-198",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
@@ -1535,7 +1696,6 @@
           },
           "2c142499-c862-4da6-96b7-b6c954851f86": {
             "type": "category",
-            "disabled": true,
             "settings": {
               "title": "Cortes",
               "title_short": "Cortes",
@@ -1545,7 +1705,6 @@
           },
           "5c41b5da-5c57-4dd3-a9b8-8c7899f8327e": {
             "type": "category",
-            "disabled": true,
             "settings": {
               "title": "Costillas",
               "title_short": "Costillas",
@@ -1555,7 +1714,6 @@
           },
           "0e7f673d-fbc1-48a7-9430-75eea5f4b8a5": {
             "type": "category",
-            "disabled": true,
             "settings": {
               "title": "Acompañamientos",
               "title_short": "Acompañamientos",
@@ -1565,7 +1723,6 @@
           },
           "df8bb59e-6155-4088-bbf3-bb8926514900": {
             "type": "category",
-            "disabled": true,
             "settings": {
               "title": "Alitas",
               "title_short": "Alitas",
@@ -1575,7 +1732,6 @@
           },
           "9147aa2f-1ca2-4585-8023-8a36b02b8a57": {
             "type": "category",
-            "disabled": true,
             "settings": {
               "title": "Hamburguesas",
               "title_short": "Hamburguesas",
@@ -1585,6 +1741,7 @@
           },
           "116744b9-fdbd-4ed2-b470-cdfcdbca1e00": {
             "type": "category",
+            "disabled": true,
             "settings": {
               "title": "Res",
               "title_short": "Res",
@@ -1594,6 +1751,7 @@
           },
           "804f891f-4605-41b8-9095-0e53e388094f": {
             "type": "category",
+            "disabled": true,
             "settings": {
               "title": "Pollo",
               "title_short": "Pollo",
@@ -1603,6 +1761,7 @@
           },
           "6e12c599-ac38-4cab-9bd9-d30f2131bb80": {
             "type": "category",
+            "disabled": true,
             "settings": {
               "title": "Pescado",
               "title_short": "Pescado",
@@ -1612,6 +1771,7 @@
           },
           "553779e3-b0b2-4778-a3f3-fecce5882d40": {
             "type": "category",
+            "disabled": true,
             "settings": {
               "title": "Cerdo",
               "title_short": "Cerdo",
@@ -1853,10 +2013,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "TUS FAVORITOS DE POLLO POR MENOS DE $192",
-          "featured_collection": "mas-vendidos-pollo",
+          "heading": "TUS FAVORITOS DE POLLO POR MENOS DE $98",
+          "featured_collection": "pollo-por-menos-de-98",
           "button_text": "COMPRAR",
-          "button_link": "shopify:\/\/collections\/mas-vendidos-pollo",
+          "button_link": "shopify:\/\/collections\/pollo-por-menos-de-98",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
@@ -1940,9 +2100,11 @@
       },
       "65b24386-4d6e-46af-be39-3a261f368f57": {
         "type": "slideshow",
+        "disabled": true,
         "blocks": {
           "07f59159-1f01-40df-9959-773ddf8cf414": {
             "type": "slide",
+            "disabled": true,
             "settings": {
               "background_image": "shopify:\/\/shop_images\/Banner_Cortes_Julio_Desk.jpg",
               "background_image_tb": "shopify:\/\/shop_images\/Banner_Cortes_Julio_App.jpg",
@@ -2085,10 +2247,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "POPULARES DE CERDO POR MENOS DE $250",
-          "featured_collection": "mas-vendidos-cerdo",
+          "heading": "POPULARES DE CERDO POR MENOS DE $148",
+          "featured_collection": "cerdo-por-menos-de-148",
           "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/mas-vendidos-cerdo",
+          "button_link": "shopify:\/\/collections\/cerdo-por-menos-de-148",
           "button_style": "primary",
           "button_icon": "none",
           "product_limit": 12
