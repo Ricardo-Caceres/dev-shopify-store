@@ -39,7 +39,7 @@
   {%- render 'js_global--checkout' -%}
   {%- render 'webpack-path' -%}
   {%- render 'style-tags', layout: 'checkout' -%}
- 
+
 
   {% render 'shogun-head' %}
 </head>
@@ -255,6 +255,17 @@
     <script type="text/javascript">
   const step = Shopify.Checkout?.page;
 
+  if(step === 'show'){
+    const selectElement = document.getElementById("checkout_billing_address_country");
+
+    while (selectElement.options.length > 0) {
+      selectElement.remove(0);
+    }
+    const mexOpt = document.createElement('option');
+    mexOpt.value='Mexico';
+    mexOpt.text='México';
+    selectElement.add(mexOpt,null);
+  }
   if(step === 'thank_you'){
     var items = [];
     {% for item in checkout.line_items %}
@@ -293,23 +304,20 @@
           items: items,
         }
     };
-    console.log(notification);
     window.dataLayer.push(notification);
   }
+
+
 </script>
 {% endif %}
 
   <script>
-    const selectElement = document.getElementById("checkout_billing_address_country");
 
-    while (selectElement.options.length > 0) {
-      selectElement.remove(0);
-    }
-    const mexOpt = document.createElement('option');
-    mexOpt.value='Mexico';
-    mexOpt.text='México';
-    selectElement.add(mexOpt,null);
-
+  window.onload = function() {
+    let header_button = window.document.querySelectorAll("*[class^=\"countdown_annoucement_bar_cta_\"]")[0];
+    header_button.style.color = '#fff';
+    header_button.style.textDecoration = 'none';
+  }
   </script>
 
 </body>

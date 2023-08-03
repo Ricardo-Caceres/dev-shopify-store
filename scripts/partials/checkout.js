@@ -144,6 +144,9 @@ const loadTipping = () => {
 };
 
 if (Shopify.Checkout) {
+  const boxes = document.getElementsByClassName('radio__label__primary content-box__emphasis');
+  boxes[0].innerHTML = 'TARJETA DE CRÉDITO Y DÉBITO';
+
   $(document).on('page:load page:change', () => {
     const isThankYouPage = Shopify.Checkout.page === 'thank_you';
     const isShowPage = Shopify.Checkout.page === 'show';
