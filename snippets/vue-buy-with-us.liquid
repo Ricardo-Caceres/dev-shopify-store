@@ -1,0 +1,20 @@
+<script type="text/x-template" id="text-slider">
+  <div class="window-picker">
+    <div class="window-picker__windows" v-if="windowsAvailable">
+      <div class="window-picker__wrapper">
+        <div class="window-picker__slider window-picker__slider--dates" v-if="showDates">
+          <tiny-slider v-bind="sliderSettings.dates">
+            <div
+              class="window-picker__slide window-picker__slide--date"
+              v-for="date in items"
+            >
+              <p v-text="date.title"></p>
+              <p v-text="date."></p>
+            </div>
+          </tiny-slider>
+          {%- render 'slider__arrows', id: 'dates' -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</script>
