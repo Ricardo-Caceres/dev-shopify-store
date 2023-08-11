@@ -198,6 +198,10 @@ if (Shopify.Checkout) {
         });
       }
 
+      if (theme.customer.default_address.zip === undefined) {
+        theme.location.reload();
+      }
+
       updateLinks();
       updatePaymentSubmit();
       if (isLocal) loadTipping();
