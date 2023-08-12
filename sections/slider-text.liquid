@@ -1,0 +1,218 @@
+<!-- carousel-text section starts -->
+<section class="slider-text grid-container">
+    <div class="center">
+        <h2>{{ section.settings.principal_title }}</h2>
+    </div>
+
+    <div class="section__content" data-vue="sliderText">
+        <tiny-slider v-bind="sliderSettings.dates">
+            <div class="">
+                <div class="container-slider">
+                    <div class="">
+                        <div class="box">
+                            <img src="{{ section.settings.img_path_1 }}" alt="" srcset="" class="img-responsive">
+                            <h2 class="txt-title">
+                                {{ section.settings.title_1 }}
+                            </h2>
+                            <p class="txt-parag">
+                                <span class="">{{ section.settings.paragraph_1 }}</span>
+                            </p>
+                            <a href="{{ section.settings.link_1 }}" class="link-slider">
+                                {{ section.settings.button_1 }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="">
+                <div class="container-slider">
+                    <div class="">
+                        <div class="box">
+                            <img src="{{ section.settings.img_path_2 }}" alt="" srcset="" class="img-responsive">
+                            <h2 class="txt-title">
+                                {{ section.settings.title_2 }}
+                            </h2>
+                            <p class="txt-parag">
+                                <span class="">{{ section.settings.paragraph_2 }}</span>
+                            </p>
+                            <a href="{{ section.settings.link_2 }}" class="link-slider">
+                                {{ section.settings.button_2 }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="">
+                <div class="container-slider">
+                    <div class="">
+                        <div class="box">
+                            <img src="{{ section.settings.img_path_3 }}" alt="" srcset="" class="img-responsive">
+                            <h2 class="txt-title">
+                                {{ section.settings.title_3 }}
+                            </h2>
+                            <p class="txt-parag">
+                                <span class="">{{ section.settings.paragraph_3 }}</span>
+                            </p>
+                            <a href="{{ section.settings.link_3 }}" class="link-slider">
+                                {{ section.settings.button_3 }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="">
+                <div class="container-slider">
+                    <div class="">
+                        <div class="box">
+                            <img src="{{ section.settings.img_path_4 }}" alt="" srcset="" class="img-responsive">
+                            <h2 class="txt-title">
+                                {{ section.settings.title_4 }}
+                            </h2>
+                            <p class="txt-parag">
+                                {{ section.settings.paragraph_4 }}
+                            </p>
+                            <a href="{{ section.settings.link_4 }}" class="link-slider">
+                                {{ section.settings.button_4 }}
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </tiny-slider>
+        <ul class="controls" id="customize-controls" aria-label="Carousel Navigation" tabindex="0">
+            <li class="prev" data-controls="prev" aria-controls="customize" tabindex="-1">
+                <span class="shop-by__icon">
+                {%- render 'icons' with 'chevron-left' as icon -%}
+                </span>
+            </li>
+            <li class="next" data-controls="next" aria-controls="customize" tabindex="-1">
+                <span class="shop-by__icon">
+                {%- render 'icons' with 'chevron-right' as icon -%}
+                </span>
+            </li>
+        </ul>
+    </div>
+</section>
+
+
+
+<!-- carousel-text section ends -->
+{% schema %}
+{
+"name": "slider-text",
+"tag": "section",
+"settings": [
+{
+"type": "text",
+"id": "principal_title",
+"label": "Title"
+},
+{
+"type": "text",
+"id": "title_1",
+"label": "Titulo seccion 1"
+},
+{
+"type": "textarea",
+"id": "paragraph_1",
+"label": "texto 1"
+},
+{
+"type": "text",
+"id": "link_1",
+"label": "Link 1"
+},
+{
+"type": "text",
+"id": "button_1",
+"label": "Texto del boton 1"
+},
+{
+"type": "text",
+"id": "img_path_1",
+"label": "link de la imagen 1"
+},
+{
+"type": "text",
+"id": "title_2",
+"label": "Titulo seccion 2"
+},
+{
+"type": "textarea",
+"id": "paragraph_2",
+"label": "texto 2"
+},
+{
+"type": "text",
+"id": "link_2",
+"label": "Link 2"
+},
+{
+"type": "text",
+"id": "button_2",
+"label": "Texto del boton 2"
+},
+{
+"type": "text",
+"id": "img_path_2",
+"label": "link de la imagen 2"
+},
+{
+"type": "text",
+"id": "title_3",
+"label": "Titulo seccion 3"
+},
+{
+"type": "textarea",
+"id": "paragraph_3",
+"label": "texto 3"
+},
+{
+"type": "text",
+"id": "link_3",
+"label": "Link 3"
+},
+{
+"type": "text",
+"id": "button_3",
+"label": "Texto del boton 3"
+},
+{
+"type": "text",
+"id": "img_path_3",
+"label": "link de la imagen 3"
+},
+{
+"type": "text",
+"id": "title_4",
+"label": "Titulo seccion 4"
+},
+{
+"type": "textarea",
+"id": "paragraph_4",
+"label": "texto 4"
+},
+{
+"type": "text",
+"id": "link_4",
+"label": "Link 4"
+},
+{
+"type": "text",
+"id": "button_4",
+"label": "Texto del boton 4"
+},
+{
+"type": "text",
+"id": "img_path_4",
+"label": "link de la imagen 4"
+}
+],
+"presets": [
+{
+"name": "Slider text",
+"category": "Sections"
+}
+]
+}
+{% endschema %}

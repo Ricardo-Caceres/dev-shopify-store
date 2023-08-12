@@ -15,6 +15,9 @@ load({
   slideshow: (element) => onFirstIntersect(element, { rootMargin: '300px 0px' })
     .then(() => import(/* webpackChunkName: "slideshow" */ '../instances/SlideshowSection'))
     .then((module) => module.default),
+  sliderText: (element) => onFirstIntersect(element, { rootMargin: '300px 0px' })
+    .then(() => import(/* webpackChunkName: "slideshow" */ '../instances/SliderText'))
+    .then((module) => module.default),
   video: (element) => onFirstIntersect(element, { rootMargin: '300px 0px' })
     .then(() => import(/* webpackChunkName: "video" */ '../instances/Video'))
     .then((module) => module.default),
