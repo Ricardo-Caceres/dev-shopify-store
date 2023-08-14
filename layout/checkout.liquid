@@ -202,9 +202,10 @@
 
 {% if checkout %}
     <script type="text/javascript">
-      const categories = JSON.parse(sessionStorage.itemCategories);
-      const itemCategory3 = categories.map((item) => item.item_category3);
-      const itemCategory4 = categories.map((item) => item.item_category4);
+      const sessionItem = window.sessionStorage.getItem('itemCategories');
+      const categories = JSON.parse(sessionItem);
+      const itemCategory3 = categories?.map((item) => item.item_category3) || [];
+      const itemCategory4 = categories?.map((item) => item.item_category4) || [];
 
       var items = [];
       {% for item in checkout.line_items %}

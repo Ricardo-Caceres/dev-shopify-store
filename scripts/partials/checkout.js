@@ -162,9 +162,10 @@ if (Shopify.Checkout) {
 
     if ((isShowPage || isUpdatePage) && isPaymentStep) {
       if (theme.checkout.attributes.fulfillment_type === 'delivery' || theme.checkout.attributes.fulfillment_type === 'in_store_pickup') {
-        const categories = JSON.parse(sessionStorage.itemCategories);
-        const itemCategory3 = categories.map((item) => item.item_category3);
-        const itemCategory4 = categories.map((item) => item.item_category4);
+        const sessionItem = window.sessionStorage.getItem('itemCategories');
+        const categories = JSON.parse(sessionItem);
+        const itemCategory3 = categories?.map((item) => item.item_category3) || [];
+        const itemCategory4 = categories?.map((item) => item.item_category4) || [];
         const toNumber = theme.checkout.total_price / 100;
         const convertedPrice = toNumber.toFixed(2);
 
@@ -196,6 +197,13 @@ if (Shopify.Checkout) {
             items: lineItems,
           },
         });
+      }
+
+      if (theme.customer.default_address !== null) {
+        if (theme.customer.default_address.address1 !== undefined
+          && theme.customer.default_address.zip === undefined) {
+          theme.location.reload();
+        }
       }
 
       updateLinks();
