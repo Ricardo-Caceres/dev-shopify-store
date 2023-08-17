@@ -73,18 +73,20 @@
   }
 }
 
-.shop-by__icon {
-  background: #ffffff;
-  border-radius: 50%;
-  box-sizing: content-box;
-  display: inline-block;
-  fill: #000000;
-  height: 2rem;
-  margin: 0 0 0.6em;
-  padding: 0.5em;
-  text-decoration: none;
-  transition: transform 200ms;
-  width: 2rem;
+.slider-text {
+  .shop-by__icon {
+    background: #ffffff;
+    border-radius: 50%;
+    box-sizing: content-box;
+    display: inline-block;
+    fill: #000000;
+    height: 2rem;
+    margin: 0 0 0.6em;
+    padding: 0.5em;
+    text-decoration: none;
+    transition: transform 200ms;
+    width: 2rem;
+  }
 }
 
 .controls {

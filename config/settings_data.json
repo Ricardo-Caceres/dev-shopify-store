@@ -2443,11 +2443,38 @@
           "autoplay": true,
           "autoplay_speed": 4
         }
+      },
+      "426bb3ae-fb1b-46cb-a9db-89ee795022c4": {
+        "type": "slider-text",
+        "settings": {
+          "principal_title": "¿Por que comprar con nosotros?",
+          "title_1": "PRODUCTOS DE CALIDAD",
+          "paragraph_1": "Obtenido de los mejores proveedores en todo el mundo para ofrecer carne, mariscos y más de alta calidad...",
+          "link_1": "#",
+          "button_1": "LEER MAS >",
+          "img_path_1": "https:\/\/images.ctfassets.net\/odk340ad2lwh\/5Vpo8Kvrg1HRByeBN1PR6Q\/10a3d2df7f9fdc70c9c59f8ae4939cf2\/MicrosoftTeams-image__10_.png",
+          "title_2": "COMPRA A TU MANERA",
+          "paragraph_2": "Elija entre más de 500 productos.\nCompre en la tienda, recójalo gratis o recíbalo los 7 días de la semana.",
+          "link_2": "#",
+          "button_2": "ORDENA PRIMERA VEZ GRATIS >",
+          "img_path_2": "https:\/\/images.ctfassets.net\/odk340ad2lwh\/4UoFoH5MxcRVjBbfNyIrD5\/09f9231fa841a8c6901e307b00e8e97c\/Delivery_Time_icon_Orange_RGB.png",
+          "title_3": "TEMPERATURAS BAJAS. ALTOS ESTÁNDARES",
+          "paragraph_3": "Nuestra técnica única de congelación rápida mantiene los alimentos más frescos y por más tiempo.",
+          "link_3": "#",
+          "button_3": "COMO DESCONGELAR >",
+          "img_path_3": "https:\/\/images.ctfassets.net\/odk340ad2lwh\/7NA8yPZbGTbDQaGSUx5SV\/c5824ccfb32675c0241fcdd2988b1693\/Defrost_Orange_RGB.png",
+          "title_4": "INSPIRA TU PRÓXIMA COMIDA",
+          "paragraph_4": "Explore nuestras deliciosas recetas elaboradas por nuestro chef interno para ayudar a inspirar su próxima comida.",
+          "link_4": "#",
+          "button_4": "RECETAS >",
+          "img_path_4": "https:\/\/images.ctfassets.net\/odk340ad2lwh\/zrjfVteIoKQsxC88U7Zfj\/ac3d4f6e75b1c41cbcd6e9b477c5e473\/Chef_face.svg"
+        }
       }
     },
     "content_for_index": [
       "1635423521e5032c00",
       "1128a788-1109-4f50-8cc0-76aeb114619c",
+      "426bb3ae-fb1b-46cb-a9db-89ee795022c4",
       "16533227078f590990",
       "2adc6194-27c2-491f-a768-e0ba8135e59b",
       "65b24386-4d6e-46af-be39-3a261f368f57",

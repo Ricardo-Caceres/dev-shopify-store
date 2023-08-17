@@ -16,57 +16,19 @@ Objects Referenced:
 <!DOCTYPE html>
 <html class="js-noscript" lang="{{ request.locale.iso_code }}">
   <head>
-    <link
-      rel='preconnect dns-prefetch'
-      href='https://triplewhale-pixel.web.app/'
-      crossorigin />
-    <link
-      rel='preconnect dns-prefetch'
-      href='https://api.config-security.com/'
-      crossorigin />
+    <link rel='preconnect dns-prefetch' href='https://triplewhale-pixel.web.app/' crossorigin />
+    <link rel='preconnect dns-prefetch' href='https://api.config-security.com/' crossorigin />
     <script>
-      /* >> TriplePixel :: start*/
-      ~ function(W, H, A, L, E, _, B, N) {
-        function O(U, T, H, R) {
-          void 0 === R && (R =! 1),
-          H = new XMLHttpRequest,
-          H.open("GET", U, !0),
-          H.send(null),
-          H.onreadystatechange = function() {
-            4 === H.readyState && 200 === H.status
-              ? (
-                R = H.responseText,
-                U.includes(".txt")
-                  ? eval(R)
-                  : N[B] = R
-              )
-              : (299 < H.status || H.status < 200) && T && ! R && (R =! 0, O(U, T - 1))
-          }
-        }
-        if (N = window, ! N[H + "sn"]) {
-          N[H + "sn"] = 1;
-          try {
-            A.setItem(H, 1 + (0 | A.getItem(H) || 0)),
-            (E = JSON.parse(A.getItem(H + "U") || "[]")).push(location.href),
-            A.setItem(H + "U", JSON.stringify(E))
-          } catch (e) {}A.getItem('"!nC`') || (A = N, A[H] || (L = function() {
-            return Date.now().toString(36) + "_" + Math.random().toString(36)
-          },
-          E = A[H] = function(t, e) {
-            return W = L(),
-            (E._q = E._q || []).push([W, t, e]),
-            W
-          },
-          E.ch = W,
-          B = "configSecurityConfModel",
-          N[B] = 1,
-          O("//conf.config-security.com/model", 0),
-          O("//triplewhale-pixel.web.app/triplefw.txt?", 5)))
-        }
-      }("", "TriplePixel", localStorage);
-
-/* << TriplePixel :: end*/
+    /* >> TriplePixel :: start*/
+    ~function(W,H,A,L,E,_,B,N){function O(U,T,H,R){void 0===R&&(R=!1),H=new XMLHttpRequest,H.open("GET",U,!0),H.send(null),H.onreadystatechange=function(){4===H.readyState&&200===H.status?(R=H.responseText,U.includes(".txt")?eval(R):N[B]=R):(299<H.status||H.status<200)&&T&&!R&&(R=!0,O(U,T-1))}}if(N=window,!N[H+"sn"]){N[H+"sn"]=1;try{A.setItem(H,1+(0|A.getItem(H)||0)),(E=JSON.parse(A.getItem(H+"U")||"[]")).push(location.href),A.setItem(H+"U",JSON.stringify(E))}catch(e){}A.getItem('"!nC`')||(A=N,A[H]||(L=function(){return Date.now().toString(36)+"_"+Math.random().toString(36)},E=A[H]=function(t,e){return W=L(),(E._q=E._q||[]).push([W,t,e]),W},E.ch=W,B="configSecurityConfModel",N[B]=1,O("//conf.config-security.com/model",0),O("//triplewhale-pixel.web.app/triplefw.txt?",5)))}}("","TriplePixel",localStorage);
+    /* << TriplePixel :: end*/
     </script>
+
+    <script src="//rum-static.pingdom.net/pa-64b0baa2c1d6cb00120001fe.js" async></script>
+    <script type="text/javascript">
+      window.heap=window.heap||[],heap.load=function(e,t){window.heap.appid=e,window.heap.config=t=t||{};var r=document.createElement("script");r.type="text/javascript",r.async=!0,r.src="https://cdn.heapanalytics.com/js/heap-"+e+".js";var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(r,a);for(var n=function(e){return function(){heap.push([e].concat(Array.prototype.slice.call(arguments,0)))}},p=["addEventProperties","addUserProperties","clearEventProperties","identify","resetIdentity","removeEventProperty","setEventProperties","track","unsetEventProperty"],o=0;o<p.length;o++)heap[p[o]]=n(p[o])};
+      heap.load("1229980333");
+    </script>  
 
     <!-- Google Tag Manager -->
     <script>
