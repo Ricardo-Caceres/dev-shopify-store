@@ -1008,7 +1008,7 @@
       "compare_at_price": "Comparar en",
       "regular_price": "Precio regular",
       "in_stock": "En stock",
-      "find_similar_products": "Encontrar productos similares",
+      "find_similar_products": "Ver otras opciones",
       "sold_out": "Agotado",
       "not_served": "Cambiar el código postal para comprar",
       "available": "Disponible",
@@ -1272,7 +1272,7 @@
         "unfulfilled_items_description": "Comuníquese con el servicio de atención al cliente si necesita ayuda con su pedido."
       },
       "payment_gateway": {
-        "cash_on_delivery_label": "Pago en efectivo \/ Vales de despensa electrónicos (pago a la entrega, una vez seleccionada esta forma de pago no es posible hacer cambios ni combinaciones)"
+        "cash_on_delivery_label": "VALES DE DESPENSA, TARJETA DE CRÉDITO Y DÉBITO (PAGO A LA ENTREGA, UNA VEZ SELECCIONADA ESTA FORMA DE PAGO NO ES POSIBLE HACER CAMBIOS NI COMBINACIONES)"
       }
     }
   },

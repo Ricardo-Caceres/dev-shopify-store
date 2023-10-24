@@ -33,7 +33,7 @@ assign recipes_title = 'products.product.accordion.recipes_title' | t
   {%- assign tags = product.tags -%}
   {%- assign badge_amount = 0 -%}
   {%- unless tags == blank -%}
-    <div class="product-badges">
+    <div class="product-badges" id="video">
       {%- for block in section.blocks -%}
         {%- liquid
         assign badge_title = block.settings.name
@@ -165,7 +165,7 @@ assign recipes_title = 'products.product.accordion.recipes_title' | t
 
 
 {% if product.description %}
-  {%- render 'product__accordion-item', accordion_title: description_title, accordion_content: description_content, accordion_class: 'accordion_description', accordion_ref: 'accordion_description' -%}
+  {%- render 'product__accordion-item', accordion_title: description_title, accordion_content: description_content, accordion_class: 'accordion_description active', accordion_ref: 'accordion_description' -%}
 {% endif %}
 
 {% if variable_weight == true %}

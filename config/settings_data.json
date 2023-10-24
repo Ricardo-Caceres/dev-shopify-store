@@ -1025,9 +1025,9 @@
             "type": "slide",
             "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/desk_1409x425alitas_3_ago.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408alitas_3_ago.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425alitas_3_ago.jpg",
+              "background_image": "shopify:\/\/shop_images\/desk_1409x425ALITAS_b0150b6b-45db-4cac-91e3-02673ee05d68.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408ALITAS_8aa3364c-34bf-4a75-bd65-75a33a72fd02.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425ALITAS_b61e0fc9-5904-4dfc-89c1-a95972cb16d0.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1100,6 +1100,45 @@
               "button_icon": "none"
             }
           },
+          "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/deskseptiembre_m.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/tabletseptiembre_m.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/movilseptiembre_m.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/platillos-listos-mexicanos",
+              "button_color": "#3d3935",
+              "button_color_mb": "",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
           "61782a08-261c-4ad0-89be-1f49a6034981": {
             "type": "slide",
             "settings": {
@@ -1139,51 +1178,12 @@
               "button_icon": "none"
             }
           },
-          "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5": {
-            "type": "slide",
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/desk_1409x425picana_8b991075-ddef-4e4a-b328-e8ee07a24c1d.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408picana_bcaacedf-f8a8-4266-9855-d4fbb7c5e2d7.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425picana_70939709-1c34-44b2-8009-ecfff82b9539.jpg",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 0,
-              "horizontal_alignment_mb": 0,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "subtitle",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "paragraph",
-              "button_text": "Comprar",
-              "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/picanas",
-              "button_color": "#3d3935",
-              "button_color_mb": "",
-              "button_bg_color": "#ffffff",
-              "button_bg_color_mb": "#ffffff",
-              "button_style": "custom",
-              "button_icon": "none"
-            }
-          },
           "29a4fb88-a3a5-41fa-b9c5-b13a450041f3": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/desk_1409x425KITS_VERANO.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408KITS_VERANO.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425KITS_VERANO_5f5e408d-ea79-4891-9fca-bc95590344fb.jpg",
+              "background_image": "shopify:\/\/shop_images\/desk_1409x425regalo_7ea4e569-ba00-479a-b895-2cf6935039f3.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408regalo.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425regalo_0df5e389-253b-4476-a476-3d795b7a1207.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1208,7 +1208,7 @@
               "paragraph_style": "paragraph",
               "button_text": "COMPRAR",
               "button_text_mb": "COMPRAR",
-              "button_link": "shopify:\/\/collections\/combos",
+              "button_link": "shopify:\/\/collections\/dia-a-dia-res-pollo-pescado-cerdo",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "#ffffff",
@@ -1219,10 +1219,11 @@
           },
           "14091f1e-5014-4eeb-b886-f27b78222107": {
             "type": "slide",
+            "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Cortes_Julio_Desk.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/Banner_Cortes_Julio_App.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Cortes_Julio_Movil.jpg",
+              "background_image": "shopify:\/\/shop_images\/desk_1409x425regreso_a_cl_a8cf2100-ebd5-4e2d-871e-52bc3cf4bea9.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408regreso_a_cl_444efcd7-4201-4026-88f6-141077a9cd06.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425regreso_a_cl_f4725a02-977f-425a-96e6-df7c4f123c07.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1247,7 +1248,7 @@
               "paragraph_style": "paragraph",
               "button_text": "COMPRAR",
               "button_text_mb": "COMPRAR",
-              "button_link": "shopify:\/\/collections\/grandes-cortes-para-un-gran-asado",
+              "button_link": "shopify:\/\/collections\/regreso-a-clases",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "#ffffff",
@@ -1258,11 +1259,10 @@
           },
           "63875a1f-068e-4143-9c23-c22886144921": {
             "type": "slide",
-            "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/desk_1409x425dia_alitas_888bfd44-110b-4c1c-8b0d-bbb493653d4d.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408dia_alitas_ff25d7fd-e0d2-4b53-8dde-963ebaa6c77f.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425dia_alitas_c41c9ea1-7879-4dc9-805f-3444935f348b.jpg",
+              "background_image": "shopify:\/\/shop_images\/desk_1409x425carnita_asad.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408carnita_asad.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425carnita_asad.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1287,7 +1287,7 @@
               "paragraph_style": "paragraph",
               "button_text": "COMPRAR",
               "button_text_mb": "COMPRAR",
-              "button_link": "shopify:\/\/collections\/dia-internacional-de-las-alitas",
+              "button_link": "shopify:\/\/collections\/todo-para-tu-asado-al-mejor-precio",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "#ffffff",
@@ -1300,8 +1300,8 @@
         "block_order": [
           "fb5321e0-f371-40e1-bbb4-a0f990a99cb8",
           "35c1acb7-6441-42dc-b896-75ac751ceb67",
-          "61782a08-261c-4ad0-89be-1f49a6034981",
           "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5",
+          "61782a08-261c-4ad0-89be-1f49a6034981",
           "29a4fb88-a3a5-41fa-b9c5-b13a450041f3",
           "14091f1e-5014-4eeb-b886-f27b78222107",
           "63875a1f-068e-4143-9c23-c22886144921"
@@ -2105,6 +2105,7 @@
         "blocks": {
           "07f59159-1f01-40df-9959-773ddf8cf414": {
             "type": "slide",
+            "disabled": true,
             "settings": {
               "background_image": "shopify:\/\/shop_images\/desk_1409x425chiles_ed7f9e0a-bd15-4797-9a83-b9625b2d5315.jpg",
               "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408chiles_5f85e20d-4977-465f-8417-482ee837fcdd.jpg",
@@ -2227,6 +2228,7 @@
           "0764c563-c3e8-43c0-8765-25fee9e4c63d",
           "455302f9-2e1a-4d1f-87ac-9fb86eb92618"
         ],
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "background_size": "custom",
@@ -2313,6 +2315,7 @@
           "2b93d0ce-6acc-44a7-8f20-164fc89b3ff3",
           "24f8f9f3-f586-489b-b982-0c24f2c06a0a"
         ],
+        "disabled": true,
         "settings": {
         }
       },
@@ -2447,27 +2450,27 @@
       "426bb3ae-fb1b-46cb-a9db-89ee795022c4": {
         "type": "slider-text",
         "settings": {
-          "principal_title": "¿Por que comprar con nosotros?",
+          "principal_title": "¿Por qué comprar con nosotros?",
           "title_1": "PRODUCTOS DE CALIDAD",
-          "paragraph_1": "Obtenido de los mejores proveedores en todo el mundo para ofrecer carne, mariscos y más de alta calidad...",
+          "paragraph_1": "Trabajamos con los mejores proveedores en todo el mundo para ofrecerte productos con la mejor calidad.",
           "link_1": "#",
           "button_1": "LEER MAS >",
-          "img_path_1": "https:\/\/images.ctfassets.net\/odk340ad2lwh\/5Vpo8Kvrg1HRByeBN1PR6Q\/10a3d2df7f9fdc70c9c59f8ae4939cf2\/MicrosoftTeams-image__10_.png",
+          "img_path_1": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Frame_1.png?v=1692315211",
           "title_2": "COMPRA A TU MANERA",
-          "paragraph_2": "Elija entre más de 500 productos.\nCompre en la tienda, recójalo gratis o recíbalo los 7 días de la semana.",
+          "paragraph_2": "Elige entre más de 500 productos. Compra en tienda o en línea, programa tu entrega o recoge en tienda.",
           "link_2": "#",
           "button_2": "ORDENA PRIMERA VEZ GRATIS >",
-          "img_path_2": "https:\/\/images.ctfassets.net\/odk340ad2lwh\/4UoFoH5MxcRVjBbfNyIrD5\/09f9231fa841a8c6901e307b00e8e97c\/Delivery_Time_icon_Orange_RGB.png",
+          "img_path_2": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Frame_2.png?v=1692315211",
           "title_3": "TEMPERATURAS BAJAS. ALTOS ESTÁNDARES",
           "paragraph_3": "Nuestra técnica única de congelación rápida mantiene los alimentos más frescos y por más tiempo.",
           "link_3": "#",
           "button_3": "COMO DESCONGELAR >",
-          "img_path_3": "https:\/\/images.ctfassets.net\/odk340ad2lwh\/7NA8yPZbGTbDQaGSUx5SV\/c5824ccfb32675c0241fcdd2988b1693\/Defrost_Orange_RGB.png",
+          "img_path_3": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Frame_3.png?v=1692315211",
           "title_4": "INSPIRA TU PRÓXIMA COMIDA",
-          "paragraph_4": "Explore nuestras deliciosas recetas elaboradas por nuestro chef interno para ayudar a inspirar su próxima comida.",
+          "paragraph_4": "Explora nuestras deliciosas recetas elaboradas por nuestro Chef para ayudarte a inspirar tu próxima comida.",
           "link_4": "#",
           "button_4": "RECETAS >",
-          "img_path_4": "https:\/\/images.ctfassets.net\/odk340ad2lwh\/zrjfVteIoKQsxC88U7Zfj\/ac3d4f6e75b1c41cbcd6e9b477c5e473\/Chef_face.svg"
+          "img_path_4": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Frame_4.png?v=1692315211"
         }
       }
     },
@@ -2485,12 +2488,6 @@
       "98830085-3400-440b-8dda-384e716f583c"
     ],
     "blocks": {
-      "3028377511947527390": {
-        "type": "shopify:\/\/apps\/indigitall-push\/blocks\/indigitall-web-push\/6c93b697-db87-48d2-a442-ddf74785b6ed",
-        "disabled": false,
-        "settings": {
-        }
-      },
       "12657775114333427046": {
         "type": "shopify:\/\/apps\/essential-countdown-timer-bar\/blocks\/app_embed\/722378e8-5a70-4eae-aa89-9e44e8e9f6de",
         "disabled": false,

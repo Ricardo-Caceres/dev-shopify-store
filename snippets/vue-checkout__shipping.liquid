@@ -74,7 +74,7 @@
                   :id="'ShippingEmail'"
                   :label="'Correo electrónico'"
                   :validation="$v.shippingAddress.email"
-                  :messages="{ format: 'Email is not valid' }"
+                  :messages="{ format: 'El correo electrónico no es válido' }"
                   v-model.trim.lazy="$v.shippingAddress.email.$model"
                 />
                 <form-input
@@ -94,7 +94,7 @@
                   :id="'ShippingPhone'"
                   :label="'Número telefónico'"
                   :validation="$v.shippingAddress.phone"
-                  :messages="{ format: 'Phone is not valid' }"
+                  :messages="{ format: 'El número telefónico no es válido' }"
                   :maxlength="14"
                   v-model.trim.lazy="$v.shippingAddress.phone.$model"
                 />
@@ -108,7 +108,6 @@
             <span v-text="method.addressLink"></span>
           </template>
           <template #fulfillment-time>
-            <div class="spinner" v-if="loading"></div>
             <window-picker
               :windows="windows"
               v-model="selectedWindow"

@@ -12,10 +12,6 @@
   </script>
 
   <script src="//rum-static.pingdom.net/pa-64b0baa2c1d6cb00120001fe.js" async></script>
-  <script type="text/javascript">
-    window.heap=window.heap||[],heap.load=function(e,t){window.heap.appid=e,window.heap.config=t=t||{};var r=document.createElement("script");r.type="text/javascript",r.async=!0,r.src="https://cdn.heapanalytics.com/js/heap-"+e+".js";var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(r,a);for(var n=function(e){return function(){heap.push([e].concat(Array.prototype.slice.call(arguments,0)))}},p=["addEventProperties","addUserProperties","clearEventProperties","identify","resetIdentity","removeEventProperty","setEventProperties","track","unsetEventProperty"],o=0;o<p.length;o++)heap[p[o]]=n(p[o])};
-    heap.load("1229980333");
-  </script>  
 
   <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -27,6 +23,9 @@
 
   <!-- Facebook verification -->
   <meta name="facebook-domain-verification" content="jgrzrthdoltafrnv2ot2jit4w5v55m" />
+
+  <!-- Google verification -->
+  <meta name="google-site-verification" content="LQBnrUDNMxNfy-pb85lUcJja5BLZEcCP_KbEDnNFQYE" />
 
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="{{ settings.theme_color }}">
@@ -139,6 +138,9 @@
             </div>
           </aside>
         {%- endunless -%}
+        <div class="checkout-loading">
+          <div class="spinner checkout-loading__spinner"></div>
+        </div>
       </div>
       {% unless checkout %}
         <modal
@@ -154,6 +156,7 @@
           {%- render 'vue-checkout__delivery-problem' -%}
         </delivery-problems>
       {% endunless %}
+
     </div>
 
     {{ tracking_code }}
@@ -325,6 +328,10 @@
     header_button.style.color = '#fff';
     header_button.style.textDecoration = 'none';
   }
+  </script>
+
+  <script>
+      window.checkoutIsLoading = false;
   </script>
 
 </body>

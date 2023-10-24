@@ -1,23 +1,37 @@
 <div class="quick-add">
   <template v-if="!quantityInCart">
-    <a v-if="product.is_membership"
-      :href="membershipPageUrl"
-      class="action action--info quick-add__lm"
-      >
-        {{ 'products.product.membership_button' | t }}
+    <a v-if="product.is_membership" :href="membershipPageUrl" class="action action--info quick-add__lm">
+      {{ 'products.product.membership_button' | t }}
     </a>
-    <button v-else-if="!inStock && isServed" class="action action--secondary quick-add__atc--secondary" @click.prevent="showOOSRecommendations" :aria-label="`{{ 'products.product.find_similar_to' | t }} ${product.title}`">
-      <span>{{ 'products.product.find_similar_products' | t }}</span>
+    <button v-else-if="!inStock && isServed" class="action action--secondary quick-add__atc--secondary"
+      @click.prevent="showOOSRecommendations"
+      :aria-label="`{{ 'products.product.find_similar_to' | t }} ${product.title}`">
+      <span>
+        <span style="padding-right: 2px;">
+          <svg width="18" height="18" viewBox="0 0 11 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M2.31234 2.30843H10.275L9.19163 6.1001H2.89568M9.7333 8.26677H3.2333L2.14996 1.2251H0.524963M3.77496 10.4334C3.77496 10.7326 3.53245 10.9751 3.2333 10.9751C2.93415 10.9751 2.69163 10.7326 2.69163 10.4334C2.69163 10.1343 2.93415 9.89177 3.2333 9.89177C3.53245 9.89177 3.77496 10.1343 3.77496 10.4334ZM9.7333 10.4334C9.7333 10.7326 9.49079 10.9751 9.19163 10.9751C8.89247 10.9751 8.64996 10.7326 8.64996 10.4334C8.64996 10.1343 8.89247 9.89177 9.19163 9.89177C9.49079 9.89177 9.7333 10.1343 9.7333 10.4334Z"
+              stroke="white" stroke-width="0.787879" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        {{ 'products.product.find_similar_products' | t }}
+      </span>
     </button>
     <button v-else class="quick-add__atc" @click="addToCart" :disabled="!isServed">
-      <span v-if="inStock && isServed">{{ 'products.product.add_to_cart' | t }}</span>
+      <span v-if="inStock && isServed">
+        <span style="padding-right: 2px;">
+          <svg width="18" height="18" viewBox="0 0 11 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M2.31234 2.30843H10.275L9.19163 6.1001H2.89568M9.7333 8.26677H3.2333L2.14996 1.2251H0.524963M3.77496 10.4334C3.77496 10.7326 3.53245 10.9751 3.2333 10.9751C2.93415 10.9751 2.69163 10.7326 2.69163 10.4334C2.69163 10.1343 2.93415 9.89177 3.2333 9.89177C3.53245 9.89177 3.77496 10.1343 3.77496 10.4334ZM9.7333 10.4334C9.7333 10.7326 9.49079 10.9751 9.19163 10.9751C8.89247 10.9751 8.64996 10.7326 8.64996 10.4334C8.64996 10.1343 8.89247 9.89177 9.19163 9.89177C9.49079 9.89177 9.7333 10.1343 9.7333 10.4334Z"
+              stroke="white" stroke-width="0.787879" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        {{ 'products.product.add_to_cart' | t }}
+      </span>
       <span v-else-if="!isServed">{{ 'products.product.not_served' | t }}</span>
     </button>
   </template>
-  <quantity-selector v-else
-    :value="quantityInCart"
-    @input="updateQuantity"
-    :max-quantity="maxQuantity"
+  <quantity-selector v-else :value="quantityInCart" @input="updateQuantity" :max-quantity="maxQuantity"
     :themes="['new']">
   </quantity-selector>
 </div>

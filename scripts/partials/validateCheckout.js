@@ -1,4 +1,3 @@
-import Bugsnag from '@bugsnag/js';
 import InventoryRepository from '../objects/Inventory/Repository';
 import { shiftTime } from '../utilities/shiftTime';
 
@@ -49,15 +48,7 @@ const validateCheckout = (event) => {
   // Check if the window has expired
   if (currentTime > expirationTime) {
     // eslint-disable-next-line no-alert
-    alert('The selected delivery window has expired');
-
-    Bugsnag.notify(new Error('Checkout Validation Failed, Window Expired'), (bugsnagEvent) => {
-      bugsnagEvent.severity = 'warning';
-      bugsnagEvent.addMetadata('checkout', {
-        checkout: window.theme.checkout,
-      });
-    });
-
+    alert('La ventana de entrega seleccionada ha expirado');
     window.location.href = customCheckoutUrl;
     return;
   }
@@ -67,14 +58,6 @@ const validateCheckout = (event) => {
     const requestTip = new CustomEvent('request-tip');
     document.dispatchEvent(requestTip);
 
-    Bugsnag.notify(new Error('Checkout Validation Failed, No tip selected'), (bugsnagEvent) => {
-      bugsnagEvent.severity = 'warning';
-      bugsnagEvent.addMetadata('checkout', {
-        checkout: window.theme.checkout,
-        last_checkout: window.sessionStorage.getItem('last_tip_checkout'),
-      });
-    });
-
     return;
   }
 
@@ -82,14 +65,7 @@ const validateCheckout = (event) => {
   checkStoreInventory(storeId, lineItems).then((problems) => {
     if (problems.length) {
       // eslint-disable-next-line no-alert
-      alert('There are products out of stock');
-
-      Bugsnag.notify(new Error('Checkout Validation Failed, Items Out of stock'), (bugsnagEvent) => {
-        bugsnagEvent.severity = 'warning';
-        bugsnagEvent.addMetadata('checkout', {
-          checkout: window.theme.checkout,
-        });
-      });
+      alert('Hay productos agotados');
 
       window.location.href = customCheckoutUrl;
       return;
@@ -105,7 +81,7 @@ const validateCheckout = (event) => {
     }
   }, () => {
     // eslint-disable-next-line no-alert
-    alert('Failed to validate product inventory');
+    alert('No se pudo validar el inventario de productos');
   });
 };
 

@@ -1,4 +1,3 @@
-import Bugsnag from '@bugsnag/js';
 import loadScript from './loadScript';
 
 const scripts = {
@@ -36,12 +35,9 @@ const viewedItem = (data) => {
   sendKlaviyoAnalytics(['trackViewedItem', data]);
 };
 
+// eslint-disable-next-line no-unused-vars
 const logError = (message, error) => {
-  Bugsnag.notify(new Error(message), (event) => {
-    event.addMetadata('error', {
-      error,
-    });
-  });
+
 };
 
 const initForm = (formId, params = {}) => getScript('subscribe').then(() => {

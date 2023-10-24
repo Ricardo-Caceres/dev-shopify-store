@@ -1,7 +1,7 @@
 import Vue from 'vue';
 import VueI18n from 'vue-i18n';
-import Bugsnag from '@bugsnag/js';
-import BugsnagPluginVue from '@bugsnag/plugin-vue';
+// import Bugsnag from '@bugsnag/js';
+// import BugsnagPluginVue from '@bugsnag/plugin-vue';
 import MQ from 'vue-match-media/src';
 import { formatMoney } from '@shopify/theme-currency';
 import { bindTrigger } from '../partials/customTriggers';
@@ -12,20 +12,21 @@ import imgUrl from './imgUrl';
 import ResponsiveImage from '../components/ResponsiveImage';
 
 /** @constant {object?} customer - Customer data */
+// eslint-disable-next-line no-unused-vars
 const { customer } = window.theme;
 
-Bugsnag.start({
-  apiKey: '6005c33459475f7e81c4157c78874137',
-  appType: window.localStorage.getItem('custom_view') === 'applabb' ? 'mobile' : 'theme',
-  plugins: [new BugsnagPluginVue()],
-  releaseStage: process.env.NODE_ENV,
-});
+// Bugsnag.start({
+//   apiKey: '6005c33459475f7e81c4157c78874137',
+//   appType: window.localStorage.getItem('custom_view') === 'applabb' ? 'mobile' : 'theme',
+//   plugins: [new BugsnagPluginVue()],
+//   releaseStage: process.env.NODE_ENV,
+// });
 
-if (customer) {
-  Bugsnag.setUser(customer.id, customer.email, `${customer.first_name} ${customer.last_name}`);
-}
+// if (customer) {
+//   Bugsnag.setUser(customer.id, customer.email, `${customer.first_name} ${customer.last_name}`);
+// }
 
-Bugsnag.getPlugin('vue').installVueErrorHandler(Vue);
+// Bugsnag.getPlugin('vue').installVueErrorHandler(Vue);
 
 /**
  * @constant {string} messages - Locale strings

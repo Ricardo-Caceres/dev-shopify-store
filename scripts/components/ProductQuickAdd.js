@@ -5,10 +5,7 @@ import createLineItemProperties from '../utilities/productLineItemProperties';
 import { oosSearchFactory as searchFactory } from '../objects/Search/Factory';
 import OpenModalAddToCart from '../mixins/OpenModalAddToCart';
 
-import {
-  DEFAULT_ZIP_CODE,
-  MEMBERSHIP_PAGE_URL,
-} from '../objects/Constants';
+import { DEFAULT_ZIP_CODE, MEMBERSHIP_PAGE_URL } from '../objects/Constants';
 
 import '../../styles/components/_quick-add.scss';
 
@@ -92,7 +89,9 @@ export default {
     },
   },
   created() {
-    CartRepository.getCart().then((cart) => { this.cart = cart; });
+    CartRepository.getCart().then((cart) => {
+      this.cart = cart;
+    });
   },
   methods: {
     /**
@@ -108,37 +107,33 @@ export default {
         const getURL = window.location.href;
         const indexVal = this.cart.items.map((item, i) => i);
         const [indexPosition] = indexVal.slice(-1);
-        const toNumber = this.lineItem.final_price / 100;
-        const convertedPrice = toNumber.toFixed(2);
 
-        window.dataLayer.push({
-          event: 'select_item_wf',
+        const notification = {
+          event: 'add_to_cart_wf',
           ecommerce: {
-            item_list_name: '',
-            items: [
-              {
-                item_id: this.lineItem.sku,
-                item_name: this.lineItem.product_title,
-                affiliation: 'Wild Fork Web',
-                currency: 'MXN',
-                discount: this.lineItem?.discount_allocations[0],
-                index: indexPosition,
-                item_brand: 'Wild Fork',
-                item_category: this.product.tags[0].replace('class__', ''),
-                item_category2: this.product.subtitle,
-                item_category3: this.product.reviews_average,
-                item_category4: this.product.reviews_count,
-                item_category5: '',
-                item_list_id: '',
-                item_list_name: '',
-                item_variant: this.lineItem.product_weight,
-                location_id: getURL,
-                price: convertedPrice,
-                quantity: this.lineItem.quantity,
-              },
-            ],
+            currency: 'MXN',
+            value: (this.lineItem.original_price / 100).toFixed(2),
+            item: {
+              item_id: this.lineItem.sku,
+              item_name: this.lineItem.product_title,
+              affiliation: 'Wild Fork Web',
+              currency: 'MXN',
+              discount: this.lineItem.discount_allocations[0] || null,
+              index: indexPosition,
+              item_brand: 'Wild Fork',
+              item_category: this.lineItem.product_type,
+              item_category2: this.product.subtitle,
+              item_category3: this.product.reviews_average,
+              item_category4: this.product.reviews_count,
+              item_list_name: getURL,
+              item_variant: this.lineItem.product_weight,
+              price: (this.lineItem.original_price / 100).toFixed(2),
+              quantity: this.lineItem.quantity,
+            },
           },
-        });
+        };
+
+        window.dataLayer.push(notification);
       }
       CartRepository.change({
         id: `${this.variant.id}`,
@@ -156,11 +151,13 @@ export default {
       if (this.customer.location === DEFAULT_ZIP_CODE) {
         this.openTradeAreaModal();
       } else {
-        CartRepository.addItems([{
-          id: this.variant.id,
-          quantity: 1,
-          properties: this.properties,
-        }]).then(([lineItem]) => {
+        CartRepository.addItems([
+          {
+            id: this.variant.id,
+            quantity: 1,
+            properties: this.properties,
+          },
+        ]).then(([lineItem]) => {
           this.$emit('product-added');
           CartRepository.getCart().then((cart) => {
             const toastEvent = new CustomEvent('toast-success', {
@@ -191,7 +188,8 @@ export default {
                     item_variant: cart.items[0].product_weight,
                     price: (cart.items[0].original_price / 100).toFixed(2),
                     quantity: cart.items[0].quantity,
-                  }],
+                  },
+                ],
               },
             };
 
@@ -202,12 +200,11 @@ export default {
       }
     },
     showOOSRecommendations() {
-      searchFactory.load({}, this.searchParams)
-        .then(({ results }) => {
-          const detail = { results };
-          const getOOSRecommendations = new CustomEvent('get-oos-recommendations', { detail });
-          window.dispatchEvent(getOOSRecommendations);
-        });
+      searchFactory.load({}, this.searchParams).then(({ results }) => {
+        const detail = { results };
+        const getOOSRecommendations = new CustomEvent('get-oos-recommendations', { detail });
+        window.dispatchEvent(getOOSRecommendations);
+      });
     },
   },
 };

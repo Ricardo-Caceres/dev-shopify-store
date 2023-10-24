@@ -1,5 +1,4 @@
 import axios from 'axios';
-import Bugsnag from '@bugsnag/js';
 import { checkoutWindowsFactory as checkoutFactory } from './Factory';
 import mapLineItems from '../../utilities/mapLineItems';
 import { shiftTime } from '../../utilities/shiftTime';
@@ -49,7 +48,7 @@ const isExpiredWindow = () => {
  *
  * @returns {Promise.<URL>} Checkout payment URL
  */
-const getPaymentUrl = () => {
+const getPaymentUrl = async () => {
   const {
     attributes,
     email,
@@ -82,13 +81,8 @@ const getPaymentUrl = () => {
     lineItems: mapLineItems(lineItems),
     shippingAddress,
   };
-
-  Bugsnag.leaveBreadcrumb('Requesting Checkout', {
-    params,
-  }, 'request');
-
-  return axios.post('/apps/meat-me/checkout', params)
-    .then(({ data: { checkout_url: checkoutUrl } }) => new URL(checkoutUrl));
+  const { data: { checkout_url: checkoutUrl } } = await axios.post('/apps/meat-me/checkout', params);
+  return new URL(checkoutUrl);
 };
 
 /**

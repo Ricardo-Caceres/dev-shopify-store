@@ -189,11 +189,22 @@
 .favorites-btn {
   display: flex;
   cursor: pointer;
+  color: #e04826;
   height: 2.75rem;
   width: 2.75rem;
-  background: linear-gradient(180deg, darken($color-secondary, 5%), $color-secondary 10.42%, darken($color-secondary, 10%) 97.4%);
-  border-radius: 4px;
-  border: 1px solid lighten($color-tertiary, 10%);
+  background: #ffffff;
+  border-radius: 21px;
+  border: 2px solid #e04826;
+
+  &:hover {
+    background: #e04826;
+
+    svg {
+      max-height: 1.125rem;
+      max-width: 1.125rem;
+      fill: #ffffff;
+    }
+  }
 
   &__icon {
     height: 1.125rem;
@@ -202,11 +213,12 @@
     svg {
       max-height: 1.125rem;
       max-width: 1.125rem;
+      fill: #e04826;
     }
 
     &.favorite--is-favorite {
       svg {
-        fill: $color-quaternary;
+        fill: #e04826;
       }
     }
   }

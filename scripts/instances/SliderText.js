@@ -33,6 +33,8 @@ export default {
     TinySlider,
   },
   data() {
+    setTimeout(console.log('test'), 3000);
+
     return {
       sliderSettings,
     };

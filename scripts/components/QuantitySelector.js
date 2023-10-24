@@ -35,7 +35,7 @@ export default {
         return this.value;
       },
       set(value) {
-        const coercedValue = Math.max(0, Math.min(value, this.maxQuantity));
+        const coercedValue = Math.floor(Math.max(0, Math.min(value, this.maxQuantity)));
         this.hitMaxQuantity = value > coercedValue;
         this.$emit('input', coercedValue);
       },

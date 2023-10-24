@@ -1,4 +1,3 @@
-import Bugsnag from '@bugsnag/js';
 import CheckoutCustomer from '../components/CheckoutCustomer';
 import CheckoutInventory from '../components/CheckoutInventory';
 import CheckoutItems from '../components/CheckoutItems';
@@ -201,9 +200,6 @@ export default {
 
     this.stepIndex = this.steps.findIndex((step) => !step.completed);
     this.$on('go-to-step', (step) => this.onChangeStep(step));
-    Bugsnag.leaveBreadcrumb('Checkout Loaded', {
-      user_location: checkout.attributes.user_location,
-    }, 'log');
   },
   methods: {
     onChangeStep(step) {

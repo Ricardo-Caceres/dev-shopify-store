@@ -15,299 +15,295 @@ Objects Referenced:
 
 <!DOCTYPE html>
 <html class="js-noscript" lang="{{ request.locale.iso_code }}">
-  <head>
-    <link rel='preconnect dns-prefetch' href='https://triplewhale-pixel.web.app/' crossorigin />
-    <link rel='preconnect dns-prefetch' href='https://api.config-security.com/' crossorigin />
-    <script>
+
+<head>
+  <link rel='preconnect dns-prefetch' href='https://triplewhale-pixel.web.app/' crossorigin />
+  <link rel='preconnect dns-prefetch' href='https://api.config-security.com/' crossorigin />
+  <script>
     /* >> TriplePixel :: start*/
-    ~function(W,H,A,L,E,_,B,N){function O(U,T,H,R){void 0===R&&(R=!1),H=new XMLHttpRequest,H.open("GET",U,!0),H.send(null),H.onreadystatechange=function(){4===H.readyState&&200===H.status?(R=H.responseText,U.includes(".txt")?eval(R):N[B]=R):(299<H.status||H.status<200)&&T&&!R&&(R=!0,O(U,T-1))}}if(N=window,!N[H+"sn"]){N[H+"sn"]=1;try{A.setItem(H,1+(0|A.getItem(H)||0)),(E=JSON.parse(A.getItem(H+"U")||"[]")).push(location.href),A.setItem(H+"U",JSON.stringify(E))}catch(e){}A.getItem('"!nC`')||(A=N,A[H]||(L=function(){return Date.now().toString(36)+"_"+Math.random().toString(36)},E=A[H]=function(t,e){return W=L(),(E._q=E._q||[]).push([W,t,e]),W},E.ch=W,B="configSecurityConfModel",N[B]=1,O("//conf.config-security.com/model",0),O("//triplewhale-pixel.web.app/triplefw.txt?",5)))}}("","TriplePixel",localStorage);
+    ~function (W, H, A, L, E, _, B, N) { function O(U, T, H, R) { void 0 === R && (R = !1), H = new XMLHttpRequest, H.open("GET", U, !0), H.send(null), H.onreadystatechange = function () { 4 === H.readyState && 200 === H.status ? (R = H.responseText, U.includes(".txt") ? eval(R) : N[B] = R) : (299 < H.status || H.status < 200) && T && !R && (R = !0, O(U, T - 1)) } } if (N = window, !N[H + "sn"]) { N[H + "sn"] = 1; try { A.setItem(H, 1 + (0 | A.getItem(H) || 0)), (E = JSON.parse(A.getItem(H + "U") || "[]")).push(location.href), A.setItem(H + "U", JSON.stringify(E)) } catch (e) { } A.getItem('"!nC`') || (A = N, A[H] || (L = function () { return Date.now().toString(36) + "_" + Math.random().toString(36) }, E = A[H] = function (t, e) { return W = L(), (E._q = E._q || []).push([W, t, e]), W }, E.ch = W, B = "configSecurityConfModel", N[B] = 1, O("//conf.config-security.com/model", 0), O("//triplewhale-pixel.web.app/triplefw.txt?", 5))) } }("", "TriplePixel", localStorage);
     /* << TriplePixel :: end*/
-    </script>
+  </script>
 
-    <script src="//rum-static.pingdom.net/pa-64b0baa2c1d6cb00120001fe.js" async></script>
-    <script type="text/javascript">
-      window.heap=window.heap||[],heap.load=function(e,t){window.heap.appid=e,window.heap.config=t=t||{};var r=document.createElement("script");r.type="text/javascript",r.async=!0,r.src="https://cdn.heapanalytics.com/js/heap-"+e+".js";var a=document.getElementsByTagName("script")[0];a.parentNode.insertBefore(r,a);for(var n=function(e){return function(){heap.push([e].concat(Array.prototype.slice.call(arguments,0)))}},p=["addEventProperties","addUserProperties","clearEventProperties","identify","resetIdentity","removeEventProperty","setEventProperties","track","unsetEventProperty"],o=0;o<p.length;o++)heap[p[o]]=n(p[o])};
-      heap.load("1229980333");
-    </script>  
+  <script src="//rum-static.pingdom.net/pa-64b0baa2c1d6cb00120001fe.js" async></script>
 
-    <!-- Google Tag Manager -->
-    <script>
-      (function(w, d, s, l, i) {
-        w[l] = w[l] || [];
-        w[l].push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
-        var f = d.getElementsByTagName(s)[0],
-          j = d.createElement(s),
-          dl = l != 'dataLayer'
-            ? '&l=' + l
-            : '';
-        j.async = true;
-        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-        f.parentNode.insertBefore(j, f);
-      })(window, document, 'script', 'dataLayer', 'GTM-WRXN7DM');
-    </script>
-    <!-- End Google Tag Manager -->
+  <!-- Google Tag Manager -->
+  <script>
+    (function (w, d, s, l, i) {
+      w[l] = w[l] || [];
+      w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+      var f = d.getElementsByTagName(s)[0],
+        j = d.createElement(s),
+        dl = l != 'dataLayer'
+          ? '&l=' + l
+          : '';
+      j.async = true;
+      j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+      f.parentNode.insertBefore(j, f);
+    })(window, document, 'script', 'dataLayer', 'GTM-WRXN7DM');
+  </script>
+  <!-- End Google Tag Manager -->
 
-    <!-- Facebook verification -->
-    <meta name="facebook-domain-verification" content="jgrzrthdoltafrnv2ot2jit4w5v55m" />
+  <!-- Facebook verification -->
+  <meta name="facebook-domain-verification" content="jgrzrthdoltafrnv2ot2jit4w5v55m" />
 
-    {% render 'login__redirect' %}
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="{{ settings.theme_color }}">
-    <meta name="facebook-domain-verification" content="km8kryqniykgc3brwwt9lmg3jm281y" />
-    {% comment %} https://css-tricks.com/the-fastest-google-fonts/ {% endcomment %}
+  <!-- Google verification -->
+  <meta name="google-site-verification" content="LQBnrUDNMxNfy-pb85lUcJja5BLZEcCP_KbEDnNFQYE" />
 
-    {% render 'favicon' %}
-    {% render 'meta__seo' %}
-    {% render 'meta__social' %}
-    <script>
-      (function(queue, delay) {
-        window.addEventListener('load', () => {
-          queue.forEach((func) => setTimeout(func, delay))
-        })
-      })(window.asyncQueue =[], {{ settings.async_delay | json }});
-    </script>
-    {%- capture shopify_head -%}
-      {{ content_for_header }}{%- endcapture -%}
-    {%- liquid
-  assign shopify_head = shopify_head | replace: "window.addEventListener('load', asyncLoad, false);", "window.asyncQueue.push(asyncLoad);"
+  {% render 'login__redirect' %}
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.theme_color }}">
+  <meta name="facebook-domain-verification" content="km8kryqniykgc3brwwt9lmg3jm281y" />
+  {% comment %} https://css-tricks.com/the-fastest-google-fonts/ {% endcomment %}
+
+  {% render 'favicon' %}
+  {% render 'meta__seo' %}
+  {% render 'meta__social' %}
+  <script>
+    (function (queue, delay) {
+      window.addEventListener('load', () => {
+        queue.forEach((func) => setTimeout(func, delay))
+      })
+    })(window.asyncQueue = [], {{ settings.async_delay | json }});
+  </script>
+  {%- capture shopify_head -%}
+  {{ content_for_header }}{%- endcapture -%}
+  {%- liquid
+  assign shopify_head = shopify_head | replace: "window.addEventListener('load', asyncLoad, false);","window.asyncQueue.push(asyncLoad);"
   assign shopify_head = shopify_head | replace: "trekkie.load(", "window.trekkieLoad = trekkie.load.bind(trekkie,"
   echo shopify_head
   -%}
-    <script>
-      if (window.trekkieLoad) {
-        window.asyncQueue.push(window.trekkieLoad)
-      }
-    </script>
+  <script>
+    if (window.trekkieLoad) {
+      window.asyncQueue.push(window.trekkieLoad)
+    }
+  </script>
 
-    {%- render 'js_global' -%}
-    {%- render 'webpack-path' -%}
-    {%- render 'style-tags', layout: 'theme' -%}
-    <script>
-      document.documentElement.classList.remove('js-noscript');
-    </script>
+  {%- render 'js_global' -%}
+  {%- render 'webpack-path' -%}
+  {%- render 'style-tags', layout: 'theme' -%}
+  <script>
+    document.documentElement.classList.remove('js-noscript');
+  </script>
 
 
-    {% render 'shogun-head' %}
-    {% include 'bing_tag' %}
+  {% render 'shogun-head' %}
+  {% include 'bing_tag' %}
 
-  </head>
-  {%- liquid
+</head>
+{%- liquid
 assign body_classes = 'layout' | split: ' '
 if request.page_type != blank
-  assign body_classes = request.page_type | split: '/' | concat: body_classes
+assign body_classes = request.page_type | split: '/' | concat: body_classes
 else
-  assign path = request.path | remove_first: '/' | split: '/' | first
-  case path
-  when 'challenge'
-    assign body_classes = path | concat: body_classes
-  when 'policies'
-    assign body_classes = request.path | remove_first: '/' | split: '/' | concat: body_classes
-  endcase
+assign path = request.path | remove_first: '/' | split: '/' | first
+case path
+when 'challenge'
+assign body_classes = path | concat: body_classes
+when 'policies'
+assign body_classes = request.path | remove_first: '/' | split: '/' | concat: body_classes
+endcase
 endif
 if customer
-  assign body_classes = 'dismissed-announcement-bar' | concat: body_classes
+assign body_classes = 'dismissed-announcement-bar' | concat: body_classes
 endif
 -%}
-    <body class="{{ body_classes | reverse | join: ' layout--' }}">
-    <!-- Google Tag Manager (noscript) -->
-    <noscript>
-      <iframe
-        src="https://www.googletagmanager.com/ns.html?id=GTM-WRXN7DM"
-        height="0"
-        width="0"
-        style="display:none;visibility:hidden"></iframe>
-    </noscript>
-    <!-- End Google Tag Manager (noscript) -->
 
-    <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
-    <header
-      class="layout__header"
-      data-vue="header"
-      ref="header">
-      {% render 'header' %}
-    </header>
+<body class="{{ body_classes | reverse | join: ' layout--' }}">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript>
+    <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WRXN7DM" height="0" width="0"
+      style="display:none;visibility:hidden"></iframe>
+  </noscript>
+  <!-- End Google Tag Manager (noscript) -->
 
-    <main id="MainContent" class="layout__main">
-      {{ content_for_layout }}
-    </main>
-    <footer class="layout__footer">
-      {% render 'footer' %}
-    </footer>
-    {%- comment -%} Trade area modal {%- endcomment -%}
-    {% render 'trade_area' %}
+  <a class="skip-link" href="#MainContent">{{ 'general.accessibility.skip_to_content' | t }}</a>
+  <header class="layout__header" data-vue="header" ref="header">
+    {% render 'header' %}
+  </header>
 
-    {%- comment -%} Templates {%- endcomment -%}
-    {% render 'vue-modal' %}
-    {% render 'vue-delivery-amount' %}
-    {%- render 'vue-quantity-selector' -%}
-    {%- render 'script-tags', layout: 'theme' -%}
+  <main id="MainContent" class="layout__main">
+    {{ content_for_layout }}
+  </main>
+  <footer class="layout__footer">
+    {% render 'footer' %}
+  </footer>
+  {%- comment -%} Trade area modal {%- endcomment -%}
+  {% render 'trade_area' %}
 
-    <script>
-      window.cartItems = [];
-      document.addEventListener('click', (event) => {
-        if (event.target.classList.contains('cart-flyout__footer-button')) {
-          let cartItemsArr = [];
-          for (let i = 0; i < window.cartItems.items.length; i++) {
-            let item = window.cartItems.items[i];
-            let toNumber = item.final_price / 100;
-            let convertedPrice = toNumber.toFixed(2);
+  {%- comment -%} Templates {%- endcomment -%}
+  {% render 'vue-modal' %}
+  {% render 'vue-delivery-amount' %}
+  {%- render 'vue-quantity-selector' -%}
+  {%- render 'script-tags', layout: 'theme' -%}
 
-            cartItemsArr.push({
-              item_id: item.sku,
-              item_name: item.product_title,
-              affiliation: "Wild Fork Web",
-              currency: 'MXN',
-              discount: 0,
-              index: i,
-              item_brand: "Wild Fork",
-              item_category: item.product_type,
-              item_category2: '',
-              item_category3: '',
-              item_category4: '',
-              item_category5: '',
-              item_list_name: "Checkout",
-              item_variant: item.product_weight,
-              price: convertedPrice,
-              quantity: item.quantity
-            });
-          }
+  <script>
+    window.cartItems = [];
+    document.addEventListener('click', (event) => {
+      if (event.target.classList.contains('cart-flyout__footer-button')) {
+        let cartItemsArr = [];
+        for (let i = 0; i < window.cartItems.items.length; i++) {
+          let item = window.cartItems.items[i];
+          let toNumber = item.final_price / 100;
+          let convertedPrice = toNumber.toFixed(2);
 
-          dataLayer.push({
-            event: "begin_checkout_wf",
-            ecommerce: {
-              item_list_name: "Checkout",
-              currency: cartItems.currency,
-              value: cartItems.original_total_price.toFixed(2) / 100,
-              items: cartItemsArr
-            }
+          cartItemsArr.push({
+            item_id: item.sku,
+            item_name: item.product_title,
+            affiliation: "Wild Fork Web",
+            currency: 'MXN',
+            discount: 0,
+            index: i,
+            item_brand: "Wild Fork",
+            item_category: item.product_type,
+            item_category2: '',
+            item_category3: '',
+            item_category4: '',
+            item_category5: '',
+            item_list_name: "Checkout",
+            item_variant: item.product_weight,
+            price: convertedPrice,
+            quantity: item.quantity
           });
         }
-      }, false);
-    </script>
 
-    <script>
-      document.addEventListener('click', (event) => {
-        if (event.target.classList.contains('action--custom') || event.target.classList.contains('section__cta')) {
-          const sliderImage = event.target.closest('.slider__slide--adjustable');
-          const sliderImageURL = window
-            .getComputedStyle(sliderImage)
+        dataLayer.push({
+          event: "begin_checkout_wf",
+          ecommerce: {
+            item_list_name: "Checkout",
+            currency: cartItems.currency,
+            value: cartItems.original_total_price.toFixed(2) / 100,
+            items: cartItemsArr
+          }
+        });
+      }
+    }, false);
+  </script>
+
+  <script>
+    document.addEventListener('click', (event) => {
+      if (event.target.classList.contains('action--custom') || event.target.classList.contains('section__cta')) {
+        const sliderImage = event.target.closest('.slider__slide--adjustable');
+        const sliderImageURL = window
+          .getComputedStyle(sliderImage)
+          .getPropertyValue('background-image')
+          .replace(/url\((['"])?(.*?)\1\)/gi, '$2')
+          .split(',')[0]
+          .split('/')
+          .pop()
+          .split('.jpg')[0];
+
+        window.dataLayer.push({
+          event: 'select_promotion_wf',
+          ecommerce: {
+            creative_name: sliderImageURL,
+            creative_slot: 'slider'
+          }
+        });
+      }
+    }, false);
+  </script>
+
+  <script>
+    window.addEventListener('load', function () {
+      let sliderImages = document.querySelectorAll('.slider__slide--adjustable');
+      let altText = document.querySelectorAll('.section--basic .responsive-image .responsive-image__image');
+
+      [
+        ...sliderImages,
+        ...altText
+      ].forEach((element, index) => {
+        let nameImage;
+        let buttonUrl = "https://wildfork.mx/";
+
+        if (element.children[0].children[0]?.firstChild !== null) {
+          buttonUrl = element.children[0].children[0]?.firstChild.getAttribute('href');
+        }
+        if (element.tagName === 'DIV') {
+          nameImage = window
+            .getComputedStyle(element)
             .getPropertyValue('background-image')
             .replace(/url\((['"])?(.*?)\1\)/gi, '$2')
             .split(',')[0]
             .split('/')
             .pop()
             .split('.jpg')[0];
+        } else {
+          nameImage = element.getAttribute('alt');
+        }
 
-          window.dataLayer.push({
-            event: 'select_promotion_wf',
+        setTimeout(() => {
+          dataLayer.push({
+            event: 'view_promotion_wf',
             ecommerce: {
-              creative_name: sliderImageURL,
-              creative_slot: 'slider'
+              creative_name: nameImage,
+              creative_slot: 'slider ' + index,
+              promotion_id: buttonUrl
             }
           });
-        }
-      }, false);
-    </script>
+        }, 3000);
+      });
 
-    <script>
-      window.addEventListener('load', function() {
-        let sliderImages = document.querySelectorAll('.slider__slide--adjustable');
-        let altText = document.querySelectorAll('.section--basic .responsive-image .responsive-image__image');
+    }, false);
+  </script>
 
-        [
-          ... sliderImages,
-          ... altText
-        ].forEach((element, index) => {
-          let nameImage;
-          let buttonUrl = "https://wildfork.mx/";
+  <script>
+    window.addEventListener('load', function () {
+      setTimeout(() => {
+        let sliderSections = document.querySelectorAll('.section--slider');
+        let sliderSectionsArr = [];
+        sliderSections.forEach((element) => {
+          if (element.querySelector('.section__header')) {
+            let sliderSectionsHeader = element.querySelector('.section__header .section__heading').innerText;
+            let sliderSectionsObj = {
+              sectionHeader: sliderSectionsHeader,
+              sectionAltText: []
+            };
 
-          if (element.children[0].children[0] ?. firstChild !== null) {
-            buttonUrl = element.children[0].children[0] ?. firstChild.getAttribute('href');
-          }
-          if (element.tagName === 'DIV') {
-            nameImage = window
-              .getComputedStyle(element)
-              .getPropertyValue('background-image')
-              .replace(/url\((['"])?(.*?)\1\)/gi, '$2')
-              .split(',')[0]
-              .split('/')
-              .pop()
-              .split('.jpg')[0];
-          } else {
-            nameImage = element.getAttribute('alt');
-          }
+            let altText = element.querySelectorAll('.section__content .section__slider .tns-outer .product-tile__gallery .product-tile__link');
 
-          setTimeout(() => {
-            dataLayer.push({
-              event: 'view_promotion_wf',
-              ecommerce: {
-                creative_name: nameImage,
-                creative_slot: 'slider ' + index,
-                promotion_id: buttonUrl
-              }
-            });
-          }, 3000);
-        });
+            altText.forEach((element, index) => {
+              let toNumber = element.getAttribute('data-product-price').replace(/[^0-9.-]+/g, "") / 100;
+              let convertedPrice = toNumber.toFixed(2);
 
-      }, false);
-    </script>
-
-    <script>
-      window.addEventListener('load', function() {
-        setTimeout(() => {
-          let sliderSections = document.querySelectorAll('.section--slider');
-          let sliderSectionsArr = [];
-          sliderSections.forEach((element) => {
-            if (element.querySelector('.section__header')) {
-              let sliderSectionsHeader = element.querySelector('.section__header .section__heading').innerText;
-              let sliderSectionsObj = {
-                sectionHeader: sliderSectionsHeader,
-                sectionAltText: []
+              let altTextObj = {
+                item_id: element.getAttribute('data-product-sku'),
+                item_name: element.getAttribute('data-product-title'),
+                affiliation: "Wild Fork Web",
+                currency: "MXN",
+                discount: 0,
+                index,
+                item_brand: 'Wild Fork',
+                item_category: element.getAttribute('data-product-category'),
+                item_category2: "",
+                item_category3: element.getAttribute('data-product-category-3'),
+                item_category4: element.getAttribute('data-product-category-4'),
+                item_list_name: "Home",
+                item_variant: element.getAttribute('data-product-variant'),
+                price: convertedPrice
               };
 
-              let altText = element.querySelectorAll('.section__content .section__slider .tns-outer .product-tile__gallery .product-tile__link');
+              sliderSectionsObj.sectionAltText.push(altTextObj);
+            });
 
-              altText.forEach((element, index) => {
-                let toNumber = element.getAttribute('data-product-price').replace(/[^0-9.-]+/g, "") / 100;
-                let convertedPrice = toNumber.toFixed(2);
+            sliderSectionsArr.push(sliderSectionsObj);
+          }
+        });
 
-                let altTextObj = {
-                  item_id: element.getAttribute('data-product-sku'),
-                  item_name: element.getAttribute('data-product-title'),
-                  affiliation: "Wild Fork Web",
-                  currency: "MXN",
-                  discount: 0,
-                  index,
-                  item_brand: 'Wild Fork',
-                  item_category: element.getAttribute('data-product-category'),
-                  item_category2: "",
-                  item_category3: element.getAttribute('data-product-category-3'),
-                  item_category4: element.getAttribute('data-product-category-4'),
-                  item_list_name: "Home",
-                  item_variant: element.getAttribute('data-product-variant'),
-                  price: convertedPrice
-                };
-
-                sliderSectionsObj.sectionAltText.push(altTextObj);
-              });
-
-              sliderSectionsArr.push(sliderSectionsObj);
+        sliderSectionsArr.forEach((element) => {
+          dataLayer.push({
+            event: "view_item_list_wf",
+            ecommerce: {
+              item_list_name: "Home",
+              items: element.sectionAltText
             }
           });
+        });
+      }, 10000);
+    }, false);
+  </script>
 
-          sliderSectionsArr.forEach((element) => {
-            dataLayer.push({
-              event: "view_item_list_wf",
-              ecommerce: {
-                item_list_name: "Home",
-                items: element.sectionAltText
-              }
-            });
-          });
-        }, 10000);
-      }, false);
-    </script>
+  <script src="{{ 'lazysizes.min.js' | asset_url }}" defer></script>
+</body>
 
-    <script src="{{ 'lazysizes.min.js' | asset_url }}" defer></script>
-  </body>
 </html>

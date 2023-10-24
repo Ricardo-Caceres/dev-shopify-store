@@ -1,38 +1,59 @@
 @import '../common'; /* stylelint-disable-line scss/partial-no-import */
-
+/* stylelint-disable selector-max-combinators, selector-max-class */
 .autocomplete {
   &-container {
     position: relative;
-    width: auto;
-    margin-left: 1rem;
+    display: none;
+    width: 100%;
+    margin-bottom: 1rem;
+    margin-left: 0;
+    padding: 0 0.5rem;
 
     @include mq($from: 681px) {
-      width: 100%;
+      margin-left: 1rem;
+      margin-bottom: 0;
+      display: block;
+      padding: 0;
     }
   }
 
   &-search {
     &__form {
       height: 2rem !important;
+      border-radius: 9999px !important;
+      border: 1px solid #aaaaaa !important;
 
-      @include mq($until: 680px) {
-        width: auto !important; // overwrite autocomplete default
-        border: none !important; // overwrite autocomplete default
+      .aa-InputWrapper {
+        order: 1;
+      }
 
-        .aa-DetachedSearchButtonPlaceholder {
-          display: none;
-        }
+      .aa-Input {
+        padding: 0 20px;
+      }
+
+      .aa-InputWrapperPrefix {
+        order: 2;
+        border-radius: 9999px;
+        background-color: #d14124;
+        width: 32px;
+        height: 32px;
+        justify-content: center;
+      }
+
+      .aa-SubmitButton,
+      .aa-LoadingIndicator {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        width: 100%;
       }
     }
 
     &__label {
-      height: inherit;
+      height: 32px;
     }
 
     &__panel {
-      @include mq($from: 680px) {
-        position: static !important;
-      }
+      position: static !important;
     }
 
     &__item {
@@ -45,12 +66,8 @@
       display: flex;
       align-items: center;
 
-      @include mq($until: 680px) {
-        width: 1.25rem !important; // overwrite autocomplete default
-      }
-
       svg {
-        color: $color-primary !important;
+        color: white !important;
       }
     }
   }
@@ -61,12 +78,22 @@
     width: 100%;
   }
 
+  &-results-mobile {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    left: 0;
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 0 0.5rem;
+    text-align: center;
+  }
+
   &__overlay {
     inset: 0 !important;
   }
 }
-
-/* stylelint-disable selector-max-combinators, selector-max-class */
 
 .aa-Detached {
   .autocomplete-container {
@@ -77,6 +104,16 @@
     .autocomplete-search__icon {
       width: 2.25rem !important; // overwrite autocomplete default
     }
+  }
+}
+
+.mobile {
+  display: none;
+}
+
+@media screen and (max-width: 768px) {
+  .mobile {
+    display: block;
   }
 }
 /* stylelint-enable selector-max-combinators, selector-max-class */

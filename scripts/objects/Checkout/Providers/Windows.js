@@ -1,5 +1,4 @@
 import axios from 'axios';
-import Bugsnag from '@bugsnag/js';
 import mapLineItems from '../../../utilities/mapLineItems';
 import { shiftTime, unshiftTime } from '../../../utilities/shiftTime';
 
@@ -71,23 +70,20 @@ export default ({
     shippingAddress,
   };
 
-  return axios.post(apiEndpoint, params)
+  const response = axios.post(apiEndpoint, params)
     .then(({ data: { windows } }) => {
-      Bugsnag.leaveBreadcrumb('Windows Response', { windows }, 'request');
       const newWindows = createWindows(
         normalizeData(windows, 'America/Mexico_City'), // TODO: Use timezone provided by SI
       );
-      Bugsnag.leaveBreadcrumb('Providing Windows', { windows }, 'state');
+
       return newWindows;
+    // eslint-disable-next-line no-unused-vars
     }, (error) => {
+      // eslint-disable-next-line no-unused-vars
       const errorMessage = trigger === 'estimate' ? 'Failed to load estimated windows' : 'Failed to load windows';
-      Bugsnag.notify(new Error(errorMessage), (event) => {
-        event.severity = 'error';
-        event.addMetadata('Response', {
-          error,
-        });
-      });
       return [];
     })
     .then((windows) => ({ windows }));
+
+  return response;
 };

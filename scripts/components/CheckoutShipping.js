@@ -1,4 +1,3 @@
-import Bugsnag from '@bugsnag/js';
 import CartRepository from '../objects/Cart/Repository';
 import CheckoutFulfillment from './CheckoutFulfillment';
 import CheckoutRepository from '../objects/Checkout/Repository';
@@ -144,11 +143,6 @@ export default {
         shippingAddress.email = this.customer.email;
       }
 
-      Bugsnag.leaveBreadcrumb('Shipping address updated', {
-        fulfillmentType: this.fulfillmentType,
-        shippingAddress,
-      }, 'log');
-
       this.loading = true;
       this.loadWindows(this.fulfillmentType)
         .then((windows) => {
@@ -172,20 +166,12 @@ export default {
       this.nextStep.disabled = !(selectedWindow && selectedWindow.available);
       // TODO: selectedWindow.available && pickup form !$v.$invalid ? this.checkout : null
       this.nextStep.action = selectedWindow && selectedWindow.available ? this.checkout : null;
-
-      Bugsnag.leaveBreadcrumb('Window Selected', {
-        window: selectedWindow,
-      }, 'state');
     },
   },
   created() {
     this.persistentData.forEach((key) => {
       const storageKey = `checkout_data_${key}`;
       if (sessionStorage.getItem(storageKey)) {
-        Bugsnag.leaveBreadcrumb('Restoring Key', {
-          key,
-        }, 'log');
-
         try {
           this[key] = JSON.parse(sessionStorage.getItem(storageKey));
         } catch (e) {
@@ -225,16 +211,10 @@ export default {
       CheckoutRepository.updateCheckout(data);
       return CheckoutRepository.reloadCheckout().then(({ windows }) => windows);
     },
+
     checkout() {
       this.$v.$touch();
       if (this.$v.$invalid) {
-        Bugsnag.notify(new Error('Checkout Failed, Address Validation Failed'), (event) => {
-          event.severity = 'warning';
-          event.addMetadata('address', {
-            address: this.shippingAddress,
-            customer: this.customer,
-          });
-        });
         return;
       }
 
@@ -270,11 +250,16 @@ export default {
               reject(new Error('windowExpired'));
             } else {
               CheckoutRepository.getPaymentUrl().then(resolve, reject);
+              window.checkoutIsLoading = true;
+              if (window.checkoutIsLoading) {
+                document.querySelector('.checkout-loading').style.display = 'block';
+              }
             }
           });
         })
         .then((url) => {
           window.location.href = url.pathname + url.search + url.hash;
+          window.checkoutIsLoading = false;
         })
         .catch((...args) => {
           if (args[0] && args[0].message === 'windowExpired') {
@@ -282,12 +267,6 @@ export default {
             alert('The pickup/delivery window you have selected has expired!');
             window.location.reload();
 
-            Bugsnag.notify(new Error('Complete checkout failed due to expired window'), (event) => {
-              event.severity = 'warning';
-              event.addMetadata('Arguments', {
-                args,
-              });
-            });
             return;
           }
           // eslint-disable-next-line no-alert
@@ -295,13 +274,6 @@ export default {
           window.console.warn(args);
           this.loading = false;
           this.nextStep.disabled = false;
-
-          Bugsnag.notify(new Error('Complete Checkout Error'), (event) => {
-            event.severity = 'error';
-            event.addMetadata('Arguments', {
-              args,
-            });
-          });
         });
     },
     resetWindow() {

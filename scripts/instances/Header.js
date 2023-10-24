@@ -25,6 +25,7 @@ export default {
     TradeAreaHeader,
     Toast,
     autocomplete: () => import(/* webpackChunkName: "autocomplete" */ '../components/Autocomplete'),
+    autocompletemobile: () => import(/* webpackChunkName: "autocompletemobile" */ '../components/Autocomplete-mobile'),
     ShopBy,
   },
   data: {
