@@ -9,7 +9,7 @@
     margin-left: 0;
     padding: 0 0.5rem;
 
-    @include mq($from: 681px) {
+    @include mq($from: 768px) {
       margin-left: 1rem;
       margin-bottom: 0;
       display: block;
@@ -111,7 +111,7 @@
   display: none;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 767px) {
   .mobile {
     display: block;
   }
