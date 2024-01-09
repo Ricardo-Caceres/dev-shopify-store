@@ -1,3 +1,4 @@
+
 <article
   class="product-tile product-tile--featured"
   :class="{'availability--in-stock': inStock,
@@ -9,7 +10,22 @@
                         'product-tile--gallery': galleryImages.length > 1,}":data-insights-object-id="product.objectID"
   :data-insights-position="index"
   :data-insights-query-id="queryID"
-  :data-insights-index="algoliaIndexName">
+  :data-insights-index="algoliaIndexName"
+  data-wa-item-impression="true"
+  :data-wa-item-id="product.variants[0].sku"
+  :data-wa-item-name="product.title"
+  data-wa-item-brand="Wildfork"
+  :data-wa-item-category="product.tags.filter(e=> e.startsWith('category_')).length > 0 ? product.tags.filter(e=> e.startsWith('category_'))[0].split('category_')[1] : ''"
+  :data-wa-item-category2="product.tags.filter(e=> e.startsWith('class_')).length > 0 ? product.tags.filter(e=> e.startsWith('class_'))[0].split('class_')[1] : ''"
+  :data-wa-item-variant="((product.net_weight && product.net_weight.toString()) + product.weight_unit)"
+  :data-wa-item-price="(product.display_price / 100).toFixed(2)"
+  :data-wa-item-is-in-stock="product.selected_variant.inventory_quantity.quantity > 0 ? 'yes' : 'no'"
+  :data-wa-item-cms-id= "product.variants[0].id.toString()"
+  :data-wa-item-cms-product-id= "product.id.toString()"
+  :data-wa-item-cms-full-id= "(product.variants[0].id && product.variants[0].id.toString())"
+  >
+
+
 
   <div class="product-tile__gallery">
     <a

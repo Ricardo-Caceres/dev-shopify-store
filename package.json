@@ -16,7 +16,7 @@
     "watch:prod": "env NODE_ENV=production node cli.js watch",
     "deploy": "node cli.js deploy",
     "deploy:prod": "env NODE_ENV=production node cli.js deploy",
-    "start": "env WATCHING=1 node cli.js start",
+    "start": "env WATCHING=1 cli.js start",
     "theme:create": "node cli.js create",
     "theme:create:prod": "env NODE_ENV=production node cli.js create",
     "analyze": "webpack-bundle-analyzer -m static -r reports/bundle-report.html stats.json dist/assets",

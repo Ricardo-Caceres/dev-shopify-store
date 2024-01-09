@@ -149,6 +149,9 @@ export default {
      * @returns {object} Search parameters
      */
     searchParams() {
+    // DV. Just commenting this for now.
+    // Impressions will be tracked using data attributes rather than impressions
+    /*
       window.dataLayer.push({
         event: 'view_item_list_wf',
         ecommerce: {
@@ -171,7 +174,7 @@ export default {
           })),
         },
       });
-
+  */
       return {
         handle: this.collection.handle,
         products: this.productHandles,

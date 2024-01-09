@@ -51,6 +51,12 @@ const instance = {
         this.$refs.loginForm.insertBefore(successMessage, this.$refs.loginForm.firstChild);
       }
       this.$refs.loginForm.addEventListener('submit', () => {
+        const secureSessionId = document.cookie.split(';').find((item) => item.includes('_uetsid'));
+        const sessionId = window.sessionStorage.getItem('tt_sessionId');
+        if (!sessionId && !secureSessionId) {
+          window.location.reload();
+        }
+
         window.localStorage.setItem('lastLoginFormSubmit', 'login');
       });
     }

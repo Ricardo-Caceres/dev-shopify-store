@@ -448,30 +448,30 @@
         "id": "min_order_local",
         "label": "Minimum order amount for local delivery",
         "min": 0,
-        "max": 250,
-        "step": 5,
+        "max": 750,
+        "step": 50,
         "unit": "$",
-        "default": 35
+        "default": 250
       },
       {
         "type": "range",
         "id": "min_order_ground",
         "label": "Minimum order amount for ground delivery",
         "min": 0,
-        "max": 250,
-        "step": 5,
+        "max": 750,
+        "step": 50,
         "unit": "$",
-        "default": 35
+        "default": 250
       },
       {
         "type": "range",
         "id": "min_order_air",
         "label": "Minimum order amount for air delivery",
         "min": 0,
-        "max": 250,
-        "step": 5,
+        "max": 750,
+        "step": 50,
         "unit": "$",
-        "default": 35
+        "default": 250
       }
     ]
   },

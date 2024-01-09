@@ -1,3 +1,4 @@
+/* eslint-disable no-underscore-dangle */
 /* eslint-disable camelcase */
 import validateCheckout from './validateCheckout';
 import { load } from '../utilities/vue';
@@ -161,39 +162,56 @@ if (Shopify.Checkout) {
     }
 
     if ((isShowPage || isUpdatePage) && isPaymentStep) {
-      if (theme.checkout.attributes.fulfillment_type === 'delivery' || theme.checkout.attributes.fulfillment_type === 'in_store_pickup') {
+      if (
+        theme.checkout.attributes.fulfillment_type === 'delivery'
+        || theme.checkout.attributes.fulfillment_type === 'in_store_pickup'
+      ) {
         const sessionItem = window.sessionStorage.getItem('itemCategories');
         const categories = JSON.parse(sessionItem);
         const itemCategory3 = categories?.map((item) => item.item_category3) || [];
         const itemCategory4 = categories?.map((item) => item.item_category4) || [];
-        const toNumber = theme.checkout.total_price / 100;
-        const convertedPrice = toNumber.toFixed(2);
+        // eslint-disable-next-line max-len
+        const themeOrigin = theme.checkout.line_items.reduce((acc, item) => acc + (item.properties._price * item.quantity), 0) + theme.checkout.shipping_price;
+        const toNumber = (themeOrigin / 100).toFixed(2);
 
-        const lineItems = theme.checkout.line_items.map((item, i) => ({
-          item_id: item.sku,
-          item_name: item.product.title,
-          affiliation: 'Wild Fork Web',
-          currency: 'MXN',
-          discount: theme.checkout.discounts_amount,
-          index: i,
-          item_brand: 'WildFork',
-          item_category: item.product.type,
-          item_category2: item.product.tags?.[6] || item.product.tags?.[7],
-          item_category3: itemCategory3[i],
-          item_category4: itemCategory4[i],
-          item_list_name: '',
-          item_variant: `${item.product.net_weight} ${item.product.weight_unit}`,
-          price: item.product.price.toFixed(2) / 100,
-          quantity: item.quantity,
-        }));
+        const lineItems = theme.checkout.line_items.map((item, i) => {
+          const prices = (item.properties._price / 100).toFixed(2);
+          return {
+            item_id: item.sku,
+            item_name: item.product.title,
+            item_brand: 'Wildfork',
+            item_category: item.product.type,
+            item_category2: item.product.tags[2].replace('class_', '') || undefined,
+            item_category3: undefined,
+            item_category4: undefined,
+            item_category5: undefined,
+            avg_rating: itemCategory3[i] || undefined,
+            reviews_count: itemCategory4[i] || undefined,
+            item_variant: `${item.product.net_weight}KG`,
+            price: prices,
+            quantity: `${item.quantity}`,
+            item_list_id: undefined,
+            item_list_name: undefined,
+            index: undefined,
+            discount: undefined,
+            location_id: undefined,
+            promotion_id: undefined,
+            promotion_name: undefined,
+            creative_name: undefined,
+            creative_slot: undefined,
+            is_in_stock: 'yes',
+            cms_id: `${item.variant_id}`,
+            cms_product_id: `${item.product_id}`,
+            cms_full_id: `${item.variant_id}`,
+          };
+        });
 
         window.dataLayer.push({
           event: 'add_shipping_info_wf',
           shipping_method: theme.checkout.attributes.fulfillment_type,
           ecommerce: {
             currency: 'MXN',
-            value: convertedPrice,
-            shipping_tier: 'Entrega a domicilio',
+            value: toNumber,
             items: lineItems,
           },
         });

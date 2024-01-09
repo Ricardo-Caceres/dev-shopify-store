@@ -63,10 +63,14 @@ export default {
      */
     maxQuantity() {
       if (!this.lineItem.max_quantity) {
-        return Number(this.lineItem.variant.inventory_quantity);
+        const inventory = Math.floor(this.lineItem.variant.inventory_quantity);
+        return Number(inventory);
       }
 
-      return Math.min(this.lineItem.max_quantity, this.lineItem.variant.inventory_quantity);
+      return Math.floor(
+        Math.min(this.lineItem.max_quantity,
+          this.lineItem.variant.inventory_quantity),
+      );
     },
 
     /**
@@ -127,42 +131,87 @@ export default {
      */
     updateQuantity(quantity) {
       this.$emit('update-item', { quantity: Math.min(parseInt(quantity, 10), this.maxQuantity) });
+      const previousQuantity = this.lineItem.quantity;
+      if (quantity > previousQuantity) {
+        const notification = {
+          event: 'add_to_cart_wf',
+          ecommerce: {
+            currency: 'MXN',
+            value: `${(this.lineItem.final_price / 100).toFixed(2)}`,
+            items: [
+              {
+                item_id: this.lineItem.sku,
+                item_name: this.lineItem.product_title,
+                item_brand: 'Wildfork',
+                item_category: window.gtmCartProductsMeta[this.lineItem.product_id] && window.gtmCartProductsMeta[this.lineItem.product_id].tags.filter((e) => e.startsWith('category_')).length > 0 ? window.gtmCartProductsMeta[this.lineItem.product_id].tags.filter((e) => e.startsWith('category_'))[0].split('category_')[1] : undefined,
+                item_category2: window.gtmCartProductsMeta[this.lineItem.product_id] && window.gtmCartProductsMeta[this.lineItem.product_id].tags.filter((e) => e.startsWith('class_')).length > 0 ? window.gtmCartProductsMeta[this.lineItem.product_id].tags.filter((e) => e.startsWith('class_'))[0].split('class_')[1] : undefined,
+                item_category3: undefined,
+                item_category4: undefined,
+                item_category5: undefined,
+                avg_rating: undefined,
+                reviews_count: undefined,
+                item_variant: `${this.lineItem.net_weight}KG`,
+                price: `${(this.lineItem.final_price / 100).toFixed(2)}`,
+                quantity: `${quantity - previousQuantity}`,
+                item_list_id: undefined,
+                item_list_name: undefined,
+                index: undefined,
+                discount: undefined,
+                location_id: undefined,
+                promotion_id: undefined,
+                promotion_name: undefined,
+                creative_name: undefined,
+                creative_slot: undefined,
+                is_in_stock: 'yes',
+                cms_id: `${this.lineItem.id}`,
+                cms_full_id: `${this.lineItem.variant_id}`,
+                cms_product_id: `${this.lineItem.product_id}`,
+              },
+            ],
+          },
+        };
 
-      if (quantity === 0) {
-        const getURL = window.location.href;
-
-        const convertedPrice = this.lineItem.final_price / 100;
-        const numberPrice = Number.parseFloat(convertedPrice).toFixed(2);
-
-        window.dataLayer.push({
+        window.dataLayer.push(notification);
+      } else if (quantity < previousQuantity) {
+        const notification = {
           event: 'remove_from_cart_wf',
           ecommerce: {
             currency: 'MXN',
-            value: numberPrice,
+            value: `${(this.lineItem.final_price / 100).toFixed(2)}`,
             items: [
               {
-                item_id: this.lineItem.variant.sku,
+                item_id: this.lineItem.sku,
                 item_name: this.lineItem.product_title,
-                affiliation: 'Wild Fork Web',
-                coupon: '',
-                currency: 'MXN',
-                discount: '',
-                index: 0,
-                item_brand: 'Wild Fork',
-                item_category: this.lineItem.product_type,
-                item_category2: '',
-                item_category3: '',
-                item_category4: '',
-                item_category5: '',
-                item_list_id: '',
-                item_list_name: getURL,
-                item_variant: this.lineItem.product_weight,
-                location_id: '',
-                price: numberPrice,
-                quantity: this.lineItem.quantity,
-              }],
+                item_brand: 'Wildfork',
+                item_category: window.gtmCartProductsMeta[this.lineItem.product_id] && window.gtmCartProductsMeta[this.lineItem.product_id].tags.filter((e) => e.startsWith('category_')).length > 0 ? window.gtmCartProductsMeta[this.lineItem.product_id].tags.filter((e) => e.startsWith('category_'))[0].split('category_')[1] : undefined,
+                item_category2: window.gtmCartProductsMeta[this.lineItem.product_id] && window.gtmCartProductsMeta[this.lineItem.product_id].tags.filter((e) => e.startsWith('class_')).length > 0 ? window.gtmCartProductsMeta[this.lineItem.product_id].tags.filter((e) => e.startsWith('class_'))[0].split('class_')[1] : undefined,
+                item_category3: undefined,
+                item_category4: undefined,
+                item_category5: undefined,
+                avg_rating: undefined,
+                reviews_count: undefined,
+                item_variant: `${this.lineItem.net_weight}KG`,
+                price: `${(this.lineItem.final_price / 100).toFixed(2)}`,
+                quantity: `${previousQuantity - quantity}`,
+                item_list_id: undefined,
+                item_list_name: undefined,
+                index: undefined,
+                discount: undefined,
+                location_id: undefined,
+                promotion_id: undefined,
+                promotion_name: undefined,
+                creative_name: undefined,
+                creative_slot: undefined,
+                is_in_stock: 'yes',
+                cms_id: `${this.lineItem.id}`,
+                cms_full_id: `${this.lineItem.variant_id}`,
+                cms_product_id: `${this.lineItem.product_id}`,
+              },
+            ],
           },
-        });
+        };
+
+        window.dataLayer.push(notification);
       }
     },
   },

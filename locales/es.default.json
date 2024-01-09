@@ -109,7 +109,7 @@
       "newsletter_title": "Disfruta de una bandeja de entrada más deliciosa",
       "newsletter_content": "¡Ingresa tu correo electrónico para obtener tarifas especiales de envío, promociones, anuncios de nuevos productos, recetas y más!",
       "social_title_desktop": "Delicias en todas tus redes",
-      "social_title_mobile": "Obten la aplicación de mercado Meat Me",
+      "social_title_mobile": "Obten la aplicación de mercado Wildfork",
       "store_title": "Tu tienda es:",
       "store_show_map": "Mostrar en el mapa",
       "delivery_only": "Entrega conveniente",
@@ -186,7 +186,7 @@
         "next_day_title": "Entrega al día siguiente",
         "two_days_title": "Entrega en dos días",
         "free_delivery": "Entrega gratuita",
-        "for_members": "para miembros ilimitados de Meat Me",
+        "for_members": "para miembros ilimitados de Wildfork",
         "local_price": "$4.95",
         "one_day_price": "$9.95",
         "other_price": "$14.95",
@@ -226,7 +226,7 @@
           "zone": "Mapa de la zona de entrega"
         },
         "map": {
-          "title": "Gratis para miembros ilimitados de Meat Me",
+          "title": "Gratis para miembros ilimitados de Wildfork",
           "membership_member": "La membresía cuesta $29",
           "membership_non_member": "*9.95 para invitados\/no miembros",
           "button": "Únete gratis"
@@ -397,7 +397,7 @@
   },
   "checkout": {
     "unavailable": "No hay ventanas disponibles para entrega y recolección en la tienda, vuelve a consultar más tarde ya que se lanzan nuevas ventanas todos los días. ¡Gracias por tu paciencia y apoyo!",
-    "price_notice": "Ten en cuenta que muchos de los productos que vendemos tienen un peso variable y tu tarjeta se autorizará temporalmente por un monto superior al total de tu carrito anterior. Una vez que seleccionemos los productos que se enviarán, tu tarjeta de crédito solo se cargará por el peso correcto de los artículos recolectados.",
+    "price_notice": "Si eliges productos de peso variable, realizaremos una retención del monto máximo de tus productos a tú tarjeta. Una vez empaquemos tu pedido, ajustaremos el monto final liberando la diferencia.",
     "login_title": "Inicia sesión en Wild Fork",
     "login_subtitle": "Inicie sesión para un pago más rápido.",
     "register_title": "Registrate",
@@ -498,7 +498,7 @@
       "btn_text": "Continuar"
     },
     "shipping_error_modal": {
-      "heading": "Gracias por tu interés en Meat Me",
+      "heading": "Gracias por tu interés en Wildfork",
       "cta_text_html": "te avisaremos cuando nuestros productos estén disponibles en su área.<br\/><br\/>Siéntete libre de navegar por el sitio mientras tanto (pero no podrá comprar productos).",
       "btn_text": "Continuar"
     },
@@ -691,12 +691,12 @@
       "announcement_bar": "Bienvenido {{ first_name }} - La membresía lo califica para una tarifa de entrega especial",
       "account_id": "ID de la cuenta",
       "welcome": "Hola {{ name }}",
-      "upgrade": "Actualizar a Meat Me Unlimited"
+      "upgrade": "Actualizar a Wildfork Unlimited"
     },
     "navigation": {
       "subscription": {
-        "text": "Obtenga entrega gratuita en todos los pedidos con la membresía ilimitada de Meat Me.",
-        "button": "Actualizar a envío gratis con Meat Me Unlimited"
+        "text": "Obtenga entrega gratuita en todos los pedidos con la membresía ilimitada de Wildfork.",
+        "button": "Actualizar a envío gratis con Wildfork Unlimited"
       },
       "addresses": "Mis direcciones",
       "communication": "Preferencias de comunicación",
@@ -848,7 +848,7 @@
       "login": "¿Ya tienes una cuenta?",
       "newsletter": "Suscríbete para disfrutar de todos los beneficios de amigo Wild Fork.",
       "policy_html": "Acepto el <a href='https:\/\/Wildfork-mx.myshopify.com\/pages\/aviso-de-privacidad' target=\"_blank\">aviso de privacidad<\/a> y <a href='https:\/\/Wildfork-mx.myshopify.com\/pages\/terminos-y-condiciones' target=\"_blank\">los términos y condiciones<\/a>.",
-      "unlimited_html": "<strong>¡Suscríbase para obtener una entrega rápida, ilimitada y GRATUITA!<\/strong><br> La suscripción anual ilimitada de Meat Me se mostrará en su carrito y se agregarán <strong>$29<\/strong> a su pago total."
+      "unlimited_html": "<strong>¡Suscríbase para obtener una entrega rápida, ilimitada y GRATUITA!<\/strong><br> La suscripción anual ilimitada de Wildfork se mostrará en su carrito y se agregarán <strong>$29<\/strong> a su pago total."
     },
     "welcome": {
       "title": "Bienvenido a amigos Wild fork ",
@@ -871,7 +871,7 @@
       "account_id": "Identificación de la cuenta",
       "qr_message": "Escanea tu código de identificación en las tiendas para vincular compras",
       "subscription": {
-        "title": "Obtenga entrega gratuita en todos los pedidos con la Membresía Ilimitada de Meat Me",
+        "title": "Obtenga entrega gratuita en todos los pedidos con la Membresía Ilimitada de Wildfork",
         "subscribe": "Suscríbete ahora $29",
         "learn": "Más información"
       },
@@ -916,12 +916,12 @@
   "layout": {
     "header": {
       "menu": {
-        "shop_html": "¡Compra la deliciosa comida de Meat Me!",
+        "shop_html": "¡Compra la deliciosa comida de Wildfork!",
         "how-it-works_html": "Obten información sobre pedidos, entrega, <br> y recolección en tienda",
-        "our-story_html": "Descubre por qué Meat Me es el mejor <br> en carnes y comestibles",
+        "our-story_html": "Descubre por qué Wildfork es el mejor <br> en carnes y comestibles",
         "why-frozen_html": "Lee sobre todas las razones por las que.",
         "gifting_html": "Prepara el regalo perfecto",
-        "become-a-member_html": "Obtén envío gratis con Meat Me Unlimited",
+        "become-a-member_html": "Obtén envío gratis con Wildfork Unlimited",
         "recipes_html": "Obtén sugerencias de comidas, consejos y recetas",
         "search": "Buscar",
         "productos_html": "¡La deliciosa comida de Wild Fork!",
@@ -945,7 +945,7 @@
           "favorites": "Mis Favoritos",
           "membership": "Mi Membresía",
           "communication": "Preferencias de comunicación",
-          "subscription": "Obtenga envío gratis con Meat Me Unlimited",
+          "subscription": "Obtenga envío gratis con Wildfork Unlimited",
           "log_out": "Cerrar sesión"
         }
       },
@@ -1035,7 +1035,7 @@
       "unit_price": "Precio por {{ unit }}",
       "approx": "aprox",
       "price_notice_title": "Precio estimado",
-      "price_notice_body": "El precio de los productos individuales puede variar según el peso. Sin embargo, a tu tarjeta de crédito solo se le cobrará el peso real del producto.",
+      "price_notice_body": "El precio y peso pueden variar de acuerdo al producto que seleccionemos para ti.",
       "price_estimate": "Precio estimado: {{ price }} = ({{ price_per_unit }}\/{{ unit }} X {{ weight }}{{ unit }})",
       "price_estimate_vue": "Precio estimado: {price} = ({price_per_unit}\/{unit} X {weight}{unit})",
       "guarantee_title": "Calidad o le devolvemos su dinero",
@@ -1047,7 +1047,7 @@
       },
       "info": "Información",
       "reviews": "Reseñas",
-      "variable_weight_call_out": "El precio final de los productos individuales puede variar en función del peso.",
+      "variable_weight_call_out": "El precio y peso pueden variar de acuerdo al producto que seleccionemos para ti.",
       "accordion": {
         "description_title": "Descripción",
         "weight_title": "Peso Variable",
@@ -1337,7 +1337,7 @@
     "membership_modal": {
       "title": "ENVÍO ILIMITADO, RÁPIDO Y GRATUITO",
       "subtitle": "CON UNA MEMBRESÍA ILIMITADA DE Wild Fork",
-      "description": "Suscríbase a Meat Me Unlimited y obtenga envío gratuito a ZIP",
+      "description": "Suscríbase a Wildfork Unlimited y obtenga envío gratuito a ZIP",
       "learn_more": "Más información",
       "no_thanks": "No, gracias",
       "footer": "Serás redirigido a la página de membresía."

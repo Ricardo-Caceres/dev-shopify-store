@@ -256,6 +256,16 @@
   margin-left: 0.25rem;
 }
 
+.tippy-tooltip {
+  border-style: solid;
+  border-width: 1px;
+  border-color: #e04826;
+
+  .tippy-arrow {
+    border-top: 7px solid #e04826 !important;
+  }
+}
+
 .product-tile__price-estimate-trigger {
   @include buttonReset;
 

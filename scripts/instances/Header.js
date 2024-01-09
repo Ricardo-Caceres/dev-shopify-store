@@ -1,3 +1,4 @@
+/* eslint-disable no-underscore-dangle */
 import '../utilities/webpack-path';
 import { disableBodyScroll, clearAllBodyScrollLocks, enableBodyScroll } from 'body-scroll-lock';
 import CartRepository from '../objects/Cart/Repository';
@@ -42,13 +43,11 @@ export default {
   },
   computed: {
     displayCartCount() {
-      return (this.cart.item_count > 100)
-        ? '+99'
-        : this.cart.item_count;
+      return this.cart.item_count > 100 ? '+99' : this.cart.item_count;
     },
     subscriptionActive() {
-      return this.customer.is_member || this.cart.items
-        .some((item) => subscriptionProducts.includes(item.handle));
+      return this.customer.is_member
+      || this.cart.items.some((item) => subscriptionProducts.includes(item.handle));
     },
     subscriptionServed() {
       return !this.customer.store || this.customer.store.subscription_eligible;
@@ -63,9 +62,13 @@ export default {
     },
     isAccountMenuOpen(isShown) {
       if (this.$mq.desktop) {
-        this.$refs.desktopAccountMenuDropdown.style.height = isShown ? `${this.$refs.desktopAccountMenuDropdown.scrollHeight}px` : 0;
+        this.$refs.desktopAccountMenuDropdown.style.height = isShown
+          ? `${this.$refs.desktopAccountMenuDropdown.scrollHeight}px`
+          : 0;
       } else {
-        this.$refs.mobileAccountMenuDropdown.style.height = isShown ? `${this.$refs.mobileAccountMenuDropdown.scrollHeight}px` : 0;
+        this.$refs.mobileAccountMenuDropdown.style.height = isShown
+          ? `${this.$refs.mobileAccountMenuDropdown.scrollHeight}px`
+          : 0;
       }
 
       const { accountMenuList } = this.$refs;
@@ -151,8 +154,8 @@ export default {
     openCart(e) {
       if (!this.isCartOpen) {
         e.preventDefault();
-        const getURL = window.location.href;
         const cartItemsArr = [];
+
         if (sessionStorage.itemCategories !== undefined) {
           const categories = JSON.parse(sessionStorage.itemCategories);
           const itemCategory3 = categories.map((item) => item.item_category3);
@@ -163,27 +166,87 @@ export default {
             cartItemsArr.push({
               item_id: item.sku,
               item_name: item.product_title,
-              affiliation: 'Wild Fork Web',
-              currency: this.cart.currency,
-              discount: this.cart?.total_discount,
-              index: i,
-              item_brand: 'Wild Fork',
-              item_category: item.product_type,
-              item_category2: '',
-              item_category3: itemCategory3[i] || '',
-              item_category4: itemCategory4[i] || '',
-              item_list_name: getURL,
-              item_variant: item.product_weight,
-              price: item.original_price,
-              quantity: item.quantity,
+              item_brand: 'Wildfork',
+              item_category: window.gtmCartProductsMeta[item.product_id] && window.gtmCartProductsMeta[item.product_id].tags.filter((ev) => ev.startsWith('category_')).length > 0 ? window.gtmCartProductsMeta[item.product_id].tags.filter((ev) => ev.startsWith('category_'))[0].split('category_')[1] : undefined,
+              item_category2: window.gtmCartProductsMeta[item.product_id] && window.gtmCartProductsMeta[item.product_id].tags.filter((ev) => ev.startsWith('class_')).length > 0 ? window.gtmCartProductsMeta[item.product_id].tags.filter((ev) => ev.startsWith('class_'))[0].split('class_')[1] : undefined,
+              item_category3: undefined,
+              item_category4: undefined,
+              item_category5: undefined,
+              avg_rating: itemCategory3[i] || undefined,
+              reviews_count: itemCategory4[i] || undefined,
+              item_variant: `${item.net_weight}KG`,
+              price: (item.properties._price / 100).toFixed(2),
+              quantity: `${item.quantity}`,
+              item_list_id: undefined,
+              item_list_name: undefined,
+              index: undefined,
+              discount: undefined,
+              location_id: undefined,
+              promotion_id: undefined,
+              promotion_name: undefined,
+              creative_name: undefined,
+              creative_slot: undefined,
+              is_in_stock: 'yes',
+              cms_id: `${item.id}`,
+              cms_product_id: `${item.product_id}`,
+              cms_full_id: `${item.variant_id}`,
             });
           }
+
           window.dataLayer.push({
             event: 'view_cart_wf',
             ecommerce: {
-              item_list_name: getURL,
-              currency: this.cart.currency,
-              value: this.cart.total_price,
+              currency: 'MXN',
+              value: cartItemsArr.reduce(
+                // eslint-disable-next-line max-len
+                (total, item) => total + (parseFloat(item.price) * (parseInt(item.quantity, 10) || 1)
+                ), 0,
+              ).toFixed(2),
+              items: cartItemsArr,
+            },
+          });
+        } else {
+          for (let i = 0; i < this.cart.items.length; i += 1) {
+            const item = this.cart.items[i];
+            cartItemsArr.push({
+              item_id: item.sku,
+              item_name: item.product_title,
+              item_brand: 'Wildfork',
+              item_category: window.gtmCartProductsMeta[item.product_id] && window.gtmCartProductsMeta[item.product_id].tags.filter((ev) => ev.startsWith('category_')).length > 0 ? window.gtmCartProductsMeta[item.product_id].tags.filter((ev) => ev.startsWith('category_'))[0].split('category_')[1] : undefined,
+              item_category2: window.gtmCartProductsMeta[item.product_id] && window.gtmCartProductsMeta[item.product_id].tags.filter((ev) => ev.startsWith('class_')).length > 0 ? window.gtmCartProductsMeta[item.product_id].tags.filter((ev) => ev.startsWith('class_'))[0].split('class_')[1] : undefined,
+              item_category3: undefined,
+              item_category4: undefined,
+              item_category5: undefined,
+              avg_rating: undefined,
+              reviews_count: undefined,
+              item_variant: `${item.net_weight}KG`,
+              price: `${(item.properties._price / 100).toFixed(2)}`,
+              quantity: `${item.quantity}`,
+              item_list_id: undefined,
+              item_list_name: undefined,
+              index: undefined,
+              discount: undefined,
+              location_id: undefined,
+              promotion_id: undefined,
+              promotion_name: undefined,
+              creative_name: undefined,
+              creative_slot: undefined,
+              is_in_stock: 'yes',
+              cms_id: `${item.id}`,
+              cms_product_id: `${item.product_id}`,
+              cms_full_id: `${item.variant_id}`,
+            });
+          }
+
+          window.dataLayer.push({
+            event: 'view_cart_wf',
+            ecommerce: {
+              currency: 'MXN',
+              value: cartItemsArr.reduce(
+                // eslint-disable-next-line max-len
+                (total, item) => total + (parseFloat(item.price) * (parseInt(item.quantity, 10) || 1)
+                ), 0,
+              ).toFixed(2),
               items: cartItemsArr,
             },
           });

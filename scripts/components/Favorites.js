@@ -50,32 +50,43 @@ export default {
           this.loading = false;
         });
 
+      const { lineItem } = this.$parent;
+      const convertedPrice = lineItem.final_price / 100;
+      const numberPrice = Number.parseFloat(convertedPrice).toFixed(2);
+
       window.dataLayer.push({
-        event: 'add_to_wishlist',
+        event: 'add_to_wishlist_wf',
         ecommerce: {
           currency: 'MXN',
-          value: this.$parent.lineItem.original_line_price,
+          value: numberPrice,
           items: [
             {
-              item_id: this.$parent.lineItem.sku,
-              item_name: this.$parent.lineItem.product_title,
-              affiliation: 'Wild Fork Web',
-              coupon: '',
-              currency: 'MXN',
-              discount: this.$parent.lineItem.line_level_total_discount,
-              index: 0,
-              item_brand: 'Wild Fork',
-              item_category: this.$parent.lineItem.product_type,
-              item_category2: '',
-              item_category3: '',
-              item_category4: '',
-              item_category5: '',
-              item_list_id: this.$parent.lineItem.handle,
-              item_list_name: this.$parent.lineItem.title,
-              item_variant: '',
-              location_id: this.$parent.lineItem.url,
-              price: this.$parent.lineItem.price_per_unit,
-              quantity: this.$parent.lineItem.quantity,
+              item_id: lineItem.sku,
+              item_name: lineItem.product_title,
+              item_brand: 'Wildfork',
+              item_category: lineItem.product_type,
+              item_category2: undefined,
+              item_category3: undefined,
+              item_category4: undefined,
+              item_category5: undefined,
+              avg_rating: undefined,
+              reviews_count: undefined,
+              item_variant: `${lineItem.product_weight}`,
+              price: numberPrice,
+              quantity: '1',
+              item_list_id: undefined,
+              item_list_name: undefined,
+              index: undefined,
+              discount: undefined,
+              location_id: undefined,
+              promotion_id: undefined,
+              promotion_name: undefined,
+              creative_name: undefined,
+              creative_slot: undefined,
+              is_in_stock: 'yes',
+              cms_id: lineItem.variant_id,
+              cms_product_id: lineItem.product_id,
+              cms_full_id: lineItem.variant_id,
             }],
         },
       });

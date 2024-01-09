@@ -67,16 +67,17 @@ export default {
               quantity: 1,
             });
           });
-
-          const notification = {
+          // DV. Just commenting this for now.
+          /* const notification = {
             event: 'view_item_list_wf',
             ecommerce: {
               item_list_name: 'search products',
               items,
             },
           };
-
-          window.dataLayer.push(notification);
+          */
+          // Impressions will be tracked using data attributes rather than impressions
+          // window.dataLayer.push(notification);
         }
       }
       return pages;

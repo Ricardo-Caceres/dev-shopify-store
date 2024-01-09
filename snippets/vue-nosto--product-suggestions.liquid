@@ -5,7 +5,7 @@
 -%}
 
 <div v-if="products.length > 0" class="section__slider" :class="{ 'section__slider--nosto': {{nosto_enabled}} }">
-  <div class="section__header">
+  <div class="section__header" data-wa-item-list-name="cross-sell: {{- heading -}}">
     {%- render 'slider__arrows', id: slide_id -%}
     {% if section_icon != 'none' %}
       <i class="section__icon">

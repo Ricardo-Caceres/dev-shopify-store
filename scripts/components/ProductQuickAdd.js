@@ -58,17 +58,19 @@ export default {
      * @returns {boolean} - Whether the product is in stock
      */
     inStock() {
-      return this.variant.inventory_quantity > 0;
+      const inventory = Math.floor(this.variant.inventory_quantity);
+      return inventory > 0;
     },
     /**
      * @returns {number} - The max quantity for the product
      */
     maxQuantity() {
       if (!this.product.max_quantity) {
-        return Number(this.variant.inventory_quantity);
+        const inventory = Math.floor(this.variant.inventory_quantity);
+        return Number(inventory);
       }
 
-      return Math.min(this.product.max_quantity, this.variant.inventory_quantity);
+      return Math.floor(Math.min(this.product.max_quantity, this.variant.inventory_quantity));
     },
     /**
      * @returns {object|null} - The line item object for this
@@ -103,37 +105,90 @@ export default {
       // If the line item is defined, update its
       // quantity immediately for visual feedback
       if (this.lineItem) {
+        const previousQuantity = this.lineItem.quantity;
         this.lineItem.quantity = quantity;
-        const getURL = window.location.href;
-        const indexVal = this.cart.items.map((item, i) => i);
-        const [indexPosition] = indexVal.slice(-1);
 
-        const notification = {
-          event: 'add_to_cart_wf',
-          ecommerce: {
-            currency: 'MXN',
-            value: (this.lineItem.original_price / 100).toFixed(2),
-            item: {
-              item_id: this.lineItem.sku,
-              item_name: this.lineItem.product_title,
-              affiliation: 'Wild Fork Web',
+        if (quantity > previousQuantity) {
+          const notification = {
+            event: 'add_to_cart_wf',
+            ecommerce: {
               currency: 'MXN',
-              discount: this.lineItem.discount_allocations[0] || null,
-              index: indexPosition,
-              item_brand: 'Wild Fork',
-              item_category: this.lineItem.product_type,
-              item_category2: this.product.subtitle,
-              item_category3: this.product.reviews_average,
-              item_category4: this.product.reviews_count,
-              item_list_name: getURL,
-              item_variant: this.lineItem.product_weight,
-              price: (this.lineItem.original_price / 100).toFixed(2),
-              quantity: this.lineItem.quantity,
+              value: `${(this.lineItem.final_price / 100).toFixed(2)}`,
+              items: [
+                {
+                  item_id: this.lineItem.sku,
+                  item_name: this.lineItem.product_title,
+                  item_brand: 'Wildfork',
+                  item_category: this.product.tags.filter((e) => e.startsWith('category_')).length > 0 ? this.product.tags.filter((e) => e.startsWith('category_'))[0].split('category_')[1] : undefined,
+                  item_category2: this.product.tags.filter((e) => e.startsWith('class_')).length > 0 ? this.product.tags.filter((e) => e.startsWith('class_'))[0].split('class_')[1] : undefined,
+                  item_category3: undefined,
+                  item_category4: undefined,
+                  item_category5: undefined,
+                  avg_rating: `${this.product.reviews_average}`,
+                  reviews_count: `${this.product.reviews_count}`,
+                  item_variant: `${this.lineItem.net_weight}KG`,
+                  price: `${(this.lineItem.final_price / 100).toFixed(2)}`,
+                  quantity: `${quantity - previousQuantity}`,
+                  item_list_id: undefined,
+                  item_list_name: undefined,
+                  index: undefined,
+                  discount: undefined,
+                  location_id: undefined,
+                  promotion_id: undefined,
+                  promotion_name: undefined,
+                  creative_name: undefined,
+                  creative_slot: undefined,
+                  is_in_stock: 'yes',
+                  cms_id: `${this.lineItem.id}`,
+                  cms_full_id: `${this.lineItem.variant_id}`,
+                  cms_product_id: `${this.lineItem.product_id}`,
+                },
+              ],
             },
-          },
-        };
+          };
 
-        window.dataLayer.push(notification);
+          window.dataLayer.push(notification);
+        } else if (quantity < previousQuantity) {
+          const notification = {
+            event: 'remove_from_cart_wf',
+            ecommerce: {
+              currency: 'MXN',
+              value: `${(this.lineItem.final_price / 100).toFixed(2)}`,
+              items: [
+                {
+                  item_id: this.lineItem.sku,
+                  item_name: this.lineItem.product_title,
+                  item_brand: 'Wildfork',
+                  item_category: this.product.tags.filter((e) => e.startsWith('category_')).length > 0 ? this.product.tags.filter((e) => e.startsWith('category_'))[0].split('category_')[1] : undefined,
+                  item_category2: this.product.tags.filter((e) => e.startsWith('class_')).length > 0 ? this.product.tags.filter((e) => e.startsWith('class_'))[0].split('class_')[1] : undefined,
+                  item_category3: undefined,
+                  item_category4: undefined,
+                  item_category5: undefined,
+                  avg_rating: `${this.product.reviews_average}`,
+                  reviews_count: `${this.product.reviews_count}`,
+                  item_variant: `${this.lineItem.net_weight}KG`,
+                  price: `${(this.lineItem.final_price / 100).toFixed(2)}`,
+                  quantity: `${previousQuantity - quantity}`,
+                  item_list_id: undefined,
+                  item_list_name: undefined,
+                  index: undefined,
+                  discount: undefined,
+                  location_id: undefined,
+                  promotion_id: undefined,
+                  promotion_name: undefined,
+                  creative_name: undefined,
+                  creative_slot: undefined,
+                  is_in_stock: 'yes',
+                  cms_id: `${this.lineItem.id}`,
+                  cms_full_id: `${this.lineItem.variant_id}`,
+                  cms_product_id: `${this.lineItem.product_id}`,
+                },
+              ],
+            },
+          };
+
+          window.dataLayer.push(notification);
+        }
       }
       CartRepository.change({
         id: `${this.variant.id}`,
@@ -163,31 +218,40 @@ export default {
             const toastEvent = new CustomEvent('toast-success', {
               detail: { cart, lineItem, product: this.product },
             });
-            const indexVal = cart.items.map((item, i) => i);
-            const [indexPosition] = indexVal.slice(-1);
-            const getURL = window.location.href;
+
             const notification = {
               event: 'add_to_cart_wf',
               ecommerce: {
-                currency: cart.currency,
-                value: (cart.total_price / 100).toFixed(2),
+                currency: 'MXN',
+                value: `${(this.lineItem.final_price / 100).toFixed(2)}`,
                 items: [
                   {
-                    item_id: cart.items[0].sku,
-                    item_name: cart.items[0].product_title,
-                    affiliation: 'Wild Fork Web',
-                    currency: cart.currency,
-                    discount: cart.items[0]?.discount_allocations[0],
-                    index: indexPosition,
-                    item_brand: cart.items[0].vendor,
-                    item_category: cart.items[0].product_type,
-                    item_category2: this.product.subtitle,
-                    item_category3: this.product.reviews_average,
-                    item_category4: this.product.reviews_count,
-                    item_list_name: getURL,
-                    item_variant: cart.items[0].product_weight,
-                    price: (cart.items[0].original_price / 100).toFixed(2),
-                    quantity: cart.items[0].quantity,
+                    item_id: this.lineItem.sku,
+                    item_name: this.lineItem.product_title,
+                    item_brand: 'Wildfork',
+                    item_category: this.product.tags.filter((e) => e.startsWith('category_')).length > 0 ? this.product.tags.filter((e) => e.startsWith('category_'))[0].split('category_')[1] : undefined,
+                    item_category2: this.product.tags.filter((e) => e.startsWith('class_')).length > 0 ? this.product.tags.filter((e) => e.startsWith('class_'))[0].split('class_')[1] : undefined,
+                    item_category3: undefined,
+                    item_category4: undefined,
+                    item_category5: undefined,
+                    avg_rating: `${this.product.reviews_average}`,
+                    reviews_count: `${this.product.reviews_count}`,
+                    item_variant: `${this.lineItem.net_weight}KG`,
+                    price: `${(this.lineItem.final_price / 100).toFixed(2)}`,
+                    quantity: '1',
+                    item_list_id: undefined,
+                    item_list_name: undefined,
+                    index: undefined,
+                    discount: undefined,
+                    location_id: undefined,
+                    promotion_id: undefined,
+                    promotion_name: undefined,
+                    creative_name: undefined,
+                    creative_slot: undefined,
+                    is_in_stock: 'yes',
+                    cms_id: `${this.lineItem.id}`,
+                    cms_full_id: `${this.lineItem.variant_id}`,
+                    cms_product_id: `${this.lineItem.product_id}`,
                   },
                 ],
               },

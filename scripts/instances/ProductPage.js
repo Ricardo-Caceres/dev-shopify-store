@@ -130,33 +130,48 @@ export default {
    * Update Liquid-rendered template
    */
   mounted() {
+    const convertedPrice = this.product.display_price / 100;
+    const numberPrice = Number.parseFloat(convertedPrice).toFixed(2);
     const payloadDL = {
       event: 'view_item_wf',
       ecommerce: {
         currency: 'MXN',
-        value: this.product.price_per_unit / 100,
+        value: numberPrice,
+        /*
+        */
         items: [
           {
             item_id: this.product.variants[0].sku,
             item_name: this.product.title,
-            affiliation: 'Wild Fork Web',
-            coupon: '',
-            currency: 'MXN',
-            discount: 0,
-            index: 1,
-            item_brand: this.product.vendor || 'Wild Fork',
-            item_category: this.product.tags[0].split('category_').join(''),
-            item_category2: this.product.tags[1].split('class:').join(''),
-            item_category3: this.product.reviews_average,
-            item_category4: this.product.reviews_count,
-            item_list_name: 'Product page',
-            item_variant: this.product.variants[0].title,
-            price: this.product.price_per_unit / 100,
-            quantity: 1,
+            item_brand: 'Wildfork',
+            item_category: this.product.tags.filter((e) => e.startsWith('category_')).length > 0 ? this.product.tags.filter((e) => e.startsWith('category_'))[0].split('category_')[1] : undefined,
+            item_category2: this.product.tags.filter((e) => e.startsWith('class_')).length > 0 ? this.product.tags.filter((e) => e.startsWith('class_'))[0].split('class_')[1] : undefined,
+            item_category3: undefined,
+            item_category4: undefined,
+            item_category5: undefined,
+            avg_rating: this.product.reviews_average.toString(),
+            reviews_count: this.product.reviews_count.toString(),
+            item_variant: `${this.product.net_weight}KG`,
+            price: `${(this.product.display_price / 100).toFixed(2)}`,
+            quantity: undefined,
+            item_list_id: undefined,
+            item_list_name: undefined,
+            index: undefined,
+            discount: undefined,
+            location_id: undefined,
+            promotion_id: undefined,
+            promotion_name: undefined,
+            creative_name: undefined,
+            creative_slot: undefined,
+            is_in_stock: this.product.available ? 'yes' : 'no',
+            cms_id: this.product.variants[0].id && this.product.variants[0].id.toString(),
+            cms_product_id: this.product.id && this.product.id.toString(),
+            cms_full_id: this.product.variants[0].id && this.product.variants[0].id.toString(),
           },
         ],
       },
     };
+
     window.dataLayer.push(payloadDL);
 
     document.addEventListener('openReviewsModal', this.openReviews);

@@ -3,7 +3,7 @@
 .quantity-selector {
   position: relative;
   display: flex;
-  flex-wrap: wrap;
+  flex-flow: column wrap;
   justify-content: flex-start;
   width: max-content;
 
@@ -108,10 +108,21 @@
     }
   }
 
+  &__container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+  }
+
   &__message {
-    color: $color-secondary;
+    color: $color-primary;
     font-size: 0.7rem;
     margin: 0.25rem 0 0;
+    font-weight: 700;
+  }
+
+  &__messageContainer {
+    text-align: center;
   }
 
   &__label {
@@ -159,6 +170,8 @@
 }
 
 .quantity-selector--new {
+  width: 138px;
+
   .quantity-selector__button {
     background: #e04826;
     border-radius: 4px;
@@ -173,5 +186,15 @@
 
   .quantity-selector__input {
     border: none;
+  }
+}
+
+.quantity-selector--disabled {
+  pointer-events: none;
+  opacity: 0.5;
+
+
+  .quantity-selector__button {
+    background: #cccccc;
   }
 }

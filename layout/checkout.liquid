@@ -64,7 +64,7 @@
   {%- assign is_payment_summary_hidden = true -%}
 {%- endif -%}
 
-<body data-payment-update-page="{{is_payment_update_page}}" class="layout layout--checkout {% if is_membership_checkout %}membership-checkout{% endif %}">
+<body data-payment-update-page="{{ is_payment_update_page }}" class="layout layout--checkout {% if is_membership_checkout %}membership-checkout{% endif %}">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WRXN7DM"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -211,118 +211,110 @@
 
 {% if checkout %}
     <script type="text/javascript">
-      const sessionItem = window.sessionStorage.getItem('itemCategories');
-      const categories = JSON.parse(sessionItem);
-      const itemCategory3 = categories?.map((item) => item.item_category3) || [];
-      const itemCategory4 = categories?.map((item) => item.item_category4) || [];
+        const step = Shopify.Checkout?.page;
 
-      var items = [];
-      {% for item in checkout.line_items %}
-        items.push({
-          item_id: '{{item.product.variants[0].sku}}',
-          item_name: '{{item.product.title}}',
-          affiliation: "Wild Fork WEB",
-          coupon: "",
-          currency: "MXN",
-          discount: 0.0,
-          index: {{forloop.index}},
-          item_brand: 'Wild Fork',
-          item_category: "{{item.product.type}}",
-          item_category2: "",
-          item_category3: itemCategory3[{{forloop.index}}] || "",
-          item_category4: itemCategory4[{{forloop.index}}] || "",
-          item_list_id: "",
-          item_list_name: "",
-          item_variant: "{{item.product.variants[0].title}}",
-          location_id: "",
-          price: ({{item.product.price}} / 100).toFixed(2),
-          quantity: {{item.quantity}}
+        if(step === 'show'){
+          const selectElement = document.getElementById("checkout_billing_address_country");
+
+          while (selectElement.options.length > 0) {
+            selectElement.remove(0);
+          }
+          const mexOpt = document.createElement('option');
+          mexOpt.value='Mexico';
+          mexOpt.text='México';
+          selectElement.add(mexOpt,null);
+        }
+
+        const sessionItem = window.sessionStorage.getItem('itemCategories');
+        const categories = JSON.parse(sessionItem);
+        const itemCategory3 = categories?.map((item) => item.item_category3) || [];
+        const itemCategory4 = categories?.map((item) => item.item_category4) || [];
+        const themeOrigin = theme.checkout.line_items.reduce((acc, item) => {
+          return acc + (item.properties._price * item.quantity);
+        }, 0) + theme.checkout.shipping_price;
+        const toNumber = (themeOrigin / 100).toFixed(2);
+
+        const lineItems = theme.checkout.line_items.map((item, i) => {
+          const prices = (item.properties._price / 100).toFixed(2);
+
+          return {
+            item_id: item.sku,
+            item_name: item.product.title,
+            item_brand: 'Wildfork',
+            item_category: item.product.type,
+            item_category2: item.product.tags[2].replace('class_', '') || undefined,
+            item_category3: undefined,
+            item_category4: undefined,
+            item_category5: undefined,
+            avg_rating: undefined,
+            reviews_count: undefined,
+            item_variant: `${item.product.net_weight}KG`,
+            price: prices,
+            quantity: `${item.quantity}`,
+            item_list_id: undefined,
+            item_list_name: undefined,
+            index: undefined,
+            discount: undefined,
+            location_id: undefined,
+            promotion_id: undefined,
+            promotion_name: undefined,
+            creative_name: undefined,
+            creative_slot: undefined,
+            is_in_stock: 'yes',
+            cms_id: `${item.variant_id}`,
+            cms_product_id: `${item.product_id}`,
+            cms_full_id: `${item.variant_id}`,
+          };
         });
-      {% endfor %}
+
       let radios = document.querySelectorAll('.edit_checkout .section--payment-method input[type="radio"]');
       let payment = '';
+
       document.addEventListener('click', function (event) {
-      const paymentMetods = ['Credit Card', 'PayPal', 'Cash'];
+      const paymentMethods = ['Credit Card', 'PayPal', 'Cash', 'Vales'];
       if (event.target.classList.contains('step__footer__continue-btn')) {
           radios.forEach(function(radio, index) {
               if (radio.checked) {
-                payment = paymentMetods[index];
+                payment = paymentMethods[index];
               }
           });
+
           let notification = {
             event: "add_payment_info_wf",
               ecommerce: {
-                value: ({{ checkout.total_price }} / 100).toFixed(2),
-                coupon: "",
                 payment_type: payment,
-                items: items,
+                value: toNumber,
+                items: lineItems,
               }
           };
+
           window.dataLayer.push(notification);
         }
       }, false);
+
+      if(step === 'thank_you'){
+        const orderNumber = document.querySelector('.os-order-number').innerText.replace('Pedido #', '');
+
+        let notification = {
+          event: "purchase_wf",
+            ecommerce: {
+              currency: "MXN",
+              transaction_id: orderNumber,
+              tax: '0.00',
+              shipping: (theme.checkout.shipping_price / 100).toFixed(2),
+              coupon: undefined, // theme.checkout.discount_code,
+              value: toNumber,
+              items: lineItems,
+            }
+        };
+
+        window.dataLayer.push(notification);
+      }
     </script>
-    <script type="text/javascript">
-  const step = Shopify.Checkout?.page;
 
-  if(step === 'show'){
-    const selectElement = document.getElementById("checkout_billing_address_country");
-
-    while (selectElement.options.length > 0) {
-      selectElement.remove(0);
-    }
-    const mexOpt = document.createElement('option');
-    mexOpt.value='Mexico';
-    mexOpt.text='México';
-    selectElement.add(mexOpt,null);
-  }
-  if(step === 'thank_you'){
-    var items = [];
-    {% for item in checkout.line_items %}
-          items.push({
-            item_id: '{{item.product.variants[0].sku}}',
-            item_name: '{{item.product.title}}',
-            affiliation: "Wild Fork WEB",
-            coupon: "",
-            currency: "MXN",
-            discount: 0.0,
-            index: {{forloop.index}},
-            item_brand: "{{item.product.vendor}}",
-            item_category: "{{item.product.type}}",
-            item_category2: "",
-            item_list_id: "",
-            item_list_name: "",
-            item_variant: "{{item.product.variants[0].title}}",
-            location_id: "WEB",
-            price: ({{item.product.price}} / 100).toFixed(2),
-            quantity: {{item.quantity}}
-          });
-      {% endfor %}
-    let tr = document.querySelector('span.os-order-number').innerHTML.trim().split(" ").pop();
-    let total = {{ checkout.total_price }}
-
-    let notification = {
-      event: "purchase_wf",
-        ecommerce: {
-          currency: "MXN",
-          transaction_id: tr,
-          value: (total / 100).toFixed(2),
-          affiliation: "Wildfork web",
-          coupon: "",
-          shipping: '',
-          tax: '',
-          items: items,
-        }
-    };
-    window.dataLayer.push(notification);
-  }
-
-
-</script>
 {% endif %}
 
   <script>
-
   window.onload = function() {
     let header_button = window.document.querySelectorAll("*[class^=\"countdown_annoucement_bar_cta_\"]")[0];
     header_button.style.color = '#fff';
@@ -333,5 +325,4 @@
   <script>
       window.checkoutIsLoading = false;
   </script>
-
 </body>

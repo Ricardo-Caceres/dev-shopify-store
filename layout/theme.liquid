@@ -16,6 +16,8 @@ Objects Referenced:
 <!DOCTYPE html>
 <html class="js-noscript" lang="{{ request.locale.iso_code }}">
 
+
+
 <head>
   <link rel='preconnect dns-prefetch' href='https://triplewhale-pixel.web.app/' crossorigin />
   <link rel='preconnect dns-prefetch' href='https://api.config-security.com/' crossorigin />
@@ -27,6 +29,14 @@ Objects Referenced:
 
   <script src="//rum-static.pingdom.net/pa-64b0baa2c1d6cb00120001fe.js" async></script>
 
+  <script>
+    window.gtmCartProductsMeta = window.gtmCartProductsMeta || {}
+    {% for item in cart.items %}
+    window.gtmCartProductsMeta[{{ item.product || json }}.id] = {
+      tags: {{ item.product || json }}.tags
+    }
+    {% endfor %}
+  </script>
   <!-- Google Tag Manager -->
   <script>
     (function (w, d, s, l, i) {
@@ -150,29 +160,38 @@ endif
           cartItemsArr.push({
             item_id: item.sku,
             item_name: item.product_title,
-            affiliation: "Wild Fork Web",
-            currency: 'MXN',
-            discount: 0,
-            index: i,
-            item_brand: "Wild Fork",
-            item_category: item.product_type,
-            item_category2: '',
-            item_category3: '',
-            item_category4: '',
-            item_category5: '',
-            item_list_name: "Checkout",
-            item_variant: item.product_weight,
+            item_brand: 'Wildfork',
+            item_category: window.gtmCartProductsMeta[`${item.product_id}`] && window.gtmCartProductsMeta[`${item.product_id}`].tags.filter((e) => e.startsWith('category_')).length > 0 ? window.gtmCartProductsMeta[`${item.product_id}`].tags.filter((e) => e.startsWith('category_'))[0].split('category_')[1] : undefined,
+            item_category2: window.gtmCartProductsMeta[`${item.product_id}`] && window.gtmCartProductsMeta[`${item.product_id}`].tags.filter((e) => e.startsWith('class_')).length > 0 ? window.gtmCartProductsMeta[`${item.product_id}`].tags.filter((e) => e.startsWith('class_'))[0].split('class_')[1] : undefined,
+            item_category3: undefined,
+            item_category4: undefined,
+            item_category5: undefined,
+            avg_rating: undefined,
+            reviews_count: undefined,
+            item_variant: `${item.product_weight}`,
             price: convertedPrice,
-            quantity: item.quantity
+            quantity:  item.quantity.toString(),
+            item_list_id: undefined,
+            item_list_name: undefined,
+            index: undefined,
+            discount: undefined,
+            location_id: undefined,
+            promotion_id: undefined,
+            promotion_name: undefined,
+            creative_name: undefined,
+            creative_slot: undefined,
+            is_in_stock: 'yes',
+            cms_id: `${item.id}`,
+            cms_product_id: `${item.product_id}`,
+            cms_full_id: `${item.variant_id}`,
           });
         }
 
-        dataLayer.push({
+        window.dataLayer.push({
           event: "begin_checkout_wf",
           ecommerce: {
-            item_list_name: "Checkout",
             currency: cartItems.currency,
-            value: cartItems.original_total_price.toFixed(2) / 100,
+            value: (cartItems.items_subtotal_price / 100).toFixed(2),
             items: cartItemsArr
           }
         });
@@ -205,102 +224,48 @@ endif
   </script>
 
   <script>
-    window.addEventListener('load', function () {
-      let sliderImages = document.querySelectorAll('.slider__slide--adjustable');
-      let altText = document.querySelectorAll('.section--basic .responsive-image .responsive-image__image');
+      if (window.MutationObserver){
+      var observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          mutation.addedNodes.forEach(addedNode => {
 
-      [
-        ...sliderImages,
-        ...altText
-      ].forEach((element, index) => {
-        let nameImage;
-        let buttonUrl = "https://wildfork.mx/";
-
-        if (element.children[0].children[0]?.firstChild !== null) {
-          buttonUrl = element.children[0].children[0]?.firstChild.getAttribute('href');
-        }
-        if (element.tagName === 'DIV') {
-          nameImage = window
-            .getComputedStyle(element)
-            .getPropertyValue('background-image')
-            .replace(/url\((['"])?(.*?)\1\)/gi, '$2')
-            .split(',')[0]
-            .split('/')
-            .pop()
-            .split('.jpg')[0];
-        } else {
-          nameImage = element.getAttribute('alt');
-        }
-
-        setTimeout(() => {
-          dataLayer.push({
-            event: 'view_promotion_wf',
-            ecommerce: {
-              creative_name: nameImage,
-              creative_slot: 'slider ' + index,
-              promotion_id: buttonUrl
+            if(addedNode.tagName === "DIV" && addedNode.classList.contains('tns-slider') && addedNode.classList.contains('slider') && addedNode.id.startsWith('tns')){
+              addedNode.querySelectorAll('div[id^="block--"].tns-item').forEach((el, index)=>{
+                var url = '';
+                try{
+                  url = new URL(el.querySelector('a').href);
+                }catch(e){}
+                el.dataset.waPromotionImpression="true"
+                el.dataset.waPromotionId= el && el.id && el.id.split('block--').length > 1 ? el.id.split('block--')[1] : 'not set',
+                el.dataset.waPromotionName="slider",
+                el.dataset.waPromotionCreativeName= url.pathname,
+                el.dataset.waPromotionCreativeSlot=index
+              })
             }
           });
-        }, 3000);
+        });
       });
+      observer.observe(document.body, {
+        attributes: true,
+        childList: true,
+        subtree: true,
+        characterData: true
+      });
+    };
 
-    }, false);
-  </script>
-
-  <script>
-    window.addEventListener('load', function () {
-      setTimeout(() => {
-        let sliderSections = document.querySelectorAll('.section--slider');
-        let sliderSectionsArr = [];
-        sliderSections.forEach((element) => {
-          if (element.querySelector('.section__header')) {
-            let sliderSectionsHeader = element.querySelector('.section__header .section__heading').innerText;
-            let sliderSectionsObj = {
-              sectionHeader: sliderSectionsHeader,
-              sectionAltText: []
-            };
-
-            let altText = element.querySelectorAll('.section__content .section__slider .tns-outer .product-tile__gallery .product-tile__link');
-
-            altText.forEach((element, index) => {
-              let toNumber = element.getAttribute('data-product-price').replace(/[^0-9.-]+/g, "") / 100;
-              let convertedPrice = toNumber.toFixed(2);
-
-              let altTextObj = {
-                item_id: element.getAttribute('data-product-sku'),
-                item_name: element.getAttribute('data-product-title'),
-                affiliation: "Wild Fork Web",
-                currency: "MXN",
-                discount: 0,
-                index,
-                item_brand: 'Wild Fork',
-                item_category: element.getAttribute('data-product-category'),
-                item_category2: "",
-                item_category3: element.getAttribute('data-product-category-3'),
-                item_category4: element.getAttribute('data-product-category-4'),
-                item_list_name: "Home",
-                item_variant: element.getAttribute('data-product-variant'),
-                price: convertedPrice
-              };
-
-              sliderSectionsObj.sectionAltText.push(altTextObj);
-            });
-
-            sliderSectionsArr.push(sliderSectionsObj);
-          }
-        });
-
-        sliderSectionsArr.forEach((element) => {
-          dataLayer.push({
-            event: "view_item_list_wf",
-            ecommerce: {
-              item_list_name: "Home",
-              items: element.sectionAltText
-            }
-          });
-        });
-      }, 10000);
-    }, false);
+    setTimeout(()=>{
+        document.querySelectorAll('.slider > div[id^="block--"].tns-item').forEach((el, index)=> {
+          var url = '';
+          try{
+            url = new URL(el.querySelector('a').href);
+          }catch(e){}
+          el.dataset.waPromotionImpression="true"
+          el.dataset.waPromotionId= el && el.id && el.id.split('block--').length > 1 ? el.id.split('block--')[1] : 'not set',
+          el.dataset.waPromotionName="slider",
+          el.dataset.waPromotionCreativeName= url.pathname,
+          el.dataset.waPromotionCreativeSlot=index
+        })
+    }, 3000);
   </script>
 
   <script src="{{ 'lazysizes.min.js' | asset_url }}" defer></script>

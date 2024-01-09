@@ -36,18 +36,18 @@
     "dev_algolia_prefix": "dev_",
     "prod_algolia_prefix": "shopify_",
     "klaviyo_company_id": "JbYAVp",
-    "klaviyo_default_list_id": "L33exH",
+    "klaviyo_default_list_id": "XdnLRw",
     "klaviyo_trade_area_list_id": "LXDULg",
     "yotpo_app_key": "JFUcOzpzWT57kptH4XGwiYWt112oGxZcMfV8kbP6",
     "announcement_bar": false,
-    "announcement_text_logged_in_left": "",
+    "announcement_text_logged_in_left": "<p>Estamos presentando demoras en nuestras entregas. Contáctanos al: <a href=\"tel:55 3233 4880\" target=\"_blank\" title=\"tel:55 3233 4880\">55 3233 4880<\/a> y te ayudaremos! :)<\/p>",
     "announcement_text_logged_in_right": "",
-    "announcement_text_logged_out_left": "",
+    "announcement_text_logged_out_left": "<p>Estamos presentando demoras en nuestras entregas. Contáctanos al: <a href=\"tel:55 3233 4880\" target=\"_blank\" title=\"tel:55 3233 4880\">55 3233 4880<\/a> y te ayudaremos! :)<\/p>",
     "announcement_text_logged_out_right": "",
     "announcement_bg_color": "#d14124",
     "shipping_price": "9.95",
-    "min_order_local": 250,
-    "min_order_ground": 250,
+    "min_order_local": 350,
+    "min_order_ground": 350,
     "min_order_air": 250,
     "google_map_api_key": "AIzaSyCiHJ0aa7VXYJ4oo8hN1fL1jsNwFG2w7oc",
     "contact_url": "shopify:\/\/pages\/faq",
@@ -601,6 +601,7 @@
       },
       "1573248649503": {
         "type": "featured_collection",
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "popout": false,
@@ -608,11 +609,11 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "DEL MAR POR MENOS DE $220",
-          "featured_collection": "pescados-por-menos-de-198",
-          "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/pescados-por-menos-de-198",
-          "button_style": "primary",
+          "heading": "ACOMPAÑAMIENTOS PARA LA PARRILLA",
+          "featured_collection": "acompanamientos-para-tu-asado",
+          "button_text": "Ver más",
+          "button_link": "shopify:\/\/collections\/acompanamientos",
+          "button_style": "feature",
           "button_icon": "none",
           "product_limit": 12
         }
@@ -1000,6 +1001,92 @@
               "tile_mobile_image": "shopify:\/\/shop_images\/Promo_Tile_Dia_del_Padre_Desk.png",
               "tile_link": ""
             }
+          },
+          "53c09dee-3511-4a3f-86d3-ec005491601c": {
+            "type": "promo_tile",
+            "disabled": true,
+            "settings": {
+              "collection": "combos",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 1,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Promo_Tile_Producto_de_Regalo.png",
+              "tile_tablet_image": "shopify:\/\/shop_images\/Promo_Tile_Producto_de_Regalo.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Promo_Tile_Producto_de_Regalo.png",
+              "tile_link": "shopify:\/\/collections\/productos-sugeridos"
+            }
+          },
+          "22a3c1e4-4d03-4372-96f2-172946b65cf7": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "nuevo-pollo",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 1,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Promo_Tile_Pollo.png",
+              "tile_tablet_image": "shopify:\/\/shop_images\/Promo_Tile_Pollo.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Promo_Tile_Pollo.png",
+              "tile_link": "https:\/\/wildfork.mx\/collections\/aves?utm_source=Promo+Tile+Pollo"
+            }
+          },
+          "c96c3ae6-9490-4198-9db9-895fa0b81433": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "nuevo-pollo",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 4,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Promo_Tile_Pollo_Variedad.png",
+              "tile_tablet_image": "shopify:\/\/shop_images\/Promo_Tile_Pollo_Variedad.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Promo_Tile_Pollo_Variedad.png",
+              "tile_link": "https:\/\/wildfork.mx\/collections\/aves?utm_source=Promo+Tile+Pollo"
+            }
+          },
+          "f4640366-61cb-4d87-b7be-8c996980e51b": {
+            "type": "promo_tile",
+            "disabled": true,
+            "settings": {
+              "collection": "productos-navidenos",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 1,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Promo_Tile_Catalogo_Navidad.png",
+              "tile_tablet_image": "shopify:\/\/shop_images\/Promo_Tile_Catalogo_Navidad.png",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Promo_Tile_Catalogo_Navidad.png",
+              "tile_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Catalogo_Fin_de_Ano_2023_Wild_Fork.pdf?v=1699987557"
+            }
           }
         },
         "block_order": [
@@ -1013,7 +1100,11 @@
           "d155b8cd-da54-4565-a77e-c5450d4d4585",
           "79d8a5f4-14f8-42e9-bece-95a410c58527",
           "a677c368-e475-4e82-ba66-0ce7c870d967",
-          "7c864762-536e-4517-91b3-e693f713f2cc"
+          "7c864762-536e-4517-91b3-e693f713f2cc",
+          "53c09dee-3511-4a3f-86d3-ec005491601c",
+          "22a3c1e4-4d03-4372-96f2-172946b65cf7",
+          "c96c3ae6-9490-4198-9db9-895fa0b81433",
+          "f4640366-61cb-4d87-b7be-8c996980e51b"
         ],
         "settings": {
         }
@@ -1023,11 +1114,10 @@
         "blocks": {
           "fb5321e0-f371-40e1-bbb4-a0f990a99cb8": {
             "type": "slide",
-            "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/desk_1409x425ALITAS_b0150b6b-45db-4cac-91e3-02673ee05d68.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408ALITAS_8aa3364c-34bf-4a75-bd65-75a33a72fd02.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425ALITAS_b61e0fc9-5904-4dfc-89c1-a95972cb16d0.jpg",
+              "background_image": "shopify:\/\/shop_images\/Banner_Variedad_Enero_Desk.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/Banner_Variedad_Enero_Tablet.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Variedad_Enero_Movil.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1052,7 +1142,165 @@
               "paragraph_style": "hero-title",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/3x2-alitas",
+              "button_link": "shopify:\/\/collections\/pescado-y-pollo",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "29a4fb88-a3a5-41fa-b9c5-b13a450041f3": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Banner_Kits_Enero_Desk.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/Banner_Kits_Enero_Tablet.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Kits_Enero_Movil.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "COMPRAR",
+              "button_text_mb": "COMPRAR",
+              "button_link": "shopify:\/\/collections\/combos",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5": {
+            "type": "slide",
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Kits_500_Enero_Desk.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/Kits_500_Enero_Tablet.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Kits_500_Enero_Movil.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/proteina-para-la-semana-por-menos-de-500",
+              "button_color": "#3d3935",
+              "button_color_mb": "",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "63875a1f-068e-4143-9c23-c22886144921": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/desk_1409x425cena_de_lujo.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408cena_de_lujo.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425cena_de_lujo.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "COMPRAR",
+              "button_text_mb": "COMPRAR",
+              "button_link": "shopify:\/\/collections\/sugerencias-navidenas",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
+          "14091f1e-5014-4eeb-b886-f27b78222107": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/desk_1409x425platillos_festivos.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408platillos_festivos.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425platillos_festivos.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 0,
+              "horizontal_alignment_mb": 0,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "paragraph",
+              "button_text": "COMPRAR",
+              "button_text_mb": "COMPRAR",
+              "button_link": "shopify:\/\/collections\/platillos-listos-navidenos",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "#ffffff",
@@ -1063,10 +1311,11 @@
           },
           "35c1acb7-6441-42dc-b896-75ac751ceb67": {
             "type": "slide",
+            "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/desk_1409x425menos_500_8fbd71a3-0f42-4453-a50a-26055972947e.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408menos_500_c9fa8d3e-016c-4131-84ea-7c5dbf5db124.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425menos_500_d00c16b3-8f2c-46c7-b8aa-ca2299ad24e2.jpg",
+              "background_image": "shopify:\/\/shop_images\/Banner_Semana_500_Diciembre_Desk.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/Banner_Semana_500_Diciembre_Tablet.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Semana_500_Diciembre_Movil.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1100,51 +1349,13 @@
               "button_icon": "none"
             }
           },
-          "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5": {
-            "type": "slide",
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/deskseptiembre_m.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/tabletseptiembre_m.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/movilseptiembre_m.jpg",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 0,
-              "horizontal_alignment_mb": 0,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "subtitle",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "paragraph",
-              "button_text": "Comprar",
-              "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/platillos-listos-mexicanos",
-              "button_color": "#3d3935",
-              "button_color_mb": "",
-              "button_bg_color": "#ffffff",
-              "button_bg_color_mb": "#ffffff",
-              "button_style": "custom",
-              "button_icon": "none"
-            }
-          },
           "61782a08-261c-4ad0-89be-1f49a6034981": {
             "type": "slide",
+            "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/desk_1409x425platillos_li.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408platillos_li.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425platillos_li.jpg",
+              "background_image": "shopify:\/\/shop_images\/Banner_Super_Precios_Desk.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/Banner_Super_Precios_Tablet.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Super_Precios_Movil.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1169,125 +1380,7 @@
               "paragraph_style": "hero-title",
               "button_text": "Comprar",
               "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/platillos-listos",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "#ffffff",
-              "button_bg_color_mb": "#ffffff",
-              "button_style": "custom",
-              "button_icon": "none"
-            }
-          },
-          "29a4fb88-a3a5-41fa-b9c5-b13a450041f3": {
-            "type": "slide",
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/desk_1409x425regalo_7ea4e569-ba00-479a-b895-2cf6935039f3.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408regalo.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425regalo_0df5e389-253b-4476-a476-3d795b7a1207.jpg",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 0,
-              "horizontal_alignment_mb": 0,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "hero-subtitle",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "paragraph",
-              "button_text": "COMPRAR",
-              "button_text_mb": "COMPRAR",
-              "button_link": "shopify:\/\/collections\/dia-a-dia-res-pollo-pescado-cerdo",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "#ffffff",
-              "button_bg_color_mb": "#ffffff",
-              "button_style": "custom",
-              "button_icon": "none"
-            }
-          },
-          "14091f1e-5014-4eeb-b886-f27b78222107": {
-            "type": "slide",
-            "disabled": true,
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/desk_1409x425regreso_a_cl_a8cf2100-ebd5-4e2d-871e-52bc3cf4bea9.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408regreso_a_cl_444efcd7-4201-4026-88f6-141077a9cd06.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425regreso_a_cl_f4725a02-977f-425a-96e6-df7c4f123c07.jpg",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 0,
-              "horizontal_alignment_mb": 0,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "hero-subtitle",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "paragraph",
-              "button_text": "COMPRAR",
-              "button_text_mb": "COMPRAR",
-              "button_link": "shopify:\/\/collections\/regreso-a-clases",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "#ffffff",
-              "button_bg_color_mb": "#ffffff",
-              "button_style": "custom",
-              "button_icon": "none"
-            }
-          },
-          "63875a1f-068e-4143-9c23-c22886144921": {
-            "type": "slide",
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/desk_1409x425carnita_asad.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408carnita_asad.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425carnita_asad.jpg",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 0,
-              "horizontal_alignment_mb": 0,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "hero-subtitle",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "paragraph",
-              "button_text": "COMPRAR",
-              "button_text_mb": "COMPRAR",
-              "button_link": "shopify:\/\/collections\/todo-para-tu-asado-al-mejor-precio",
+              "button_link": "shopify:\/\/collections\/super-precios",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "#ffffff",
@@ -1299,12 +1392,12 @@
         },
         "block_order": [
           "fb5321e0-f371-40e1-bbb4-a0f990a99cb8",
-          "35c1acb7-6441-42dc-b896-75ac751ceb67",
-          "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5",
-          "61782a08-261c-4ad0-89be-1f49a6034981",
           "29a4fb88-a3a5-41fa-b9c5-b13a450041f3",
+          "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5",
+          "63875a1f-068e-4143-9c23-c22886144921",
           "14091f1e-5014-4eeb-b886-f27b78222107",
-          "63875a1f-068e-4143-9c23-c22886144921"
+          "35c1acb7-6441-42dc-b896-75ac751ceb67",
+          "61782a08-261c-4ad0-89be-1f49a6034981"
         ],
         "settings": {
           "background_color": "#ffffff",
@@ -1638,6 +1731,10 @@
       },
       "16533227078f590990": {
         "type": "featured_collection",
+        "disabled": true,
+        "custom_css": [
+          ".action--feature {background: transparent; color: $color-quaternary; border-color: $color-primary; border: none;}"
+        ],
         "settings": {
           "background_color": "#ffffff",
           "popout": false,
@@ -1645,11 +1742,11 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "RES PARA TUS COMIDAS POR MENOS DE $198",
-          "featured_collection": "res-dia-a-dia-por-menos-de-198",
-          "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/res-dia-a-dia-por-menos-de-198",
-          "button_style": "primary",
+          "heading": "DELICIOSOS CORTES PARA CELEBRAR",
+          "featured_collection": "carrusel-res-asado",
+          "button_text": "Ver más",
+          "button_link": "shopify:\/\/collections\/grandes-cortes-para-un-gran-asado",
+          "button_style": "feature",
           "button_icon": "none",
           "product_limit": 12
         }
@@ -1745,12 +1842,61 @@
               "icon": "hamburger"
             }
           },
+          "737d5728-37f5-4232-8dc3-f7c0338ecf69": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "Thanksgiving",
+              "title_short": "Thanksgiving",
+              "link": "shopify:\/\/collections\/thanksgiving",
+              "icon": "heart-outline"
+            }
+          },
+          "a4418644-a702-42d1-8988-ad79bde77c7f": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "AÑO NUEVO",
+              "title_short": "NEW YEARS",
+              "link": "shopify:\/\/collections\/sugerencias-navidenas",
+              "icon": "dish"
+            }
+          },
+          "661dc580-aaf1-4954-80d3-b59a1c1fab48": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "EXÓTICOS",
+              "title_short": "EXÓTICOS",
+              "link": "shopify:\/\/collections\/exoticos",
+              "icon": "chef"
+            }
+          },
+          "0b668a73-5fcd-4840-8368-3c13abe41710": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "se agotan",
+              "title_short": "se agotan",
+              "link": "shopify:\/\/collections\/los-basicos-para-tu-cena",
+              "icon": "cart"
+            }
+          },
+          "1e123103-46cb-4615-ab23-1e7a7fbf6a76": {
+            "type": "category",
+            "settings": {
+              "title": "Lo nuevo",
+              "title_short": "Lo nuevo",
+              "link": "shopify:\/\/collections\/lanzamientos",
+              "icon": "award"
+            }
+          },
           "116744b9-fdbd-4ed2-b470-cdfcdbca1e00": {
             "type": "category",
             "settings": {
               "title": "Res",
               "title_short": "Res",
-              "link": "shopify:\/\/collections\/res",
+              "link": "shopify:\/\/collections\/res-asado",
               "icon": "angus-beef"
             }
           },
@@ -1759,7 +1905,7 @@
             "settings": {
               "title": "Pollo",
               "title_short": "Pollo",
-              "link": "shopify:\/\/collections\/aves",
+              "link": "shopify:\/\/collections\/nuevo-pollo",
               "icon": "chicken"
             }
           },
@@ -1768,7 +1914,7 @@
             "settings": {
               "title": "Pescado",
               "title_short": "Pescado",
-              "link": "shopify:\/\/collections\/pescados-y-mariscos",
+              "link": "shopify:\/\/collections\/mas-vendidos-pescados",
               "icon": "fish"
             }
           },
@@ -1777,26 +1923,17 @@
             "settings": {
               "title": "Cerdo",
               "title_short": "Cerdo",
-              "link": "shopify:\/\/collections\/cerdo",
+              "link": "shopify:\/\/collections\/mas-vendidos-cerdo",
               "icon": "pork"
             }
           },
           "470f3889-915e-49c9-bc22-b974d9b70ed8": {
             "type": "category",
             "settings": {
-              "title": "Rápido y fácil",
-              "title_short": "Rápido y fácil",
+              "title": "READY MEAL",
+              "title_short": "READY MEAL",
               "link": "shopify:\/\/collections\/rapido-y-facil",
               "icon": "utensils"
-            }
-          },
-          "a4418644-a702-42d1-8988-ad79bde77c7f": {
-            "type": "category",
-            "settings": {
-              "title": "Paquetes",
-              "title_short": "Kits",
-              "link": "shopify:\/\/collections\/combos",
-              "icon": "basket"
             }
           },
           "f037a2da-d93b-443b-92a3-21746d532999": {
@@ -1807,16 +1944,6 @@
               "title_short": "Desayuno",
               "link": "shopify:\/\/collections\/desayuno",
               "icon": "cake"
-            }
-          },
-          "1e123103-46cb-4615-ab23-1e7a7fbf6a76": {
-            "type": "category",
-            "disabled": true,
-            "settings": {
-              "title": "Lo nuevo",
-              "title_short": "Lo nuevo",
-              "link": "shopify:\/\/collections\/lanzamientos",
-              "icon": "award"
             }
           }
         },
@@ -1829,14 +1956,17 @@
           "0e7f673d-fbc1-48a7-9430-75eea5f4b8a5",
           "df8bb59e-6155-4088-bbf3-bb8926514900",
           "9147aa2f-1ca2-4585-8023-8a36b02b8a57",
+          "737d5728-37f5-4232-8dc3-f7c0338ecf69",
+          "a4418644-a702-42d1-8988-ad79bde77c7f",
+          "661dc580-aaf1-4954-80d3-b59a1c1fab48",
+          "0b668a73-5fcd-4840-8368-3c13abe41710",
+          "1e123103-46cb-4615-ab23-1e7a7fbf6a76",
           "116744b9-fdbd-4ed2-b470-cdfcdbca1e00",
           "804f891f-4605-41b8-9095-0e53e388094f",
           "6e12c599-ac38-4cab-9bd9-d30f2131bb80",
           "553779e3-b0b2-4778-a3f3-fecce5882d40",
           "470f3889-915e-49c9-bc22-b974d9b70ed8",
-          "a4418644-a702-42d1-8988-ad79bde77c7f",
-          "f037a2da-d93b-443b-92a3-21746d532999",
-          "1e123103-46cb-4615-ab23-1e7a7fbf6a76"
+          "f037a2da-d93b-443b-92a3-21746d532999"
         ],
         "settings": {
         }
@@ -2008,24 +2138,6 @@
       },
       "c7f924c1-efa7-40ee-844b-6b23ee8172aa": {
         "type": "featured_collection",
-        "settings": {
-          "background_color": "#ffffff",
-          "popout": false,
-          "parallax": false,
-          "light": false,
-          "icon": "none",
-          "icon_size": 36,
-          "heading": "TUS FAVORITOS DE POLLO POR MENOS DE $98",
-          "featured_collection": "pollo-por-menos-de-98",
-          "button_text": "COMPRAR",
-          "button_link": "shopify:\/\/collections\/pollo-por-menos-de-98",
-          "button_style": "primary",
-          "button_icon": "none",
-          "product_limit": 12
-        }
-      },
-      "101a1c12-ea49-4836-ad62-183157139d35": {
-        "type": "featured_collection",
         "disabled": true,
         "settings": {
           "background_color": "#ffffff",
@@ -2034,11 +2146,29 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "PAQUETES A PRECIO ESPECIAL",
-          "featured_collection": "kits",
-          "button_text": "COMPRAR",
-          "button_link": "shopify:\/\/collections\/kits",
-          "button_style": "primary",
+          "heading": "TUS HAMBURGUESAS FAVORITAS",
+          "featured_collection": "hamburguesas",
+          "button_text": "Ver más",
+          "button_link": "shopify:\/\/collections\/hamburguesas",
+          "button_style": "feature",
+          "button_icon": "none",
+          "product_limit": 12
+        }
+      },
+      "101a1c12-ea49-4836-ad62-183157139d35": {
+        "type": "featured_collection",
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "LOS MÁS POPULARES DE CERDO PARA TU SEMANA",
+          "featured_collection": "mas-vendidos-cerdo",
+          "button_text": "Ver más",
+          "button_link": "shopify:\/\/collections\/mas-vendidos-cerdo",
+          "button_style": "feature",
           "button_icon": "none",
           "product_limit": 12
         }
@@ -2049,9 +2179,9 @@
           "06fd77ba-0997-4c00-b6c9-9c706c84f1a2": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/WF_Way_Desk.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/WF_WayWF_way.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/WF_Way_Movil.jpg",
+              "background_image": "shopify:\/\/shop_images\/deskxq_congelado_compress_jpgv1_squoosh.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408xq_congelado_squoosh.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/movil_600x638_xq_congeladoxq_congelado_compressed_Squoosh.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -2105,11 +2235,10 @@
         "blocks": {
           "07f59159-1f01-40df-9959-773ddf8cf414": {
             "type": "slide",
-            "disabled": true,
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/desk_1409x425chiles_ed7f9e0a-bd15-4797-9a83-b9625b2d5315.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/tablet_768x408chiles_5f85e20d-4977-465f-8417-482ee837fcdd.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/movil_400x425chiles_53157572-b880-4098-a1dc-b26569d15b2e.jpg",
+              "background_image": "shopify:\/\/shop_images\/Banner_Catalogo_Navidad_2023_Desk.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/Banner_Catalogo_Navidad_2023_Tablet.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Catalogo_Navidad_2023_Movil.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -2132,14 +2261,14 @@
               "paragraph": "",
               "paragraph_mb": "",
               "paragraph_style": "paragraph",
-              "button_text": "COMPRAR",
-              "button_text_mb": "COMPRAR",
-              "button_link": "shopify:\/\/collections\/platillos-listos-mexicanos",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "#ffffff",
-              "button_bg_color_mb": "#ffffff",
-              "button_style": "custom",
+              "button_text": "DESCARGA AQUÍ",
+              "button_text_mb": "DESCARGA AQUÍ",
+              "button_link": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Catalogo_Fin_de_Ano_2023_Wild_Fork.pdf?v=1699987557",
+              "button_color": "#ffffff",
+              "button_color_mb": "#ffffff",
+              "button_bg_color": "#dc4405",
+              "button_bg_color_mb": "#dc4405",
+              "button_style": "primary",
               "button_icon": "none"
             }
           },
@@ -2242,6 +2371,7 @@
       },
       "2adc6194-27c2-491f-a768-e0ba8135e59b": {
         "type": "featured_collection",
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "popout": false,
@@ -2249,11 +2379,11 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "POPULARES DE CERDO POR MENOS DE $148",
-          "featured_collection": "cerdo-por-menos-de-148",
-          "button_text": "Comprar",
-          "button_link": "shopify:\/\/collections\/cerdo-por-menos-de-148",
-          "button_style": "primary",
+          "heading": "COSTILLITAS PARA CHUPARSE LOS DEDOS",
+          "featured_collection": "costillas-1",
+          "button_text": "Ver más",
+          "button_link": "shopify:\/\/collections\/costillas",
+          "button_style": "feature",
           "button_icon": "none",
           "product_limit": 12
         }
@@ -2326,7 +2456,7 @@
             "type": "slide",
             "settings": {
               "background_color": "#ccc9c9",
-              "light": false,
+              "light": true,
               "icon": "account",
               "icon_size": 36,
               "paragraph": "\"Todos los productos que he comprado están excelentes con una calidad superior y lo que ya está preparado muy fácil de poner en la mesa y muy sabroso.\"                       \n\nErwin C."
@@ -2336,7 +2466,7 @@
             "type": "slide",
             "settings": {
               "background_color": "#ccc9c9",
-              "light": false,
+              "light": true,
               "icon": "account",
               "icon_size": 36,
               "paragraph": "\"La atención por parte del personal, es excelente, la toma de pedido por via WhatsApp es buenísima, y la entrega a domicilio excelente, y rápida.\" \n\nLucía R."
@@ -2346,7 +2476,7 @@
             "type": "slide",
             "settings": {
               "background_color": "#ccc9c9",
-              "light": false,
+              "light": true,
               "icon": "account",
               "icon_size": 36,
               "paragraph": "\"Hasta el momento, todo ha sido calidad.\"\nZara V."
@@ -2356,7 +2486,7 @@
             "type": "slide",
             "settings": {
               "background_color": "#ffffff",
-              "light": false,
+              "light": true,
               "icon": "account",
               "icon_size": 36,
               "paragraph": "\"La carne siempre fresca, muy rica.\"\nAriadna S."
@@ -2366,7 +2496,7 @@
             "type": "slide",
             "settings": {
               "background_color": "#ffffff",
-              "light": false,
+              "light": true,
               "icon": "account",
               "icon_size": 36,
               "paragraph": "\"Muy buena tienda. Muy buenos productos y excelente servicio a domicilio.\"\nJuan Z."
@@ -2376,7 +2506,7 @@
             "type": "slide",
             "settings": {
               "background_color": "#ffffff",
-              "light": false,
+              "light": true,
               "icon": "account",
               "icon_size": 36,
               "paragraph": "\"Su empaque individual es muy práctico, cuando alguien tiene un pequeño antojo, no se desperdició nada y se complementó con cualquier cosa.\"\nMaria P."
@@ -2386,7 +2516,7 @@
             "type": "slide",
             "settings": {
               "background_color": "#ffffff",
-              "light": false,
+              "light": true,
               "icon": "account",
               "icon_size": 36,
               "paragraph": "\"Excelente servicio y producto. Me gusta el sabor de la carne, el precio igualmente y por supuesto el servicio. Excelente.\"\nMaria M."
@@ -2396,7 +2526,7 @@
             "type": "slide",
             "settings": {
               "background_color": "#ffffff",
-              "light": false,
+              "light": true,
               "icon": "account",
               "icon_size": 36,
               "paragraph": "\"Buen precio y sevicio rápido\nExcelente opcion para surtirse de alimentos preparados o para cocinar. Una amplia gama de productos y todo muy rico.\"\nJuan H."
@@ -2406,7 +2536,7 @@
             "type": "slide",
             "settings": {
               "background_color": "#ffffff",
-              "light": false,
+              "light": true,
               "icon": "account",
               "icon_size": 36,
               "paragraph": "\"Es la tercera vez que compro en Wild Fork y estoy completamente satisfecho, con los productos y la atención.\"\nCarlos R."
@@ -2416,7 +2546,7 @@
             "type": "slide",
             "settings": {
               "background_color": "#3d3935",
-              "light": false,
+              "light": true,
               "icon": "account",
               "icon_size": 36,
               "paragraph": "\"Buena calidad en los productos.\nMe gustaron los productos que me enviaron, frescos, sellados al vacío.\"\nAntonio P."
@@ -2436,8 +2566,8 @@
           "5c11bb4a-4b69-44fc-81d7-6ddbbedbd7f5"
         ],
         "settings": {
-          "background_image": "shopify:\/\/shop_images\/DESK_TESTIMONIAL.png",
-          "background_image_mb": "shopify:\/\/shop_images\/MOVIL_TESTIMONIAL.png",
+          "background_image": "shopify:\/\/shop_images\/testimonial_Mesa_de_trabajo_1.png",
+          "background_image_mb": "shopify:\/\/shop_images\/testimonial_mobile-min_squoosh.webp",
           "background_size": "custom",
           "background_size_custom": 425,
           "slides_to_show": 3,
@@ -2455,22 +2585,152 @@
           "paragraph_1": "Trabajamos con los mejores proveedores en todo el mundo para ofrecerte productos con la mejor calidad.",
           "link_1": "#",
           "button_1": "LEER MAS >",
-          "img_path_1": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Frame_1.png?v=1692315211",
+          "img_path_1": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Recurso_5iconos_WF_resize.webp?v=1695146461",
           "title_2": "COMPRA A TU MANERA",
           "paragraph_2": "Elige entre más de 500 productos. Compra en tienda o en línea, programa tu entrega o recoge en tienda.",
           "link_2": "#",
           "button_2": "ORDENA PRIMERA VEZ GRATIS >",
-          "img_path_2": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Frame_2.png?v=1692315211",
+          "img_path_2": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Recurso_4iconos_WF_resize_squoosh.webp",
           "title_3": "TEMPERATURAS BAJAS. ALTOS ESTÁNDARES",
           "paragraph_3": "Nuestra técnica única de congelación rápida mantiene los alimentos más frescos y por más tiempo.",
           "link_3": "#",
           "button_3": "COMO DESCONGELAR >",
-          "img_path_3": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Frame_3.png?v=1692315211",
+          "img_path_3": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Recurso_2iconos_WF_resize_squoos.webp",
           "title_4": "INSPIRA TU PRÓXIMA COMIDA",
           "paragraph_4": "Explora nuestras deliciosas recetas elaboradas por nuestro Chef para ayudarte a inspirar tu próxima comida.",
           "link_4": "#",
           "button_4": "RECETAS >",
-          "img_path_4": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Frame_4.png?v=1692315211"
+          "img_path_4": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Recurso_3iconos_WF_resize_squoosh.webp"
+        }
+      },
+      "8231bd3a-2dcf-4f30-973c-7e2caef26f7b": {
+        "type": "featured_collection",
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "DELICIOSOS PRODUCTOS DEL MAR AL MEJOR PRECIO",
+          "featured_collection": "mas-vendidos-pescados",
+          "button_text": "Ver más",
+          "button_link": "shopify:\/\/collections\/mas-vendidos-pescados",
+          "button_style": "feature",
+          "button_icon": "none",
+          "product_limit": 12
+        }
+      },
+      "f65a7548-81e6-4230-8077-52ebf3dd7974": {
+        "type": "featured_collection",
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "TUS FAVORITOS DE RES SIN GASTAR DE MÁS",
+          "featured_collection": "mas-vendidos-res",
+          "button_text": "Ver más",
+          "button_link": "shopify:\/\/collections\/mas-vendidos-res",
+          "button_style": "feature",
+          "button_icon": "none",
+          "product_limit": 12
+        }
+      },
+      "d8eee436-9c61-428b-b3ca-d9ce9abe555c": {
+        "type": "featured_collection",
+        "disabled": true,
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "Prepárate para el 2024",
+          "featured_collection": "preparate-para-el-2024",
+          "button_text": "Ver más",
+          "button_link": "shopify:\/\/collections\/preparate-para-el-2024",
+          "button_style": "feature",
+          "button_icon": "none",
+          "product_limit": 12
+        }
+      },
+      "ba676bc9-33ca-41af-b367-10bcf3d4e1d0": {
+        "type": "featured_collection",
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "PREPARA COMIDAS SALUDABLES CON LA MEJOR VARIEDAD",
+          "featured_collection": "nuevo-pollo",
+          "button_text": "Ver más",
+          "button_link": "shopify:\/\/collections\/nuevo-pollo",
+          "button_style": "feature",
+          "button_icon": "none",
+          "product_limit": 12
+        }
+      },
+      "5bbe45b4-1b52-4555-b574-8d3521406c84": {
+        "type": "featured_collection",
+        "disabled": true,
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "Últimos Productos de Temporada",
+          "featured_collection": "los-basicos-para-tu-cena",
+          "button_text": "Ver más",
+          "button_link": "shopify:\/\/collections\/los-basicos-para-tu-cena",
+          "button_style": "feature",
+          "button_icon": "none",
+          "product_limit": 12
+        }
+      },
+      "cdc332a9-6b18-4fa3-902d-958d880be152": {
+        "type": "featured_collection",
+        "disabled": true,
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "Proteína para tu semana por menos de $500",
+          "featured_collection": "proteina-para-la-semana-por-menos-de-500",
+          "button_text": "Ver más",
+          "button_link": "shopify:\/\/collections\/proteina-para-la-semana-por-menos-de-500",
+          "button_style": "feature",
+          "button_icon": "none",
+          "product_limit": 12
+        }
+      },
+      "a8755cb6-dc9c-4b03-b70e-b6e058d6220f": {
+        "type": "featured_collection",
+        "disabled": true,
+        "settings": {
+          "background_color": "#ffffff",
+          "popout": false,
+          "parallax": false,
+          "light": false,
+          "icon": "none",
+          "icon_size": 36,
+          "heading": "RECOMENDACIONES DE AÑO NUEVO ✨",
+          "featured_collection": "sugerencias-navidenas",
+          "button_text": "Ver más",
+          "button_link": "shopify:\/\/collections\/sugerencias-navidenas",
+          "button_style": "feature",
+          "button_icon": "none",
+          "product_limit": 12
         }
       }
     },
@@ -2478,12 +2738,19 @@
       "1635423521e5032c00",
       "1128a788-1109-4f50-8cc0-76aeb114619c",
       "426bb3ae-fb1b-46cb-a9db-89ee795022c4",
+      "ba676bc9-33ca-41af-b367-10bcf3d4e1d0",
+      "a8755cb6-dc9c-4b03-b70e-b6e058d6220f",
+      "5bbe45b4-1b52-4555-b574-8d3521406c84",
       "16533227078f590990",
+      "f65a7548-81e6-4230-8077-52ebf3dd7974",
       "2adc6194-27c2-491f-a768-e0ba8135e59b",
       "65b24386-4d6e-46af-be39-3a261f368f57",
+      "8231bd3a-2dcf-4f30-973c-7e2caef26f7b",
+      "cdc332a9-6b18-4fa3-902d-958d880be152",
+      "d8eee436-9c61-428b-b3ca-d9ce9abe555c",
       "1573248649503",
-      "c7f924c1-efa7-40ee-844b-6b23ee8172aa",
       "101a1c12-ea49-4836-ad62-183157139d35",
+      "c7f924c1-efa7-40ee-844b-6b23ee8172aa",
       "f5f276cd-8dd6-4f93-a5f9-43a9ef8287de",
       "98830085-3400-440b-8dda-384e716f583c"
     ],
