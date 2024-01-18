@@ -565,5 +565,16 @@
         "label": "Storefront API access token (DEV)"
       }
     ]
+  },
+  {
+    "name": "BigQuery",
+    "settings": [
+      {
+        "type": "text",
+        "id": "big_query_api_key",
+        "label": "Google BigQuery API key",
+        "default": "cfa59d11f58fe52dd6230af065b81128"
+      }
+    ]
   }
 ]

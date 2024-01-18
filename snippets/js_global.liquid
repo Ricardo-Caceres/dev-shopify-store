@@ -261,6 +261,7 @@
 
   // 8. Settings
   theme.settings = {
+    bigQueryApiKey: {{ settings.big_query_api_key | json }},
     nostoAccountId: {{ settings.nosto_account_id | json }},
     gmapsApiKey: {{ settings.google_map_api_key | json }},
     klaviyoId:  {{ settings.klaviyo_company_id | json }},
