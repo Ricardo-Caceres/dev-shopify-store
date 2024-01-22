@@ -4,7 +4,7 @@
   <h1 class="py-10 uppercase margin-auto">Touchdown de sabor!</h1>
       <img src="{{ 'banner_nfl.png' | asset_url }}" class="w-full" alt="touchdown" />
       <h3 class="text-xl uppercase text-center">busca tu correo y conoce tu lugar en el ranking</h3>
-      <p class="text-center text-black text-sm">LOS PUNTOS ACUMULADOS TOTALES PUEDEN TARDAR hasta 24 HORAS PARA ACTUALIZARSE</p>
+      <p class="text-center text-black text-sm">Los puntos acumulados totales pueden tardar hasta 24 horas para actualizarse</p>
     <div class="flex flex-row items-center space-x-4">
       <input id="search-input" class="w-full input-search h-11 basis-75 outline-none" type="email" placeholder="Ingresa tu correo">
       <button class="button-search h-12 w-full basis-25" type="button" id="search-button" disabled>
@@ -60,6 +60,40 @@ const getData = async () => {
   return data.response;
 };
 
+const newGetData = async (email) => {
+  let settings = {
+    'method': 'POST',
+    'headers': {
+      'content-type': 'application/json',
+      'token': bigQueryApiKey,
+    },
+    'body': JSON.stringify({
+      'query': email,
+    }),
+  };
+
+  const response = await fetch('https://oms-temp.wildfork-beta.mx/big_query_finder', settings);
+  const data = await response.json();
+
+  return data.response[0];
+};
+
+const searchEmail = async (email) => {
+  const showTitlePosition = document.querySelector('.title-position');
+  const hideTitleList = document.querySelector('.ul-title');
+
+  // get out the first element of the array:
+  const emailFound = await newGetData(email);
+
+  if (emailFound) {
+    return emailFound;
+  }
+  hideTitleList.style.display = 'none';
+  showTitlePosition.style.display = 'none';
+  return { message: 'LO SENTIMOS, NO ENCONTRAMOS <br> el correo que buscaste.' };
+};
+
+
 // create a function to censured email after 2nd character to avoid spam with one asterisk and show the email format only:
 const censuredEmail = (email) => {
   const emailSplitted = email.split('@');
@@ -77,20 +111,6 @@ const censuredEmailArray = (data) => {
     return censuredEmailItem;
   });
   return censuredEmailArrayResolve;
-};
-
-const searchEmail = (email) => {
-  const showTitlePosition = document.querySelector('.title-position');
-  const hideTitleList = document.querySelector('.ul-title');
-
-  const emailFound = data.find((item) => item.email === email);
-
-  if (emailFound) {
-    return emailFound;
-  }
-  hideTitleList.style.display = 'none';
-  showTitlePosition.style.display = 'none';
-  return { message: 'LO SENTIMOS, NO ENCONTRAMOS <br> el correo que buscaste.' };
 };
 
 const showResult = (result) => {
@@ -156,8 +176,9 @@ document.querySelector('#search-button').addEventListener(
   'click',
   () => {
     const input = document.getElementById('search-input');
-    const result = searchEmail(input.value);
-    showResult(result);
+    searchEmail(input.value).then((result) => {
+      showResult(result);
+    });
   },
   false
 );
@@ -165,7 +186,7 @@ document.querySelector('#search-button').addEventListener(
 const renderPagination = (array, itemsPerPage, currentPage) => {
   const pagination = document.querySelector('.pagination');
   const listContainer = document.querySelector('.list-container');
-  const totalPages = Math.ceil(array.length / itemsPerPage);
+  const totalPages = 10; // Math.ceil(array.length / itemsPerPage);
   const firstPage = 1;
   const space = '...';
   const lastPage = totalPages;
