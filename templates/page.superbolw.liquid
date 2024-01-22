@@ -175,9 +175,16 @@ document.querySelector('#search-input').addEventListener('input', (event) => {
 document.querySelector('#search-button').addEventListener(
   'click',
   () => {
+    const listContainer = document.querySelector('.list-container');
+  const paginationContainer = document.querySelector('.pagination');
+
+    listContainer.style.display = 'none';
+    paginationContainer.style.display = 'none';
+    document.querySelector('.spinner').style.display = 'block';
     const input = document.getElementById('search-input');
     searchEmail(input.value).then((result) => {
       showResult(result);
+      document.querySelector('.spinner').style.display = 'none';
     });
   },
   false
@@ -261,10 +268,9 @@ const renderPagination = (array, itemsPerPage, currentPage) => {
 
 document.querySelector('.pagination').addEventListener('click', (event) => {
   const currentPage = parseInt(event.target.dataset.page);
-
   const elemento = document.getElementById('search-input');
-
   const posicion = elemento.offsetTop;
+
   if (currentPage) {
     window.scrollTo({
       top: posicion,
