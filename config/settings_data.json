@@ -927,7 +927,7 @@
               "tile_background": "#000000",
               "alpha": 0,
               "text_color": "#ffffff",
-              "tile_position": 4,
+              "tile_position": 5,
               "tile_title": "",
               "tile_body": "",
               "text_alignment": "center",
@@ -948,7 +948,7 @@
               "tile_background": "#000000",
               "alpha": 0,
               "text_color": "#ffffff",
-              "tile_position": 7,
+              "tile_position": 9,
               "tile_title": "",
               "tile_body": "",
               "text_alignment": "center",
@@ -969,7 +969,7 @@
               "tile_background": "#000000",
               "alpha": 0,
               "text_color": "#ffffff",
-              "tile_position": 10,
+              "tile_position": 13,
               "tile_title": "",
               "tile_body": "",
               "text_alignment": "center",
@@ -990,7 +990,7 @@
               "tile_background": "#000000",
               "alpha": 0,
               "text_color": "#ffffff",
-              "tile_position": 13,
+              "tile_position": 17,
               "tile_title": "",
               "tile_body": "",
               "text_alignment": "center",
@@ -1011,7 +1011,7 @@
               "tile_background": "#000000",
               "alpha": 0,
               "text_color": "#ffffff",
-              "tile_position": 16,
+              "tile_position": 21,
               "tile_title": "",
               "tile_body": "",
               "text_alignment": "center",
@@ -1032,7 +1032,7 @@
               "tile_background": "#000000",
               "alpha": 0,
               "text_color": "#ffffff",
-              "tile_position": 19,
+              "tile_position": 25,
               "tile_title": "",
               "tile_body": "",
               "text_alignment": "center",
@@ -1192,7 +1192,6 @@
           },
           "promo_tile_VcURqc": {
             "type": "promo_tile",
-            "disabled": true,
             "settings": {
               "collection": "combos",
               "desktop_tile_span": "one_quarter",
@@ -1201,14 +1200,35 @@
               "tile_background": "#000000",
               "alpha": 0,
               "text_color": "#ffffff",
-              "tile_position": 14,
+              "tile_position": 1,
               "tile_title": "",
               "tile_body": "",
               "text_alignment": "center",
               "vertical_alignment": "center",
-              "tile_desktop_image": "shopify:\/\/shop_images\/PT_Kits_Hamburguesas_sin_Descuento_Desk.jpg",
-              "tile_tablet_image": "shopify:\/\/shop_images\/PT_Kits_Hamburguesas_sin_Descuento_Desk.jpg",
-              "tile_mobile_image": "shopify:\/\/shop_images\/PT_Kits_Hamburguesas_sin_Descuento_Movil.jpg",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Promo_Tile_Kits_Super_Asadon_Desk.jpg",
+              "tile_tablet_image": "shopify:\/\/shop_images\/Promo_Tile_Kits_Super_Asadon_Desk.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Promo_Tile_Kits_Super_Asadon_Movil.jpg",
+              "tile_link": ""
+            }
+          },
+          "promo_tile_Yz8ft7": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "combos",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 18,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/Promo_Tile_Kits_Semana_Desk.jpg",
+              "tile_tablet_image": "shopify:\/\/shop_images\/Promo_Tile_Kits_Semana_Desk.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/Promo_Tile_Kits_Semana_Movil.jpg",
               "tile_link": ""
             }
           }
@@ -1234,7 +1254,8 @@
           "promo_tile_BwbaBM",
           "promo_tile_nEYA4V",
           "promo_tile_4Cz8mt",
-          "promo_tile_VcURqc"
+          "promo_tile_VcURqc",
+          "promo_tile_Yz8ft7"
         ],
         "settings": {
         }
@@ -1242,6 +1263,46 @@
       "1635423521e5032c00": {
         "type": "slideshow",
         "blocks": {
+          "61782a08-261c-4ad0-89be-1f49a6034981": {
+            "type": "slide",
+            "disabled": true,
+            "settings": {
+              "background_image": "shopify:\/\/shop_images\/Banner_Alitas_3x2_Desk.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/Banner_Alitas_3x2_Tablet.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Alitas_3x2_Movil.jpg",
+              "background_color": "#ffffff",
+              "text_font_color": "",
+              "text_font_color_mb": "",
+              "text_alignment": "center",
+              "text_alignment_mb": "center",
+              "horizontal_position": "center",
+              "horizontal_position_mb": "center",
+              "horizontal_alignment": 100,
+              "horizontal_alignment_mb": 100,
+              "vertical_alignment": "center",
+              "vertical_alignment_mb": "center",
+              "icon": "none",
+              "icon_size": 36,
+              "heading": "",
+              "heading_mb": "",
+              "heading_style": "hero-title",
+              "subtitle": "",
+              "subtitle_mb": "",
+              "subtitle_style": "hero-subtitle",
+              "paragraph": "",
+              "paragraph_mb": "",
+              "paragraph_style": "hero-title",
+              "button_text": "Comprar",
+              "button_text_mb": "Comprar",
+              "button_link": "shopify:\/\/collections\/3x2-alitas",
+              "button_color": "",
+              "button_color_mb": "",
+              "button_bg_color": "#ffffff",
+              "button_bg_color_mb": "#ffffff",
+              "button_style": "custom",
+              "button_icon": "none"
+            }
+          },
           "14091f1e-5014-4eeb-b886-f27b78222107": {
             "type": "slide",
             "settings": {
@@ -1436,55 +1497,15 @@
               "button_style": "custom",
               "button_icon": "none"
             }
-          },
-          "61782a08-261c-4ad0-89be-1f49a6034981": {
-            "type": "slide",
-            "disabled": true,
-            "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Super_Precios_Desk.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/Banner_Super_Precios_Tablet.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Super_Precios_Movil.jpg",
-              "background_color": "#ffffff",
-              "text_font_color": "",
-              "text_font_color_mb": "",
-              "text_alignment": "center",
-              "text_alignment_mb": "center",
-              "horizontal_position": "center",
-              "horizontal_position_mb": "center",
-              "horizontal_alignment": 100,
-              "horizontal_alignment_mb": 100,
-              "vertical_alignment": "center",
-              "vertical_alignment_mb": "center",
-              "icon": "none",
-              "icon_size": 36,
-              "heading": "",
-              "heading_mb": "",
-              "heading_style": "hero-title",
-              "subtitle": "",
-              "subtitle_mb": "",
-              "subtitle_style": "hero-subtitle",
-              "paragraph": "",
-              "paragraph_mb": "",
-              "paragraph_style": "hero-title",
-              "button_text": "Comprar",
-              "button_text_mb": "Comprar",
-              "button_link": "shopify:\/\/collections\/super-precios",
-              "button_color": "",
-              "button_color_mb": "",
-              "button_bg_color": "#ffffff",
-              "button_bg_color_mb": "#ffffff",
-              "button_style": "custom",
-              "button_icon": "none"
-            }
           }
         },
         "block_order": [
+          "61782a08-261c-4ad0-89be-1f49a6034981",
           "14091f1e-5014-4eeb-b886-f27b78222107",
           "35c1acb7-6441-42dc-b896-75ac751ceb67",
           "29a4fb88-a3a5-41fa-b9c5-b13a450041f3",
           "fb5321e0-f371-40e1-bbb4-a0f990a99cb8",
-          "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5",
-          "61782a08-261c-4ad0-89be-1f49a6034981"
+          "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5"
         ],
         "settings": {
           "background_color": "#ffffff",
@@ -2021,6 +2042,16 @@
               "link": "shopify:\/\/collections\/desayuno",
               "icon": "cake"
             }
+          },
+          "category_XLrBFw": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "3x2 Alitas",
+              "title_short": "3x2 Alitas",
+              "link": "shopify:\/\/collections\/3x2-alitas",
+              "icon": "heart-outline"
+            }
           }
         },
         "block_order": [
@@ -2041,7 +2072,8 @@
           "6e12c599-ac38-4cab-9bd9-d30f2131bb80",
           "553779e3-b0b2-4778-a3f3-fecce5882d40",
           "470f3889-915e-49c9-bc22-b974d9b70ed8",
-          "f037a2da-d93b-443b-92a3-21746d532999"
+          "f037a2da-d93b-443b-92a3-21746d532999",
+          "category_XLrBFw"
         ],
         "settings": {
         }

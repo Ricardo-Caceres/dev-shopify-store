@@ -24,9 +24,9 @@ const setupActiveFacets = (facets) => facets.reduce((activeFacets, facet) => ({
  */
 export default {
   components: {
-    'nosto-slider': () => import(/* webpackChunkName: "nosto-slider" */ '../components/NostoSlider'),
+    'nosto-slider': () => import(/* webpackChunkName: "nosto-slider" */ './NostoSlider'),
     Pagination,
-    'product-slider': () => import(/* webpackChunkName: "product-slider" */ '../components/ProductSlider'),
+    'product-slider': () => import(/* webpackChunkName: "product-slider" */ './ProductSlider'),
     ProductTile,
     SearchFacet,
     SlideUpDown,

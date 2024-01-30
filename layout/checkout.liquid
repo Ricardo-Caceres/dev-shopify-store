@@ -29,7 +29,7 @@
 
   <!-- Pinterest verification -->
   <meta name="p:domain_verify" content="5909d8220657d38192a543e774c3f38c"/>
-  
+
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="{{ settings.theme_color }}">
   {% render 'favicon' %}
@@ -296,7 +296,9 @@
               }
           };
 
-          window.dataLayer.push(notification);
+          if(payment && payment !== ''){
+            window.dataLayer.push(notification);
+          }
         }
       }, false);
 

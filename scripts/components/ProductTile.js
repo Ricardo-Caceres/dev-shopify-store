@@ -13,10 +13,10 @@ import '../../styles/components/_slider.scss';
 export default {
   mixins: [TrackSliderDrag, ProductBadges],
   components: {
-    modal: () => import(/* webpackChunkName: "modal" */ '../components/Modal'),
+    modal: () => import(/* webpackChunkName: "modal" */ './Modal'),
     ProductPricing,
     ProductRating,
-    'product-reviews': () => import(/* webpackChunkName: "product-reviews" */ '../components/ProductReviews'),
+    'product-reviews': () => import(/* webpackChunkName: "product-reviews" */ './ProductReviews'),
     ConversionTracking,
     tippy: () => import(/* webpackChunkName: "tippy" */ 'vue-tippy').then(({ TippyComponent }) => TippyComponent),
     Favorites,

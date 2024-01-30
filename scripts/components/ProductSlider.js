@@ -10,8 +10,8 @@ export default {
   components: {
     ProductTile,
     TinySlider,
-    modal: () => import(/* webpackChunkName: "modal" */ '../components/Modal'),
-    'product-reviews': () => import(/* webpackChunkName: "product-reviews" */ '../components/ProductReviews'),
+    modal: () => import(/* webpackChunkName: "modal" */ './Modal'),
+    'product-reviews': () => import(/* webpackChunkName: "product-reviews" */ './ProductReviews'),
   },
   props: {
     handle: {
