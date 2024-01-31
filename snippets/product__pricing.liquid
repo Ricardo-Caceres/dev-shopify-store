@@ -9,14 +9,20 @@ Product pricing renderer.
   <div class="pricing__values">
     <span class="price price--compare-at" v-if="compare_at_price > 0">
       <span class="price__label">{{ 'products.product.compare_at_price' | t }}</span>
-      <span class="price__value" v-text="$options.filters.money(compare_at_price)">
-        {{ product.compare_at_price_min | money }}
+      <span class="price__value price--compare-at-price" v-text="$options.filters.money(compare_at_price*100)" >
+        {{ product.compare_at_price | money }}
       </span>
     </span>
-    <span class="price price--final">
+    <span class="price price--final" v-else>
         <span class="price__label price__label--sale" v-if="compare_at_price > 0">{{ 'products.product.sale_price' | t }}</span>
         <span class="price__label price__label--regular" v-else>{{ 'products.product.regular_price' | t }}</span>
       <span class="price__value" v-text="$options.filters.money(price)">{{ product.price_min | money }}</span>
     </span>
+
+    <span class="price price--final price--final-compared" v-if="compare_at_price > 0">
+      <span class="price__label price__label--sale" v-if="compare_at_price > 0">{{ 'products.product.sale_price' | t }}</span>
+      <span class="price__label price__label--regular" v-else>{{ 'products.product.regular_price' | t }}</span>
+    <span class="price__value" v-text="$options.filters.money(price)">{{ product.price_min | money }}</span>
+  </span>
   </div>
 </div>
