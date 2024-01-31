@@ -196,6 +196,15 @@
     'quick-add quick-add'
     'favorite favorite';
   grid-template-columns: 1fr auto;
+  @include mq($from: laptop) {
+    display: grid;
+    grid-template-areas:
+      'packaging price'
+      'price-per-unit price'
+      'quick-add quick-add'
+      'favorite favorite';
+    grid-template-columns: 1fr auto;
+  }
 }
 
 .product-tile__packaging {
@@ -241,9 +250,14 @@
   }
 
   .price--compare-at-price {
+<<<<<<< HEAD
     font-size: 1.1rem !important;
     font-weight: 400;
     color: #656262;
+=======
+    font-size: 1.1rem;
+    font-weight: 400;
+>>>>>>> 2bb05315 (add feature compare at price with color conditions (#62))
   }
 }
 
