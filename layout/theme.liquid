@@ -82,7 +82,7 @@ Objects Referenced:
   {%- capture shopify_head -%}
   {{ content_for_header }}{%- endcapture -%}
   {%- liquid
-  assign shopify_head = shopify_head | replace: "window.addEventListener('load', asyncLoad, false);","window.asyncQueue.push(asyncLoad);"
+  assign shopify_head = shopify_head | replace: "window.addEventListener('load', asyncLoad, false);", "window.asyncQueue.push(asyncLoad);"
   assign shopify_head = shopify_head | replace: "trekkie.load(", "window.trekkieLoad = trekkie.load.bind(trekkie,"
   echo shopify_head
   -%}
