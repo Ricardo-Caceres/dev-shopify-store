@@ -5,6 +5,7 @@
 @import '../sections/basic';
 @import '../sections/banner-blog';
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Oswald:wght@300;500;700&display=swap');
 
 // :root {
 //   box-sizing: border-box;
@@ -43,6 +44,14 @@
 // p {
 //   margin: 0;
 // }
+
+.text-monserrat {
+  font-family: Montserrat, sans-serif;
+}
+
+.text-oswald {
+  font-family: Oswald, sans-serif;
+}
 
 /* Clases Reutilizables */
 .py-10 {
@@ -160,6 +169,10 @@
   color: #000000;
 }
 
+.text-new-black {
+  color: #3d3935;
+}
+
 .text-gray {
   color: #8b8783;
 }
@@ -188,6 +201,11 @@
 .text-xs {
   font-size: 0.75rem; /* 12px */
   line-height: 1rem; /* 16px */
+}
+
+.text-3xl {
+  font-size: 1.75rem; /* 28px */
+  line-height: 2.25rem; /* 36px */
 }
 
 .m-0 {

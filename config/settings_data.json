@@ -39,7 +39,7 @@
     "klaviyo_default_list_id": "XdnLRw",
     "klaviyo_trade_area_list_id": "LXDULg",
     "yotpo_app_key": "JFUcOzpzWT57kptH4XGwiYWt112oGxZcMfV8kbP6",
-    "announcement_bar": true,
+    "announcement_bar": false,
     "announcement_text_logged_in_left": "<p><strong>¿Listo para ganar? 🏈 Descubre cuántos puntos llevas <\/strong><a href=\"https:\/\/wildfork.mx\/pages\/puntos-super-asadon\" target=\"_blank\" title=\"https:\/\/wildfork.mx\/pages\/puntos-super-asadon\"><strong>AQUÍ <\/strong><\/a><\/p>",
     "announcement_text_logged_in_right": "",
     "announcement_text_logged_out_left": "<p><strong>¿Listo para ganar? 🏈 Descubre cuántos puntos llevas <\/strong><a href=\"https:\/\/wildfork.mx\/pages\/puntos-super-asadon\" target=\"_blank\" title=\"https:\/\/wildfork.mx\/pages\/puntos-super-asadon\"><strong>AQUÍ <\/strong><\/a><\/p>",
@@ -1306,9 +1306,9 @@
           "14091f1e-5014-4eeb-b886-f27b78222107": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_SA_Dinamica_Desk.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/Banner_SA_Dinamica_Tablet.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_SA_Dinamica_Movil.jpg",
+              "background_image": "shopify:\/\/shop_images\/Banner_Super_Asadon_2024_Desk_47519741-9b3d-4bb4-85c7-18e1b00a412b.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/Banner_Super_Asadon_2024_Tablet_ae1d1018-d83f-4194-9dd9-f47180f28673.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Super_Asadon_2024_Movil_8c2c26c2-5b9d-456d-9911-327ff2734cd4.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -2342,6 +2342,7 @@
         "blocks": {
           "07f59159-1f01-40df-9959-773ddf8cf414": {
             "type": "slide",
+            "disabled": true,
             "settings": {
               "background_image": "shopify:\/\/shop_images\/Banner_Ranking_SA_Desk.jpg",
               "background_image_tb": "shopify:\/\/shop_images\/Banner_Ranking_SA_Tablet.jpg",
@@ -2464,6 +2465,7 @@
           "0764c563-c3e8-43c0-8765-25fee9e4c63d",
           "455302f9-2e1a-4d1f-87ac-9fb86eb92618"
         ],
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "background_size": "custom",
