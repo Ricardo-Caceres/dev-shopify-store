@@ -6,7 +6,9 @@
       <div class="text-center py-10">
       <img src="{{ 'game.svg' | asset_url }}" class="m-auto" alt="touchdown" width="92" height="82" />
       <h1 class="uppercase text-center">el juego ha terminado</h1>
-      <h2 class="text-center text-new-black text-3xl text-monserrat uppercase">¡Muy pronto anunciaremos a los ganadores!</h2>
+      <h2 class="text-center text-new-black text-3xl text-2sm text-monserrat uppercase">¡Muy pronto anunciaremos a los ganadores!</h2>
+      <p style="color:#000;">Si ganaste algún premio, te contactaremos por correo electrónico para confirmarlo desde el remitente: soporte@wildfork.mx </p>
+      <p style="color:#000; font-weight:600;">¡No lo pierdas de vista!</p>
       </div>
    {% comment %} <div class="flex flex-row items-center space-x-4">
       <input id="search-input" class="w-full input-search h-11 basis-75 outline-none" type="email" placeholder="Ingresa tu correo">
@@ -15,23 +17,23 @@
       </button>
       </div>
       <div class="title-h2" id="h2-title">
-      <img src="{{ 'Vector.svg' | asset_url }}" class="" alt="touchdown" />
-        <h2 class="uppercase md-text-left">Primeros Lugares</h2>
-      </div>
+        <img src="{{ 'Vector.svg' | asset_url }}" class="" alt="touchdown" />
+          <h2 class="uppercase md-text-left">Primeros Lugares</h2>
+        </div>
       <h2 class="title-position text-xl uppercase text-center text-black">te encuentras en la posición:</h2>
 
     <div class="w-full">
-    <div class="text-black">
-    <ul class="ul-title font-bold">
-    <li class="li">Lugar</li>
-    <li class="li">Correo</li>
-    <li class="li">Puntos Acumulados</li>
-    </ul> {% endcomment %}
+      <div class="text-black">
+      <ul class="ul-title font-bold">
+      <li class="li">Lugar</li>
+      <li class="li">Correo</li>
+      <li class="li">Puntos Acumulados</li>
+      </ul> {% endcomment %}
 
-    {% comment %} <div class="text-black" id="result"></div>
-    <div class="text-black" id="bad-result"></div>
-    <div class="list-container"></div>
-    <div class="spinner"></div>
+      {% comment %} <div class="text-black" id="result"></div>
+      <div class="text-black" id="bad-result"></div>
+      <div class="list-container"></div>
+      <div class="spinner"></div>
     <div class="pagination space-x-2"></div> {% endcomment %}
       <div class="flex justify-center my-4">
       <a href="/" class="button-home uppercase text-center text-oswald" id="home-button">
