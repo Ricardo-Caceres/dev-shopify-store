@@ -4,12 +4,12 @@
 .price {
   font-weight: 500;
 
-  &--regular {
-    .price--compare-at,
-    .price__label--sale {
-      display: none;
-    }
-  }
+  // &--regular {
+  //   .price--compare-at,
+  //   .price__label--sale {
+  //     display: none;
+  //   }
+  // }
 
   &--bold {
     font-weight: 700;
@@ -19,6 +19,14 @@
     .price__label--regular {
       display: none;
     }
+  }
+
+  &.price--final {
+    color: $color-primary;
+  }
+
+  &.price--final-compared {
+    color: #e04826;
   }
 }
 
@@ -31,7 +39,7 @@
   font-size: 1.3125rem;
 
   .price--sale .price--final & {
-    color: $color-secondary;
+    color: #e04826;
   }
 
   .price--compare-at & {

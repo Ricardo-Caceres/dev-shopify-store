@@ -36,15 +36,28 @@ Product pricing renderer.
 <div class="pricing">
   <span class="pricing__label pricing__label--varies">{{ 'products.product.starting_at' | t }}</span>
   <span class="pricing__values">
-    <span class="price price--compare-at">
+    <span class="price price--compare-at" v-if="product.compare_at_price > 0">
       <span class="price__label">
         {{- 'products.product.compare_at_price' | t -}}
       </span>
-      <span class="price__value">
+      <span class="price__value price--compare-at-price">
         {{- product.compare_at_price_min | money -}}
       </span>
     </span>
-    <span class="price price--bold price--final">
+
+    <span class="price price--bold price--final price--final-compared" v-if="product.compare_at_price > 0"> 
+      <span class="price__label price__label--sale">
+        {{- 'products.product.sale_price' | t -}}
+      </span>
+      <span class="price__label price__label--regular">
+        {{- 'products.product.regular_price' | t -}}
+      </span>
+      <span class="price__value">
+        {{- price | money -}}
+      </span>
+    </span>
+
+    <span class="price price--bold price--final" v-else>
         <span class="price__label price__label--sale">
           {{- 'products.product.sale_price' | t -}}
         </span>

@@ -185,26 +185,21 @@
 
 .product-tile__rating {
   height: 1.125rem;
+  margin-top: auto;
 }
 
 .product-tile__footer {
-  margin-top: auto;
-
-  @include mq($from: laptop) {
-    display: grid;
-    grid-template-areas:
-      'packaging price'
-      'price-per-unit price'
-      'quick-add quick-add'
-      'favorite favorite';
-    grid-template-columns: 1fr auto;
-  }
+  display: grid;
+  grid-template-areas:
+    'packaging price'
+    'price-per-unit price'
+    'quick-add quick-add'
+    'favorite favorite';
+  grid-template-columns: 1fr auto;
 }
 
 .product-tile__packaging {
-  @include mq($from: laptop) {
-    grid-area: packaging;
-  }
+  grid-area: packaging;
 }
 
 .product-tile__packaging,
@@ -220,16 +215,11 @@
 
 .product-tile__price-per-unit {
   font-weight: 700;
-
-  @include mq($from: laptop) {
-    grid-area: price-per-unit;
-  }
+  grid-area: price-per-unit;
 }
 
 .product-tile__pricing {
-  @include mq($from: laptop) {
-    grid-area: price;
-  }
+  grid-area: price;
   align-self: end;
 
   .pricing {
@@ -248,6 +238,12 @@
     @include mq($from: tablet) {
       font-size: 1.313rem;
     }
+  }
+
+  .price--compare-at-price {
+    font-size: 1.1rem !important;
+    font-weight: 400;
+    color: #656262;
   }
 }
 
@@ -287,10 +283,7 @@
     margin-top: 0.5625rem;
     text-align: center;
   }
-
-  @include mq($from: laptop) {
-    grid-area: quick-add;
-  }
+  grid-area: quick-add;
 }
 
 .product-tile__favorite {
@@ -300,10 +293,7 @@
     margin-top: 0.5625rem;
     text-align: center;
   }
-
-  @include mq($from: laptop) {
-    grid-area: favorite;
-  }
+  grid-area: favorite;
 }
 
 .product-tile--featured {

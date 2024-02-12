@@ -39,6 +39,7 @@ const productAttributes = [
   'url',
   'published_at',
   'named_tags',
+  'compare_at_price',
 ];
 
 /** @constant {object} articleIndices - Algolia article indices */
