@@ -205,51 +205,6 @@ export default {
               items: cartItemsArr,
             },
           });
-        } else {
-          for (let i = 0; i < this.cart.items.length; i += 1) {
-            const item = this.cart.items[i];
-            cartItemsArr.push({
-              item_id: item.sku,
-              item_name: item.product_title,
-              item_brand: 'Wildfork',
-              item_category: window.gtmCartProductsMeta[item.product_id] && window.gtmCartProductsMeta[item.product_id].tags.filter((ev) => ev.startsWith('category_')).length > 0 ? window.gtmCartProductsMeta[item.product_id].tags.filter((ev) => ev.startsWith('category_'))[0].split('category_')[1] : undefined,
-              item_category2: window.gtmCartProductsMeta[item.product_id] && window.gtmCartProductsMeta[item.product_id].tags.filter((ev) => ev.startsWith('class_')).length > 0 ? window.gtmCartProductsMeta[item.product_id].tags.filter((ev) => ev.startsWith('class_'))[0].split('class_')[1] : undefined,
-              item_category3: undefined,
-              item_category4: undefined,
-              item_category5: undefined,
-              avg_rating: undefined,
-              reviews_count: undefined,
-              item_variant: `${item.net_weight}KG`,
-              price: `${(item.properties._price / 100).toFixed(2)}`,
-              quantity: `${item.quantity}`,
-              item_list_id: undefined,
-              item_list_name: undefined,
-              index: undefined,
-              discount: undefined,
-              location_id: undefined,
-              promotion_id: undefined,
-              promotion_name: undefined,
-              creative_name: undefined,
-              creative_slot: undefined,
-              is_in_stock: 'yes',
-              cms_id: `${item.id}`,
-              cms_product_id: `${item.product_id}`,
-              cms_full_id: `${item.variant_id}`,
-            });
-          }
-
-          window.dataLayer.push({
-            event: 'view_cart_wf',
-            ecommerce: {
-              currency: 'MXN',
-              value: cartItemsArr.reduce(
-                // eslint-disable-next-line max-len
-                (total, item) => total + (parseFloat(item.price) * (parseInt(item.quantity, 10) || 1)
-                ), 0,
-              ).toFixed(2),
-              items: cartItemsArr,
-            },
-          });
         }
 
         this.isCartOpen = true;
