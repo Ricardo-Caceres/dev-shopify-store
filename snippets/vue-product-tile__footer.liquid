@@ -46,46 +46,61 @@
     </span>
     <span v-if="product.net_weight" v-text="`${ product.variable_weight ? $t('product.approx') : ''} ${ product.net_weight } ${ product.weight_unit }`"></span>
   </div>
-  <div
-    class="product-tile__price-per-unit"
-    v-if="product.price_per_unit && !isProductBundle && !isMembershipProduct"
-    v-text="pricePerUnit"></div>
-  <div class="product-tile__pricing">
-    <product-pricing :product="product" inline-template>
-      {% render 'product__pricing' %}
-    </product-pricing>
-    <span v-if="product.variable_weight" class="product-tile__price-estimate">
-      <button
-        type="button"
-        aria-label="price estimate trigger button"
-        class="product-tile__price-estimate-trigger"
-        @click="isPriceEstimateShown = true"
-        ref="priceEstimateTrigger">
-        {%- render 'icons' with 'help-left' as icon -%}
-      </button>
-      <tippy
-        v-if="isPriceEstimateShown"
-        arrow
-        trigger="click"
-        interactive
-        theme="light"
-        :to-element="$refs.priceEstimateTrigger"
-        :show-on-init="true">
-        <div class="price-estimate-notice">
-          <h3 class="price-estimate-notice__title">{{ 'products.product.price_notice_title' | t }}</h3>
-          <p class="price-estimate-notice__body">
-            {{ 'products.product.price_notice_body' | t }}<br>
-            <strong v-text="$t('product.price_estimate', {
-                            price: $options.filters.money(product.display_price),
-                            price_per_unit: $options.filters.money(product.price_per_unit),
-                            unit: product.weight_unit,
-                            weight: product.net_weight
-                          })"></strong>
-          </p>
-        </div>
-      </tippy>
-    </span>
+  <div class="product-tile__container">
+    <div>
+      <span class="product-tile__compare-at-variable-price" v-if="product.compare_at_price && !isProductBundle && !isMembershipProduct" v-text="`${ $options.filters.money(product.compare_at_price*100) } / ${ product.weight_unit }`"></span>
+      <div
+        class="product-tile__price-per-unit-compared"
+        v-if="product.price_per_unit && !isProductBundle && !isMembershipProduct"
+        v-text="pricePerUnit">
+      </div>
+      <div
+        class="product-tile__price-per-unit"
+        v-else
+        v-text="pricePerUnit">
+      </div>
+    </div>
+    <div class="product-tile__pricing">
+      <product-pricing :product="product" inline-template v-if="product.compare_at_price && !isProductBundle && !isMembershipProduct">
+        {% render 'product__pricing-variable-weight' %}
+      </product-pricing>
+      <product-pricing :product="product" inline-template v-else>
+        {% render 'product__pricing' %}
+      </product-pricing>
+      <span v-if="product.variable_weight" class="product-tile__price-estimate">
+        <button
+          type="button"
+          aria-label="price estimate trigger button"
+          class="product-tile__price-estimate-trigger"
+          @click="isPriceEstimateShown = true"
+          ref="priceEstimateTrigger">
+          {%- render 'icons' with 'help-left' as icon -%}
+        </button>
+        <tippy
+          v-if="isPriceEstimateShown"
+          arrow
+          trigger="click"
+          interactive
+          theme="light"
+          :to-element="$refs.priceEstimateTrigger"
+          :show-on-init="true">
+          <div class="price-estimate-notice">
+            <h3 class="price-estimate-notice__title">{{ 'products.product.price_notice_title' | t }}</h3>
+            <p class="price-estimate-notice__body">
+              {{ 'products.product.price_notice_body' | t }}<br>
+              <strong v-text="$t('product.price_estimate', {
+                              price: $options.filters.money(product.display_price),
+                              price_per_unit: $options.filters.money(product.price_per_unit),
+                              unit: product.weight_unit,
+                              weight: product.net_weight
+                            })"></strong>
+            </p>
+          </div>
+        </tippy>
+      </span>
+    </div>
   </div>
+
   <div class="product-tile__quick-add">
     <conversion-tracking :product="product" inline-template>
       <quick-add

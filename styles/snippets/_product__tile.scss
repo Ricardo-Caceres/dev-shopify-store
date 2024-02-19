@@ -217,12 +217,39 @@
   }
 }
 
+.product-tile__compare-at-variable-price {
+  font-size: 0.75rem;
+  line-height: 1.33;
+  text-decoration: line-through;
+  font-weight: 500;
+  margin-right: 10px;
+
+  @include mq($from: tablet) {
+    font-size: 0.88rem;
+    line-height: 1.43;
+  }
+}
+
 .product-tile__price-per-unit {
   font-weight: 700;
 
   @include mq($from: laptop) {
     grid-area: price-per-unit;
   }
+}
+
+.product-tile__price-per-unit-compared {
+  font-weight: 700;
+  color: #e04826;
+
+  @include mq($from: laptop) {
+    grid-area: price-per-unit;
+  }
+}
+
+.product-tile__container {
+  display: flex;
+  justify-content: space-between;
 }
 
 .product-tile__pricing {
