@@ -16,7 +16,7 @@
       <div class="product-info__unit-price" v-if="product.price_per_unit && product.variable_weight"
         v-text="`${ $options.filters.money(product.price_per_unit) } / ${ product.weight_unit }`"></div>
     </div>
-    <div class="product-info__pricing  product-info__pricing--left-aligned">
+    <div class="product-info__pricing  product-info__pricing--end-aligned">
       {%- render 'product__weight_pricing' -%}
     </div>
   </div>
