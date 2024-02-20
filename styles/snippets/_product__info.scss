@@ -70,6 +70,7 @@
 
   &__packaging-wrapper {
     grid-area: packaging;
+    grid-template-columns: 1fr auto;
     display: grid;
     gap: 0.5rem;
     place-items: start;

@@ -39,7 +39,7 @@
     "klaviyo_default_list_id": "XdnLRw",
     "klaviyo_trade_area_list_id": "LXDULg",
     "yotpo_app_key": "JFUcOzpzWT57kptH4XGwiYWt112oGxZcMfV8kbP6",
-    "announcement_bar": true,
+    "announcement_bar": false,
     "announcement_text_logged_in_left": "<p><strong>¿Listo para ganar? 🏈 Descubre cuántos puntos llevas <\/strong><a href=\"https:\/\/wildfork.mx\/pages\/puntos-super-asadon\" target=\"_blank\" title=\"https:\/\/wildfork.mx\/pages\/puntos-super-asadon\"><strong>AQUÍ <\/strong><\/a><\/p>",
     "announcement_text_logged_in_right": "",
     "announcement_text_logged_out_left": "<p><strong>¿Listo para ganar? 🏈 Descubre cuántos puntos llevas <\/strong><a href=\"https:\/\/wildfork.mx\/pages\/puntos-super-asadon\" target=\"_blank\" title=\"https:\/\/wildfork.mx\/pages\/puntos-super-asadon\"><strong>AQUÍ <\/strong><\/a><\/p>",
@@ -898,6 +898,7 @@
           },
           "promo_tile_4dnHjm": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "kits-super-asadon-tumblers",
               "desktop_tile_span": "one_quarter",
@@ -919,6 +920,7 @@
           },
           "promo_tile_4h3ett": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "kits-super-asadon-tumblers",
               "desktop_tile_span": "one_quarter",
@@ -940,6 +942,7 @@
           },
           "promo_tile_4hEjrM": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "kits-super-asadon-tumblers",
               "desktop_tile_span": "one_quarter",
@@ -961,6 +964,7 @@
           },
           "promo_tile_6Fgn6e": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "kits-super-asadon-tumblers",
               "desktop_tile_span": "one_quarter",
@@ -982,6 +986,7 @@
           },
           "promo_tile_wL4UTg": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "kits-super-asadon-tumblers",
               "desktop_tile_span": "one_quarter",
@@ -1003,6 +1008,7 @@
           },
           "promo_tile_JtYj4p": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "kits-super-asadon-tumblers",
               "desktop_tile_span": "one_quarter",
@@ -1024,6 +1030,7 @@
           },
           "promo_tile_J7waMc": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "kits-super-asadon-tumblers",
               "desktop_tile_span": "one_quarter",
@@ -1045,6 +1052,7 @@
           },
           "promo_tile_ehp6XD": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "super-asadon",
               "desktop_tile_span": "one_quarter",
@@ -1066,6 +1074,7 @@
           },
           "promo_tile_37fFyM": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "super-asadon",
               "desktop_tile_span": "one_quarter",
@@ -1087,6 +1096,7 @@
           },
           "promo_tile_HJxfBN": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "super-asadon",
               "desktop_tile_span": "one_quarter",
@@ -1108,6 +1118,7 @@
           },
           "promo_tile_G8w4Dn": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "super-asadon",
               "desktop_tile_span": "one_quarter",
@@ -1129,6 +1140,7 @@
           },
           "promo_tile_BwbaBM": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "super-asadon",
               "desktop_tile_span": "one_quarter",
@@ -1150,6 +1162,7 @@
           },
           "promo_tile_nEYA4V": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "super-asadon",
               "desktop_tile_span": "one_quarter",
@@ -1171,6 +1184,7 @@
           },
           "promo_tile_4Cz8mt": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "super-asadon",
               "desktop_tile_span": "one_quarter",
@@ -1192,6 +1206,7 @@
           },
           "promo_tile_VcURqc": {
             "type": "promo_tile",
+            "disabled": true,
             "settings": {
               "collection": "combos",
               "desktop_tile_span": "one_quarter",
@@ -1221,7 +1236,28 @@
               "tile_background": "#000000",
               "alpha": 0,
               "text_color": "#ffffff",
-              "tile_position": 18,
+              "tile_position": 1,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/PT__DESK_KITS_CUARESMA.jpg",
+              "tile_tablet_image": "shopify:\/\/shop_images\/PT__DESK_KITS_CUARESMA.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/PT_MOVIL_KITS_CUARESMA.jpg",
+              "tile_link": ""
+            }
+          },
+          "promo_tile_nyY6CD": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "combos",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 12,
               "tile_title": "",
               "tile_body": "",
               "text_alignment": "center",
@@ -1229,6 +1265,132 @@
               "tile_desktop_image": "shopify:\/\/shop_images\/Promo_Tile_Kits_Semana_Desk.jpg",
               "tile_tablet_image": "shopify:\/\/shop_images\/Promo_Tile_Kits_Semana_Desk.jpg",
               "tile_mobile_image": "shopify:\/\/shop_images\/Promo_Tile_Kits_Semana_Movil.jpg",
+              "tile_link": ""
+            }
+          },
+          "promo_tile_QHybn6": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "cuaresma-congelada",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 11,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/PT__desk_Camarones.jpg",
+              "tile_tablet_image": "shopify:\/\/shop_images\/PT__desk_Camarones.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/PT_movil_Camarones.jpg",
+              "tile_link": ""
+            }
+          },
+          "promo_tile_Nn48p4": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "cuaresma-congelada",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 17,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/PT__desk_Pulpo.jpg",
+              "tile_tablet_image": "shopify:\/\/shop_images\/PT__desk_Pulpo.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/PT_movil_Pulpo.jpg",
+              "tile_link": ""
+            }
+          },
+          "promo_tile_PPnLtK": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "cuaresma-congelada",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 52,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/PT__desk_Huachinango.jpg",
+              "tile_tablet_image": "shopify:\/\/shop_images\/PT__desk_Huachinango.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/PT_movil_Huachinango.jpg",
+              "tile_link": ""
+            }
+          },
+          "promo_tile_dJtpbU": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "cuaresma-congelada",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 6,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/PT__desk_Atun.jpg",
+              "tile_tablet_image": "shopify:\/\/shop_images\/PT__desk_Atun.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/PT_movil_Atun.jpg",
+              "tile_link": ""
+            }
+          },
+          "promo_tile_AdmH8F": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "cuaresma-congelada",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 13,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/PT__desk_Tilapia.jpg",
+              "tile_tablet_image": "shopify:\/\/shop_images\/PT__desk_Tilapia.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/PT_movil_Tilapia.jpg",
+              "tile_link": ""
+            }
+          },
+          "promo_tile_RkJdk9": {
+            "type": "promo_tile",
+            "settings": {
+              "collection": "cuaresma-congelada",
+              "desktop_tile_span": "one_quarter",
+              "tablet_tile_span": "one_third",
+              "mobile_tile_span": "one_half",
+              "tile_background": "#000000",
+              "alpha": 0,
+              "text_color": "#ffffff",
+              "tile_position": 1,
+              "tile_title": "",
+              "tile_body": "",
+              "text_alignment": "center",
+              "vertical_alignment": "center",
+              "tile_desktop_image": "shopify:\/\/shop_images\/PT__desk_Salmon.jpg",
+              "tile_tablet_image": "shopify:\/\/shop_images\/PT__desk_Salmon.jpg",
+              "tile_mobile_image": "shopify:\/\/shop_images\/PT_movil_Salmon.jpg",
               "tile_link": ""
             }
           }
@@ -1255,7 +1417,14 @@
           "promo_tile_nEYA4V",
           "promo_tile_4Cz8mt",
           "promo_tile_VcURqc",
-          "promo_tile_Yz8ft7"
+          "promo_tile_Yz8ft7",
+          "promo_tile_nyY6CD",
+          "promo_tile_QHybn6",
+          "promo_tile_Nn48p4",
+          "promo_tile_PPnLtK",
+          "promo_tile_dJtpbU",
+          "promo_tile_AdmH8F",
+          "promo_tile_RkJdk9"
         ],
         "settings": {
         }
@@ -1306,9 +1475,9 @@
           "14091f1e-5014-4eeb-b886-f27b78222107": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_SA_Dinamica_Desk.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/Banner_SA_Dinamica_Tablet.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_SA_Dinamica_Movil.jpg",
+              "background_image": "shopify:\/\/shop_images\/Banner_Cuaresma_2024_Desk.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/Banner_Cuaresma_2024_Tablet.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Cuaresma_2024_Movil.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1333,7 +1502,7 @@
               "paragraph_style": "paragraph",
               "button_text": "COMPRAR",
               "button_text_mb": "COMPRAR",
-              "button_link": "shopify:\/\/collections\/super-asadon",
+              "button_link": "shopify:\/\/collections\/cuaresma-congelada",
               "button_color": "",
               "button_color_mb": "",
               "button_bg_color": "#ffffff",
@@ -1344,6 +1513,7 @@
           },
           "35c1acb7-6441-42dc-b896-75ac751ceb67": {
             "type": "slide",
+            "disabled": true,
             "settings": {
               "background_image": "shopify:\/\/shop_images\/Banner_SA_Kits_con_Vaso_Desk.jpg",
               "background_image_tb": "shopify:\/\/shop_images\/Banner_SA_Kits_con_Vaso_Tablet.jpg",
@@ -1384,9 +1554,9 @@
           "29a4fb88-a3a5-41fa-b9c5-b13a450041f3": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Banner_Kits_Super_Asadon_Comercial_Desk.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/Banner_Kits_Super_Asadon_Comercial_Tablet.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Banner_Kits_Super_Asadon_Comercial_Movil.jpg",
+              "background_image": "shopify:\/\/shop_images\/Banner_Kits_Cuaresma_2024_Desk.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/Banner_Kits_Cuaresma_2024_Tablet.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Kits_Cuaresma_2024_Movil.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1422,6 +1592,7 @@
           },
           "fb5321e0-f371-40e1-bbb4-a0f990a99cb8": {
             "type": "slide",
+            "disabled": true,
             "settings": {
               "background_image": "shopify:\/\/shop_images\/Banner_Variedad_Enero_Desk.jpg",
               "background_image_tb": "shopify:\/\/shop_images\/Banner_Variedad_Enero_Tablet.jpg",
@@ -1462,9 +1633,9 @@
           "1e5e04c8-9a07-4f19-850b-1cd6b955bbe5": {
             "type": "slide",
             "settings": {
-              "background_image": "shopify:\/\/shop_images\/Kits_500_Enero_Desk.jpg",
-              "background_image_tb": "shopify:\/\/shop_images\/Kits_500_Enero_Tablet.jpg",
-              "background_image_mb": "shopify:\/\/shop_images\/Kits_500_Enero_Movil.jpg",
+              "background_image": "shopify:\/\/shop_images\/Banner_Proteina_500_Cuaresma_Desk.jpg",
+              "background_image_tb": "shopify:\/\/shop_images\/Banner_Proteina_500_Cuaresma_Tablet.jpg",
+              "background_image_mb": "shopify:\/\/shop_images\/Banner_Proteina_500_Cuaresma_Movil.jpg",
               "background_color": "#ffffff",
               "text_font_color": "",
               "text_font_color_mb": "",
@@ -1902,6 +2073,7 @@
           },
           "category_zyB8fC": {
             "type": "category",
+            "disabled": true,
             "settings": {
               "title": "Súper Asadón",
               "title_short": "SúperAsadón",
@@ -1909,8 +2081,37 @@
               "icon": "flame-outline"
             }
           },
+          "category_XLrBFw": {
+            "type": "category",
+            "disabled": true,
+            "settings": {
+              "title": "3x2 Alitas",
+              "title_short": "3x2 Alitas",
+              "link": "shopify:\/\/collections\/3x2-alitas",
+              "icon": "heart-outline"
+            }
+          },
+          "category_LJgWqJ": {
+            "type": "category",
+            "settings": {
+              "title": "Cuaresma",
+              "title_short": "Cuaresma",
+              "link": "shopify:\/\/collections\/cuaresma-congelada",
+              "icon": "heart-outline"
+            }
+          },
+          "category_frEdTR": {
+            "type": "category",
+            "settings": {
+              "title": "Wild Deals",
+              "title_short": "WildDeals",
+              "link": "shopify:\/\/collections\/wild-deals",
+              "icon": "thumbs-up"
+            }
+          },
           "category_UfDP6Y": {
             "type": "category",
+            "disabled": true,
             "settings": {
               "title": "2024 FIT",
               "title_short": "2024 FIT",
@@ -1920,6 +2121,7 @@
           },
           "2c142499-c862-4da6-96b7-b6c954851f86": {
             "type": "category",
+            "disabled": true,
             "settings": {
               "title": "Cortes",
               "title_short": "Cortes",
@@ -1929,6 +2131,7 @@
           },
           "9147aa2f-1ca2-4585-8023-8a36b02b8a57": {
             "type": "category",
+            "disabled": true,
             "settings": {
               "title": "Hamburguesas",
               "title_short": "Hamburguesas",
@@ -1938,6 +2141,7 @@
           },
           "df8bb59e-6155-4088-bbf3-bb8926514900": {
             "type": "category",
+            "disabled": true,
             "settings": {
               "title": "Alitas",
               "title_short": "Alitas",
@@ -1947,6 +2151,7 @@
           },
           "5c41b5da-5c57-4dd3-a9b8-8c7899f8327e": {
             "type": "category",
+            "disabled": true,
             "settings": {
               "title": "Costillas",
               "title_short": "Costillas",
@@ -1956,6 +2161,7 @@
           },
           "0e7f673d-fbc1-48a7-9430-75eea5f4b8a5": {
             "type": "category",
+            "disabled": true,
             "settings": {
               "title": "Acompañamientos",
               "title_short": "Acompañamientos",
@@ -1983,29 +2189,8 @@
               "icon": "award"
             }
           },
-          "116744b9-fdbd-4ed2-b470-cdfcdbca1e00": {
-            "type": "category",
-            "disabled": true,
-            "settings": {
-              "title": "Res",
-              "title_short": "Res",
-              "link": "shopify:\/\/collections\/res-asado",
-              "icon": "angus-beef"
-            }
-          },
-          "804f891f-4605-41b8-9095-0e53e388094f": {
-            "type": "category",
-            "disabled": true,
-            "settings": {
-              "title": "Pollo",
-              "title_short": "Pollo",
-              "link": "shopify:\/\/collections\/nuevo-pollo",
-              "icon": "chicken"
-            }
-          },
           "6e12c599-ac38-4cab-9bd9-d30f2131bb80": {
             "type": "category",
-            "disabled": true,
             "settings": {
               "title": "Pescado",
               "title_short": "Pescado",
@@ -2013,9 +2198,26 @@
               "icon": "fish"
             }
           },
+          "804f891f-4605-41b8-9095-0e53e388094f": {
+            "type": "category",
+            "settings": {
+              "title": "Pollo",
+              "title_short": "Pollo",
+              "link": "shopify:\/\/collections\/nuevo-pollo",
+              "icon": "chicken"
+            }
+          },
+          "116744b9-fdbd-4ed2-b470-cdfcdbca1e00": {
+            "type": "category",
+            "settings": {
+              "title": "Res",
+              "title_short": "Res",
+              "link": "shopify:\/\/collections\/res-asado",
+              "icon": "angus-beef"
+            }
+          },
           "553779e3-b0b2-4778-a3f3-fecce5882d40": {
             "type": "category",
-            "disabled": true,
             "settings": {
               "title": "Cerdo",
               "title_short": "Cerdo",
@@ -2025,7 +2227,6 @@
           },
           "470f3889-915e-49c9-bc22-b974d9b70ed8": {
             "type": "category",
-            "disabled": true,
             "settings": {
               "title": "READY MEAL",
               "title_short": "READY MEAL",
@@ -2042,16 +2243,6 @@
               "link": "shopify:\/\/collections\/desayuno",
               "icon": "cake"
             }
-          },
-          "category_XLrBFw": {
-            "type": "category",
-            "disabled": true,
-            "settings": {
-              "title": "3x2 Alitas",
-              "title_short": "3x2 Alitas",
-              "link": "shopify:\/\/collections\/3x2-alitas",
-              "icon": "heart-outline"
-            }
           }
         },
         "block_order": [
@@ -2059,6 +2250,9 @@
           "514f8832-d0fe-4ee1-955a-07bbb8857cbd",
           "3717e8b4-d092-4bc9-96f6-f1acb81143ac",
           "category_zyB8fC",
+          "category_XLrBFw",
+          "category_LJgWqJ",
+          "category_frEdTR",
           "category_UfDP6Y",
           "2c142499-c862-4da6-96b7-b6c954851f86",
           "9147aa2f-1ca2-4585-8023-8a36b02b8a57",
@@ -2067,13 +2261,12 @@
           "0e7f673d-fbc1-48a7-9430-75eea5f4b8a5",
           "737d5728-37f5-4232-8dc3-f7c0338ecf69",
           "1e123103-46cb-4615-ab23-1e7a7fbf6a76",
-          "116744b9-fdbd-4ed2-b470-cdfcdbca1e00",
-          "804f891f-4605-41b8-9095-0e53e388094f",
           "6e12c599-ac38-4cab-9bd9-d30f2131bb80",
+          "804f891f-4605-41b8-9095-0e53e388094f",
+          "116744b9-fdbd-4ed2-b470-cdfcdbca1e00",
           "553779e3-b0b2-4778-a3f3-fecce5882d40",
           "470f3889-915e-49c9-bc22-b974d9b70ed8",
-          "f037a2da-d93b-443b-92a3-21746d532999",
-          "category_XLrBFw"
+          "f037a2da-d93b-443b-92a3-21746d532999"
         ],
         "settings": {
         }
@@ -2245,6 +2438,7 @@
       },
       "c7f924c1-efa7-40ee-844b-6b23ee8172aa": {
         "type": "featured_collection",
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "popout": false,
@@ -2263,6 +2457,7 @@
       },
       "101a1c12-ea49-4836-ad62-183157139d35": {
         "type": "featured_collection",
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "popout": false,
@@ -2270,10 +2465,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "CORTES: TU JUGADA PERFECTA 🥩",
-          "featured_collection": "grandes-cortes-para-un-gran-asado",
+          "heading": "POLLO: Sabores tradicionales para tu Cuaresma 🍗",
+          "featured_collection": "nuevo-pollo",
           "button_text": "Ver más",
-          "button_link": "shopify:\/\/collections\/grandes-cortes-para-un-gran-asado",
+          "button_link": "shopify:\/\/collections\/nuevo-pollo",
           "button_style": "feature",
           "button_icon": "none",
           "product_limit": 12
@@ -2342,6 +2537,7 @@
         "blocks": {
           "07f59159-1f01-40df-9959-773ddf8cf414": {
             "type": "slide",
+            "disabled": true,
             "settings": {
               "background_image": "shopify:\/\/shop_images\/Banner_Ranking_SA_Desk.jpg",
               "background_image_tb": "shopify:\/\/shop_images\/Banner_Ranking_SA_Tablet.jpg",
@@ -2464,6 +2660,7 @@
           "0764c563-c3e8-43c0-8765-25fee9e4c63d",
           "455302f9-2e1a-4d1f-87ac-9fb86eb92618"
         ],
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "background_size": "custom",
@@ -2503,7 +2700,7 @@
               "title": "PRECIOS BAJOS",
               "title_short": "PRECIOS BAJOS",
               "link": "",
-              "icon": "chevron-down"
+              "icon": "smoke"
             }
           },
           "0f5465be-e81e-415f-ad03-7ad4cbda6113": {
@@ -2718,10 +2915,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "LA MEJOR ALINEACIÓN DE COSTILLITAS 😋",
-          "featured_collection": "costillas-1",
+          "heading": "PESCADOS: EXPLORA NUESTRA DELICIOSA VARIEDAD 🐟",
+          "featured_collection": "filetes-de-pescado",
           "button_text": "Ver más",
-          "button_link": "shopify:\/\/collections\/costillas-1",
+          "button_link": "shopify:\/\/collections\/filetes-de-pescado",
           "button_style": "feature",
           "button_icon": "none",
           "product_limit": 12
@@ -2736,10 +2933,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "ANOTA UN TOUCHDOWN 🏈 CON ALITAS",
-          "featured_collection": "alitas",
+          "heading": "SALMÓN: UN MAR DE OPCIONES PARA LA CUARESMA 🍣",
+          "featured_collection": "salmon",
           "button_text": "Ver más",
-          "button_link": "shopify:\/\/collections\/alitas",
+          "button_link": "shopify:\/\/collections\/salmon",
           "button_style": "feature",
           "button_icon": "none",
           "product_limit": 12
@@ -2773,10 +2970,10 @@
           "light": false,
           "icon": "none",
           "icon_size": 36,
-          "heading": "HAMBURGUESAS 🍔 PARA LOS PARTIDOS",
-          "featured_collection": "hamburguesas",
+          "heading": "MARISCOS: ELEVA TUS COMIDAS CON SABORES QUE TE ENCANTARÁN 🦐",
+          "featured_collection": "pescados-y-mariscos-de-temporada",
           "button_text": "Ver más",
-          "button_link": "shopify:\/\/collections\/hamburguesas",
+          "button_link": "shopify:\/\/collections\/pescados-y-mariscos-de-temporada",
           "button_style": "feature",
           "button_icon": "none",
           "product_limit": 12
@@ -2875,6 +3072,18 @@
       },
       "12198985164985445843": {
         "type": "shopify:\/\/apps\/nova-eu-cookie-bar-gdpr\/blocks\/app-embed\/6667ecbd-70cf-4527-84a9-e6037e6ca706",
+        "disabled": false,
+        "settings": {
+        }
+      },
+      "855628211100114053": {
+        "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/klaviyo-onsite-embed\/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {
+        }
+      },
+      "17676059084223943535": {
+        "type": "shopify:\/\/apps\/triplewhale\/blocks\/triple_pixel_snippet\/483d496b-3f1a-4609-aea7-8eee3b6b7a2a",
         "disabled": false,
         "settings": {
         }
