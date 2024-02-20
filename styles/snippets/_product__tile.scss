@@ -201,9 +201,7 @@
 }
 
 .product-tile__packaging {
-  @include mq($from: laptop) {
-    grid-area: packaging;
-  }
+  grid-area: packaging;
 }
 
 .product-tile__packaging,
@@ -232,10 +230,7 @@
 
 .product-tile__price-per-unit {
   font-weight: 700;
-
-  @include mq($from: laptop) {
-    grid-area: price-per-unit;
-  }
+  grid-area: price-per-unit;
 }
 
 .product-tile__price-per-unit-compared {
@@ -253,9 +248,7 @@
 }
 
 .product-tile__pricing {
-  @include mq($from: laptop) {
-    grid-area: price;
-  }
+  grid-area: price;
   align-self: end;
 
   .pricing {
@@ -277,8 +270,9 @@
   }
 
   .price--compare-at-price {
-    font-size: 1.1rem;
+    font-size: 1.1rem !important;
     font-weight: 400;
+    color: #656262;
   }
 }
 
@@ -318,10 +312,7 @@
     margin-top: 0.5625rem;
     text-align: center;
   }
-
-  @include mq($from: laptop) {
-    grid-area: quick-add;
-  }
+  grid-area: quick-add;
 }
 
 .product-tile__favorite {
@@ -331,10 +322,7 @@
     margin-top: 0.5625rem;
     text-align: center;
   }
-
-  @include mq($from: laptop) {
-    grid-area: favorite;
-  }
+  grid-area: favorite;
 }
 
 .product-tile--featured {

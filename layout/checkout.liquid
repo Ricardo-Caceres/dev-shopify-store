@@ -278,6 +278,8 @@
       let radios = document.querySelectorAll('.edit_checkout .section--payment-method input[type="radio"]');
       let payment = '';
 
+      const textVales = radios[2].labels[0].innerText = 'VALES DE DESPENSA A TU PUERTA';
+
       document.addEventListener('click', function (event) {
       const paymentMethods = ['Credit Card', 'PayPal', 'Cash', 'Vales'];
       if (event.target.classList.contains('step__footer__continue-btn')) {
@@ -321,7 +323,6 @@
         window.dataLayer.push(notification);
       }
     </script>
-
 {% endif %}
 
   <script>

@@ -41,7 +41,7 @@ endif
   >
     <div class="search__results">
       <h3 class="search__product-type">{{- 'general.search.products' | t -}}</h3>
-      <span class="search__query-count" v-html='`${resultsCount} resultados para <strong>"{{ search.terms }}"</strong>`'></span>
+      <span v-if="!isLoading" class="search__query-count" v-html='`${resultsCount} resultados para <strong>"{{ search.terms }}"</strong>`'></span>
       <pagination
         v-if="results.length"
         v-model="page"
@@ -61,6 +61,12 @@ endif
           </div>
         </template>
       </pagination>
+
+      <div class="search__loader-container" v-else-if="isLoading">
+        <div class="search__loader"></div>
+        <p>Cargando...</p>
+      </div>
+
       <div class="search__empty" v-else>
         <p>{{ 'collections.general.no_matches' | t }}</p>
       </div>
@@ -76,7 +82,7 @@ endif
   >
     <div class="search__results">
       <h3 class="search__product-type">{{- 'general.search.favorites' | t -}}</h3>
-      <span class="search__query-count" v-html='`${resultsCount} resultados para <strong>"{{ search.terms }}"</strong>`'></span>
+      <span v-if="!isLoading" class="search__query-count" v-html='`${resultsCount} resultados para <strong>"{{ search.terms }}"</strong>`'></span>
 
       <pagination
         v-if="results.length"
@@ -96,6 +102,12 @@ endif
           </div>
         </template>
       </pagination>
+
+      <div class="search__loader-container" v-else-if="isLoading">
+        <div class="search__loader"></div>
+        <p>Cargando...</p>
+      </div>
+
       <div class="search__empty" v-else>
         <p>{{ 'customer.favorites.none' | t }}</p>
       </div>
@@ -111,7 +123,7 @@ endif
   >
     <div class="search__results">
       <h3 class="search__product-type">{{- 'general.search.articles' | t -}}</h3>
-      <span class="search__query-count" v-html='`${resultsCount} resultados para <strong>"{{ search.terms }}"</strong>`'></span>
+      <span v-if="!isLoading" class="search__query-count" v-html='`${resultsCount} resultados para <strong>"{{ search.terms }}"</strong>`'></span>
 
       <pagination
         v-if="results.length"
@@ -131,6 +143,12 @@ endif
           </div>
         </template>
       </pagination>
+
+      <div class="search__loader-container" v-else-if="isLoading">
+        <div class="search__loader"></div>
+        <p>Cargando...</p>
+      </div>
+
       <div class="blog__empty" v-else>
         <p>{{ 'blogs.article.empty' | t }}</p>
       </div>

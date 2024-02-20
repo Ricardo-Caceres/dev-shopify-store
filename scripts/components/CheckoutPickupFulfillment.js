@@ -67,7 +67,7 @@ export default {
     },
     onSelectStore(store) {
       const { phone, zip_code: zip, ...addressData } = store.address;
-      addressData.name = store.name ? `MeatMe - ${store.name}` : '';
+      addressData.name = store.name ? `Wild Fork - ${store.name}` : '';
       addressData.storeId = store.id;
       addressData.originTimezone = store.time_zone;
       addressData.zip = zip;

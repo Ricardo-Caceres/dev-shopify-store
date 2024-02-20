@@ -1272,7 +1272,7 @@
         "unfulfilled_items_description": "Comuníquese con el servicio de atención al cliente si necesita ayuda con su pedido."
       },
       "payment_gateway": {
-        "cash_on_delivery_label": "VALES DE DESPENSA, TARJETA DE CRÉDITO Y DÉBITO (PAGO A LA ENTREGA, UNA VEZ SELECCIONADA ESTA FORMA DE PAGO NO ES POSIBLE HACER CAMBIOS NI COMBINACIONES)"
+        "cash_on_delivery_label": "TARJETA DE CRÉDITO Y DÉBITO A TU PUERTA"
       }
     }
   },

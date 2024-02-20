@@ -21,6 +21,7 @@ export default {
   },
   data() {
     return {
+      isLoading: false,
       page: 1,
       performed: this.search.performed,
       resultsCache: [],
@@ -121,6 +122,7 @@ export default {
      * @returns {Promise.<object>} Loaded results
      */
     query() {
+      this.isLoading = true;
       const { page } = this.searchParams;
       const cacheKey = page - 1;
       if (this.resultsCache[cacheKey]) {
@@ -133,6 +135,7 @@ export default {
           this.performed = true;
           this.resultsCount = count;
           this.$set(this.resultsCache, cacheKey, search);
+          this.isLoading = false;
           return search;
         });
     },

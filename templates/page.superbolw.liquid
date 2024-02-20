@@ -2,48 +2,53 @@
 
   <div class="px-28 text-red">
   <h1 class="py-10 uppercase margin-auto">Touchdown de sabor!</h1>
-      <img src="https://cdn.shopify.com/s/files/1/0078/5730/7737/files/IMG_3874.jpg?v=1705157763" class="w-full" alt="touchdown" />
-      <h3 class="text-xl uppercase text-center">busca tu correo y conoce tu lugar en el ranking</h3>
-      <p class="text-center text-black text-sm">Los puntos acumulados totales pueden tardar hasta 24 horas para actualizarse</p>
-    <div class="flex flex-row items-center space-x-4">
+      <img src="https://cdn.shopify.com/s/files/1/0078/5730/7737/files/1200x628promo_SB_MG.jpg" class="w-full" alt="touchdown" />
+      <div class="text-center py-10">
+      <img src="{{ 'game.svg' | asset_url }}" class="m-auto" alt="touchdown" width="92" height="82" />
+      <h1 class="uppercase text-center">el juego ha terminado</h1>
+      <h2 class="text-center text-new-black text-3xl text-2sm text-monserrat uppercase">¡Muy pronto anunciaremos a los ganadores!</h2>
+      <p style="color:#000;">Si ganaste algún premio, te contactaremos por correo electrónico para confirmarlo desde el remitente: soporte@wildfork.mx </p>
+      <p style="color:#000; font-weight:600;">¡No lo pierdas de vista!</p>
+      </div>
+   {% comment %} <div class="flex flex-row items-center space-x-4">
       <input id="search-input" class="w-full input-search h-11 basis-75 outline-none" type="email" placeholder="Ingresa tu correo">
       <button class="button-search h-12 w-full basis-25" type="button" id="search-button" disabled>
         Buscar
       </button>
       </div>
       <div class="title-h2" id="h2-title">
-      <img src="{{ 'Vector.svg' | asset_url }}" class="" alt="touchdown" />
-        <h2 class="uppercase md-text-left">Primeros Lugares</h2>
-      </div>
+        <img src="{{ 'Vector.svg' | asset_url }}" class="" alt="touchdown" />
+          <h2 class="uppercase md-text-left">Primeros Lugares</h2>
+        </div>
       <h2 class="title-position text-xl uppercase text-center text-black">te encuentras en la posición:</h2>
 
     <div class="w-full">
-    <div class="text-black">
-    <ul class="ul-title font-bold">
-    <li class="li">Lugar</li>
-    <li class="li">Correo</li>
-    <li class="li">Puntos Acumulados</li>
-    </ul>
+      <div class="text-black">
+      <ul class="ul-title font-bold">
+      <li class="li">Lugar</li>
+      <li class="li">Correo</li>
+      <li class="li">Puntos Acumulados</li>
+      </ul> {% endcomment %}
 
-    <div class="text-black" id="result"></div>
-    <div class="text-black" id="bad-result"></div>
-    <div class="list-container"></div>
-    <div class="spinner"></div>
-    <div class="pagination space-x-2"></div>
+      {% comment %} <div class="text-black" id="result"></div>
+      <div class="text-black" id="bad-result"></div>
+      <div class="list-container"></div>
+      <div class="spinner"></div>
+    <div class="pagination space-x-2"></div> {% endcomment %}
       <div class="flex justify-center my-4">
-      <a href="/" class="button-home" id="home-button">
-        SUMAR MÁS PUNTOS
+      <a href="/" class="button-home uppercase text-center text-oswald" id="home-button">
+      seguir comprando
       </a>
       </div>
       <div class="flex justify-center my-4">
-      <p class="text-left text-xs"><b class="text-red">Disclaimer:</b>
+      <p class="text-left text-xs text-black"><b class="text-red">Disclaimer:</b>
       Los puntos mostrados en la página web de la promoción no se mostrarán en tiempo real, por lo que puede existir un retraso de hasta un día. Por lo tanto, los puntos acumulados se podrán considerar como definitivos hasta el día posterior al cierre de la promoción. Al aplicar en esta promoción el participante acepta que Wild Fork o quien este designe determine el proceso de acumulación y registro de puntos, así como su revisión y la determinación de los ganadores. Los resultados son inapelables.
       Consulta términos y condiciones en
       <a href="https://wildfork.mx/pages/promociones" class="text-red font-bold" >https://wildfork.mx/pages/promociones</a> </p>
       </div>
     </div>
   </div>
-
+{% comment %}
 
 <script>
 const { settings: { bigQueryApiKey } } = window.theme;
@@ -296,4 +301,4 @@ const init = async () => {
 };
 
 init();
-</script>
+</script> {% endcomment %}
