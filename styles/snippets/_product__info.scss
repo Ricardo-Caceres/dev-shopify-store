@@ -126,9 +126,9 @@
     display: flex;
     place-self: end;
 
-    &--left-aligned {
+    &--end-aligned {
       @include mq($from: tablet-w) {
-        place-self: start;
+        place-self: end;
       }
     }
 
@@ -189,9 +189,6 @@
     text-decoration: underline;
     cursor: pointer;
     place-self: center left;
-    background-color: #ffd6cb;
-    padding: 10px;
-    border-radius: 15px;
   }
 
   .quick-add__atc {

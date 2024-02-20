@@ -190,13 +190,13 @@
 
 .product-tile__footer {
   @include mq($from: laptop) {
-    display: grid;
-    grid-template-areas:
-      'packaging price'
-      'price-per-unit price'
-      'quick-add quick-add'
-      'favorite favorite';
-    grid-template-columns: 1fr auto;
+    // display: grid;
+    // grid-template-areas:
+    //   'packaging price'
+    //   'price-per-unit price'
+    //   'quick-add quick-add'
+    //   'favorite favorite';
+    // grid-template-columns: 1fr auto;
   }
 }
 
