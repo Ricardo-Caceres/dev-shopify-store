@@ -1278,7 +1278,7 @@
               "tile_background": "#000000",
               "alpha": 0,
               "text_color": "#ffffff",
-              "tile_position": 30,
+              "tile_position": 11,
               "tile_title": "",
               "tile_body": "",
               "text_alignment": "center",
@@ -1299,7 +1299,7 @@
               "tile_background": "#000000",
               "alpha": 0,
               "text_color": "#ffffff",
-              "tile_position": 46,
+              "tile_position": 17,
               "tile_title": "",
               "tile_body": "",
               "text_alignment": "center",
@@ -1341,7 +1341,7 @@
               "tile_background": "#000000",
               "alpha": 0,
               "text_color": "#ffffff",
-              "tile_position": 17,
+              "tile_position": 6,
               "tile_title": "",
               "tile_body": "",
               "text_alignment": "center",
@@ -2103,9 +2103,9 @@
           "category_frEdTR": {
             "type": "category",
             "settings": {
-              "title": "Precios Bajos",
-              "title_short": "PreciosBajos",
-              "link": "shopify:\/\/collections\/precios-bajos-1",
+              "title": "Wild Deals",
+              "title_short": "WildDeals",
+              "link": "shopify:\/\/collections\/wild-deals",
               "icon": "thumbs-up"
             }
           },
@@ -2457,6 +2457,7 @@
       },
       "101a1c12-ea49-4836-ad62-183157139d35": {
         "type": "featured_collection",
+        "disabled": true,
         "settings": {
           "background_color": "#ffffff",
           "popout": false,
@@ -2915,9 +2916,9 @@
           "icon": "none",
           "icon_size": 36,
           "heading": "PESCADOS: EXPLORA NUESTRA DELICIOSA VARIEDAD 🐟",
-          "featured_collection": "pescados",
+          "featured_collection": "filetes-de-pescado",
           "button_text": "Ver más",
-          "button_link": "shopify:\/\/collections\/pescados",
+          "button_link": "shopify:\/\/collections\/filetes-de-pescado",
           "button_style": "feature",
           "button_icon": "none",
           "product_limit": 12
@@ -2970,9 +2971,9 @@
           "icon": "none",
           "icon_size": 36,
           "heading": "MARISCOS: ELEVA TUS COMIDAS CON SABORES QUE TE ENCANTARÁN 🦐",
-          "featured_collection": "mariscos",
+          "featured_collection": "pescados-y-mariscos-de-temporada",
           "button_text": "Ver más",
-          "button_link": "shopify:\/\/collections\/mariscos",
+          "button_link": "shopify:\/\/collections\/pescados-y-mariscos-de-temporada",
           "button_style": "feature",
           "button_icon": "none",
           "product_limit": 12
@@ -3077,6 +3078,12 @@
       },
       "855628211100114053": {
         "type": "shopify:\/\/apps\/klaviyo-email-marketing-sms\/blocks\/klaviyo-onsite-embed\/2632fe16-c075-4321-a88b-50b567f42507",
+        "disabled": false,
+        "settings": {
+        }
+      },
+      "17676059084223943535": {
+        "type": "shopify:\/\/apps\/triplewhale\/blocks\/triple_pixel_snippet\/483d496b-3f1a-4609-aea7-8eee3b6b7a2a",
         "disabled": false,
         "settings": {
         }
