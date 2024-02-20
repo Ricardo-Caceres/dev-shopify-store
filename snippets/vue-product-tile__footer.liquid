@@ -48,7 +48,7 @@
   </div>
   <div class="product-tile__container">
     <div>
-      <span class="product-tile__compare-at-variable-price" v-if="product.compare_at_price && !isProductBundle && !isMembershipProduct" v-text="`${ $options.filters.money(product.compare_at_price*100) } / ${ product.weight_unit }`"></span>
+      <span class="product-tile__compare-at-variable-price" v-if="product.variable_weight && product.compare_at_price && !isProductBundle && !isMembershipProduct" v-text="`${ $options.filters.money(product.compare_at_price*100) } / ${ product.weight_unit }`"></span>
       <div
         class="product-tile__price-per-unit-compared"
         v-if="product.price_per_unit && !isProductBundle && !isMembershipProduct"
@@ -61,7 +61,7 @@
       </div>
     </div>
     <div class="product-tile__pricing">
-      <product-pricing :product="product" inline-template v-if="product.compare_at_price && !isProductBundle && !isMembershipProduct">
+      <product-pricing :product="product" inline-template v-if="product.variable_weight">
         {% render 'product__pricing-variable-weight' %}
       </product-pricing>
       <product-pricing :product="product" inline-template v-else>
