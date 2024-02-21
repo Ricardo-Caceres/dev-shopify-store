@@ -95,6 +95,12 @@
     }
   }
 
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+  }
+
   &__packaging-pieces {
     font-family: $font-montserrat;
     font-weight: 400;
@@ -107,6 +113,13 @@
   &__unit-price {
     font-size: 1rem;
     font-weight: 700;
+    color: #e04826;
+  }
+
+  &__unit-price-compared {
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: line-through;
   }
 
   &__pricing {
@@ -114,9 +127,9 @@
     display: flex;
     place-self: end;
 
-    &--left-aligned {
+    &--end-aligned {
       @include mq($from: tablet-w) {
-        place-self: start;
+        place-self: end;
       }
     }
 

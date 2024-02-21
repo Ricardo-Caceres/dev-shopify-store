@@ -40,7 +40,7 @@ Product pricing renderer.
       <span class="price__label">
         {{- 'products.product.compare_at_price' | t -}}
       </span>
-      <span class="price__value price--compare-at-price">
+      <span class="price__value price--compare-at-price" v-if="!product.variable_weight">
         {{- product.compare_at_price_min | money -}}
       </span>
     </span>
