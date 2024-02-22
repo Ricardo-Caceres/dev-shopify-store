@@ -15,7 +15,6 @@ Objects Referenced:
 {%- if request.design_mode -%}
   {%- section 'collection__promo-tiles' -%}
 {%- endif -%}
-
 <article data-vue="collection">
   <div class="collection__header">
     <a class="collection__breadcrumb" href='/'>
@@ -23,6 +22,14 @@ Objects Referenced:
       {{ 'collections.general.breadcrumb_title' | t }}
     </a>
     <h1 class="collection__title" v-text="collection.title"></h1>
+    <h3 v-if="collection.title == 'Sonora'">{{ 'collections.general.collection_description.sonora' | t }}</h3>
+    <h3 v-else-if="collection.title == 'Black Angus'">{{ 'collections.general.collection_description.black_angus' | t }}</h3>
+    <h3 v-else-if="collection.title == 'USDA Choice'">{{ 'collections.general.collection_description.usda_choice' | t }}</h3>
+    <h3 v-else-if="collection.title == 'USDA Prime'">{{ 'collections.general.collection_description.usda_prime' | t }}</h3>
+    <h3 v-else-if="collection.title == 'Cortes con Hueso'">{{ 'collections.general.collection_description.cortes_hueso' | t }}</h3>
+    <h3 v-else-if="collection.title == 'Pesca de Cultivo'">{{ 'collections.general.collection_description.pesca_cultivo' | t }}</h3>
+    <h3 v-else-if="collection.title == 'Pescados Salvajes'">{{ 'collections.general.collection_description.pescados_salvaje' | t }}</h3>
+    <h3 v-else-if="collection.title == 'Libre de Antibióticos'">{{ 'collections.general.collection_description.libre_antibiotico' | t }}</h3>
   </div>
   <faceted-collection
     :collection="collection"
@@ -88,6 +95,7 @@ Objects Referenced:
       </div>
     </div>
   </faceted-collection>
+  <div>{{collection.description}}</div>
 </article>
 
 {%- section 'collection__filter-sort' -%}
