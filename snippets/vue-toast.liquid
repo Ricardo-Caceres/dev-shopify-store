@@ -9,7 +9,7 @@
         <div class="toast__item">
           <div class="toast__image-wrapper">
             <responsive-image v-if="image.src" :image-data="image" max-size="100x100"></responsive-image>
-            <span v-else>{{ 'product-1' | placeholder_svg_tag }}</span>
+            <span v-else><img src="{{ 'logo_WF.svg' | asset_url }}" alt="Wild Fork" /></span>
           </div>
           <div class="toast__item-content">
             <h3 class="toast__item-title" v-text="product.title"></h3>

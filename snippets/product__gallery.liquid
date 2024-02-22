@@ -5,7 +5,7 @@
   </div>
 {%- else -%}
   <div class="product__placeholder">
-    {{ 'product-1' | placeholder_svg_tag: 'product__gallery-media' }}
+    <img src="{{ 'logo_WF.svg' | asset_url }}" alt="Wild Fork" />
     <div v-if="badge" class="badge"><span class="badge__name" v-text="badge"></span></div>
   </div>
 {%- endif -%}

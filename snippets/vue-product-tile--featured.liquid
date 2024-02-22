@@ -49,7 +49,7 @@
         max-size="500x500"
         crop="center"></responsive-image>
       <span v-else>
-        {{ 'product-1' | placeholder_svg_tag }}
+        <img src="{{ 'logo_WF.svg' | asset_url }}" alt="Wild Fork"/>
       </span>
       <div v-if="badge" class="badge">
         <span class="badge__name" v-text="badge"></span>

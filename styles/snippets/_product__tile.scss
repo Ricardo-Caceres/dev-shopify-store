@@ -66,7 +66,7 @@
 
 .product-tile__gallery {
   position: relative;
-  background: $color-tertiary;
+  background: white;
 
   &-wrapper {
     overflow: hidden;
@@ -190,13 +190,13 @@
 
 .product-tile__footer {
   @include mq($from: laptop) {
-    // display: grid;
-    // grid-template-areas:
-    //   'packaging price'
-    //   'price-per-unit price'
-    //   'quick-add quick-add'
-    //   'favorite favorite';
-    // grid-template-columns: 1fr auto;
+    display: grid;
+    grid-template-areas:
+      'packaging price'
+      'price-per-unit price'
+      'quick-add quick-add'
+      'favorite favorite';
+    grid-template-columns: 1fr auto;
   }
 }
 
@@ -267,12 +267,6 @@
     @include mq($from: tablet) {
       font-size: 1.313rem;
     }
-  }
-
-  .price--compare-at-price {
-    font-size: 1.1rem !important;
-    font-weight: 400;
-    color: #656262;
   }
 }
 

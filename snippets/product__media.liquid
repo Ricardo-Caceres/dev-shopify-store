@@ -76,7 +76,7 @@ Objects Referenced:
           {%- endcase -%}
         {% endfor %}
       {% else %}
-        <span>{{ 'product-1' | placeholder_svg_tag }}</span>
+        <span><img src="{{ 'logo_WF.svg' | asset_url }}" alt="Wild Fork" /></span>
       {% endif %}
     </tiny-slider>
     {% render 'slider__arrows', id: product.id %}
