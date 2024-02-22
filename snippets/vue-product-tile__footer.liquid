@@ -51,7 +51,7 @@
       <span class="product-tile__compare-at-variable-price" v-if="product.variable_weight && product.compare_at_price && !isProductBundle && !isMembershipProduct" v-text="`${ $options.filters.money(product.compare_at_price*100) } / ${ product.weight_unit }`"></span>
       <div
         class="product-tile__price-per-unit-compared"
-        v-if="product.price_per_unit && !isProductBundle && !isMembershipProduct"
+        v-if="product.price_per_unit && product.compare_at_price && !isProductBundle && !isMembershipProduct"
         v-text="pricePerUnit">
       </div>
       <div
