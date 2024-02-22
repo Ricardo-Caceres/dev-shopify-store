@@ -113,10 +113,15 @@
   &__unit-price {
     font-size: 1rem;
     font-weight: 700;
-    color: #e04826;
   }
 
   &__unit-price-compared {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #e04826;
+  }
+
+  &__unit-price-compare-at {
     font-size: 1rem;
     font-weight: 500;
     text-decoration: line-through;
