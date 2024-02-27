@@ -185,7 +185,7 @@
 
 .product-tile__rating {
   height: 1.125rem;
-  margin-top: auto;
+  margin-bottom: auto;
 }
 
 .product-tile__packaging {
@@ -224,6 +224,12 @@
 .product-tile__price-per-unit-compared {
   font-weight: 700;
   color: #e04826;
+  font-size: 0.75rem;
+
+  @include mq($from: tablet) {
+    font-size: 0.88rem;
+    line-height: 1.43;
+  }
 
   @include mq($from: laptop) {
     grid-area: price-per-unit;
