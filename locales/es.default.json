@@ -602,13 +602,13 @@
       "breadcrumb_title": "Inicio",
       "collection_description": {
         "sonora": "Descripción Sonora",
-        "black_angus": "Descripción Black Angus",
-        "usda_choice": "Descripción USDA Choice",
-        "usda_prime" : "Descripción USDA Prime",
-        "cortes_hueso" : "Descripción Cortes con Hueso",
-        "pesca_cultivo" : "Descripción Pesca de Cultivo",
-        "pescados_salvaje": "Descripción Pescados Salvajes",
-        "libre_antibiotico": "Descripción Libre de Antibióticos"
+        "res-asado-black-angus": "Descripción Black Angus",
+        "usda-choice": "Descripción USDA Choice",
+        "res-asado-prime" : "Descripción USDA Prime",
+        "cortes-con-hueso" : "Descripción Cortes con Hueso",
+        "pesca-de-cultivo" : "Descripción Pesca de Cultivo",
+        "pescados-salvajes": "Descripción Pescados Salvajes",
+        "libre-de-antibioticos": "Descripción Libre de Antibióticos"
       }
     },
     "navigation": {
