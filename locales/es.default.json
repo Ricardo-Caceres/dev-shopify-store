@@ -522,8 +522,8 @@
       "change_zip": "Usar un código postal diferente"
     },
     "gift": {
-      "title": "Opción de regalo",
-      "label": "Marca este recuadro si vas a mandar este pedido como regalo a alguien",
+      "title": "Este pedido es un regalo",
+      "label": "Selecciona este recuadro si este pedido será enviado como regalo para un amigo y déjale un mensaje especial🙂.",
       "placeholder": "Ingrese un mensaje de regalo personalizado (máximo 340 caracteres)"
     },
     "problems": {
