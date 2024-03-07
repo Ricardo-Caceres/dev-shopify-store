@@ -1175,7 +1175,7 @@
     "continue": "Continuar",
     "welcome": {
       "title": "Bienvenido a amigos Wild Fork ",
-      "message": "Entregamos en CDMX y área metropolitana. Ingresa tu Código Postal para confirmar si llegamos a tu zona.",
+      "message": "Entregamos en CDMX (Área metropolitana) y Puebla. Ingresa tu Código Postal para confirmar si llegamos a tu zona.",
       "zip": "Ingresa el código postal para entrega",
       "primary_action": "Continuar",
       "unavailable_html": "Por el momento estás fuera de nuestra zona, muy pronto estaremos cerca de ti. <strong>Change zip code<\/strong>"
