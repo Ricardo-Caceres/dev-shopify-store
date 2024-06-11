@@ -1,0 +1,113 @@
+@import '../common';
+@import '../ui/sections';
+@import '../sections/basic';
+@import '../sections/banner-blog';
+
+.py-64 {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.bg-gray {
+  background-color: $color-tertiary;
+}
+
+.video-container {
+  position: relative;
+  padding-bottom: 56.25%;
+}
+
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bg-video {
+  background: linear-gradient(90deg, rgba(153, 45, 4, 1) 0%, rgba(167, 61, 6, 1) 100%);
+}
+
+.my-50px {
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: $color-quaternary;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.h1-title {
+  width: 50%;
+  font-size: 3rem;
+  font-weight: 700;
+  margin: 0 auto;
+}
+
+.font-bold {
+  font-weight: 900;
+}
+
+.form {
+  display: block;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  color: $color-primary;
+  text-align: center;
+}
+
+.embed-responsive {
+  display: block;
+  width: 100%;
+  height: 140vh;
+  padding: 0;
+}
+
+@media (max-width: 768px) {
+  .h1-title {
+    width: 90%;
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 auto;
+  }
+
+  .embed-responsive {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  .container-padding {
+    padding: 0 4rem;
+  }
+
+  .bg-video {
+    height: 100%;
+    width: 100%;
+  }
+}
