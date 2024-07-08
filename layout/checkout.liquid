@@ -13,13 +13,16 @@
 
   <script src="//rum-static.pingdom.net/pa-64b0baa2c1d6cb00120001fe.js" async></script>
 
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-WRXN7DM');</script>
-  <!-- End Google Tag Manager -->
+<!-- Google Tag Manager -->
+<script>(function (w, d, s, l, i) {
+    w[l] = w[l] || []; w[l].push({
+      'gtm.start':
+        new Date().getTime(), event: 'gtm.js'
+    }); var f = d.getElementsByTagName(s)[0],
+      j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+        'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+  })(window, document, 'script', 'dataLayer', 'GTM-WRXN7DM');</script>
+<!-- End Google Tag Manager -->
 
   <!-- Facebook verification -->
   <meta name="facebook-domain-verification" content="jgrzrthdoltafrnv2ot2jit4w5v55m" />
@@ -219,7 +222,7 @@
 
 {% if checkout %}
     <script type="text/javascript">
-        const step = Shopify.Checkout?.page;
+        const step = Shopify.Checkout.page;
 
         if(step === 'show'){
           const selectElement = document.getElementById("checkout_billing_address_country");
@@ -235,8 +238,8 @@
 
         const sessionItem = window.sessionStorage.getItem('itemCategories');
         const categories = JSON.parse(sessionItem);
-        const itemCategory3 = categories?.map((item) => item.item_category3) || [];
-        const itemCategory4 = categories?.map((item) => item.item_category4) || [];
+        const itemCategory3 = categories.map((item) => item.item_category3) || [];
+        const itemCategory4 = categories.map((item) => item.item_category4) || [];
         const themeOrigin = theme.checkout.line_items.reduce((acc, item) => {
           return acc + (item.properties._price * item.quantity);
         }, 0) + theme.checkout.shipping_price;
@@ -278,7 +281,9 @@
       let radios = document.querySelectorAll('.edit_checkout .section--payment-method input[type="radio"]');
       let payment = '';
 
-      const textVales = radios[2].labels[0].innerText = 'VALES DE DESPENSA A TU PUERTA';
+      if (radios) {
+        const textVales = radios[2].labels[0].innerText = 'VALES DE DESPENSA A TU PUERTA';
+      }
 
       document.addEventListener('click', function (event) {
       const paymentMethods = ['Credit Card', 'PayPal', 'Cash', 'Vales'];
@@ -337,3 +342,4 @@
       window.checkoutIsLoading = false;
   </script>
 </body>
+</html>
