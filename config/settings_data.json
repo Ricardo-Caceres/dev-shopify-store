@@ -2089,6 +2089,15 @@
               "icon": "heart-outline"
             }
           },
+          "category_WSDDfs": {
+            "type": "category",
+            "settings": {
+              "title": "WildDeals",
+              "title_short": "WildDeals",
+              "link": "shopify:\/\/collections\/cuaresma-congelada",
+              "icon": "descuento"
+            }
+          },
           "category_LJgWqJ": {
             "type": "category",
             "settings": {
@@ -2257,6 +2266,7 @@
           "3717e8b4-d092-4bc9-96f6-f1acb81143ac",
           "category_zyB8fC",
           "category_XLrBFw",
+          "category_WSDDfs",
           "category_LJgWqJ",
           "category_frEdTR",
           "category_JVwxeM",
@@ -2899,7 +2909,7 @@
           "paragraph_2": "Elige entre más de 500 productos. Compra en tienda o en línea, programa tu entrega o recoge en tienda.",
           "link_2": "#",
           "button_2": "ORDENA PRIMERA VEZ GRATIS >",
-          "img_path_2": "https:\/\/cdn.shopify.com\/s\/files\/1\/0078\/5730\/7737\/files\/Recurso_4iconos_WF_resize_squoosh.webp",
+          "img_path_2": "https://cdn.shopify.com/s/files/1/0126/8504/9920/files/Wild_Deals_icon_Mesa_de_trabajo_1.png?v=1709658544",
           "title_3": "TEMPERATURAS BAJAS. ALTOS ESTÁNDARES",
           "paragraph_3": "Nuestra técnica única de congelación rápida mantiene los alimentos más frescos y por más tiempo.",
           "link_3": "#",

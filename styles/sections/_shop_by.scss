@@ -29,6 +29,10 @@
   display: inline-flex;
 }
 
+.shop-by__link:first-child .shop-by__icon {
+  background: #e04826;
+}
+
 .shop-by__link {
   cursor: pointer;
   font-size: 0.625rem;
