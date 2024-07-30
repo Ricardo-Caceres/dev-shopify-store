@@ -37,7 +37,6 @@
             :id="'ShippingEmail'"
             :label="'Correo electrónico'"
             :validation="$v.address.email"
-            :messages="{ format: 'El correo electrónico no es válido' }"
             :messages="{ format: 'Introduce un email válido' }"
             v-model.trim.lazy="$v.address.email.$model"
           />
@@ -129,7 +128,6 @@
             :id="'ShippingZip'"
             :label="'Código postal'"
             :validation="$v.address.zip"
-            :messages="{ format: 'El código postal no es válido' }"
             :messages="{ format: 'Introduce un código postal válido' }"
             v-model.trim.lazy="$v.address.zip.$model"
           />
@@ -138,7 +136,6 @@
             :id="'ShippingPhone'"
             :label="'Número telefónico'"
             :validation="$v.address.phone"
-            :messages="{ format: 'El número de teléfono no es válido' }"
             :messages="{ format: 'Introduce un número telefónico válido' }"
             :maxlength="14"
             v-model.trim.lazy="$v.address.phone.$model"

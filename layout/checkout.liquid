@@ -76,10 +76,10 @@
 {%- endif -%}
 
 <body data-payment-update-page="{{ is_payment_update_page }}" class="layout layout--checkout {% if is_membership_checkout %}membership-checkout{% endif %}">
-  <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WRXN7DM"
-  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-  <!-- End Google Tag Manager (noscript) -->
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WRXN7DM"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
 
   <div {% unless checkout %}data-vue="checkout"{% endunless %}>
     <header class="banner" data-header role="banner" {% if checkout %}data-vue="checkout"{% endif %}>
@@ -238,8 +238,6 @@
 
         const sessionItem = window.sessionStorage.getItem('itemCategories');
         const categories = JSON.parse(sessionItem);
-        const itemCategory3 = categories.map((item) => item.item_category3) || [];
-        const itemCategory4 = categories.map((item) => item.item_category4) || [];
         const themeOrigin = theme.checkout.line_items.reduce((acc, item) => {
           return acc + (item.properties._price * item.quantity);
         }, 0) + theme.checkout.shipping_price;
@@ -281,7 +279,7 @@
       let radios = document.querySelectorAll('.edit_checkout .section--payment-method input[type="radio"]');
       let payment = '';
 
-      if (radios) {
+      if (radios && step === 'show') {
         const textVales = radios[2].labels[0].innerText = 'VALES DE DESPENSA A TU PUERTA';
       }
 
@@ -329,14 +327,6 @@
       }
     </script>
 {% endif %}
-
-  <script>
-  window.onload = function() {
-    let header_button = window.document.querySelectorAll("*[class^=\"countdown_annoucement_bar_cta_\"]")[0];
-    header_button.style.color = '#fff';
-    header_button.style.textDecoration = 'none';
-  }
-  </script>
 
   <script>
       window.checkoutIsLoading = false;

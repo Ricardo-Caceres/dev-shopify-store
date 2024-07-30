@@ -23,7 +23,6 @@
     </select>
     <div class="error-span"
       v-for="(message, key) in messages"
-      v-if="!validation[key]"
       v-if="!validation[key] && validation.$error"
       v-text="message"
     ></div>
