@@ -1,5 +1,6 @@
 import InventoryRepository from '../objects/Inventory/Repository';
 import getMinDeliveryPrice from '../utilities/getMinDeliveryPrice';
+import DeliveryMap from './DeliveryMap';
 
 import '../../styles/components/_checkout-fulfillment.scss';
 
@@ -17,6 +18,9 @@ export default {
     prop: 'shippingAddress',
     event: 'set-address',
   },
+  components: {
+    DeliveryMap,
+  },
   props: {
     shippingAddress: Object,
     customer: Object,
@@ -28,13 +32,23 @@ export default {
     nextStep: Object,
     selectedWindow: Object,
   },
+  provide() {
+    return {
+      addressText: this.addressText,
+      changeAddressText: this.updateAddressText,
+      clearAddress: this.clearAddress,
+      showMap: this.showMap,
+    };
+  },
   data() {
     return {
       note: '',
       showAddresses: !this.shippingAddress.address1,
-      address: { ...this.shippingAddress },
+      address: { ...this.addressText },
       addressTitle: '',
       validating: false,
+      addressText: { ...this.shippingAddress },
+      showMap: true,
     };
   },
   watch: {
@@ -42,6 +56,20 @@ export default {
       if (showAddresses) {
         this.$emit('reset-window');
       }
+    },
+    address: {
+      handler() {
+        this.$emit('set-address', { ...this.address });
+      },
+      deep: true,
+    },
+    addressText: {
+      handler() {
+        this.$emit('set-address', { ...this.addressText });
+
+        this.address = { ...this.addressText };
+      },
+      deep: true,
     },
   },
   mounted() {
@@ -60,9 +88,24 @@ export default {
           });
       }
     }
+    if (this.method === 'in_store_pickup') {
+      this.showMap = false;
+    }
   },
   methods: {
+    updateAddressText(newAddress) {
+      this.addressText = { ...newAddress };
+    },
     onSelectAddress(addressData) {
+      if (this.method === 'in_store_pickup') {
+        addressData.firstName = null;
+        addressData.lastName = null;
+        addressData.phone = null;
+        addressData.email = null;
+        this.showMap = false;
+      } else {
+        this.showMap = true;
+      }
       const {
         storeId, subscriptionEligible, deliveryType, ...address
       } = addressData;

@@ -45,6 +45,7 @@ export default {
         zip: ['postal_code'],
       },
       isValidationAllowed: false,
+      note: '',
     };
   },
   computed: {

@@ -14,7 +14,6 @@ import '../../styles/components/_checkout-shipping.scss';
 const { stores } = window.theme;
 
 const { store } = CustomerRepository.getCustomer();
-
 /**
  * CheckoutShipping component definition
  * This component collections all information required for checkout
@@ -40,6 +39,11 @@ export default {
     subtotalForDelivery: Number,
     nextStep: Object,
     subscriptionStatus: Boolean,
+  },
+  provide() {
+    return {
+      addCoordinates: this.addCoordinatesToAddress,
+    };
   },
   validations: {
     shippingAddress: validationConfig.address,
@@ -80,6 +84,8 @@ export default {
         province: null,
         zip: null,
         phone: null,
+        latitude: null,
+        longitude: null,
       },
       selectedWindow: null,
       storeId: Number(this.attributes.store_id),
@@ -94,6 +100,7 @@ export default {
         'storeId',
       ],
       loading: false,
+      newAddressWithCoordinates: null,
     };
   },
   computed: {
@@ -167,6 +174,9 @@ export default {
       // TODO: selectedWindow.available && pickup form !$v.$invalid ? this.checkout : null
       this.nextStep.action = selectedWindow && selectedWindow.available ? this.checkout : null;
     },
+    newAddressWithCoordinates(newAddress) {
+      this.shippingAddress = newAddress;
+    },
   },
   created() {
     this.persistentData.forEach((key) => {
@@ -194,6 +204,9 @@ export default {
     }
   },
   methods: {
+    addCoordinatesToAddress(newAddress) {
+      this.newAddressWithCoordinates = newAddress;
+    },
     triggerAsyncValidation() {
       return this.$v.$invalid;
     },

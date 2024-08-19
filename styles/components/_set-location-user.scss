@@ -1,0 +1,108 @@
+@import '../common'; /* stylelint-disable scss/partial-no-import */
+
+.set-location-user__map {
+  @include buttonReset;
+  display: block;
+  background: transparent;
+  font-size: 0.75rem;
+  font-family: $font-body;
+  font-weight: 300;
+  text-decoration: underline;
+  margin: 15px auto;
+
+  // @include mq($from: tablet-w) {
+  //   display: none;
+  // }
+}
+
+.m-y-20 {
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.map-container {
+  position: relative;
+  display: block;
+}
+
+.set-location-user {
+  width: 100%;
+  height: 100%;
+}
+
+.gm-ui-hover-effect {
+  width: 25px !important;
+  height: 15px !important;
+
+  span {
+    margin: 0 !important;
+  }
+}
+
+.gm-style .gm-style-iw {
+  font-size: 12px !important;
+}
+
+.travel-map {
+  display: block;
+  height: 400px;
+  width: 100%;
+}
+
+.travel-map-summary {
+  display: block;
+  height: 20rem;
+  width: 100%;
+}
+
+.google-map {
+  width: 100%;
+  height: 100%;
+}
+
+.btn-action-orange {
+  position: absolute;
+  right: 0;
+  bottom: 2rem;
+  left: 0;
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin-right: auto;
+  margin-left: auto;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 0;
+  background-color: $color-red;
+  color: $color-white;
+  font-size: 1rem;
+  font-family: $font-button;
+  font-weight: 300;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+
+  &:hover {
+    background-color: darken($color-red, 10%);
+  }
+}
+
+.form__group {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+@include mq($from: tablet-w) {
+  .btn-action-orange {
+    padding: 5px 15px;
+    max-width: 200px;
+  }
+}
+
+@include mq($until: tablet-w) {
+  .travel-map-summary {
+    height: 20rem;
+    margin-top: 2rem;
+  }
+}

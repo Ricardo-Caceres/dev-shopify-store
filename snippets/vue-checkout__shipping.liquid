@@ -81,12 +81,14 @@
                   :id="'ShippingFirstName'"
                   :label="'Nombre'"
                   :validation="$v.shippingAddress.firstName"
+                  :messages="{ format: 'El nombre no es válido' }"
                   v-model.trim.lazy="$v.shippingAddress.firstName.$model"
                 />
                 <form-input
                   :id="'ShippingLastName'"
                   :label="'Apellido'"
                   :validation="$v.shippingAddress.lastName"
+                  :messages="{ format: 'El apellido no es válido' }"
                   v-model.trim.lazy="$v.shippingAddress.lastName.$model"
                 />
                 <form-input

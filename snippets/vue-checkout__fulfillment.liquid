@@ -4,7 +4,8 @@
       <slot :onSelectAddress="onSelectAddress" :validating="validating"></slot>
     </div>
     <div class="checkout-fulfillment__details" v-if="shippingAddress" v-show="!showAddresses">
-      <div class="checkout-fulfillment__address">
+      <div class="checkout-fulfillment__address grid grid-cols-1">
+        <div>
         <h2 class="checkout-fulfillment__title">
           <slot name="address-title"></slot>
         </h2>
@@ -22,6 +23,11 @@
             <slot name="address-link"></slot>
           </button>
         </div>
+        </div>
+        <div v-show="showMap" class="m-y-20">
+          <DeliveryMap  class="travel-map-summary" :address="address" />
+        </div>
+
       </div>
       <div class="checkout-fulfillment__customer">
         <slot name="fulfillment-customer"></slot>

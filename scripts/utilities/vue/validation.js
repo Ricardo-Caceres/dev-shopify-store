@@ -29,6 +29,8 @@ export default {
       maxLength: maxLength(5),
       format: (value) => zipRegex.test(value),
     },
+    latitude: { },
+    longitude: { },
     phone: {
       required,
       validatePhone,
