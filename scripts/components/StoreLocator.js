@@ -72,7 +72,9 @@ export default {
       return this.stores.length;
     },
     selectedDistance() {
-      return this.distances.find((distance) => distance.value === this.position.radius);
+      return this.distances.find(
+        (distance) => distance.value === this.position.radius,
+      );
     },
   },
   watch: {
@@ -86,22 +88,31 @@ export default {
       deep: true,
     },
     distanceShown(isShown) {
-      this.$refs.distanceContent.style.height = isShown ? `${this.$refs.distanceContent.scrollHeight}px` : 0;
+      this.$refs.distanceContent.style.height = isShown
+        ? `${this.$refs.distanceContent.scrollHeight}px`
+        : 0;
     },
   },
   methods: {
     searchStores() {
-      this.geocoder.geocode({ componentRestrictions: { country: 'MX', postalCode: this.address } }, (results, status) => {
-        this.position.latitude = results[0].geometry.location.lat();
-        this.position.longitude = results[0].geometry.location.lng();
+      this.address = this.address === '72756' ? '72757' : this.address;
 
-        if (status === 'OK') {
-          this.usedGeolocation = false;
-          this.currentLocation = this.address;
-        } else {
-          window.console.warn(`Geocode was not successful for the following reason: ${status}`);
-        }
-      });
+      this.geocoder.geocode(
+        { componentRestrictions: { country: 'MX', postalCode: this.address } },
+        (results, status) => {
+          this.position.latitude = results[0].geometry.location.lat();
+          this.position.longitude = results[0].geometry.location.lng();
+
+          if (status === 'OK') {
+            this.usedGeolocation = false;
+            this.currentLocation = this.address;
+          } else {
+            window.console.warn(
+              `Geocode was not successful for the following reason: ${status}`,
+            );
+          }
+        },
+      );
     },
     geolocate() {
       navigator.geolocation.getCurrentPosition((position) => {
@@ -116,7 +127,9 @@ export default {
         longitude: this.position.longitude,
         radius: this.position.radius,
       }).then((stores) => {
-        this.stores = stores.filter((store) => store.shipping_types.indexOf('in_store_pickup') > -1);
+        this.stores = stores.filter(
+          (store) => store.shipping_types.indexOf('in_store_pickup') > -1,
+        );
       });
     },
     toggleDistanceDropdown() {
@@ -124,12 +137,14 @@ export default {
     },
   },
   mounted() {
-    GoogleRepository.getMapsApi()
-      .then((mapsApi) => {
+    GoogleRepository.getMapsApi().then(
+      (mapsApi) => {
         this.mapsApi = mapsApi;
         this.geocoder = new mapsApi.Geocoder();
-      }, (error) => {
+      },
+      (error) => {
         window.console.warn(error);
-      });
+      },
+    );
   },
 };

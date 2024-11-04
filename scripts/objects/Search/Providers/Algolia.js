@@ -8,6 +8,8 @@ import { normalizeData, createProducts } from '../../../utilities/productNormali
 import articleFactory from '../../Article/Factory';
 import CustomerRepository from '../../Customer/Repository';
 
+const customer = CustomerRepository.getCustomer();
+
 /**
  * Convert an Algolia article hit into a Shopify article
  *
@@ -54,7 +56,7 @@ const getArticleQuery = (defaults) => {
  */
 const getFavoriteQuery = (defaults) => {
   let { facetFilters } = defaults;
-  const handles = CustomerRepository.getCustomer().favorites;
+  const handles = customer.favorites;
   if (handles.length) {
     facetFilters = [handles.map((handle) => `handle:${handle}`), ...facetFilters];
   } else {
@@ -158,6 +160,9 @@ export default ({
 }) => {
   const options = {
     query: terms,
+    filters: [
+      `NOT meta.wildfox.disabled_stores:${customer.store.id}`,
+    ].join(' AND '),
     facets: allFacets.map((facet) => facet.name),
     facetFilters: Object.entries(activeFacets).reduce(
       (facets, facet) => facets.concat(buildFacetQuery(...facet)),

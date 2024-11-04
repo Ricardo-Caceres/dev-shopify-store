@@ -12,7 +12,6 @@ Objects Referenced:
 
 {%- endcomment -%}
 {% assign handle = collection.handle %}
-{% assign collection_description = 'collections.general.collection_description.' | append: handle %}
 
 {%- if request.design_mode -%}
   {%- section 'collection__promo-tiles' -%}
@@ -24,7 +23,6 @@ Objects Referenced:
       {{ 'collections.general.breadcrumb_title' | t }}
     </a>
     <h1 class="collection__title" v-text="collection.title"></h1>
-    <h3 v-if="!collection_description">{{ collection_description | t }}</h3>
   </div>
   <faceted-collection
     :collection="collection"

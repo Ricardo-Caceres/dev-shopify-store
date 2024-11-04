@@ -1,5 +1,8 @@
 import { buildFacetQuery, multiSearch } from '../../../utilities/algoliaClient';
 import { buildQuery, loadItems } from './Algolia';
+import CustomerRepository from '../../Customer/Repository';
+
+const customer = CustomerRepository.getCustomer();
 
 /**
  * Algolia multi-search data provider
@@ -26,6 +29,9 @@ export default ({
   const options = {
     query: terms,
     clickAnalytics: true,
+    filters: [
+      `NOT meta.wildfox.disabled_stores:${customer.store.id}`,
+    ].join(' AND '),
     facets: allFacets.map((facet) => facet.name),
     facetFilters: Object.entries(activeFacets).reduce(
       (facets, facet) => facets.concat(buildFacetQuery(...facet)),

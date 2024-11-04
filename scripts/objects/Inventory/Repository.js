@@ -38,7 +38,7 @@ const liveInventoryProxy = new Proxy(liveInventory, {
    */
   get(inventory, sku) {
     if (!(sku in inventory)) {
-      inventory[sku] = new InventoryItem(activeStoreInventory[sku] || 0);
+      inventory[sku] = new InventoryItem(activeStoreInventory[sku]);
     }
     return inventory[sku];
   },
@@ -139,7 +139,7 @@ const setActiveStoreId = (storeId) => {
   if (liveSkus.length) {
     return getStoreInventory(activeStoreId).then((inventory) => {
       liveSkus.forEach((sku) => {
-        liveInventory[sku].quantity = inventory[sku] || 0;
+        liveInventory[sku].quantity = inventory[sku];
       });
       return activeStoreId;
     });

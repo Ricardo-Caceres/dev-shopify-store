@@ -13,7 +13,6 @@ export default ({ sku, product_set: productSet }) => {
   const defaults = {
     inventory_management: 'wildfox',
     inventory_policy: INVENTORY_DENY,
-    inventory_quantity: 0,
   };
   const { store } = CustomerRepository.getCustomer();
   const storeId = store ? store.id : 0;

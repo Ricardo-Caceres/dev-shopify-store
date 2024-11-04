@@ -22,6 +22,7 @@ export default {
     validating: Boolean,
   },
   data() {
+    this.userLocation = this.userLocation === '72756' ? '72757' : this.userLocation;
     return {
       geolocation: this.geocode(this.userLocation),
       stores: [],
@@ -52,18 +53,22 @@ export default {
   },
   methods: {
     geocode(postalCode) {
-      return GoogleRepository.getGeocoder()
-        .then((geocoder) => new Promise((resolve, reject) => {
-          geocoder.geocode({ componentRestrictions: { country: 'MX', postalCode } }, (results, status) => {
-            if (status === 'OK') {
-              const { lat, lng } = results[0].geometry.location;
-              resolve({ latitude: lat(), longitude: lng() });
-            } else {
-              window.console.warn(`Geocode was not successful for the following reason: ${status}`);
-              reject();
-            }
-          });
-        }));
+      return GoogleRepository.getGeocoder().then(
+        (geocoder) => new Promise((resolve, reject) => {
+          geocoder.geocode(
+            { componentRestrictions: { country: 'MX', postalCode } },
+            (results, status) => {
+              if (status === 'OK') {
+                const { lat, lng } = results[0].geometry.location;
+                resolve({ latitude: lat(), longitude: lng() });
+              } else {
+                window.console.warn(`Geocode was not successful for the following reason: ${status}`);
+                reject();
+              }
+            },
+          );
+        }),
+      );
     },
     onSelectStore(store) {
       const { phone, zip_code: zip, ...addressData } = store.address;

@@ -231,6 +231,17 @@ export default {
         return;
       }
 
+      const statesCodes = {
+        'Méx.': 'MEX',
+        'Pue.': 'PUE',
+        CDMX: 'DF',
+      };
+
+      this.shippingAddress.province = Object.keys(statesCodes)
+        .find((state) => state === this.shippingAddress.province)
+        ? statesCodes[this.shippingAddress.province]
+        : this.shippingAddress.province;
+
       const { email, name, ...shippingAddress } = this.shippingAddress;
       const data = {
         attributes: {
@@ -255,6 +266,7 @@ export default {
       };
       this.nextStep.disabled = true;
       this.loading = true;
+
       CartRepository.updateAttributes(data.attributes)
         .then(({ token }) => {
           CheckoutRepository.updateCheckout({ ...data, token });

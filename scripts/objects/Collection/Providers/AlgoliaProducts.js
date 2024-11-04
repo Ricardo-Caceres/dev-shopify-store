@@ -5,6 +5,9 @@ import {
   getProductIndexName,
 } from '../../../utilities/algoliaClient';
 import { normalizeData, createProducts } from '../../../utilities/productNormalization';
+import CustomerRepository from '../../Customer/Repository';
+
+const customer = CustomerRepository.getCustomer();
 
 /**
  * Populate facet values
@@ -44,6 +47,9 @@ export default ({
 }) => {
   const options = {
     query,
+    filters: [
+      `NOT meta.wildfox.disabled_stores:${customer.store.id}`,
+    ].join(' AND '),
     facets: allFacets.map((facet) => facet.name),
     facetFilters: Object.entries(activeFacets).reduce(
       (facets, facet) => {

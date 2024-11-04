@@ -22,6 +22,9 @@ export default class InventorySet {
    * @returns {number} Lowest quantity
    */
   getLowestStock() {
+    if (this.inventories.some((inventory) => inventory.quantity === undefined)) {
+      return undefined;
+    }
     return Math.min(...this.items.map((variant, index) => (
       Math.floor(this.inventories[index] / variant.qty)
     )));
