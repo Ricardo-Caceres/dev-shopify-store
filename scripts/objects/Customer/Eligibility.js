@@ -5,7 +5,7 @@ import axios from 'axios';
  *
  * @returns {Promise<object>} A promise that resolves to the eligibility data.
  */
-const getEligibilityZip = () => axios.get('https://wfretail-dev.wildfork-beta.mx/wildfork/v1/facade/zipcodes', {
+const getEligibilityZip = () => axios.get('https://wildfork-beta.mx/wildfork/v1/facade/zipcodes', {
   headers: {
     accept: '*/*',
     'accept-language': 'es-ES,es;q=0.9',
