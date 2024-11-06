@@ -5,7 +5,7 @@ import axios from 'axios';
  *
  * @returns {Promise<object>} A promise that resolves to the eligibility data.
  */
-const getEligibilityZip = () => axios.get('https://wildfork-beta.mx/wildfork/v1/facade/zipcodes', {
+const getEligibilityZip = () => axios.get('https://www.wildfork-beta.mx/wildfork/v1/facade/zipcodes', {
   headers: {
     accept: '*/*',
     'accept-language': 'es-ES,es;q=0.9',
@@ -22,7 +22,7 @@ const getEligibilityZip = () => axios.get('https://wildfork-beta.mx/wildfork/v1/
  * @param sku
  * @returns {Promise<object>} A promise that resolves to the eligibility data.
  */
-const getEligibilityZipWithSku = (sku) => axios.get(`https://wildfork-beta.mx/wildfork/v1/facade/product/${sku}/slug`, {
+const getEligibilityZipWithSku = (sku) => axios.get(`https://www.wildfork-beta.mx/wildfork/v1/facade/product/${sku}/slug`, {
   headers: {
     accept: '*/*',
     'ocp-apim-subscription-key': '0f18f7c9aa794f9899159e58e757d3e6',
