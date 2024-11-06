@@ -98,7 +98,6 @@ export default {
         const isLocationInWhitelist = () => response?.status === true && whitelist;
         const isLocationNotInWhitelist = () => response?.status === false && whitelist;
         const isUserNotLoggedIn = () => customer.id === 0 && !customer.has_account;
-        const slugProduct = await GetEligibility.getEligibilityZipWithSku(skuNumber).then((res) => res);
 
         const shouldRedirect = (
           (isCartEmpty() && isLocationInWhitelist() && isUserNotLoggedIn())
@@ -121,6 +120,7 @@ export default {
             const collection = window.theme.collection.handle;
             window.location.href = `https://www.wildfork-beta.mx/?zipcode=${customer.location}&collection=${collection}`;
           } else if (isProductPage) {
+            const slugProduct = await GetEligibility.getEligibilityZipWithSku(skuNumber).then((res) => res);
             window.location.href = `https://www.wildfork-beta.mx/products/${slugProduct.slug}?zipcode=${customer.location}`;
           } else {
             window.location.href = `https://www.wildfork-beta.mx/?zipcode=${customer.location}`;
