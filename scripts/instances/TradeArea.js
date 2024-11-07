@@ -96,13 +96,11 @@ export default {
         const whitelist = response?.whitelist.includes(location);
         const isCartEmpty = () => cart.item_count === 0;
         const isLocationInWhitelist = () => response?.status === true && whitelist;
-        const isLocationNotInWhitelist = () => response?.status === false && whitelist;
         const isUserNotLoggedIn = () => customer.id === 0 && !customer.has_account;
 
         const shouldRedirect = (
           (isCartEmpty() && isLocationInWhitelist() && isUserNotLoggedIn())
           || (isLocationInWhitelist() && isCartEmpty() && isUserNotLoggedIn())
-          || (isLocationNotInWhitelist() && isCartEmpty() && isUserNotLoggedIn())
           || (isUserNotLoggedIn() && isCartEmpty() && isLocationInWhitelist())
         );
 
