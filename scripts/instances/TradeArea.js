@@ -113,15 +113,15 @@ export default {
           if (isSearchPage) {
             const searchParams = new URLSearchParams(window.location.search);
             const searchTerms = searchParams.get('q');
-            window.location.href = `https://www.wildfork-beta.mx/?zipcode=${customer.location}&q=${searchTerms}`;
+            window.location.href = `https://www.wildfork-beta.mx/?zipcode=${location}&q=${searchTerms}`;
           } else if (isCollectionPage) {
             const collection = window.theme.collection.handle;
-            window.location.href = `https://www.wildfork-beta.mx/?zipcode=${customer.location}&collection=${collection}`;
+            window.location.href = `https://www.wildfork-beta.mx/?zipcode=${location}&collection=${collection}`;
           } else if (isProductPage) {
             const slugProduct = await GetEligibility.getEligibilityZipWithSku(skuNumber).then((res) => res);
-            window.location.href = `https://www.wildfork-beta.mx/products/${slugProduct.slug}?zipcode=${customer.location}`;
+            window.location.href = `https://www.wildfork-beta.mx/products/${slugProduct.slug}?zipcode=${location}`;
           } else {
-            window.location.href = `https://www.wildfork-beta.mx/?zipcode=${customer.location}`;
+            window.location.href = `https://www.wildfork-beta.mx/?zipcode=${location}`;
           }
         }
       } catch (err) {
