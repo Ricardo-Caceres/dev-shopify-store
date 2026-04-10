@@ -46,7 +46,7 @@
     "@shopify/theme-addresses": "^4.1.0",
     "@shopify/theme-currency": "^4.0.0",
     "algoliasearch": "^4.4.0",
-    "axios": "^0.21.1",
+    "axios": "^1.15.0",
     "body-scroll-lock": "^4.0.0-beta.0",
     "cypress-xpath": "^1.6.2",
     "google-maps-api-loader": "^1.1.1",
